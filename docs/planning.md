@@ -34,7 +34,7 @@ python @cli recommend $id --at 3 --version v1 --conditions export-16 --max-secon
 | 5 | `replay` | [Проверка не состоялась](../examples/plan-failure.json). Те же две причины остаются возможными, повтор `compare` пока пропущен. |
 | 6 | `trace-v2` | Для [новой версии](../examples/plan-retry.json) старые попытки видны с пометкой `version_changed`, но не исключают варианты. |
 
-Последняя команда вновь показывает `trace` на ревизии 3. В рабочей задаче берите ревизию из последнего чтения, не из таблицы. Через MCP используйте `continuum_recommend(task_id, version, conditions, revision?, max_seconds?, max_cost?, max_risk?)`; большие ответы удобнее читать локально. Для Python передавайте в `continuum_next.planning.recommend` полный результат `Store.handoff`, не страницу MCP.
+Последняя команда вновь показывает `trace` на ревизии 3. В рабочей задаче берите ревизию из последнего чтения, не из таблицы. Через MCP используйте `continuum_recommend(task_id, version, conditions, revision?, max_seconds?, max_cost?, max_risk?, watch_digest?)`. При активном [наблюдении](impact.md) вместе с ревизией передайте `watch.digest`; ревизия без него означает историю. Большие ответы удобнее читать локально. Для Python передавайте в `continuum_next.planning.recommend` полный результат `Store.handoff`, не страницу MCP.
 
 ## Что записывать
 

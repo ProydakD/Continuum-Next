@@ -1,0 +1,35 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from continuum_next import Store
+from tools import development_pilot as pilot
+
+
+class DevelopmentPilot(unittest.TestCase):
+    def test_self_hosted_archive_and_decision_link_to_the_same_inputs(self):
+        with tempfile.TemporaryDirectory() as work:
+            db = Path(work) / "nested" / "development.sqlite3"
+            result = pilot.start(db)
+            self.assertEqual(len(result["open"]), 3)
+            self.assertEqual(len(result["results"]), 3)
+            self.assertEqual(Path(result["saved"]), db.resolve())
+            with self.assertRaises(FileExistsError):
+                pilot.start(db)
+            client = Store(db, actor="another", watch=pilot.WATCH, scope=pilot.WS)
+            self.assertEqual(result["audit"], client.audit(pilot.WS))
+            self.assertEqual({row["id"] for row in client.bootstrap(pilot.WS)["tasks"]}, set(result["open"].values()))
+            self.assertFalse(client.scan(pilot.WS)["watch"]["pending"])
+            rule = client.project_rules(pilot.WS, key=result["rule"])["rules"][0]
+            dependency = client.impact(source="comparison:natural-plan", sha256="0" * 64, conditions="local",
+                                       reason="Смена набора вопросов", workspace=pilot.WS)
+            self.assertEqual(dependency["affected_tasks"], 3)
+            args = dict(source="comparison:trials", sha256="0" * 64, conditions="local",
+                        reason="Контрольный пример", workspace=pilot.WS)
+            preview = client.impact(**args)
+            self.assertEqual({row["task_id"] for row in preview["tasks"]},
+                             {rule["origin"]["task_id"], rule["id"]})
+            client.impact(**args, confirm=preview["digest"])
+            self.assertFalse(client.project_rules(pilot.WS)["rules"][0]["current"])
+            self.assertEqual(client.audit(pilot.WS)["events"], result["audit"]["events"] + 2)
+            self.assertEqual(client.handoff(rule["id"], pilot.WS, 1)["claims"][-1]["state"], "supported")

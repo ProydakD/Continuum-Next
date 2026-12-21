@@ -1,0 +1,149 @@
+"""Проверить результаты разработки и передать их в новый журнал. Без сети и ключей."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from continuum_next import Store
+from continuum_next.watch import Watch
+from experiments import comparison
+from tools import benchmark_suggestions
+
+ROOT = Path(__file__).resolve().parents[1]
+WATCH = ROOT / "continuum.watch.json"
+WS = "continuum-next"
+
+
+def _measurements() -> dict:
+    rows = Watch(WATCH).observe()
+    if not all(row["state"] == "measured" for row in rows):
+        raise ValueError("источники пилота недоступны; проверьте continuum.watch.json")
+    return {row["source"]: row["observed"]["sha256"] for row in rows}
+
+
+def _scores(panel: str) -> str:
+    folder = ROOT / "artifacts" / ("comparison-" + panel)
+    result = comparison.evaluate(folder)
+    if (result != json.loads((folder / "summary.json").read_bytes()) or result["status"] != "complete"
+            or result["mode"] != "live" or result["switch_gate_passed"]):
+        raise ValueError("изменилось основание решения о переходе; пересмотрите пилот")
+    holdout = result["holdout"]
+    scores = ", ".join(f"{key}: {row['exact']}/{row['cases']}" for key, row in holdout.items())
+    return f"Панель {panel}: {scores}."
+
+
+def _verify() -> tuple[str, str, str]:
+    transfer = f"{_scores('01')} {_scores('02')} Условия отключения MemPalace не выполнены."
+    reuse = comparison.check_use(ROOT / "artifacts/comparison-02")
+    if (reuse != json.loads((ROOT / "artifacts/reuse-01/summary.json").read_bytes())
+            or reuse["status"] != "complete"):
+        raise ValueError("изменились действия или состав выдачи для применения")
+    actions = (f"Срез --for-use: {reuse['correct']}/{reuse['cases']} решений по API. "
+               "Старые ответы скрыты, соседние правки не заблокированы. Это проверка кода, не ответов модели.")
+    observed = benchmark_suggestions.run()
+    original = json.loads((ROOT / "artifacts/suggestions-04/summary.json").read_bytes())
+    for field in ("fixture_sha256", "suggestions_sha256", "receipts_sha256", "cases", "signals", "manual",
+                  "proposed", "published",
+                  "exact", "errors"):
+        if observed[field] != original[field]:
+            raise ValueError(f"разошлись результаты подбора оснований: {field}")
+    links = (f"До исправления привязок: точных передач {observed['exact']}/{observed['cases']}, "
+             f"ложных связей {observed['errors']['false_links']}. Нужна проверка при смене имени теста.")
+    return transfer, links, actions
+
+
+def _record(store: Store, digests: dict, key: str, title: str, result: str, inputs: dict) -> str:
+    task = store.create_task(title, "Проверить воспроизводимость основания", "Сверить замеры", WS,
+                             request_key=f"{key}-01")["id"]
+    store.claim_task(task, WS, expected_revision=1)
+    entries = []
+    for label, description in inputs.items():
+        source = label if ":" in label else f"{key}:{label}"
+        name = source.split(":", 1)[1]
+        entries.extend([dict(kind="claim", id=name, text=description),
+                        dict(kind="evidence", id="file." + name, text="Проверено в локальном прогоне",
+                             source=source, conditions="local", sha256=digests[source],
+                             stance="supports", claim=name)])
+    report = f"{key}:summary"
+    entries.extend([dict(kind="claim", id="result", text=result,
+                         requires=[row["id"] for row in entries if row["kind"] == "claim"]),
+                    dict(kind="evidence", id="report", text=result, source=report, conditions="local",
+                         sha256=digests[report], stance="supports", claim="result")])
+    store.finish_task(task, result, WS, expected_revision=2, entries=entries, conclusions=["result"])
+    return task
+
+
+def start(destination: Path | None = None) -> dict:
+    if destination and (destination.is_symlink() or destination.exists()):
+        raise FileExistsError("укажите новый файл; для продолжения откройте существующий журнал через --db")
+    digests = _measurements()
+    transfer, links, actions = _verify()
+    with tempfile.TemporaryDirectory() as work:
+        db = Path(work) / "pilot.sqlite3"
+        store = Store(db, actor="pilot-audit", watch=WATCH)
+        study = _record(store, digests, "comparison", "Сравнение MemPalace и Continuum", transfer, {
+            "plan": "Задачи, бюджеты и условия перехода совпали с протоколом.",
+            "retrieval": "Результаты поиска относятся к исходному набору.",
+            "trials": "Сопоставлены ответы и отпечатки запросов трёх вариантов.",
+            "natural-plan": "Вторая панель: вопросы без названий целевых задач.",
+            "natural-retrieval": "Выдачи сопоставлены с новыми вопросами.",
+            "natural-trials": "Проверены ответы на второй панели, включая ошибки читателя.",
+            "natural-summary": "Сводка второй панели совпала с пересчётом.",
+            "engine": "Применена одна процедура пересчёта для обоих архивов."})
+        rule = store.publish_rule("migration.evidence", "Не отключать MemPalace без проверки качества и переноса.", WS,
+                                  kind="constraint", scope="Пилот перехода", reason=transfer,
+                                  source="comparison:summary", sha256=digests["comparison:summary"],
+                                  conditions="local", expected_revision=0, origin_task=study, origin_evidence="report")
+        benchmark = _record(store, digests, "suggestions", "Точность связей между проверками", links, {
+            "cases": "Разметка совпала с исходным набором передач.",
+            "parser": "Проверена версия разбора результатов тестов.",
+            "engine": "Отбор заново выполнен тем же кодом, без публикации."})
+        guarded = _record(store, digests, "reuse", "Применение решений после изменения API", actions, {
+            "comparison:natural-plan": "Проверены целевые решения по API на второй панели.",
+            "comparison:engine": "Контрольные и изменённые контракты проверены по исходной разметке.",
+            "code:store": "Записи повторно созданы во временном журнале.",
+            "code:impact": "Повторно зарегистрированы изменения источников.",
+            "code:index": "Индекс и полное воспроизведение дали одинаковые ответы.",
+            "code:context": "У неприменимых выводов не показаны старые ответы."})
+        next_tasks = [
+            store.create_task("Проверить перенос на одном проекте", "Сравнить число заметок и происхождение",
+                              "Согласовать обезличенную копию одного wing. Начать с отчёта без записи.",
+                              WS, request_key="pilot-transfer", related=[study, rule["id"]]),
+            store.create_task("Проверить переименования тестов", "Измерить ошибки связей после смены имён",
+                              "Разметить новые передачи до подсказок агента. Не включать общую автозапись.",
+                              WS, request_key="pilot-renames", related=[benchmark]),
+            store.create_task("Проверить применение решений на новых вопросах", "Отделить ошибку поиска от ошибки ответа",
+                              "Зафиксировать новые истории до поиска. Сравнить обычный context и --for-use.",
+                              WS, request_key="pilot-reuse", related=[study, guarded]),
+        ]
+        reader = Store(db, actor="next-session", scope=WS, watch=WATCH)
+        if (_measurements() != digests or reader.scan(WS)["watch"]["pending"]
+                or not reader.project_rules(WS, key=rule["key"])["rules"][0]["current"]):
+            raise ValueError("источники изменились во время проверки")
+        for task in next_tasks:
+            packet = reader.context(workspace=WS, task_id=task["id"])
+            if not set(task["related"]) <= {item["task_id"] for item in packet["matches"]}:
+                raise ValueError("при передаче потеряно основание")
+        report = {"workspace": WS, "results": [transfer, links, actions], "rule": rule["key"], "audit": reader.audit(WS),
+                  "open": {task["title"]: task["id"] for task in next_tasks}, "saved": None}
+        if destination:
+            destination.parent.mkdir(exist_ok=True, parents=True)
+            report["saved"] = str(store.backup(destination))
+        return report
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--save-as", type=Path, help="новый журнал, иначе временная проверка без сохранения")
+    try:
+        if hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(encoding="utf-8")
+        print(json.dumps(start(parser.parse_args().save_as), ensure_ascii=False, indent=2))
+    except (OSError, ValueError) as error:
+        parser.exit(2, f"{error}\n")

@@ -1,0 +1,410 @@
+{
+  "plan": "b08e8c55802da6c3a4b89a17a7b6cdd7a5db750454aee91516135206435f1241",
+  "palace": {
+    "backend": "chroma",
+    "mempalace": "3.5.0",
+    "chromadb": "1.5.8",
+    "strategy": "union",
+    "write_ms": 1501.628,
+    "rows": {
+      "Orion": {
+        "ids": [
+          "n001",
+          "n002",
+          "n031",
+          "n030",
+          "n029"
+        ],
+        "read_ms": 42.782
+      },
+      "Lyra": {
+        "ids": [
+          "n003",
+          "n004",
+          "n032",
+          "n045",
+          "n034"
+        ],
+        "read_ms": 61.857
+      },
+      "Boreal": {
+        "ids": [
+          "n005",
+          "n006",
+          "n033",
+          "n008",
+          "n017"
+        ],
+        "read_ms": 46.496
+      },
+      "Helios": {
+        "ids": [
+          "n007",
+          "n008",
+          "n005",
+          "n009",
+          "n003"
+        ],
+        "read_ms": 46.247
+      },
+      "Nadir": {
+        "ids": [
+          "n009",
+          "n010",
+          "n035",
+          "n041",
+          "n028"
+        ],
+        "read_ms": 45.944
+      },
+      "Vega": {
+        "ids": [
+          "n011",
+          "n012",
+          "n036",
+          "n015",
+          "n010"
+        ],
+        "read_ms": 42.64
+      },
+      "Echo": {
+        "ids": [
+          "n013",
+          "n037",
+          "n042",
+          "n040",
+          "n036"
+        ],
+        "read_ms": 48.933
+      },
+      "Cedar": {
+        "ids": [
+          "n014",
+          "n030",
+          "n029",
+          "n015",
+          "n002"
+        ],
+        "read_ms": 46.886
+      },
+      "Atlas": {
+        "ids": [
+          "n015",
+          "n039",
+          "n002",
+          "n001",
+          "n005"
+        ],
+        "read_ms": 45.908
+      },
+      "Prism": {
+        "ids": [
+          "n016",
+          "n040",
+          "n015",
+          "n026",
+          "n039"
+        ],
+        "read_ms": 44.846
+      },
+      "Maple": {
+        "ids": [
+          "n017",
+          "n030",
+          "n028",
+          "n022",
+          "n020"
+        ],
+        "read_ms": 46.484
+      },
+      "Quartz": {
+        "ids": [
+          "n018",
+          "n042",
+          "n008",
+          "n007",
+          "n017"
+        ],
+        "read_ms": 45.958
+      },
+      "Delta": {
+        "ids": [
+          "n019",
+          "n020",
+          "n043",
+          "n015",
+          "n030"
+        ],
+        "read_ms": 44.418
+      },
+      "Ibis": {
+        "ids": [
+          "n021",
+          "n022",
+          "n028",
+          "n030",
+          "n029"
+        ],
+        "read_ms": 43.542
+      },
+      "Lumen": {
+        "ids": [
+          "n023",
+          "n024",
+          "n045",
+          "n003",
+          "n004"
+        ],
+        "read_ms": 44.78
+      },
+      "Kite": {
+        "ids": [
+          "n025",
+          "n026",
+          "n046",
+          "n030",
+          "n029"
+        ],
+        "read_ms": 40.405
+      },
+      "Topaz": {
+        "ids": [
+          "n028",
+          "n027",
+          "n047",
+          "n005",
+          "n015"
+        ],
+        "read_ms": 45.477
+      },
+      "Sable": {
+        "ids": [
+          "n029",
+          "n030",
+          "n048",
+          "n003",
+          "n004"
+        ],
+        "read_ms": 43.177
+      }
+    },
+    "encoder_sha256": "4f148ba8ae9c2c7fbee4af2b132db8d06c6a6545b47fc83bbb98c3d22b8393e6"
+  },
+  "continuum": {
+    "write_ms": 1992.871,
+    "rows": {
+      "Orion": {
+        "ids": [
+          "n002",
+          "n031",
+          "n015"
+        ],
+        "states": {
+          "n002": "supported",
+          "n031": "supported",
+          "n015": "supported"
+        },
+        "read_ms": 3.44
+      },
+      "Lyra": {
+        "ids": [
+          "n004",
+          "n032"
+        ],
+        "states": {
+          "n004": "supported",
+          "n032": "supported"
+        },
+        "read_ms": 3.28
+      },
+      "Boreal": {
+        "ids": [
+          "n006",
+          "n033"
+        ],
+        "states": {
+          "n006": "supported",
+          "n033": "supported"
+        },
+        "read_ms": 3.72
+      },
+      "Helios": {
+        "ids": [
+          "n008",
+          "n034"
+        ],
+        "states": {
+          "n008": "supported",
+          "n034": "supported"
+        },
+        "read_ms": 4.177
+      },
+      "Nadir": {
+        "ids": [
+          "n010",
+          "n035"
+        ],
+        "states": {
+          "n010": "supported",
+          "n035": "supported"
+        },
+        "read_ms": 3.033
+      },
+      "Vega": {
+        "ids": [
+          "n012",
+          "n036"
+        ],
+        "states": {
+          "n012": "supported",
+          "n036": "supported"
+        },
+        "read_ms": 2.627
+      },
+      "Echo": {
+        "ids": [
+          "n013",
+          "n037"
+        ],
+        "states": {
+          "n013": "supported",
+          "n037": "supported"
+        },
+        "read_ms": 2.628
+      },
+      "Cedar": {
+        "ids": [
+          "n014",
+          "n038"
+        ],
+        "states": {
+          "n014": "supported",
+          "n038": "supported"
+        },
+        "read_ms": 2.247
+      },
+      "Atlas": {
+        "ids": [
+          "n015",
+          "n039"
+        ],
+        "states": {
+          "n015": "supported",
+          "n039": "supported"
+        },
+        "read_ms": 2.601
+      },
+      "Prism": {
+        "ids": [
+          "n016",
+          "n040"
+        ],
+        "states": {
+          "n016": "supported",
+          "n040": "supported"
+        },
+        "read_ms": 2.831
+      },
+      "Maple": {
+        "ids": [
+          "n017",
+          "n041"
+        ],
+        "states": {
+          "n017": "supported",
+          "n041": "supported"
+        },
+        "read_ms": 3.505
+      },
+      "Quartz": {
+        "ids": [
+          "n018",
+          "n042"
+        ],
+        "states": {
+          "n018": "supported",
+          "n042": "supported"
+        },
+        "read_ms": 2.997
+      },
+      "Delta": {
+        "ids": [
+          "n019",
+          "n020",
+          "n043"
+        ],
+        "states": {
+          "n019": "stale",
+          "n020": "supported",
+          "n043": "supported"
+        },
+        "read_ms": 2.964
+      },
+      "Ibis": {
+        "ids": [
+          "n022",
+          "n021",
+          "n044"
+        ],
+        "states": {
+          "n022": "supported",
+          "n021": "supported",
+          "n044": "supported"
+        },
+        "read_ms": 3.594
+      },
+      "Lumen": {
+        "ids": [
+          "n023",
+          "n024",
+          "n045"
+        ],
+        "states": {
+          "n023": "stale",
+          "n024": "supported",
+          "n045": "supported"
+        },
+        "read_ms": 2.845
+      },
+      "Kite": {
+        "ids": [
+          "n025",
+          "n026",
+          "n046"
+        ],
+        "states": {
+          "n025": "stale",
+          "n026": "supported",
+          "n046": "supported"
+        },
+        "read_ms": 3.422
+      },
+      "Topaz": {
+        "ids": [
+          "n028",
+          "n027",
+          "n047"
+        ],
+        "states": {
+          "n028": "supported",
+          "n027": "supported",
+          "n047": "supported"
+        },
+        "read_ms": 2.848
+      },
+      "Sable": {
+        "ids": [
+          "n029",
+          "n030",
+          "n048"
+        ],
+        "states": {
+          "n029": "stale",
+          "n030": "supported",
+          "n048": "supported"
+        },
+        "read_ms": 4.191
+      }
+    }
+  }
+}

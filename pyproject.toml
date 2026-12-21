@@ -1,7 +1,7 @@
 [project]
 name = "continuum-next"
-version = "1.0.0"
-description = "Local, evidence-aware handoff journal for independent sessions"
+version = "2.0.0"
+description = "Local project memory with evidence-aware handoffs and cross-task change review"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
@@ -9,6 +9,7 @@ dependencies = []
 [project.optional-dependencies]
 mcp = ["mcp==2.3.0"]
 pilot = ["httpx>=0.27,<1", "python-dotenv>=1,<2"]
+semantic = ["numpy>=1.26,<3", "onnxruntime>=1.18,<2", "tokenizers>=0.19,<1"]
 
 [project.scripts]
 continuum-next = "continuum_next.cli:main"

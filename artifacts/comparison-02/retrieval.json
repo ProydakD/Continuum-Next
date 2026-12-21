@@ -1,0 +1,502 @@
+{
+  "plan": "b39521cbdc4a07afe1842cf509782d8ce3e82464e244ec9ba65efc55fe03ea2a",
+  "palace": {
+    "backend": "chroma",
+    "mempalace": "3.5.0",
+    "chromadb": "1.5.8",
+    "strategy": "union",
+    "write_ms": 2259.268,
+    "rows": {
+      "choice1": {
+        "ids": [
+          "t001",
+          "t002",
+          "t003",
+          "t049",
+          "t031"
+        ],
+        "read_ms": 86.445
+      },
+      "choice2": {
+        "ids": [
+          "t052",
+          "t004",
+          "t005",
+          "t006",
+          "t050"
+        ],
+        "read_ms": 56.263
+      },
+      "choice3": {
+        "ids": [
+          "t053",
+          "t055",
+          "t004",
+          "t052",
+          "t056"
+        ],
+        "read_ms": 51.727
+      },
+      "choice4": {
+        "ids": [
+          "t010",
+          "t054",
+          "t011",
+          "t012",
+          "t028"
+        ],
+        "read_ms": 57.057
+      },
+      "progress1": {
+        "ids": [
+          "t015",
+          "t013",
+          "t017",
+          "t019",
+          "t010"
+        ],
+        "read_ms": 59.93
+      },
+      "progress2": {
+        "ids": [
+          "t055",
+          "t035",
+          "t032",
+          "t026",
+          "t047"
+        ],
+        "read_ms": 59.749
+      },
+      "progress3": {
+        "ids": [
+          "t054",
+          "t001",
+          "t028",
+          "t049",
+          "t034"
+        ],
+        "read_ms": 61.316
+      },
+      "progress4": {
+        "ids": [
+          "t015",
+          "t020",
+          "t019",
+          "t054",
+          "t001"
+        ],
+        "read_ms": 58.697
+      },
+      "schema1": {
+        "ids": [
+          "t026",
+          "t023",
+          "t021",
+          "t047",
+          "t032"
+        ],
+        "read_ms": 63.7
+      },
+      "schema2": {
+        "ids": [
+          "t060",
+          "t059",
+          "t055",
+          "t051",
+          "t047"
+        ],
+        "read_ms": 52.219
+      },
+      "schema3": {
+        "ids": [
+          "t027",
+          "t042",
+          "t048",
+          "t030",
+          "t033"
+        ],
+        "read_ms": 56.553
+      },
+      "schema4": {
+        "ids": [
+          "t030",
+          "t031",
+          "t049",
+          "t025",
+          "t028"
+        ],
+        "read_ms": 53.172
+      },
+      "schema5": {
+        "ids": [
+          "t056",
+          "t004",
+          "t005",
+          "t055",
+          "t058"
+        ],
+        "read_ms": 60.203
+      },
+      "schema6": {
+        "ids": [
+          "t060",
+          "t041",
+          "t038",
+          "t037",
+          "t056"
+        ],
+        "read_ms": 53.895
+      },
+      "schema7": {
+        "ids": [
+          "t039",
+          "t019",
+          "t025",
+          "t026",
+          "t024"
+        ],
+        "read_ms": 56.825
+      },
+      "schema8": {
+        "ids": [
+          "t042",
+          "t044",
+          "t023",
+          "t005",
+          "t004"
+        ],
+        "read_ms": 56.129
+      },
+      "schema9": {
+        "ids": [
+          "t045",
+          "t021",
+          "t047",
+          "t016",
+          "t049"
+        ],
+        "read_ms": 57.127
+      },
+      "schema10": {
+        "ids": [
+          "t050",
+          "t048",
+          "t024",
+          "t039",
+          "t015"
+        ],
+        "read_ms": 52.139
+      }
+    },
+    "encoder_sha256": "4f148ba8ae9c2c7fbee4af2b132db8d06c6a6545b47fc83bbb98c3d22b8393e6"
+  },
+  "continuum": {
+    "write_ms": 3693.838,
+    "rows": {
+      "choice1": {
+        "ids": [
+          "t003",
+          "t049",
+          "t046",
+          "t043",
+          "t040"
+        ],
+        "states": {
+          "t003": "supported",
+          "t049": "supported",
+          "t046": "supported",
+          "t043": "supported",
+          "t040": "supported"
+        },
+        "read_ms": 5.033
+      },
+      "choice2": {
+        "ids": [
+          "t052",
+          "t060",
+          "t051",
+          "t030",
+          "t032"
+        ],
+        "states": {
+          "t052": "supported",
+          "t060": "supported",
+          "t051": "supported",
+          "t030": "stale",
+          "t032": "supported"
+        },
+        "read_ms": 5.67
+      },
+      "choice3": {
+        "ids": [
+          "t053",
+          "t014",
+          "t013",
+          "t009"
+        ],
+        "states": {
+          "t053": "supported",
+          "t014": "supported",
+          "t013": "supported",
+          "t009": "supported"
+        },
+        "read_ms": 4.369
+      },
+      "choice4": {
+        "ids": [
+          "t012",
+          "t054",
+          "t051",
+          "t027",
+          "t020"
+        ],
+        "states": {
+          "t012": "supported",
+          "t054": "supported",
+          "t051": "supported",
+          "t027": "stale",
+          "t020": "supported"
+        },
+        "read_ms": 4.494
+      },
+      "progress1": {
+        "ids": [
+          "t014",
+          "t051",
+          "t030",
+          "t032",
+          "t003"
+        ],
+        "states": {
+          "t014": "supported",
+          "t051": "supported",
+          "t030": "stale",
+          "t032": "supported",
+          "t003": "supported"
+        },
+        "read_ms": 5.077
+      },
+      "progress2": {
+        "ids": [
+          "t055",
+          "t050",
+          "t049",
+          "t047",
+          "t046"
+        ],
+        "states": {
+          "t055": "supported",
+          "t050": "supported",
+          "t049": "supported",
+          "t047": "supported",
+          "t046": "supported"
+        },
+        "read_ms": 6.624
+      },
+      "progress3": {
+        "ids": [
+          "t054",
+          "t050",
+          "t047",
+          "t044",
+          "t041"
+        ],
+        "states": {
+          "t054": "supported",
+          "t050": "supported",
+          "t047": "supported",
+          "t044": "supported",
+          "t041": "supported"
+        },
+        "read_ms": 6.055
+      },
+      "progress4": {
+        "ids": [
+          "t057",
+          "t019",
+          "t020",
+          "t041",
+          "t039"
+        ],
+        "states": {
+          "t057": "supported",
+          "t019": "supported",
+          "t020": "supported",
+          "t041": "supported",
+          "t039": "supported"
+        },
+        "read_ms": 4.036
+      },
+      "schema1": {
+        "ids": [
+          "t021",
+          "t032",
+          "t022",
+          "t060",
+          "t023"
+        ],
+        "states": {
+          "t021": "stale",
+          "t032": "supported",
+          "t022": "supported",
+          "t060": "supported",
+          "t023": "supported"
+        },
+        "read_ms": 7.972
+      },
+      "schema2": {
+        "ids": [
+          "t020",
+          "t060",
+          "t059",
+          "t024",
+          "t049"
+        ],
+        "states": {
+          "t020": "supported",
+          "t060": "supported",
+          "t059": "supported",
+          "t024": "supported",
+          "t049": "supported"
+        },
+        "read_ms": 4.469
+      },
+      "schema3": {
+        "ids": [
+          "t027",
+          "t057",
+          "t048",
+          "t045",
+          "t042"
+        ],
+        "states": {
+          "t027": "stale",
+          "t057": "supported",
+          "t048": "stale",
+          "t045": "supported",
+          "t042": "stale"
+        },
+        "read_ms": 4.721
+      },
+      "schema4": {
+        "ids": [
+          "t030",
+          "t019",
+          "t017",
+          "t015",
+          "t013"
+        ],
+        "states": {
+          "t030": "stale",
+          "t019": "supported",
+          "t017": "supported",
+          "t015": "supported",
+          "t013": "supported"
+        },
+        "read_ms": 4.326
+      },
+      "schema5": {
+        "ids": [
+          "t033",
+          "t056",
+          "t018",
+          "t017",
+          "t012"
+        ],
+        "states": {
+          "t033": "supported",
+          "t056": "supported",
+          "t018": "supported",
+          "t017": "supported",
+          "t012": "supported"
+        },
+        "read_ms": 6.538
+      },
+      "schema6": {
+        "ids": [
+          "t036",
+          "t003",
+          "t060",
+          "t030",
+          "t032"
+        ],
+        "states": {
+          "t036": "stale",
+          "t003": "supported",
+          "t060": "supported",
+          "t030": "stale",
+          "t032": "supported"
+        },
+        "read_ms": 7.926
+      },
+      "schema7": {
+        "ids": [
+          "t039",
+          "t019",
+          "t049",
+          "t046",
+          "t043"
+        ],
+        "states": {
+          "t039": "supported",
+          "t019": "supported",
+          "t049": "supported",
+          "t046": "supported",
+          "t043": "supported"
+        },
+        "read_ms": 5.373
+      },
+      "schema8": {
+        "ids": [
+          "t042",
+          "t044",
+          "t043",
+          "t060",
+          "t059"
+        ],
+        "states": {
+          "t042": "stale",
+          "t044": "supported",
+          "t043": "supported",
+          "t060": "supported",
+          "t059": "supported"
+        },
+        "read_ms": 4.797
+      },
+      "schema9": {
+        "ids": [
+          "t045",
+          "t047",
+          "t050",
+          "t044",
+          "t041"
+        ],
+        "states": {
+          "t045": "supported",
+          "t047": "supported",
+          "t050": "supported",
+          "t044": "supported",
+          "t041": "supported"
+        },
+        "read_ms": 5.164
+      },
+      "schema10": {
+        "ids": [
+          "t048",
+          "t050",
+          "t003",
+          "t016",
+          "t056"
+        ],
+        "states": {
+          "t048": "stale",
+          "t050": "supported",
+          "t003": "supported",
+          "t016": "supported",
+          "t056": "supported"
+        },
+        "read_ms": 5.574
+      }
+    }
+  }
+}

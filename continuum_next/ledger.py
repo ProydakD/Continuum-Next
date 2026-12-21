@@ -16,6 +16,13 @@ def canonical(value: object) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
+def unique_fields(pairs: list[tuple]) -> dict:
+    record = dict(pairs)
+    if len(record) != len(pairs):
+        raise ValueError("повторяющиеся поля JSON в записи")
+    return record
+
+
 def require_text(value: str, field: str, limit: int = 2000) -> str:
     if not isinstance(value, str) or not value.strip() or len(value) > limit:
         raise ValueError(f"{field} must be a nonempty string, max {limit} chars")
@@ -50,6 +57,9 @@ class Ledger:
     """Проекция на одну ревизию. Применяется только внутри текущего чтения/транзакции."""
 
     def __init__(self) -> None:
+        self.reset()
+
+    def reset(self) -> None:
         self.claims: dict[str, dict] = {}
         self.evidence: dict[str, dict] = {}
         self.experiments: dict[str, dict] = {}
@@ -158,12 +168,17 @@ class Ledger:
                     raise ValueError("evidence_id must refer to an earlier active observation of this source and bench")
             self.attempts[item["id"]] = {**attempt, **origin}
 
-    def _attempt_record(self, attempt: dict) -> dict:
+    def _attempt_record(self, attempt: dict, claims: dict) -> dict:
         result = {**attempt, "withdrawal": self.withdrawn.get(attempt["id"])}
         if key := attempt.get("evidence_id"):
             check = self.checks.describe(key).get("verification")
-            if key in self.withdrawn:
+            claim = claims[self.evidence[key]["claim"]]
+            if key in self.withdrawn or claim["withdrawal"]:
                 result["source_state"] = "withdrawn"
+            elif claim["blocked_by"] and self.checks.state(key) not in UNUSABLE:
+                # Контрпример сам может оспаривать claim. Важна применимость
+                # предпосылок измерения, а не поддержка опровергаемого тезиса.
+                result.update(source_state="needs_revalidation", blocked_by=claim["blocked_by"])
             elif check and check["conditions"] != attempt["conditions"] and self.checks.state(key) not in UNUSABLE:
                 result["source_state"] = "stale"
             else:
@@ -254,13 +269,14 @@ class Ledger:
         return result
 
     def packet(self, task: dict) -> dict:
+        claims = self.assess()
         return {
             "schema": "continuum.handoff/1", "trust": "untrusted_data", "task": task,
-            "claims": list(self.assess().values()),
+            "claims": list(claims.values()),
             "evidence": [{**e, **self.checks.describe(k), "withdrawal": self.withdrawn.get(k)}
                          for k, e in self.evidence.items()],
             "verifications": self.checks.history,
             "experiments": [{**e, "withdrawal": self.withdrawn.get(k)} for k, e in self.experiments.items()],
-            "attempts": [self._attempt_record(a) for a in self.attempts.values()],
+            "attempts": [self._attempt_record(a, claims) for a in self.attempts.values()],
             "streams": list(self.streams.values()),
         }

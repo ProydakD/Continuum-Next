@@ -6,7 +6,8 @@ from .ledger import references
 
 
 def _observation(entry: dict, *, with_stance: bool) -> dict:
-    fields = ("id", "source", "text", "sha256", "version", "conditions", "applicability", "verification")
+    fields = ("id", "source", "text", "sha256", "version", "conditions", "applicability", "verification",
+              "watch_issue")
     if with_stance:
         fields += ("stance",)
     if "applicability" in entry:
@@ -22,7 +23,7 @@ def select_claims(packet: dict, ids: list[str]) -> dict:
     evidence, inactive = defaultdict(list), defaultdict(list)
     for row in packet["evidence"]:
         if row["withdrawal"] is None:
-            table = inactive if row.get("applicability") in UNUSABLE else evidence
+            table = inactive if row.get("applicability") in UNUSABLE or row.get("watch_issue") else evidence
             table[row["claim"]].append(row)
 
     included, excluded = [], []
@@ -32,7 +33,7 @@ def select_claims(packet: dict, ids: list[str]) -> dict:
         item = {f: claim[f] for f in fields if claim.get(f)}
         if inactive[key]:
             item["inapplicable"] = [_observation(entry, with_stance=True) for entry in inactive[key]]
-        if claim["state"] == "supported":
+        if claim["state"] == "supported" and not claim.get("watch_blocked"):
             item["evidence"] = [_observation(entry, with_stance=False) for entry in evidence[key]]
             included.append(item)
         else:
@@ -45,7 +46,7 @@ def select_claims(packet: dict, ids: list[str]) -> dict:
                 path.append(next((p for p in parents if claims[p].get("applicability") in UNUSABLE), parents[0]))
             reason = claims[path[-1]]
             item["example_path"] = path
-            item["reason"] = reason["state"]
+            item["reason"] = "watch_unconfirmed" if reason.get("watch_blocked") else reason["state"]
             if reason["conflicts_with"]:
                 item["conflicts_with"] = reason["conflicts_with"]
             if reason["withdrawal"]:
@@ -70,7 +71,7 @@ def select_claims(packet: dict, ids: list[str]) -> dict:
         if key not in ancestors or key in ids:
             continue
         fields = ("id", "state", "text", "scope", "requires", "conflicts_with", "withdrawal",
-                  "support", "applicability")
+                  "support", "applicability", "watch_blocked")
         prerequisite = {field: claim[field] for field in fields if claim.get(field)}
         prerequisite["evidence"] = [_observation(row, with_stance=True) for row in evidence[key]]
         if inactive[key]:
@@ -78,4 +79,5 @@ def select_claims(packet: dict, ids: list[str]) -> dict:
         basis.append(prerequisite)
     task = packet["task"]
     return {"trust": "untrusted_data", "task_id": task["id"], "revision": task["revision"],
-            "head": task["head"], "included": included, "excluded": excluded, "basis": basis}
+            "head": task["head"], "included": included, "excluded": excluded, "basis": basis,
+            **({"watch": packet["watch"]} if "watch" in packet else {})}

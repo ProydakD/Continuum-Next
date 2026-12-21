@@ -1,0 +1,24 @@
+{
+  "schema": "continuum.search-cases/1",
+  "tasks": [
+    ["docs:01", "Password reset", "Send the user a recovery email when they cannot remember their secret phrase."],
+    ["docs:02", "Shipping rates", "The price of parcel delivery depends on distance and weight."],
+    ["docs:03", "Annual leave", "Employees submit their preferred dates for paid time off."],
+    ["docs:04", "Binary compression", "Produce a smaller executable by packing the bundled assets."],
+    ["docs:05", "Web service unavailable", "The host stopped responding to incoming connections."],
+    ["docs:06", "Database recovery", "Rebuild lost records from the latest backup."],
+    ["docs:07", "Storage limits", "A warning appears near the quota."],
+    ["docs:08", "Build environment", "Development tools must use the same runtime."],
+    ["docs:09", "Order processing", "Customers can cancel orders until dispatch."],
+    ["docs:10", "Schema migration", "An additional column must be populated first."]
+  ],
+  "queries": [
+    ["forgotten credentials", "docs:01"],
+    ["freight costs", "docs:02"],
+    ["vacation request", "docs:03"],
+    ["reducing application size", "docs:04"],
+    ["server outage", "docs:05"],
+    ["restore missing information", "docs:06"]
+  ],
+  "unrelated": ["окрас кошки", "banana smoothie"]
+}

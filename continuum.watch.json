@@ -1,0 +1,24 @@
+{
+  "workspace": "continuum-next",
+  "sources": [
+    {"kind":"file","conditions":"local","source":"comparison:plan","path":"artifacts/comparison-01/plan.json"},
+    {"kind":"file","conditions":"local","source":"comparison:retrieval","path":"artifacts/comparison-01/retrieval.json"},
+    {"kind":"file","conditions":"local","source":"comparison:trials","path":"artifacts/comparison-01/trials.jsonl"},
+    {"kind":"file","conditions":"local","source":"comparison:summary","path":"artifacts/comparison-01/summary.json"},
+    {"kind":"file","conditions":"local","source":"comparison:natural-plan","path":"artifacts/comparison-02/plan.json"},
+    {"kind":"file","conditions":"local","source":"comparison:natural-retrieval","path":"artifacts/comparison-02/retrieval.json"},
+    {"kind":"file","conditions":"local","source":"comparison:natural-trials","path":"artifacts/comparison-02/trials.jsonl"},
+    {"kind":"file","conditions":"local","source":"comparison:natural-summary","path":"artifacts/comparison-02/summary.json"},
+    {"kind":"file","conditions":"local","source":"comparison:engine","path":"experiments/comparison.py"},
+    {"kind":"file","conditions":"local","source":"reuse:summary","path":"artifacts/reuse-01/summary.json"},
+    {"kind":"file","conditions":"local","source":"suggestions:cases","path":"examples/suggestions-benchmark.json"},
+    {"kind":"file","conditions":"local","source":"suggestions:engine","path":"continuum_next/suggestions.py"},
+    {"kind":"file","conditions":"local","source":"suggestions:parser","path":"continuum_next/receipts.py"},
+    {"kind":"file","conditions":"local","source":"suggestions:summary","path":"artifacts/suggestions-04/summary.json"},
+    {"kind":"file","conditions":"local","source":"code:impact","path":"continuum_next/impact.py"},
+    {"kind":"file","conditions":"local","source":"code:watch","path":"continuum_next/watch.py"},
+    {"kind":"file","conditions":"local","source":"code:store","path":"continuum_next/store.py"},
+    {"kind":"file","conditions":"local","source":"code:context","path":"continuum_next/context.py"},
+    {"kind":"file","conditions":"local","source":"code:index","path":"continuum_next/search_index.py"}
+  ]
+}

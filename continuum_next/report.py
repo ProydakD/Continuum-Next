@@ -60,7 +60,7 @@ _STATES = {
     "needs_revalidation": "Нужна сверка предпосылок", "stale": "Данные неактуальны",
     "invalidated": "Данные отклонены", "reported": "Сообщено без подтверждения",
     "verified": "Сверено другим автором", "matched": "Сверено самим автором",
-    "unavailable": "Источник недоступен", "checked": "Сверка проведена",
+    "unavailable": "Источник недоступен", "checked": "Сверка проведена", "changed": "Источник изменён",
     "observed": "Исход зафиксирован", "refuted": "Опровержение",
     "inconclusive": "Нет однозначного вывода", "failed": "Не удалось выполнить",
 }
@@ -116,6 +116,8 @@ def _article(row: dict, body: str, state: str = "") -> str:
 
 def _claim(row: dict, observations: list, claims: dict) -> str:
     body = f'<p><b>{_text(row["text"])}</b></p>'
+    if row.get("watch_blocked"):
+        body += '<p class="attention">Не применять: нет актуального подтверждения наблюдаемого источника.</p>'
     if "scope" in row:
         body += f'<p>Область: {_text(row["scope"])}</p>'
     blocked = row["blocked_by"]
@@ -146,6 +148,8 @@ def _observation(row: dict) -> str:
     stance = "За" if row["stance"] == "supports" else "Против"
     body = (f'<p><b>{stance}</b> {_link(row["claim"])} · Источник: {_text(row["source"])}</p>'
             f'<p>{_text(row["text"])}</p>')
+    if row.get("watch_issue"):
+        body += f'<p class="attention">Сверка не подтверждена: {_text(row["watch_issue"])}</p>'
     if check := row.get("verification"):
         number = _text(check["number"])
         body += f'<p><a href="#check-{number}">Проверка № {number}</a>'
@@ -160,7 +164,11 @@ def _observation(row: dict) -> str:
 def _check(row: dict, target: dict) -> str:
     body = (f'<p><b>{_text(row["source"])}</b> · Свидетельство: {_link(row["target"])}</p>'
             f'<p>{_text(row["reason"])}</p>')
-    if row["verdict"] == "checked":
+    if row.get("pending"):
+        body += "<p>Предпросмотр: в журнал не записано.</p>"
+    if row.get("unbound"):
+        body += "<p>Копия основания без изменившегося реквизита.</p>"
+    elif row["verdict"] in ("checked", "changed"):
         if differences := _differences(row, target):
             body += f'<p class="attention">Отличия от записи: {", ".join(differences)}</p>'
         else:
@@ -223,6 +231,8 @@ def render_report(packet: dict) -> str:
         by_claim[row["claim"]].append(row["id"])
 
     summary = f'<p><b>Результат</b><br>{_text(task["result"]) or "Пока нет результата."}</p>'
+    if packet.get("watch"):
+        summary += '<p class="attention">Учтены локальные сигналы. Предпросмотр не изменил журнал.</p>'
     if task["next_step"]:
         summary += f'<p><b>Следующий шаг</b><br>{_text(task["next_step"])}</p>'
     if task["conclusions"]:

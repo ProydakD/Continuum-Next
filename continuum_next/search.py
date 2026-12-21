@@ -1,0 +1,173 @@
+"""Локальный лексический поиск. Словарь влияет только на выдачу, не на состояние."""
+from __future__ import annotations
+
+import re
+from collections import defaultdict
+from functools import lru_cache
+from pathlib import Path
+
+from .ledger import ID, require_text
+
+_WORD = re.compile(r"[^\W_]+", re.UNICODE)
+# Начинать только с границы. Иначе поиск кода в одном длинном слове квадратичен.
+_CODE = re.compile(r"(?<![^\W_])[^\W_]+(?:[.:_-]+[^\W_]+)+", re.UNICODE)
+_STOP = frozenset("и на по для как что это при или где почему проверь the a for of is and or to in".split())
+_RUSSIAN = re.compile("[а-яё]+")
+# Не словарная лемматизация. Окончания снимаются с конца, начиная с длинных.
+_ENDINGS = sorted("""
+    иями иях иям ием ией ия ию ии ие ий
+    ами ями ах ях ам ям ом ем ов ев ей ью ой ую юю ых их ыми ими ым им ого его ому ему ая яя ое ее ые ие ый
+    иться аться яться ился алась ились ется ются ятся ить ать ять али яли или ала яла ила ела ил ит ят ют
+    а я у ю о е ё и ы ь й
+""".split(), key=len, reverse=True)
+
+_CONCEPTS = (
+    "вход авторизация аутентификация логин login signin authentication auth",
+    "выход logout signout", "ошибка ошибки ошибок сбой отказ error failure fail fault",
+    "пароль password", "права разрешение доступ permissions permission access",
+    "регистрация signup registration", "пользователь user account аккаунт",
+    "сессия session сеанс", "проверка тест испытание тестирование test tests check validation",
+    "сборка build компиляция compilation", "развертывание деплой релиз deployment deploy release",
+    "откат rollback revert", "очередь queue", "кэш кеш cache", "запрос request",
+    "ответ response", "сеть network", "подключение соединение connection connect",
+    "зависимость dependency dependencies", "версия редакция version revision ревизия",
+    "контракт contract спецификация specification", "таблица table", "журнал логи log logs",
+    "база бд database db", "память memory", "поиск search retrieval", "оплата платёж payment",
+    "экспорт выгрузка export", "импорт загрузка import", "ограничение лимит limit restriction",
+    "производительность быстродействие performance", "источник source",
+)
+
+
+@lru_cache(maxsize=4096)
+def _root(word: str) -> str:
+    if not _RUSSIAN.fullmatch(word):
+        return "word:" + word
+    stem = word.replace("ё", "е")
+    for ending in _ENDINGS:
+        if stem.endswith(ending) and len(stem) - len(ending) >= 3:
+            stem = stem[:-len(ending)]
+            break
+    return "root:" + stem
+
+
+def _keys(*parts: str) -> set[str]:
+    text = " ".join(parts).casefold()
+    words = set(_WORD.findall(text)) - _STOP
+    return ({"word:" + w for w in words} | {_root(w) for w in words}
+            | {"code:" + code for code in _CODE.findall(text)})
+
+
+def _identifiers(*parts: str) -> set[str]:
+    return ({"id:" + s for s in parts if s}
+            | {"fold:" + s.casefold() for s in parts if s != s.casefold()})
+
+
+def attempt_keys(row: dict) -> set[str]:
+    source = row.get("source", "")
+    return _keys(row["id"], row["text"], row.get("result", ""), row.get("retry_when", ""), source) | (
+        _identifiers(row["id"], source))
+
+
+def document(packet: dict) -> tuple[set[str], set[str], dict[str, set[str]]]:
+    """Один набор полей и для инвертированного индекса, и для повторного чтения."""
+    task = packet["task"]
+    title = _keys(task["title"], task["objective"])
+    keys = title | _keys(task["result"], task["next_step"]) | _identifiers(task["id"])
+    for meta in (task.get("rule", {}), task.get("origin", {})):
+        values = [meta[k] for k in ("key", "source", "id", "wing", "room") if isinstance(meta.get(k), str)]
+        keys.update(_keys(*values, meta.get("scope", ""), meta.get("reason", "")), _identifiers(*values))
+    claims = defaultdict(set)
+    for row in packet["claims"]:
+        claims[row["id"]].update(_keys(row["id"], row["text"], row.get("scope", ""), row.get("test", "")),
+                                 _identifiers(row["id"]))
+    for row in packet["evidence"]:
+        claims[row["claim"]].update(_keys(row["id"], row["source"], row["text"]),
+                                    _identifiers(row["id"], row["source"]))
+    for row in packet["attempts"] + packet["experiments"]:
+        terms = attempt_keys(row)
+        for key in row["hypotheses"]:
+            claims[key].update(terms)
+    for terms in claims.values():
+        keys.update(terms)
+    return keys, title, claims
+
+
+def _concepts(semantic: bool | list[list[str]]):
+    if semantic is False:
+        return
+    if semantic is not True:
+        if not isinstance(semantic, list) or not 1 <= len(semantic) <= 64:
+            raise ValueError("semantic must be a boolean or 1..64 groups of aliases")
+        for group in semantic:
+            if not isinstance(group, list) or not 2 <= len(group) <= 16:
+                raise ValueError("each concept needs 2..16 aliases")
+            names = [require_text(name, "alias", 64) for name in group]
+            for name in names:
+                if not (_WORD.fullmatch(name) or _CODE.fullmatch(name)):
+                    raise ValueError("a concept alias must be a word or code")
+            if len({s.casefold() for s in names}) != len(names):
+                raise ValueError("duplicate concept alias")
+            yield names
+    for group in _CONCEPTS:
+        yield group.split()
+
+
+def _alias(word: str) -> str:
+    word = word.strip().casefold()
+    return "code:" + word if _CODE.fullmatch(word) else _root(word)
+
+
+class Query:
+    """Несколько форм одного слова и его синонимы дают максимум один голос."""
+
+    def __init__(self, query: str | None, focus: dict | None, semantic: bool | list[list[str]], *,
+                 encoder_dir: str | Path | None = None, full_scan: bool = False):
+        text = query if query else (focus["title"] + " " + focus["objective"] if focus else "")
+        self.terms: dict[str, tuple[str, int]] = {}
+        for key in sorted(_keys(text)):
+            if key.startswith("word:"):
+                root = _root(key[5:])
+                self.terms[key] = (root, 4)
+                if root.startswith("root:"):
+                    # Один корень может сам оканчиваться как склоняемое слово: режим ↔ режима.
+                    self.terms.setdefault("word:" + root[5:], (root, 3))
+                    self.terms.setdefault("root:" + key[5:], (root, 3))
+            elif key.startswith("code:"):
+                self.terms[key] = (key, 6)
+            else:
+                self.terms[key] = (key, 3)
+        if query and (self.terms or _WORD.fullmatch(query) or ID.fullmatch(query)):
+            self.terms["fold:" + query.casefold()] = ("id", 1)
+            self.terms["id:" + query.casefold()] = ("id", 1)
+            self.terms["id:" + query] = ("id", 2)
+        originals = set(self.terms)
+        for group in _concepts(semantic):
+            aliases = [_alias(x) for x in group]
+            key = next((alias for alias in aliases if alias in originals), None)
+            if key:
+                for alias in aliases:
+                    self.terms.setdefault(alias, (key, 2))
+        if not focus and not self.terms:
+            raise ValueError("context needs search terms or a task_id")
+        self.vectors = None
+        if encoder_dir is not None and semantic is not False:
+            from .embeddings import Similarities
+
+            self.vectors = Similarities(encoder_dir, text, full_scan)
+
+    def score(self, keys: set[str]) -> tuple[int, int, int]:
+        scores = {}
+        for term in self.terms.keys() & keys:
+            slot, weight = self.terms[term]
+            scores[slot] = max(weight, scores.get(slot, 0))
+        return scores.get("id", 0), len(scores), sum(scores.values())
+
+    def rank(self, relation: str, same_version: bool, hits: set[str], title: set[str],
+             seq: int, similarity: float | None) -> tuple:
+        priority = {"focus": 3, "linked": 2, "search": 1}[relation]
+        lexical = self.score(hits)
+        if self.vectors is not None:
+            exact, coverage, strength = lexical
+            relevance = 3 * coverage + strength + 12 * (similarity or 0)
+            return priority, exact, same_version, relevance, self.score(title), seq
+        return priority, same_version, lexical, self.score(title), seq

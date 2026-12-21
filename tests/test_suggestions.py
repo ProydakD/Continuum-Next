@@ -1,0 +1,441 @@
+import tempfile
+import unittest
+from hashlib import sha256
+from pathlib import Path
+
+from continuum_next import ConflictError, Store
+from continuum_next.ledger import canonical
+from continuum_next.suggestions import save_suggestions, suggest
+
+
+def signal(**values):
+    return {"source": "ci:export", "conditions": "linux", "project_version": "v1", **values}
+
+
+class Suggestions(unittest.TestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.store = Store(Path(work.name) / "journal.db", actor="author")
+        self.key = self.store.create_task("Экспорт", "Проверить строки", "Запуск", version="v1")["id"]
+        self.store.claim_task(self.key, expected_revision=1)
+        self.rev = 2
+
+    def publish(self, *entries, release=False):
+        saved = self.store.checkpoint_task(self.key, "проверить", "результат", expected_revision=self.rev,
+                                           release=release, entries=list(entries))
+        self.rev = saved["revision"]
+
+    def preview(self, signals):
+        return suggest(self.store, self.key, signals)
+
+    def save(self, signals, **options):
+        result = save_suggestions(self.store, self.key, signals, expected_revision=self.rev, result="OK",
+                                  next_step="Сверить", release=False, **options)
+        if result["recorded"]:
+            self.rev = result["task"]["revision"]
+        return result
+
+    def receipt(self, rows, *, verify=True):
+        raw = canonical(rows).encode()
+        digest = sha256(raw).hexdigest()
+        self.publish(
+            {"kind": "claim", "id": "report", "text": "Отчёт собран"},
+            {"kind": "evidence", "id": "run", "source": "ci:export", "claim": "report", "stance": "supports",
+             "text": "Получены результаты", "sha256": digest, "conditions": "linux"},
+            {"kind": "claim", "id": "rows", "test": "test_rows", "text": "Счётчик верен"},
+            {"kind": "claim", "id": "schema", "test": "test_schema", "text": 'test_schema == "XML"'},
+            {"kind": "claim", "id": "bench", "test": "test_bench", "text": "Стенд готов"},
+            release=verify,
+        )
+        if verify:
+            self.store = Store(self.store.path, actor="reviewer")
+            self.store.claim_task(self.key, expected_revision=self.rev)
+            self.store.verify_source(self.key, "run", expected_revision=self.rev + 1, sha256=digest,
+                                     conditions="linux", reason="Сверены байты отчёта")
+            self.rev += 2
+        return raw
+
+    def test_handoff_infers_links_and_never_promotes_hypotheses(self):
+        signals = [
+            signal(check="test_count", output="internal trace\nRan 3 tests in 0.310s\n\nOK\n"),
+            signal(check="test_count", output="=== 3 passed in 1.99s ==="),
+            signal(hypothesis="Клиент принимает контракт", depends_on=["test_count"]),
+            signal(hypothesis="Возможно, виноват фильтр"),
+            signal(check="latency", actual=154, expected=150, op="<="),
+            signal(check="latency", blocked="Стенд недоступен", seconds=3, cost=0, retry_when="Завтра"),
+            signal(check="test_count", output="Running..\n50%"),
+            signal(hypothesis="Неизвестная предпосылка", depends_on=["typo"]),
+            signal(check="test_count", project_version="v0", output="2 passed in 1s"),
+            {"check": "no-source", "actual": 2, "expected": 4},
+        ]
+        before = self.store.audit()
+        preview = self.preview(signals)
+        self.assertEqual(preview, self.save(signals))
+        self.assertEqual(self.store.audit(), before)
+        self.assertFalse(preview["recorded"])
+        self.assertNotIn("internal trace", canonical(preview))
+        self.assertEqual([x["type"] for x in preview["candidates"]],
+                         ["test", "dependency", "hypothesis", "counterexample", "attempt"])
+        self.assertEqual([x["reason"] for x in preview["skipped"]], [
+            "duplicate", "no_final_summary", "unknown_dependency", "project_version_mismatch",
+            "missing_source_or_conditions",
+        ])
+        self.assertFalse(any(c["auto_eligible"] for c in preview["candidates"]))
+        self.assertTrue(self.save(signals, accept=preview["digest"])["recorded"])
+        packet = self.store.handoff(self.key)
+        count, client, guess, latency = packet["claims"]
+        self.assertEqual([c["state"] for c in packet["claims"]], ["supported", "proposed", "proposed", "contested"])
+        self.assertEqual(client["requires"], [count["id"]])
+        self.assertEqual(packet["attempts"][0]["hypotheses"], [latency["id"]])
+        card = self.store.context(task_id=self.key, version="v1", conditions="linux")["matches"][0]
+        self.assertEqual(card["attempts"][0]["guidance"], "avoid_repeat")
+        self.assertEqual(card["attempts"][0]["excludes"], [])
+        self.assertEqual(self.preview(signals)["candidates"], [])
+        with self.assertRaises(ConflictError):
+            self.store.finish_task(self.key, "ok", expected_revision=self.rev, conclusions=[guess["id"]])
+
+    def test_real_test_summaries_do_not_turn_skips_or_infra_errors_into_counterexamples(self):
+        self.publish({"kind": "claim", "id": "rows", "test": "test_rows", "text": "Счётчик верен"})
+        signals = [
+            signal(check="test_rows", output="Ran 2 tests in 0.420s\n\nFAILED (failures=1)"),
+            signal(check="test_rows", output="1 failed, 1 passed in 3s"),
+            signal(check="test_rows", output="1 passed, 1 error in 1.20s", seconds=2, cost=0),
+            signal(check="test_rows", output="Ran 2 tests in 1s\nOK (skipped=1)", seconds=1, cost=1),
+            signal(check="test_rows", output="Ran 0 tests in 0.000s\nOK"),
+            signal(check="test_rows", output="2 passed in 0.43s\n1 failed in 0.8s"),
+            signal(check="test_rows", output="1 skipped in 0.1s"),
+            signal(check="test_rows", output="OK"),
+        ]
+        preview = self.preview(signals)
+        self.assertEqual([c["type"] for c in preview["candidates"]], ["counterexample", "attempt", "attempt"])
+        self.assertEqual([c["signal"] for c in preview["skipped"]], [1, 4, 5, 6, 7])
+        self.assertTrue(all(c["entries"][0]["status"] == "failed" for c in preview["candidates"][1:]))
+        self.assertEqual(preview["candidates"][0]["entries"][0]["stance"], "contradicts")
+
+    def test_pytest_subtests_do_not_replace_or_inflate_the_suite_total(self):
+        preview = self.preview([
+            signal(check="test_rows", output="45 passed, 4 subtests passed in 26.54s"),
+            signal(check="test_missing", output="4 subtests passed in 0.1s"),
+            signal(check="test_failure", output="1 failed, 1 subtest passed in 0.2s"),
+            signal(check="test_errors", output="4 passed, 1 error, 2 subtests passed in 0.1s"),
+            signal(check="test_incomplete", output="4 passed, 1 subtest failed in 0.2s")])
+        self.assertEqual([x["type"] for x in preview["candidates"]], ["test", "counterexample"])
+        self.assertEqual(preview["candidates"][0]["entries"][-1]["text"], "test_rows: 45 passed, 4 subtests passed")
+        self.assertEqual([c["signal"] for c in preview["skipped"]], [1, 3, 4])
+
+    def test_no_guessing_from_similar_names_changed_thresholds_or_withdrawn_nodes(self):
+        self.publish(
+            {"kind": "claim", "id": "cache", "text": "активен", "test": "shared"},
+            {"kind": "claim", "id": "clock", "text": "точны", "test": "shared"},
+            {"kind": "claim", "id": "old", "text": "отозван"},
+            {"kind": "withdraw", "target": "old", "reason": "другая версия"},
+        )
+        results = self.preview([
+            signal(check="shared", output="2 passed"),
+            signal(check="old", output="2 passed"),
+            signal(check="cache", output="2 passed"),
+            signal(check="cache2", actual=5, expected=5),
+            signal(check="cache2", actual=6, expected=6),
+            signal(check="cache2", conditions="stage", actual=5, expected=5),
+        ])
+        self.assertEqual([x["reason"] for x in results["skipped"]],
+                         ["ambiguous_target", "withdrawn_target", "different_check",
+                          "changed_criterion", "changed_criterion"])
+        self.assertEqual(len(results["candidates"]), 1)
+        self.assertNotIn("cache", results["candidates"][0]["claims"])
+        self.assertIn("переименовали", results["candidates"][0]["warning"])
+        self.assertIn("несколько выводов", results["skipped"][0]["warning"].lower())
+
+    def test_first_blocked_run_creates_only_a_proposal_with_attempt(self):
+        signals = [signal(check="client_test", seconds=1, cost=0, output=(
+            "# tests 2\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 1\n# todo 0\n# duration_ms 110.2"
+        ))]
+        preview = self.preview(signals)
+        self.assertEqual(preview["candidates"][0]["type"], "attempt")
+        self.save(signals, accept=preview["digest"])
+        packet = self.store.handoff(self.key)
+        self.assertEqual(packet["claims"][0]["state"], "proposed")
+        self.assertEqual(packet["evidence"], [])
+        self.assertEqual(packet["attempts"][0]["hypotheses"], [packet["claims"][0]["id"]])
+
+    def test_no_auto_without_independent_check_and_selected_types(self):
+        signals = [signal(check="test_rows", output="1 passed")]
+        self.receipt(signals, verify=False)
+        self.store.verify_source(self.key, "run", expected_revision=self.rev,
+                                 sha256=sha256(canonical(signals).encode()).hexdigest(),
+                                 conditions="linux", reason="Сверка того же автора")
+        self.rev += 1
+        before = self.store.audit()
+        self.assertFalse(self.save(signals, auto_types=["test"])["recorded"])
+        self.assertEqual(self.store.audit(), before)
+
+    def test_verified_auto_selection_exact_bytes_and_withdrawal(self):
+        signals = [
+            signal(check="test_rows", output="1 passed"),
+            signal(check="test_schema", actual="CSV", expected="XML"),
+            signal(check="test_third", output="2 passed"),
+            signal(conditions="other", check="test_bench", output="3 passed"),
+            signal(hypothesis="Версия не доказана", depends_on=["rows"]),
+        ]
+        raw = self.receipt(signals)
+        self.assertEqual([c["auto_eligible"] for c in self.preview(raw)["candidates"]],
+                         [True, True, False, False, False])
+        self.assertFalse(self.save(raw + b" ", auto_types=["test"])["recorded"])
+        saved = self.save(raw, auto_types=["test"])
+        self.assertTrue(saved["recorded"])
+        self.assertEqual(len(saved["published"]), 1)
+        evidence = self.store.handoff(self.key)["evidence"][-1]
+        self.assertEqual(evidence["claim"], "rows")
+        self.assertEqual(evidence["sha256"], sha256(raw).hexdigest())
+        self.assertEqual(saved["published"], [evidence["id"]])
+        supported_at = self.rev
+        self.publish({"kind": "withdraw", "target": evidence["id"], "reason": "Смешаны входы"})
+        self.assertFalse(self.save(raw, auto_types=["test"])["recorded"])
+        self.assertEqual(self.store.handoff(self.key)["claims"][1]["state"], "proposed")
+        self.assertEqual(self.store.handoff(self.key, revision=supported_at)["claims"][1]["state"], "supported")
+
+    def test_mixed_results_cannot_silently_admit_just_the_positive_result(self):
+        raw = self.receipt([signal(check="test_rows", output="1 passed"),
+                            signal(check="test_rows", output="1 failed")])
+        preview = self.save(raw, auto_types=["test"])
+        self.assertFalse(preview["recorded"])
+        self.assertTrue(all(c["auto_blocked"] == "mixed_outcomes" for c in preview["candidates"]))
+        self.assertTrue(all(c["impact"]["if_all_accepted"] == "contested" for c in preview["candidates"]))
+        self.save(raw, accept=preview["digest"])
+        self.assertEqual(self.store.handoff(self.key)["claims"][1]["state"], "contested")
+
+    def test_withdrawn_duplicate_does_not_turn_mixed_report_into_a_pass(self):
+        raw = self.receipt([signal(check="test_rows", output="1 passed"),
+                            signal(check="test_rows", output="1 failed")])
+        negative = self.preview(raw)["candidates"][1]["entries"][0]
+        self.publish(negative)
+        self.publish({"kind": "withdraw", "target": negative["id"], "reason": "Противоречивый отчёт"})
+        before = self.store.audit()
+        retry = self.save(raw, auto_types=["test"])
+        self.assertEqual(retry["skipped"], [{"signal": 1, "reason": "duplicate"}])
+        self.assertEqual(retry["candidates"][0]["auto_blocked"], "mixed_outcomes")
+        self.assertFalse(retry["recorded"])
+        self.assertEqual(self.store.audit(), before)
+        self.assertEqual(self.store.handoff(self.key)["claims"][1]["state"], "proposed")
+
+    def test_filtered_lines_do_not_authorize_remainder_of_sensitive_report(self):
+        raw = self.receipt([signal(check="test_rows", output="1 passed"),
+                            signal(check="test_rows", output="secret=" + "demo" * 8 + "\n1 failed")])
+        result = self.save(raw, auto_types=["test"])
+        self.assertFalse(result["recorded"])
+        self.assertEqual(result["candidates"][0]["auto_blocked"], "sensitive_report")
+        self.assertNotIn("demo", canonical(result))
+
+    def test_auto_does_not_change_threshold_or_rebind_with_an_unrelated_id(self):
+        raw = self.receipt([signal(check="test_schema", actual="CSV", expected="CSV"),
+                            signal(check="test_rows", claim="schema", output="1 passed"),
+                            signal(check="new_rows", claim="rows", output="1 passed")])
+        result = self.save(raw, auto_types=["test", "observation"])
+        self.assertFalse(result["recorded"])
+        self.assertEqual([c["auto_blocked"] for c in result["candidates"]], ["review_threshold", "manual_binding"])
+        self.assertEqual([(x["signal"], x["reason"]) for x in result["skipped"]], [(1, "different_check")])
+        self.assertIn("имя проверки", result["skipped"][0]["warning"])
+
+    def test_dependencies_inferred_only_from_one_active_basis_per_input(self):
+        self.publish({"kind": "claim", "id": "rows", "text": "Верно"},
+                     {"kind": "claim", "id": "other", "text": "Ещё один вывод"},
+                     {"kind": "evidence", "id": "a", "claim": "rows", "text": "Первый", "stance": "supports",
+                      "source": "bench", "conditions": "linux"},
+                     {"kind": "evidence", "id": "b", "claim": "other", "text": "Второй", "stance": "supports",
+                      "source": "bench", "conditions": "linux"})
+        signals = [signal(hypothesis="Клиент", inputs=["bench"]),
+                   signal(hypothesis="Клиент", inputs=["bench"], conditions="mac")]
+        self.assertEqual([s["reason"] for s in self.preview(signals)["skipped"]],
+                         ["ambiguous_input", "unknown_input"])
+        self.publish({"kind": "withdraw", "target": "b", "reason": "Другая проверка"})
+        draft = self.preview(signals)["candidates"][0]
+        self.assertEqual(draft["entries"][0]["requires"], ["rows"])
+        self.assertFalse(draft["auto_eligible"])
+
+    def test_inferred_links_see_the_whole_report_regardless_of_line_order(self):
+        self.publish({"kind": "claim", "id": "rows", "text": "Счётчик", "test": "test_rows"},
+                     {"kind": "claim", "id": "format", "text": "Формат", "test": "test_format"})
+        first = signal(check="test_rows", output="1 passed")
+        second = signal(check="test_format", output="1 passed")
+        dependent = signal(source="report", hypothesis="Клиент", inputs=["ci:export"])
+        for signals in ([first, dependent, second], [second, dependent, first], [first, second, dependent],
+                        [dependent, first, second], [first, dependent, {**second, "output": "1 failed"}]):
+            preview = self.preview(signals)
+            self.assertEqual(preview["skipped"][0]["reason"], "ambiguous_input")
+            self.assertEqual(len(preview["candidates"]), 2)
+        forward = self.preview([dependent, first])
+        self.assertEqual([item["signal"] for item in forward["candidates"]], [1, 0])
+        self.assertEqual(forward["candidates"][1]["entries"][0]["requires"], ["rows"])
+
+    def test_watch_blocks_verified_report_whose_bytes_were_changed(self):
+        raw = self.receipt([signal(check="test_rows", output="1 passed")])
+        folder = self.store.path.parent
+        path, manifest = folder / "report.json", folder / "watch.json"
+        manifest.write_text(canonical({"workspace": "lab", "sources": [
+            {"kind": "file", "source": "ci:export", "path": path.name, "conditions": "linux"}]}), encoding="utf-8")
+        path.write_bytes(raw)
+        self.store = Store(self.store.path, actor="reviewer", watch=manifest)
+        self.assertTrue(self.preview(raw)["candidates"][0]["auto_eligible"])
+        path.write_bytes(raw + b" ")
+        self.assertEqual(self.preview(raw)["skipped"], [{"signal": 0, "reason": "stale_source"}])
+        self.assertFalse(self.save(raw, auto_types=["test"])["recorded"])
+        self.assertEqual(self.store.audit()["events"], self.rev)
+
+    def test_watch_job_does_not_confirm_a_manual_claim_for_another_platform(self):
+        self.publish({"kind": "claim", "id": "linux", "text": "Linux QA check must pass",
+                      "test": "verify", "scope": "linux"})
+        folder = self.store.path.parent
+        path, manifest = folder / "job.json", folder / "watch.json"
+        commit = "b" * 40
+        manifest.write_text(canonical({"workspace": "lab", "sources": [
+            {"kind": "test", "source": "ci:verify", "path": path.name, "conditions": "windows",
+             "commit": commit, "job": "verify"}]}), encoding="utf-8")
+        path.write_text(canonical({"job": "verify", "kind": "test", "status": "passed", "commit": commit,
+                                   "environment": "windows"}), encoding="utf-8")
+        self.store = Store(self.store.path, actor="author", watch=manifest)
+        preview = self.preview(None)
+        candidate, = preview["candidates"]
+        self.assertNotEqual(candidate["claims"], ["linux"])
+        self.assertFalse(candidate["auto_eligible"])
+        self.assertEqual(candidate["entries"][0]["scope"], "windows")
+        self.save(None, accept=preview["digest"])
+        self.assertEqual([c["state"] for c in self.store.handoff(self.key)["claims"]], ["proposed", "supported"])
+        with self.assertRaises(ConflictError):
+            self.store.finish_task(self.key, "Linux проверен", expected_revision=self.rev, conclusions=["linux"])
+
+    def test_exact_scopes_disambiguate_checks_but_manual_binding_stays_manual(self):
+        self.publish(*({"kind": "claim", "id": env, "scope": env, "text": env, "test": "verify"}
+                       for env in ("linux", "windows")))
+        signals = [signal(check="verify", output="1 passed"),
+                   signal(check="verify", conditions="windows", output="1 failed"),
+                   signal(check="verify", conditions="mac", output="1 passed", claim="linux")]
+        candidates = self.preview(signals)["candidates"]
+        self.assertEqual([c["claims"] for c in candidates], [["linux"], ["windows"], ["linux"]])
+        self.assertFalse(candidates[-1]["auto_eligible"])
+        self.assertEqual(candidates[-1]["auto_blocked"], "manual_binding")
+        self.assertIn("условия", candidates[-1]["warning"].lower())
+
+    def test_scope_filter_preserves_ambiguity_with_shared_checks_and_withdrawals(self):
+        self.publish({"kind": "claim", "id": "common", "test": "verify", "text": "Общий вывод"},
+                     {"kind": "claim", "id": "linux", "test": "verify", "scope": "linux", "text": "Linux"},
+                     {"kind": "claim", "id": "old", "test": "previous", "scope": "linux", "text": "Прежний"},
+                     {"kind": "withdraw", "target": "old", "reason": "Устаревший контракт"})
+        preview = self.preview([signal(check="verify", output="1 passed"),
+                                signal(check="verify", conditions="windows", output="1 passed"),
+                                signal(check="previous", output="1 passed")])
+        self.assertEqual([x["reason"] for x in preview["skipped"]], ["ambiguous_target", "withdrawn_target"])
+        self.assertEqual([c["claims"] for c in preview["candidates"]], [["common"]])
+
+    def test_watch_requires_same_job_and_comparable_commit_even_with_verified_archive(self):
+        raw = self.receipt([signal(check="test_rows", output="1 passed")])
+        folder = self.store.path.parent
+        path, manifest = folder / "job.json", folder / "watch.json"
+        commit = "b" * 40
+
+        def watch(job, status):
+            manifest.write_text(canonical({"workspace": "lab", "sources": [
+                {"kind": "test", "source": "ci:export", "path": path.name, "conditions": "linux",
+                 "commit": commit, "job": job}]}), encoding="utf-8")
+            path.write_text(canonical({"job": job, "kind": "test", "status": status, "commit": commit,
+                                       "environment": "linux"}), encoding="utf-8")
+            self.store = Store(self.store.path, actor="reviewer", watch=manifest)
+
+        def blocked(rows, reason):
+            preview = self.save(rows, auto_types=["test"])
+            self.assertFalse(preview["recorded"])
+            self.assertEqual(preview["candidates"], [])
+            self.assertEqual(preview["skipped"][0]["reason"], reason)
+
+        before = self.store.audit()
+        watch("test_schema", "passed")
+        blocked(raw, "watch_job_mismatch")
+        watch("test_rows", "passed")
+        blocked(raw, "watch_identity_missing")
+        blocked([signal(check="test_rows", output="1 passed", version="a" * 40)], "stale_source")
+        watch("test_rows", "failed")
+        blocked([signal(check="test_rows", output="1 passed", version=commit)], "watch_result_mismatch")
+        self.assertEqual(self.store.audit(), before)
+
+    def test_watched_reversion_allows_new_reading_but_never_revives_old_evidence(self):
+        folder = self.store.path.parent
+        path, manifest = folder / "contract", folder / "watch.json"
+        manifest.write_text(canonical({"workspace": "lab", "sources": [
+            {"kind": "file", "source": "ci:export", "path": path.name, "conditions": "linux"}]}), encoding="utf-8")
+        self.store = Store(self.store.path, actor="author", watch=manifest)
+        path.write_bytes(b"A")
+        a = sha256(b"A").hexdigest()
+        self.publish({"kind": "claim", "id": "rows", "test": "test_rows", "text": "Счётчик верен"},
+                     {"kind": "evidence", "id": "original", "claim": "rows", "source": "ci:export",
+                      "conditions": "linux", "sha256": a, "stance": "supports", "text": "Исходный замер"})
+        for value in (b"B", b"A"):
+            path.write_bytes(value)
+            changed = self.store.scan()
+            self.assertEqual(changed["affected_tasks"], 1)
+            self.store.scan(confirm=changed["digest"])
+            self.rev += 1
+            signals = [signal(check="test_rows", output="2 passed", sha256=sha256(value).hexdigest())]
+            preview = self.preview(signals)
+            self.assertEqual([x["type"] for x in preview["candidates"]], ["test"])
+            self.assertTrue(self.save(signals, accept=preview["digest"])["recorded"])
+        packet = self.store.handoff(self.key)
+        self.assertEqual([e["applicability"] for e in packet["evidence"]], ["stale", "stale", "reported"])
+        self.assertEqual(packet["claims"][0]["state"], "supported")
+        self.assertEqual(self.preview(signals)["skipped"], [{"signal": 0, "reason": "duplicate"}])
+
+    def test_workspace_review_blocks_stale_source_in_another_task(self):
+        self.publish({"kind": "claim", "id": "choice", "text": "тип поля"},
+                     {"kind": "evidence", "id": "spec", "source": "api:orders", "claim": "choice",
+                      "stance": "supports", "text": "версия", "version": "r1", "conditions": "linux"})
+        args = dict(source="api:orders", version="r2", conditions="linux", reason="Смена контракта")
+        preview = self.store.impact(**args)
+        self.store.impact(**args, confirm=preview["digest"])
+        key = self.store.create_task("Проверка", "Клиент", "Прочитать", version="v1")["id"]
+        draft = suggest(self.store, key, [
+            signal(source="api:orders", check="quantity", actual=1, expected=1, version=version)
+            for version in ("r1", "r2")])
+        self.assertEqual(draft["skipped"], [{"signal": 0, "reason": "stale_source"}])
+        self.assertEqual([x["signal"] for x in draft["candidates"]], [1])
+
+    def test_local_staleness_and_unchanged_report_confirmation(self):
+        raw = self.receipt([signal(check="test_rows", output="1 passed")])
+        digest = self.preview(raw)["digest"]
+        with self.assertRaises(ConflictError):
+            self.save(raw + b"\n", accept=digest)
+        with self.assertRaises(ConflictError):
+            save_suggestions(Store(self.store.path, actor="other"), self.key, raw, expected_revision=self.rev,
+                             result="ok", next_step="next", accept=digest)
+        self.store.verify_source(self.key, "run", expected_revision=self.rev,
+                                 sha256="f" * 64, conditions="linux", reason="Отчёт заменён")
+        self.rev += 1
+        self.assertEqual(self.preview(raw)["skipped"], [{"signal": 0, "reason": "stale_source"}])
+        with self.assertRaises(ConflictError):
+            self.save(raw, accept=digest)
+        with self.assertRaises(ConflictError):
+            save_suggestions(self.store, self.key, raw, expected_revision=self.rev - 1, result="ok", next_step="next")
+        with self.assertRaises(PermissionError):
+            suggest(Store(self.store.path, scope="other"), self.key, raw)
+
+    def test_strict_input_boundaries_and_no_command_execution(self):
+        marker = self.store.path.parent / "should-not-exist"
+        preview = self.preview([
+            signal(source=f"touch {marker.as_posix()}", check="safety", output="1 passed"),
+            signal(source=".env", check="test_secret", output="1 passed"),
+            signal(check="test_secret", output="test secret=" + "demo" * 8 + "\n2 passed"),
+        ])
+        self.assertFalse(marker.exists())
+        self.assertEqual([s["reason"] for s in preview["skipped"]], ["sensitive_input", "sensitive_input"])
+        self.assertNotIn("demo", canonical(preview))
+        for bad in ([], [0], [signal()] * 65, b" " * 65537, b'[{"a":1,"a":2}]',
+                    [signal(check="x", actual=True, expected=1)],
+                    [signal(check="x", actual=1, expected=2, op="??")],
+                    [signal(check="x", output="1 passed", verified=True)],
+                    [signal(check="x", output=3)], [signal(hypothesis="a", depends_on="b")],
+                    [signal(check=str(i), output="1 passed") for i in range(33)]):
+            with self.subTest(value=str(bad)[:70]), self.assertRaises(ValueError):
+                self.preview(bad)
+        with self.assertRaises(ValueError):
+            self.save([signal(hypothesis="x")], auto_types=["dependency"])
+        with self.assertRaises(ValueError):
+            self.save([signal(hypothesis="x")], auto_types=["test"], accept="dummy")
+        self.assertEqual(self.store.audit()["events"], self.rev)

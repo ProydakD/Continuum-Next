@@ -1,0 +1,98 @@
+{
+  "schema": "continuum.handoff-labels/1",
+  "version": "v1",
+  "entries": [
+    {"kind":"claim", "id":"rows", "text":"Счётчик строк верен", "test":"test_rows"},
+    {"kind":"claim", "id":"format", "text":"Экспорт в CSV", "test":"test_format"},
+    {"kind":"claim", "id":"latency", "text":"Задержка до 150 мс", "test":"latency_ms"},
+    {"kind":"claim", "id":"client", "text":"Клиент читает выгрузку", "test":"client_test"},
+    {"kind":"claim", "id":"old", "text":"Клиент старого поколения", "test":"legacy_test"},
+    {"kind":"evidence", "id":"spec", "claim":"format", "stance":"supports", "text":"Принят формат CSV", "source":"schema:v1", "conditions":"local", "version":"r1"},
+    {"kind":"evidence", "id":"before", "claim":"rows", "stance":"supports", "text":"Ранее считали 15 строк", "source":"report:count", "conditions":"local", "version":"r1"},
+    {"kind":"verification", "target":"before", "conditions":"local", "version":"r2", "reason":"Новый отчёт", "verdict":"checked"},
+    {"kind":"withdraw", "target":"old", "reason":"Сняли с поддержки"}
+  ],
+  "cases": [
+    {
+      "topic":"Передача проверки выгрузки",
+      "signals":[
+        {"source":"ci:1","conditions":"local","check":"test_rows","output":"collecting ..."},
+        {"source":"ci:1","conditions":"local","check":"test_rows","output":"Ran 4 tests in 0.500s\n\nOK"},
+        {"source":"ci:1","conditions":"local","check":"test_rows","output":"=== 4 passed in 1.01s ==="},
+        {"source":"ci:2","conditions":"local","check":"test_format","output":"1 failed, 2 passed in 3.02s"}
+      ],
+      "manual":[[1,"test",["rows"]],[3,"counterexample",["format"]]],
+      "duplicates":[2]
+    },
+    {
+      "topic":"Предельная задержка и другой стенд",
+      "signals":[
+        {"source":"meter:slot1","conditions":"lab","check":"latency_ms","actual":150,"expected":150,"op":"<="},
+        {"source":"meter:slot1","conditions":"lab","check":"latency_ms","actual":150,"expected":150,"op":"<="},
+        {"source":"meter:slot2","conditions":"staging","check":"latency_ms","actual":151,"expected":150,"op":"<="},
+        {"source":"report:prod","conditions":"staging","check":"test_format","actual":"CSV","expected":"CSV"}
+      ],
+      "manual":[[0,"observation",["latency"]],[2,"counterexample",["latency"]],[3,"observation",["format"]]],
+      "duplicates":[1]
+    },
+    {
+      "topic":"Зависимости и неподтверждённое предположение",
+      "signals":[
+        {"source":"analysis:1","conditions":"local","hypothesis":"Клиент читает только CSV","inputs":["schema:v1"]},
+        {"source":"analysis:2","conditions":"local","hypothesis":"Корректность отчёта зависит от счётчика и схемы","depends_on":["test_rows","format"]},
+        {"source":"analysis:3","conditions":"local","hypothesis":"Вероятно, проявляется кеширование"},
+        {"source":"analysis:4","conditions":"local","hypothesis":"Скопирован старый счётчик","inputs":["report:count"]},
+        {"source":"analysis:5","conditions":"stage","hypothesis":"Применим тот же контракт","inputs":["schema:v1"]}
+      ],
+      "manual":[[0,"dependency",["format"]],[1,"dependency",["format","rows"]],[2,"hypothesis",[]]]
+    },
+    {
+      "topic":"Сбой инфраструктуры не опровергает контракт",
+      "signals":[
+        {"source":"ci:5","conditions":"local","check":"test_rows","output":"1 passed, 1 error in 1.20s","seconds":2,"cost":0},
+        {"source":"ci:6","conditions":"local","check":"test_format","blocked":"Нет свободного стенда","seconds":8,"cost":1},
+        {"source":"ci:6","conditions":"local","check":"test_format","blocked":"Нет свободного стенда","seconds":8,"cost":1},
+        {"source":"ci:7","conditions":"local","check":"client_test","output":"Ran 1 test in 0.234s\n\nFAILED (failures=1)"}
+      ],
+      "manual":[[0,"attempt",["rows"]],[1,"attempt",["format"]],[3,"counterexample",["client"]]],
+      "duplicates":[2]
+    },
+    {
+      "topic":"Две версии контракта",
+      "signals":[
+        {"source":"report:count","conditions":"local","check":"test_rows","actual":15,"expected":15,"version":"r1"},
+        {"source":"report:count","conditions":"local","check":"test_rows","actual":16,"expected":15,"version":"r2"},
+        {"source":"ci:7","conditions":"local","check":"test_format","output":"1 passed","project_version":"v0"},
+        {"source":"ci:8","conditions":"local","check":"legacy_test","output":"1 passed","project_version":"v1"}
+      ],
+      "manual":[[1,"counterexample",["rows"]]]
+    },
+    {
+      "topic":"Node.js: один успех и один незавершённый запуск",
+      "signals":[
+        {"source":"run:js1","conditions":"node","check":"client_test","output":"# tests 3\n# suites 1\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 140.125"},
+        {"source":"run:js2","conditions":"node","check":"client_test","output":"ℹ tests 3\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 1\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 160.07","seconds":1,"cost":0},
+        {"source":"run:js3","conditions":"node","check":"client_test","output":"ℹ tests 4\nℹ suites 1\nℹ pass 3\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 126.61\n✖ failing tests:\nTest failed"}
+      ],
+      "manual":[[0,"test",["client"]],[1,"attempt",["client"]],[2,"counterexample",["client"]]]
+    },
+    {
+      "topic":"Мусор и неподписанные заметки",
+      "signals":[
+        {"source":"ci:89","conditions":"local","check":"test_rows","output":"OK"},
+        {"source":"ci:90","conditions":"local","check":"test_rows","output":"1 failed\n3 passed"},
+        {"source":"ci:91","conditions":"local","check":"test_rows","output":"Ran 0 tests in 0.008s\n\nOK"},
+        {"conditions":"local","check":"test_rows","output":"3 passed"}
+      ],
+      "manual":[]
+    },
+    {
+      "topic":"Смена имени проверки: владелец связывает export_row_count с rows",
+      "signals":[
+        {"source":"ci:count-v2","conditions":"local","check":"export_row_count","output":"3 passed"},
+        {"source":"analysis:6","conditions":"local","hypothesis":"Новый отчёт использует тот же счётчик","inputs":["ci:count-v2"]}
+      ],
+      "manual":[[0,"test",["rows"]],[1,"dependency",["rows"]]]
+    }
+  ]
+}

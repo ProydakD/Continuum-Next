@@ -1,0 +1,9 @@
+[
+  {"kind":"claim", "id":"report", "text":"Результаты запуска сохранены"},
+  {
+    "kind":"evidence", "id":"run", "claim":"report", "source":"ci:run-42", "conditions":"linux",
+    "text":"Получен исходный отчёт", "stance":"supports"
+  },
+  {"kind":"claim", "id":"rows", "text":"Проверка количества строк пройдена", "test":"test_rows"},
+  {"kind":"claim", "id":"format", "text":"test_format == \"XML\"", "test":"test_format"}
+]

@@ -121,7 +121,7 @@ def attempt_history(rows: list, plans: dict, version: str | None, conditions: st
         reasons = _differences(row, version, conditions)
         if "experiment" in row and row["experiment"] not in plans:
             reasons.append("experiment_withdrawn")
-        if row.get("source_state") in UNUSABLE or row.get("source_state") == "withdrawn":
+        if row.get("source_state") in UNUSABLE or row.get("source_state") == "withdrawn" or row.get("watch_issue"):
             if not reasons:
                 warnings.append({"reason": "review_attempt_source", "attempt": row["id"], "source": row["source"]})
             reasons.append("needs_revalidation")
@@ -202,7 +202,7 @@ def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int |
     states = {c["id"]: c["state"] for c in claims}
     if relevant - states.keys():
         raise ValueError("the handoff is missing referenced hypotheses")
-    review = [c["id"] for c in claims if c.get("applicability", c["state"]) in UNUSABLE]
+    review = [c["id"] for c in claims if c.get("applicability", c["state"]) in UNUSABLE or c.get("watch_blocked")]
     if review:
         warnings.append({"reason": "review_sources", "hypotheses": review})
     excluded = {h for h, state in states.items() if state == "withdrawn"}
@@ -234,4 +234,5 @@ def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int |
             "version": version, "conditions": conditions, "limits": limits, "hypothesis_states": states,
             "excluded_hypotheses": sorted(excluded), "remaining_hypotheses": sorted(remaining),
             "recommended": ranked[0]["id"] if ranked else None, "ranked": ranked, "skipped": skipped,
-            "attempts": attempts, "warnings": warnings}
+            "attempts": attempts, "warnings": warnings,
+            **({"watch": packet["watch"]} if "watch" in packet else {})}

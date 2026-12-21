@@ -17,6 +17,9 @@ class SourceChecks:
         self._current: dict[str, dict[str, dict]] = defaultdict(dict)
         self._changed: dict[str, set[str]] = defaultdict(set)
         self._wrong_conditions: dict[str, dict[str, dict]] = defaultdict(dict)
+        self._reviewed: dict[str, dict[str, dict]] = defaultdict(dict)
+        self._reviewed_fields: dict[tuple[str, str, str], dict] = {}
+        self._partial: dict[tuple[str, str, str, str], dict] = {}
         self._marks: dict[str, tuple[str, dict]] = {}
 
     def register(self, observation: dict) -> None:
@@ -30,8 +33,25 @@ class SourceChecks:
         """Первая несовместимая сверка для наблюдения или непривязанной ссылки."""
         source = row["source"]
         for field, check in self._current.get(source, {}).items():
+            latest = self._reviewed_fields.get((source, row.get("conditions", ""), field))
+            if latest and latest["number"] > check["number"] and row.get(field) == latest.get(field):
+                continue
             if self._mismatch(row, field, check):
                 return check
+        present = [k for k in IDENTITY if k in row]
+        if len(present) == 1:
+            key = present[0]
+            if partial := self._partial.get((source, row.get("conditions", ""), key, row[key])):
+                return partial
+        if not any(k in row for k in IDENTITY):
+            # После смены измеренной версии её безымянная копия и старая попытка
+            # без evidence_id не становятся ещё одним независимым основанием.
+            reviewed = self._reviewed.get(source, {})
+            if "conditions" in row:
+                if last := reviewed.get(row["conditions"]):
+                    return last
+            elif reviewed:
+                return next(iter(reviewed.values()))
         conditions = self._wrong_conditions.get(source, {})
         if "conditions" in row:
             return conditions.get(row["conditions"])
@@ -53,6 +73,31 @@ class SourceChecks:
             return {"applicability": "reported"} if self.history else {}
         status, check = self._marks[key]
         return {"applicability": status, "verification": check}
+
+    def mark_changed(self, check: dict, original: dict) -> None:
+        """Пересмотр конкретного основания, а не аттестация соседних записей."""
+        key = check["target"]
+        if self.state(key) == "invalidated":
+            raise ValueError("invalidated observation cannot become stale")
+        entry = {**check, "kind": "verification", "verdict": "changed", "number": len(self.history) + 1}
+        self.history.append(entry)
+        self._marks[key] = ("stale", entry)
+        if all(k in original for k in IDENTITY):
+            for name in IDENTITY:
+                self._partial[entry["source"], entry["conditions"], name, original[name]] = entry
+        if entry.get("inherited"):
+            # Публикация копии не является новым измерением текущей версии.
+            self._reviewed[entry["source"]].setdefault(entry["conditions"], entry)
+            return
+        self._reviewed[entry["source"]][entry["conditions"]] = entry
+        self.note_identity(entry)
+
+    def note_identity(self, item: dict) -> None:
+        """Последнее измерение для новых публикаций. Существующие отметки не меняем."""
+        entry = {"number": len(self.history) + 1, **item}
+        for name in (*IDENTITY, "missing"):
+            if name in entry or name == "missing":
+                self._reviewed_fields[entry["source"], entry["conditions"], name] = entry
 
     def apply(self, check: dict, evidence: dict) -> None:
         target = check["target"]

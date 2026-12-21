@@ -1,0 +1,182 @@
+"""Контракт кэша без установки ONNX. Реальная модель: tools/benchmark_search.py --encoder-dir."""
+import json
+import struct
+import sys
+import tempfile
+import unittest
+from hashlib import sha256
+from pathlib import Path
+from unittest.mock import patch
+
+from continuum_next import Store, embeddings
+from continuum_next.compact import compact_context, expand_context
+
+
+class FixtureEncoder:
+    def __init__(self, fingerprint):
+        self.fingerprint = fingerprint
+        self.calls = []
+
+    def encode(self, text):
+        self.calls.append(text)
+        if "doctor" in text or "clinic" in text:
+            axis = 0
+        elif "ocean" in text or "whale" in text:
+            axis = 1
+        else:
+            axis = 2
+        values = [0.0] * 384
+        values[axis] = 1.0
+        return struct.pack("<384f", *values)
+
+    @staticmethod
+    def similarity(q, x):
+        return float(x == q)
+
+
+class LocalEncoder(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.store = Store(self.root / "vectors.db", actor="tester", encoder_dir=self.root)
+        self.key = self.store.create_task("clinic", "urgent", "plan")["id"]
+        self.other = self.store.create_task("whale", "mammal", "plan")["id"]
+        self.outside = self.store.create_task("doctor", "in another project", "plan", workspace="foreign")["id"]
+        self.model = FixtureEncoder("first")
+
+    def test_explicit_opt_in_and_clear_errors_when_model_or_dependencies_are_missing(self):
+        self.assertNotIn("encoder", self.store.context("clinic"))
+        with self.assertRaisesRegex(ValueError, "model.onnx"):
+            self.store.context("doctor", semantic=True)
+        self.assertEqual(self.store.context("doctor")["matches"], [])
+        for name in ("model.onnx", "tokenizer.json"):
+            (self.root / name).write_bytes(b"fixture")
+        with patch.dict(sys.modules, {"numpy": None}), self.assertRaisesRegex(ValueError, "semantic extra"):
+            self.store.rebuild_index()
+        self.assertEqual(self.store.context("clinic")["matches"][0]["task_id"], self.key)
+
+    def test_no_stale_vector_after_change_rebuild_and_workspace_isolation(self):
+        with patch.object(embeddings, "load", return_value=self.model):
+            anchor = self.store.audit()
+            first = self.store.context("doctor", semantic=True)
+            self.assertEqual([c["task_id"] for c in first["matches"]], [self.key])
+            self.assertEqual(first["matches"][0]["similarity"], 1.0)
+            self.assertEqual(self.store.rebuild_index()["encoder"], {"fingerprint": "first", "vectors": 2})
+            self.assertEqual(self.store.audit(), anchor)
+            self.model.calls.clear()
+            self.assertEqual(self.store.context("doctor", semantic=True), first)
+            self.assertEqual(self.model.calls, ["doctor"])
+            self.assertEqual(self.store.context("doctor", semantic=True, full_scan=True), first)
+            self.assertEqual(len(self.model.calls), 4)
+            self.store.claim_task(self.other, expected_revision=1)
+            self.store.checkpoint_task(self.other, "inspect", "clinic", expected_revision=2)
+            self.model.calls.clear()
+            changed = self.store.context("doctor", semantic=True)
+            self.assertEqual(len(self.model.calls), 2)
+            self.assertEqual([c["task_id"] for c in changed["matches"]], [self.other, self.key])
+            self.assertEqual(changed, self.store.context("doctor", semantic=True, full_scan=True))
+            self.store.rebuild_index()
+            self.assertEqual(self.store.context("doctor", semantic=True), changed)
+
+    def test_ignore_wrong_fingerprint_corrupt_blob_and_atomic_rollback(self):
+        with patch.object(embeddings, "load", return_value=self.model):
+            self.store.rebuild_index()
+            reference = self.store.context("doctor", semantic=True)
+            with patch.object(self.model, "encode", side_effect=ValueError("inference failed")):
+                with self.assertRaisesRegex(ValueError, "inference failed"):
+                    self.store.rebuild_index()
+            self.model.calls.clear()
+            self.assertEqual(self.store.context("doctor", semantic=True), reference)
+            self.assertEqual(self.model.calls, ["doctor"])
+            with self.store._tx(write=True) as conn:
+                conn.execute("UPDATE search_vectors SET vector=zeroblob(1536) WHERE task_id=?", (self.key,))
+            self.model.calls.clear()
+            self.assertEqual(self.store.context("doctor", semantic=True), reference)
+            self.assertEqual(len(self.model.calls), 2)
+        new = FixtureEncoder("different")
+        with patch.object(embeddings, "load", return_value=new):
+            changed = self.store.context("doctor", semantic=True)
+            self.assertEqual(changed["encoder"]["fingerprint"], "different")
+            self.assertEqual(changed["matches"], reference["matches"])
+            self.assertEqual(len(new.calls), 3)
+
+    def test_excessive_uncached_work_requires_reindex_or_explicit_replay(self):
+        with patch.object(embeddings, "load", return_value=self.model), patch.object(embeddings, "_MAX_UNCACHED", 1):
+            with self.assertRaisesRegex(ValueError, "reindex"):
+                self.store.context("ocean", semantic=True)
+            replay = self.store.context("ocean", semantic=True, full_scan=True)
+            self.store.rebuild_index()
+            self.assertEqual(self.store.context("ocean", semantic=True), replay)
+            self.assertEqual(replay["matches"][0]["task_id"], self.other)
+            # Явная перестройка без модели удаляет кэш только выбранного пространства.
+            self.store.rebuild_index("foreign")
+            Store(self.store.path).rebuild_index()
+            with self.store._tx() as conn:
+                remaining = [row[0] for row in conn.execute("SELECT task_id FROM search_vectors")]
+                self.assertEqual(remaining, [self.outside])
+
+    def test_identifier_beats_highest_vector_similarity(self):
+        self.store.claim_task(self.other, expected_revision=1)
+        self.store.finish_task(self.other, "done", expected_revision=2, entries=[
+            {"kind": "claim", "id": "doctor", "text": "whale"},
+        ])
+        with patch.object(embeddings, "load", return_value=self.model):
+            self.store.rebuild_index()
+            got = self.store.context("doctor", semantic=True)
+            self.assertEqual([c["task_id"] for c in got["matches"]], [self.other, self.key])
+            self.assertEqual(got["matches"][0]["claims"][0]["state"], "proposed")
+            self.assertNotIn("similarity", got["matches"][0])
+            self.assertEqual(got["matches"][1]["similarity"], 1.0)
+
+    def test_cached_model_hit_honors_pending_file_check_without_modifying_journal(self):
+        source = self.root / "fees.txt"
+        source.write_bytes(b"70")
+        manifest = self.root / "watch.json"
+        manifest.write_text(json.dumps({"workspace": "lab", "sources": [
+            dict(kind="file", path=source.name, source="fees", conditions="local"),
+        ]}), encoding="utf-8")
+        store = Store(self.store.path, actor="tester", encoder_dir=self.root, watch=manifest)
+        store.claim_task(self.key, expected_revision=1)
+        store.finish_task(self.key, "done", expected_revision=2, entries=[
+            dict(kind="claim", id="policy", text="Current rate"),
+            dict(kind="evidence", id="proof", text="Price list", claim="policy", stance="supports",
+                 source="fees", conditions="local", sha256=sha256(source.read_bytes()).hexdigest()),
+        ])
+        with patch.object(embeddings, "load", return_value=self.model):
+            store.rebuild_index()
+            options = dict(query="doctor", semantic=True, conditions="local")
+            anchor = store.audit()
+            self.assertTrue(store.context(**options)["matches"][0]["claims"][0]["usable"])
+            source.write_bytes(b"80")
+            self.model.calls.clear()
+            pending = store.context(**options)
+            self.assertEqual(self.model.calls, ["doctor"])
+            self.assertTrue(pending["watch"]["pending"])
+            claim = pending["matches"][0]["claims"][0]
+            self.assertEqual(claim["state"], "stale")
+            self.assertFalse(claim["usable"])
+            self.assertEqual(pending, store.context(**options, full_scan=True))
+            self.assertEqual(pending, expand_context(compact_context(pending)))
+            self.assertEqual(anchor, store.audit())
+
+    def test_strong_similarity_cannot_approve_a_changed_or_retired_rule(self):
+        opts = dict(kind="constraint", scope="demo", source="memo", version="a", conditions="dev",
+                    reason="Order of service", expected_revision=0)
+        rule = self.store.publish_rule("priority", "clinic", **opts)
+        change = dict(source="memo", version="b", conditions="dev", reason="New schedule")
+        report = self.store.impact(**change)
+        self.store.impact(**change, confirm=report["digest"])
+        with patch.object(embeddings, "load", return_value=self.model):
+            self.store.rebuild_index()
+            result = self.store.context("doctor", semantic=True)
+            card = next(row for row in result["matches"] if row["task_id"] == rule["id"])
+            self.assertEqual(card["similarity"], 1.0)
+            self.assertEqual(card["rule"]["state"], "stale")
+            self.assertFalse(card["rule"]["usable"])
+            self.assertEqual(result, self.store.context("doctor", semantic=True, full_scan=True))
+            self.store.retire_rule("priority", "No longer in force", expected_revision=2)
+            self.assertEqual(self.store.rebuild_index()["encoder"]["vectors"], 2)
+            active = self.store.context("doctor", semantic=True)
+            self.assertEqual([row["task_id"] for row in active["matches"]], [self.key])
+            self.assertEqual(active, self.store.context("doctor", semantic=True, full_scan=True))

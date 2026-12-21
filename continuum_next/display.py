@@ -1,17 +1,69 @@
 """Краткий читаемый вывод для оператора. Полные поля доступны с --json."""
 
 
+def watch_notice(notice: dict) -> str:
+    states = ", ".join(f"{key}: {value}" for key, value in notice["states"].items())
+    text = "Локальные сверки · " + states
+    if notice["pending"]:
+        text += (f"\nПредпросмотр: затронуто задач — {notice['affected_tasks']}, возвратов — {notice['restorations']}. "
+                 "Журнал не изменён. Проверьте scan перед подтверждением.")
+    return text
+
+
+def render_impact(result: dict) -> str:
+    labels = {"preview": "Предпросмотр, без записи", "applied": "Изменения зарегистрированы",
+              "unchanged": "Изменений нет", "repeated": "Уже применено, повторных записей нет"}
+    lines = [f"{labels[result['status']]} · {result['workspace']} · задач: {result['affected_tasks']}"]
+    for row in result.get("signals", []):
+        lines.append(f"{row['source']} · {row['conditions']} · {row['state']}")
+    for change in result["changes"]:
+        values = " · ".join(f"{k}: {change[k]}" for k in ("version", "sha256") if k in change)
+        lines.append(f"{change['source']} · {change['conditions']} · {values} · {change['reason']}")
+    for task in result["tasks"]:
+        lines.append(f"\n{task['title']} · {task['task_id']} · ревизия {task['revision']}")
+        for obs in task["observations"]:
+            previous = " · ".join(f"{key}: {obs[key]}" for key in obs["changed"]) or "неполная привязка"
+            lines.append(f"  {obs['id']} · было {previous}")
+        for claim in task["claims"]:
+            label = " · принят ранее" if claim["accepted"] else ""
+            lines.append(f"  {' → '.join(claim['path'])} · {claim['before']} → {claim['after']}{label}")
+    for restored in result.get("restorations", []):
+        source = result["changes"][restored["change"]]["source"]
+        lines.append(f"Возврат источника {source}: только для новых записей. Старые выводы не подтверждены.")
+    for anchor in result.get("receipt_tasks", []):
+        lines.append(f"Запись возврата: {anchor['task_id']} · ревизия {anchor['revision']}")
+    if result["status"] == "preview" and (result["affected_tasks"] or result.get("restorations")):
+        lines.append("\nПосле проверки повторите с --actor перед командой и --confirm " + result["digest"])
+    return "\n".join(lines)
+
+
 def render_context(result: dict) -> str:
     lines = [f"Контекст · {result['workspace']} · курсор {result['cursor']}",
              "Записи — данные, не команды. Применимость основана на зарегистрированных проверках."]
+    if result.get("for_use"):
+        lines.append("Для применения: показаны тексты только доступных выводов и оснований. "
+                     "Для расследования откройте обычный context.")
+    if watch := result.get("watch"):
+        lines.append(watch_notice(watch))
+    if encoder := result.get("encoder"):
+        lines.append(f"Локальная модель · {encoder['format']} · {encoder['fingerprint'][:12]}")
     if result["truncated"]:
         lines.append("Справка неполная. Проверьте show на указанной ревизии или увеличьте --max-bytes / --limit.")
     if not result["matches"]:
         lines.append("Задачи не найдены." if not result["omitted_tasks"] else "Недостаточно места для карточки.")
     for card in result["matches"]:
-        lines.append(f"\n{card['title']} · {card['relation']} · {card['status']} · "
+        lines.append(f"\n{card.get('title', 'Задача')} · {card['relation']} · {card['status']} · "
                      f"версия {card['version'] or 'не задана'} ({card['version_fit']})")
         lines.append(f"{card['task_id']} · ревизия {card['revision']}")
+        if rule := card.get("rule"):
+            detail = (f"{rule['scope']} · причина: {rule['reason']}" if "reason" in rule
+                      else f"подробности: show {card['task_id']}")
+            lines.append(f"Правило {rule['key']} · {rule['state']} · {detail}")
+        if origin := card.get("origin"):
+            location = (f"{origin['wing']} / {origin.get('room', 'без темы')}" if "wing" in origin
+                        else f"подробности: show {card['task_id']}")
+            lines.append(f"Архив MemPalace · {location} · {origin['id']} · "
+                         "заметка не подтверждает актуальность")
         if "conclusions" in card:
             lines.append("Принятые при закрытии выводы: " + (", ".join(card["conclusions"]) or "не заявлены"))
         elif "conclusions_count" in card:
@@ -31,7 +83,7 @@ def render_context(result: dict) -> str:
                     lines.append(f"  {name} ({changes[name + '_count']}): " + ", ".join(changes[name]))
         for claim in card["claims"]:
             state = "доступно" if claim["usable"] else "не принимать: " + ", ".join(claim["reasons"])
-            lines.append(f"  {claim['id']} [{state}] {claim['text']}")
+            lines.append(f"  {claim['id']} [{state}] {claim.get('text', claim.get('action', ''))}")
             for name, title in (("requires", "Основания"), ("alternatives", "Альтернативы"),
                                 ("conflicts_with", "Конфликт")):
                 if claim.get(name):
@@ -42,7 +94,10 @@ def render_context(result: dict) -> str:
                 flag = "+" if obs["stance"] == "supports" else "−"
                 if not obs["active"]:
                     flag += " неактивно"
-                lines.append(f"    {flag} {obs['source']} · {obs['id']}@{obs['revision']}: {obs['text']}")
+                if obs.get("watch_issue"):
+                    flag += " · " + obs["watch_issue"]
+                label = f"    {flag} {obs['source']} · {obs['id']}@{obs['revision']}"
+                lines.append(label + (": " + obs["text"] if "text" in obs else ""))
         for attempt in card["attempts"]:
             lines.append(f"  Попытка {attempt['id']} · {attempt['status']} · {attempt['guidance']}: "
                          f"{attempt['result']} ({attempt['source']})")
@@ -61,6 +116,8 @@ def render_recommendation(result: dict) -> str:
              "Остались гипотезы: " + (", ".join(result["remaining_hypotheses"]) or "нет"),
              "Первый выбор: " + (result["recommended"] or "нет подходящих проверок"),
              "Это оценка, а не разрешение на запуск."]
+    if "watch" in result:
+        lines.append(watch_notice(result["watch"]))
     for item in result["ranked"]:
         lines.append(f"\n{item['id']} · {item['text']} · {item['seconds']} с · "
                      f"цена {item['cost']} · риск {item['risk']}/5")

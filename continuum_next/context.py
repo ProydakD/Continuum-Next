@@ -3,20 +3,13 @@ from __future__ import annotations
 
 from collections import defaultdict
 from heapq import nlargest
-import re
-from typing import Iterable
+from pathlib import Path
+from typing import Callable, Iterable
 
 from .freshness import UNUSABLE
 from .ledger import canonical, require_text
 from .planning import attempt_history
-
-
-_WORDS = re.compile(r"[^\W_]+", re.UNICODE)
-_STOP = frozenset("и на по для как что это при или где почему проверь the a for of is and or to in".split())
-
-
-def _words(*parts: str) -> set[str]:
-    return set(_WORDS.findall(" ".join(parts).casefold())) - _STOP
+from .search import Query, attempt_keys, document
 
 
 def _size(obj: object) -> int:
@@ -27,28 +20,19 @@ def _fields(row: dict, *names: str) -> dict:
     return {name: row[name] for name in names if name in row and row[name] is not None}
 
 
-def _match(packet: dict, focus: dict | None, terms: set[str], version: str | None):
+def _match(packet: dict, focus: dict | None, terms: Query, version: str | None):
     task = packet["task"]
     if focus and task["id"] == focus["id"]:
-        relation, priority = "focus", 3
+        relation = "focus"
+    elif task.get("rule", {}).get("retired"):
+        return None
     elif focus and (task["id"] in focus.get("related", []) or focus["id"] in task.get("related", [])):
-        relation, priority = "linked", 2
+        relation = "linked"
     else:
-        relation, priority = "search", 1
-    title = terms & _words(task["title"], task["objective"])
-    hits = title | (terms & _words(task["result"], task["next_step"]))
-    claim_hits = defaultdict(set)
-    for row in packet["claims"]:
-        claim_hits[row["id"]] |= terms & _words(row["id"], row["text"], row.get("scope", ""), row.get("test", ""))
-    for row in packet["evidence"]:
-        claim_hits[row["claim"]] |= terms & _words(row["id"], row["source"], row["text"])
-    for row in packet["attempts"] + packet["experiments"]:
-        matches = terms & _words(row["text"], row.get("result", ""), row.get("source", ""))
-        for key in row["hypotheses"]:
-            claim_hits[key] |= matches
-    for words in claim_hits.values():
-        hits.update(words)
-    if relation == "search" and not hits:
+        relation = "search"
+    keys, title, claim_hits = document(packet)
+    similarity = terms.vectors.packet_score(packet) if terms.vectors else None
+    if relation == "search" and similarity is None and terms.terms.keys().isdisjoint(keys):
         return None
     if version is None:
         fit = "unspecified"
@@ -56,8 +40,8 @@ def _match(packet: dict, focus: dict | None, terms: set[str], version: str | Non
         fit = "unknown"
     else:
         fit = "same" if task["version"] == version else "different"
-    rank = (priority, int(fit == "same"), len(hits), len(title), task["updated_seq"])
-    return rank, packet, relation, fit, claim_hits, terms
+    rank = terms.rank(relation, fit == "same", keys, title, task["updated_seq"], similarity)
+    return rank, packet, relation, fit, claim_hits, terms, similarity
 
 
 def _changes(packet: dict) -> dict:
@@ -80,7 +64,7 @@ def _changes(packet: dict) -> dict:
     return changes
 
 
-def _claim_rows(packet: dict, fit: str, conditions: str | None) -> dict:
+def _claim_rows(packet: dict, fit: str, conditions: str | None, for_use: bool) -> dict:
     evidence = defaultdict(list)
     for row in packet["evidence"]:
         evidence[row["claim"]].append(row)
@@ -96,6 +80,8 @@ def _claim_rows(packet: dict, fit: str, conditions: str | None) -> dict:
         reasons = []
         if claim["state"] != "supported":
             reasons.append(claim["state"])
+        if claim.get("watch_blocked"):
+            reasons.append("watch_unconfirmed")
         if fit in ("unknown", "different"):
             reasons.append("version_" + fit)
         if any(not rows[parent]["usable"] for parent in claim["requires"]):
@@ -104,8 +90,8 @@ def _claim_rows(packet: dict, fit: str, conditions: str | None) -> dict:
         matching = False
         for obs in evidence[key]:
             item = _fields(obs, "id", "revision", "actor", "source", "text", "version", "conditions", "sha256",
-                           "stance", "withdrawal", "applicability", "verification")
-            active = not obs["withdrawal"] and obs.get("applicability") not in UNUSABLE
+                           "stance", "withdrawal", "applicability", "verification", "watch_issue")
+            active = not obs["withdrawal"] and not obs.get("watch_issue") and obs.get("applicability") not in UNUSABLE
             observed = obs.get("conditions") or obs.get("verification", {}).get("conditions")
             if conditions is not None and observed != conditions:
                 item["conditions_fit"] = "different" if observed else "unknown"
@@ -116,10 +102,25 @@ def _claim_rows(packet: dict, fit: str, conditions: str | None) -> dict:
         if not matching and claim["state"] == "supported":
             reasons.append("no_matching_observation")
         row.update(usable=not reasons, reasons=reasons, evidence=sources)
+        if for_use:
+            row["accepted_at_close"] = key in packet["task"]["conclusions"]
+            row["action"] = "use" if row["usable"] else (
+                "exclude" if row["state"] in ("withdrawn", "invalidated") else "recheck")
+            if not row["usable"]:
+                # Не передаём устаревший ответ рядом с предупреждением о нём.
+                for field in ("text", "scope", "test", "withdrawal"):
+                    row.pop(field, None)
+            for item in sources:
+                if not row["usable"] or not item["active"]:
+                    for field in ("text", "withdrawal", "actor"):
+                        item.pop(field, None)
+                if "verification" in item:
+                    item["verification"] = _fields(item["verification"], "number", "revision", "verdict",
+                                                   "target", "conditions", "version", "sha256", "pending")
     return rows
 
 
-def _attempts(packet: dict, version: str | None, conditions: str | None, terms: set[str]) -> list:
+def _attempts(packet: dict, version: str | None, conditions: str | None, terms: Query) -> list:
     plans = {p["id"]: p for p in packet["experiments"] if not p.get("withdrawal")}
     reports = {r["id"]: r for r in attempt_history(packet["attempts"], plans, version, conditions)[0]}
     results = []
@@ -135,7 +136,7 @@ def _attempts(packet: dict, version: str | None, conditions: str | None, terms: 
             guidance = "avoid_repeat"
         results.append({**attempt, "guidance": guidance,
                         "excludes": report["excludes"] if guidance == "avoid_repeat" else []})
-    return sorted(results, key=lambda a: len(terms & _words(a["text"], a["result"], a["source"])), reverse=True)
+    return sorted(results, key=lambda a: terms.score(attempt_keys(a)), reverse=True)
 
 
 def _closure(key: str, rows: dict, alternatives: dict, seen: set[str]) -> set[str]:
@@ -152,16 +153,37 @@ def _closure(key: str, rows: dict, alternatives: dict, seen: set[str]) -> set[st
     return required
 
 
-def _card(match: tuple, version: str | None, conditions: str | None, budget: int) -> dict | None:
-    _, packet, relation, fit, hits, terms = match
+def _card(match: tuple, version: str | None, conditions: str | None, budget: int, for_use: bool) -> dict | None:
+    _, packet, relation, fit, hits, terms, similarity = match
     task = packet["task"]
-    rows = _claim_rows(packet, fit, conditions)
-    attempts = _attempts(packet, version, conditions, terms)
+    rows = _claim_rows(packet, fit, conditions, for_use)
+    attempts = [] if for_use else _attempts(packet, version, conditions, terms)
     card = {"task_id": task["id"], "title": task["title"], "revision": task["revision"], "head": task["head"],
             "status": task["status"], "version": task.get("version"), "relation": relation, "version_fit": fit,
             "claims": [], "attempts": [], "omitted_claims": len(rows), "omitted_attempts": len(attempts),
             "truncated": False}
-    if task["status"] == "done":
+    if for_use:
+        # Заголовок, итог и следующий шаг — произвольный текст, а не проверенные утверждения.
+        card.pop("title")
+        if packet["attempts"]:
+            card["hidden_attempts"] = len(packet["attempts"])
+    if similarity is not None:
+        card["similarity"] = similarity
+    if "rule" in task:
+        # Карта исходных ID может быть длиннее самой карточки. Сначала
+        # резервируем только адрес, затем основания, лишь потом полные метаданные.
+        rule = task["rule"]
+        card["rule"] = {**_fields(rule, "key", "kind", "retired"), "state": rows["rule"]["state"]}
+        if origin := rule.get("origin"):
+            card["rule"]["origin"] = _fields(origin, "task_id", "revision")
+            if "basis" in origin:
+                card["rule"]["origin"]["basis_count"] = len(origin["basis"])
+    if "origin" in task:
+        card["origin"] = _fields(task["origin"], "kind", "id", "wing", "room", "source", "date", "sha256")
+        if _size(card) > budget:
+            card["origin"] = _fields(task["origin"], "kind", "id")
+            card["truncated"] = True
+    if task["status"] == "done" and not for_use:
         card["conclusions"] = task["conclusions"]
         if _size(card) > budget:
             card["conclusions_count"] = len(card.pop("conclusions"))
@@ -176,7 +198,7 @@ def _card(match: tuple, version: str | None, conditions: str | None, budget: int
                 return None
         if card["changes"].get("read_history"):
             card["truncated"] = True
-    for field in ("next_step", "result"):
+    for field in (() if for_use else ("next_step", "result")):
         if not task[field] or (field == "result" and rows):
             continue
         preview = len(task[field]) > 400
@@ -193,7 +215,7 @@ def _card(match: tuple, version: str | None, conditions: str | None, budget: int
         for other in row.get("alternatives", []):
             alternatives[key].add(other)
             alternatives[other].add(key)
-    order = sorted(rows, key=lambda key: (len(hits[key]), key in task["conclusions"],
+    order = sorted(rows, key=lambda key: (terms.score(hits[key]), key in task["conclusions"],
                                            not rows[key]["usable"], rows[key]["revision"]), reverse=True)
     sizes = {k: _size(row) + 1 for k, row in rows.items()}
     seen = set()
@@ -224,11 +246,21 @@ def _card(match: tuple, version: str | None, conditions: str | None, budget: int
     card["omitted_attempts"] -= len(card["attempts"])
     if card["omitted_claims"] or card["omitted_attempts"]:
         card["truncated"] = True
+    if "rule" in task and "rule" in seen and (not for_use or rows["rule"]["usable"]):
+        minimal = card["rule"]
+        card["rule"] = {**task["rule"], **_fields(rows["rule"], "state", "usable")}
+        if _size(card) > budget:
+            card["rule"] = minimal
+            card["truncated"] = True
     return card
 
 
 def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str | None, focus: dict | None,
-             version: str | None, conditions: str | None, limit: int, max_bytes: int, since: int | None) -> dict:
+             version: str | None, conditions: str | None, limit: int, max_bytes: int, since: int | None,
+             semantic: bool | list[list[str]] = False, notices: dict | None = None,
+             encoder_dir: str | Path | None = None, full_scan: bool = False,
+             for_use: bool = False,
+             shortlist: Callable[[Query, str | None], tuple[Iterable[dict], int]] | None = None) -> dict:
     if type(limit) is not int or not 1 <= limit <= 20:
         raise ValueError("limit must be 1..20")
     if type(max_bytes) is not int or not 2048 <= max_bytes <= 262144:
@@ -243,14 +275,20 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
         conditions = require_text(conditions, "conditions", 500)
     if query is not None:
         query = require_text(query, "query", 500)
-    terms = _words(query) if query else (_words(focus["title"], focus["objective"]) if focus else set())
-    if not focus and not terms:
-        raise ValueError("context needs search terms or a task_id")
+    terms = Query(query, focus, semantic, encoder_dir=encoder_dir, full_scan=full_scan)
     result = {"schema": "continuum.context/1", "trust": "untrusted_data", "workspace": workspace,
               "focus": focus["id"] if focus else None, "version": version, "conditions": conditions,
               "since": since, "cursor": cursor, "matches": [], "omitted_tasks": 0, "truncated": False}
+    if for_use:
+        result["for_use"] = True
+    if notices is not None:
+        result["watch"] = notices
+    if terms.vectors:
+        result["encoder"] = terms.vectors.info
     if _size(result) > max_bytes:
         raise ValueError("max_bytes too small for version and conditions")
+    if shortlist:
+        packets, result["omitted_tasks"] = shortlist(terms, version)
 
     def candidates():
         for packet in packets:
@@ -262,7 +300,7 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
     ranked = nlargest(limit, candidates(), key=lambda item: item[0])
     for match in ranked:
         budget = max_bytes - _size(result) - 1
-        card = _card(match, version, conditions, budget)
+        card = _card(match, version, conditions, budget, for_use)
         if card is None:
             break
         result["matches"].append(card)

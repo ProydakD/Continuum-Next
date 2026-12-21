@@ -1,0 +1,134 @@
+import json
+import tempfile
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from hashlib import sha256
+from io import StringIO
+from pathlib import Path
+
+from continuum_next import Store, cli
+
+
+class ReceiptTests(unittest.TestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.root = Path(work.name).resolve()
+        self.db = self.root / "trial.sqlite3"
+        self.report = self.root / "report.xml"
+        self.out = self.root / "last.json"
+        self.commit = "d" * 40
+        self.args = ["receipt", "--kind", "test", "--job", "check_order", "--commit", self.commit,
+                     "--conditions", "qa"]
+
+    def invoke(self, *args, exit_code=0):
+        stdout, stderr = StringIO(), StringIO()
+        with redirect_stdout(stdout), redirect_stderr(stderr):
+            code = cli.main(["--db", str(self.db), "--json", *map(str, args)])
+        self.assertEqual(code, exit_code, stderr.getvalue())
+        if code:
+            self.assertNotIn("Traceback", stderr.getvalue())
+            self.assertFalse(stdout.getvalue())
+            return stderr.getvalue()
+        self.assertFalse(stderr.getvalue())
+        return json.loads(stdout.getvalue())
+
+    def test_junit_uses_cases_not_just_top_level_summary(self):
+        for body, expected in (("", "unavailable"), ("<testcase/>", "passed"),
+                               ("<testcase><failure/></testcase>", "failed"),
+                               ("<testcase><failure/></testcase><testcase><skipped/></testcase>", "failed"),
+                               ("<testcase><error/></testcase><testcase><failure/></testcase>", "failed"),
+                               ("<testcase><error/></testcase>", "unavailable"),
+                               ('<testcase status="notrun"/>', "skipped"),
+                               ("<testcase/><testcase><skipped/></testcase>", "skipped")):
+            xml = f'<testsuites xmlns="urn:demo"><testsuite>{body}<system-out>private</system-out>' \
+                  '</testsuite></testsuites>'
+            self.report.write_text(xml, encoding="utf-8")
+            row = self.invoke(*self.args, "--junit", self.report, "--output", self.out, "--replace")
+            self.assertEqual(row["status"], expected)
+            self.assertEqual(row["artifact_sha256"], sha256(self.report.read_bytes()).hexdigest())
+            self.assertEqual(row, json.loads(self.out.read_bytes()))
+            self.assertNotIn("private", self.out.read_text(encoding="utf-8"))
+        self.assertFalse(self.db.exists())
+
+    def test_pytest_parent_and_subtests_require_independent_balanced_counts(self):
+        body = ('<testsuites name="pytest tests"><testsuite name="pytest" tests="4" '
+                'failures="0" errors="0" skipped="0"><testcase/><testcase/></testsuite></testsuites>')
+        self.report.write_text(body)
+        cmd = [*self.args, "--junit", self.report]
+        self.invoke(*cmd, exit_code=2)
+        success = "2 passed, 2 subtests passed in 123.72s (0:02:03)"
+        row = self.invoke(*cmd, "--pytest-summary", success)
+        self.assertEqual(row["status"], "passed")
+        self.assertEqual((row["counts"]["tests"], row["counts"]["subtests_passed"]), (2, 2))
+        for invalid in ("4 passed", "1 passed, 3 subtests passed", "1 failed, 1 passed, 2 subtests passed",
+                        "2 passed, 2 skipped", "2 passed, 1 subtest passed, 1 subtests passed", "4 subtests passed"):
+            self.invoke(*cmd, "--pytest-summary", invalid, exit_code=2)
+        self.invoke(*self.args, "--status", "passed", "--pytest-summary", success, exit_code=2)
+        self.report.write_text(body.replace("<testcase/>", "", 1))
+        self.invoke(*cmd, "--pytest-summary", success, exit_code=2)
+        failed = body.replace('failures="0"', 'failures="1"').replace(
+            "<testcase/>", "<testcase><failure/></testcase>", 1)
+        self.report.write_text(failed)
+        self.invoke(*cmd, "--pytest-summary", success, exit_code=2)
+        for outcome in ("1 failed, 2 passed, 1 subtests passed", "1 failed, 1 passed, 2 subtests passed"):
+            self.assertEqual(self.invoke(*cmd, "--pytest-summary", outcome)["status"], "failed")
+
+    def test_bad_reports_and_foreign_paths_do_not_replace_results(self):
+        self.out.write_bytes(b'{"other":true}')
+        for xml in ('<testsuite tests="4"><testcase/></testsuite>', "<testsuite>",
+                    '<!DOCTYPE testsuite><testsuite><testcase/></testsuite>',
+                    '<testsuite failures="0"><testcase><failure/></testcase></testsuite>',
+                    "<not-junit/>", "<testsuite>\x00</testsuite>"):
+            self.report.write_text(xml, encoding="utf8")
+            self.invoke(*self.args, "--junit", self.report, exit_code=2)
+        self.invoke(*self.args, "--status", "passed", "--output", self.out, "--replace", exit_code=2)
+        self.assertEqual(self.out.read_bytes(), b'{"other":true}')
+        output = self.root / "build.json"
+        row = self.invoke(*self.args, "--status", "passed", "--output", output, "--artifact", self.out)
+        self.assertEqual(row["artifact_sha256"], sha256(self.out.read_bytes()).hexdigest())
+        failed = [*self.args, "--status", "failed", "--output", output]
+        self.invoke(*failed, exit_code=2)
+        self.invoke(*failed, "--replace", "--conditions", "prod", exit_code=2)
+        self.invoke(*failed, "--replace", "--job", "other", exit_code=2)
+        self.invoke(*failed, "--replace", "--commit", "HEAD", exit_code=2)
+        self.invoke(*failed, "--replace", "--artifact", output, exit_code=2)
+        self.assertEqual(json.loads(output.read_bytes()), row)
+        self.assertFalse(self.db.exists())
+
+    def test_cli_junit_to_watch_to_suggestion_then_drift_at_same_commit(self):
+        config = self.root / "manifest.json"
+        config.write_text(json.dumps({"workspace": "lab", "sources": [
+            dict(kind="test", source="ci:orders", job="check_order", path=self.out.name, conditions="qa",
+                 commit=self.commit)]}))
+        watch = ["--watch", config, "--actor", "agent"]
+        task = self.invoke("new", "API", "--objective", "Проверка", "--next", "Далее", "--version", self.commit)
+        key = task["id"]
+        self.invoke(*watch, "claim", key, "--rev", "1")
+        self.report.write_bytes(b'<testsuite tests="1"><testcase name="do-not-store"/></testsuite>')
+        cmd = [*self.args, "--junit", self.report, "--output", self.out, "--replace"]
+        self.invoke(*cmd)
+        preview = self.invoke(*watch, "suggest", key, "--from-watch")
+        self.assertEqual(preview["candidates"][0]["type"], "test")
+        self.assertNotIn("do-not-store", str(preview))
+        saved = self.invoke(*watch, "save", key, "--rev", "2", "--from-watch", "--accept", preview["digest"],
+                            "--result", "Проверено", "--next", "Сверить", "--keep")
+        self.assertTrue(saved["recorded"])
+        self.assertEqual(self.invoke(*watch, "scan")["affected_tasks"], 0)
+        self.report.write_bytes(b'<testsuite tests="3" failures="1" skipped="1"><testcase/>'
+                                b'<testcase><failure>private</failure></testcase>'
+                                b'<testcase><skipped/></testcase></testsuite>')
+        self.invoke(*cmd)
+        scan = self.invoke(*watch, "scan")
+        self.assertEqual((scan["affected_tasks"], scan["signals"][0]["state"]), (1, "failed"))
+        self.assertEqual(self.invoke(*watch, "show", key)["claims"][0]["state"], "stale")
+        self.assertEqual(Store(self.db).handoff(key)["claims"][0]["state"], "supported")
+        preview = self.invoke(*watch, "suggest", key, "--from-watch")
+        self.assertEqual(preview["candidates"][0]["type"], "counterexample")
+        self.assertNotIn("private", str(preview))
+        self.invoke(*self.args, "--status", "cancelled", "--output", self.out, "--replace")
+        result = self.invoke(*watch, "suggest", key, "--from-watch")
+        self.assertEqual(result["skipped"][0]["reason"], "watch_cancelled")
+        self.assertFalse(result["candidates"])
+        self.invoke(*watch, "scan", "--confirm", scan["digest"], exit_code=3)
+        self.assertEqual(Store(self.db).audit()["events"], 3)

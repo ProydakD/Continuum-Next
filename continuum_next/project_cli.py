@@ -1,0 +1,84 @@
+"""Интерфейс общих оснований и правил. Массовое изменение требует отпечатка просмотра."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from .ledger import unique_fields
+from .rules import KINDS
+
+
+def add_parsers(sub) -> None:
+    p = sub.add_parser("impact", help="найти решения по версии источника; по умолчанию без записи")
+    p.add_argument("source")
+    p.add_argument("--conditions", required=True, help="окружение проведённой сверки")
+    p.add_argument("--reason", required=True)
+    for field in ("version", "sha256"):
+        p.add_argument("--" + field, help="новое наблюдаемое значение")
+        p.add_argument("--previous-" + field, help="ограничить область конкретным старым значением")
+    scan = sub.add_parser("scan", help="сверить разрешённые источники из --watch")
+    for item in (p, scan):
+        item.add_argument("--confirm", metavar="DIGEST", help="применить в точности просмотренный пересмотр")
+    sub.add_parser("reindex", help="восстановить поисковый индекс пространства из проверенного журнала")
+
+    ls = sub.add_parser("rules", help="показать правила проекта или историю одного ключа")
+    ls.add_argument("key", nargs="?")
+    ls.add_argument("--scope", help="точная область правила")
+    ls.add_argument("--history", action="store_true", help="включая прежние редакции и отзыв")
+    ls.add_argument("--limit", type=int, default=20)
+    ls.add_argument("--before", type=int)
+    publish = sub.add_parser("publish-rule", help="принять или заменить правило проекта")
+    retire = sub.add_parser("retire-rule", help="отменить правило с сохранением истории")
+    for item in (publish, retire):
+        item.add_argument("key")
+        item.add_argument("--rev", type=int, required=True, help="0 для нового правила, иначе текущая ревизия")
+        item.add_argument("--reason", required=True)
+    publish.add_argument("--kind", choices=KINDS, required=True)
+    for name in ("text", "scope", "source", "conditions"):
+        publish.add_argument("--" + name, required=True)
+    publish.add_argument("--version", help="версия первичного источника")
+    publish.add_argument("--sha256", help="отпечаток первичного источника")
+    publish.add_argument("--origin-task")
+    publish.add_argument("--origin-evidence")
+
+
+def semantic(args) -> bool | list[list[str]]:
+    if args.concepts is None:
+        return args.semantic
+    path = Path(args.concepts)
+    if not path.is_file():
+        raise ValueError("--concepts: ожидается файл с массивом групп")
+    with path.open("rb") as stream:
+        raw = stream.read(65537)
+    if len(raw) > 65536:
+        raise ValueError("--concepts: лимит 64 КиБ")
+    try:
+        concepts = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_fields)
+    except RecursionError as exc:
+        raise ValueError("--concepts: превышена глубина JSON") from exc
+    if not isinstance(concepts, list):
+        raise ValueError("--concepts: ожидается массив групп")
+    return concepts
+
+
+def execute(store, args) -> dict:
+    ws = args.workspace
+    if args.cmd == "reindex":
+        return store.rebuild_index(ws)
+    if args.cmd == "rules":
+        return store.project_rules(ws, key=args.key, scope=args.scope, history=args.history,
+                                   limit=args.limit, before_seq=args.before)
+    if args.cmd == "publish-rule":
+        return store.publish_rule(args.key, args.text, ws, kind=args.kind, scope=args.scope,
+                                  reason=args.reason, source=args.source, conditions=args.conditions,
+                                  version=args.version, sha256=args.sha256, expected_revision=args.rev,
+                                  origin_task=args.origin_task, origin_evidence=args.origin_evidence)
+    if args.cmd == "retire-rule":
+        return store.retire_rule(args.key, args.reason, ws, expected_revision=args.rev)
+    if args.cmd == "impact":
+        return store.impact(args.source, ws, conditions=args.conditions, reason=args.reason,
+                            sha256=args.sha256, version=args.version, previous_sha256=args.previous_sha256,
+                            previous_version=args.previous_version, confirm=args.confirm)
+    if args.cmd == "scan":
+        return store.scan(ws, confirm=args.confirm)
+    raise ValueError("неизвестная команда проекта")

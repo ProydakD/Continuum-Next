@@ -1,0 +1,490 @@
+"""Подсказки из результатов проверки. Ни чтений source, ни запуска команд из текста."""
+from __future__ import annotations
+
+import json
+import operator
+import re
+from hashlib import sha256
+
+from . import impact
+from .freshness import IDENTITY, UNUSABLE
+from .ledger import (
+    Ledger,
+    canonical,
+    check_fields,
+    identifier,
+    require_text,
+    unique_fields,
+)
+from .privacy import contains_secret
+from .receipts import PYTEST_COUNT, pytest_counts
+from .store import ConflictError, Store
+
+AUTO_TYPES = ("test", "observation", "counterexample", "attempt")
+MAX_BYTES = 65536
+_COMPARISONS = {"==": operator.eq, "<": operator.lt, "<=": operator.le, ">": operator.gt, ">=": operator.ge}
+_COMMON = ("source", "conditions", "project_version", "version", "sha256")
+_COST = ("seconds", "cost", "retry_when")
+_NUMBER = r"[0-9]{1,9}"
+_RAN = re.compile(rf"Ran ({_NUMBER}) tests? in [0-9.]+s")
+_NODE = re.compile(rf"[#ℹ] tests {_NUMBER}")
+_WARNINGS = {
+    "new_check": "Нет привязки к прежнему выводу в этих условиях. Если проверку переименовали, сверьте ID для claim.",
+    "scope_mismatch": "Условия не совпадают с областью вывода. Проверьте явную привязку перед записью.",
+    "ambiguous_target": "Несколько выводов совпадают. Проверьте контракт и укажите один ID в claim.",
+    "different_check": "Указанный вывод связан с другой проверкой. Сверьте ID и имя проверки.",
+    "ambiguous_input": "У источника несколько оснований или редакций. Уточните зависимость через depends_on.",
+    "watch_job_mismatch": "Имя задания не совпадает с разрешённым для этого источника.",
+    "watch_identity_missing": "Не хватает версии или SHA-256 для сопоставления с текущей сверкой.",
+    "watch_result_mismatch": "Результат не совпадает с текущим заданием. Проверьте отчёт до записи.",
+}
+
+
+def _report(signals: list[dict] | bytes) -> tuple[list[dict], str]:
+    try:
+        raw = signals if isinstance(signals, bytes) else canonical(signals).encode()
+        if len(raw) > MAX_BYTES:
+            raise ValueError("signals exceed 64 KiB")
+        rows = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_fields)
+        canonical(rows).encode()  # Отсеять NaN, бесконечности и непарные суррогаты.
+    except RecursionError as exc:
+        raise ValueError("слишком глубокая вложенность JSON") from exc
+    if not isinstance(rows, list) or not 1 <= len(rows) <= 64 or not all(isinstance(s, dict) for s in rows):
+        raise ValueError("expected an array of 1..64 signals")
+    return rows, sha256(raw).hexdigest()
+
+
+def _node_summary(lines: list[str]) -> tuple[bool | None, str] | None:
+    """Полная сводка node --test (tap/spec). Не сохранять стеки и имена тестов."""
+    if len(lines) < 8 or not re.fullmatch(r"[#ℹ] duration_ms [0-9.]+", lines[7]):
+        return None
+    fields = ("tests", "suites", "pass", "fail", "cancelled", "skipped", "todo")
+    numbers = []
+    for field, line in zip(fields, lines[:7], strict=True):
+        item = re.fullmatch(rf"[#ℹ] {field} ({_NUMBER})", line)
+        if not item:
+            return None
+        numbers.append(int(item[1]))
+    total, _, passed, failed, cancelled, skipped, todo = numbers
+    if not total or total != passed + failed + cancelled + skipped + todo:
+        return None
+    if len(lines) > 8 and not (failed and lines[8] == "✖ failing tests:"):
+        return None
+    if skipped or cancelled or todo:
+        return None, "Неполная проверка node --test"
+    return not failed, (f"{failed} failed, " if failed else "") + f"{passed} passed"
+
+
+def _summary(output: str) -> tuple[bool | None, str] | None:
+    """Только завершающая сводка. Ошибка стенда не опровергает проверку."""
+    lines = [line.strip() for line in output.splitlines() if line.strip()]
+    if not lines:
+        return None
+    starts = [i for i, line in enumerate(lines)
+              if _NODE.fullmatch(line) or _RAN.fullmatch(line) or PYTEST_COUNT.match(line.strip("= "))]
+    if len(starts) != 1:
+        return None  # Не принимать последнюю из склеенных сводок за полный результат.
+    lines = lines[starts[0]:]
+    if _NODE.fullmatch(lines[0]):
+        return _node_summary(lines)
+    if len(lines) == 2 and (ran := _RAN.fullmatch(lines[0])):
+        total = int(ran[1])
+        if not total:
+            return None
+        if lines[-1] == "OK":
+            return True, f"{total} passed"
+        match = re.fullmatch(r"FAILED \(failures=([0-9]{1,9})\)", lines[-1])
+        if match and 0 < int(match[1]) <= total:
+            return False, f"{int(match[1])} failed, {total - int(match[1])} passed"
+        if lines[-1].startswith(("FAILED (", "OK (")):
+            return None, "Неполная проверка unittest"
+        return None
+    if len(lines) != 1:
+        return None
+    counts = pytest_counts(lines[0])
+    if not counts:
+        return None
+    if any(counts.get(k) for k in ("error", "errors", "xfailed", "skipped", "xpassed", "deselected")):
+        return None, "Неполная проверка pytest"
+    # pytest сообщает успешные subtests отдельно. Они не заменяют итог
+    # верхнего уровня и не прибавляются к числу прошедших тестов.
+    if not counts.get("failed") and not counts.get("passed"):
+        return None
+    fields = ("failed", "passed", "subtest passed", "subtests passed")
+    return not counts.get("failed"), ", ".join(f"{counts[k]} {k}" for k in fields if counts.get(k))
+
+
+def _measurement(row: dict) -> tuple[bool, str, str]:
+    check_fields(row, {"actual", "expected", "check"}, (*_COMMON, "claim", "op"))
+    op = require_text(row.get("op", "=="), "op", 2)
+    actual, expected = row["actual"], row["expected"]
+    numeric = all(type(x) in (float, int) for x in (actual, expected))
+    if op not in _COMPARISONS or not (numeric or (op == "==" and type(actual) is type(expected)
+                                                and type(actual) in (bool, str))):
+        raise ValueError("expected two numbers, or two strings/booleans for ==")
+    if isinstance(actual, str):
+        for value in (actual, expected):
+            require_text(value, "measurement", 400)
+    target = f"{op} {canonical(expected)}"
+    return _COMPARISONS[op](actual, expected), f"{canonical(actual)} (ожидалось {target})", target
+
+
+def _entry(kind: str, **fields) -> dict:
+    row = {"kind": kind, **fields}
+    key = sha256(canonical(row).encode()).hexdigest()[:20]
+    return {"id": f"sg-{kind}-{key}", **row}
+
+
+def _duplicate(entry: dict, ledger: Ledger) -> bool:
+    table = {"claim": ledger.claims, "evidence": ledger.evidence, "attempt": ledger.attempts}[entry["kind"]]
+    # Не воскрешать отозванное, в том числе под новым идентификатором.
+    fields = {k: v for k, v in entry.items() if k != "id"}
+    return any(all(row.get(k) == v for k, v in fields.items()) for row in table.values())
+
+
+def _target(label: str, ledger: Ledger, binding: str | None = None, *,
+            conditions: str | None = None) -> tuple[str | None, str | None]:
+    matches = [key for key, c in ledger.claims.items() if label in (key, c.get("test"))]
+    if binding is not None:
+        if binding not in ledger.claims:
+            return None, "unknown_target"
+        if matches and binding not in matches:
+            return None, "different_check"
+        matches = [binding]
+    elif conditions is not None and matches:
+        # Один job бывает в нескольких окружениях. Без scope старый вывод
+        # остаётся общей целью, а при двух подходящих целях не выбираем за автора.
+        matches = [key for key in matches if ledger.claims[key].get("scope", conditions) == conditions]
+        if not matches:
+            return None, "scope_mismatch"
+    if len(matches) > 1:
+        return None, "ambiguous_target"
+    if matches and matches[0] in ledger.withdrawn:
+        return None, "withdrawn_target"
+    return (matches[0] if matches else None), None
+
+
+def _hypothesis(row: dict, ledger: Ledger, source: str, conditions: str) -> dict | str:
+    check_fields(row, {"hypothesis"}, (*_COMMON, "depends_on", "inputs"))
+    dependencies, inputs = row.get("depends_on", []), row.get("inputs", [])
+    if not isinstance(dependencies, list) or not isinstance(inputs, list) or len(dependencies) + len(inputs) > 16:
+        raise ValueError("depends_on and inputs must be arrays of at most 16 labels in total")
+    parents = []
+    for label in dependencies:
+        target, error = _target(require_text(label, "depends_on", 500), ledger)
+        if target is None:
+            return error or "unknown_dependency"
+        if target not in parents:
+            parents.append(target)
+    if inputs:
+        claims = ledger.assess()
+        for label in inputs:
+            name = require_text(label, "input", 500)
+            # Путь сборки известен, а ID вывода нет. Выбираем его только при единственной связке.
+            matches = {(e["claim"], e.get("version"), e.get("sha256")) for key, e in ledger.evidence.items()
+                       if e["source"] == name and e.get("conditions") == conditions
+                       and key not in ledger.withdrawn and e["claim"] not in ledger.withdrawn
+                       and ledger.checks.state(key) not in UNUSABLE}
+            if len(matches) != 1:
+                return "ambiguous_input" if matches else "unknown_input"
+            target = matches.pop()[0]
+            if claims[target]["state"] != "supported":
+                return "unknown_input"
+            if target not in parents:
+                parents.append(target)
+    scope = " · ".join([source, conditions, *(row[k] for k in ("version", "sha256") if k in row)])
+    if len(scope) > 500:
+        return "scope_too_long"
+    claim = _entry("claim", text=require_text(row["hypothesis"], "hypothesis", 1500), requires=parents, scope=scope)
+    return {"type": "dependency" if parents else "hypothesis", "reason": "hypothesis_without_support",
+            "claims": [claim["id"]], "entries": [claim], "auto_eligible": False}
+
+
+def _attempt(row: dict, target: str | None, check: str, summary: str, project: str | None,
+             source: str, conditions: str, receipt: str | None) -> dict | str:
+    if not project or "seconds" not in row or "cost" not in row:
+        return "attempt_needs_project_version_seconds_cost"
+    entries = []
+    if not target:
+        claim = _entry("claim", text=f"{check} завершается успешно", scope=conditions, test=check, requires=[])
+        entries.append(claim)
+        target = claim["id"]
+    retry = row.get("retry_when", "После устранения сбоя или изменения условий проверки")
+    attempt = _entry("attempt", text=check, hypotheses=[target], status="failed", conditions=conditions,
+                     version=project, source=source, result=summary, seconds=row["seconds"], cost=row["cost"],
+                     retry_when=require_text(retry, "retry_when", 500), **({"evidence_id": receipt} if receipt else {}))
+    return {"type": "attempt", "reason": "do_not_repeat_in_same_conditions", "claims": [target],
+            "entries": [*entries, attempt]}
+
+
+def _check(row: dict, ledger: Ledger, project: str | None, source: str, conditions: str,
+           receipt: str | None, identity: dict) -> dict | str:
+    check = require_text(row.get("check"), "check", 500)
+    target, error = _target(check, ledger, identifier(row["claim"]) if "claim" in row else None,
+                            conditions=conditions)
+    if error == "scope_mismatch":
+        # Тесту можно предложить отдельный вывод о новом окружении. Для
+        # замера не переносим порог между стендами, для сбоя — цель попытки.
+        if "job_state" not in row and "output" not in row:
+            return "changed_criterion" if "actual" in row else error
+    elif error:
+        return error
+    if target and "claim" not in row and ledger.claims[target].get("test", check) != check:
+        return "different_check"
+    if "blocked" in row:
+        check_fields(row, {"check", "blocked"}, (*_COMMON, *_COST, "claim"))
+        return _attempt(row, target, check, require_text(row["blocked"], "blocked", 1500),
+                        project, source, conditions, receipt)
+    if "job_state" in row:
+        passed = row["job_state"] == "passed"
+        result = f"{row['job_state']} · {row['version']}"
+        kind, criterion = "test", "завершается успешно"
+    elif "output" in row:
+        check_fields(row, {"output", "check"}, (*_COMMON, *_COST, "claim"))
+        if not isinstance(row["output"], str):
+            raise ValueError("output must be a string")
+        summary = _summary(row["output"])
+        if summary is None:
+            return "no_final_summary"
+        passed, result = summary
+        if passed is None:
+            return _attempt(row, target, check, result, project, source, conditions, receipt)
+        kind, criterion = "test", "завершается успешно"
+    else:
+        passed, result, criterion = _measurement(row)
+        kind = "observation"
+    entries = []
+    if not target:
+        claim = _entry("claim", text=f"{check} {criterion}", scope=conditions, test=check, requires=[])
+        entries.append(claim)
+        target = claim["id"]
+    elif target.startswith("sg-claim-") and (
+        ledger.claims[target]["text"] != f"{check} {criterion}" or ledger.claims[target].get("scope") != conditions
+    ):
+        return "changed_criterion"
+    entries.append(_entry("evidence", claim=target, source=source, conditions=conditions, **identity,
+                          stance="supports" if passed else "contradicts", text=f"{check}: {result}"))
+    draft = {"type": kind if passed else "counterexample", "claims": [target], "entries": entries,
+             "reason": "check_succeeded" if passed else "check_failed"}
+    # Совпадения имени измерителя недостаточно: нельзя подменить порог в отчёте.
+    if kind == "observation" and target in ledger.claims and ledger.claims[target]["text"] != f"{check} {criterion}":
+        draft["auto_blocked"] = "review_threshold"
+    return draft
+
+
+def _receipts(ledger: Ledger, claims: dict, report: str) -> dict:
+    """Доверять только ранее сверенным байтам, а не произвольному verified в сигнале."""
+    return {(obs["source"], obs.get("conditions"), obs.get("version")): key
+            for key, obs in ledger.evidence.items()
+            if obs.get("sha256") == report and key not in ledger.withdrawn and obs["stance"] == "supports"
+            and ledger.checks.state(key) == "verified" and claims[obs["claim"]]["state"] == "supported"}
+
+
+def _unusable(ledger: Ledger, source: str, conditions: str, identity: dict) -> bool:
+    if ledger.checks.blocker({"source": source, "conditions": conditions, **identity}):
+        return True
+    for key, obs in ledger.evidence.items():
+        if obs["source"] != source or obs.get("conditions", conditions) != conditions:
+            continue
+        state = ledger.checks.state(key)
+        if state not in UNUSABLE:
+            continue
+        # Нельзя обойти пересмотр, потеряв часть идентичности. Но после A → B → A
+        # старая stale-запись не запрещает НОВЫЙ замер A: это решает impact.inherited.
+        if not identity or any(k in obs and k not in identity for k in IDENTITY):
+            return True
+        if state == "invalidated" and all(obs.get(k) == v for k, v in identity.items()):
+            return True
+    return False
+
+
+def _candidate(row: dict, task: dict, ledger: Ledger, receipts: dict) -> dict | str:
+    if any(contains_secret(value) for value in row.values() if isinstance(value, str)):
+        return "sensitive_input"
+    if not row.get("source") or not row.get("conditions"):
+        return "missing_source_or_conditions"
+    source = require_text(row["source"], "source", 500)
+    conditions = require_text(row["conditions"], "conditions", 500)
+    project = task.get("version")
+    if ("job_state" in row and project and re.fullmatch("[a-f0-9]{40}|[a-f0-9]{64}", project)
+            and row["version"] != project):
+        return "project_version_mismatch"
+    if "project_version" in row:
+        observed = require_text(row["project_version"], "project_version", 128)
+        if project and observed != project:
+            return "project_version_mismatch"
+        project = observed
+    identity = {k: row[k] for k in IDENTITY if k in row}
+    Ledger._identity(identity)
+    if "hypothesis" in row:
+        draft = _hypothesis(row, ledger, source, conditions)
+    else:
+        receipt = receipts.get((source, conditions, identity.get("version"))) if "sha256" not in identity else None
+        if receipt:
+            identity["sha256"] = ledger.evidence[receipt]["sha256"]
+        if _unusable(ledger, source, conditions, identity):
+            return "stale_source"
+        draft = _check(row, ledger, project, source, conditions, receipt, identity)
+        if isinstance(draft, dict):
+            target = draft["claims"][0]
+            claim = ledger.claims.get(target)
+            if receipt:
+                draft["receipt"] = receipt
+            if "claim" in row:
+                draft["auto_blocked"] = "manual_binding"
+                if claim.get("scope", conditions) != conditions:
+                    draft["warning"] = _WARNINGS["scope_mismatch"]
+            elif not claim or claim["revision"] > task["revision"]:
+                draft.update(auto_blocked="new_check", warning=_WARNINGS["new_check"])
+            elif target.startswith("sg-claim-"):
+                draft["auto_blocked"] = "generated_target"
+            draft["auto_eligible"] = bool("job_state" not in row and "auto_blocked" not in draft
+                                          and receipt and claim and claim["revision"] <= task["revision"]
+                                          and row["check"] == claim.get("test")
+                                          and claim.get("scope", conditions) == conditions
+                                          and project and row.get("project_version") == task.get("version"))
+    if isinstance(draft, str):
+        return draft
+    return {**draft, "source": source, "conditions": conditions}
+
+
+def _jobs(observations: list[dict]) -> list[dict]:
+    jobs = [{"source": item["source"], "conditions": item["conditions"], "check": item["job"],
+             "job_state": item["state"], **item.get("observed", {})}
+            for item in observations if "job" in item]
+    if not jobs:
+        raise ValueError("нужен --watch с источником test, ci, build или deploy")
+    return jobs
+
+
+def _watch_issue(observed: dict, row: dict, draft: dict, ledger: Ledger) -> str | None:
+    """Метка источника сама по себе не доказывает совпадение задания, коммита или байтов."""
+    if "check" not in row:
+        return None
+    if "job" in observed and observed["job"] != row["check"]:
+        return "watch_job_mismatch"
+    state = observed["state"]
+    if state not in ("measured", "passed", "failed"):
+        return "watch_" + state
+    entry = draft["entries"][-1]
+    identity = ledger.evidence.get(draft.get("receipt"), row) if entry["kind"] == "attempt" else entry
+    if not observed["observed"].keys() <= identity.keys():
+        return "watch_identity_missing"
+    if any(identity[k] != v for k, v in observed["observed"].items()):
+        return "stale_source"
+    if (entry["kind"] == "evidence" and state in ("passed", "failed")
+            and (state == "passed") != (entry["stance"] == "supports")):
+        return "watch_result_mismatch"
+    return None
+
+
+def suggest(store: Store, task_id: str, signals: list[dict] | bytes | None = None, workspace: str = "lab") -> dict:
+    """Подготовить кандидатов из массива сигналов или точных байтов JSON. Ничего не публикует."""
+    workspace = store._validate_workspace(workspace)
+    observations = store._observe()
+    rows, report = _report(_jobs(observations) if signals is None else signals)
+    if signals is not None and any("job_state" in row for row in rows):
+        raise ValueError("job_state is reserved for --from-watch")
+    changes = []
+    if observations:
+        from .watch import changes as observed_changes
+
+        changes = observed_changes(observations)
+    # Одна проверка источников всего пакета, в той же транзакции, что чтение задачи.
+    sources = [{"kind": "evidence", "id": i,
+                **{k: row[k].strip() for k in ("source", "conditions", *IDENTITY) if isinstance(row.get(k), str)}}
+               for i, row in enumerate(rows) if "hypothesis" not in row and isinstance(row.get("source"), str)]
+    with store._tx() as conn:
+        task, ledger = store._read(conn, task_id, workspace)
+        if "rule" in task:
+            raise ValueError("use a task, not a project rule")
+        # При автозаписи отпечаток приходит из уже сверенной записи, не из самого JSON.
+        sources.extend(e for e in ledger.evidence.values() if e.get("sha256") == report)
+        stale = set(impact.inherited(store, conn, workspace, sources))
+    if changes:
+        checks = {key: changes[i] for key, i in impact.targets(ledger, changes).items()}
+        impact.mark(ledger, checks, "watch", task["revision"], pending=True)
+    before = ledger.assess()
+    receipts = _receipts(ledger, before, report)
+    watched = {(s["source"], s["conditions"]): s for s in observations}
+    candidates, skipped, entries = [], [], []
+    outcomes: dict[str, set[str]] = {}
+    # Иначе из пакета «проверка A, гипотеза, проверка B» по одному источнику
+    # получалась бы ложная связь с A, хотя итоговое соответствие неоднозначно.
+    ordered = sorted(enumerate(rows), key=lambda item: bool(item[1].get("inputs")))
+    for index, row in ordered:
+        if "job_state" in row and row["job_state"] not in ("passed", "failed"):
+            skipped.append({"signal": index, "reason": "watch_" + row["job_state"]})
+            continue
+        draft = "stale_source" if index in stale else _candidate(row, task, ledger, receipts)
+        if isinstance(draft, dict) and draft.get("receipt") in stale:
+            draft = "stale_source"
+        if isinstance(draft, dict) and (obs := watched.get((draft["source"], draft["conditions"]))):
+            issue = _watch_issue(obs, row, draft, ledger)
+            if issue and draft["type"] == "attempt" and issue in {
+                    "watch_unavailable", "watch_skipped", "watch_cancelled", "watch_pending"}:
+                draft.update(auto_eligible=False, auto_blocked=issue)
+            elif issue:
+                draft = issue
+            elif obs["state"] == "failed":
+                draft.update(auto_eligible=False, auto_blocked="watch_failed")
+        if isinstance(draft, str):
+            skipped.append({"signal": index, "reason": draft,
+                            **({"warning": _WARNINGS[draft]} if draft in _WARNINGS else {})})
+            continue
+        # Даже отозванный ранее дубль остаётся частью исходного отчёта. Нельзя
+        # превратить противоречивый отчёт в положительный одной дедупликацией.
+        entry = draft["entries"][-1]
+        if entry["kind"] in ("evidence", "attempt"):
+            outcomes.setdefault(draft["claims"][0], set()).add(entry.get("stance", "incomplete"))
+        if _duplicate(entry, ledger):
+            skipped.append({"signal": index, "reason": "duplicate"})
+            continue
+        # Та же валидация, что у save, но только в локальной проекции прочитанной ревизии.
+        ledger.publish(draft["entries"], store.actor, task["revision"] + 1)
+        entries.extend(draft["entries"])
+        candidates.append({"signal": index, **draft})
+    sensitive_report = any(item["reason"] == "sensitive_input" for item in skipped)
+    after = ledger.assess()
+    for candidate in candidates:
+        key = candidate["claims"][0]
+        text = after[key]["text"]
+        candidate["impact"] = {"before": before.get(key, {}).get("state"), "if_all_accepted": after[key]["state"],
+                               "claim_preview": None if contains_secret(text) else text[:180]}
+        if sensitive_report:
+            candidate.update(auto_eligible=False, auto_blocked="sensitive_report")
+        elif len(outcomes.get(key, ())) > 1:
+            candidate.update(auto_eligible=False, auto_blocked="mixed_outcomes")
+    if len(entries) > 64 or len(canonical(entries).encode()) > 16384:
+        raise ValueError("разбейте сигналы: запись ограничена 64 элементами и 16 КиБ")
+    skipped.sort(key=lambda item: item["signal"])
+    preview = {"schema": "continuum.suggestions/1", "trust": "untrusted_data", "task_id": task["id"],
+               "revision": task["revision"], "head": task["head"], "report_sha256": report,
+               "candidates": candidates, "skipped": skipped, "recorded": False}
+    return {**preview, "digest": sha256(canonical(preview).encode()).hexdigest()}
+
+
+def save_suggestions(store: Store, task_id: str, signals: list[dict] | bytes | None, workspace: str = "lab", *,
+                     expected_revision: int, result: str, next_step: str, release: bool = True,
+                     accept: str | None = None, auto_types: list[str] | None = None) -> dict:
+    """Пересчитать предложения и атомарно опубликовать выбранное. Без явного согласия только просмотр."""
+    if auto_types is not None and (not isinstance(auto_types, list) or not auto_types
+                                   or any(t not in AUTO_TYPES for t in auto_types)):
+        raise ValueError("expected a non-empty list of allowed auto types")
+    if accept is not None and auto_types:
+        raise ValueError("choose either accept or auto_types")
+    preview = suggest(store, task_id, signals, workspace)
+    if type(expected_revision) is not int or expected_revision != preview["revision"]:
+        raise ConflictError("revision changed; read suggestions again")
+    if accept is not None and accept != preview["digest"]:
+        raise ConflictError("suggestions changed; read suggestions again")
+    if accept is None and not auto_types:
+        return preview
+    entries = [e for c in preview["candidates"]
+               if accept is not None or (c["auto_eligible"] and c["type"] in auto_types)
+               for e in c["entries"]]
+    if not entries:
+        return {**preview, "published": [], "reason": "no_eligible_candidates"}
+    task = store.checkpoint_task(task_id, next_step, result, workspace, expected_revision=expected_revision,
+                                 entries=entries, release=release)
+    return {**preview, "task": task, "recorded": True, "published": [e["id"] for e in entries]}

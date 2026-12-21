@@ -1,0 +1,90 @@
+{
+  "schema": "continuum.reuse-check/1",
+  "model_calls": 0,
+  "plan_sha256": "b39521cbdc4a07afe1842cf509782d8ce3e82464e244ec9ba65efc55fe03ea2a",
+  "cases": 10,
+  "correct": 10,
+  "status": "complete",
+  "results": [
+    {
+      "case": "schema1",
+      "target": "t021",
+      "source": "CLIENT-84",
+      "expected": "recheck",
+      "action": "recheck",
+      "correct": true
+    },
+    {
+      "case": "schema2",
+      "target": "t024",
+      "source": "CLIENT-85",
+      "expected": "use",
+      "action": "use",
+      "correct": true
+    },
+    {
+      "case": "schema3",
+      "target": "t027",
+      "source": "CLIENT-86",
+      "expected": "recheck",
+      "action": "recheck",
+      "correct": true
+    },
+    {
+      "case": "schema4",
+      "target": "t030",
+      "source": "CLIENT-87",
+      "expected": "recheck",
+      "action": "recheck",
+      "correct": true
+    },
+    {
+      "case": "schema5",
+      "target": "t033",
+      "source": "CLIENT-88",
+      "expected": "use",
+      "action": "use",
+      "correct": true
+    },
+    {
+      "case": "schema6",
+      "target": "t036",
+      "source": "CLIENT-89",
+      "expected": "recheck",
+      "action": "recheck",
+      "correct": true
+    },
+    {
+      "case": "schema7",
+      "target": "t039",
+      "source": "CLIENT-90",
+      "expected": "use",
+      "action": "use",
+      "correct": true
+    },
+    {
+      "case": "schema8",
+      "target": "t042",
+      "source": "CLIENT-91",
+      "expected": "recheck",
+      "action": "recheck",
+      "correct": true
+    },
+    {
+      "case": "schema9",
+      "target": "t045",
+      "source": "CLIENT-92",
+      "expected": "use",
+      "action": "use",
+      "correct": true
+    },
+    {
+      "case": "schema10",
+      "target": "t048",
+      "source": "CLIENT-93",
+      "expected": "recheck",
+      "action": "recheck",
+      "correct": true
+    }
+  ]
+}

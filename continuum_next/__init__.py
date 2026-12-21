@@ -3,4 +3,4 @@
 from .store import ConflictError, IntegrityError, Store
 
 __all__ = ["ConflictError", "IntegrityError", "Store"]
-__version__ = "1.0.0"
+__version__ = "2.0.0"

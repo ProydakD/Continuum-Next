@@ -1,5 +1,6 @@
 """Безопасная демонстрация на отдельной базе, без моделей и API."""
 from hashlib import sha256
+import json
 from pathlib import Path
 import tempfile
 
@@ -75,8 +76,50 @@ def export_scenario(path: Path) -> dict:
         return packet
 
 
-def demo(destination: Path | None, *, export: bool = False) -> dict:
-    create = export_scenario if export else scenario
+def impact_scenario(path: Path) -> dict:
+    """Десять клиентов одного контракта, контрольная задача и независимая читающая сессия."""
+    with tempfile.TemporaryDirectory(dir=path.parent) as work:
+        source = Path(work) / "orders.json"
+        source.write_bytes(b'{"quantity":"integer"}\n')
+        digest = sha256(source.read_bytes()).hexdigest()
+        manifest = Path(work) / "watch.json"
+        manifest.write_text(json.dumps({"workspace": "lab", "sources": [
+            {"kind": "file", "source": "api:orders", "conditions": "local", "path": source.name}
+        ]}), encoding="utf-8")
+        author = Store(path, actor="author")
+        ids = []
+        for i in range(11):
+            name = "api:orders" if i < 10 else "api:users"
+            key = author.create_task(f"Клиент {i + 1}", "Проверить контракт", "Сверить", related=ids[:1])["id"]
+            ids.append(key)
+            author.claim_task(key, expected_revision=1)
+            author.finish_task(key, "Клиент совместим", expected_revision=2, conclusions=["client"], entries=[
+                dict(kind="claim", id="schema", text="Поле имеет тип integer"),
+                dict(kind="evidence", id="spec", claim="schema", stance="supports", text="Прочитан контракт",
+                     source=name, conditions="local", sha256=digest),
+                dict(kind="claim", id="client", text="Клиент совместим", requires=["schema"]),
+                dict(kind="evidence", id="check", claim="client", stance="supports",
+                     text="Пройден тест клиента", source=f"test:{i}", conditions="local"),
+            ])
+        source.write_bytes(b'{"quantity":"string"}\n')
+        reader = Store(path, actor="reviewer", watch=manifest)
+        preview = reader.scan()
+        applied = reader.scan(confirm=preview["digest"])
+        repeated = reader.scan(confirm=preview["digest"])
+        fresh = Store(path)
+        now = [fresh.handoff(key)["claims"][-1]["state"] for key in ids]
+        history = sum(fresh.handoff(key, revision=3)["claims"][-1]["state"] == "supported" for key in ids)
+        if (now != ["needs_revalidation"] * 10 + ["supported"] or history != 11
+                or applied["affected_tasks"] != 10 or repeated["status"] != "repeated"):
+            raise RuntimeError("unexpected impact result")
+        return {"schema": "continuum.demo-impact/1", "affected_tasks": applied["affected_tasks"],
+                "example_path": preview["tasks"][0]["claims"][-1]["path"], "control": now[-1],
+                "previous_supported": history, "repeat": repeated["status"], "audit": fresh.audit(),
+                "task_id": ids[0], "control_id": ids[-1]}
+
+
+def demo(destination: Path | None, *, export: bool = False, impact: bool = False) -> dict:
+    create = impact_scenario if impact else export_scenario if export else scenario
     if destination:
         with destination.open("xb"):
             pass

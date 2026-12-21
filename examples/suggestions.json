@@ -1,0 +1,26 @@
+[
+  {
+    "source": "ci:export-42", "conditions": "linux", "project_version": "v1",
+    "check": "test_count", "output": "Ran 3 tests in 0.41s\n\nOK"
+  },
+  {
+    "source": "ci:export-42", "conditions": "linux", "project_version": "v1",
+    "check": "test_count", "output": "3 passed in 0.41s"
+  },
+  {
+    "source": "bench:latency-42", "conditions": "linux",
+    "check": "latency_ms", "actual": 154, "expected": 150, "op": "<="
+  },
+  {
+    "source": "analysis:client", "conditions": "linux",
+    "hypothesis": "Клиент прочитает все строки экспорта", "inputs": ["ci:export-42"]
+  },
+  {
+    "source": "ci:export-43", "conditions": "linux", "project_version": "v1",
+    "check": "test_count", "blocked": "Нет свободного стенда", "seconds": 8, "cost": 0,
+    "retry_when": "После выделения нового стенда"
+  },
+  {
+    "source": "ci:export-43", "conditions": "linux", "check": "test_count", "output": "Collecting tests..."
+  }
+]

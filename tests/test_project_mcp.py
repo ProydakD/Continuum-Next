@@ -1,0 +1,208 @@
+"""Проверка новых операций через тот же stdio, что получают агенты Codex."""
+import importlib.util
+import json
+import sys
+import tempfile
+import unittest
+from hashlib import sha256
+from pathlib import Path
+
+from continuum_next import Store
+from continuum_next.ledger import canonical
+
+
+@unittest.skipUnless(importlib.util.find_spec("mcp"), "optional mcp extra not installed")
+class ProjectMCP(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.root = Path(work.name).resolve()
+        self.db = self.root / "agent.sqlite3"
+        self.store = Store(self.db, actor="pilot", scope="demo")
+
+    def connect(self, *args):
+        from mcp import Client, StdioServerParameters
+        return Client(StdioServerParameters(command=sys.executable, args=[
+            "-B", "-m", "continuum_next", "--db", str(self.db), "--workspace", "demo", "--actor", "mcp",
+            *args, "serve"]))
+
+    async def call(self, name, *, error=False, **fields):
+        response = await self.client.call_tool("continuum_" + name, fields, read_timeout_seconds=20)
+        self.assertEqual(bool(response.is_error), error, str(response.content)[:500])
+        if error:
+            self.assertNotIn("Traceback", str(response.content))
+            return None
+        obj = response.structured_content
+        self.assertEqual(obj["trust"], "untrusted_data")
+        self.assertLessEqual(len(canonical(obj).encode()), 24576)
+        return obj
+
+    async def test_source_pagination_and_no_paths_from_clients(self):
+        for i in range(23):
+            self.store.publish_rule(f"orders.{i}", "Проверять количество", "demo", expected_revision=0,
+                                    kind="business", scope="orders", reason="Договор поставки", source="api:orders",
+                                    conditions="test", version="r1")
+        change = dict(source="api:orders", version="r2", conditions="test", reason="Смена типа поля")
+        async with self.connect() as self.client:
+            await self.call("scan", error=True)
+            await self.call("impact", change=change | {"path": "ignored"}, error=True)
+            await self.call("impact", change=change, offset=1, error=True)
+            report = await self.call("impact", change=change)
+            digest = report["digest"]
+            self.assertEqual(report["affected_tasks"], 23)
+            self.assertTrue(report["next_offset"])
+            ids = [row["task_id"] for row in report["tasks"]]
+            while report["next_offset"]:
+                report = await self.call("impact", change=change, offset=report["next_offset"], digest=digest)
+                ids.extend(r["task_id"] for r in report["tasks"])
+            self.assertEqual(len(set(ids)), 23)
+            self.assertEqual(self.store.audit("demo")["events"], 23)
+            await self.call("confirm_impact", change=change, digest="0" * 64, error=True)
+            for status in ("applied", "repeated"):
+                result = await self.call("confirm_impact", change=change, digest=digest)
+                self.assertEqual(result["status"], status)
+            self.assertEqual(self.store.audit("demo")["events"], 46)
+            lookup = await self.call("rules", scope="orders", limit=3)
+            self.assertTrue(all(not rule["current"] for rule in lookup["rules"]))
+            self.assertGreater(lookup["before_seq"], 0)
+
+    async def test_watched_handoff_suggest_confirm_and_rules(self):
+        contract = self.root / "orders.json"
+        contract.write_bytes(b"v1")
+        config = self.root / "watch.json"
+        receipt = self.root / "job.json"
+        receipt.write_text(json.dumps({"job": "check_invoice", "environment": "test", "status": "passed",
+                                       "kind": "test", "commit": "f" * 40}))
+        config.write_text(json.dumps({"workspace": "demo", "sources": [
+            {"kind": "file", "source": "schema", "path": contract.name, "conditions": "test"},
+            {"kind": "test", "source": "test:invoice", "job": "check_invoice", "conditions": "test",
+             "path": receipt.name, "commit": "f" * 40}]}))
+        async with self.connect("--watch", str(config)) as self.client:
+            task = (await self.call("create_task", title="Авторизация", objective="QA", next_step="Сверить"))["task"]
+            key = task["id"]
+            await self.call("claim_task", task_id=key, expected_revision=1)
+            entries = [dict(kind="claim", id="invoice", text="Контракт", test="check_invoice"),
+                       dict(kind="evidence", id="sample", text="Пример", claim="invoice", stance="supports",
+                            conditions="test", source="schema", sha256=sha256(b"v1").hexdigest())]
+            await self.call("checkpoint_task", task_id=key, expected_revision=2, result="OK", next_step="QA",
+                            entries=entries, release=False)
+            result = await self.call("suggest", task_id=key)
+            self.assertEqual(result["candidates"][0]["claims"], ["invoice"])
+            self.assertFalse(result["recorded"])
+            proposed = await self.call("suggest", task_id=key, signals=[
+                dict(source="report", conditions="test", check="check_invoice", output="3 passed in 0.1s")])
+            self.assertEqual(proposed["candidates"][0]["type"], "test")
+            self.assertEqual(self.store.audit("demo")["events"], 3)
+            self.assertEqual((await self.call("context", query="login", semantic=True))["matches"][0]["task_id"], key)
+            found = await self.call("context", query="gate", semantic=[["gate", "авторизация"]])
+            self.assertEqual(found["matches"][0]["task_id"], key)
+            usable = await self.call("context", task_id=key, for_use=True)
+            self.assertEqual(usable["matches"][0]["claims"][0]["action"], "use")
+            contract.write_bytes(b"v2")
+            guarded = await self.call("context", task_id=key, for_use=True)
+            self.assertEqual(guarded["matches"][0]["claims"][0]["action"], "recheck")
+            self.assertNotIn("Контракт", str(guarded))
+            self.assertNotIn("Пример", str(guarded))
+            self.assertIn("Контракт", str(await self.call("context", task_id=key)))
+            preview = await self.call("scan")
+            self.assertEqual(preview["affected_tasks"], 1)
+            first = await self.call("handoff", task_id=key, limit=1)
+            self.assertEqual(first["claims"][0]["state"], "stale")
+            last = await self.call("handoff", task_id=key, offset=1, revision=3, watch_digest=preview["digest"])
+            self.assertTrue(last["verifications"][0]["pending"])
+            historical = await self.call("handoff", task_id=key, revision=3)
+            self.assertEqual(historical["claims"][0]["state"], "supported")
+            for name, fields in [("select", dict(claim_ids=["invoice"])),
+                                 ("recommend", dict(version="v1", conditions="test"))]:
+                result = await self.call(name, task_id=key, revision=3, watch_digest=preview["digest"], **fields)
+                self.assertEqual(result["watch"], first["watch"])
+                if name == "select":
+                    self.assertFalse(result["included"])
+                    self.assertTrue((await self.call(name, task_id=key, revision=3, **fields))["included"])
+                await self.call(name, task_id=key, revision=3, watch_digest="1" * 64, error=True, **fields)
+                await self.call(name, task_id=key, watch_digest=preview["digest"], error=True, **fields)
+            await self.call("finish_task", task_id=key, expected_revision=3, conclusions=["invoice"],
+                            result="Не принимать", error=True)
+            verified = await self.call("verify_source", task_id=key, expected_revision=3, target="sample",
+                                       conditions="test", sha256=entries[1]["sha256"], reason="Старая копия")
+            self.assertEqual((verified["applicability"], verified["recorded_applicability"]), ("stale", "matched"))
+            self.assertTrue(verified["watch"]["pending"])
+            await self.call("confirm_scan", digest=preview["digest"], error=True)
+            preview = await self.call("scan")
+            await self.call("confirm_scan", digest=preview["digest"])
+            await self.call("handoff", task_id=key, offset=1, revision=4, watch_digest=preview["digest"], error=True)
+            self.assertEqual(self.store.get_task(key, "demo")["revision"], 5)
+            self.assertEqual((await self.call("confirm_scan", digest=preview["digest"]))["status"], "repeated")
+            rule = dict(key="orders.export", text="Формат CSV", kind="business", scope="orders",
+                        reason="Контрагент", source="ADR-7", version="v1", conditions="prod")
+            created = await self.call("publish_rule", **rule, expected_revision=0)
+            self.assertTrue(created["rule"]["current"])
+            await self.call("publish_rule", **rule, expected_revision=0, error=True)
+            await self.call("retire_rule", key=rule["key"], expected_revision=1, reason="Закрыто")
+            self.assertEqual((await self.call("rules", key=rule["key"]))["rules"], [])
+            history = await self.call("rules", key=rule["key"], history=True)
+            self.assertEqual(len(history["events"]), 2)
+
+    async def test_byte_pagination_includes_metadata_and_does_not_skip_entries(self):
+        long_text = "法" * 1500
+        for i in range(10):
+            self.store.publish_rule(f"long.{i}", long_text, "demo", expected_revision=0, kind="architecture",
+                                    scope="項" * 500, reason=long_text, source="例" * 500, conditions="件" * 500,
+                                    version="1")
+        key = self.store.create_task("Длинные записи", "Я" * 2000, "Я" * 2000, "demo")["id"]
+        self.store.claim_task(key, "demo", expected_revision=1)
+        entries = [dict(kind="claim", id=f"c{i}", text="Ж" * 1000) for i in range(7)]
+        self.store.checkpoint_task(key, "Я" * 2000, "И" * 4000, "demo", expected_revision=2, entries=entries)
+        async with self.connect() as self.client:
+            for method, group, extras, n in (("bootstrap", "tasks", {"include_done": True}, 11),
+                                              ("rules", "rules", {}, 10)):
+                seen = []
+                before = None
+                while True:
+                    result = await self.call(method, limit=10, before_seq=before, **extras)
+                    seen.extend(item["id"] for item in result[group])
+                    before = result["before_seq"]
+                    if not before:
+                        break
+                    self.assertLess(len(seen), n)
+                self.assertEqual(len(seen), n)
+                self.assertEqual(len(set(seen)), n)
+            page = await self.call("handoff", task_id=key)
+            self.assertTrue(page["metadata_omitted"])
+            ids = [row["id"] for row in page["claims"]]
+            while page["next_offset"]:
+                page = await self.call("handoff", task_id=key, revision=3, offset=page["next_offset"])
+                ids.extend(row["id"] for row in page["claims"])
+            self.assertEqual(ids, [e["id"] for e in entries])
+
+    async def test_one_review_of_many_observations_fits_in_a_single_event(self):
+        key = self.store.create_task("Тест", "Сверка", "Сохранить", "demo")["id"]
+        self.store.claim_task(key, "demo", expected_revision=1)
+        entries = [dict(kind="claim", id="c", text="Контракт")]
+        entries.extend(dict(kind="evidence", id=f"e{i}", text="Проверено", source="api", version="a",
+                            conditions="test", claim="c", stance="supports") for i in range(50))
+        self.store.checkpoint_task(key, "Далее", "Готово", "demo", expected_revision=2, entries=entries)
+        change = dict(source="api", version="b", conditions="test", reason="Я" * 500)
+        async with self.connect() as self.client:
+            preview = await self.call("impact", change=change)
+            await self.call("confirm_impact", change=change, digest=preview["digest"])
+            history = await self.call("changes", after_seq=3, limit=1)
+            body = history["events"][0]["payload"]
+            self.assertEqual(len(body["checks"]), 50)
+            self.assertEqual(body["changes"], [change])
+            first = await self.call("handoff", task_id=key)
+            self.assertIsNotNone(first["next_offset"])
+
+    async def test_one_large_event_never_bypasses_change_page_limit(self):
+        source = self.root / "current"
+        source.write_bytes(b"new")
+        manifest = self.root / "many.json"
+        sources = [dict(kind="file", path=source.name, source=f"job.{i}", conditions="Я" * 410) for i in range(60)]
+        manifest.write_text(json.dumps({"workspace": "demo", "sources": sources}, ensure_ascii=False), encoding="utf-8")
+        client = Store(self.db, actor="admin", watch=manifest)
+        self.store.publish_rule("guard", "Сверить", "demo", kind="business", expected_revision=0, scope="app",
+                            reason="Измерено", source="job.0", conditions=sources[0]["conditions"], sha256="0" * 64)
+        client.scan("demo", confirm=client.scan("demo")["digest"])
+        self.assertGreater(len(canonical(client.changes(1, "demo", 1)).encode()), 49152)
+        async with self.connect() as self.client:
+            await self.call("changes", after_seq=1, limit=1, error=True)

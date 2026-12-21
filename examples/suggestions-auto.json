@@ -1,0 +1,10 @@
+[
+  {
+    "source": "ci:run-42", "conditions": "linux", "project_version": "v1",
+    "check": "test_rows", "output": "3 passed in 0.07s"
+  },
+  {
+    "source": "ci:run-42", "conditions": "linux", "project_version": "v1",
+    "check": "test_format", "actual": "CSV", "expected": "XML"
+  }
+]

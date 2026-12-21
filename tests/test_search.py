@@ -1,0 +1,145 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from continuum_next import Store
+from continuum_next.ledger import canonical
+
+
+class ProjectSearch(unittest.TestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.store = Store(Path(work.name) / "search.sqlite", actor="search")
+        self.target = self.store.create_task("Сбой авторизации", "Забытый режим", "Воспроизвести",
+                                             version="v1")["id"]
+        self.store.claim_task(self.target, expected_revision=1)
+        self.store.checkpoint_task(self.target, "Проверить заново", "Ответ получен", expected_revision=2,
+                                   release=False, entries=[
+            {"kind": "claim", "id": "test.mode:v2_03", "text": "Режим зависит от ключа"},
+            {"kind": "evidence", "id": "probe", "text": "Нет нового ключа", "stance": "supports",
+             "claim": "test.mode:v2_03", "source": "client/spec#57", "version": "old", "conditions": "dev"},
+        ])
+
+    def find(self, query, **kwargs):
+        indexed = self.store.context(query, **kwargs)
+        self.assertEqual(self.store.context(query, full_scan=True, **kwargs), indexed)
+        return [r["task_id"] for r in indexed["matches"]]
+
+    def test_russian_inflections_and_literal_codes(self):
+        for word in ("авторизация", "АВТОРИЗАЦИЕЙ", "авторизацию", "авторизациями", "авторизациях",
+                     "ключом", "ключей", "режима", "client/spec#57", "test.mode:v2_03", self.target):
+            with self.subTest(word=word):
+                self.assertEqual(self.find(word), [self.target])
+        for index in range(6):
+            self.store.create_task("Test mode v2 03", "test.mode:v2_03", str(index))
+        self.assertEqual(self.find("TEST.mode:V2_03", limit=1), [self.target])
+        other = self.store.create_task("Сосед", "Код", "Шаг")["id"]
+        self.store.claim_task(other, expected_revision=1)
+        self.store.finish_task(other, "OK", expected_revision=2, entries=[
+            {"kind": "claim", "id": "TEST.mode:V2_03", "text": "Режим без ключа"},
+        ])
+        self.assertEqual(self.find("test.mode:v2_03", limit=1), [self.target])
+        self.assertEqual(self.find("TEST.mode:V2_03", limit=1), [other])
+
+    def test_optional_concepts_project_aliases_and_isolation(self):
+        self.assertEqual(self.find("login"), [])
+        for index in range(7):
+            self.store.create_task(f"Ошибка очереди {index}", "Регистрация", "Решить")
+        foreign = self.store.create_task("Ошибка входа", "login", "Решить", workspace="foreign")["id"]
+        for query in ("авторизация", "ошибка входа", "login", "вход"):
+            matches = self.find(query, semantic=True)
+            self.assertEqual(matches[0], self.target)
+            self.assertNotIn(foreign, matches)
+        self.assertNotIn(self.target, self.find("ошибка входа"))
+        self.assertNotIn(self.target, self.find("выход", semantic=True))
+        self.assertEqual(self.find("core.api", semantic=[["core.api", "режим"]]), [self.target])
+        self.assertEqual(self.find("core.api", semantic=True), [])
+        self.assertEqual(self.find("login", workspace="foreign", semantic=True), [foreign])
+
+    def test_literal_ids_even_when_words_are_stopwords(self):
+        examples = ["a-", "AND::", "of_", "a."]
+        self.store.checkpoint_task(self.target, "Далее", "Наблюдения", expected_revision=3, entries=[
+            {"kind": "claim", "id": key, "text": "Режим"} for key in examples
+        ])
+        for key in examples:
+            with self.subTest(key=key):
+                self.assertEqual(self.find(key), [self.target])
+
+    def test_only_latest_rule_searchable_after_replacement_and_retirement(self):
+        opts = dict(kind="architecture", source="ADR:1", scope="client", reason="Поддержка миграции",
+                    conditions="dev")
+        self.store.publish_rule("cart", "Использовать legacy", version="a", expected_revision=0, **opts)
+        current = self.store.publish_rule("cart", "Использовать modern", version="b", expected_revision=1, **opts)
+        self.assertEqual(self.find("legacy"), [])
+        self.assertEqual(self.find("modern"), [current["id"]])
+        rule = self.store.context("cart")["matches"][0]["rule"]
+        self.assertEqual(rule["source"], "ADR:1")
+        self.assertTrue(rule["usable"])
+        self.store.retire_rule("cart", reason="Архив", expected_revision=2)
+        self.assertEqual(self.find("cart"), [])
+        self.assertEqual(self.find("modern"), [])
+        card = self.store.context(task_id=current["id"])["matches"][0]
+        self.assertTrue(card["rule"]["retired"])
+        self.assertFalse(card["rule"]["usable"])
+
+    def test_matching_does_not_make_stale_evidence_usable(self):
+        self.store.verify_source(self.target, "probe", expected_revision=3, conditions="dev", version="new",
+                                 reason="Смена поставщика")
+        result = self.store.context("login", semantic=True, conditions="dev", version="v1")
+        self.assertEqual(result["matches"], self.store.context("авторизации", conditions="dev",
+                                                               version="v1")["matches"])
+        claim = result["matches"][0]["claims"][0]
+        self.assertEqual(claim["state"], "stale")
+        self.assertFalse(claim["usable"])
+        self.assertFalse(claim["evidence"][0]["active"])
+        self.assertEqual(self.store.handoff(self.target, revision=3)["claims"][0]["state"], "supported")
+
+    def test_limits_and_malformed_concepts(self):
+        invalid = [None, 1, [], {}, "yes", [None], [["a"]], [["one", "one"]], [["one", "x" * 65]],
+                   [["one", "три слова"]], [["ok", 1]], [["a", "b"]] * 65, [[str(i) for i in range(17)]]]
+        for value in invalid:
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.store.context("login", semantic=value)
+        with self.assertRaises(ValueError):
+            self.store.context("login", full_scan=1)
+        # Более 500 различных токенов в фокусе: запрос разбивается на несколько SQL-порций.
+        objective = " ".join(chr(0x4e00 + i) for i in range(600))
+        anchor = self.store.create_task("Узел", objective, "Шаг")["id"]
+        first = self.store.create_task(objective[0], "Пример", "Шаг")["id"]
+        last = self.store.create_task(objective[-1], "Пример", "Шаг")["id"]
+        opts = dict(task_id=anchor, max_bytes=2048)
+        self.assertEqual(self.find(None, **opts), [anchor, last, first])
+        self.assertLessEqual(len(canonical(self.store.context(**opts)).encode()), 2048)
+
+    def test_large_rule_origin_does_not_displace_card(self):
+        task = self.store.create_task("Расчёт", "Проверка", "Готово")["id"]
+        self.store.claim_task(task, expected_revision=1)
+        # 31 промежуточный вывод + 31 источник. Длинные имена остаются в истории.
+        records, parent = [], []
+        for i in range(31):
+            name, source = f"n{i}" + "x" * 60, f"s{i}" + "y" * 60
+            records.extend([
+                dict(kind="claim", id=name, text="x", requires=parent),
+                dict(kind="evidence", id=source, source=f"s{i}", version="a", claim=name,
+                     text="y", stance="supports"),
+            ])
+            parent = [name]
+        records.extend([dict(kind="claim", id="total", text="Итог", requires=parent),
+                        dict(kind="evidence", id="test", source="memo", version="a", conditions="dev",
+                             claim="total", text="OK", stance="supports")])
+        self.store.finish_task(task, "OK", expected_revision=2, entries=records, conclusions=["total"])
+        published = self.store.publish_rule("total", "Количество", kind="business", scope="client",
+                                            reason="Основание", source="memo", version="a", conditions="dev",
+                                            origin_task=task, origin_evidence="test", expected_revision=0)
+        opts = dict(task_id=published["id"], max_bytes=2048, limit=1)
+        result = self.store.context(**opts)
+        self.assertEqual(result, self.store.context(**opts, full_scan=True))
+        self.assertLessEqual(len(canonical(result).encode()), 2048)
+        card = result["matches"][0]
+        self.assertTrue(card["truncated"])
+        self.assertNotIn("usable", card["rule"])
+        self.assertEqual(card["rule"]["origin"], {"task_id": task, "revision": 3, "basis_count": 62})
+        full = self.store.context(**(opts | {"max_bytes": 65536}))["matches"][0]
+        self.assertEqual(full["rule"]["origin"], published["origin"])
+        self.assertTrue(full["rule"]["usable"])

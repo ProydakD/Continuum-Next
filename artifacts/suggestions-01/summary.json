@@ -1,0 +1,430 @@
+{
+  "schema": "continuum.handoff-comparison/1",
+  "fixture_sha256": "84996cae11c638b332ef19cac13a171463cd18cbc82d76c66640929e13d4cd44",
+  "suggestions_sha256": "0bfc22cc3b47d36d2367d0b432e02868458dce9a9565176f51dbbf22ad40a573",
+  "cases": 8,
+  "signals": 30,
+  "manual": 17,
+  "proposed": 17,
+  "published": 0,
+  "exact": 7,
+  "errors": {
+    "missed_bases": 0,
+    "wrong_types": 0,
+    "false_links": 2,
+    "missing_links": 2,
+    "duplicates": 0,
+    "extra": 0
+  },
+  "generation_ms": 27.395,
+  "reviewer": "agent",
+  "review_seconds": 35.968,
+  "correction_seconds": 4.732,
+  "corrected_exact": 8,
+  "trials": [
+    {
+      "topic": "Передача проверки выгрузки",
+      "labels": [
+        [
+          1,
+          "test",
+          [
+            "rows"
+          ]
+        ],
+        [
+          3,
+          "counterexample",
+          [
+            "format"
+          ]
+        ]
+      ],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 0,
+        "missing_links": 0,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 2.225,
+      "review_seconds": 13.314,
+      "correction_seconds": 0.0,
+      "bindings": {},
+      "rerun_ms": 0.0,
+      "final_labels": [
+        [
+          1,
+          "test",
+          [
+            "rows"
+          ]
+        ],
+        [
+          3,
+          "counterexample",
+          [
+            "format"
+          ]
+        ]
+      ],
+      "corrected_exact": true
+    },
+    {
+      "topic": "Предельная задержка и другой стенд",
+      "labels": [
+        [
+          0,
+          "observation",
+          [
+            "latency"
+          ]
+        ],
+        [
+          2,
+          "counterexample",
+          [
+            "latency"
+          ]
+        ],
+        [
+          3,
+          "observation",
+          [
+            "format"
+          ]
+        ]
+      ],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 0,
+        "missing_links": 0,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 2.769,
+      "review_seconds": 2.914,
+      "correction_seconds": 0.0,
+      "bindings": {},
+      "rerun_ms": 0.0,
+      "final_labels": [
+        [
+          0,
+          "observation",
+          [
+            "latency"
+          ]
+        ],
+        [
+          2,
+          "counterexample",
+          [
+            "latency"
+          ]
+        ],
+        [
+          3,
+          "observation",
+          [
+            "format"
+          ]
+        ]
+      ],
+      "corrected_exact": true
+    },
+    {
+      "topic": "Зависимости и неподтверждённое предположение",
+      "labels": [
+        [
+          0,
+          "dependency",
+          [
+            "format"
+          ]
+        ],
+        [
+          1,
+          "dependency",
+          [
+            "format",
+            "rows"
+          ]
+        ],
+        [
+          2,
+          "hypothesis",
+          []
+        ]
+      ],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 0,
+        "missing_links": 0,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 4.676,
+      "review_seconds": 2.573,
+      "correction_seconds": 0.0,
+      "bindings": {},
+      "rerun_ms": 0.0,
+      "final_labels": [
+        [
+          0,
+          "dependency",
+          [
+            "format"
+          ]
+        ],
+        [
+          1,
+          "dependency",
+          [
+            "format",
+            "rows"
+          ]
+        ],
+        [
+          2,
+          "hypothesis",
+          []
+        ]
+      ],
+      "corrected_exact": true
+    },
+    {
+      "topic": "Сбой инфраструктуры не опровергает контракт",
+      "labels": [
+        [
+          0,
+          "attempt",
+          [
+            "rows"
+          ]
+        ],
+        [
+          1,
+          "attempt",
+          [
+            "format"
+          ]
+        ],
+        [
+          3,
+          "counterexample",
+          [
+            "client"
+          ]
+        ]
+      ],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 0,
+        "missing_links": 0,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 4.254,
+      "review_seconds": 3.099,
+      "correction_seconds": 0.0,
+      "bindings": {},
+      "rerun_ms": 0.0,
+      "final_labels": [
+        [
+          0,
+          "attempt",
+          [
+            "rows"
+          ]
+        ],
+        [
+          1,
+          "attempt",
+          [
+            "format"
+          ]
+        ],
+        [
+          3,
+          "counterexample",
+          [
+            "client"
+          ]
+        ]
+      ],
+      "corrected_exact": true
+    },
+    {
+      "topic": "Две версии контракта",
+      "labels": [
+        [
+          1,
+          "counterexample",
+          [
+            "rows"
+          ]
+        ]
+      ],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 0,
+        "missing_links": 0,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 3.048,
+      "review_seconds": 2.501,
+      "correction_seconds": 0.0,
+      "bindings": {},
+      "rerun_ms": 0.0,
+      "final_labels": [
+        [
+          1,
+          "counterexample",
+          [
+            "rows"
+          ]
+        ]
+      ],
+      "corrected_exact": true
+    },
+    {
+      "topic": "Node.js: один успех и один незавершённый запуск",
+      "labels": [
+        [
+          0,
+          "test",
+          [
+            "client"
+          ]
+        ],
+        [
+          1,
+          "attempt",
+          [
+            "client"
+          ]
+        ],
+        [
+          2,
+          "counterexample",
+          [
+            "client"
+          ]
+        ]
+      ],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 0,
+        "missing_links": 0,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 3.965,
+      "review_seconds": 3.688,
+      "correction_seconds": 0.0,
+      "bindings": {},
+      "rerun_ms": 0.0,
+      "final_labels": [
+        [
+          0,
+          "test",
+          [
+            "client"
+          ]
+        ],
+        [
+          1,
+          "attempt",
+          [
+            "client"
+          ]
+        ],
+        [
+          2,
+          "counterexample",
+          [
+            "client"
+          ]
+        ]
+      ],
+      "corrected_exact": true
+    },
+    {
+      "topic": "Мусор и неподписанные заметки",
+      "labels": [],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 0,
+        "missing_links": 0,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 3.916,
+      "review_seconds": 3.981,
+      "correction_seconds": 0.0,
+      "bindings": {},
+      "rerun_ms": 0.0,
+      "final_labels": [],
+      "corrected_exact": true
+    },
+    {
+      "topic": "Смена имени проверки: владелец связывает export_row_count с rows",
+      "labels": [
+        [
+          0,
+          "test",
+          [
+            "new:export_row_count"
+          ]
+        ],
+        [
+          1,
+          "dependency",
+          [
+            "new:export_row_count"
+          ]
+        ]
+      ],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 2,
+        "missing_links": 2,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 2.542,
+      "review_seconds": 3.898,
+      "correction_seconds": 4.732,
+      "bindings": {
+        "0": "rows"
+      },
+      "rerun_ms": 2.925,
+      "final_labels": [
+        [
+          0,
+          "test",
+          [
+            "rows"
+          ]
+        ],
+        [
+          1,
+          "dependency",
+          [
+            "rows"
+          ]
+        ]
+      ],
+      "corrected_exact": true
+    }
+  ]
+}
