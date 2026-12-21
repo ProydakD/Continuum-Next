@@ -1,0 +1,51 @@
+"""Правила сверки движения товаров и инвентаризации, редакция 2."""
+from collections import Counter
+from datetime import datetime
+from typing import Iterable
+
+from records import Count, Difference, Event, Key
+
+
+def balances(events: Iterable[Event], cutoff: datetime) -> dict[Key, int]:
+    totals: Counter[Key] = Counter()
+    seen: dict[tuple[str, str], Event] = {}
+    for event in events:
+        if event.occurred_at > cutoff:
+            continue
+        event_key = event.warehouse, event.event_id
+        if event_key in seen:
+            if event != seen[event_key]:
+                raise ValueError(f"Противоречивые данные движения {event_key}")
+            continue
+        seen[event_key] = event
+        totals[event.warehouse, event.sku] += event.delta
+    return dict(totals)
+
+
+def quantities(counts: Iterable[Count]) -> dict[Key, int]:
+    # Старые редакции тоже нужны для выявления противоречивых повторов.
+    revisions: dict[Key, dict[int, int]] = {}
+    for count in counts:
+        key = count.warehouse, count.sku
+        readings = revisions.setdefault(key, {})
+        if count.revision in readings and readings[count.revision] != count.counted:
+            raise ValueError(f"Противоречивые замеры {key} в редакции {count.revision}")
+        readings[count.revision] = count.counted
+    return {key: readings[max(readings)] for key, readings in revisions.items()}
+
+
+def differences(expected: dict[Key, int], counted: dict[Key, int]) -> list[Difference]:
+    result = []
+    for key in sorted(expected.keys() | counted.keys()):
+        balance = expected.get(key)
+        quantity = counted.get(key)
+        variance = None
+        if quantity is None:
+            status = "uncounted"
+        elif balance is None:
+            status = "unexpected"
+        else:
+            variance = quantity - balance
+            status = "shortage" if variance < 0 else "surplus" if variance > 0 else "ok"
+        result.append(Difference(*key, balance, quantity, variance, status))
+    return result

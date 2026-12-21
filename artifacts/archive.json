@@ -1,0 +1,42 @@
+{
+  "E008": {
+    "source_sha256": "e50c6a3ff3a43a82885da6a57b5807cc7b34036571b6b1668ec8d8724f98174a",
+    "worlds": 60,
+    "assigned": 960,
+    "failed_or_unverified": 182,
+    "rates_percent": {
+      "C0": 29.3333,
+      "C1": 92.6667,
+      "T1": 66.5833,
+      "T2": 89.6667,
+      "SINGLE-A": 57.25,
+      "SINGLE-B": 28.9167,
+      "FULL-JOURNAL": 98.1667
+    },
+    "checked_contrasts": 8
+  },
+  "journal": {
+    "original_rows": 1800,
+    "exact": {
+      "core": 600,
+      "gpt-6.2-sol": 531,
+      "gpt-6.3-astra": 600
+    },
+    "longest_incorrect_streak": {
+      "core": 0,
+      "gpt-6.2-sol": 69,
+      "gpt-6.3-astra": 0
+    },
+    "next_exact_steps": 600,
+    "next_tasks": 6,
+    "next_events": 1218,
+    "archived_incremental_pairs": 120,
+    "archived_flags": {
+      "full": 120,
+      "incremental": 120,
+      "fault_full": 120,
+      "fault_incremental": 120,
+      "equal": 120
+    }
+  }
+}

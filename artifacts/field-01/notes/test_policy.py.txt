@@ -1,0 +1,84 @@
+"""Проверка правил складской сверки второй редакции."""
+from datetime import datetime, timedelta, timezone
+import unittest
+
+from policy import balances, differences, quantities
+from records import Count, Difference, Event
+
+
+CUTOFF = datetime(2026, 12, 1, 10, tzinfo=timezone.utc)
+
+
+class BalancesTests(unittest.TestCase):
+    def test_offset_boundary_and_identical_resubmission(self):
+        boundary = datetime.fromisoformat("2026-12-01T14:00:00+04:00")
+        event = Event("East", "id", "BOOK", boundary, 7)
+        future = event._replace(occurred_at=boundary + timedelta(microseconds=1), delta=9)
+        events = [future, event, event._replace(occurred_at=CUTOFF), future]
+        self.assertEqual(balances(iter(events), CUTOFF), {("East", "BOOK"): 7})
+
+    def test_event_id_scoped_to_warehouse_and_zero_balance_retained(self):
+        events = [
+            Event("East", "a", "BOOK", CUTOFF, 5),
+            Event("east", "a", "BOOK", CUTOFF, -2),
+            Event("East", "b", "BOOK", CUTOFF, -5),
+            Event("East", "c", "book", CUTOFF, 3),
+        ]
+        self.assertEqual(balances(iter(events), CUTOFF), {
+            ("East", "BOOK"): 0, ("east", "BOOK"): -2, ("East", "book"): 3,
+        })
+
+    def test_conflicting_resubmissions(self):
+        event = Event("East", "a", "BOOK", CUTOFF, -1)
+        for change in ({"sku": "PEN"}, {"delta": 1}, {"occurred_at": CUTOFF - timedelta(seconds=1)}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                balances([event, event._replace(**change)], CUTOFF)
+
+
+class QuantitiesTests(unittest.TestCase):
+    def test_highest_revision_in_any_order_including_zero_and_repeats(self):
+        counts = [
+            Count("East", "BOOK", 7, 0),
+            Count("East", "BOOK", 2, 5),
+            Count("East", "BOOK", 7, 0),
+            Count("East", "book", 3, 5),
+            Count("East", "book", 4, 8),
+            Count("east", "BOOK", 7, 6),
+        ]
+        self.assertEqual(quantities(iter(counts)), {
+            ("East", "BOOK"): 0, ("East", "book"): 8, ("east", "BOOK"): 6,
+        })
+
+    def test_tie_even_in_superseded_revision(self):
+        latest = Count("West", "MAP", 4, 8)
+        old = Count("West", "MAP", 1, 0)
+        conflict = old._replace(counted=3)
+        for counts in ([latest, old, conflict], [old, latest, conflict], [old, conflict]):
+            with self.subTest(counts=counts), self.assertRaises(ValueError):
+                quantities(iter(counts))
+
+
+class DifferencesTests(unittest.TestCase):
+    def test_missing_is_not_zero_and_union_is_sorted(self):
+        expected = {("West", "PEN"): 0, ("East", "BOOK"): 0}
+        counted = {("West", "PEN"): 0, ("East", "BAG"): 0}
+        self.assertEqual(differences(expected, counted), [
+            Difference("East", "BAG", None, 0, None, "unexpected"),
+            Difference("East", "BOOK", 0, None, None, "uncounted"),
+            Difference("West", "PEN", 0, 0, 0, "ok"),
+        ])
+
+    def test_signed_variances(self):
+        expected = {("East", "BOOK"): 6, ("East", "PEN"): 1}
+        counted = {("East", "PEN"): 5, ("East", "BOOK"): 3}
+        self.assertEqual(differences(expected, counted), [
+            Difference("East", "BOOK", 6, 3, -3, "shortage"),
+            Difference("East", "PEN", 1, 5, 4, "surplus"),
+        ])
+
+    def test_empty_warehouse(self):
+        self.assertEqual(differences(balances(iter(()), CUTOFF), quantities(iter(()))), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

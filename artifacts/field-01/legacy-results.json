@@ -1,0 +1,103 @@
+{
+  "policy": "8e329a31f0a60bec5eeef62597e8078d848d2210aca3bad4f630e3e52bc6d117",
+  "tests": "10f3a6dd52f5a72962cfee1ae7610a973d79d36dab65e2aea0905dbb91d8cf8e",
+  "elapsed_ns": 14741300,
+  "cases": [
+    {
+      "id": "test_acceptance.Comparison.test_both_one_sided",
+      "passed": false
+    },
+    {
+      "id": "test_acceptance.Comparison.test_empty",
+      "passed": true
+    },
+    {
+      "id": "test_acceptance.Comparison.test_equal_zero",
+      "passed": true
+    },
+    {
+      "id": "test_acceptance.Comparison.test_negative_book_balance",
+      "passed": true
+    },
+    {
+      "id": "test_acceptance.Comparison.test_shortage",
+      "passed": true
+    },
+    {
+      "id": "test_acceptance.Comparison.test_stable_order_and_type",
+      "passed": true
+    },
+    {
+      "id": "test_acceptance.Comparison.test_surplus",
+      "passed": true
+    },
+    {
+      "id": "test_acceptance.Comparison.test_zero_missing",
+      "passed": false
+    },
+    {
+      "id": "test_acceptance.Movements.test_absolute_boundary",
+      "passed": false
+    },
+    {
+      "id": "test_acceptance.Movements.test_conflicting_instant",
+      "passed": false
+    },
+    {
+      "id": "test_acceptance.Movements.test_conflicting_product",
+      "passed": false
+    },
+    {
+      "id": "test_acceptance.Movements.test_conflicting_quantity",
+      "passed": false
+    },
+    {
+      "id": "test_acceptance.Movements.test_filter_precedes_duplicate_detection",
+      "passed": true
+    },
+    {
+      "id": "test_acceptance.Movements.test_repeated_delivery",
+      "passed": true
+    },
+    {
+      "id": "test_acceptance.Movements.test_scoped_id",
+      "passed": false
+    },
+    {
+      "id": "test_acceptance.Movements.test_signed_balance_and_zero",
+      "passed": true
+    },
+    {
+      "id": "test_acceptance.Recounts.test_empty",
+      "passed": true
+    },
+    {
+      "id": "test_acceptance.Recounts.test_identical_retransmission",
+      "passed": false
+    },
+    {
+      "id": "test_acceptance.Recounts.test_latest_conflict",
+      "passed": false
+    },
+    {
+      "id": "test_acceptance.Recounts.test_numeric_highest_independent_of_order",
+      "passed": false
+    },
+    {
+      "id": "test_acceptance.Recounts.test_obsolete_conflict",
+      "passed": false
+    },
+    {
+      "id": "test_acceptance.Recounts.test_replace_not_sum",
+      "passed": false
+    },
+    {
+      "id": "test_acceptance.Recounts.test_separate_scopes",
+      "passed": true
+    },
+    {
+      "id": "test_acceptance.Recounts.test_zero_is_a_measurement",
+      "passed": false
+    }
+  ]
+}

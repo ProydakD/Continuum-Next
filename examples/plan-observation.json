@@ -1,0 +1,11 @@
+[
+  {
+    "kind":"attempt","id":"trace-1","text":"Сверить счётчик сразу после фильтра",
+    "version":"v1","conditions":"export-16","seconds":12,"cost":0,
+    "hypotheses":["input","filter","dedup","cache","writer"],
+    "status":"observed","experiment":"trace","outcome":"missing",
+    "result":"После фильтра уже 15 строк, обработка дублей ещё не начиналась",
+    "source":"fixture:export-16/trace:42",
+    "retry_when":"Изменились версия фильтра, набор данных или сам счётчик"
+  }
+]

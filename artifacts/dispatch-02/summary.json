@@ -1,0 +1,43 @@
+{
+  "mode": "live",
+  "planned_worlds": 12,
+  "model_calls": 36,
+  "transport_cases": 12,
+  "status": "complete",
+  "unknown_usage": 0,
+  "arms": {
+    "shortlist": {
+      "input_tokens": 5424,
+      "output_tokens": 266,
+      "completed": 12,
+      "exact": 5,
+      "selected": 9,
+      "feasible": 6,
+      "total": 8
+    },
+    "journal": {
+      "input_tokens": 8919,
+      "output_tokens": 300,
+      "completed": 12,
+      "exact": 1,
+      "selected": 6,
+      "feasible": 3,
+      "total": 4
+    },
+    "next": {
+      "input_tokens": 9909,
+      "output_tokens": 284,
+      "completed": 12,
+      "exact": 6,
+      "selected": 9,
+      "feasible": 7,
+      "total": 10
+    }
+  },
+  "audit": {
+    "workspace": "lab",
+    "tasks": 12,
+    "events": 60,
+    "anchor": "7bad8734ddfe385180ed22bd48bbf9c532ee42445f6ed5495e3a0ab6d910ccb4"
+  }
+}

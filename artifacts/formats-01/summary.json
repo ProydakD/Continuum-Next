@@ -1,0 +1,729 @@
+{
+  "mode": "live",
+  "status": "complete",
+  "version": "build-routes/1",
+  "design": {
+    "flags": "symbols",
+    "layout": "rows",
+    "order": "route/check/proof",
+    "partition": "all"
+  },
+  "plan_sha256": "c3d0171e3a154dff8ea0431b8e42dae2fa83efc68a232f675cd2cd202e964146",
+  "train": {
+    "memo": {
+      "worlds": 4,
+      "initial": {
+        "route": 4,
+        "citations": 4,
+        "exact": 4
+      },
+      "corrected": {
+        "route": 4,
+        "citations": 4,
+        "exact": 4,
+        "old_selection": 0
+      },
+      "paired_exact": 4,
+      "sources": 69,
+      "retained": 69,
+      "extra": 0,
+      "bytes": 6080,
+      "local_ns": 2363700,
+      "roundtrips": null,
+      "control_exact": null,
+      "tokens": 11272,
+      "cost": {
+        "design": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "write": {
+          "attempts": 8,
+          "unknown_usage": 0,
+          "input_tokens": 4836,
+          "output_tokens": 1938,
+          "ns": 32141543400
+        },
+        "read": {
+          "attempts": 8,
+          "unknown_usage": 0,
+          "input_tokens": 4146,
+          "output_tokens": 352,
+          "ns": 16346066600
+        }
+      }
+    },
+    "graph": {
+      "worlds": 4,
+      "initial": {
+        "route": 4,
+        "citations": 4,
+        "exact": 4
+      },
+      "corrected": {
+        "route": 4,
+        "citations": 4,
+        "exact": 4,
+        "old_selection": 0
+      },
+      "paired_exact": 4,
+      "sources": 69,
+      "retained": 69,
+      "extra": 0,
+      "bytes": 8751,
+      "local_ns": 2852700,
+      "roundtrips": 8,
+      "control_exact": 8,
+      "tokens": 5591,
+      "cost": {
+        "design": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "write": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "read": {
+          "attempts": 8,
+          "unknown_usage": 0,
+          "input_tokens": 5207,
+          "output_tokens": 384,
+          "ns": 14915718900
+        }
+      }
+    },
+    "records": {
+      "worlds": 4,
+      "initial": {
+        "route": 4,
+        "citations": 4,
+        "exact": 4
+      },
+      "corrected": {
+        "route": 4,
+        "citations": 4,
+        "exact": 4,
+        "old_selection": 0
+      },
+      "paired_exact": 4,
+      "sources": 69,
+      "retained": 69,
+      "extra": 0,
+      "bytes": 8562,
+      "local_ns": 2855300,
+      "roundtrips": 8,
+      "control_exact": 8,
+      "tokens": 5440,
+      "cost": {
+        "design": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "write": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "read": {
+          "attempts": 8,
+          "unknown_usage": 0,
+          "input_tokens": 5086,
+          "output_tokens": 354,
+          "ns": 14495567900
+        }
+      }
+    },
+    "rules": {
+      "worlds": 4,
+      "initial": {
+        "route": 4,
+        "citations": 4,
+        "exact": 4
+      },
+      "corrected": {
+        "route": 4,
+        "citations": 4,
+        "exact": 4,
+        "old_selection": 0
+      },
+      "paired_exact": 4,
+      "sources": 69,
+      "retained": 69,
+      "extra": 0,
+      "bytes": 7604,
+      "local_ns": 2781700,
+      "roundtrips": 8,
+      "control_exact": 8,
+      "tokens": 5499,
+      "cost": {
+        "design": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "write": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "read": {
+          "attempts": 8,
+          "unknown_usage": 0,
+          "input_tokens": 5131,
+          "output_tokens": 368,
+          "ns": 15047299000
+        }
+      }
+    },
+    "table": {
+      "worlds": 4,
+      "initial": {
+        "route": 4,
+        "citations": 4,
+        "exact": 4
+      },
+      "corrected": {
+        "route": 4,
+        "citations": 4,
+        "exact": 4,
+        "old_selection": 0
+      },
+      "paired_exact": 4,
+      "sources": 69,
+      "retained": 69,
+      "extra": 0,
+      "bytes": 4127,
+      "local_ns": 2720000,
+      "roundtrips": 8,
+      "control_exact": 8,
+      "tokens": 4922,
+      "cost": {
+        "design": {
+          "attempts": 1,
+          "unknown_usage": 0,
+          "input_tokens": 267,
+          "output_tokens": 28,
+          "ns": 2153984400
+        },
+        "write": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "read": {
+          "attempts": 8,
+          "unknown_usage": 0,
+          "input_tokens": 4247,
+          "output_tokens": 380,
+          "ns": 18196258100
+        }
+      }
+    }
+  },
+  "winner": "table",
+  "freeze_sha256": "226f5f53b18a3f31c4db3ec546898f5a469bde39a837fc8272143aa533d65593",
+  "holdout": {
+    "memo": {
+      "worlds": 6,
+      "initial": {
+        "route": 6,
+        "citations": 6,
+        "exact": 6
+      },
+      "corrected": {
+        "route": 6,
+        "citations": 5,
+        "exact": 5,
+        "old_selection": 0
+      },
+      "paired_exact": 5,
+      "sources": 103,
+      "retained": 102,
+      "extra": 0,
+      "bytes": 9340,
+      "local_ns": 5209400,
+      "roundtrips": null,
+      "control_exact": null,
+      "tokens": 16972,
+      "cost": {
+        "design": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "write": {
+          "attempts": 12,
+          "unknown_usage": 0,
+          "input_tokens": 7191,
+          "output_tokens": 2970,
+          "ns": 51575077900
+        },
+        "read": {
+          "attempts": 12,
+          "unknown_usage": 0,
+          "input_tokens": 6282,
+          "output_tokens": 529,
+          "ns": 22498802300
+        }
+      }
+    },
+    "graph": {
+      "worlds": 6,
+      "initial": {
+        "route": 6,
+        "citations": 6,
+        "exact": 6
+      },
+      "corrected": {
+        "route": 6,
+        "citations": 6,
+        "exact": 6,
+        "old_selection": 0
+      },
+      "paired_exact": 6,
+      "sources": 103,
+      "retained": 103,
+      "extra": 0,
+      "bytes": 13076,
+      "local_ns": 4463500,
+      "roundtrips": 12,
+      "control_exact": 12,
+      "tokens": 8358,
+      "cost": {
+        "design": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "write": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "read": {
+          "attempts": 12,
+          "unknown_usage": 0,
+          "input_tokens": 7814,
+          "output_tokens": 544,
+          "ns": 22252904800
+        }
+      }
+    },
+    "records": {
+      "worlds": 6,
+      "initial": {
+        "route": 6,
+        "citations": 6,
+        "exact": 6
+      },
+      "corrected": {
+        "route": 6,
+        "citations": 6,
+        "exact": 6,
+        "old_selection": 0
+      },
+      "paired_exact": 6,
+      "sources": 103,
+      "retained": 103,
+      "extra": 0,
+      "bytes": 12777,
+      "local_ns": 4606100,
+      "roundtrips": 12,
+      "control_exact": 12,
+      "tokens": 8160,
+      "cost": {
+        "design": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "write": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "read": {
+          "attempts": 12,
+          "unknown_usage": 0,
+          "input_tokens": 7627,
+          "output_tokens": 533,
+          "ns": 21925691700
+        }
+      }
+    },
+    "rules": {
+      "worlds": 6,
+      "initial": {
+        "route": 6,
+        "citations": 6,
+        "exact": 6
+      },
+      "corrected": {
+        "route": 6,
+        "citations": 6,
+        "exact": 6,
+        "old_selection": 0
+      },
+      "paired_exact": 6,
+      "sources": 103,
+      "retained": 103,
+      "extra": 0,
+      "bytes": 11378,
+      "local_ns": 4491100,
+      "roundtrips": 12,
+      "control_exact": 12,
+      "tokens": 8251,
+      "cost": {
+        "design": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "write": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "read": {
+          "attempts": 12,
+          "unknown_usage": 0,
+          "input_tokens": 7706,
+          "output_tokens": 545,
+          "ns": 22000106800
+        }
+      }
+    },
+    "table": {
+      "worlds": 6,
+      "initial": {
+        "route": 6,
+        "citations": 6,
+        "exact": 6
+      },
+      "corrected": {
+        "route": 6,
+        "citations": 6,
+        "exact": 6,
+        "old_selection": 0
+      },
+      "paired_exact": 6,
+      "sources": 103,
+      "retained": 103,
+      "extra": 0,
+      "bytes": 6170,
+      "local_ns": 4700900,
+      "roundtrips": 12,
+      "control_exact": 12,
+      "tokens": 6984,
+      "cost": {
+        "design": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "write": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "read": {
+          "attempts": 12,
+          "unknown_usage": 0,
+          "input_tokens": 6380,
+          "output_tokens": 604,
+          "ns": 22549274400
+        }
+      }
+    }
+  },
+  "all": {
+    "memo": {
+      "worlds": 10,
+      "initial": {
+        "route": 10,
+        "citations": 10,
+        "exact": 10
+      },
+      "corrected": {
+        "route": 10,
+        "citations": 9,
+        "exact": 9,
+        "old_selection": 0
+      },
+      "paired_exact": 9,
+      "sources": 172,
+      "retained": 171,
+      "extra": 0,
+      "bytes": 15420,
+      "local_ns": 7573100,
+      "roundtrips": null,
+      "control_exact": null,
+      "tokens": 28244,
+      "cost": {
+        "design": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "write": {
+          "attempts": 20,
+          "unknown_usage": 0,
+          "input_tokens": 12027,
+          "output_tokens": 4908,
+          "ns": 83716621300
+        },
+        "read": {
+          "attempts": 20,
+          "unknown_usage": 0,
+          "input_tokens": 10428,
+          "output_tokens": 881,
+          "ns": 38844868900
+        }
+      }
+    },
+    "graph": {
+      "worlds": 10,
+      "initial": {
+        "route": 10,
+        "citations": 10,
+        "exact": 10
+      },
+      "corrected": {
+        "route": 10,
+        "citations": 10,
+        "exact": 10,
+        "old_selection": 0
+      },
+      "paired_exact": 10,
+      "sources": 172,
+      "retained": 172,
+      "extra": 0,
+      "bytes": 21827,
+      "local_ns": 7316200,
+      "roundtrips": 20,
+      "control_exact": 20,
+      "tokens": 13949,
+      "cost": {
+        "design": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "write": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "read": {
+          "attempts": 20,
+          "unknown_usage": 0,
+          "input_tokens": 13021,
+          "output_tokens": 928,
+          "ns": 37168623700
+        }
+      }
+    },
+    "records": {
+      "worlds": 10,
+      "initial": {
+        "route": 10,
+        "citations": 10,
+        "exact": 10
+      },
+      "corrected": {
+        "route": 10,
+        "citations": 10,
+        "exact": 10,
+        "old_selection": 0
+      },
+      "paired_exact": 10,
+      "sources": 172,
+      "retained": 172,
+      "extra": 0,
+      "bytes": 21339,
+      "local_ns": 7461400,
+      "roundtrips": 20,
+      "control_exact": 20,
+      "tokens": 13600,
+      "cost": {
+        "design": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "write": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "read": {
+          "attempts": 20,
+          "unknown_usage": 0,
+          "input_tokens": 12713,
+          "output_tokens": 887,
+          "ns": 36421259600
+        }
+      }
+    },
+    "rules": {
+      "worlds": 10,
+      "initial": {
+        "route": 10,
+        "citations": 10,
+        "exact": 10
+      },
+      "corrected": {
+        "route": 10,
+        "citations": 10,
+        "exact": 10,
+        "old_selection": 0
+      },
+      "paired_exact": 10,
+      "sources": 172,
+      "retained": 172,
+      "extra": 0,
+      "bytes": 18982,
+      "local_ns": 7272800,
+      "roundtrips": 20,
+      "control_exact": 20,
+      "tokens": 13750,
+      "cost": {
+        "design": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "write": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "read": {
+          "attempts": 20,
+          "unknown_usage": 0,
+          "input_tokens": 12837,
+          "output_tokens": 913,
+          "ns": 37047405800
+        }
+      }
+    },
+    "table": {
+      "worlds": 10,
+      "initial": {
+        "route": 10,
+        "citations": 10,
+        "exact": 10
+      },
+      "corrected": {
+        "route": 10,
+        "citations": 10,
+        "exact": 10,
+        "old_selection": 0
+      },
+      "paired_exact": 10,
+      "sources": 172,
+      "retained": 172,
+      "extra": 0,
+      "bytes": 10297,
+      "local_ns": 7420900,
+      "roundtrips": 20,
+      "control_exact": 20,
+      "tokens": 11906,
+      "cost": {
+        "design": {
+          "attempts": 1,
+          "unknown_usage": 0,
+          "input_tokens": 267,
+          "output_tokens": 28,
+          "ns": 2153984400
+        },
+        "write": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "read": {
+          "attempts": 20,
+          "unknown_usage": 0,
+          "input_tokens": 10627,
+          "output_tokens": 984,
+          "ns": 40745532500
+        }
+      }
+    }
+  },
+  "audit": {
+    "workspace": "lab",
+    "tasks": 10,
+    "events": 50,
+    "anchor": "e7d0db5e53416a473199700e9045d9e6988454d6f2de6db8f9dff43465f762ad"
+  },
+  "model_calls": 121,
+  "usage": {
+    "attempts": 121,
+    "unknown_usage": 0,
+    "input_tokens": 71920,
+    "output_tokens": 9529,
+    "ns": 276098296200
+  },
+  "logs_sha256": {
+    "trials.jsonl": "e818b693314cbf3bed5efb343732f07780da2fbe6e8acab6631769ff3d162e02",
+    "views.jsonl": "370e9738f1a7ab708247d3b4939b5037c4ad6f30ce3fce6ec040a3764200f607",
+    "scores.jsonl": "190d560540e3f2ef9707b327bbd203614643aff73df553ffc051bc5a4f4a66a1"
+  }
+}

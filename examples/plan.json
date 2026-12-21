@@ -1,0 +1,50 @@
+[
+  {"kind":"claim","id":"input","text":"На вход пришло только 15 строк"},
+  {"kind":"claim","id":"filter","text":"Одну строку удалил фильтр"},
+  {"kind":"claim","id":"dedup","text":"Одна строка потеряна при устранении дублей"},
+  {"kind":"claim","id":"cache","text":"Пользователь получил старый файл из кеша"},
+  {"kind":"claim","id":"writer","text":"Последняя строка не записана в CSV"},
+  {
+    "kind":"experiment","id":"trace","text":"Сверить счётчик сразу после фильтра",
+    "version":"v1","conditions":"export-16","seconds":10,"cost":0,"risk":0,
+    "hypotheses":["input","filter","dedup","cache","writer"],
+    "outcomes":[
+      {"id":"missing","excludes":["dedup","cache","writer"]},
+      {"id":"complete","excludes":["input","filter"]}
+    ]
+  },
+  {
+    "kind":"experiment","id":"compare","text":"Сопоставить строки до и после фильтра",
+    "version":"v1","conditions":"export-16","seconds":30,"cost":0,"risk":0,
+    "hypotheses":["input","filter"],
+    "outcomes":[
+      {"id":"dropped","excludes":["input"]},
+      {"id":"same","excludes":["filter"]}
+    ]
+  },
+  {
+    "kind":"experiment","id":"replay","text":"Воспроизвести экспорт с локальной трассировкой",
+    "version":"v1","conditions":"export-16","seconds":120,"cost":0,"risk":1,
+    "hypotheses":["input","filter","dedup","cache","writer"],
+    "outcomes":[
+      {"id":"input","excludes":["filter","dedup","cache","writer"]},
+      {"id":"filter","excludes":["input","dedup","cache","writer"]},
+      {"id":"dedup","excludes":["input","filter","cache","writer"]},
+      {"id":"cache","excludes":["input","filter","dedup","writer"]},
+      {"id":"writer","excludes":["input","filter","dedup","cache"]}
+    ]
+  },
+  {
+    "kind":"experiment","id":"e2e","text":"Проверить все этапы на изолированном стенде",
+    "version":"v1","conditions":"export-16","seconds":1200,"cost":5,"risk":3,
+    "hypotheses":["input","filter","dedup","cache","writer"],
+    "outcomes":[
+      {"id":"input","excludes":["filter","dedup","cache","writer"]},
+      {"id":"filter","excludes":["input","dedup","cache","writer"]},
+      {"id":"dedup","excludes":["input","filter","cache","writer"]},
+      {"id":"cache","excludes":["input","filter","dedup","writer"]},
+      {"id":"writer","excludes":["input","filter","dedup","cache"]},
+      {"id":"other","excludes":["input","filter","dedup","cache","writer"]}
+    ]
+  }
+]

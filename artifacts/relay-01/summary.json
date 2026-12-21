@@ -1,0 +1,22 @@
+{
+  "mode": "live",
+  "checks": {
+    "events": true,
+    "A_dependency": true,
+    "A_published": true,
+    "B_direct": true,
+    "B_published": true,
+    "C_decision": true,
+    "C_trace": true,
+    "final": true
+  },
+  "passed": true,
+  "audit": {
+    "workspace": "lab",
+    "tasks": 1,
+    "events": 7,
+    "anchor": "3343de509f16299431b0fc5667bf2a7b1335de4cf6bfa5edd13b609e92d51015"
+  },
+  "input_tokens": 1463,
+  "output_tokens": 313
+}

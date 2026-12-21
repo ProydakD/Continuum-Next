@@ -1,0 +1,20 @@
+.env
+.env.*
+.venv*/
+*.sqlite*
+# Только опубликованные синтетические снимки. Личные БД остаются исключёнными.
+!artifacts/dispatch-0[1-4]/trial.sqlite3
+!artifacts/relay-01/relay.sqlite3
+!artifacts/relay-v2-01/relay.sqlite3
+!artifacts/formats-01/trial.sqlite3
+!artifacts/formats-transfer-01/trial.sqlite3
+!artifacts/field-01/handoff.sqlite3
+!stock_audit/research/work.sqlite3
+artifacts/mcp-config.toml
+__pycache__/
+*.py[cod]
+*.egg-info/
+.continuum-next/
+.work/
+build/
+dist/

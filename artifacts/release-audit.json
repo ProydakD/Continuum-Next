@@ -1,0 +1,108 @@
+{
+  "usage": {
+    "relay": {
+      "calls": 128,
+      "input_tokens": 173238,
+      "output_tokens": 43970
+    },
+    "formats": {
+      "calls": 121,
+      "input_tokens": 71920,
+      "output_tokens": 9529
+    },
+    "transfer": {
+      "calls": 2,
+      "input_tokens": 1083,
+      "output_tokens": 84
+    },
+    "readers": {
+      "calls": 9,
+      "input_tokens": 16935,
+      "output_tokens": 318
+    },
+    "compact": {
+      "calls": 3,
+      "input_tokens": 5129,
+      "output_tokens": 98
+    }
+  },
+  "total": {
+    "calls": 263,
+    "input_tokens": 268305,
+    "output_tokens": 53999
+  },
+  "relay_exact": {
+    "mixed": {
+      "A": 8,
+      "B": 8,
+      "C": 8,
+      "D": 8
+    },
+    "single": {
+      "A": 8,
+      "B": 8,
+      "C": 8,
+      "D": 8
+    },
+    "memo": {
+      "A": 8,
+      "B": 8,
+      "C": 5,
+      "D": 8
+    },
+    "journal": {
+      "A": 8,
+      "B": 8,
+      "C": 3,
+      "D": 8
+    }
+  },
+  "format": "table",
+  "holdout": {
+    "memo": {
+      "pairs": 5,
+      "tokens": 16972
+    },
+    "graph": {
+      "pairs": 6,
+      "tokens": 8358
+    },
+    "records": {
+      "pairs": 6,
+      "tokens": 8160
+    },
+    "rules": {
+      "pairs": 6,
+      "tokens": 8251
+    },
+    "table": {
+      "pairs": 6,
+      "tokens": 6984
+    }
+  },
+  "transfer_exact": 1,
+  "field_tests": {
+    "journal": 24,
+    "next": 24,
+    "notes": 24
+  },
+  "field_readers": {
+    "journal": 3,
+    "next": 3,
+    "notes": 3
+  },
+  "compact_exact": 3,
+  "delivery": {
+    "audit": {
+      "workspace": "inventory",
+      "tasks": 1,
+      "events": 18,
+      "anchor": "cac8322a5ef8fc2f4dd82621643e1cc6d93c2f75ba2907058eb42ac2b8e04c4e"
+    },
+    "legacy_passed": 11,
+    "task": "8ea8c01583394609944fbcecd7955c35",
+    "head": "c6f06d2a6c9e78ab55cd4061bd6347d4e1fea377fb3f5a570f1c2188a189509a",
+    "sources": 4,
+    "report": "stock-audit.html"
+  }
+}

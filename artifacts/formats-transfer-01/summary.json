@@ -1,0 +1,81 @@
+{
+  "mode": "live",
+  "status": "complete",
+  "version": "build-routes/1",
+  "design": {
+    "flags": "symbols",
+    "layout": "rows",
+    "order": "route/check/proof",
+    "partition": "all"
+  },
+  "plan_sha256": "5eefc6bfd0e8d7c2480deeb0b5c936ae93be16a832cec7ff9b5111612a4210bf",
+  "winner": "table",
+  "parent_sha256": "226f5f53b18a3f31c4db3ec546898f5a469bde39a837fc8272143aa533d65593",
+  "all": {
+    "table": {
+      "worlds": 1,
+      "initial": {
+        "route": 1,
+        "citations": 1,
+        "exact": 1
+      },
+      "corrected": {
+        "route": 1,
+        "citations": 1,
+        "exact": 1,
+        "old_selection": 0
+      },
+      "paired_exact": 1,
+      "sources": 18,
+      "retained": 18,
+      "extra": 0,
+      "bytes": 1063,
+      "local_ns": 763100,
+      "roundtrips": 2,
+      "control_exact": 2,
+      "tokens": 1167,
+      "cost": {
+        "design": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "write": {
+          "attempts": 0,
+          "unknown_usage": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "ns": 0
+        },
+        "read": {
+          "attempts": 2,
+          "unknown_usage": 0,
+          "input_tokens": 1083,
+          "output_tokens": 84,
+          "ns": 4080239100
+        }
+      }
+    }
+  },
+  "audit": {
+    "workspace": "lab",
+    "tasks": 1,
+    "events": 5,
+    "anchor": "094811d07b86ff9cc3b8e8e35b2abafcabad9e6d7c4a5061504f86853a56d3fa"
+  },
+  "model_calls": 2,
+  "usage": {
+    "attempts": 2,
+    "unknown_usage": 0,
+    "input_tokens": 1083,
+    "output_tokens": 84,
+    "ns": 4080239100
+  },
+  "logs_sha256": {
+    "trials.jsonl": "1ac7696b121abfa8106dca90744206c9adc96601ea5aab3bbcb8a4d6f2b67133",
+    "views.jsonl": "ffa71f27cfdc3aa2963ceb5fbe99953e5395fc731f6e41402ad1e940a31d09d5",
+    "scores.jsonl": "f3b7d3ca25b030034feafa942c13891ef070aa71c9956ae33958379d9b238ac7"
+  }
+}

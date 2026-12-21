@@ -1,0 +1,10 @@
+[
+  {
+    "kind":"attempt","id":"compare-1","text":"Сопоставить строки до и после фильтра",
+    "version":"v1","conditions":"export-16","seconds":5,"cost":0,
+    "hypotheses":["input","filter"],"status":"failed","experiment":"compare",
+    "result":"Стенд не отвечает, сравнение не проведено",
+    "source":"fixture:export-16/report:43",
+    "retry_when":"Восстановлен стенд и зафиксированы новые условия"
+  }
+]

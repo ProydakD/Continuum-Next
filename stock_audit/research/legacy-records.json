@@ -1,0 +1,12 @@
+[
+  {"kind":"claim","id":"legacy","text":"Edition 1 is the applicable receiving contract."},
+  {"kind":"evidence","claim":"legacy","id":"document-v1","text":"The published document is edition 1.","source":"receiving-rules","conditions":"local","stance":"supports"},
+  {"kind":"claim","id":"global","requires":["legacy"],"text":"Keep only the first event with each global ID before the cutoff, excluding the cutoff."},
+  {"kind":"evidence","claim":"global","id":"old-events","source":"MOVE-1","text":"First global ID wins, strictly earlier than cutoff.","stance":"supports","conditions":"local"},
+  {"kind":"claim","id":"sum","requires":["legacy"],"text":"Sum every count per warehouse and item."},
+  {"kind":"evidence","claim":"sum","id":"old-counts","source":"COUNT-1","text":"All submissions add to the total.","stance":"supports","conditions":"local"},
+  {"kind":"claim","id":"intersection","requires":["legacy"],"text":"Keep only pairs present on both sides."},
+  {"kind":"evidence","claim":"intersection","id":"old-join","source":"JOIN-1","text":"Intersect the two inventories.","stance":"supports","conditions":"local"},
+  {"kind":"claim","id":"observation","text":"Sample run using the legacy policy."},
+  {"kind":"evidence","claim":"observation","id":"observed","source":"RUN-1","text":"East BOOK expected 10, counted 13, surplus 3. West PEN 0 matched. Only two positions were reported.","stance":"supports","conditions":"local"}
+]

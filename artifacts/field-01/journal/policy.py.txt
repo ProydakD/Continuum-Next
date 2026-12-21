@@ -1,0 +1,56 @@
+"""Правила сверки склада, редакция 2."""
+from collections import Counter
+from datetime import datetime
+from typing import Iterable
+
+from records import Count, Difference, Event, Key
+
+
+def balances(events: Iterable[Event], cutoff: datetime) -> dict[Key, int]:
+    totals = Counter()
+    seen: dict[tuple[str, str], Event] = {}
+    for event in events:
+        if event.occurred_at > cutoff:
+            continue
+        identity = event.warehouse, event.event_id
+        if identity in seen:
+            if seen[identity] != event:
+                raise ValueError(f"Противоречивые данные движения {identity}")
+            continue
+        seen[identity] = event
+        totals[event.warehouse, event.sku] += event.delta
+    return dict(totals)
+
+
+def quantities(counts: Iterable[Count]) -> dict[Key, int]:
+    latest: dict[Key, Count] = {}
+    readings: dict[tuple[Key, int], int] = {}
+    for count in counts:
+        key = count.warehouse, count.sku
+        # Конфликт в старой ревизии важен даже после получения новой.
+        version = key, count.revision
+        if version in readings:
+            if readings[version] != count.counted:
+                raise ValueError(f"Противоречивые замеры {key}, ревизия {count.revision}")
+            continue
+        readings[version] = count.counted
+        if key not in latest or count.revision > latest[key].revision:
+            latest[key] = count
+    return {key: count.counted for key, count in latest.items()}
+
+
+def differences(expected: dict[Key, int], counted: dict[Key, int]) -> list[Difference]:
+    result = []
+    for key in sorted(expected.keys() | counted.keys()):
+        book = expected.get(key)
+        actual = counted.get(key)
+        variance = None
+        if actual is None:
+            status = "uncounted"
+        elif book is None:
+            status = "unexpected"
+        else:
+            variance = actual - book
+            status = "shortage" if variance < 0 else "surplus" if variance > 0 else "ok"
+        result.append(Difference(*key, book, actual, variance, status))
+    return result

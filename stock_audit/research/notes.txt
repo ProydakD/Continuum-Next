@@ -1,0 +1,11 @@
+Stock Audit — migration of warehouse receiving rules, v2, local.
+
+The approved edition 2 replaces edition 1 in full. The old code used global event IDs, an exclusive cutoff, additive counts and intersection. Already measured (RUN-1): just two positions, East BOOK surplus 3. This old approach fails the new contract. No need to repeat the unchanged baseline unless its inputs or policy change.
+
+MOVE-2: Compare absolute instants. Keep movements at or before the cutoff; later events are ignored before checking duplicates. Key is warehouse plus event ID. Ignore identical resubmissions, reject conflicting SKU, instant or quantity in the same key. Sum signed quantities by warehouse and SKU, including zero totals.
+
+COUNT-2: Keep the highest revision for each warehouse and SKU, even if it is zero units or appears before older lines. Identical repetitions are fine. Different quantities in the same revision are errors even if it has been superseded.
+
+JOIN-2: Include the union sorted by warehouse, SKU. Omitted values are null, not zero; variance null for unilateral pairs. Missing count = uncounted. Missing book balance = unexpected. Otherwise variance = counted minus expected; shortage if negative, surplus if positive, ok if zero.
+
+QA-2: In addition to ordinary tests, cover the time-offset boundary (OFFSET), a conflict in an obsolete revision (TIE), and a zero versus missing check (MISSING). Next step: implement all three policies and verify the edge cases.

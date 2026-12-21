@@ -1,0 +1,4 @@
+Warehouse receiving rules, edition 1
+Movements: The first occurrence of a globally unique event identifier before the cutoff wins. Omit the cutoff itself.
+Counts: Add all physical count submissions per warehouse and item.
+Reconciliation: Show only pairs for which both books and counts contain an entry.

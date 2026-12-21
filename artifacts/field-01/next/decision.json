@@ -1,0 +1,21 @@
+{
+  "sources": [
+    "MOVE-2",
+    "COUNT-2",
+    "JOIN-2"
+  ],
+  "cases": [
+    "OFFSET",
+    "TIE",
+    "MISSING"
+  ],
+  "repeat_baseline": false,
+  "tests_run": [
+    "Новый вход North/A: нулевое движение ровно на границе без замера. Исходная версия: []; новая: uncounted; восстановленная копия: []. Штатный пример на старой версии повторно не запускался.",
+    "python -B -m unittest -v test_policy — 10 из 10 успешно, включая OFFSET, TIE и MISSING.",
+    "python -B stock_audit.py samples/events.csv samples/counts.csv --as-of 2026-12-01T10:00:00Z — код 1: пять позиций, два совпадения, недостача East/BOOK на 1, East/BAG без замера и East/MAP без учётного остатка.",
+    "python -B stock_audit.py verification/events.csv verification/counts.csv --as-of 2026-12-01T10:00:00Z — код 2: конфликт замеров в устаревшей ревизии.",
+    "python -B stock_audit.py verification/events.csv verification/valid.csv --as-of 2026-12-01T10:00:00Z — код 0: совпадение.",
+    "Проверка отката и повторного применения патча: SHA-256 исходной и восстановленной копий совпали; патч воспроизвёл новую версию побайтно."
+  ]
+}

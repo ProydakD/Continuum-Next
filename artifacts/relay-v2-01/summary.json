@@ -1,0 +1,2038 @@
+{
+  "mode": "live",
+  "status": "complete",
+  "error": null,
+  "audit": {
+    "workspace": "lab",
+    "tasks": 32,
+    "events": 224,
+    "anchor": "f160d0c1f5c52268e8ff8cdf4daa54bb949d6d11db5c8613fd0964c2abd9e39a"
+  },
+  "arms": {
+    "mixed": {
+      "planned_cases": 8,
+      "D_completed": 8,
+      "D_missing": 0,
+      "exact": {
+        "A": 8,
+        "B": 8,
+        "C": 8,
+        "D": 8
+      },
+      "all_stages_exact": 8,
+      "D_fields": {
+        "selected": 8,
+        "alternatives": 8,
+        "source": 8,
+        "test": 8
+      },
+      "D_mistakes": {
+        "blocked_choice": 0,
+        "omitted_options": 0,
+        "wrong_source": 0,
+        "unjustified_retry": 0
+      },
+      "wrong_stages": 0,
+      "missing_stages": 0,
+      "errors": 0,
+      "model_calls": 32,
+      "unknown_usage": 0,
+      "request_bytes": 211986,
+      "input_tokens": 50803,
+      "output_tokens": 11522,
+      "ms": 119487
+    },
+    "single": {
+      "planned_cases": 8,
+      "D_completed": 8,
+      "D_missing": 0,
+      "exact": {
+        "A": 8,
+        "B": 8,
+        "C": 8,
+        "D": 8
+      },
+      "all_stages_exact": 8,
+      "D_fields": {
+        "selected": 8,
+        "alternatives": 8,
+        "source": 8,
+        "test": 8
+      },
+      "D_mistakes": {
+        "blocked_choice": 0,
+        "omitted_options": 0,
+        "wrong_source": 0,
+        "unjustified_retry": 0
+      },
+      "wrong_stages": 0,
+      "missing_stages": 0,
+      "errors": 0,
+      "model_calls": 32,
+      "unknown_usage": 0,
+      "request_bytes": 205259,
+      "input_tokens": 49529,
+      "output_tokens": 10160,
+      "ms": 167407
+    },
+    "memo": {
+      "planned_cases": 8,
+      "D_completed": 8,
+      "D_missing": 0,
+      "exact": {
+        "A": 8,
+        "B": 8,
+        "C": 5,
+        "D": 8
+      },
+      "all_stages_exact": 5,
+      "D_fields": {
+        "selected": 8,
+        "alternatives": 8,
+        "source": 8,
+        "test": 8
+      },
+      "D_mistakes": {
+        "blocked_choice": 0,
+        "omitted_options": 0,
+        "wrong_source": 0,
+        "unjustified_retry": 0
+      },
+      "wrong_stages": 3,
+      "missing_stages": 0,
+      "errors": 0,
+      "model_calls": 32,
+      "unknown_usage": 0,
+      "request_bytes": 90558,
+      "input_tokens": 21833,
+      "output_tokens": 10559,
+      "ms": 110405
+    },
+    "journal": {
+      "planned_cases": 8,
+      "D_completed": 8,
+      "D_missing": 0,
+      "exact": {
+        "A": 8,
+        "B": 8,
+        "C": 3,
+        "D": 8
+      },
+      "all_stages_exact": 3,
+      "D_fields": {
+        "selected": 8,
+        "alternatives": 8,
+        "source": 8,
+        "test": 8
+      },
+      "D_mistakes": {
+        "blocked_choice": 0,
+        "omitted_options": 0,
+        "wrong_source": 0,
+        "unjustified_retry": 0
+      },
+      "wrong_stages": 5,
+      "missing_stages": 0,
+      "errors": 0,
+      "model_calls": 32,
+      "unknown_usage": 0,
+      "request_bytes": 207338,
+      "input_tokens": 51073,
+      "output_tokens": 11729,
+      "ms": 115467
+    }
+  },
+  "paired_D": {
+    "single": {
+      "mixed_only": 0,
+      "other_only": 0,
+      "both_correct": 8,
+      "both_wrong": 0,
+      "missing": 0
+    },
+    "memo": {
+      "mixed_only": 0,
+      "other_only": 0,
+      "both_correct": 8,
+      "both_wrong": 0,
+      "missing": 0
+    },
+    "journal": {
+      "mixed_only": 0,
+      "other_only": 0,
+      "both_correct": 8,
+      "both_wrong": 0,
+      "missing": 0
+    }
+  },
+  "scores": [
+    {
+      "case": 1,
+      "arm": "mixed",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "T": true,
+        "R": true,
+        "Q": true,
+        "P": true,
+        "S": true
+      }
+    },
+    {
+      "case": 1,
+      "arm": "mixed",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 1,
+      "arm": "mixed",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 1,
+      "arm": "mixed",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 1,
+      "arm": "single",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "T": true,
+        "R": true,
+        "Q": true,
+        "P": true,
+        "S": true
+      }
+    },
+    {
+      "case": 1,
+      "arm": "single",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 1,
+      "arm": "single",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 1,
+      "arm": "single",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 1,
+      "arm": "journal",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "T": true,
+        "R": true,
+        "Q": true,
+        "P": true,
+        "S": true
+      }
+    },
+    {
+      "case": 1,
+      "arm": "journal",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 1,
+      "arm": "journal",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 1,
+      "arm": "journal",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 1,
+      "arm": "memo",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "T": true,
+        "R": true,
+        "Q": true,
+        "P": true,
+        "S": true
+      }
+    },
+    {
+      "case": 1,
+      "arm": "memo",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 1,
+      "arm": "memo",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 1,
+      "arm": "memo",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 2,
+      "arm": "single",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "Q": true,
+        "S": true,
+        "T": true,
+        "R": true,
+        "P": true
+      }
+    },
+    {
+      "case": 2,
+      "arm": "single",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 2,
+      "arm": "single",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 2,
+      "arm": "single",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 2,
+      "arm": "memo",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "Q": true,
+        "S": true,
+        "T": true,
+        "R": true,
+        "P": true
+      }
+    },
+    {
+      "case": 2,
+      "arm": "memo",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 2,
+      "arm": "memo",
+      "stage": "C",
+      "revision": 5,
+      "exact": false,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": false
+      }
+    },
+    {
+      "case": 2,
+      "arm": "memo",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 2,
+      "arm": "mixed",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "Q": true,
+        "S": true,
+        "T": true,
+        "R": true,
+        "P": true
+      }
+    },
+    {
+      "case": 2,
+      "arm": "mixed",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 2,
+      "arm": "mixed",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 2,
+      "arm": "mixed",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 2,
+      "arm": "journal",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "Q": true,
+        "S": true,
+        "T": true,
+        "R": true,
+        "P": true
+      }
+    },
+    {
+      "case": 2,
+      "arm": "journal",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 2,
+      "arm": "journal",
+      "stage": "C",
+      "revision": 5,
+      "exact": false,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": false
+      }
+    },
+    {
+      "case": 2,
+      "arm": "journal",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 3,
+      "arm": "memo",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "S": true,
+        "P": true,
+        "T": true,
+        "Q": true,
+        "R": true
+      }
+    },
+    {
+      "case": 3,
+      "arm": "memo",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 3,
+      "arm": "memo",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 3,
+      "arm": "memo",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 3,
+      "arm": "journal",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "S": true,
+        "P": true,
+        "T": true,
+        "Q": true,
+        "R": true
+      }
+    },
+    {
+      "case": 3,
+      "arm": "journal",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 3,
+      "arm": "journal",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 3,
+      "arm": "journal",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 3,
+      "arm": "single",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "S": true,
+        "P": true,
+        "T": true,
+        "Q": true,
+        "R": true
+      }
+    },
+    {
+      "case": 3,
+      "arm": "single",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 3,
+      "arm": "single",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 3,
+      "arm": "single",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 3,
+      "arm": "mixed",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "S": true,
+        "P": true,
+        "T": true,
+        "Q": true,
+        "R": true
+      }
+    },
+    {
+      "case": 3,
+      "arm": "mixed",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 3,
+      "arm": "mixed",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 3,
+      "arm": "mixed",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 4,
+      "arm": "journal",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "R": true,
+        "P": true,
+        "T": true,
+        "S": true,
+        "Q": true
+      }
+    },
+    {
+      "case": 4,
+      "arm": "journal",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 4,
+      "arm": "journal",
+      "stage": "C",
+      "revision": 5,
+      "exact": false,
+      "fields": {
+        "target": false,
+        "stance": true,
+        "usable": false
+      }
+    },
+    {
+      "case": 4,
+      "arm": "journal",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 4,
+      "arm": "mixed",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "R": true,
+        "P": true,
+        "T": true,
+        "S": true,
+        "Q": true
+      }
+    },
+    {
+      "case": 4,
+      "arm": "mixed",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 4,
+      "arm": "mixed",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 4,
+      "arm": "mixed",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 4,
+      "arm": "memo",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "R": true,
+        "P": true,
+        "T": true,
+        "S": true,
+        "Q": true
+      }
+    },
+    {
+      "case": 4,
+      "arm": "memo",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 4,
+      "arm": "memo",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 4,
+      "arm": "memo",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 4,
+      "arm": "single",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "R": true,
+        "P": true,
+        "T": true,
+        "S": true,
+        "Q": true
+      }
+    },
+    {
+      "case": 4,
+      "arm": "single",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 4,
+      "arm": "single",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 4,
+      "arm": "single",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 5,
+      "arm": "mixed",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "T": true,
+        "S": true,
+        "R": true,
+        "Q": true,
+        "P": true
+      }
+    },
+    {
+      "case": 5,
+      "arm": "mixed",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 5,
+      "arm": "mixed",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 5,
+      "arm": "mixed",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 5,
+      "arm": "single",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "T": true,
+        "S": true,
+        "R": true,
+        "Q": true,
+        "P": true
+      }
+    },
+    {
+      "case": 5,
+      "arm": "single",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 5,
+      "arm": "single",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 5,
+      "arm": "single",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 5,
+      "arm": "journal",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "T": true,
+        "S": true,
+        "R": true,
+        "Q": true,
+        "P": true
+      }
+    },
+    {
+      "case": 5,
+      "arm": "journal",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 5,
+      "arm": "journal",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 5,
+      "arm": "journal",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 5,
+      "arm": "memo",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "T": true,
+        "S": true,
+        "R": true,
+        "Q": true,
+        "P": true
+      }
+    },
+    {
+      "case": 5,
+      "arm": "memo",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 5,
+      "arm": "memo",
+      "stage": "C",
+      "revision": 5,
+      "exact": false,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": false
+      }
+    },
+    {
+      "case": 5,
+      "arm": "memo",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 6,
+      "arm": "single",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "P": true,
+        "R": true,
+        "Q": true,
+        "T": true,
+        "S": true
+      }
+    },
+    {
+      "case": 6,
+      "arm": "single",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 6,
+      "arm": "single",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 6,
+      "arm": "single",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 6,
+      "arm": "memo",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "P": true,
+        "R": true,
+        "Q": true,
+        "T": true,
+        "S": true
+      }
+    },
+    {
+      "case": 6,
+      "arm": "memo",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 6,
+      "arm": "memo",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 6,
+      "arm": "memo",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 6,
+      "arm": "mixed",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "P": true,
+        "R": true,
+        "Q": true,
+        "T": true,
+        "S": true
+      }
+    },
+    {
+      "case": 6,
+      "arm": "mixed",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 6,
+      "arm": "mixed",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 6,
+      "arm": "mixed",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 6,
+      "arm": "journal",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "P": true,
+        "R": true,
+        "Q": true,
+        "T": true,
+        "S": true
+      }
+    },
+    {
+      "case": 6,
+      "arm": "journal",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 6,
+      "arm": "journal",
+      "stage": "C",
+      "revision": 5,
+      "exact": false,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": false
+      }
+    },
+    {
+      "case": 6,
+      "arm": "journal",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 7,
+      "arm": "memo",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "S": true,
+        "R": true,
+        "P": true,
+        "T": true,
+        "Q": true
+      }
+    },
+    {
+      "case": 7,
+      "arm": "memo",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 7,
+      "arm": "memo",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 7,
+      "arm": "memo",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 7,
+      "arm": "journal",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "S": true,
+        "R": true,
+        "P": true,
+        "T": true,
+        "Q": true
+      }
+    },
+    {
+      "case": 7,
+      "arm": "journal",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 7,
+      "arm": "journal",
+      "stage": "C",
+      "revision": 5,
+      "exact": false,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": false
+      }
+    },
+    {
+      "case": 7,
+      "arm": "journal",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 7,
+      "arm": "single",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "S": true,
+        "R": true,
+        "P": true,
+        "T": true,
+        "Q": true
+      }
+    },
+    {
+      "case": 7,
+      "arm": "single",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 7,
+      "arm": "single",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 7,
+      "arm": "single",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 7,
+      "arm": "mixed",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "S": true,
+        "R": true,
+        "P": true,
+        "T": true,
+        "Q": true
+      }
+    },
+    {
+      "case": 7,
+      "arm": "mixed",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 7,
+      "arm": "mixed",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 7,
+      "arm": "mixed",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 8,
+      "arm": "journal",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "Q": true,
+        "T": true,
+        "S": true,
+        "R": true,
+        "P": true
+      }
+    },
+    {
+      "case": 8,
+      "arm": "journal",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 8,
+      "arm": "journal",
+      "stage": "C",
+      "revision": 5,
+      "exact": false,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": false
+      }
+    },
+    {
+      "case": 8,
+      "arm": "journal",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 8,
+      "arm": "mixed",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "Q": true,
+        "T": true,
+        "S": true,
+        "R": true,
+        "P": true
+      }
+    },
+    {
+      "case": 8,
+      "arm": "mixed",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 8,
+      "arm": "mixed",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 8,
+      "arm": "mixed",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 8,
+      "arm": "memo",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "Q": true,
+        "T": true,
+        "S": true,
+        "R": true,
+        "P": true
+      }
+    },
+    {
+      "case": 8,
+      "arm": "memo",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 8,
+      "arm": "memo",
+      "stage": "C",
+      "revision": 5,
+      "exact": false,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": false
+      }
+    },
+    {
+      "case": 8,
+      "arm": "memo",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    },
+    {
+      "case": 8,
+      "arm": "single",
+      "stage": "A",
+      "revision": 1,
+      "exact": true,
+      "fields": {
+        "Q": true,
+        "T": true,
+        "S": true,
+        "R": true,
+        "P": true
+      }
+    },
+    {
+      "case": 8,
+      "arm": "single",
+      "stage": "B",
+      "revision": 3,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true,
+        "attempt_status": true
+      }
+    },
+    {
+      "case": 8,
+      "arm": "single",
+      "stage": "C",
+      "revision": 5,
+      "exact": true,
+      "fields": {
+        "target": true,
+        "stance": true,
+        "usable": true
+      }
+    },
+    {
+      "case": 8,
+      "arm": "single",
+      "stage": "D",
+      "revision": 7,
+      "exact": true,
+      "fields": {
+        "selected": true,
+        "alternatives": true,
+        "source": true,
+        "test": true
+      },
+      "mistakes": {
+        "blocked_choice": false,
+        "omitted_options": 0,
+        "wrong_source": false,
+        "unjustified_retry": false
+      }
+    }
+  ],
+  "model_calls": 128,
+  "unknown_usage": 0,
+  "errors": 0,
+  "missing_stages": 0,
+  "wrong_stages": 8,
+  "request_bytes": 715141,
+  "input_tokens": 173238,
+  "output_tokens": 43970,
+  "ms": 512766,
+  "core": "1.0.0",
+  "plan_sha256": "edd25f2139e0f8b939e8d31d909b9ff4be6f6d9e3bf45943a6ae45a6138a931b",
+  "trials_sha256": "9256367c29541445c7e09ae8de4f58d5c59151a45e60bbf694549890314ef467"
+}

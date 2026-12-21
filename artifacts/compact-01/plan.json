@@ -1,0 +1,14 @@
+{
+  "field_readers": "fb6c07d29d3ad8e9b34328edc676b1a012baa80aaeaebdbf3604f2a7082a9b30",
+  "mode": "live",
+  "code": "c48cbb8146aa150346f1458e7c59f46423facbbe66ee011500d7553b958407e8",
+  "codec": "843bdb124484463512d9cff96c4dbd1d1afcb1c2582e6f8f395a0e0251987bbe",
+  "primary": "same three questions and exact answers; change only handoff, measure input tokens",
+  "stop": "first technical error, no retries",
+  "max_calls": 3,
+  "cases": [
+    "movement",
+    "recount",
+    "join"
+  ]
+}

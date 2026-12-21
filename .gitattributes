@@ -1,0 +1,5 @@
+# Аудит сверяет точные байты протоколов, кода и исходных данных.
+* text=auto eol=lf
+*.sqlite3 binary
+*.zip binary
+*.whl binary

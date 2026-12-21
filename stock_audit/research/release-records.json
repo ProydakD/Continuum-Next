@@ -1,0 +1,9 @@
+[
+  {"kind":"claim","id":"candidate","requires":["comparison","qa"],"text":"В Stock Audit перенесён исходный код исполнителя, получившего справку Continuum."},
+  {"kind":"evidence","claim":"candidate","id":"policy","source":"stock_audit/policy.py","conditions":"local","stance":"supports","text":"SHA-256 совпал с принятым policy.py ветви next."},
+  {"kind":"claim","id":"acceptance","requires":["candidate"],"text":"Реализация соответствует всем трём группам приёмки."},
+  {"kind":"evidence","claim":"acceptance","id":"suite","source":"artifacts/field-01/next/acceptance.json","conditions":"local","stance":"supports","text":"24/24: движения 8/8, пересчёты 8/8, сравнение 8/8."},
+  {"kind":"claim","id":"report","requires":["acceptance"],"text":"Утилита сверки готова к локальному использованию для редакции 2."},
+  {"kind":"evidence","claim":"report","id":"sample-v2","source":"stock_audit/samples/events.csv","conditions":"local","stance":"supports","text":"Сверка на 10:00 UTC выявила недостачу одной книги в East, непросчитанную сумку и товар MAP без учётного остатка."},
+  {"kind":"evidence","claim":"report","id":"counts-v2","source":"stock_audit/samples/counts.csv","conditions":"local","stance":"supports","text":"Подтверждена нулевая позиция West/PEN и повторный замер East/BOOK. Весь набор: 39 тестов, ошибок нет."}
+]

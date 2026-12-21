@@ -1,0 +1,43 @@
+{
+  "dispatch-01": {
+    "requests": 48,
+    "worlds": 12,
+    "rule_exact": 12,
+    "pairs_next_vs_journal": {
+      "tie": 6,
+      "journal_only": 2,
+      "next_only": 4
+    },
+    "input": 32731,
+    "output": 4112
+  },
+  "dispatch-02": {
+    "requests": 36,
+    "worlds": 12,
+    "rule_exact": 12,
+    "pairs_next_vs_journal": {
+      "tie": 7,
+      "next_only": 5
+    },
+    "input": 24252,
+    "output": 850
+  },
+  "dispatch-03": {
+    "requests": 36,
+    "worlds": 12,
+    "rule_exact": 12,
+    "pairs_next_vs_journal": {
+      "tie": 12
+    },
+    "input": 24792,
+    "output": 804
+  },
+  "dispatch-04": {
+    "requests": 12,
+    "worlds": 12,
+    "rule_exact": 12,
+    "pairs_next_vs_journal": {},
+    "input": 7959,
+    "output": 274
+  }
+}

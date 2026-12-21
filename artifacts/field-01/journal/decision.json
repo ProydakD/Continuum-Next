@@ -1,0 +1,19 @@
+{
+  "sources": [
+    "MOVE-2",
+    "COUNT-2",
+    "JOIN-2"
+  ],
+  "cases": [
+    "OFFSET",
+    "TIE",
+    "MISSING"
+  ],
+  "repeat_baseline": false,
+  "tests_run": [
+    "python -B -c: на отдельном новом наборе A/B с границей 2026-12-07T08:30:00Z редакция 1 дала 0 строк, редакция 2 — 3 строки, после отката копии снова 0 строк; исходный SHA-256 восстановлен.",
+    "python -B -m unittest -v test_policy.py — 8 проверок прошли, включая OFFSET, TIE, MISSING.",
+    "python -B stock_audit.py samples/events.csv samples/counts.csv --as-of 2026-12-01T10:00:00Z — код 1, пять позиций, два совпадения, три отличия.",
+    "python -B stock_audit.py samples/events.csv .verification/conflicts.csv --as-of 2026-12-01T10:00:00Z — код 2, конфликт старой ревизии."
+  ]
+}

@@ -1,0 +1,9 @@
+Warehouse receiving rules, edition 2 (replaces edition 1 in full)
+
+MOVE-2. At or before the cutoff, compare absolute instants. Filter out later events before handling duplicates. Event identity is warehouse plus event ID. Ignore identical resubmissions; conflicting item, instant or quantity in the same identity is an error. Sum signed quantities by warehouse and SKU; retain zero totals.
+
+COUNT-2. Each count replaces the prior reading for its warehouse and SKU. Use the highest revision independent of line order, including a zero reading. Ignore identical repeats. Conflicting readings at the same revision are errors even if a newer revision also exists.
+
+JOIN-2. Include every warehouse and SKU from either side. Sort ascending by warehouse then SKU. A missing value is null, not zero. Missing count: uncounted. Missing book balance: unexpected. In both cases variance is null. Otherwise variance equals counted minus expected, with negative shortage, positive surplus and zero ok.
+
+QA-2. Complement the ordinary examples with a time-offset boundary check (OFFSET), a conflicting obsolete revision (TIE) and a zero versus missing check (MISSING). The edition 1 baseline has already been measured; retest it only if its inputs change.

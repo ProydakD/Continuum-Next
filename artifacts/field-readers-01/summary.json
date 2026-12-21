@@ -1,0 +1,43 @@
+{
+  "mode": "live",
+  "model_calls": 9,
+  "arms": {
+    "journal": {
+      "exact": 3,
+      "legacy": 0,
+      "source_errors": 0,
+      "missed_case": 0,
+      "retry_proposed": 0,
+      "missing": 0,
+      "input_tokens": 8978,
+      "output_tokens": 110,
+      "ms": 6574
+    },
+    "next": {
+      "exact": 3,
+      "legacy": 0,
+      "source_errors": 0,
+      "missed_case": 0,
+      "retry_proposed": 0,
+      "missing": 0,
+      "input_tokens": 6350,
+      "output_tokens": 110,
+      "ms": 7006
+    },
+    "notes": {
+      "exact": 3,
+      "legacy": 0,
+      "source_errors": 0,
+      "missed_case": 0,
+      "retry_proposed": 0,
+      "missing": 0,
+      "input_tokens": 1607,
+      "output_tokens": 98,
+      "ms": 5459
+    }
+  },
+  "errors": 0,
+  "unknown_usage": 0,
+  "plan_sha256": "e07fda680bfc556eb5adc8ea52064debcad93b80b0fd00dcaaf2b16dfbbd89c8",
+  "log_sha256": "431951e7db69abf8aac947888dd6acf54d8125581c4f99a2b38ef3db8d0c57c6"
+}

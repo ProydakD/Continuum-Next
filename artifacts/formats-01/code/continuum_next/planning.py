@@ -1,0 +1,229 @@
+"""Выбор следующей проверки по явно объявленным исходам. Никаких запусков."""
+from __future__ import annotations
+
+from itertools import combinations
+from math import fsum
+
+from .freshness import UNUSABLE
+from .ledger import check_fields, identifier, references, require_text
+
+_COMMON = {"kind", "id", "text", "version", "conditions", "hypotheses", "seconds", "cost"}
+_LIMIT = 1_000_000_000
+
+
+def _integer(value: int, field: str, minimum: int = 0, maximum: int = _LIMIT) -> int:
+    if type(value) is not int or not minimum <= value <= maximum:
+        raise ValueError(f"{field} must be an integer in {minimum}..{maximum}")
+    return value
+
+
+def _common(item: dict, claims: dict, kind: str) -> dict:
+    if item["kind"] != kind:
+        raise ValueError(f"expected {kind}")
+    hypotheses = references(item["hypotheses"], claims)
+    if len(hypotheses) < (2 if kind == "experiment" else 1):
+        raise ValueError(f"too few hypotheses for {kind}")
+    return {
+        "kind": kind, "id": identifier(item["id"]), "hypotheses": hypotheses,
+        "text": require_text(item["text"], "text", 1500),
+        "version": require_text(item["version"], "version", 128),
+        "conditions": require_text(item["conditions"], "conditions", 500),
+        "seconds": _integer(item["seconds"], "seconds", 1 if kind == "experiment" else 0),
+        "cost": _integer(item["cost"], "cost"),
+    }
+
+
+def parse_experiment(item: dict, claims: dict) -> dict:
+    """Привязать проект опыта к уже опубликованным активным гипотезам."""
+    if not isinstance(item, dict):
+        raise ValueError("expected an experiment object")
+    check_fields(item, _COMMON | {"risk", "outcomes"})
+    plan = _common(item, claims, "experiment")
+    plan["risk"] = _integer(item["risk"], "risk", maximum=5)
+    outcomes = item["outcomes"]
+    if not isinstance(outcomes, list) or not 2 <= len(outcomes) <= 16:
+        raise ValueError("expected 2..16 outcomes")
+    tested = dict.fromkeys(plan["hypotheses"])
+    always_excluded = set(tested)
+    labels = set()
+    for outcome in outcomes:
+        if not isinstance(outcome, dict):
+            raise ValueError("expected an outcome object")
+        check_fields(outcome, {"id", "excludes"})
+        if identifier(outcome["id"]) in labels:
+            raise ValueError("duplicate outcome id")
+        labels.add(outcome["id"])
+        always_excluded.intersection_update(references(outcome["excludes"], tested))
+    if always_excluded:
+        raise ValueError("a tested hypothesis must be possible in at least one outcome")
+    return {**plan, "outcomes": outcomes}
+
+
+def parse_attempt(item: dict, claims: dict, experiments: dict) -> dict:
+    """У планового опыта вывод определяется объявленным исходом, а не текстом отчёта."""
+    if not isinstance(item, dict):
+        raise ValueError("expected an attempt object")
+    check_fields(item, _COMMON | {"status", "result", "source", "retry_when"}, ("experiment", "outcome"))
+    attempt = _common(item, claims, "attempt")
+    status = item["status"]
+    if status not in ("observed", "refuted", "inconclusive", "failed"):
+        raise ValueError("unknown attempt status")
+    if "experiment" in item:
+        plan = experiments.get(identifier(item["experiment"]))
+        if plan is None:
+            raise ValueError("unknown experiment")
+        if (attempt["version"] != plan["version"] or attempt["conditions"] != plan["conditions"]
+                or set(attempt["hypotheses"]) != set(plan["hypotheses"])):
+            raise ValueError("version, conditions and hypotheses must match the experiment")
+        if status == "refuted":
+            raise ValueError("use observed and a declared outcome for a planned test")
+        attempt["experiment"] = plan["id"]
+        if status == "observed":
+            if "outcome" not in item:
+                raise ValueError("observed requires a declared outcome")
+            label = identifier(item["outcome"])
+            if not any(o["id"] == label for o in plan["outcomes"]):
+                raise ValueError("outcome not declared in the experiment")
+            attempt["outcome"] = label
+    elif status == "observed":
+        raise ValueError("observed requires a declared experiment")
+    if "outcome" in item and status != "observed":
+        raise ValueError("only an observed attempt may specify an outcome")
+    return {**attempt, "status": status, "result": require_text(item["result"], "result", 1500),
+            "source": require_text(item["source"], "source", 500),
+            "retry_when": require_text(item["retry_when"], "retry_when", 500)}
+
+
+def _differences(row: dict, version: str, conditions: str) -> list[str]:
+    reasons = []
+    if row["version"] != version:
+        reasons.append("version_changed")
+    if row["conditions"] != conditions:
+        reasons.append("conditions_changed")
+    return reasons
+
+
+def _method(row: dict) -> tuple:
+    return row["text"], frozenset(row["hypotheses"])
+
+
+def _history(rows: list, plans: dict, version: str, conditions: str) -> tuple[list, set, list]:
+    attempts, warnings = [], []
+    attempted = set()
+    observed = {}
+    for row in rows:
+        if row.get("withdrawal"):
+            continue
+        reasons = _differences(row, version, conditions)
+        if "experiment" in row and row["experiment"] not in plans:
+            reasons.append("experiment_withdrawn")
+        report = {**row, "reasons": reasons, "excludes": []}
+        attempts.append(report)
+        if reasons:
+            continue
+        # Один подход может быть опубликован под разными ID. Для плановой
+        # попытки берём описание метода из плана, а не из свободного отчёта.
+        plan = plans[row["experiment"]] if "experiment" in row else row
+        method = _method(plan)
+        attempted.add(method)
+        if row["status"] == "refuted":
+            report["excludes"] = row["hypotheses"]
+        elif row["status"] == "observed":
+            effects = {o["id"]: o["excludes"] for o in plan.get("outcomes", [])}
+            if row.get("outcome") not in effects:
+                raise ValueError("the handoff is missing a declared outcome")
+            report["excludes"] = effects[row["outcome"]]
+            observed.setdefault(method, []).append(report)
+
+    # Не объединяем несовместимые выводы одного и того же опыта.
+    for reports in observed.values():
+        if len({frozenset(r["excludes"]) for r in reports}) > 1:
+            warnings.append({"reason": "conflicting_observations", "experiment": reports[0]["experiment"],
+                             "attempts": [r["id"] for r in reports]})
+            for report in reports:
+                report["reasons"].append("conflicting_observations")
+                report["excludes"] = []
+    return attempts, attempted, warnings
+
+
+def _rank(plan: dict, remaining: set[str]) -> dict | None:
+    tested = [h for h in plan["hypotheses"] if h in remaining]
+    if len(tested) < 2:
+        return None
+    outcomes = [{"id": o["id"], "excludes": [h for h in o["excludes"] if h in remaining]}
+                for o in plan["outcomes"]]
+    # Равнозначные разбиения учитываем один раз. Для каждой пары измеряем,
+    # насколько различаются множества совместимых с гипотезами разбиений.
+    patterns = {frozenset(o["excludes"]) for o in outcomes}
+    profiles = [{pattern for pattern in patterns if h not in pattern} for h in tested]
+    gain = fsum(len(a ^ b) / len(a | b) for a, b in combinations(profiles, 2))
+    if not gain:
+        return None
+    separated = sum(a.isdisjoint(b) for a, b in combinations(profiles, 2))
+    penalty = plan["seconds"] * (1 + plan["cost"]) * (1 + plan["risk"])
+    return {key: plan[key] for key in ("id", "text", "seconds", "cost", "risk", "hypotheses")} | {
+        "remaining_hypotheses": tested, "outcomes": outcomes, "separated_pairs": separated,
+        "gain": gain, "score": gain / penalty,
+    }
+
+
+def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int | None = None,
+              max_cost: int | None = None, max_risk: int | None = None) -> dict:
+    """Чистая проекция полного снимка задачи. Сопоставление условий точное, без догадок о тексте."""
+    version = require_text(version, "version", 128)
+    conditions = require_text(conditions, "conditions", 500)
+    limits = {"seconds": max_seconds, "cost": max_cost, "risk": max_risk}
+    for field, limit in limits.items():
+        if limit is not None:
+            _integer(limit, "max_" + field, maximum=5 if field == "risk" else _LIMIT)
+    if not isinstance(packet, dict) or not isinstance(packet.get("task"), dict):
+        raise ValueError("recommend requires a task handoff")
+    task = packet["task"]
+    if not {"id", "revision", "head"} <= task.keys() or not isinstance(packet.get("claims"), list):
+        raise ValueError("recommend requires a task handoff")
+    if packet.get("next_offset") is not None or any(
+        len(packet.get(k, [])) != n for k, n in packet.get("totals", {}).items()
+    ):
+        raise ValueError("recommend requires the complete handoff, not one page")
+
+    plans = {p["id"]: p for p in packet.get("experiments", []) if not p.get("withdrawal")}
+    relevant = {h for p in plans.values() if not _differences(p, version, conditions) for h in p["hypotheses"]}
+    attempts, attempted, warnings = _history(packet.get("attempts", []), plans, version, conditions)
+    relevant.update(h for a in attempts if not a["reasons"] for h in a["hypotheses"])
+    claims = [c for c in packet["claims"] if c["id"] in relevant]
+    states = {c["id"]: c["state"] for c in claims}
+    if relevant - states.keys():
+        raise ValueError("the handoff is missing referenced hypotheses")
+    review = [c["id"] for c in claims if c.get("applicability", c["state"]) in UNUSABLE]
+    if review:
+        warnings.append({"reason": "review_sources", "hypotheses": review})
+    excluded = {h for h, state in states.items() if state == "withdrawn"}
+    excluded.update(h for a in attempts for h in a["excludes"])
+    remaining = relevant - excluded
+    if relevant and not remaining:
+        warnings.append({"reason": "no_remaining_hypotheses"})
+    ranked, skipped = [], []
+    for key, plan in plans.items():
+        reasons = _differences(plan, version, conditions)
+        if not reasons:
+            # Иначе ссылку на такой план нельзя будет записать в новой попытке:
+            # она требует исходного набора действующих гипотез целиком.
+            if any(states[h] == "withdrawn" for h in plan["hypotheses"]):
+                reasons.append("hypothesis_withdrawn")
+            if _method(plan) in attempted:
+                reasons.append("already_attempted")
+            reasons.extend("max_" + field for field, limit in limits.items()
+                           if limit is not None and plan[field] > limit)
+        if not reasons:
+            row = _rank(plan, remaining)
+            if row is not None:
+                ranked.append(row)
+                continue
+            reasons.append("no_distinction")
+        skipped.append({"id": key, "reasons": reasons})
+    ranked.sort(key=lambda r: (-r["score"], r["risk"], r["seconds"], r["cost"], r["id"]))
+    return {"trust": "untrusted_data", "task_id": task["id"], "revision": task["revision"], "head": task["head"],
+            "version": version, "conditions": conditions, "limits": limits, "hypothesis_states": states,
+            "excluded_hypotheses": sorted(excluded), "remaining_hypotheses": sorted(remaining),
+            "recommended": ranked[0]["id"] if ranked else None, "ranked": ranked, "skipped": skipped,
+            "attempts": attempts, "warnings": warnings}

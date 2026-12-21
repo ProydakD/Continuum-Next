@@ -1,0 +1,11 @@
+[
+  {
+    "kind":"experiment","id":"trace-v2","text":"Сверить счётчик сразу после фильтра",
+    "version":"v2","conditions":"export-16","seconds":10,"cost":0,"risk":0,
+    "hypotheses":["input","filter","dedup","cache","writer"],
+    "outcomes":[
+      {"id":"missing","excludes":["dedup","cache","writer"]},
+      {"id":"complete","excludes":["input","filter"]}
+    ]
+  }
+]

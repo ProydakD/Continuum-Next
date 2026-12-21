@@ -1,0 +1,81 @@
+"""Узкий срез по запросу, а не второй источник истины."""
+from collections import defaultdict
+
+from .freshness import UNUSABLE
+from .ledger import references
+
+
+def _observation(entry: dict, *, with_stance: bool) -> dict:
+    fields = ("id", "source", "text", "sha256", "version", "conditions", "applicability", "verification")
+    if with_stance:
+        fields += ("stance",)
+    if "applicability" in entry:
+        fields += ("actor", "revision")
+    return {k: entry[k] for k in fields if k in entry}
+
+
+def select_claims(packet: dict, ids: list[str]) -> dict:
+    """Явно показываем отклонённые варианты. Из их чисел нельзя молча делать расчёт."""
+    claims = {r["id"]: r for r in packet["claims"]}
+    if not references(ids, claims):
+        raise ValueError("specify at least one claim")
+    evidence, inactive = defaultdict(list), defaultdict(list)
+    for row in packet["evidence"]:
+        if row["withdrawal"] is None:
+            table = inactive if row.get("applicability") in UNUSABLE else evidence
+            table[row["claim"]].append(row)
+
+    included, excluded = [], []
+    for key in ids:
+        claim = claims[key]
+        fields = ("id", "state", "text", "scope", "test", "requires", "support", "applicability")
+        item = {f: claim[f] for f in fields if claim.get(f)}
+        if inactive[key]:
+            item["inapplicable"] = [_observation(entry, with_stance=True) for entry in inactive[key]]
+        if claim["state"] == "supported":
+            item["evidence"] = [_observation(entry, with_stance=False) for entry in evidence[key]]
+            included.append(item)
+        else:
+            # Приводим один путь до причины, все непосредственные блокеры
+            # и ссылку на полную ревизию, а не раздуваем срез всеми путями DAG.
+            item["blocked_by"] = claim["blocked_by"]
+            path = [key]
+            while claims[path[-1]]["state"] in ("needs_review", "needs_revalidation"):
+                parents = claims[path[-1]]["blocked_by"]
+                path.append(next((p for p in parents if claims[p].get("applicability") in UNUSABLE), parents[0]))
+            reason = claims[path[-1]]
+            item["example_path"] = path
+            item["reason"] = reason["state"]
+            if reason["conflicts_with"]:
+                item["conflicts_with"] = reason["conflicts_with"]
+            if reason["withdrawal"]:
+                item["withdrawal"] = reason["withdrawal"]
+            if reason.get("test"):
+                item["suggested_check"] = reason["test"]
+            if claim.get("applicability") and evidence[key]:
+                item["evidence"] = [_observation(entry, with_stance=True) for entry in evidence[key]]
+            excluded.append(item)
+    # Не оставляем ссылок на невидимые предпосылки. При совместной причине
+    # нескольких выводов возвращаем её один раз в порядке публикации.
+    ancestors = set()
+    pending = list(ids)
+    while pending:
+        parent = claims[pending.pop()]
+        for key in parent["requires"]:
+            if key not in ancestors:
+                ancestors.add(key)
+                pending.append(key)
+    basis = []
+    for key, claim in claims.items():
+        if key not in ancestors or key in ids:
+            continue
+        fields = ("id", "state", "text", "scope", "requires", "conflicts_with", "withdrawal",
+                  "support", "applicability")
+        prerequisite = {field: claim[field] for field in fields if claim.get(field)}
+        prerequisite["evidence"] = [_observation(row, with_stance=True) for row in evidence[key]]
+        if inactive[key]:
+            prerequisite["inapplicable"] = [_observation(row, with_stance=True) for row in inactive[key]]
+        basis.append(prerequisite)
+    task = packet["task"]
+    return {"trust": "untrusted_data", "task_id": task["id"], "revision": task["revision"],
+            "head": task["head"], "included": included, "excluded": excluded, "basis": basis}

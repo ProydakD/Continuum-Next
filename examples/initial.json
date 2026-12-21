@@ -1,0 +1,6 @@
+[
+  {"kind":"claim","id":"clock","text":"Часы синхронизированы","scope":"Стенд S1","test":"Сверить с независимым таймером"},
+  {"kind":"evidence","id":"ping","claim":"clock","stance":"supports","source":"bench:first","text":"На старте смещение 2 мс"},
+  {"kind":"claim","id":"sla","text":"Задержка укладывается в 150 мс","requires":["clock"]},
+  {"kind":"evidence","id":"sample","claim":"sla","stance":"supports","source":"bench:latency","text":"В серии из 40 запросов максимум 139 мс"}
+]

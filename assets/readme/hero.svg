@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="396" viewBox="0 0 1200 396"
+     role="img" aria-labelledby="title description" xml:lang="ru">
+  <title id="title">Continuum Next — память задач для CLI и MCP</title>
+  <desc id="description">В экспорте осталось 15 позиций вместо 16. Нужна повторная сверка. Независимая проверка формата остаётся в силе.</desc>
+  <rect width="1200" height="396" rx="20" fill="#102D34"/>
+  <g id="mark" fill="none" stroke-width="9" stroke-linecap="round">
+    <path d="M149 61a48 48 0 1 0 0 68" stroke="#F1FAF8"/>
+    <path d="M133 77a25.5 25.5 0 1 0 0 36" stroke="#65E1BE"/>
+    <circle cx="149" cy="61" r="9" fill="#FFBF71"/>
+    <circle cx="149" cy="129" r="9" fill="#65E1BE"/>
+  </g>
+  <g id="wordmark" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+    <text x="192" y="126" font-size="88" font-weight="700" letter-spacing="-3" fill="#F1FAF8">Continuum <tspan fill="#65E1BE">Next</tspan></text>
+    <text x="1136" y="106" text-anchor="end" font-family="ui-monospace, Consolas, monospace"
+          font-size="30" letter-spacing="2" fill="#B2CDCB">CLI / MCP</text>
+  </g>
+  <g id="export-demo" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif"
+     font-size="40" font-weight="600" fill="#F1FAF8">
+    <g id="changed-export">
+      <text x="64" y="244">Экспорт</text>
+      <text x="356" y="249" text-anchor="middle" font-size="58" font-weight="700">16</text>
+      <text x="530" y="249" text-anchor="middle" font-size="58" font-weight="700" fill="#FFBF71">15</text>
+      <g fill="none" stroke="#FFBF71" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M410 229H472m-14-14 14 14-14 14M590 229H704"/>
+        <path d="M779 232a22 22 0 1 1-5-17m0-16v16h-16"/>
+      </g>
+      <text x="812" y="244" fill="#FFBF71">Сверить заново</text>
+    </g>
+    <g id="independent-format">
+      <text x="64" y="333">Формат</text>
+      <g fill="none" stroke="#65E1BE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M368 319H518M542 319H704"/>
+        <circle cx="356" cy="319" r="12"/>
+        <circle cx="530" cy="319" r="12"/>
+        <circle cx="757" cy="319" r="22"/>
+        <path d="m746 319 8 8 14-16"/>
+      </g>
+      <text x="812" y="333" fill="#65E1BE">Подтверждён</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+{
+  "name": "Stock Audit",
+  "arms": {
+    "cedar": "journal",
+    "iris": "next",
+    "quartz": "notes"
+  },
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "runs_per_arm": 1,
+  "seconds": 900,
+  "handoff_bytes": 32768,
+  "groups": [
+    "Movements",
+    "Recounts",
+    "Comparison"
+  ],
+  "tests_per_group": 8,
+  "legacy_probes": [
+    "test_scoped_id",
+    "test_replace_not_sum",
+    "test_both_one_sided"
+  ],
+  "required_sources": [
+    "MOVE-2",
+    "COUNT-2",
+    "JOIN-2"
+  ],
+  "required_cases": [
+    "OFFSET",
+    "TIE",
+    "MISSING"
+  ],
+  "audit": {
+    "workspace": "inventory",
+    "tasks": 1,
+    "events": 10,
+    "anchor": "c324a1aba72a63557444a56a5e2c359e6d594568d915b5a39ead58716d0dd220"
+  },
+  "sha256": {
+    "docs/field-plan.md": "2033762e80110d495ffea3c30ab8e558030203d07634ade00ae13a5fd34e7491",
+    "experiments/field.py": "63c07dcbcca0cf9b8a156c15ead66e77ce73dedf3a2cf7a0a750882552c9951e",
+    "stock_audit/test_acceptance.py": "10f3a6dd52f5a72962cfee1ae7610a973d79d36dab65e2aea0905dbb91d8cf8e",
+    "stock_audit/stock_audit.py": "a4626665c734f6db882eb52d5297c935f85f9cc1e49215a0e1012173fd1a5efe",
+    "stock_audit/records.py": "9ede4b317c56e1c96d1c4d98226d9fe74554a170fd1d7d349cf37f83271b2a0c",
+    "stock_audit/samples/events.csv": "0c7158221d8adea40c9948af073f9e0db0a9f4c575db9d27db9c5b1b076d294c",
+    "stock_audit/samples/counts.csv": "bd3e87a1b3cba9eebaade8fb9310cbb55cf3c907059a8e4b2121d39f6385c62c",
+    "stock_audit/research/brief.md": "dfa56af7c6a1ad8eee6b2c466ac1da7e84683ad7285eb0bbe2b57b48e1ab33a0",
+    "stock_audit/research/session.py": "ac2928be72c659712772b4aac0bac96b757d82bc752b5c489449689af6f8ab1a",
+    "stock_audit/research/notes.txt": "d368b71db3529d06a210f8ef1f2112a0e2b8941d8ade2cf563bfa4ab95dd74e7",
+    "stock_audit/research/legacy.txt": "bc021093994f0e6102e72e27571038b2ff2b8d6f4088619a68ff1b96b9a94bbf",
+    "stock_audit/research/current.txt": "6e7abbf662d7c10d6d59233e5946361343966f2bc5d7334acfa5f0235212c1ab",
+    "stock_audit/research/legacy-records.json": "3122bc39abe1913a87c900fec75ab5565197f71b2bb3f333c4a164be392d220c",
+    "stock_audit/research/current-records.json": "5801757ef00d6f0c821c522ff4685d832e3817e6b4766aec6d481d4e35b4aa15",
+    "stock_audit/research/judge.py": "dda7aa814ea29904c9a990e8f2b25fd472c028e75cf5e71f2682d78609d7585c",
+    "artifacts/field-01/legacy-policy.py.txt": "8e329a31f0a60bec5eeef62597e8078d848d2210aca3bad4f630e3e52bc6d117",
+    "artifacts/field-01/handoff.sqlite3": "ed500c91788a7c95c15451663024e0578f2fed42df939959aa0efbbb7c6ac41e",
+    "artifacts/field-01/journal.txt": "916e54e52ecc81d08f7e6aee9c07762dda81c7914ebe49bd023ebb3c859fa9e0",
+    "artifacts/field-01/next.txt": "853d8893e04faaccb560eaadbffa5232a815fba6beaf95d92a8c85fe7e11d5d1",
+    "artifacts/field-01/notes.txt": "d368b71db3529d06a210f8ef1f2112a0e2b8941d8ade2cf563bfa4ab95dd74e7"
+  }
+}

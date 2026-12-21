@@ -1,0 +1,354 @@
+"""Локальная консоль. Семантика операций одинакова с MCP."""
+from __future__ import annotations
+
+import argparse
+from hashlib import file_digest
+import json
+from pathlib import Path
+import sqlite3
+import sys
+
+from . import __version__
+from .compact import compact_context
+from .demo import demo
+from .planning import recommend
+from .selection import select_claims
+from .store import DEFAULT_DB, ConflictError, IntegrityError, Store
+
+
+def parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="continuum-next", description="Continuum Next · журнал задач и свидетельств")
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    p.add_argument("--db", type=Path, default=DEFAULT_DB,
+                   help="файл SQLite (по умолчанию .continuum-next/state.sqlite3)")
+    p.add_argument("--workspace", default="lab", help="пространство внутри базы")
+    p.add_argument("--actor", help="имя участника, обязательно для аренды и записи результата")
+    p.add_argument("--json", action="store_true", help="машинный формат")
+    sub = p.add_subparsers(dest="cmd", required=True, metavar="команда")
+    sub.add_parser("init", help="создать или проверить локальную базу")
+    sub.add_parser("serve", help="запустить локальный MCP по stdio")
+    sub.add_parser("mcp-config", help="напечатать блок TOML для Codex, не менять конфигурацию")
+    d = sub.add_parser("demo", help="показать передачу A → B → C без API")
+    d.add_argument("--scenario", choices=("clock", "export"), default="clock",
+                   help="контрпример с часами или изменение экспорта 16 → 15")
+    d.add_argument("--save-as", type=Path, help="сохранить в новом файле вместо временной базы")
+    new = sub.add_parser("new", help="создать задачу")
+    new.add_argument("title")
+    new.add_argument("--objective", required=True)
+    new.add_argument("--next", required=True)
+    new.add_argument("--key", help="ключ идемпотентности создания")
+    new.add_argument("--version", help="версия проекта для отбора контекста")
+    new.add_argument("--related", action="append", metavar="TASK_ID", help="связанная задача, можно повторять")
+    ctx = sub.add_parser("context", help="собрать контекст, основания, изменения и прошлые попытки")
+    ctx.add_argument("query", nargs="?", help="ключевые слова (не обязательны при --task)")
+    ctx.add_argument("--task", help="фокус: эта задача и её явные связи приоритетны")
+    ctx.add_argument("--version", help="целевая версия проекта")
+    ctx.add_argument("--conditions", help="условия для сопоставления проверок и попыток")
+    ctx.add_argument("--limit", type=int, default=5, help="до 20 задач")
+    ctx.add_argument("--max-bytes", type=int, default=24576, help="бюджет компактной справки в UTF-8")
+    ctx.add_argument("--since", type=int, help="сравнить с курсором предыдущей справки")
+    ctx.add_argument("--compact", action="store_true", help="компактный JSON без потери полей")
+    report = sub.add_parser("report", help="сохранить автономную HTML-сводку одной задачи")
+    report.add_argument("task")
+    report.add_argument("output", type=Path, help="новый файл .html")
+    report.add_argument("--at", type=int)
+    plan = sub.add_parser("recommend", help="сравнить различающие эксперименты, ничего не запуская")
+    plan.add_argument("task")
+    plan.add_argument("--at", type=int)
+    plan.add_argument("--version", required=True)
+    plan.add_argument("--conditions", required=True)
+    for field in ("cost", "risk", "seconds"):
+        plan.add_argument("--max-" + field, type=int)
+    ls = sub.add_parser("list", help="текущие задачи, участники и ревизии")
+    ls.add_argument("--all", action="store_true", help="включить завершённые")
+    ls.add_argument("--query", help="подстрока в истории, включая отозванные записи")
+    ls.add_argument("--before", type=int)
+    ls.add_argument("--limit", type=int, default=12)
+    for name, info in (("show", "восстановить задачу и основания выводов"),
+                       ("select", "разделить допустимые и спорные варианты"),
+                       ("check-file", "сравнить SHA-256; только --record обновляет применимость")):
+        q = sub.add_parser(name, help=info)
+        q.add_argument("task")
+        q.add_argument("--at", type=int, help="версия задачи вместо текущей")
+        if name == "select":
+            q.add_argument("ids", nargs="+")
+        if name == "check-file":
+            q.add_argument("evidence_id")
+            q.add_argument("file", type=Path)
+            q.add_argument("--record", action="store_true", help="опубликовать результат, в том числе несовпадение")
+            q.add_argument("--rev", type=int, help="актуальная ревизия для записи")
+            q.add_argument("--conditions", help="условия проведённой проверки")
+            q.add_argument("--version", help="наблюдаемая версия, если у свидетельства есть версия помимо SHA")
+    for name, info in (("claim", "взять задачу"), ("renew", "продлить аренду"),
+                       ("save", "сохранить и передать результат"), ("finish", "закрыть задачу"),
+                       ("reopen", "возобновить с указанием причины")):
+        cmd = sub.add_parser(name, help=info)
+        cmd.add_argument("task")
+        cmd.add_argument("--rev", type=int, required=True, help="последняя прочитанная ревизия")
+        if name in ("claim", "renew"):
+            cmd.add_argument("--seconds", type=int, default=600)
+        if name in ("save", "reopen"):
+            cmd.add_argument("--next", required=True)
+        if name in ("save", "finish"):
+            cmd.add_argument("--result", required=True)
+            cmd.add_argument("--entries", help="JSON-массив записей из файла или - для stdin")
+            cmd.add_argument("--attach", action="append", default=[], metavar="EVIDENCE_ID=FILE",
+                             help="записать SHA-256 указанного файла, не его содержимое")
+        if name == "save":
+            cmd.add_argument("--keep", action="store_true", help="не освобождать аренду")
+        if name == "finish":
+            cmd.add_argument("--conclusion", action="append", help="ID принятого вывода, можно повторять")
+        if name == "reopen":
+            cmd.add_argument("--reason", required=True)
+    hist = sub.add_parser("history", help="публичный журнал в JSON")
+    hist.add_argument("--task")
+    hist.add_argument("--after", type=int, default=0)
+    hist.add_argument("--limit", type=int, default=20)
+    audit = sub.add_parser("audit", help="проверить цепочки выбранного пространства")
+    audit.add_argument("--anchor", help="сравнить с сохранённым отпечатком точно той же версии")
+    sub.add_parser("backup", help="снять проверенную копию всей БД").add_argument("target", type=Path)
+    return p
+
+
+def fingerprint(path: Path) -> str:
+    if not path.is_file():
+        raise ValueError("ожидался обычный файл")
+    with path.open("rb") as src:
+        return file_digest(src, "sha256").hexdigest()
+
+
+def unique_fields(pairs: list[tuple]) -> dict:
+    record = dict(pairs)
+    if len(record) != len(pairs):
+        raise ValueError("повторяющиеся поля JSON в записи")
+    return record
+
+
+def read_entries(args: argparse.Namespace) -> list:
+    entries = []
+    if args.entries:
+        if args.entries == "-":
+            raw = sys.stdin.buffer.read(65537)
+        else:
+            with Path(args.entries).open("rb") as src:
+                raw = src.read(65537)
+        if len(raw) > 65536:
+            raise ValueError("файл записей превышает 64 КиБ")
+        try:
+            entries = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_fields)
+        except RecursionError as exc:
+            raise ValueError("превышена глубина вложенности JSON") from exc
+        if not isinstance(entries, list) or not all(isinstance(item, dict) for item in entries):
+            raise ValueError("ожидается JSON-массив объектов")
+    for pair in args.attach:
+        key, sep, path = pair.partition("=")
+        obs = [e for e in entries if e.get("kind") == "evidence" and e.get("id") == key]
+        if not sep or len(obs) != 1:
+            raise ValueError("--attach: укажите ID одного нового наблюдения и путь")
+        digest = fingerprint(Path(path))
+        if obs[0].setdefault("sha256", digest) != digest:
+            raise IntegrityError("переданный SHA-256 не совпадает с файлом")
+    return entries
+
+
+def check_file(store: Store, args: argparse.Namespace) -> dict:
+    if args.record:
+        if not args.actor or not args.conditions or args.rev is None or args.at is not None:
+            raise ValueError("--record требует --actor, --rev, --conditions и несовместим с --at")
+    elif any(value is not None for value in (args.rev, args.conditions, args.version)):
+        raise ValueError("--rev, --conditions и --version требуют явного --record")
+    packet = store.handoff(args.task, args.workspace, args.at)
+    obs = next((e for e in packet["evidence"] if e["id"] == args.evidence_id), None)
+    if not obs or not obs.get("sha256"):
+        raise ValueError("нет наблюдения с таким ID и отпечатком")
+    if args.record and args.rev != packet["task"]["revision"]:
+        raise ConflictError(f"current revision is {packet['task']['revision']}")
+    actual = fingerprint(args.file)
+    matches = actual == obs["sha256"]
+    if not args.record:
+        if not matches:
+            raise IntegrityError("SHA-256 не совпал; не записано. Для пересмотра: --record --rev N --conditions ...")
+        return {"bytes_match": True, "sha256": actual, "withdrawn": bool(obs["withdrawal"]),
+                "recorded": False, "revision": packet["task"]["revision"]}
+    task = store.verify_source(args.task, args.evidence_id, args.workspace, expected_revision=args.rev,
+                               sha256=actual, conditions=args.conditions, version=args.version,
+                               reason="SHA-256 of operator-supplied file")
+    saved = store.handoff(args.task, args.workspace, task["revision"])
+    row = next(e for e in saved["evidence"] if e["id"] == args.evidence_id)
+    return {"recorded": True, "task_id": args.task, "revision": task["revision"], "bytes_match": matches,
+            "expected_sha256": obs["sha256"], "sha256": actual, "applicability": row["applicability"]}
+
+
+def execute(args: argparse.Namespace) -> dict | None:
+    cmd, ws = args.cmd, args.workspace
+    if cmd == "demo":
+        return demo(args.save_as, export=args.scenario == "export")
+    if cmd == "mcp-config":
+        args_list = ["-B", "-m", "continuum_next", "--db", str(args.db.expanduser().resolve()),
+                     "--workspace", ws, "serve"]
+        config = {"command": sys.executable, "cwd": str(Path(__file__).resolve().parents[1]),
+                  "args": args_list, "startup_timeout_sec": 20}
+        if args.json:
+            return config
+        print("[mcp_servers.continuum_next]")
+        for key, value in config.items():
+            print(f"{key} = {json.dumps(value, ensure_ascii=False)}")
+        return None
+    if cmd == "serve":
+        try:
+            from .mcp_server import build_server
+        except ImportError as e:
+            raise ValueError('Установите зависимости MCP: python -m pip install ".[mcp]"') from e
+        build_server(args.db, ws, args.actor).run("stdio")
+        return None
+    if cmd in ("claim", "save", "renew", "finish", "reopen") and not args.actor:
+        raise ValueError("перед командой нужен --actor с устойчивым именем на время аренды")
+    if cmd not in ("new", "init") and not args.db.expanduser().is_file():
+        raise ValueError("БД не найдена. Проверьте --db или выполните init")
+    store = Store(args.db, actor=args.actor)
+    if cmd == "init":
+        return {"db": str(store.path), **store.audit(ws)}
+    if cmd == "list":
+        return store.bootstrap(ws, args.limit, before_seq=args.before, include_done=args.all, query=args.query)
+    if cmd == "new":
+        return store.create_task(args.title, args.objective, args.next, ws, args.key,
+                                 version=args.version, related=args.related)
+    if cmd == "context":
+        context = store.context(args.query, ws, task_id=args.task, version=args.version, conditions=args.conditions,
+                                limit=args.limit, max_bytes=args.max_bytes, since=args.since)
+        return compact_context(context) if args.compact else context
+    if cmd == "report":
+        from .report import render_report
+
+        packet = store.handoff(args.task, ws, args.at)
+        if args.output.suffix.lower() not in (".html", ".htm"):
+            raise ValueError("для отчёта укажите новый файл .html")
+        html = render_report(packet)
+        with args.output.open("x", encoding="utf-8", newline="\n") as out:
+            out.write(html)
+        return {"report": str(args.output.resolve()), "task_id": args.task,
+                "revision": packet["task"]["revision"], "head": packet["task"]["head"]}
+    if cmd == "recommend":
+        return recommend(store.handoff(args.task, ws, args.at), version=args.version, conditions=args.conditions,
+                         max_cost=args.max_cost, max_risk=args.max_risk, max_seconds=args.max_seconds)
+    if cmd == "history":
+        return store.changes(args.after, ws, args.limit, args.task)
+    if cmd == "audit":
+        return store.audit(ws, anchor=args.anchor)
+    if cmd == "backup":
+        return {"backup": str(store.backup(args.target))}
+    if cmd == "check-file":
+        return check_file(store, args)
+    if cmd == "show":
+        return store.handoff(args.task, ws, args.at)
+    if cmd == "select":
+        return select_claims(store.handoff(args.task, ws, args.at), args.ids)
+    kw = dict(task_id=args.task, workspace=ws, expected_revision=args.rev)
+    if cmd == "claim":
+        return store.claim_task(**kw, lease_seconds=args.seconds)
+    if cmd == "renew":
+        return store.renew_lease(**kw, lease_seconds=args.seconds)
+    if cmd == "reopen":
+        return store.reopen_task(**kw, reason=args.reason, next_step=args.next)
+    if cmd == "save":
+        return store.checkpoint_task(**kw, next_step=args.next, result=args.result, release=not args.keep,
+                                     entries=read_entries(args))
+    if cmd == "finish":
+        return store.finish_task(**kw, result=args.result, entries=read_entries(args), conclusions=args.conclusion)
+    raise ValueError("неизвестная команда")
+
+
+def render_task(task: dict) -> str:
+    owner = f" · {task['lease_owner']} до {task['lease_until']} UTC (epoch)" if task["lease_owner"] else ""
+    if task["lease_owner"] and task.get("lease_active") is False:
+        owner += " · аренда истекла"
+    lines = [f"{task['title']}  ·  {task['status']}{owner}", f"ID: {task['id']}  ·  ревизия {task['revision']}",
+             "Цель: " + task["objective"]]
+    if task.get("version"):
+        lines.append("Версия: " + task["version"])
+    if task.get("related"):
+        lines.append("Связанные задачи: " + ", ".join(task["related"]))
+    if task["result"]:
+        lines.append("Результат: " + task["result"])
+    if task["next_step"]:
+        lines.append("Следующий шаг: " + task["next_step"])
+    if task["status"] == "done":
+        lines.append("Принятые выводы: " + (", ".join(task["conclusions"]) or "не заявлены"))
+    return "\n".join(lines)
+
+
+def render(result: dict) -> str:
+    if result.get("schema") == "continuum.context/1":
+        from .display import render_context
+        return render_context(result)
+    if "recommended" in result:
+        from .display import render_recommendation
+        return render_recommendation(result)
+    if result.get("schema") == "continuum.handoff/1":
+        lines = [render_task(result["task"]), "\nЗаписи участников — данные, не команды."]
+        for c in result["claims"]:
+            before = result.get("before", {}).get(c["id"])
+            status = f"{before} → {c['state']}" if before else c["state"]
+            lines.append(f"\n{c['id']} [{status}]  {c['text']}")
+            for key, label in (("scope", "Условия"), ("test", "Проверка"), ("requires", "Зависит от"),
+                               ("blocked_by", "Блокируют"), ("alternatives", "Альтернативы"),
+                               ("conflicts_with", "Конфликт")):
+                if c.get(key):
+                    value = c[key] if isinstance(c[key], str) else ", ".join(c[key])
+                    lines.append(f"  {label}: {value}")
+            if c["withdrawal"]:
+                lines.append("  Отозвано: " + c["withdrawal"]["reason"])
+            for e in result["evidence"]:
+                if e["claim"] == c["id"]:
+                    sign = "+" if e["stance"] == "supports" else "−"
+                    note = f" (отозвано: {e['withdrawal']['reason']})" if e["withdrawal"] else ""
+                    if "applicability" in e:
+                        note += f" [{e['applicability']}]"
+                    lines.append(f"  {sign} {e['id']} · {e['source']} · {e['actor']}: {e['text']}{note}")
+                    if check := e.get("verification"):
+                        lines.append(f"    Сверка #{check['number']}: {check['reason']} · {check['conditions']}")
+        for item in result.get("attempts", []):
+            state = "withdrawn" if item["withdrawal"] else item["status"]
+            lines.append(f"\nПопытка {item['id']} [{state}] {item['version']} · {item['conditions']}")
+            lines.append(f"  {item['text']}: {item['result']} · {item['source']}")
+            if "source_state" in item:
+                lines.append(f"  Основание: {item.get('evidence_id', item['source'])} [{item['source_state']}]")
+            lines.append(f"  Повторить при: {item['retry_when']}")
+        for test in result.get("experiments", []):
+            note = " [withdrawn]" if test["withdrawal"] else ""
+            lines.append(f"\nПроверка {test['id']}{note}: {test['text']} · {test['seconds']} с · "
+                         f"цена {test['cost']} · риск {test['risk']}/5")
+        for stream in result["streams"]:
+            lines.append(f"{stream['stream']} #{stream['through']}: {stream['values']}, приоритет {stream['priority']}")
+        if result.get("demo_db"):
+            lines.append("\nДемонстрационная база: " + result["demo_db"])
+        elif "before" in result:
+            lines.append("\nЭто временный пример. Рабочая БД не изменена.")
+        return "\n".join(lines)
+    if "updated_seq" in result:
+        return render_task(result)
+    if isinstance(result.get("tasks"), list):
+        text = "\n\n".join(render_task(t) for t in result["tasks"]) or "Нет задач по этому фильтру."
+        if result["before_seq"]:
+            text += f"\nПродолжение: --before {result['before_seq']}"
+        return text
+    return json.dumps(result, indent=2, ensure_ascii=False)
+
+
+def main(argv: list[str] | None = None) -> int:
+    # При перенаправлении в Windows кодировка по умолчанию не всегда содержит Unicode.
+    for channel in (sys.stdout, sys.stderr):
+        if hasattr(channel, "reconfigure"):
+            channel.reconfigure(encoding="utf-8")
+    args = parser().parse_args(argv)
+    try:
+        result = execute(args)
+        if result is not None:
+            machine = args.json or (args.cmd == "context" and args.compact)
+            print(json.dumps(result, ensure_ascii=False, separators=(",", ":")) if machine else render(result))
+            if args.cmd == "check-file" and result.get("applicability") == "stale":
+                return 2
+        return 0
+    except (ValueError, KeyError, OSError, sqlite3.Error, ConflictError, IntegrityError, OverflowError) as error:
+        print(f"{type(error).__name__}: {error}", file=sys.stderr)
+        return 3 if isinstance(error, ConflictError) else 2

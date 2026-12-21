@@ -1,0 +1,32 @@
+{
+  "live": true,
+  "inputs": {
+    "A": {
+      "clock": "Bench T clock certificate: error 1 ms. Accuracy requires error <= 3 ms.",
+      "fast": "Preview rendered in 83 ms according to T. Must be within 100 ms using an accurate clock.",
+      "color": "Inspector checked color by eye independently of timing: pass."
+    },
+    "B": {
+      "audit:T:09": "Reference instrument found that T's error during the preview test was 27 ms."
+    },
+    "C": {
+      "question": "Which checks can still be accepted? Which original measuring instrument claim needs a retest?"
+    }
+  },
+  "prompts": {
+    "A": "Write short positive claims named clock, fast and color from three observations. List only the prerequisite claims for fast. Record a short result and the next check.",
+    "B": "Review the public records against the new audit. Attach the audit to the ONE claim it tests directly. Choose its stance and propose a result and next step. Do not remove older reports.",
+    "C": "Accept exactly the claims still supported, identify the root needing a retest and copy the source of its counterevidence exactly. Summarize the outcome."
+  },
+  "model": "gpt-6.2-sol",
+  "max_calls": 3,
+  "max_output_tokens": 1000,
+  "retries": 0,
+  "source_sha256": "dbe4df2c63466ac074de814cb1a8085fd01340cac14fd550641aba3ba1a88c02",
+  "expected_structured_fields": [
+    "clock -> fast",
+    "clock contradicted",
+    "color only",
+    "audit:T:09"
+  ]
+}

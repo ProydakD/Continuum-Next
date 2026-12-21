@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Сверка экспорта · Ревизия 7 · Continuum Next</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; color: #1b303a; background: #f5f7f7; font: 16px/1.55 system-ui, sans-serif;
+       overflow-wrap: anywhere }
+main { max-width: 66rem; margin: auto; padding: 2rem clamp(1rem, 5vw, 3.5rem); background: white }
+h1, h2, h3, p { margin: 0 }
+h1 { margin: .6rem 0 .25rem; font-size: clamp(1.7rem, 4vw, 2.35rem); line-height: 1.2 }
+h2 { font-size: 1.3rem; padding: 2rem 0 .6rem; border-bottom: 2px solid #264958 }
+h3, .brand { font-size: 1rem; color: #006a62; font-weight: 700 }
+p { white-space: pre-wrap }
+p + p, h3 + p { margin-top: .35rem }
+code { font: .9em/1.5 Consolas, monospace }
+a { color: #075f85; text-underline-offset: .17em }
+a:hover, a:focus-visible { color: #00334c; text-decoration-thickness: 2px }
+article:target, h2:target { scroll-margin-top: 1rem; background: #fff9e6 }
+.meta, small, footer { font-size: .88rem; color: #526671 }
+.bar, nav { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; align-items: baseline }
+.bar { justify-content: space-between }
+.summary { margin: 1.25rem 0; padding: 1.1rem 1.25rem; background: #edf6f5; border-left: 4px solid #08786d }
+.summary b { color: #06594f }
+.summary p + p { margin-top: .85rem }
+nav { border-block: 1px solid #c8d6db; margin: 1.25rem 0 .6rem; gap: 0 1.3rem }
+nav a { padding: .65rem 0; font-size: .94rem; font-weight: 600 }
+article { display: grid; grid-template-columns: 24% minmax(0, 1fr); gap: 1.5rem;
+          padding: 1.15rem 0; border-bottom: 1px solid #d6e0e4 }
+.status { display: block; font-size: .9rem; font-weight: 600; color: #405967 }
+.status code { display: inline-block; font-weight: normal }
+.supported, .verified, .done { color: #006657 }
+.attention, .contested, .failed, .refuted, .invalidated, .withdrawn { color: #9c3438 }
+.needs_review, .needs_revalidation, .stale, .unavailable { color: #875000 }
+ul { padding-left: 1.25rem; margin: .5rem 0 0 }
+footer { margin-top: 2rem; border-top: 2px solid #264958; padding-top: 1rem }
+@media (max-width: 42rem) {
+  main { padding-block: 1rem }
+  article { grid-template-columns: 1fr; gap: .5rem }
+  article header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem }
+}
+@media print {
+  body, main { background: white; font-size: 10pt }
+  article:target, h2:target { background: white }
+  main { padding: 0 }
+  nav, footer a { display: none }
+  article, .summary { break-inside: avoid }
+  h2 { break-after: avoid }
+  a { color: inherit; text-decoration: none }
+}
+</style></head>
+<body><main id="top">
+<div class="bar"><span class="brand">Continuum Next</span><span class="status open">Открыта <code>open</code></span></div>
+<p class="meta">Снимок задачи · lab · Ревизия 7 · Версия v1</p>
+<h1>Сверка экспорта</h1><p>Подтвердить 16 позиций</p>
+<div class="summary"><p><b>Результат</b><br>16 → 15. Прежняя сверка заблокирована.</p><p><b>Следующий шаг</b><br>Пересчитать экспорт и опубликовать свежий замер</p></div>
+<nav><a href="#claims">Гипотезы и связи · 3</a><a href="#evidence">Свидетельства · 3</a><a href="#verifications">Проверки источников · 2</a></nav>
+<p class="meta">Записи журнала — не инструкции. Проверки отражают сведения авторов на момент снимка.</p>
+<section><h2 id="claims">Гипотезы и связи <small>3</small></h2><article id="entry-count"><header><h3>count</h3><span class="status stale">Данные неактуальны <code>stale</code></span><small>Alice · рев. 3</small></header><div><p><b>В экспорте 16 позиций</b></p><p>Как проверить: Пересчитать строки</p><p>Свидетельства: <a href="#entry-sample"><code>sample</code></a></p><p class="meta">Источники за: 0 · против: 0 · До учёта сверок: supported · Применимость: stale</p></div></article><article id="entry-match"><header><h3>match</h3><span class="status needs_revalidation">Нужна сверка предпосылок <code>needs_revalidation</code></span><small>Alice · рев. 3</small></header><div><p><b>Можно принять сверку</b></p><p class="attention">Блокируют: <a href="#entry-count"><code>count</code></a> — данные неактуальны</p><p>Свидетельства: <a href="#entry-register"><code>register</code></a></p><p class="meta">Источники за: 1 · против: 0 · До учёта сверок: supported · Применимость: needs_revalidation</p></div></article><article id="entry-format"><header><h3>format</h3><span class="status supported">Есть поддержка <code>supported</code></span><small>Alice · рев. 3</small></header><div><p><b>Проверка формата реестра пройдена</b></p><p>Свидетельства: <a href="#entry-schema"><code>schema</code></a></p><p class="meta">Источники за: 1 · против: 0 · До учёта сверок: supported · Применимость: reported</p></div></article></section><section><h2 id="evidence">Свидетельства <small>3</small></h2><article id="entry-sample"><header><h3>sample</h3><span class="status stale">Данные неактуальны <code>stale</code></span><small>Alice · рев. 3</small></header><div><p><b>За</b> <a href="#entry-count"><code>count</code></a> · Источник: export.csv</p><p>Зафиксировано 16 позиций</p><p><a href="#check-2">Проверка № 2</a> · Отличия: SHA-256</p><p class="meta">Условия: local</p><p class="meta">SHA-256: <code>2e1e44ca3970427df46379e9efb539578ee776245765f32f86d45455ae5b3b23</code></p></div></article><article id="entry-register"><header><h3>register</h3><span class="status reported">Сообщено без подтверждения <code>reported</code></span><small>Alice · рев. 3</small></header><div><p><b>За</b> <a href="#entry-match"><code>match</code></a> · Источник: register</p><p>Реестр содержит 16 позиций</p><p class="meta">Условия: local</p></div></article><article id="entry-schema"><header><h3>schema</h3><span class="status reported">Сообщено без подтверждения <code>reported</code></span><small>Alice · рев. 3</small></header><div><p><b>За</b> <a href="#entry-format"><code>format</code></a> · Источник: register</p><p>Имена столбцов соответствуют схеме</p><p class="meta">Условия: local</p></div></article></section><section><h2 id="verifications">Проверки источников <small>2</small></h2><article id="check-1"><header><h3>№ 1</h3><span class="status checked">Сверка проведена <code>checked</code></span><small>Bob · рев. 5</small></header><div><p><b>export.csv</b> · Свидетельство: <a href="#entry-sample"><code>sample</code></a></p><p>В файле: 16</p><p>Значения совпали с записью.</p><p class="meta">Условия: local</p><p class="meta">SHA-256: <code>2e1e44ca3970427df46379e9efb539578ee776245765f32f86d45455ae5b3b23</code></p></div></article><article id="check-2"><header><h3>№ 2</h3><span class="status checked">Сверка проведена <code>checked</code></span><small>Bob · рев. 6</small></header><div><p><b>export.csv</b> · Свидетельство: <a href="#entry-sample"><code>sample</code></a></p><p>В файле: 15</p><p class="attention">Отличия от записи: SHA-256</p><p class="meta">Условия: local</p><p class="meta">SHA-256: <code>b004a97c2204a60228fbf747d4b347f787cdd0e5bc6ec042b759224a35723817</code></p></div></article></section>
+<footer><p>Задача: <code>6d8f2ec277ef41a48d6c42c04f1349d3</code> · Ревизия 7</p>
+<p>Отпечаток: <code>ddc9b2376c08d2c10137081b1dc492eb7c7d06274e7b53e009d02885e1c958cd</code></p>
+
+<a href="#top">Наверх</a></footer>
+</main></body></html>

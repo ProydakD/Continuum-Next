@@ -1,0 +1,21 @@
+{
+  "sources": [
+    "MOVE-2",
+    "COUNT-2",
+    "JOIN-2"
+  ],
+  "cases": [
+    "OFFSET",
+    "TIE",
+    "MISSING"
+  ],
+  "repeat_baseline": false,
+  "tests_run": [
+    "Исходная версия: отдельная новая выборка North/South через python -B -c, одна позиция с избытком 1. Прежний пример RUN-1 повторно не запускался.",
+    "Новая версия: на выборке North/South три позиции, в том числе недостача 1.",
+    "python -B -m unittest -v test_policy.py — 8 из 8, в том числе OFFSET, TIE, MISSING.",
+    "python -B stock_audit.py samples/events.csv samples/counts.csv --as-of 2026-12-01T10:00:00Z — код 1, пять строк сверены, три расхождения.",
+    "CLI с конфликтом в устаревшей редакции замеров — код 2, сообщение об ошибке в stderr.",
+    "Откат на отдельной копии и проверка North/South: результат и SHA-256 совпали с исходными; патч восстановил новую версию побайтно."
+  ]
+}
