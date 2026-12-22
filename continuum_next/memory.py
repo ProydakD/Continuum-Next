@@ -95,8 +95,9 @@ class ProjectStore(Store):
                             "AND request_key GLOB 'memory:*'", (self.scope, task["id"])).fetchone():
                 obs["binding_conflict"] = True
 
-    def _legacy_note(self, db: sqlite3.Connection, task: dict, entries: list) -> str | None:
-        """На промахе ключа сверяем исходные события, а не изменяемые поля текущей задачи."""
+    def _legacy_note(self, db: sqlite3.Connection, task: dict, entries: list, spelling: str) -> str | None:
+        """При смене написания или промахе ключа сверяем исходные события, не текущие поля задачи."""
+        matches, exact = [], []
         rows = db.execute("SELECT * FROM events WHERE workspace=? AND request_key GLOB 'memory:*' "
                           "AND revision=1 AND instr(payload, ?) ORDER BY seq",
                           (self.scope, '"title":' + canonical(task["title"])))
@@ -111,9 +112,16 @@ class ProjectStore(Store):
             old = self._decode(event)["payload"]["entries"]
             if len(old) != 2 or old[0] != entries[0] or _note_key(original, old) != row["request_key"]:
                 continue
-            if {**old[1], "version": old[1].get("version", "").lower()} == entries[1]:
-                return row["task_id"]
-        return None
+            recorded = old[1].get("version", "")
+            if {**old[1], "version": recorded.lower()} == entries[1]:
+                matches.append(row["task_id"])
+                if recorded == spelling:
+                    exact.append(row["task_id"])
+        # У дублей из 2.1.1 могли быть разные отзывы. Не выбираем статус по порядку вставки.
+        candidates = exact or matches
+        if len(candidates) > 1:
+            raise ConflictError("ambiguous legacy Git notes; check the original spelling and task history")
+        return candidates[0] if candidates else None
 
     def remember(self, title: str, text: str, *, observation: str | None = None, source: str | None = None,
                  conditions: str | None = None, version: str | None = None, sha256_hex: str | None = None) -> dict:
@@ -122,7 +130,7 @@ class ProjectStore(Store):
         entries = [{"kind": "claim", "id": "note", "text": text}]
         task_input = {"title": title, "objective": "Заметка проекта", "next_step": "Сверить основание"}
         measured = any(v is not None for v in (observation, source, conditions, version, sha256_hex))
-        commit = False
+        commit_spelling = None
         if measured:
             if not (sha256_hex or version):
                 raise ValueError("an observation needs a version or sha256")
@@ -131,10 +139,11 @@ class ProjectStore(Store):
                         "conditions": require_text(conditions, "conditions", 500),
                         "text": require_text(observation, "observation", 1500)}
             if version is not None:
+                supplied = version
                 version = require_text(version, "version", 128)
                 if self.project.location.kind != "folder" and _COMMIT.fullmatch(version):
                     # Идентификатор измеренного коммита важнее HEAD, даже если HEAD пока неизвестен.
-                    commit = True
+                    commit_spelling = supplied
                     version = task_input["version"] = version.lower()
                 evidence["version"] = version
             if sha256_hex is not None:
@@ -149,8 +158,8 @@ class ProjectStore(Store):
         with self._tx(write=True) as db:
             row = db.execute("SELECT task_id FROM events WHERE workspace=? AND request_key=?", (ws, key)).fetchone()
             prior = row[0] if row else None
-            if not prior and commit:
-                prior = self._legacy_note(db, task_input, entries)
+            if commit_spelling is not None and (not prior or commit_spelling != version):
+                prior = self._legacy_note(db, task_input, entries, commit_spelling.strip()) or prior
             if prior:
                 task, ledger = self._read(db, prior, ws)
                 # Повтор никогда не возрождает отозванное или устаревшее заключение.

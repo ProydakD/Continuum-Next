@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 from typing import Callable, Iterable
 
-from .compact import fit_context
+from .compact import compact_context
 from .freshness import UNUSABLE
 from .ledger import canonical, require_text
 from .planning import attempt_history
@@ -262,6 +262,43 @@ def _card(match: tuple, version: str | None, conditions: str | None, budget: int
     return card
 
 
+def _included(context: dict) -> set[tuple]:
+    records = set()
+    for card in context["matches"]:
+        key = card["task_id"]
+        records.add((key,))
+        for group in ("claims", "attempts"):
+            records.update((key, group, row["id"]) for row in card[group])
+    return records
+
+
+def _fit_context(render: Callable[[int], dict], budget: int, candidates: int) -> dict:
+    """До четырёх проб на том же снимке. Не заменяем уже попавшие в ответ группы."""
+    initial = render(budget)
+    best = compact_context(initial)
+    if len(initial["matches"]) == candidates and not any(card["truncated"] for card in initial["matches"]):
+        return best
+    kept = _included(initial)
+    low, high = budget, min(4 * budget, 262144)
+    trial = min(2 * budget, high)
+    for _ in range(4):
+        if trial <= low:
+            break
+        native = render(trial)
+        compact = compact_context(native)
+        if _size(compact) > budget:
+            high = trial - 1
+        else:
+            low = trial
+            included = _included(native)
+            if included > kept:
+                best, kept = compact, included
+            if len(native["matches"]) == candidates and not any(card["truncated"] for card in native["matches"]):
+                break
+        trial = (low + high + 1) // 2
+    return best
+
+
 def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str | None, focus: dict | None,
              version: str | None, conditions: str | None, limit: int, max_bytes: int, since: int | None,
              semantic: bool | list[list[str]] = False, notices: dict | None = None,
@@ -351,4 +388,4 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
             raise ValueError("max_bytes too small for version, conditions and omission counts")
         return page
 
-    return fit_context(render, max_bytes, len(ranked)) if fit_compact else render(max_bytes)
+    return _fit_context(render, max_bytes, len(ranked)) if fit_compact else render(max_bytes)

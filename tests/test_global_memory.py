@@ -91,6 +91,43 @@ class GlobalMemory(unittest.TestCase):
         self.assertEqual(packet["task"]["version"], "b" * 40)
         self.assertEqual(packet["evidence"][0]["version"], "API-V1")
 
+    def legacy_note(self, project, version):
+        ws = project.workspace
+        # Формат событий remember 2.1.1: ключ зависит от старого HEAD и исходного регистра замера.
+        original = {"title": FACT["title"], "objective": "Заметка проекта", "next_step": "Сверить основание",
+                    "version": project.revision}
+        entries = [{"kind": "claim", "id": "note", "text": FACT["text"]},
+                   {"kind": "evidence", "id": "basis", "claim": "note", "stance": "supports",
+                    "text": FACT["observation"], "source": FACT["source"], "conditions": FACT["conditions"],
+                    "version": version}]
+        key = "memory:" + sha256(canonical([original, entries]).encode()).hexdigest()
+        old = Store(project.db)
+        task = old.create_task(**original, request_key=key, workspace=ws)["id"]
+        old.claim_task(task, ws, expected_revision=1)
+        old.finish_task(task, "Записано наблюдение", ws, expected_revision=2, entries=entries, conclusions=["note"])
+        return task
+
+    def test_retries_respect_original_spelling_when_legacy_notes_disagree(self):
+        private = self.path / ".git"
+        private.mkdir()
+        (private / "HEAD").write_text("a" * 40, encoding="ascii")
+        project = resolve_project(self.path, self.home)
+        store = ProjectStore(project)
+        ws = project.workspace
+        lower = self.legacy_note(project, "a" * 40)
+        upper = self.legacy_note(project, "A" * 40)
+        store.reopen_task(upper, "Ошибка", "Отозвать", ws, expected_revision=3)
+        store.claim_task(upper, ws, expected_revision=4)
+        store.finish_task(upper, "Отозвано", ws, expected_revision=5,
+                          entries=[{"kind": "withdraw", "target": "note", "reason": "Ошибка"}])
+        before = store.audit(ws)
+        for version, key, state in [("A" * 40, upper, "withdrawn"), ("a" * 40, lower, "supported")]:
+            retry = store.remember(**(FACT | {"version": version}))
+            self.assertEqual((retry["created"], retry["task_id"], retry["recorded_state"]), (False, key, state))
+        with self.assertRaisesRegex(ConflictError, "ambiguous"):
+            store.remember(**(FACT | {"version": "aA" * 20}))
+        self.assertEqual(store.audit(ws), before)
+
     def test_legacy_git_note_retry_preserves_withdrawal_and_blocks_wrong_binding(self):
         private = self.path / ".git"
         private.mkdir()
@@ -99,18 +136,7 @@ class GlobalMemory(unittest.TestCase):
         project = resolve_project(self.path, self.home)
         store = ProjectStore(project)
         ws = project.workspace
-        # Формат событий remember 2.1.1: ключ зависит от старого HEAD и исходного регистра замера.
-        original = {"title": FACT["title"], "objective": "Заметка проекта", "next_step": "Сверить основание",
-                    "version": "b" * 40}
-        entries = [{"kind": "claim", "id": "note", "text": FACT["text"]},
-                   {"kind": "evidence", "id": "basis", "claim": "note", "stance": "supports",
-                    "text": FACT["observation"], "source": FACT["source"], "conditions": FACT["conditions"],
-                    "version": "aA" * 20}]
-        key = "memory:" + sha256(canonical([original, entries]).encode()).hexdigest()
-        old = Store(project.db)
-        task = old.create_task(**original, request_key=key, workspace=ws)["id"]
-        old.claim_task(task, ws, expected_revision=1)
-        old.finish_task(task, "Записано наблюдение", ws, expected_revision=2, entries=entries, conclusions=["note"])
+        task = self.legacy_note(project, "aA" * 20)
         store.rebuild_index(ws)
         for full_scan in (True, False):
             card = store.context(task_id=task, workspace=ws, for_use=True, full_scan=full_scan)["matches"][0]

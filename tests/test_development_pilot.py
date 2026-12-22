@@ -1,12 +1,24 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from continuum_next import Store
 from tools import development_pilot as pilot
 
 
 class DevelopmentPilot(unittest.TestCase):
+    def test_equal_totals_do_not_hide_changed_links(self):
+        changed = pilot.benchmark_suggestions.run()
+        changed["trials"][0]["labels"] = [[0, "test", ["unrelated"]]]
+        reuse = json.loads((pilot.ROOT / "artifacts/reuse-01/summary.json").read_bytes())
+        with (patch.object(pilot, "_scores", return_value="OK"),
+              patch.object(pilot.comparison, "check_use", return_value=reuse),
+              patch.object(pilot.benchmark_suggestions, "run", return_value=changed)):
+            with self.assertRaisesRegex(ValueError, "привязки"):
+                pilot._verify()
+
     def test_self_hosted_archive_and_decision_link_to_the_same_inputs(self):
         with tempfile.TemporaryDirectory() as work:
             db = Path(work) / "nested" / "development.sqlite3"
