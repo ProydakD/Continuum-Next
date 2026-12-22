@@ -17,7 +17,7 @@ JOBS = ("test", "ci", "build", "deploy")
 COMMIT = re.compile(r"(?:[a-f0-9]{40}|[a-f0-9]{64})")
 STATUSES = ("passed", "failed", "pending", "skipped", "cancelled", "unavailable")
 _SCHEMA = "continuum.receipt/1"
-PYTEST_COUNT = re.compile(r"([0-9]{1,9}) (passed|failed|skipped|errors?|xfailed|xpassed|deselected|warnings?|subtests? passed)")
+PYTEST_COUNT = re.compile(r"([0-9]{1,9}) (passed|failed|skipped|errors?|xfailed|xpassed|deselected|warnings?|subtests? passed)(?=$|,| in )")
 
 
 def add_parser(sub) -> None:
@@ -42,7 +42,7 @@ def _name(node: ElementTree.Element) -> str:
 
 def pytest_counts(line: str) -> dict[str, int] | None:
     """Одна итоговая строка, без имён тестов и диагностик."""
-    last = re.sub(r" in [0-9.]+s(?: \([0-9:]+\))?$", "", line.strip("= "))
+    last = re.sub(r" in [0-9]+(?:\.[0-9]+)?s(?: \([0-9:]+\))?$", "", line.strip("= "))
     counts = {}
     for token in last.split(", "):
         count = PYTEST_COUNT.fullmatch(token)

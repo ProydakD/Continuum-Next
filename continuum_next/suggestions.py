@@ -27,7 +27,7 @@ _COMPARISONS = {"==": operator.eq, "<": operator.lt, "<=": operator.le, ">": ope
 _COMMON = ("source", "conditions", "project_version", "version", "sha256")
 _COST = ("seconds", "cost", "retry_when")
 _NUMBER = r"[0-9]{1,9}"
-_RAN = re.compile(rf"Ran ({_NUMBER}) tests? in [0-9.]+s")
+_RAN = re.compile(rf"Ran ({_NUMBER}) tests? in [0-9]+(?:\.[0-9]+)?s")
 _NODE = re.compile(rf"[#ℹ] tests {_NUMBER}")
 _WARNINGS = {
     "new_check": "Нет привязки к прежнему выводу в этих условиях. Если проверку переименовали, сверьте ID для claim.",
@@ -57,7 +57,7 @@ def _report(signals: list[dict] | bytes) -> tuple[list[dict], str]:
 
 def _node_summary(lines: list[str], prefix: list[str]) -> tuple[bool | None, str] | None:
     """Полная сводка node --test (tap/spec). Не сохранять стеки и имена тестов."""
-    if len(lines) < 8 or not re.fullmatch(r"[#ℹ] duration_ms [0-9.]+", lines[7]):
+    if len(lines) < 8 or not re.fullmatch(r"[#ℹ] duration_ms [0-9]+(?:\.[0-9]+)?", lines[7]):
         return None
     fields = ("tests", "suites", "pass", "fail", "cancelled", "skipped", "todo")
     numbers = []

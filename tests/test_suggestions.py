@@ -189,6 +189,16 @@ class Suggestions(unittest.TestCase):
         self.assertIn("переименовали", results["candidates"][0]["warning"])
         self.assertIn("несколько выводов", results["skipped"][0]["warning"].lower())
 
+    def test_only_summary_boundaries_count_not_a_log_prefix(self):
+        final = "1 passed in 1.25s"
+        for prefix in ("1 failed download", "2 warnings emitted", "1 passedThrough"):
+            result = self.preview([signal(check="x", output=prefix + "\n" + final)])
+            self.assertEqual(result["candidates"][0]["type"], "test")
+            self.assertNotIn(prefix, canonical(result))
+        for output in ("1 failed\n" + final, "0 passed\n" + final, "1 failed, 2 unknown\n" + final,
+                       "Ran 1 test in ...s\nOK", "1 passed in 1..25s"):
+            self.assertEqual(self.preview([signal(check="x", output=output)])["candidates"], [])
+
     def test_node_hook_failure_is_not_positive_evidence(self):
         tap = ("# tests 1\n# suites 1\n# pass 1\n# fail 0\n# cancelled 0\n"
                "# skipped 0\n# todo 0\n# duration_ms 110.2")
