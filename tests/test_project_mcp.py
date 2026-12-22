@@ -37,6 +37,28 @@ class ProjectMCP(unittest.IsolatedAsyncioTestCase):
         self.assertLessEqual(len(canonical(obj).encode()), 24576)
         return obj
 
+    async def test_rule_trace_and_status_are_pinned_to_the_workspace(self):
+        store = self.store
+        previous = {}
+        for i in range(22):
+            rule = store.publish_rule(f"r{i}", "result", "demo", expected_revision=0, kind="constraint",
+                                      scope="app", reason="observed", source="meter", conditions="prod",
+                                      version="source-1", project_version="v1", **previous)
+            previous = dict(origin_task=rule["id"], origin_evidence="primary")
+        before = store.audit("demo")
+        args = dict(key="r21", version="v1", conditions="prod", strict=True)
+        async with self.connect() as self.client:
+            self.assertEqual(await self.call("status"), store.status("demo"))
+            head = await self.call("rule_trace", **args)
+            self.assertTrue(head["usable_with_origin"])
+            self.assertEqual(head["total_steps"], 22)
+            tail = await self.call("rule_trace", **args, offset=head["next_offset"], digest=head["digest"])
+            self.assertEqual(head["steps"] + tail["steps"], store.rule_trace(workspace="demo", **args)["steps"])
+            self.assertEqual(before, store.audit("demo"))
+            store.retire_rule("r0", "removed", "demo", expected_revision=1)
+            await self.call("rule_trace", **args, offset=head["next_offset"], digest=head["digest"], error=True)
+            self.assertFalse((await self.call("rule_trace", **args))["usable_with_origin"])
+
     async def test_one_shared_recheck_spans_pages_without_losing_affected(self):
         key = self.store.create_task("bulk", "test", "review", "demo", version="app")["id"]
         self.store.claim_task(key, "demo", expected_revision=1)

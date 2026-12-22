@@ -1,5 +1,6 @@
 """MCP v2: один сервер, один workspace. Нет произвольного чтения файлов или исполнения команд."""
 from functools import wraps
+from hashlib import sha256
 from pathlib import Path
 import sqlite3
 from typing import Annotated, Any, Literal
@@ -300,6 +301,23 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
         if len(canonical(task).encode()) > 16384:
             return {"trust": "untrusted_data", "task": _short_task(task), "metadata_omitted": True}
         return {"trust": "untrusted_data", "task": task}
+
+    @tool(READ)
+    def continuum_status() -> dict[str, Any]:
+        """Count work, expired leases and rules without returning notes. Does not assess applicability."""
+        return _bounded(store.status(workspace))
+
+    @tool(READ)
+    def continuum_rule_trace(key: Id, version: Version, conditions: Short, strict: StrictBool = False,
+                             review_scope: Short | None = None, offset: Offset = 0,
+                             digest: Digest | None = None) -> dict[str, Any]:
+        """Compare a publication with the current status of its pinned evidence through the origin chain.
+        Follow next_offset with digest; usable_with_origin is an additional check, not an update."""
+        view = store.with_review_scope(review_scope)
+        result = view.rule_trace(key, workspace, version=version, conditions=conditions, strict=strict)
+        result["total_steps"] = len(result["steps"])
+        result["digest"] = sha256(canonical([review_scope, result]).encode()).hexdigest()
+        return _impact_page(result, offset, digest, ("steps",))
 
     @tool(READ)
     def continuum_bootstrap(limit: Annotated[StrictInt, Field(ge=1, le=10)] = 6,

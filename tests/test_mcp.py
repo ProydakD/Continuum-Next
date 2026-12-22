@@ -132,8 +132,8 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
             async with asyncio.timeout(90):
                 async with session("worker-a") as a:
                     tools = {t.name: t for t in (await a.list_tools()).tools}
-                    self.assertEqual(len(tools), 24)
-                    for name in ("brief", "recheck_plan"):
+                    self.assertEqual(len(tools), 26)
+                    for name in ("brief", "recheck_plan", "status", "rule_trace"):
                         self.assertTrue(tools["continuum_" + name].annotations.read_only_hint)
                     for name in ("suggest", "impact", "scan", "rules"):
                         self.assertTrue(tools["continuum_" + name].annotations.read_only_hint)
@@ -188,4 +188,4 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                                reason="Новые данные", next_step="Проверить")
                     tail = await call(c, "changes", task_id=key, after_seq=7)
                     self.assertEqual([r["action"] for r in tail["events"]], ["completed", "reopened"])
-                    print("stdio: A -> B -> C, 24 tools, 9 events, blocked contested conclusion")
+                    print(f"stdio: A -> B -> C, {len(tools)} tools, 9 events, blocked contested conclusion")
