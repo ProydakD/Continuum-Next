@@ -358,6 +358,25 @@ class Suggestions(unittest.TestCase):
         self.assertEqual(draft["entries"][0]["requires"], ["rows"])
         self.assertFalse(draft["auto_eligible"])
 
+    def test_early_block_does_not_replace_a_measurement_criterion(self):
+        block = signal(check="latency", blocked="no bench", seconds=3, cost=0)
+        measurement = signal(check="latency", actual=10, expected=9, op="<=")
+        for rows in ([block, measurement], [measurement, block]):
+            result = self.preview(rows)
+            self.assertFalse(result["skipped"])
+            self.assertEqual(result["groups"], [{"id": 0, "signals": [0, 1]}])
+            problem, attempt = result["candidates"]
+            self.assertEqual((problem["type"], attempt["type"]), ("counterexample", "attempt"))
+            self.assertEqual(problem["claims"], attempt["entries"][0]["hypotheses"])
+        rows = [block, measurement, {**measurement, "expected": 11}]
+        self.assertIn("ambiguous_criterion", [s["reason"] for s in self.preview(rows)["skipped"]])
+        rows = [block, measurement]
+        self.save(rows, accept=self.preview(rows)["digest"])
+        result = self.store.handoff(self.key)
+        claim, = result["claims"]
+        self.assertEqual((claim["text"], claim["state"]), ("latency <= 9", "contested"))
+        self.assertEqual(result["attempts"][0]["hypotheses"], [claim["id"]])
+
     def test_named_dependencies_follow_the_matching_environment_in_all_permutations(self):
         from itertools import permutations
 

@@ -34,6 +34,7 @@ _NODE = re.compile(rf"[#ℹ] tests {_NUMBER}")
 _WARNINGS = {
     "new_check": "Нет привязки к прежнему выводу в этих условиях. Если проверку переименовали, сверьте ID для claim.",
     "scope_mismatch": "Условия не совпадают с областью вывода. Проверьте явную привязку перед записью.",
+    "ambiguous_criterion": "Для проверки в этой среде есть разные критерии. Уточните цель попытки.",
     "ambiguous_target": "Несколько выводов совпадают. Проверьте контракт и укажите один ID в claim.",
     "different_check": "Указанный вывод связан с другой проверкой. Сверьте ID и имя проверки.",
     "ambiguous_input": "У источника несколько оснований или редакций. Уточните зависимость через depends_on.",
@@ -435,9 +436,18 @@ def _review_groups(candidates: list[dict], claims: dict) -> list[dict]:
     return sorted(groups, key=lambda group: group["id"])
 
 
+def _check_key(row: dict) -> tuple[str, str] | None:
+    name, conditions = row.get("check"), row.get("conditions")
+    if isinstance(name, str) and isinstance(conditions, str):
+        return name.strip(), conditions.strip()
+    return None
+
+
 def _ordered_signals(rows: list[dict], ledger: Ledger) -> Iterator[tuple[int, dict]]:
     # Между шагами генератора вызывающий код пополняет проекцию журнала.
     # Не переставляем уже разрешимые ссылки из-за поздних дублей или сбоев.
+    measured = {_check_key(row) for row in rows if "actual" in row}
+    blocked = []
     deferred = []
     by_source = []
     for i, row in enumerate(rows):
@@ -445,12 +455,15 @@ def _ordered_signals(rows: list[dict], ledger: Ledger) -> Iterator[tuple[int, di
         conditions = row.get("conditions")
         if row.get("inputs"):
             by_source.append((i, row))
+        elif "blocked" in row and "claim" not in row and _check_key(row) in measured:
+            blocked.append((i, row))
         elif ("hypothesis" in row and isinstance(labels, list) and isinstance(conditions, str)
               and any(_dependency_target(s.strip(), ledger, conditions.strip())[0] is None
                       for s in labels if isinstance(s, str))):
             deferred.append((i, row))
         else:
             yield i, row
+    yield from blocked
     yield from deferred
     yield from by_source
 
@@ -488,11 +501,17 @@ def suggest(store: Store, task_id: str, signals: list[dict] | bytes | None = Non
     outcomes: dict[str, set[str]] = {}
     # Иначе из пакета «проверка A, гипотеза, проверка B» по одному источнику
     # получалась бы ложная связь с A, хотя итоговое соответствие неоднозначно.
+    conflicting = set()
     for index, row in _ordered_signals(rows, ledger):
         if "job_state" in row and row["job_state"] not in ("passed", "failed"):
             skipped.append({"signal": index, "reason": "watch_" + row["job_state"]})
             continue
         draft = "stale_source" if index in stale else _candidate(row, task, ledger, receipts)
+        if draft == "changed_criterion":
+            conflicting.add(_check_key(row))
+        if (isinstance(draft, dict) and "blocked" in row and "claim" not in row
+                and _check_key(row) in conflicting):
+            draft = "ambiguous_criterion"
         if isinstance(draft, dict) and draft.get("receipt") in stale:
             draft = "stale_source"
         if isinstance(draft, dict) and (obs := watched.get((draft["source"], draft["conditions"]))):
