@@ -189,6 +189,22 @@ class Suggestions(unittest.TestCase):
         self.assertIn("переименовали", results["candidates"][0]["warning"])
         self.assertIn("несколько выводов", results["skipped"][0]["warning"].lower())
 
+    def test_node_hook_failure_is_not_positive_evidence(self):
+        tap = ("# tests 1\n# suites 1\n# pass 1\n# fail 0\n# cancelled 0\n"
+               "# skipped 0\n# todo 0\n# duration_ms 110.2")
+        spec = tap.replace("#", "ℹ")
+        diagnostic = "\n✖ failing tests:\nprivate stack"
+        rows = [signal(check=f"case{i}", seconds=1, cost=0, output=output)
+                for i, output in enumerate(["not ok 1 - suite\n" + tap, spec + diagnostic,
+                                            spec.replace("pass 1", "pass 0").replace("todo 0", "todo 1") + diagnostic,
+                                            spec + "\nunrelated", tap + "\n" + tap])]
+        preview = self.preview(rows)
+        self.assertEqual([c["type"] for c in preview["candidates"]], ["attempt"] * 3)
+        self.assertEqual([s["signal"] for s in preview["skipped"]], [3, 4])
+        self.assertNotIn("private stack", canonical(preview))
+        self.save(rows, accept=preview["digest"])
+        self.assertFalse(self.store.handoff(self.key)["evidence"])
+
     def test_first_blocked_run_creates_only_a_proposal_with_attempt(self):
         signals = [signal(check="client_test", seconds=1, cost=0, output=(
             "# tests 2\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 1\n# todo 0\n# duration_ms 110.2"

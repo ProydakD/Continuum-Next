@@ -55,7 +55,7 @@ def _report(signals: list[dict] | bytes) -> tuple[list[dict], str]:
     return rows, sha256(raw).hexdigest()
 
 
-def _node_summary(lines: list[str]) -> tuple[bool | None, str] | None:
+def _node_summary(lines: list[str], prefix: list[str]) -> tuple[bool | None, str] | None:
     """Полная сводка node --test (tap/spec). Не сохранять стеки и имена тестов."""
     if len(lines) < 8 or not re.fullmatch(r"[#ℹ] duration_ms [0-9.]+", lines[7]):
         return None
@@ -69,9 +69,12 @@ def _node_summary(lines: list[str]) -> tuple[bool | None, str] | None:
     total, _, passed, failed, cancelled, skipped, todo = numbers
     if not total or total != passed + failed + cancelled + skipped + todo:
         return None
-    if len(lines) > 8 and not (failed and lines[8] == "✖ failing tests:"):
+    diagnostic = len(lines) > 8
+    if diagnostic and lines[8] != "✖ failing tests:":
         return None
-    if skipped or cancelled or todo:
+    # after может обрушить весь suite, не добавив ни одного упавшего testcase.
+    failed_suite = diagnostic or any(re.match(r"^(?:not ok(?:\s|$)|✖ )", line) for line in prefix)
+    if skipped or cancelled or todo or (not failed and failed_suite):
         return None, "Неполная проверка node --test"
     return not failed, (f"{failed} failed, " if failed else "") + f"{passed} passed"
 
@@ -85,9 +88,10 @@ def _summary(output: str) -> tuple[bool | None, str] | None:
               if _NODE.fullmatch(line) or _RAN.fullmatch(line) or PYTEST_COUNT.match(line.strip("= "))]
     if len(starts) != 1:
         return None  # Не принимать последнюю из склеенных сводок за полный результат.
-    lines = lines[starts[0]:]
-    if _NODE.fullmatch(lines[0]):
-        return _node_summary(lines)
+    first, = starts
+    if _NODE.fullmatch(lines[first]):
+        return _node_summary(lines[first:], lines[:first])
+    lines = lines[first:]
     if len(lines) == 2 and (ran := _RAN.fullmatch(lines[0])):
         total = int(ran[1])
         if not total:
