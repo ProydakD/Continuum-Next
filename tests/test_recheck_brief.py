@@ -3,6 +3,7 @@ from hashlib import sha256
 from contextlib import redirect_stdout
 from io import StringIO
 import json
+from random import Random
 from pathlib import Path
 import tempfile
 import unittest
@@ -10,7 +11,7 @@ import unittest
 from continuum_next import Store, cli
 from continuum_next.brief import brief
 from continuum_next.ledger import canonical
-from continuum_next.recheck import recheck_plan
+from continuum_next.recheck import _bundle, recheck_plan
 import test_review_scope
 
 
@@ -102,6 +103,33 @@ class Projections(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "max_checks"):
                 self.s.recheck_plan(max_checks=wrong)
 
+    def test_weighted_rechecks_keep_full_multiplicity_and_bounds(self):
+        cases = [[frozenset([str(i)])] for i in range(16)] * 100
+        cases.extend([[frozenset(["8"])]] * 40)
+        cases.append([frozenset()])
+        result = _bundle(cases, 4)
+        self.assertIn("8", result["check_ids"])
+        self.assertEqual((result["would_clear"], result["manual"]), (440, 1))
+        with self.assertRaisesRegex(ValueError, "too many"):
+            _bundle([[frozenset([str(i)])] for i in range(100)], 8)
+
+    def test_bundle_matches_exhaustive_masks(self):
+        random = Random(231)
+        for _ in range(200):
+            ids = [str(i) for i in range(random.randint(1, 7))]
+            cases = [[frozenset(random.sample(ids, random.randint(0, len(ids))))
+                      for _ in range(random.randint(1, 3))] for _ in range(random.randint(1, 12))]
+            budget = random.randrange(5)
+            choices = []
+            for mask in range(1 << len(ids)):
+                if mask.bit_count() <= budget:
+                    selection = [name for i, name in enumerate(ids) if mask & (1 << i)]
+                    covered = sum(all(group.intersection(selection) for group in case) for case in cases)
+                    choices.append((-covered, len(selection), selection))
+            best, _, wanted = min(choices)
+            actual = _bundle(cases, budget)
+            self.assertEqual((actual["would_clear"], actual["check_ids"]), (-best, wanted))
+
     def test_grouping(self):
         keys = [self.task(), self.task(), self.task("xy"), self.task(env="stage")]
         self.s.publish_rule("independent", "ok", kind="business", scope="area", reason="ok",
@@ -181,7 +209,9 @@ class Projections(unittest.TestCase):
         self.s.publish_rule("affected", "hidden-value", kind="business", scope="area", reason="ok",
                             source="x", conditions="prod", expected_revision=0, sha256=self.original)
         (self.root / "x").write_bytes(b"changed")
-        for args, expected in ((["recheck-plan"], self.s.recheck_plan()), (["brief", key], self.s.brief(key))):
+        for args, expected in ((["recheck-plan"], self.s.recheck_plan()),
+                               (["recheck-plan", "--max-checks", "1"], self.s.recheck_plan(max_checks=1)),
+                               (["brief", key], self.s.brief(key))):
             output = StringIO()
             with redirect_stdout(output):
                 result = cli.main(["--db", str(self.s.path), "--watch", str(self.root / "watch.json"),

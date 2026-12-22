@@ -1,7 +1,7 @@
 """Предпросмотр общих проверок. Не подтверждает изменения и не выполняет опыты."""
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from hashlib import sha256
 from itertools import combinations
 from math import comb
@@ -143,7 +143,9 @@ def _obstacles(packet, rows, meta, signals, checks):
 
 def _bundle(cases: list, budget: int) -> dict:
     """Точный поиск по непустым группам; один случай соответствует одному выводу."""
-    eligible = [groups for groups in cases if all(groups)]
+    # Общие зависимости разных выводов вычисляем один раз, но учитываем каждый вывод.
+    eligible = Counter(frozenset(groups) for groups in cases if all(groups))
+    attainable = sum(eligible.values())
     ids = sorted({uid for groups in eligible for group in groups for uid in group})
     sizes = range(1, min(len(ids), budget) + 1)
     count = sum(comb(len(ids), k) for k in sizes)
@@ -152,14 +154,15 @@ def _bundle(cases: list, budget: int) -> dict:
     best, covered = (), 0
     for size in sizes:
         for selected in combinations(ids, size):
-            hits = sum(all(not group.isdisjoint(selected) for group in groups) for groups in eligible)
+            hits = sum(weight for groups, weight in eligible.items()
+                       if all(not group.isdisjoint(selected) for group in groups))
             # Размеры возрастают, внутри размера порядок по ID; ничья не меняет победителя.
             if hits > covered:
                 best, covered = selected, hits
-        if covered == len(eligible):
+        if covered == attainable:
             break
     return dict(max_checks=budget, check_ids=list(best), would_clear=covered, total=len(cases),
-                manual=len(cases) - len(eligible), method="exact")
+                manual=len(cases) - attainable, method="exact")
 
 
 def recheck_plan(store, workspace, *, version=None, conditions=None, strict=None, max_checks=None):

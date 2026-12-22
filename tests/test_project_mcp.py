@@ -54,10 +54,11 @@ class ProjectMCP(unittest.IsolatedAsyncioTestCase):
         original, = self.store.recheck_plan("demo")["checks"]
         self.assertEqual(original["affected_count"], 120)
         async with self.connect() as self.client:
-            args, references = {}, []
+            args, references = {"max_checks": 1}, []
             while True:
                 page = await self.call("recheck_plan", **args)
                 self.assertEqual(page["check_count"], 1)
+                self.assertEqual(page["bundle"]["would_clear"], 120)
                 for chunk in page["checks"]:
                     self.assertEqual(chunk["id"], original["id"])
                     self.assertEqual(chunk["affected_offset"], len(references))
@@ -65,8 +66,9 @@ class ProjectMCP(unittest.IsolatedAsyncioTestCase):
                     references.extend(chunk["affected"])
                 if page["next_offset"] is None:
                     break
-                args = dict(offset=page["next_offset"], digest=page["digest"])
-            self.assertTrue(args)
+                args = dict(offset=page["next_offset"], digest=page["digest"], max_checks=1)
+            await self.call("recheck_plan", **(args | {"max_checks": 0}), error=True)
+            self.assertIn("offset", args)
             self.assertEqual(references, original["affected"])
 
     async def test_recheck_pagination_includes_unresolved(self):
