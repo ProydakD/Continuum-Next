@@ -32,6 +32,8 @@ _NUMBER = r"[0-9]{1,9}"
 _RAN = re.compile(rf"Ran ({_NUMBER}) tests? in [0-9]+(?:\.[0-9]+)?s")
 _NODE = re.compile(rf"[#ℹ] tests {_NUMBER}")
 _WARNINGS = {
+    "changed_criterion": "Условия или критерий проверки изменились. Сверьте исходную цель и порог.",
+    "review_threshold": "У вывода нет точного машинного критерия. Вручную сверьте порог и смысл замера.",
     "new_check": "Нет привязки к прежнему выводу в этих условиях. Если проверку переименовали, сверьте ID для claim.",
     "scope_mismatch": "Условия не совпадают с областью вывода. Проверьте явную привязку перед записью.",
     "ambiguous_criterion": "Для проверки в этой среде есть разные критерии. Уточните цель попытки.",
@@ -147,6 +149,23 @@ def _measurement(row: dict) -> tuple[bool, str, str]:
             require_text(value, "measurement", 400)
     target = f"{op} {canonical(expected)}"
     return _COMPARISONS[op](actual, expected), f"{canonical(actual)} (ожидалось {target})", target
+
+
+def _declared_criterion(claim: dict) -> str | None:
+    """Только явный «имя оператор JSON-значение», без интерпретации произвольной прозы."""
+    label = claim.get("test", claim["id"])
+    if not claim["text"].startswith(label + " "):
+        return None
+    op, _, literal = claim["text"][len(label):].strip().partition(" ")
+    if op not in _COMPARISONS:
+        return None
+    try:
+        value = json.loads(literal)
+        if type(value) in (int, float) or (op == "==" and type(value) in (str, bool)):
+            return f"{op} {canonical(value)}"
+    except (ValueError, RecursionError):
+        return None
+    return None
 
 
 def _entry(kind: str, **fields) -> dict:
@@ -289,6 +308,8 @@ def _check(row: dict, ledger: Ledger, project: str | None, source: str, conditio
         ledger.claims[target]["text"] != f"{check} {criterion}" or ledger.claims[target].get("scope") != conditions
     ):
         return "changed_criterion"
+    elif (declared := _declared_criterion(ledger.claims[target])) is not None and declared != criterion:
+        return "changed_criterion"
     entries.append(_entry("evidence", claim=target, source=source, conditions=conditions, **identity,
                           stance="supports" if passed else "contradicts", text=f"{check}: {result}"))
     draft = {"type": kind if passed else "counterexample", "claims": [target], "entries": entries,
@@ -297,7 +318,7 @@ def _check(row: dict, ledger: Ledger, project: str | None, source: str, conditio
         draft["auto_blocked"] = "partial_run"
     # Совпадения имени измерителя недостаточно: нельзя подменить порог в отчёте.
     if kind == "observation" and target in ledger.claims and ledger.claims[target]["text"] != f"{check} {criterion}":
-        draft["auto_blocked"] = "review_threshold"
+        draft.update(auto_blocked="review_threshold", warning=_WARNINGS["review_threshold"])
     return draft
 
 

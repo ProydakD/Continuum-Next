@@ -332,15 +332,32 @@ class Suggestions(unittest.TestCase):
         self.assertEqual(result["candidates"][0]["auto_blocked"], "sensitive_report")
         self.assertNotIn("demo", canonical(result))
 
+    def test_machine_criterion_cannot_be_substituted_even_by_manual_accept(self):
+        raw = self.receipt([signal(check="test_schema", actual="CSV", expected="CSV"),
+                            signal(check="renamed", claim="schema", actual="CSV", expected="CSV"),
+                            signal(check="test_schema", output="1 passed")])
+        preview = self.preview(raw)
+        saved = self.save(raw, accept=preview["digest"])
+        self.assertFalse(saved["recorded"])
+        self.assertEqual([s["reason"] for s in saved["skipped"]], ["changed_criterion"] * 3)
+        self.assertEqual(self.store.handoff(self.key)["claims"][2]["state"], "proposed")
+        human = self.preview([signal(check="test_rows", actual=2, expected=2)])
+        self.assertEqual(human["candidates"][0]["auto_blocked"], "review_threshold")
+        self.assertIn("порог", human["candidates"][0]["warning"])
+        valid = self.preview([signal(check="test_schema", actual="CSV", expected="XML")])
+        self.assertEqual(valid["candidates"][0]["type"], "counterexample")
+
     def test_auto_does_not_change_threshold_or_rebind_with_an_unrelated_id(self):
         raw = self.receipt([signal(check="test_schema", actual="CSV", expected="CSV"),
                             signal(check="test_rows", claim="schema", output="1 passed"),
                             signal(check="new_rows", claim="rows", output="1 passed")])
         result = self.save(raw, auto_types=["test", "observation"])
         self.assertFalse(result["recorded"])
-        self.assertEqual([c["auto_blocked"] for c in result["candidates"]], ["review_threshold", "manual_binding"])
-        self.assertEqual([(x["signal"], x["reason"]) for x in result["skipped"]], [(1, "different_check")])
-        self.assertIn("имя проверки", result["skipped"][0]["warning"])
+        self.assertEqual([c["auto_blocked"] for c in result["candidates"]], ["manual_binding"])
+        self.assertEqual([(x["signal"], x["reason"]) for x in result["skipped"]],
+                         [(0, "changed_criterion"), (1, "different_check")])
+        self.assertIn("порог", result["skipped"][0]["warning"])
+        self.assertIn("имя проверки", result["skipped"][1]["warning"])
 
     def test_dependencies_inferred_only_from_one_active_basis_per_input(self):
         self.publish({"kind": "claim", "id": "rows", "text": "Верно"},
