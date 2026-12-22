@@ -176,6 +176,17 @@ class ProjectSearch(unittest.TestCase):
         self.assertTrue(card["rule"]["retired"])
         self.assertFalse(card["rule"]["usable"])
 
+    def test_bulk_review_does_not_copy_replacement_text_into_search(self):
+        args = dict(source="client/spec#57", conditions="dev", version="bulkRelease", reason="bulkMarker")
+        preview = self.store.impact(**args)
+        self.store.impact(**args, confirm=preview["digest"])
+        self.assertEqual(self.store.handoff(self.target)["claims"][0]["state"], "stale")
+        for query in ("bulkRelease", "bulkMarker"):
+            self.assertEqual(self.find(query), [])
+        self.assertEqual(self.find("client/spec#57"), [self.target])
+        self.store.rebuild_index()
+        self.assertEqual(self.find("bulkMarker"), [])
+
     def test_verification_hits_follow_the_current_check_not_the_history(self):
         self.store.verify_source(self.target, "probe", expected_revision=3, conditions="dev", version="newTag",
                                  reason="tracerTag")

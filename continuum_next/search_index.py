@@ -19,7 +19,7 @@ _TRACKED = ("events", "search_snapshots", "search_terms")
 _TRIGGERS = {f"search_v1_{table}_{op}": (table, op)
              for table in _TRACKED for op in ("insert", "update", "delete")}
 _OBJECTS = (*_TRIGGERS, "search_dirty", "search_snapshots", "search_terms", "search_by_task")
-_COMPLETE = ":complete:v6"  # Квалифицированные имена, регистровые границы и текущие сверки.
+_COMPLETE = ":complete:v7"  # Квалифицированные имена, регистровые границы и текущие сверки.
 
 
 def installed(conn: sqlite3.Connection) -> bool:
