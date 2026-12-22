@@ -147,6 +147,7 @@ def parser() -> argparse.ArgumentParser:
             cmd.add_argument("--reason", required=True)
     hist = sub.add_parser("history", help="публичный журнал в JSON")
     hist.add_argument("--task")
+    hist.add_argument("--at-seq", type=int, help="верхняя граница истории: cursor первой страницы")
     hist.add_argument("--after", type=int, default=0, help="курсор событий (after_seq), не ревизия задачи")
     hist.add_argument("--limit", type=int, default=20)
     audit = sub.add_parser("audit", help="проверить цепочки выбранного пространства")
@@ -342,7 +343,7 @@ def execute(args: argparse.Namespace) -> dict | None:
                          retry_failed=args.retry_failed, strict=store.strict,
                          objective=args.objective, compare_history=args.compare_history)
     if cmd == "history":
-        return store.changes(args.after, ws, args.limit, args.task)
+        return store.changes(args.after, ws, args.limit, args.task, at_seq=args.at_seq)
     if cmd == "audit":
         return store.audit(ws, anchor=args.anchor, diagnostics=args.diagnostics)
     if cmd == "backup":

@@ -837,18 +837,30 @@ class Store:
                     "trust": "untrusted_data"}
 
     def changes(self, after_seq: int = 0, workspace: str = "lab", limit: int = 20,
-                task_id: str | None = None) -> dict:
+                task_id: str | None = None, *, at_seq: int | None = None) -> dict:
         workspace = self._validate_workspace(workspace)
         if type(after_seq) is not int or after_seq < 0 or type(limit) is not int or not 1 <= limit <= 100:
             raise ValueError("after_seq >= 0 and limit 1..100 required")
         with self._tx() as conn:
+            latest = conn.execute("SELECT COALESCE(MAX(seq),0) FROM events WHERE workspace=?",
+                                  (workspace,)).fetchone()[0]
+            if after_seq > latest:
+                raise ConflictError(f"cursor ahead of workspace (latest {latest}); check backup and restart history")
+            if at_seq is not None and (type(at_seq) is not int or not after_seq <= at_seq <= latest):
+                raise ValueError("at_seq must be between after_seq and the latest workspace cursor")
+            cursor = latest if at_seq is None else at_seq
             if task_id is not None:
-                self._read(conn, task_id, workspace)
-            rows = conn.execute("SELECT * FROM events WHERE workspace=? AND seq>? "
+                revision = conn.execute("SELECT MAX(revision) FROM events WHERE workspace=? AND task_id=? AND seq<=?",
+                                        (workspace, task_id, cursor)).fetchone()[0]
+                if revision is None:
+                    raise KeyError("task not found in workspace at this cursor")
+                self._read(conn, task_id, workspace, revision)
+            rows = conn.execute("SELECT * FROM events WHERE workspace=? AND seq>? AND seq<=? "
                                 "AND (? IS NULL OR task_id=?) ORDER BY seq LIMIT ?",
-                                (workspace, after_seq, task_id, task_id, limit + 1)).fetchall()
+                                (workspace, after_seq, cursor, task_id, task_id, limit + 1)).fetchall()
             events = [self._decode(row) for row in rows[:limit]]
             return {"workspace": workspace, "events": events, "trust": "untrusted_data",
+                    "cursor": cursor, "latest_seq": latest,
                     "next_seq": events[-1]["seq"] if events else after_seq, "has_more": len(rows) > limit}
 
     def audit(self, workspace: str = "lab", *, anchor: str | None = None, diagnostics: bool = False) -> dict:

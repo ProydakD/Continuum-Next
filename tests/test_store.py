@@ -315,6 +315,31 @@ class IntegrityCases(StoreCase):
             with self.assertRaises(IntegrityError):
                 check()
 
+    def test_history_rejects_future_cursor_after_restore(self):
+        path = self.a.backup(self.path.with_name("older.db"))
+        self.save([])
+        cursor = self.a.bootstrap()["cursor"]
+        older = Store(path)
+        key = older.create_task("after", "copy", "read")["id"]
+        older.create_task("unrelated", "new", "row", "elsewhere")
+        with self.assertRaisesRegex(ConflictError, "cursor"):
+            older.changes(cursor)
+        self.assertEqual(older.changes(1)["events"][0]["task_id"], key)
+        self.assertFalse(older.changes(2, task_id=self.key)["events"])
+
+    def test_history_finite_window_preserves_new_writes_for_next_poll(self):
+        self.save([])
+        first = self.a.changes(limit=1)
+        self.b.create_task("later", "read", "now")
+        tail = self.a.changes(after_seq=first["next_seq"], at_seq=first["cursor"])
+        self.assertEqual([e["seq"] for e in tail["events"]], [2, 3])
+        self.assertFalse(tail["has_more"])
+        self.assertEqual((tail["cursor"], tail["latest_seq"]), (3, 4))
+        self.assertEqual([e["seq"] for e in self.a.changes(tail["cursor"])["events"]], [4])
+        self.assertEqual(self.a.changes(at_seq=0)["events"], [])
+        with self.assertRaises(ValueError):
+            self.a.changes(3, at_seq=2)
+
     def test_backup_anchor_and_tail_loss(self):
         self.save([claim("test")])
         target = self.path.with_name("copy.sqlite3")

@@ -499,10 +499,11 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
         return result
 
     @tool(READ)
-    def continuum_changes(after_seq: Offset = 0, task_id: TaskId | None = None,
+    def continuum_changes(after_seq: Offset = 0, task_id: TaskId | None = None, at_seq: Offset | None = None,
                           limit: Annotated[StrictInt, Field(ge=1, le=8)] = 4) -> dict[str, Any]:
-        """Read original events, optionally just one task. Continue with next_seq while has_more."""
-        result = store.changes(after_seq, workspace, limit, task_id)
+        """Read original events. Continue with next_seq and at_seq=first cursor while has_more.
+        After a restore check the binding and restart if the old cursor is ahead of this workspace."""
+        result = store.changes(after_seq, workspace, limit, task_id, at_seq=at_seq)
         while len(result["events"]) > 1 and len(canonical(result).encode()) > 49152:
             result["events"].pop()
             result.update(has_more=True, next_seq=result["events"][-1]["seq"])
