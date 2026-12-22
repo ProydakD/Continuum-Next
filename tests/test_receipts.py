@@ -51,6 +51,18 @@ class ReceiptTests(unittest.TestCase):
             self.assertNotIn("private", self.out.read_text(encoding="utf-8"))
         self.assertFalse(self.db.exists())
 
+    def test_failure_is_not_hidden_by_an_error_in_the_same_case(self):
+        cmd = [*self.args, "--junit", self.report, "--output", self.out, "--replace"]
+        for tags in ("<failure/><error/>", "<error/><failure/><failure/>"):
+            xml = f'<testsuite tests="1" failures="1" errors="1"><testcase>{tags}</testcase></testsuite>'
+            self.report.write_text(xml, encoding="utf-8")
+            row = self.invoke(*cmd)
+            self.assertEqual(row["status"], "failed")
+            self.assertEqual(row["counts"], dict(tests=1, failures=1, errors=1, skipped=0))
+            self.report.write_text(xml.replace('failures="1"', 'failures="0"'), encoding="utf-8")
+            self.invoke(*cmd, exit_code=2)
+            self.assertEqual(json.loads(self.out.read_bytes()), row)
+
     def test_pytest_parent_and_subtests_require_independent_balanced_counts(self):
         body = ('<testsuites name="pytest tests"><testsuite name="pytest" tests="4" '
                 'failures="0" errors="0" skipped="0"><testcase/><testcase/></testsuite></testsuites>')

@@ -65,10 +65,10 @@ def _counts(node: ElementTree.Element, depth: int = 0, *, pytest_total: int | No
         elif kind == "testcase":
             totals["tests"] += 1
             tags = {_name(element) for element in child}
-            if "error" in tags:
-                totals["errors"] += 1
-            elif "failure" in tags:
-                totals["failures"] += 1
+            if tags & {"error", "failure"}:
+                # У одной проверки могут упасть и утверждение, и очистка окружения.
+                totals["errors"] += int("error" in tags)
+                totals["failures"] += int("failure" in tags)
             elif ("skipped" in tags or child.get("status", "run") not in ("run", "passed", "success")
                   or child.get("result", "completed") not in ("completed", "passed", "success")
                   or tags - {"system-out", "system-err", "properties"}):
