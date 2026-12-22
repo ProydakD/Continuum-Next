@@ -1,11 +1,13 @@
 """Совместный просмотр: область, сравнение с поочерёдным чтением, запрет утечек."""
 from hashlib import sha256
+from contextlib import redirect_stdout
+from io import StringIO
 import json
 from pathlib import Path
 import tempfile
 import unittest
 
-from continuum_next import Store
+from continuum_next import Store, cli
 from continuum_next.brief import brief
 from continuum_next.ledger import canonical
 from continuum_next.recheck import recheck_plan
@@ -121,3 +123,19 @@ class Projections(unittest.TestCase):
         self.assertTrue(active["decisions"])
         self.assertTrue(other["warnings"])
         self.assertNotIn("Use integer", canonical(other))
+
+    def test_cli_and_rule(self):
+        key = self.task()
+        self.s.publish_rule("affected", "hidden-value", kind="business", scope="area", reason="ok",
+                            source="x", conditions="prod", expected_revision=0, sha256=self.original)
+        (self.root / "x").write_bytes(b"changed")
+        for args, expected in ((["recheck-plan"], self.s.recheck_plan()), (["brief", key], self.s.brief(key))):
+            output = StringIO()
+            with redirect_stdout(output):
+                result = cli.main(["--db", str(self.s.path), "--watch", str(self.root / "watch.json"),
+                                   "--json", *args])
+            self.assertEqual(result, 0)
+            self.assertEqual(json.loads(output.getvalue()), expected)
+            self.assertNotIn("hidden-value", output.getvalue())
+        self.assertTrue(any(r.get("rule") == "affected"
+                            for c in self.s.recheck_plan()["checks"] for r in c["affected"]))
