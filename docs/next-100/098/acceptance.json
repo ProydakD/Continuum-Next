@@ -1,0 +1,212 @@
+{
+  "schema": "continuum.next100.acceptance/1",
+  "source": "2d98b5dfb0fd54f07705c9e9c37bc0f8ba92cb91",
+  "git_trees": {
+    "continuum_next": "ce0e226eefd2e888c53be8aff9fa2ea92deb0cdb",
+    "tests": "de0693abdd4155b2e34e0f739f10fdc880d7fe54",
+    "stock_audit": "5cc2cad762a296a8c28e2a0ec4838758374306ee"
+  },
+  "platform": "Windows AMD64",
+  "environments": [
+    {
+      "python": "3.11.15",
+      "sqlite": "3.50.4",
+      "package": "2.4.0",
+      "mcp": "2.3.0"
+    },
+    {
+      "python": "3.12.7",
+      "sqlite": "3.45.3",
+      "package": "2.4.0",
+      "mcp": "2.3.0"
+    },
+    {
+      "python": "3.13.9",
+      "sqlite": "3.50.4",
+      "package": "2.4.0",
+      "mcp": "2.3.0"
+    }
+  ],
+  "wheel": {
+    "filename": "continuum_next-2.4.0-py3-none-any.whl",
+    "bytes": 178362,
+    "sha256": "d6a0a938f4116e753fb636b714227bf6bac249fa9e20ac9ec811c5880edd92d3",
+    "builds_compared": 2,
+    "source_date_epoch": 1797966106,
+    "python": "3.13.9",
+    "setuptools": "78.1.0",
+    "wheel": "0.45.1",
+    "installed_checked": [
+      "3.11.15",
+      "3.12.7",
+      "3.13.9"
+    ],
+    "modules": 38,
+    "stdio": {
+      "version": "2.4.0",
+      "mcp": "2.3.0",
+      "tools": 32,
+      "sessions": 2,
+      "events": 8,
+      "schema": 3,
+      "status": "passed"
+    }
+  },
+  "suites": [
+    {
+      "python": "3.13.9",
+      "with_mcp": true,
+      "ran": 381,
+      "passed": 380,
+      "skip_reasons": {
+        "external_interop": 1
+      },
+      "exit": 0,
+      "seconds": 329.678
+    },
+    {
+      "python": "3.12.7",
+      "with_mcp": false,
+      "ran": 381,
+      "passed": 365,
+      "skip_reasons": {
+        "mcp": 15,
+        "external_interop": 1
+      },
+      "exit": 0,
+      "seconds": 224.07
+    },
+    {
+      "python": "3.11.15",
+      "with_mcp": false,
+      "ran": 381,
+      "passed": 364,
+      "skip_reasons": {
+        "mcp": 15,
+        "numpy": 1,
+        "external_interop": 1
+      },
+      "exit": 0,
+      "seconds": 312.569
+    }
+  ],
+  "additional_tests": [
+    {
+      "python": "3.11.15",
+      "with_mcp": true,
+      "ran": 16,
+      "passed": 15,
+      "skip_reasons": {
+        "external_interop": 1
+      },
+      "exit": 0,
+      "seconds": 116.996
+    },
+    {
+      "python": "3.11.15",
+      "with_mcp": true,
+      "ran": 1,
+      "passed": 1,
+      "skip_reasons": {},
+      "exit": 0,
+      "seconds": 1.043
+    },
+    {
+      "python": "3.12.7",
+      "with_mcp": true,
+      "ran": 16,
+      "passed": 15,
+      "skip_reasons": {
+        "external_interop": 1
+      },
+      "exit": 0,
+      "seconds": 113.989
+    }
+  ],
+  "union_per_interpreter": {
+    "same_passed_test_ids": true,
+    "passed": 380,
+    "sorted_ids_utf8_lf_sha256": "0b0f67f09a06d800c0bb32584c08a56cf6ebf0ce105b1730bef2a5ae2e0d78cf",
+    "not_run": "test_isolated_palace_matches_full_mcp_records"
+  },
+  "stock": {
+    "python": "3.13.9",
+    "with_mcp": true,
+    "ran": 39,
+    "passed": 39,
+    "skip_reasons": {},
+    "exit": 0,
+    "seconds": 2.777
+  },
+  "cold_start": "cold start: 80/80 separate connections, all tasks readable",
+  "local_upgrade": {
+    "client": "2.4.0",
+    "events": 16,
+    "history_bytes": {
+      "direct": 1185,
+      "staged": 1185,
+      "upgrade": 1185
+    },
+    "previous": "365d2af59e15aec4da83a89fc8bb033c8ad70968",
+    "rollback": true,
+    "rules": 4,
+    "schema": 3,
+    "unchanged_events": true,
+    "versions": 3
+  },
+  "release_field_tests": {
+    "journal": 24,
+    "next": 24,
+    "notes": 24
+  },
+  "pilots_exit": 0,
+  "archive_recount": [
+    {
+      "panel": "comparison-01",
+      "stored_calls": 54,
+      "switch_gate_passed": false
+    },
+    {
+      "panel": "comparison-02",
+      "stored_calls": 54,
+      "switch_gate_passed": false
+    }
+  ],
+  "reuse": {
+    "cases": 10,
+    "correct": 10,
+    "status": "complete"
+  },
+  "development_pilot_exit": 0,
+  "search_replay": [
+    {
+      "cycle": "055",
+      "compared_to": "43142b7a4c4b3948bec9b1676f88827d4cd5d9dd",
+      "different_rows": 0,
+      "documents": 40,
+      "false_positives": 1,
+      "hits_at_1": 48,
+      "hits_at_5": 48,
+      "mrr_at_5": 1.0,
+      "positives": 48,
+      "queries": 56,
+      "sha256": "7dddf823effffc76668372a5e6e6f6f0eb9a3757ae1c784c3b04bc0fa6fd476d",
+      "stale_control": "recheck"
+    },
+    {
+      "cycle": "059",
+      "compared_to": "43142b7a4c4b3948bec9b1676f88827d4cd5d9dd",
+      "different_rows": 0,
+      "documents": 54,
+      "false_positives": 10,
+      "hits_at_1": 39,
+      "hits_at_5": 45,
+      "mrr_at_5": 0.933333,
+      "positives": 45,
+      "queries": 57,
+      "sha256": "ba3a630bb5405d63804f5a8a023c2bd087fa724150df34bc68ada04e8eec196a",
+      "stale_control": "recheck"
+    }
+  ],
+  "new_model_calls": 0
+}
