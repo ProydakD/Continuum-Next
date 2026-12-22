@@ -560,12 +560,17 @@ class Store:
         if type(staged) is not bool:
             raise ValueError("staged must be a boolean")
         if staged:
-            from . import staged_index
+            from . import embeddings, staged_index
 
             with self._tx(write=True, defer_lock=True) as conn:
+                profile = staged_index.vector_profile(conn, workspace)
                 report = staged_index.prepare(conn, workspace, lambda key: self._packet(conn, workspace, key),
                                               encoder_dir=self.encoder_dir)
-                if not staged_index.acquire(conn, workspace):
+                if (self.encoder_dir is not None
+                        and embeddings.load(self.encoder_dir).fingerprint != report["encoder"]["fingerprint"]):
+                    raise ConflictError("encoder changed during preparation; rebuild the index again")
+                if (not staged_index.acquire(conn, workspace)
+                        or staged_index.vector_profile(conn, workspace) != profile):
                     raise ConflictError("workspace changed during preparation; rebuild the index again")
                 self._prepare_write(conn)
                 staged_index.publish(conn, workspace, vectors="encoder" in report)

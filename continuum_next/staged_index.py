@@ -5,6 +5,13 @@ import sqlite3
 from . import embeddings, search_index
 
 
+def vector_profile(conn: sqlite3.Connection, workspace: str) -> list:
+    if not embeddings._has_cache(conn):
+        return []
+    return list(conn.execute("SELECT model, COUNT(*) FROM search_vectors WHERE workspace=? "
+                             "GROUP BY model ORDER BY model", (workspace,)))
+
+
 def prepare(conn: sqlite3.Connection, workspace: str, read: search_index.Read, *,
             encoder_dir: Path | None) -> dict:
     writer = embeddings.Writer(conn, encoder_dir, staged=True) if encoder_dir is not None else None

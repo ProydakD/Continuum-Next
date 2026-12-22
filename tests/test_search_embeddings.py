@@ -8,7 +8,7 @@ from hashlib import sha256
 from pathlib import Path
 from unittest.mock import patch
 
-from continuum_next import Store, embeddings
+from continuum_next import ConflictError, Store, embeddings
 from continuum_next.compact import compact_context, expand_context
 
 
@@ -93,6 +93,35 @@ class LocalEncoder(unittest.TestCase):
             self.assertEqual(vectors(), old)
             peer.rebuild_index(staged=True)
             self.assertEqual([r[1] for r in vectors()], [self.outside])
+
+    def test_staged_index_does_not_replace_a_newer_vector_profile(self):
+        old = FixtureEncoder("old")
+        peer = Store(self.store.path, encoder_dir=self.root, actor="another")
+        for encoder_dir, version in ((self.root, "second"), (None, "third")):
+            store = Store(self.store.path, encoder_dir=encoder_dir)
+            read = store._packet
+            newer = FixtureEncoder(version)
+
+            def interleave(*args):
+                if not newer.calls:
+                    with patch.object(embeddings, "load", return_value=newer):
+                        peer.rebuild_index()
+                return read(*args)
+
+            with (patch.object(embeddings, "load", return_value=old),
+                  patch.object(store, "_packet", side_effect=interleave),
+                  self.assertRaises(ConflictError)):
+                store.rebuild_index(staged=True)
+            with self.store._tx() as conn:
+                rows = conn.execute("SELECT model FROM search_vectors WHERE workspace='lab'").fetchall()
+                self.assertEqual([r[0] for r in rows], [version, version])
+
+    def test_staged_index_rejects_a_model_change_before_publishing(self):
+        with patch.object(embeddings, "load", side_effect=[self.model, FixtureEncoder("new")]):
+            with self.assertRaisesRegex(ConflictError, "encoder"):
+                self.store.rebuild_index(staged=True)
+        with self.store._tx() as conn:
+            self.assertFalse(embeddings._has_cache(conn))
 
     def test_explicit_opt_in_and_clear_errors_when_model_or_dependencies_are_missing(self):
         self.assertNotIn("encoder", self.store.context("clinic"))
