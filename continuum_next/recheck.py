@@ -101,7 +101,7 @@ def _obstacles(packet, rows, meta, signals, checks):
                 bench = obs.get("conditions") or prior.get("conditions")
                 target = meta["conditions"] or bench
                 signal = signals.get((source, target), {})
-                current = signal.get("observed") or (_identity(prior) if target == bench else {})
+                current = signal.get("observed") or (_identity(prior) if target == prior.get("conditions") else {})
                 check = dict(operation="repeat_test" if claim.get("test") else "verify_source",
                              source=source, previous=_identity(obs), artifact=current,
                              project_version=meta["version"] or task.get("version") or obs.get("project_version"),

@@ -50,6 +50,22 @@ class Projections(unittest.TestCase):
         return dict(kind="evidence", id="obs." + source, claim=claim, stance="supports",
                     conditions=env, text="hidden-value", source=source, sha256=self.original)
 
+    def test_artifact_follows_verification_conditions_not_original_bench(self):
+        store = Store(self.root / "manual.db")
+        key = store.create_task("check", "meter", "read", version="app")["id"]
+        store.claim_task(key, expected_revision=1)
+        store.checkpoint_task(key, "read", "old", expected_revision=2, release=False, entries=[
+            dict(kind="claim", id="a", text="calibrated"), self.obs("x", "a", "prod")])
+        new = sha256(b"stage").hexdigest()
+        store.verify_source(key, "obs.x", conditions="stage", sha256=new,
+                            expected_revision=3, reason="separate bench")
+        prod, = store.recheck_plan(conditions="prod")["checks"]
+        stage, = store.recheck_plan(conditions="stage")["checks"]
+        self.assertEqual(prod["artifact"], {})
+        self.assertEqual(stage["artifact"], {"sha256": new})
+        self.assertEqual(stage["observed_conditions"], "prod")
+        self.assertEqual(prod["previous"], stage["previous"])
+
     def test_grouping(self):
         keys = [self.task(), self.task(), self.task("xy"), self.task(env="stage")]
         self.s.publish_rule("independent", "ok", kind="business", scope="area", reason="ok",
