@@ -64,6 +64,33 @@ class TaskHistoryFile(unittest.TestCase):
         self.assertEqual(pinned["revision"], 2)
         self.assertEqual([json.loads(line) for line in earlier.read_bytes().splitlines()], expected[:2])
 
+    def test_check_pinned_file_after_advance_and_reject_any_extra_bytes(self):
+        receipt = self.store.export_history(self.key, self.out)
+        self.store.claim_task(self.key, expected_revision=3)
+        before = self.store.audit()
+        with self.assertRaises(IntegrityError):
+            self.store.check_history(self.key, self.out)
+        verified = self.store.check_history(self.key, self.out, revision=3)
+        for key in ("bytes", "revision", "head", "sha256", "workspace", "task_id"):
+            self.assertEqual(verified[key], receipt[key])
+        original = self.out.read_bytes()
+        for bad in (original[:-1], original + b"\n", b"!" + original[1:], b"", original.replace(b"\n", b"\r\n")):
+            self.out.write_bytes(bad)
+            with self.assertRaises(IntegrityError):
+                self.store.check_history(self.key, self.out, revision=3)
+            self.assertEqual(self.out.read_bytes(), bad)
+        self.assertEqual(self.store.audit(), before)
+
+    def test_cli_check_reports_only_a_matching_receipt(self):
+        self.store.export_history(self.key, self.out, revision=2)
+        args = ["check-history", self.key, self.out]
+        self.assertEqual(self.cli(*args).returncode, 2)
+        verified = self.cli("--json", *args, "--at", "2")
+        self.assertEqual((verified.returncode, verified.stderr), (0, ""))
+        self.assertEqual(json.loads(verified.stdout)["schema"], "continuum.history-check/1")
+        self.assertNotIn("Первая", verified.stdout)
+        self.assertIn("Совпадает", self.cli(*args, "--at", "2").stdout)
+
     def test_concurrent_commit_does_not_extend_snapshot(self):
         reader = Store(self.store.path, actor="reader", create=False)
         events = reader.changes(task_id=self.key)["events"]

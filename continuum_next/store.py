@@ -891,6 +891,40 @@ class Store:
                     "cursor": cursor, "latest_seq": latest,
                     "next_seq": events[-1]["seq"] if events else after_seq, "has_more": len(rows) > limit}
 
+    def _history_stream(self, task_id: str, workspace: str, revision: int | None,
+                        consume: Callable[[bytes], object]) -> dict:
+        digest = sha256()
+        size = 0
+
+        def emit(event: dict) -> None:
+            nonlocal size
+            line = (canonical(event) + "\n").encode()
+            consume(line)
+            digest.update(line)
+            size += len(line)
+
+        with self._tx() as conn:
+            task, _ = self._read(conn, task_id, workspace, revision, emit=emit)
+        return dict(trust="untrusted_data", workspace=workspace, task_id=task_id, revision=task["revision"],
+                    head=task["head"], bytes=size, sha256=digest.hexdigest())
+
+    def check_history(self, task_id: str, history: str | Path, workspace: str = "lab", *,
+                      revision: int | None = None) -> dict:
+        """Побайтовая сверка с журналом. Присланный файл не разбирается и не импортируется."""
+        workspace = self._validate_workspace(workspace)
+        path = Path(history).expanduser()
+        if path.suffix.lower() != ".jsonl" or not path.is_file():
+            raise ValueError("history input must be an existing .jsonl file")
+        with path.open("rb") as stream:
+            def compare(line: bytes) -> None:
+                if stream.read(len(line)) != line:
+                    raise IntegrityError("history file differs from the requested task snapshot")
+
+            receipt = self._history_stream(task_id, workspace, revision, compare)
+            if stream.read(1):
+                raise IntegrityError("history file continues after the requested task snapshot")
+        return dict(schema="continuum.history-check/1", input=str(path.resolve()), **receipt)
+
     def export_history(self, task_id: str, output: str | Path, workspace: str = "lab", *,
                        revision: int | None = None) -> dict:
         """Сырые события одной задачи. Публикуем новый файл только после полного replay снимка."""
@@ -900,25 +934,15 @@ class Store:
             raise ValueError("history output must be a new .jsonl file")
         if path.is_symlink() or path.exists():
             raise FileExistsError(path)
-        digest = sha256()
         stream = tempfile.NamedTemporaryFile(dir=path.parent, delete=False)
         temp = Path(stream.name)
         try:
             with stream:
-                def emit(event: dict) -> None:
-                    line = (canonical(event) + "\n").encode()
-                    stream.write(line)
-                    digest.update(line)
-
-                with self._tx() as conn:
-                    task, _ = self._read(conn, task_id, workspace, revision, emit=emit)
-                size = stream.tell()
+                receipt = self._history_stream(task_id, workspace, revision, stream.write)
             os.link(temp, path)
         finally:
             temp.unlink(missing_ok=True)
-        return dict(schema="continuum.history-file/1", trust="untrusted_data", workspace=workspace,
-                    task_id=task_id, revision=task["revision"], head=task["head"], bytes=size,
-                    sha256=digest.hexdigest(), output=str(path.resolve()))
+        return dict(schema="continuum.history-file/1", output=str(path.resolve()), **receipt)
 
     def audit(self, workspace: str = "lab", *, anchor: str | None = None, diagnostics: bool = False) -> dict:
         """Сверка всего пространства. Внешний якорь относится к точному снимку."""

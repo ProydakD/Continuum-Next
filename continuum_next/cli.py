@@ -149,6 +149,10 @@ def parser() -> argparse.ArgumentParser:
     export.add_argument("task")
     export.add_argument("output", type=Path)
     export.add_argument("--at", type=int, help="включительно до ревизии задачи (не общего курсора)")
+    verify = sub.add_parser("check-history", help="сверить JSONL с цепочкой журнала без импорта")
+    verify.add_argument("task")
+    verify.add_argument("history", type=Path)
+    verify.add_argument("--at", type=int, help="ревизия задачи в квитанции экспорта, иначе текущая")
     hist = sub.add_parser("history", help="публичный журнал в JSON")
     hist.add_argument("--task")
     hist.add_argument("--at-seq", type=int, help="верхняя граница истории: cursor первой страницы")
@@ -346,6 +350,8 @@ def execute(args: argparse.Namespace) -> dict | None:
                          max_cost=args.max_cost, max_risk=args.max_risk, max_seconds=args.max_seconds,
                          retry_failed=args.retry_failed, strict=store.strict,
                          objective=args.objective, compare_history=args.compare_history)
+    if cmd == "check-history":
+        return store.check_history(args.task, args.history, ws, revision=args.at)
     if cmd == "export-history":
         return store.export_history(args.task, args.output, ws, revision=args.at)
     if cmd == "history":
@@ -412,6 +418,9 @@ def render(result: dict) -> str:
                 f"аренда истекла {tasks['expired']}, завершено {tasks['done']}.\n"
                 f"Правила: опубликовано {rules['published']}, отозвано {rules['retired']}. "
                 "Применимость не проверялась.")
+    if result.get("schema") == "continuum.history-check/1":
+        return (f"Совпадает с журналом: {result['task_id']} · ревизия {result['revision']} · "
+                f"{result['bytes']} байт\nSHA-256: {result['sha256']}")
     if result.get("schema") == "continuum.history-file/1":
         return (f"{result['task_id']} · ревизия {result['revision']} · {result['bytes']} байт\n"
                 f"Сырые события: {result['output']}\nSHA-256: {result['sha256']}")
