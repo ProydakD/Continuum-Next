@@ -503,12 +503,16 @@ class Store:
                 packet.update(_strict=strict, _signals=signals)
 
             pending, notices = self._pending(conn, workspace, signals, full_scan=full_scan)
+            snapshot_key = None
+            if page is not None:
+                snapshot_key = _digest(dict(scope=review_scope.fingerprint(conn.binding), strict=strict,
+                                            heads=_workspace_heads(conn, workspace)))
             return search_index.context(
                 conn, workspace, lambda key: self._packet(conn, workspace, key, pending),
                 query=query, task_id=task_id, version=version, conditions=conditions,
                 limit=limit, max_bytes=max_bytes, since=since, semantic=semantic, full_scan=full_scan,
                 refresh=set(pending) | impact.scoped_tasks(conn, workspace), notices=notices,
-                snapshot_key=canonical([review_scope.fingerprint(conn.binding), strict]), encoder_dir=self.encoder_dir,
+                snapshot_key=snapshot_key, encoder_dir=self.encoder_dir,
                 guard=guard,
                 for_use=for_use, fit_compact=fit_compact, page=page)
 
