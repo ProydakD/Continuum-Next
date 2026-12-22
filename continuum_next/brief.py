@@ -1,0 +1,73 @@
+"""Экспериментальная стартовая карточка задачи, без свободного текста истории."""
+from __future__ import annotations
+
+from .ledger import canonical, identifier
+from .planning import attempt_history
+from .recheck import snapshot
+
+
+def brief(store, workspace, task_id, *, version=None, conditions=None, strict=None, max_bytes=8192):
+    if type(max_bytes) is not int or not 1024 <= max_bytes <= 24576:
+        raise ValueError("max_bytes must be 1024..24576")
+    meta, packets, _ = snapshot(store, workspace, version, conditions, strict, focus=identifier(task_id))
+    (packet, rows), = packets
+    task = packet["task"]
+    ref = dict(task_id=task_id, revision=task["revision"])
+    warnings, decisions, failures = [], [], []
+    for claim in packet["claims"]:
+        key = claim["id"]
+        row = rows[key]
+        if not row["usable"]:
+            action = "exclude" if claim["state"] in ("withdrawn", "invalidated") else "recheck"
+            warnings.append(dict(claim=key, action=action, reasons=row["reasons"], path=row["example_path"]))
+        else:
+            decisions.append(dict(claim=key, action="use", text=claim["text"],
+                                  accepted_at_close=key in task["conclusions"],
+                                  requires=claim["requires"], evidence=sorted(row["active"])))
+    plans = {p["id"]: p for p in packet["experiments"] if not p.get("withdrawal")}
+    attempts, _, alerts = attempt_history(packet["attempts"], plans, meta["version"], meta["conditions"])
+    for row in attempts:
+        if row["status"] == "failed":
+            failures.append(dict(attempt=row["id"], guidance="compare_conditions" if row["reasons"] or not (
+                meta["conditions"] and meta["version"]) else "avoid_repeat"))
+    # Не возвращаем тексты попыток, заголовок, цель, результат, тест или цитаты.
+    # Шаг из handoff не проверен: для небезопасного контекста только адрес.
+    proposal = {"handoff": ref} if task["next_step"] else None
+    blocked = next((w for w in warnings if w["action"] == "recheck"), None)
+    if blocked:
+        nearest = dict(operation="review", claim=blocked["path"][-1])
+    elif task["next_step"]:
+        nearest = dict(operation="inspect_proposal")
+    else:
+        nearest = None
+    warnings.extend(alerts)
+    result = dict(**meta, task=dict(**ref, status=task["status"], recorded_version=task.get("version")),
+                  proposed=proposal, next_check=nearest, warnings=[], decisions=[], failures=[],
+                  read_more="context --for-use (same task, version and conditions); handoff at revision for history",
+                  omitted=dict(warnings=len(warnings), decisions=len(decisions), failures=len(failures)))
+
+    def fits():
+        return len(canonical(result).encode()) <= max_bytes
+
+    if not fits():
+        raise ValueError("increase max_bytes for task binding and continuation")
+    included = set()
+    for section, items in (("warnings", warnings), ("failures", failures), ("decisions", decisions)):
+        for item in items:
+            if section == "decisions" and not included.issuperset(item["requires"]):
+                continue
+            result[section].append(item)
+            result["omitted"][section] -= 1
+            if not fits():
+                result[section].pop()
+                result["omitted"][section] += 1
+            elif section == "decisions":
+                included.add(item["claim"])
+    if (proposal and decisions and not warnings and not task.get("related")
+            and not result["omitted"]["decisions"]
+            and all(not row["reasons"] for row in attempts)
+            and all(obs["id"] in rows[obs["claim"]]["active"] for obs in packet["evidence"])):
+        proposal["next_step"] = task["next_step"]
+        if not fits():
+            proposal.pop("next_step")
+    return result

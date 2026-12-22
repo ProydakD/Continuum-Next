@@ -1,0 +1,123 @@
+"""Совместный просмотр: область, сравнение с поочерёдным чтением, запрет утечек."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from continuum_next import Store
+from continuum_next.brief import brief
+from continuum_next.ledger import canonical
+from continuum_next.recheck import recheck_plan
+import test_review_scope
+
+
+class Projections(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.original = sha256(b"old").hexdigest()
+        sources = []
+        for name, env in (("x", "prod"), ("x", "stage"), ("y", "prod"), ("z", "prod")):
+            sources.append(dict(kind="file", path=name, source=name, conditions=env))
+            (self.root / name).write_bytes(b"old")
+        watch = self.root / "watch.json"
+        watch.write_text(json.dumps(dict(workspace="lab", sources=sources)), encoding="utf-8")
+        self.s = Store(self.root / "journal.db", watch=watch)
+
+    def task(self, sources="x", env="prod", *, extra=(), closed=True, test=None):
+        task = self.s.create_task("hidden-value", "hidden-value", "hidden-value", version="app")["id"]
+        self.s.claim_task(task, expected_revision=1)
+        entries = []
+        for name in sources:
+            claim = dict(kind="claim", id=name, text="hidden-value")
+            if test:
+                claim["test"] = test
+            entries.extend([claim, self.obs(name, name, env)])
+        entries.extend(extra)
+        if closed:
+            entries.extend([dict(kind="claim", id="result", text="hidden-value", requires=list(sources)),
+                            self.obs("report", "result", env)])
+            self.s.finish_task(task, "hidden-value", expected_revision=2, entries=entries, conclusions=["result"])
+        else:
+            self.s.checkpoint_task(task, "hidden-value", "hidden-value", expected_revision=2, entries=entries)
+        return task
+
+    def obs(self, source, claim, env="prod"):
+        return dict(kind="evidence", id="obs." + source, claim=claim, stance="supports",
+                    conditions=env, text="hidden-value", source=source, sha256=self.original)
+
+    def test_grouping(self):
+        keys = [self.task(), self.task(), self.task("xy"), self.task(env="stage")]
+        self.s.publish_rule("independent", "ok", kind="business", scope="area", reason="ok",
+                            source="z", conditions="prod", expected_revision=0, sha256=self.original)
+        for name in ("x", "y"):
+            (self.root / name).write_bytes(b"changed")
+        before = self.s.audit()
+        plan = recheck_plan(self.s, "lab")
+        self.assertEqual(plan, recheck_plan(self.s, "lab"))
+        self.assertEqual(before, self.s.audit())
+        self.assertEqual(len(plan["checks"]), 3)
+        x = plan["checks"][0]
+        self.assertEqual((x["source"], x["conditions"], x["affected_count"], x["last_count"]),
+                         ("x", "prod", 3, 2))
+        self.assertIsNone(x["cost"])
+        self.assertEqual({r["task_id"] for r in x["affected"]}, set(keys[:3]))
+        third = next(r for r in x["affected"] if r["task_id"] == keys[2])
+        self.assertEqual([r["claim"] for r in third["remaining"]], ["y"])
+        sequential = [(obs["source"], obs["conditions"]) for key in keys
+                      for obs in self.s.handoff(key)["evidence"] if obs.get("applicability") == "stale"]
+        common = [(c["source"], c["conditions"]) for c in plan["checks"]]
+        self.assertEqual((len(sequential), len(common), set(sequential) - set(common)), (5, 3, set()))
+        (self.root / "x").write_bytes(b"old")
+        self.assertNotEqual(plan["snapshot"], recheck_plan(self.s, "lab")["snapshot"])
+
+    def test_alternatives_and_conflicts(self):
+        self.task(extra=[self.obs("z", "x")])
+        self.task(extra=[self.obs("y", "x")])
+        self.task(test="test one")
+        self.task(test="test two")
+        self.task(closed=False, extra=[dict(self.obs("counter", "x"), stance="contradicts")])
+        for name in ("x", "y"):
+            (self.root / name).write_bytes(b"changed")
+        checks = recheck_plan(self.s, "lab")["checks"]
+        self.assertEqual(len(checks), 4)
+        x = next(c for c in checks if c["source"] == "x" and c["operation"] == "verify_source")
+        self.assertEqual((x["affected_count"], x["last_count"]), (2, 1))
+        self.assertTrue(any(r["remaining"] and r["remaining"][0]["reason"] == "conflict" for r in x["affected"]))
+        self.assertTrue(any(len(r["clears"][0]["any_of"]) == 2 for r in x["affected"]))
+
+    def test_brief(self):
+        key = self.task(closed=False)
+        good = brief(self.s, "lab", key)
+        self.assertEqual(good["decisions"][0]["text"], "hidden-value")
+        self.assertEqual(good["proposed"]["next_step"], "hidden-value")
+        (self.root / "x").write_bytes(b"changed")
+        result = brief(self.s, "lab", key, max_bytes=1024)
+        self.assertNotIn("hidden-value", canonical(result))
+        self.assertEqual(result["warnings"][0]["action"], "recheck")
+        self.assertEqual(result["proposed"]["handoff"]["revision"], 3)
+        self.assertLessEqual(len(canonical(result).encode()), 1024)
+        with self.assertRaises(ValueError):
+            brief(self.s, "lab", key, max_bytes=True)
+        huge = self.task(closed=False, extra=[dict(kind="claim", id="extra", text="語" * 1400),
+                                            self.obs("z", "extra")])
+        limited = brief(self.s, "lab", huge, max_bytes=1024)
+        self.assertEqual(limited["omitted"]["decisions"], 1)
+        self.assertLessEqual(len(canonical(limited).encode()), 1024)
+
+    def test_worktree(self):
+        setup = test_review_scope.WorktreeReview()
+        self.addCleanup(setup.doCleanups)
+        setup.setUp()
+        main, exp = setup.open(setup.main), setup.open(setup.exp)
+        baseline = recheck_plan(main, setup.ws)
+        changed = recheck_plan(exp, setup.ws)
+        self.assertNotEqual(baseline["snapshot"], changed["snapshot"])
+        self.assertNotEqual(baseline["scope"], changed["scope"])
+        active = brief(main, setup.ws, setup.note)
+        other = brief(exp, setup.ws, setup.note)
+        self.assertTrue(active["decisions"])
+        self.assertTrue(other["warnings"])
+        self.assertNotIn("Use integer", canonical(other))
