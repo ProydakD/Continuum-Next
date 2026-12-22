@@ -358,7 +358,7 @@ def execute(args: argparse.Namespace) -> dict | None:
     if cmd == "export-history":
         return store.export_history(args.task, args.output, ws, revision=args.at)
     if cmd == "history":
-        return store.changes(args.after, ws, args.limit, args.task, at_seq=args.at_seq)
+        return store.changes(args.after, ws, args.limit, args.task, at_seq=args.at_seq, include_cursor=True)
     if cmd == "audit":
         return store.audit(ws, anchor=args.anchor, diagnostics=args.diagnostics)
     if cmd == "backup":

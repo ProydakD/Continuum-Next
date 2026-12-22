@@ -372,9 +372,17 @@ class IntegrityCases(StoreCase):
         self.assertEqual(older.changes(1)["events"][0]["task_id"], key)
         self.assertFalse(older.changes(2, task_id=self.key)["events"])
 
+    def test_history_preserves_default_publication_layout(self):
+        page = self.a.changes(task_id=self.key)
+        self.assertEqual(set(page), {"workspace", "trust", "events", "next_seq", "has_more"})
+        window = self.a.changes(task_id=self.key, include_cursor=True)
+        self.assertEqual(window, {**page, "cursor": 1, "latest_seq": 1})
+        with self.assertRaisesRegex(ValueError, "include_cursor"):
+            self.a.changes(include_cursor=1)
+
     def test_history_finite_window_preserves_new_writes_for_next_poll(self):
         self.save([])
-        first = self.a.changes(limit=1)
+        first = self.a.changes(limit=1, include_cursor=True)
         self.b.create_task("later", "read", "now")
         tail = self.a.changes(after_seq=first["next_seq"], at_seq=first["cursor"])
         self.assertEqual([e["seq"] for e in tail["events"]], [2, 3])

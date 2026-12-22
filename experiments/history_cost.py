@@ -23,7 +23,8 @@ def pages(store, task, limit):
     cursor = None
     with patch.object(store, "_decode", wraps=store._decode) as decode:
         while True:
-            page = store.changes(rows[-1]["seq"] if rows else 0, task_id=task, at_seq=cursor, limit=limit)
+            page = store.changes(rows[-1]["seq"] if rows else 0, task_id=task, at_seq=cursor,
+                                 limit=limit, include_cursor=True)
             cursor = page["cursor"]
             rows.extend(page["events"])
             calls += 1

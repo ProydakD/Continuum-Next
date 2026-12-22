@@ -361,6 +361,7 @@ class ProjectMCP(unittest.IsolatedAsyncioTestCase):
             preview = await self.call("impact", change=change)
             await self.call("confirm_impact", change=change, digest=preview["digest"])
             history = await self.call("changes", after_seq=3, limit=1)
+            self.assertEqual((history["cursor"], history["latest_seq"]), (4, 4))
             body = history["events"][0]["payload"]
             self.assertEqual(len(body["checks"]), 50)
             self.assertEqual(body["changes"], [change])

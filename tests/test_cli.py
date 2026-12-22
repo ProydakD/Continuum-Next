@@ -28,6 +28,19 @@ class CLI(unittest.TestCase):
         self.assertEqual(result.stderr, "")
         return result.stdout if plain else json.loads(result.stdout)
 
+    def test_history_cursor_with_concurrent_append(self):
+        from continuum_next import Store
+
+        store = Store(self.db)
+        for name in "AB":
+            store.create_task(name, "Check", "Go")
+        page = self.run_cli("history", "--limit", "1")
+        self.assertEqual((page["cursor"], page["latest_seq"], page["next_seq"]), (2, 2, 1))
+        store.create_task("C", "Check", "Go")
+        tail = self.run_cli("history", "--after", str(page["next_seq"]), "--at-seq", str(page["cursor"]))
+        self.assertEqual([event["seq"] for event in tail["events"]], [2])
+        self.assertEqual((tail["cursor"], tail["latest_seq"]), (2, 3))
+
     def test_lease_queue_and_pagination_hint(self):
         from continuum_next import Store
 

@@ -933,8 +933,12 @@ class Store:
                     **({"lease": lease, "lease_at": cutoff} if lease is not None else {})}
 
     def changes(self, after_seq: int = 0, workspace: str = "lab", limit: int = 20,
-                task_id: str | None = None, *, at_seq: int | None = None) -> dict:
+                task_id: str | None = None, *, at_seq: int | None = None,
+                include_cursor: bool = False) -> dict:
+        """Keep the original publication shape unless a cursor is requested or pinned."""
         workspace = self._validate_workspace(workspace)
+        if type(include_cursor) is not bool:
+            raise ValueError("include_cursor must be a boolean")
         if type(after_seq) is not int or after_seq < 0 or type(limit) is not int or not 1 <= limit <= 100:
             raise ValueError("after_seq >= 0 and limit 1..100 required")
         with self._tx() as conn:
@@ -955,9 +959,11 @@ class Store:
                                 "AND (? IS NULL OR task_id=?) ORDER BY seq LIMIT ?",
                                 (workspace, after_seq, cursor, task_id, task_id, limit + 1)).fetchall()
             events = [self._decode(row) for row in rows[:limit]]
-            return {"workspace": workspace, "events": events, "trust": "untrusted_data",
-                    "cursor": cursor, "latest_seq": latest,
+            page = {"workspace": workspace, "events": events, "trust": "untrusted_data",
                     "next_seq": events[-1]["seq"] if events else after_seq, "has_more": len(rows) > limit}
+            if include_cursor or at_seq is not None:
+                page.update(cursor=cursor, latest_seq=latest)
+            return page
 
     def _history_stream(self, task_id: str, workspace: str, revision: int | None,
                         consume: Callable[[bytes], object]) -> dict:
