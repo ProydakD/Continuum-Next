@@ -175,9 +175,13 @@ class ProjectMCP(unittest.IsolatedAsyncioTestCase):
             await self.call("handoff", task_id=key, revision=3, metadata_field="objective",
                             watch_digest="1" * 64, error=True)
             for name, fields in [("select", dict(claim_ids=["invoice"])),
-                                 ("recommend", dict(version="v1", conditions="test"))]:
+                                 ("recommend", dict(version="v1", conditions="test",
+                                                    objective="one_probe", compare_history=True))]:
                 result = await self.call(name, task_id=key, revision=3, watch_digest=preview["digest"], **fields)
                 self.assertEqual(result["watch"], first["watch"])
+                if name == "recommend":
+                    self.assertFalse(result["history_effect"]["choice_changed"])
+                    self.assertEqual(result["objective"], "one_probe")
                 if name == "select":
                     self.assertFalse(result["included"])
                     self.assertTrue((await self.call(name, task_id=key, revision=3, **fields))["included"])

@@ -90,6 +90,7 @@ def parser() -> argparse.ArgumentParser:
     plan.add_argument("--at", type=int)
     plan.add_argument("--version", required=True)
     plan.add_argument("--conditions", required=True)
+    plan.add_argument("--compare-history", action="store_true", help="сравнить выбор с расчётом без попыток")
     plan.add_argument("--objective", choices=("score", "one_probe"), default="score",
                       help="отдача на затраты или минимум гипотез в худшем случае за одну проверку")
     plan.add_argument("--retry-failed", action="append", metavar="ATTEMPT_ID",
@@ -336,7 +337,8 @@ def execute(args: argparse.Namespace) -> dict | None:
     if cmd == "recommend":
         return recommend(store.handoff(args.task, ws, args.at), version=args.version, conditions=args.conditions,
                          max_cost=args.max_cost, max_risk=args.max_risk, max_seconds=args.max_seconds,
-                         retry_failed=args.retry_failed, strict=store.strict, objective=args.objective)
+                         retry_failed=args.retry_failed, strict=store.strict,
+                         objective=args.objective, compare_history=args.compare_history)
     if cmd == "history":
         return store.changes(args.after, ws, args.limit, args.task)
     if cmd == "audit":

@@ -134,6 +134,11 @@ class CLI(unittest.TestCase):
         self.assertIn("Первый выбор: compare", text)
         self.assertIn("Запись не изменена", text)
         self.assertEqual(self.run_cli(*request)["recommended"], "replay")
+        analysis = self.run_cli(*request, "--compare-history")
+        self.assertEqual(analysis["history_effect"]["without_attempts"], "trace")
+        self.assertTrue(analysis["history_effect"]["choice_changed"])
+        self.assertIn("compare", analysis["history_effect"]["skipped_as_repeat"])
+        self.assertIn("Одна проверка:", self.run_cli(*request, "--objective", "one_probe", plain=True))
         self.run_cli(*request, "--retry-failed", "trace-1", status=2)
 
     def test_html_report_is_pinned_and_never_overwrites(self):

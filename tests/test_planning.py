@@ -162,6 +162,25 @@ class PlanningHistory(unittest.TestCase):
         self.store.checkpoint_task(self.key, "Следующий опыт", "Отчёт", expected_revision=revision,
                                    entries=entries, release=False)
 
+    def test_history_effect_tracks_drift_without_mutation(self):
+        seen, = example("plan-observation")
+        proof = dict(kind="evidence", id="reading", claim="input", source=seen["source"],
+                     text="15", stance="supports", version="trace:1", conditions=seen["conditions"])
+        self.save(3, [proof, dict(seen, evidence_id="reading")])
+        packet = self.store.handoff(self.key)
+        packet["totals"] = {"attempts": 1}
+        self.assertNotIn("history_effect", choose(packet))
+        effect = choose(packet, compare_history=True)["history_effect"]
+        self.assertEqual(effect["without_attempts"], "trace")
+        self.assertEqual(effect["excluded_by_attempts"], ["cache", "dedup", "writer"])
+        self.assertTrue(effect["choice_changed"])
+        self.assertEqual(len(packet["attempts"]), 1)
+        self.store.verify_source(self.key, "reading", version="trace:2", conditions=seen["conditions"],
+                                 reason="new measurement", expected_revision=4)
+        after = choose(self.store.handoff(self.key), compare_history=True)["history_effect"]
+        self.assertEqual(after["excluded_by_attempts"], [])
+        self.assertFalse(after["choice_changed"])
+
     def test_brief_keeps_attempt_id_without_stale_source_text(self):
         seen, = example("plan-observation")
         seen.update(source="stale free text", evidence_id="reading")

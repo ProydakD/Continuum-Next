@@ -222,8 +222,9 @@ def _rank(plan: dict, remaining: set[str]) -> dict | None:
 def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int | None = None,
               max_cost: int | None = None, max_risk: int | None = None,
               retry_failed: list[str] | None = None, strict: bool = False,
-              objective: str = "score") -> dict:
+              objective: str = "score", compare_history: bool = False) -> dict:
     """Чистая проекция полного снимка задачи. Сопоставление условий точное, без догадок о тексте."""
+    applicability.flag(compare_history, "compare_history")
     if objective not in ("score", "one_probe"):
         raise ValueError("objective must be score or one_probe")
     version = require_text(version, "version", 128)
@@ -285,10 +286,23 @@ def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int |
                                r["risk"], r["seconds"], r["cost"], r["id"]))
     for row in ranked:
         row["gain"], row["score"] = float(row["gain"]), float(row["score"])
+    choice = ranked[0]["id"] if ranked else None
+    comparison = {}
+    if compare_history:
+        # Полнота исходного снимка проверена выше. Исключаем только попытки, не отзывы тезисов.
+        baseline = dict(packet, attempts=[])
+        baseline.pop("totals", None)
+        without = recommend(baseline, version=version, conditions=conditions, max_seconds=max_seconds,
+                            max_cost=max_cost, max_risk=max_risk, strict=strict, objective=objective)
+        comparison["history_effect"] = {
+            "without_attempts": without["recommended"], "choice_changed": choice != without["recommended"],
+            "excluded_by_attempts": sorted(excluded.difference(without["excluded_hypotheses"])),
+            "skipped_as_repeat": [s["id"] for s in skipped if "already_attempted" in s["reasons"]],
+        }
     return {"trust": "untrusted_data", "task_id": task["id"], "revision": task["revision"], "head": task["head"],
             "version": version, "conditions": conditions, "limits": limits, "hypothesis_states": states,
             "excluded_hypotheses": sorted(excluded), "remaining_hypotheses": sorted(remaining),
-            "recommended": ranked[0]["id"] if ranked else None, "ranked": ranked, "skipped": skipped,
+            "recommended": choice, "ranked": ranked, "skipped": skipped, **comparison,
             "attempts": attempts, "warnings": warnings,
             **({"objective": objective} if objective != "score" else {}),
             **({"watch": packet["watch"]} if "watch" in packet else {})}

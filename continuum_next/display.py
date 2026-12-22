@@ -127,6 +127,9 @@ def render_recommendation(result: dict) -> str:
              "Это оценка, а не разрешение на запуск."]
     if "watch" in result:
         lines.append(watch_notice(result["watch"]))
+    if comparison := result.get("history_effect"):
+        lines.append("Без попыток на той же ревизии: " + (comparison["without_attempts"] or "нет проверок"))
+        lines.append("Исключены по попыткам: " + (", ".join(comparison["excluded_by_attempts"]) or "нет"))
     for item in result["ranked"]:
         lines.append(f"\n{item['id']} · {item['text']} · {item['seconds']} с · "
                      f"цена {item['cost']} · риск {item['risk']}/5")
