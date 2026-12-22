@@ -134,6 +134,24 @@ class PlanningHistory(unittest.TestCase):
         self.store.checkpoint_task(self.key, "Следующий опыт", "Отчёт", expected_revision=revision,
                                    entries=entries, release=False)
 
+    def test_missing_counterexample_cannot_eliminate_hypotheses(self):
+        seen, = example("plan-observation")
+        proof = dict(kind="evidence", id="counter", claim="input", source=seen["source"],
+                     text="15", stance="contradicts", sha256="1" * 64, conditions=seen["conditions"])
+        self.save(3, [proof, dict(seen, evidence_id="counter")])
+        config = self.store.path.with_name("watch.json")
+        config.write_text(json.dumps({"workspace": "lab", "sources": [
+            dict(kind="file", path="absent.txt", source=seen["source"], conditions=seen["conditions"])]}),
+            encoding="utf-8")
+        reader = Store(self.store.path, watch=config)
+        packet = reader.handoff(self.key)
+        self.assertEqual(packet["watch"]["states"], {"unavailable": 1})
+        result = choose(packet)
+        self.assertEqual(result["excluded_hypotheses"], [])
+        self.assertEqual(result["recommended"], "trace")
+        self.assertEqual(result["attempts"][0]["watch_issue"], "unavailable")
+        self.assertEqual(choose(reader.handoff(self.key, revision=4))["recommended"], "compare")
+
     def test_replaced_trace_restores_hypotheses_until_bound_to_new_evidence(self):
         seen, = example("plan-observation")
         proof = {"kind": "evidence", "id": "trace-file", "claim": "input", "source": seen["source"],
