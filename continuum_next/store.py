@@ -4,8 +4,9 @@ from __future__ import annotations
 from contextlib import closing, contextmanager
 from hashlib import sha256
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any, Callable, Iterator
 import json
+import os
 import sqlite3
 import tempfile
 import time
@@ -280,8 +281,8 @@ class Store:
         return {**event, "digest": digest}
 
     def _read(self, conn: sqlite3.Connection, task_id: str, workspace: str,
-              revision: int | None = None) -> tuple[dict, Ledger]:
-        task, ledger = self._replay(conn, task_id, workspace, revision)
+              revision: int | None = None, *, emit: Callable[[dict], None] | None = None) -> tuple[dict, Ledger]:
+        task, ledger = self._replay(conn, task_id, workspace, revision, emit=emit)
         pending = []
         # У 2.3.0 возможны цепочки «правило из правила». Идём только к более
         # ранним событиям и восстанавливаем снизу вверх, без рекурсии.
@@ -302,7 +303,7 @@ class Store:
         return task, ledger
 
     def _replay(self, conn: sqlite3.Connection, task_id: str, workspace: str,
-                revision: int | None) -> tuple[dict, Ledger]:
+                revision: int | None, *, emit: Callable[[dict], None] | None = None) -> tuple[dict, Ledger]:
         if revision is not None and (type(revision) is not int or revision < 1):
             raise ValueError("revision must be a positive integer")
         rows = conn.execute("SELECT * FROM events WHERE workspace=? AND task_id=? "
@@ -315,6 +316,8 @@ class Store:
                     or event["revision"] != task.get("revision", 0) + 1
                     or event["seq"] <= task.get("updated_seq", 0)):
                 raise IntegrityError(f"event {event['seq']}: discontinuous history")
+            if emit is not None:
+                emit(event)
             try:
                 body = event["payload"]
                 if event["action"] == "source_reviewed" and not review_scope.applies(conn, body.get("review_scope")):
@@ -887,6 +890,35 @@ class Store:
             return {"workspace": workspace, "events": events, "trust": "untrusted_data",
                     "cursor": cursor, "latest_seq": latest,
                     "next_seq": events[-1]["seq"] if events else after_seq, "has_more": len(rows) > limit}
+
+    def export_history(self, task_id: str, output: str | Path, workspace: str = "lab", *,
+                       revision: int | None = None) -> dict:
+        """Сырые события одной задачи. Публикуем новый файл только после полного replay снимка."""
+        workspace = self._validate_workspace(workspace)
+        path = Path(output).expanduser()
+        if path.suffix.lower() != ".jsonl":
+            raise ValueError("history output must be a new .jsonl file")
+        if path.is_symlink() or path.exists():
+            raise FileExistsError(path)
+        digest = sha256()
+        stream = tempfile.NamedTemporaryFile(dir=path.parent, delete=False)
+        temp = Path(stream.name)
+        try:
+            with stream:
+                def emit(event: dict) -> None:
+                    line = (canonical(event) + "\n").encode()
+                    stream.write(line)
+                    digest.update(line)
+
+                with self._tx() as conn:
+                    task, _ = self._read(conn, task_id, workspace, revision, emit=emit)
+                size = stream.tell()
+            os.link(temp, path)
+        finally:
+            temp.unlink(missing_ok=True)
+        return dict(schema="continuum.history-file/1", trust="untrusted_data", workspace=workspace,
+                    task_id=task_id, revision=task["revision"], head=task["head"], bytes=size,
+                    sha256=digest.hexdigest(), output=str(path.resolve()))
 
     def audit(self, workspace: str = "lab", *, anchor: str | None = None, diagnostics: bool = False) -> dict:
         """Сверка всего пространства. Внешний якорь относится к точному снимку."""

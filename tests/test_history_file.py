@@ -1,0 +1,55 @@
+from contextlib import closing
+from hashlib import sha256
+import json
+from pathlib import Path
+import sqlite3
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from continuum_next import IntegrityError, Store
+from continuum_next.ledger import canonical
+
+
+class TaskHistoryFile(unittest.TestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.root = Path(work.name)
+        self.store = Store(self.root / "trial.db", actor="writer")
+        self.key = self.store.create_task("Экспорт", "Проверка", "Первая\nстрока")["id"]
+        self.store.create_task("Other", "Сосед", "Шаг")
+        self.store.claim_task(self.key, expected_revision=1)
+        self.store.checkpoint_task(self.key, "Ещё", "Итог", expected_revision=2)
+        self.out = self.root / "task.jsonl"
+
+    def test_exact_history_in_one_pass_with_interleaved_tasks(self):
+        before = self.store.audit()
+        expected = self.store.changes(task_id=self.key)["events"]
+        with patch.object(self.store, "_decode", wraps=self.store._decode) as decode:
+            receipt = self.store.export_history(self.key, self.out)
+            self.assertEqual(decode.call_count, len(expected))
+        raw = self.out.read_bytes()
+        self.assertEqual(raw, b"".join((canonical(row) + "\n").encode() for row in expected))
+        self.assertEqual(receipt["sha256"], sha256(raw).hexdigest())
+        self.assertEqual((receipt["revision"], receipt["bytes"]), (3, len(raw)))
+        self.assertEqual(receipt["head"], expected[-1]["digest"])
+        self.assertEqual(self.store.audit(), before)
+        earlier = self.root / "first.jsonl"
+        pinned = self.store.export_history(self.key, earlier, revision=2)
+        self.assertEqual(pinned["revision"], 2)
+        self.assertEqual([json.loads(line) for line in earlier.read_bytes().splitlines()], expected[:2])
+
+    def test_failed_checks_leave_no_partial_file_and_existing_output_is_preserved(self):
+        self.out.write_bytes(b"keep")
+        with self.assertRaises(FileExistsError):
+            self.store.export_history(self.key, self.out)
+        self.assertEqual(self.out.read_bytes(), b"keep")
+        with self.assertRaises(KeyError):
+            self.store.export_history(self.key, self.root / "missing.jsonl", workspace="other")
+        with closing(sqlite3.connect(self.store.path)) as conn, conn:
+            conn.execute("DROP TRIGGER events_no_delete")
+            conn.execute("DELETE FROM events WHERE task_id=? AND revision=2", (self.key,))
+        with self.assertRaises(IntegrityError):
+            self.store.export_history(self.key, self.root / "broken.jsonl")
+        self.assertEqual([p.name for p in self.root.iterdir() if not p.name.startswith("trial.db")], ["task.jsonl"])
