@@ -265,6 +265,17 @@ def _included(context: dict) -> set[tuple]:
     for card in context["matches"]:
         key = card["task_id"]
         records.add((key,))
+        # При тех же ID дополнительное место может вернуть следующий шаг,
+        # список итогов, развёрнутую историю или происхождение правила.
+        for field in ("next_step", "result", "next_step_preview", "result_preview", "conclusions"):
+            if field in card:
+                records.add((key, field))
+        for field in ("origin", "rule"):
+            records.update((key, field, name) for name in card.get(field, {}))
+        if "changes" in card and not card["changes"].get("read_history"):
+            records.add((key, "changes"))
+        if not card["truncated"]:
+            records.add((key, "complete"))
         for group in ("claims", "attempts"):
             records.update((key, group, row["id"]) for row in card[group])
     return records
