@@ -1,0 +1,25 @@
+--- a/experiments/continuum3_v3/e/executor.py
++++ b/experiments/continuum3_v3/e/executor.py
+@@ -6,7 +6,7 @@
+ from time import perf_counter_ns
+ 
+ 
+-DSL_VERSION = "e/1"
++DSL_VERSION = "e/2"
+ _TYPES = {int: "int", bool: "bool", str: "str"}
+ _SIGNATURES = {
+     "add": ("int", "int"), "sub": ("int", "int"), "mul": ("int", "int"),
+@@ -229,7 +229,12 @@
+     _require(scope.keys() == {"source", "project", "version", "environment"}
+              and scope["project"] == "refund-lab" and scope["source"] == key
+              and scope["environment"] == "prod" and _digest(scope["version"]), "wrong_scope", key)
+-    _require(ref.keys() == _REF_FIELDS and ref["claim_id"] == key and ref["evidence_ids"] == ["read." + key]
++    # ID выдаёт журнал. После новой проверки он не обязан совпадать с именем
++    # первой записи. Точное совпадение со снимком дважды проверяет _check_basis.
++    ids = ref.get("evidence_ids")
++    _require(ref.keys() == _REF_FIELDS and ref["claim_id"] == key
++             and type(ids) is list and len(ids) == 1 and _text(ids[0], 128)
++             and ids[0] and ids[0] == ids[0].strip()
+              and all(type(ref[k]) is int and ref[k] > 0 and ref[k].bit_length() <= 63 for k in _REVISIONS)
+              and all(_text(ref[k], 128) and ref[k] for k in ("task_id", "rule_id"))
+              and ref["task_id"] != ref["rule_id"]

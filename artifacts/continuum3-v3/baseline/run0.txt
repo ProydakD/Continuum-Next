@@ -1,0 +1,35 @@
+test_same_x_opposite_decision_and_distinguishing_calibration (experiments.continuum3_v2.test_identifiability.Identifiability.test_same_x_opposite_decision_and_distinguishing_calibration) ... ok
+test_approval_and_budget_reservation_before_call (experiments.continuum3_v2.test_protocol.ReaderReservations.test_approval_and_budget_reservation_before_call) ... ok
+test_drift_prevents_send (experiments.continuum3_v2.test_protocol.ReaderReservations.test_drift_prevents_send) ... ok
+test_excess_usage_or_missing_response_is_terminal (experiments.continuum3_v2.test_protocol.ReaderReservations.test_excess_usage_or_missing_response_is_terminal) ... ok
+test_mock_resume_charges_each_slot_once (experiments.continuum3_v2.test_protocol.ReaderReservations.test_mock_resume_charges_each_slot_once) ... ok
+test_offline_resume_must_not_regenerate_committed_results (experiments.continuum3_v2.test_protocol.ReaderReservations.test_offline_resume_must_not_regenerate_committed_results) ... ok
+test_synthetic_transport_failure_is_terminal (experiments.continuum3_v2.test_protocol.ReaderReservations.test_synthetic_transport_failure_is_terminal) ... ok
+test_wire_and_parser_without_network (experiments.continuum3_v2.test_protocol.ReaderReservations.test_wire_and_parser_without_network) ... ok
+test_composition_must_save_checks_without_lowering_quality (experiments.continuum3_v2.test_protocol.Transmission.test_composition_must_save_checks_without_lowering_quality) ... ok
+test_fixed_ceiling_and_separate_inference_budget (experiments.continuum3_v2.test_protocol.Transmission.test_fixed_ceiling_and_separate_inference_budget) ... ok
+test_forecast_precedes_calibration_and_common_prefix (experiments.continuum3_v2.test_protocol.Transmission.test_forecast_precedes_calibration_and_common_prefix) ... ok
+test_packets_only_differ_in_early_rule (experiments.continuum3_v2.test_protocol.Transmission.test_packets_only_differ_in_early_rule) ... ok
+test_paired_worlds_and_budget (experiments.continuum3_v2.test_protocol.Transmission.test_paired_worlds_and_budget) ... ok
+test_strict_journal_and_old_measurements (experiments.continuum3_v2.test_protocol.Transmission.test_strict_journal_and_old_measurements) ... ok
+test_worker_stops_mutation_and_limit_overrun (experiments.continuum3_v2.test_protocol.Transmission.test_worker_stops_mutation_and_limit_overrun) ... ok
+test_only_public_error_categories (experiments.continuum3_v2.test_reader_access.Access.test_only_public_error_categories) ... ok
+test_probe_binds_original_and_cannot_repeat (experiments.continuum3_v2.test_reader_access.Access.test_probe_binds_original_and_cannot_repeat) ... ok
+test_exact_suffix_resume_and_recompute (experiments.continuum3_v2.test_reader_continue.Continuation.test_exact_suffix_resume_and_recompute) ... ok
+test_reject_drift_and_expiry_before_transport (experiments.continuum3_v2.test_reader_continue.Continuation.test_reject_drift_and_expiry_before_transport) ... ok
+test_response_safety_and_diagnostics (experiments.continuum3_v2.test_reader_continue.Continuation.test_response_safety_and_diagnostics) ... ok
+test_returned_version_change_ends_even_with_valid_answers (experiments.continuum3_v2.test_reader_continue.Continuation.test_returned_version_change_ends_even_with_valid_answers) ... ok
+test_stop_after_uncertain_or_unapproved (experiments.continuum3_v2.test_reader_continue.Continuation.test_stop_after_uncertain_or_unapproved) ... ok
+test_terminal_failure_never_retried (experiments.continuum3_v2.test_reader_continue.Continuation.test_terminal_failure_never_retried) ... ok
+test_always_recheck_first_source_only_six_of_twelve (experiments.continuum3_v2.test_stand.StandTests.test_always_recheck_first_source_only_six_of_twelve) ... ok
+test_budget_is_not_missing_evidence (experiments.continuum3_v2.test_stand.StandTests.test_budget_is_not_missing_evidence) ... ok
+test_export_and_quantity_type (experiments.continuum3_v2.test_stand.StandTests.test_export_and_quantity_type) ... ok
+test_non_distinguishing_probe_cannot_publish (experiments.continuum3_v2.test_stand.StandTests.test_non_distinguishing_probe_cannot_publish) ... ok
+test_precommit_and_independent_calibration_forecast (experiments.continuum3_v2.test_stand.StandTests.test_precommit_and_independent_calibration_forecast) ... ok
+test_worlds_and_both_change_indices (experiments.continuum3_v2.test_stand.StandTests.test_worlds_and_both_change_indices) ... ok
+test_wrong_readers (experiments.continuum3_v2.test_stand.StandTests.test_wrong_readers) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 19.161s
+
+OK
