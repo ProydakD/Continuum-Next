@@ -72,6 +72,9 @@ def _apply(task: dict, ledger: Ledger, event: dict, conn: review_scope.Connectio
     elif action == "claimed":
         if task["lease_owner"] and task["lease_owner"] != actor and task["lease_until"] > now:
             raise ConflictError(f"task leased until epoch {task['lease_until']}")
+        # Ранее журнал разрешал сокращение через claim. При replay сохраняем старый срок.
+        if replay_store is None and task["lease_owner"] == actor and task["lease_until"] > now + body["seconds"]:
+            raise ConflictError("claim would shorten the current lease; use renew")
         task.update(status="active", lease_owner=actor, lease_until=now + body["seconds"])
     else:
         if task["lease_owner"] != actor or (task["lease_until"] or 0) <= now:

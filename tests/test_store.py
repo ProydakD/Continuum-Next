@@ -44,6 +44,21 @@ class StoreCase(unittest.TestCase):
 
 
 class LeaseCases(StoreCase):
+    def test_claim_cannot_accidentally_shorten_own_lease(self):
+        with patch("continuum_next.store.time.time", return_value=100):
+            self.a.claim_task(self.key, expected_revision=1, lease_seconds=7200)
+        anchor = self.a.audit()
+        with patch("continuum_next.store.time.time", return_value=110):
+            with self.assertRaisesRegex(ConflictError, "renew"):
+                self.a.claim_task(self.key, expected_revision=2, lease_seconds=30)
+            self.assertEqual(self.a.audit(), anchor)
+            self.assertEqual(self.a.renew_lease(self.key, 2, 30)["lease_until"], 7300)
+        with patch("continuum_next.store.time.time", return_value=140):
+            with self.assertRaises(ConflictError):
+                self.b.claim_task(self.key, expected_revision=3)
+        with patch("continuum_next.store.time.time", return_value=7300):
+            self.assertEqual(self.b.claim_task(self.key, expected_revision=3)["lease_owner"], "b")
+
     def test_expiry_takeover_and_stale_writer(self):
         with patch("continuum_next.store.time.time", return_value=100):
             self.a.claim_task(self.key, expected_revision=1, lease_seconds=90)
