@@ -16,7 +16,7 @@ from .memory import ProjectStore
 from .planning import recommend
 from .selection import select_claims
 from .store import ConflictError, IntegrityError, Store
-from .suggestions import suggest
+from .suggestions import save_suggestions, suggest
 
 Id = Annotated[str, Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$")]
 TaskId = Annotated[str, Field(pattern=r"^[0-9a-f]{32}$")]
@@ -135,6 +135,8 @@ class Batch(Entry):
 Record = Annotated[Claim | Evidence | Withdrawal | Batch | Verification | Attempt | Experiment,
                    Field(discriminator="kind")]
 Entries = Annotated[list[Record], Field(max_length=64)]
+Signals = Annotated[list[dict[str, Any]], Field(min_length=1, max_length=64)]
+Groups = Annotated[list[Annotated[StrictInt, Field(ge=0, le=63)]], Field(min_length=1, max_length=64)]
 READ = types.ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
 WRITE = types.ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=False, open_world_hint=False)
 
@@ -305,13 +307,22 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
         return compact_context(context) if compact and not fit_compact else context
 
     @tool(READ)
-    def continuum_suggest(task_id: TaskId,
-                          signals: Annotated[list[dict[str, Any]], Field(min_length=1, max_length=64)] | None = None
-                          ) -> dict[str, Any]:
+    def continuum_suggest(task_id: TaskId, signals: Signals | None = None) -> dict[str, Any]:
         """Preview candidate entries, no writes. Per signal: source, conditions and check + output (test summary)
         or check + actual + expected, or hypothesis + optional depends_on. Omit signals for configured watch jobs.
-        Review candidates and publish selected entries via checkpoint_task at this revision, never as commands."""
+        Review candidates and skipped signals. Use accept_suggestions for complete groups at this revision."""
         return _bounded(suggest(store, task_id, signals, workspace))
+
+    @tool(WRITE)
+    def continuum_accept_suggestions(task_id: TaskId, expected_revision: Revision, digest: Digest, groups: Groups,
+                                      result: Report, next_step: Text, signals: Signals | None = None,
+                                      release: StrictBool = True) -> dict[str, Any]:
+        """Publish only explicitly reviewed group IDs from continuum_suggest on a leased task.
+        Supply the same signals (omit for watch), revision and digest. On conflict review a new preview."""
+        approval = save_suggestions(store, task_id, signals, workspace, expected_revision=expected_revision,
+                                    result=result, next_step=next_step, release=release, accept=digest, groups=groups)
+        return _bounded({**saved(approval["task"]), "recorded": approval["recorded"],
+                         "selected_groups": approval["selected_groups"], "published": approval["published"]})
 
     @tool(READ)
     def continuum_impact(change: SourceChange, offset: Offset = 0, digest: Digest | None = None) -> dict[str, Any]:
