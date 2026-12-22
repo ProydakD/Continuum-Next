@@ -15,7 +15,7 @@ from .ledger import unique_fields
 from .memory import ProjectStore
 from .planning import recommend
 from .projects import bind_archive, resolve_project
-from .store import DEFAULT_DB, ConflictError, IntegrityError, Store
+from .store import DEFAULT_DB, ConflictError, IntegrityError, Store, storage_busy
 
 
 def parser() -> argparse.ArgumentParser:
@@ -517,5 +517,9 @@ def main(argv: list[str] | None = None) -> int:
                 return 2
         return 0
     except (ValueError, KeyError, OSError, sqlite3.Error, ConflictError, IntegrityError, OverflowError) as error:
+        if isinstance(error, sqlite3.Error) and storage_busy(error):
+            print("StorageBusy: база занята. Дождитесь окончания операции и перечитайте состояние "
+                  "перед повтором.", file=sys.stderr)
+            return 2
         print(f"{type(error).__name__}: {error}", file=sys.stderr)
         return 3 if isinstance(error, ConflictError) else 2

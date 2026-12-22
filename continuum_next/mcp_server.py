@@ -15,7 +15,7 @@ from .compact import compact_context
 from .ledger import canonical
 from .memory import ProjectStore
 from .planning import recommend
-from .store import ConflictError, IntegrityError, Store
+from .store import ConflictError, IntegrityError, Store, storage_busy
 from .suggestions import save_suggestions, suggest
 
 Id = Annotated[str, Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$")]
@@ -290,7 +290,10 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                     raise ToolError(f"Conflict: {exc}. Read the current handoff first.") from None
                 except (KeyError, ValueError, IntegrityError, PermissionError) as exc:
                     raise ToolError(str(exc)) from None
-                except sqlite3.Error:
+                except sqlite3.Error as exc:
+                    if storage_busy(exc):
+                        raise ToolError("StorageBusy: wait for the other transaction to finish. "
+                                        "Re-read current state before retrying.") from None
                     raise ToolError("Local database error. Check storage and run audit.") from None
                 except OSError:
                     raise ToolError("Local file unavailable. Check the operator configuration.") from None

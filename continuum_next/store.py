@@ -31,6 +31,11 @@ class IntegrityError(RuntimeError):
     """Запись/снимок не прошли проверку. Публикация запрещена."""
 
 
+def storage_busy(error: sqlite3.Error) -> bool:
+    """Расширенные коды SQLite сохраняют основной код в младшем байте."""
+    return getattr(error, "sqlite_errorcode", 0) & 255 in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED)
+
+
 def _workspace_heads(conn: sqlite3.Connection, workspace: str) -> list:
     """Отпечатки последних событий, а не только общий номер хвоста."""
     return [tuple(row) for row in conn.execute("""
