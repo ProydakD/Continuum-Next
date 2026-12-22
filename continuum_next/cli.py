@@ -306,7 +306,7 @@ def execute(args: argparse.Namespace) -> dict | None:
     else:
         store = Store(args.db, actor=args.actor, watch=args.watch, encoder_dir=args.encoder_dir, create=create,
                       **options)
-    if cmd in ("brief", "recheck-plan", "impact", "scan", "rules", "publish-rule", "retire-rule", "reindex"):
+    if cmd in ("brief", "recheck-plan", "impact", "scan", "rule-trace", "rules", "publish-rule", "retire-rule", "reindex"):
         return project_cli.execute(store, args)
     if cmd in ("suggest", "save") and suggest_cli.requested(args):
         return suggest_cli.execute(store, args)

@@ -668,6 +668,13 @@ class Store:
             self._append(conn, task, ledger, workspace, "rule_retired", {"reason": reason})
             return rules.describe(ledger.packet(task))
 
+    def rule_trace(self, key: str, workspace: str = "lab", *, version: str, conditions: str,
+                   strict: bool = False) -> dict:
+        from .lineage import trace
+
+        return trace(self, key, self._validate_workspace(workspace), version=version, conditions=conditions,
+                     strict=applicability.flag(strict) or self.strict)
+
     def project_rules(self, workspace: str = "lab", *, key: str | None = None, scope: str | None = None,
                       history: bool = False, limit: int = 20, before_seq: int | None = None,
                       digest: str | None = None,

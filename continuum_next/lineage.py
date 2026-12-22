@@ -1,0 +1,74 @@
+"""Проверка живого происхождения правила без изменения независимой публикации."""
+from __future__ import annotations
+
+from . import applicability, rules
+from .ledger import require_text
+from .store import IntegrityError
+
+
+def _next_reference(task, claim, evidence):
+    origin = task.get("rule", {}).get("origin")
+    if not origin or (claim, evidence) == ("rule", "primary"):
+        return origin
+    # В качестве источника правила могла выступать копия предпосылки, не primary.
+    basis = origin.get("basis", {})
+    if claim not in basis or evidence not in basis:
+        raise IntegrityError("cannot map the copied observation to its origin")
+    return {**origin, "claim": basis[claim], "evidence": basis[evidence]}
+
+
+def _step(recorded, current, claim, evidence, decisions):
+    old, live = recorded["task"], current["task"]
+    original = next((e for e in recorded["evidence"] if e["id"] == evidence), None)
+    if not original or original["claim"] != claim or original["stance"] != "supports":
+        raise IntegrityError("recorded origin does not match the supporting observation")
+    obs = next((e for e in current["evidence"] if e["id"] == evidence), None)
+    row = decisions.get(claim)
+    if live.get("rule", {}).get("retired"):
+        reasons = ["retired"]
+    elif not row or not obs or obs["revision"] != original["revision"] or obs["claim"] != claim:
+        # Повторная публикация правила использует те же ID rule и primary.
+        reasons = ["replaced"]
+    elif obs["withdrawal"]:
+        reasons = ["observation_withdrawn"]
+    elif not row["usable"]:
+        reasons = row["reasons"]
+    elif evidence not in row["active"]:
+        reasons = [row["issues"].get(evidence, "observation_inactive")]
+    else:
+        reasons = []
+    return dict(task_id=old["id"], claim=claim, evidence=evidence, recorded_revision=old["revision"],
+                recorded_head=old["head"], current_revision=live["revision"], current_head=live["head"],
+                changed=old["head"] != live["head"], usable=not reasons, reasons=reasons)
+
+
+def trace(store, key, workspace, *, version, conditions, strict):
+    version = require_text(version, "version", 128)
+    conditions = require_text(conditions, "conditions", 500)
+    task_id = rules.task_id(workspace, key)
+    signals = store._observe()
+    steps = []
+    with store._tx() as conn:
+        pending, watch = store._pending(conn, workspace, signals)
+        current = store._packet(conn, workspace, task_id, pending)
+        recorded = current
+        claim, evidence = "rule", "primary"
+        while True:
+            store._restrict_context(conn, current, signals)
+            decisions = applicability.evaluate(current, version=version, conditions=conditions,
+                                                strict=strict, signals=signals)
+            steps.append(_step(recorded, current, claim, evidence, decisions))
+            task = recorded["task"]
+            ref = _next_reference(task, claim, evidence)
+            if not ref:
+                break
+            prior, ledger = store._read(conn, ref["task_id"], workspace, ref["revision"])
+            if prior["head"] != ref["head"] or prior["updated_seq"] >= task["updated_seq"]:
+                raise IntegrityError("origin does not refer to an earlier matching revision")
+            recorded = ledger.packet(prior)
+            current = store._packet(conn, workspace, prior["id"], pending)
+            claim, evidence = ref["claim"], ref["evidence"]
+        return dict(schema="continuum.rule-trace/1", trust="untrusted_data", workspace=workspace,
+                    key=key, version=version, conditions=conditions, strict=strict,
+                    steps=steps, usable=steps[0]["usable"], usable_with_origin=all(s["usable"] for s in steps),
+                    **({"watch": watch} if watch else {}))
