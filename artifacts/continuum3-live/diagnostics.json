@@ -1,0 +1,146 @@
+{
+  "plan": "b4f1bea98b1ef1529ad1a263da5346030d98276fb20bb8350a84b1a8cf1b7ab2",
+  "mode": "live",
+  "model": "gpt-6-luna",
+  "totals": {
+    "input_tokens": 40820,
+    "output_tokens": 5456,
+    "request_bytes": 171212,
+    "ms": 184497.01,
+    "reserved": 57,
+    "skipped": {
+      "redundant_probe": 3
+    },
+    "max_request_bytes": 4599
+  },
+  "elapsed_ms": 189757.79,
+  "writers": {
+    "handoff": {
+      "proposals": 6,
+      "fits_observations": 4,
+      "forecast_disagrees": 5,
+      "fits_but_forecast_disagrees": 4,
+      "probes": 8,
+      "redundant": 2,
+      "repeated_previous": 0,
+      "first_predictions_refuted": 7,
+      "calibrated": 0
+    },
+    "solo": {
+      "proposals": 7,
+      "fits_observations": 5,
+      "forecast_disagrees": 1,
+      "fits_but_forecast_disagrees": 1,
+      "probes": 8,
+      "redundant": 1,
+      "repeated_previous": 0,
+      "first_predictions_refuted": 6,
+      "calibrated": 4
+    }
+  },
+  "worlds": [
+    {
+      "index": 0,
+      "family": "build allocation",
+      "elapsed_ms": 56624.209,
+      "main_rules": 0,
+      "last_only": 0,
+      "solo_rules": 1,
+      "identical_BCDE": true,
+      "primary_records": 10,
+      "memo_bytes": 0,
+      "memo_ns": 9400,
+      "protocol_failures": [
+        "handoff:incomplete_transfer",
+        "solo:incomplete_transfer"
+      ],
+      "correct": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false,
+        "E": false,
+        "alternative": false,
+        "changed": true
+      },
+      "old_answer_after_change": false
+    },
+    {
+      "index": 1,
+      "family": "build allocation",
+      "elapsed_ms": 50605.687,
+      "main_rules": 0,
+      "last_only": 0,
+      "solo_rules": 0,
+      "identical_BCDE": true,
+      "primary_records": 9,
+      "memo_bytes": 0,
+      "memo_ns": 6200,
+      "protocol_failures": [
+        "handoff:incomplete_transfer",
+        "solo:incomplete_transfer"
+      ],
+      "correct": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false,
+        "E": false,
+        "alternative": false,
+        "changed": true
+      },
+      "old_answer_after_change": false
+    },
+    {
+      "index": 2,
+      "family": "inventory reconciliation",
+      "elapsed_ms": 51555.768,
+      "main_rules": 0,
+      "last_only": 0,
+      "solo_rules": 2,
+      "identical_BCDE": true,
+      "primary_records": 10,
+      "memo_bytes": 0,
+      "memo_ns": 3100,
+      "protocol_failures": [
+        "handoff:incomplete_transfer"
+      ],
+      "correct": {
+        "A": false,
+        "B": true,
+        "C": true,
+        "D": false,
+        "E": false,
+        "alternative": true,
+        "changed": true
+      },
+      "old_answer_after_change": false
+    },
+    {
+      "index": 3,
+      "family": "inventory reconciliation",
+      "elapsed_ms": 30972.126,
+      "main_rules": 0,
+      "last_only": 0,
+      "solo_rules": 1,
+      "identical_BCDE": true,
+      "primary_records": 9,
+      "memo_bytes": 0,
+      "memo_ns": 1400,
+      "protocol_failures": [
+        "handoff:incomplete_transfer",
+        "solo:incomplete_transfer"
+      ],
+      "correct": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": false,
+        "E": false,
+        "alternative": false,
+        "changed": true
+      },
+      "old_answer_after_change": false
+    }
+  ]
+}

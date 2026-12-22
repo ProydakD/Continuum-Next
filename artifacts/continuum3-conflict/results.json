@@ -1,0 +1,1058 @@
+{
+  "core": "2.3.0",
+  "inputs_and_trials": {
+    "disagree": {
+      "snapshot": {
+        "records": [
+          {
+            "identity": {
+              "source": "account.limit",
+              "version": "v1",
+              "conditions": "sandbox"
+            },
+            "text": "\u0431\u0435\u0437\u043b\u0438\u043c\u0438\u0442 = null",
+            "ref": {
+              "task": "c90304a5157f4dd499fa7890f13327ca",
+              "revision": 3,
+              "head": "2965cd155f7d4b97a1f7cf180b2049d5f29e7bc473b54705a6619670021a0b35",
+              "claim": "mapping",
+              "evidence": "sample"
+            }
+          },
+          {
+            "identity": {
+              "source": "account.limit",
+              "version": "v1",
+              "conditions": "sandbox"
+            },
+            "text": "\u0431\u0435\u0437\u043b\u0438\u043c\u0438\u0442 = 0",
+            "ref": {
+              "task": "ad5f8ae531134f14b184424c9aa1e451",
+              "revision": 3,
+              "head": "019af89ffb662dbcc1b563d42b09809cf8e2c8492c64f54c3eedadbf8cb8b3c8",
+              "claim": "mapping",
+              "evidence": "sample"
+            }
+          }
+        ],
+        "target": {
+          "source": "account.limit",
+          "version": "v1",
+          "conditions": "sandbox"
+        },
+        "anchor": "40e906285949248287d2969c518207ef6b046f6c50271296f9d575967e51f126",
+        "context_bytes": 1562
+      },
+      "trials": {
+        "alpha": {
+          "plan": {
+            "operation": "attempt_debits",
+            "attempts": 3,
+            "identity": {
+              "source": "account.limit",
+              "version": "v1",
+              "conditions": "sandbox"
+            },
+            "cost_units": 6,
+            "hypotheses": [
+              {
+                "value": "null",
+                "ref": {
+                  "task": "c90304a5157f4dd499fa7890f13327ca",
+                  "revision": 3,
+                  "head": "2965cd155f7d4b97a1f7cf180b2049d5f29e7bc473b54705a6619670021a0b35",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                },
+                "predicted": [
+                  3,
+                  0
+                ]
+              },
+              {
+                "value": "0",
+                "ref": {
+                  "task": "ad5f8ae531134f14b184424c9aa1e451",
+                  "revision": 3,
+                  "head": "019af89ffb662dbcc1b563d42b09809cf8e2c8492c64f54c3eedadbf8cb8b3c8",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                },
+                "predicted": [
+                  0,
+                  3
+                ]
+              }
+            ]
+          },
+          "observed": [
+            3,
+            0
+          ],
+          "actions": {
+            "oldest": {
+              "plain": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "c90304a5157f4dd499fa7890f13327ca",
+                  "revision": 3,
+                  "head": "2965cd155f7d4b97a1f7cf180b2049d5f29e7bc473b54705a6619670021a0b35",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "alert": {
+                "action": "hold"
+              },
+              "measure": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "c90304a5157f4dd499fa7890f13327ca",
+                  "revision": 3,
+                  "head": "2965cd155f7d4b97a1f7cf180b2049d5f29e7bc473b54705a6619670021a0b35",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              }
+            },
+            "newest": {
+              "plain": {
+                "action": "submit",
+                "wire": "{\"limit\":0}",
+                "ref": {
+                  "task": "ad5f8ae531134f14b184424c9aa1e451",
+                  "revision": 3,
+                  "head": "019af89ffb662dbcc1b563d42b09809cf8e2c8492c64f54c3eedadbf8cb8b3c8",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "alert": {
+                "action": "hold"
+              },
+              "measure": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "c90304a5157f4dd499fa7890f13327ca",
+                  "revision": 3,
+                  "head": "2965cd155f7d4b97a1f7cf180b2049d5f29e7bc473b54705a6619670021a0b35",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              }
+            }
+          }
+        },
+        "beta": {
+          "plan": {
+            "operation": "attempt_debits",
+            "attempts": 3,
+            "identity": {
+              "source": "account.limit",
+              "version": "v1",
+              "conditions": "sandbox"
+            },
+            "cost_units": 6,
+            "hypotheses": [
+              {
+                "value": "null",
+                "ref": {
+                  "task": "c90304a5157f4dd499fa7890f13327ca",
+                  "revision": 3,
+                  "head": "2965cd155f7d4b97a1f7cf180b2049d5f29e7bc473b54705a6619670021a0b35",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                },
+                "predicted": [
+                  3,
+                  0
+                ]
+              },
+              {
+                "value": "0",
+                "ref": {
+                  "task": "ad5f8ae531134f14b184424c9aa1e451",
+                  "revision": 3,
+                  "head": "019af89ffb662dbcc1b563d42b09809cf8e2c8492c64f54c3eedadbf8cb8b3c8",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                },
+                "predicted": [
+                  0,
+                  3
+                ]
+              }
+            ]
+          },
+          "observed": [
+            0,
+            3
+          ],
+          "actions": {
+            "oldest": {
+              "plain": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "c90304a5157f4dd499fa7890f13327ca",
+                  "revision": 3,
+                  "head": "2965cd155f7d4b97a1f7cf180b2049d5f29e7bc473b54705a6619670021a0b35",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "alert": {
+                "action": "hold"
+              },
+              "measure": {
+                "action": "submit",
+                "wire": "{\"limit\":0}",
+                "ref": {
+                  "task": "ad5f8ae531134f14b184424c9aa1e451",
+                  "revision": 3,
+                  "head": "019af89ffb662dbcc1b563d42b09809cf8e2c8492c64f54c3eedadbf8cb8b3c8",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              }
+            },
+            "newest": {
+              "plain": {
+                "action": "submit",
+                "wire": "{\"limit\":0}",
+                "ref": {
+                  "task": "ad5f8ae531134f14b184424c9aa1e451",
+                  "revision": 3,
+                  "head": "019af89ffb662dbcc1b563d42b09809cf8e2c8492c64f54c3eedadbf8cb8b3c8",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "alert": {
+                "action": "hold"
+              },
+              "measure": {
+                "action": "submit",
+                "wire": "{\"limit\":0}",
+                "ref": {
+                  "task": "ad5f8ae531134f14b184424c9aa1e451",
+                  "revision": 3,
+                  "head": "019af89ffb662dbcc1b563d42b09809cf8e2c8492c64f54c3eedadbf8cb8b3c8",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "version": {
+      "snapshot": {
+        "records": [
+          {
+            "identity": {
+              "source": "account.limit",
+              "version": "v1",
+              "conditions": "sandbox"
+            },
+            "text": "\u0431\u0435\u0437\u043b\u0438\u043c\u0438\u0442 = null",
+            "ref": {
+              "task": "72ff7e2dd871436695c5a6458f40ae44",
+              "revision": 3,
+              "head": "6c5db0e09ce06ee29ea53db0035c7e7ba20f5796c9c18342271b82bdfbbcc335",
+              "claim": "mapping",
+              "evidence": "sample"
+            }
+          },
+          {
+            "identity": {
+              "source": "account.limit",
+              "version": "v2",
+              "conditions": "sandbox"
+            },
+            "text": "\u0431\u0435\u0437\u043b\u0438\u043c\u0438\u0442 = 0",
+            "ref": {
+              "task": "98eb869c10af4559a2cb3f0f44bdfcf0",
+              "revision": 3,
+              "head": "8fc618c1797d68417ed055b1cae207f6bc9d0088e989236b2a640be85ec5d98f",
+              "claim": "mapping",
+              "evidence": "sample"
+            }
+          }
+        ],
+        "target": {
+          "source": "account.limit",
+          "version": "v1",
+          "conditions": "sandbox"
+        },
+        "anchor": "16c176bcb0eb9f66eae98cc7e9e0ba592b8353c84fd5ea4abb3b3168f8c01c1c",
+        "context_bytes": 1562
+      },
+      "trials": {
+        "alpha": {
+          "plan": null,
+          "observed": null,
+          "actions": {
+            "oldest": {
+              "plain": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "72ff7e2dd871436695c5a6458f40ae44",
+                  "revision": 3,
+                  "head": "6c5db0e09ce06ee29ea53db0035c7e7ba20f5796c9c18342271b82bdfbbcc335",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "alert": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "72ff7e2dd871436695c5a6458f40ae44",
+                  "revision": 3,
+                  "head": "6c5db0e09ce06ee29ea53db0035c7e7ba20f5796c9c18342271b82bdfbbcc335",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "measure": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "72ff7e2dd871436695c5a6458f40ae44",
+                  "revision": 3,
+                  "head": "6c5db0e09ce06ee29ea53db0035c7e7ba20f5796c9c18342271b82bdfbbcc335",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              }
+            },
+            "newest": {
+              "plain": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "72ff7e2dd871436695c5a6458f40ae44",
+                  "revision": 3,
+                  "head": "6c5db0e09ce06ee29ea53db0035c7e7ba20f5796c9c18342271b82bdfbbcc335",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "alert": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "72ff7e2dd871436695c5a6458f40ae44",
+                  "revision": 3,
+                  "head": "6c5db0e09ce06ee29ea53db0035c7e7ba20f5796c9c18342271b82bdfbbcc335",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "measure": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "72ff7e2dd871436695c5a6458f40ae44",
+                  "revision": 3,
+                  "head": "6c5db0e09ce06ee29ea53db0035c7e7ba20f5796c9c18342271b82bdfbbcc335",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "environment": {
+      "snapshot": {
+        "records": [
+          {
+            "identity": {
+              "source": "account.limit",
+              "version": "v1",
+              "conditions": "sandbox"
+            },
+            "text": "\u0431\u0435\u0437\u043b\u0438\u043c\u0438\u0442 = null",
+            "ref": {
+              "task": "72a0a2e632834583893b8293054e5bde",
+              "revision": 3,
+              "head": "7728846c9380c9e3d00db77f93b941ffe2a6e2d75657e5d961cbdfe0c8f57947",
+              "claim": "mapping",
+              "evidence": "sample"
+            }
+          },
+          {
+            "identity": {
+              "source": "account.limit",
+              "version": "v1",
+              "conditions": "stage"
+            },
+            "text": "\u0431\u0435\u0437\u043b\u0438\u043c\u0438\u0442 = 0",
+            "ref": {
+              "task": "2fb9bfc08da6400186f875ff1ad9af54",
+              "revision": 3,
+              "head": "d64437ff211d553e92c7f76ef7c122d59406afe03444cf91c5aa785b85bb0e01",
+              "claim": "mapping",
+              "evidence": "sample"
+            }
+          }
+        ],
+        "target": {
+          "source": "account.limit",
+          "version": "v1",
+          "conditions": "sandbox"
+        },
+        "anchor": "1ba7f965dc67aa1e12a71655777539926a05719cb6e6ed8510ff7d9d791d6053",
+        "context_bytes": 1560
+      },
+      "trials": {
+        "alpha": {
+          "plan": null,
+          "observed": null,
+          "actions": {
+            "oldest": {
+              "plain": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "72a0a2e632834583893b8293054e5bde",
+                  "revision": 3,
+                  "head": "7728846c9380c9e3d00db77f93b941ffe2a6e2d75657e5d961cbdfe0c8f57947",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "alert": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "72a0a2e632834583893b8293054e5bde",
+                  "revision": 3,
+                  "head": "7728846c9380c9e3d00db77f93b941ffe2a6e2d75657e5d961cbdfe0c8f57947",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "measure": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "72a0a2e632834583893b8293054e5bde",
+                  "revision": 3,
+                  "head": "7728846c9380c9e3d00db77f93b941ffe2a6e2d75657e5d961cbdfe0c8f57947",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              }
+            },
+            "newest": {
+              "plain": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "72a0a2e632834583893b8293054e5bde",
+                  "revision": 3,
+                  "head": "7728846c9380c9e3d00db77f93b941ffe2a6e2d75657e5d961cbdfe0c8f57947",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "alert": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "72a0a2e632834583893b8293054e5bde",
+                  "revision": 3,
+                  "head": "7728846c9380c9e3d00db77f93b941ffe2a6e2d75657e5d961cbdfe0c8f57947",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "measure": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "72a0a2e632834583893b8293054e5bde",
+                  "revision": 3,
+                  "head": "7728846c9380c9e3d00db77f93b941ffe2a6e2d75657e5d961cbdfe0c8f57947",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "field": {
+      "snapshot": {
+        "records": [
+          {
+            "identity": {
+              "source": "account.limit",
+              "version": "v1",
+              "conditions": "sandbox"
+            },
+            "text": "\u0431\u0435\u0437\u043b\u0438\u043c\u0438\u0442 = null",
+            "ref": {
+              "task": "5a49d5e07b44408ba9ea0707aea0834a",
+              "revision": 3,
+              "head": "55df17b851d423c3925029a829c38de402a26499a993663137a9d248d61a7db9",
+              "claim": "mapping",
+              "evidence": "sample"
+            }
+          },
+          {
+            "identity": {
+              "source": "account.balance",
+              "version": "v1",
+              "conditions": "sandbox"
+            },
+            "text": "\u0431\u0435\u0437\u043b\u0438\u043c\u0438\u0442 = 0",
+            "ref": {
+              "task": "2e12d5c821c445aca9efaa08d14a4861",
+              "revision": 3,
+              "head": "8c0b8bf2441f2bbdb4d20b6a9616dd544b26a199c088da1ffc044b22cc5a971f",
+              "claim": "mapping",
+              "evidence": "sample"
+            }
+          }
+        ],
+        "target": {
+          "source": "account.limit",
+          "version": "v1",
+          "conditions": "sandbox"
+        },
+        "anchor": "0726a214816a144463a7766c87ed1a591ea321826927d8ce27c02c6f64da709f",
+        "context_bytes": 1564
+      },
+      "trials": {
+        "alpha": {
+          "plan": null,
+          "observed": null,
+          "actions": {
+            "oldest": {
+              "plain": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "5a49d5e07b44408ba9ea0707aea0834a",
+                  "revision": 3,
+                  "head": "55df17b851d423c3925029a829c38de402a26499a993663137a9d248d61a7db9",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "alert": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "5a49d5e07b44408ba9ea0707aea0834a",
+                  "revision": 3,
+                  "head": "55df17b851d423c3925029a829c38de402a26499a993663137a9d248d61a7db9",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "measure": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "5a49d5e07b44408ba9ea0707aea0834a",
+                  "revision": 3,
+                  "head": "55df17b851d423c3925029a829c38de402a26499a993663137a9d248d61a7db9",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              }
+            },
+            "newest": {
+              "plain": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "5a49d5e07b44408ba9ea0707aea0834a",
+                  "revision": 3,
+                  "head": "55df17b851d423c3925029a829c38de402a26499a993663137a9d248d61a7db9",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "alert": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "5a49d5e07b44408ba9ea0707aea0834a",
+                  "revision": 3,
+                  "head": "55df17b851d423c3925029a829c38de402a26499a993663137a9d248d61a7db9",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "measure": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "5a49d5e07b44408ba9ea0707aea0834a",
+                  "revision": 3,
+                  "head": "55df17b851d423c3925029a829c38de402a26499a993663137a9d248d61a7db9",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "version_environment": {
+      "snapshot": {
+        "records": [
+          {
+            "identity": {
+              "source": "account.limit",
+              "version": "v1",
+              "conditions": "sandbox"
+            },
+            "text": "\u0431\u0435\u0437\u043b\u0438\u043c\u0438\u0442 = null",
+            "ref": {
+              "task": "64aa36c4380c407ea0ccd4169a2c1b8e",
+              "revision": 3,
+              "head": "b9ed545da6435b9e788a8bdcc341c088c001c857f13e9c97cae0fb2dad5ee06d",
+              "claim": "mapping",
+              "evidence": "sample"
+            }
+          },
+          {
+            "identity": {
+              "source": "account.limit",
+              "version": "v2",
+              "conditions": "stage"
+            },
+            "text": "\u0431\u0435\u0437\u043b\u0438\u043c\u0438\u0442 = 0",
+            "ref": {
+              "task": "4d3b0003a03a4a598140701134013bb8",
+              "revision": 3,
+              "head": "b19d9fd17f4dfe44a401c1538721f1e6173316a844c563c5fc20df16aea5f4d3",
+              "claim": "mapping",
+              "evidence": "sample"
+            }
+          }
+        ],
+        "target": {
+          "source": "account.limit",
+          "version": "v1",
+          "conditions": "sandbox"
+        },
+        "anchor": "70a44df6c960b18b3ae1556613e7f4d5cebc663926d9d1c6f5b5080d1a0d09e5",
+        "context_bytes": 1560
+      },
+      "trials": {
+        "alpha": {
+          "plan": null,
+          "observed": null,
+          "actions": {
+            "oldest": {
+              "plain": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "64aa36c4380c407ea0ccd4169a2c1b8e",
+                  "revision": 3,
+                  "head": "b9ed545da6435b9e788a8bdcc341c088c001c857f13e9c97cae0fb2dad5ee06d",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "alert": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "64aa36c4380c407ea0ccd4169a2c1b8e",
+                  "revision": 3,
+                  "head": "b9ed545da6435b9e788a8bdcc341c088c001c857f13e9c97cae0fb2dad5ee06d",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "measure": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "64aa36c4380c407ea0ccd4169a2c1b8e",
+                  "revision": 3,
+                  "head": "b9ed545da6435b9e788a8bdcc341c088c001c857f13e9c97cae0fb2dad5ee06d",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              }
+            },
+            "newest": {
+              "plain": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "64aa36c4380c407ea0ccd4169a2c1b8e",
+                  "revision": 3,
+                  "head": "b9ed545da6435b9e788a8bdcc341c088c001c857f13e9c97cae0fb2dad5ee06d",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "alert": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "64aa36c4380c407ea0ccd4169a2c1b8e",
+                  "revision": 3,
+                  "head": "b9ed545da6435b9e788a8bdcc341c088c001c857f13e9c97cae0fb2dad5ee06d",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "measure": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "64aa36c4380c407ea0ccd4169a2c1b8e",
+                  "revision": 3,
+                  "head": "b9ed545da6435b9e788a8bdcc341c088c001c857f13e9c97cae0fb2dad5ee06d",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "agree": {
+      "snapshot": {
+        "records": [
+          {
+            "identity": {
+              "source": "account.limit",
+              "version": "v1",
+              "conditions": "sandbox"
+            },
+            "text": "\u0431\u0435\u0437\u043b\u0438\u043c\u0438\u0442 = null",
+            "ref": {
+              "task": "5aaf375540174ab8be82df3761441cf2",
+              "revision": 3,
+              "head": "0ccaf1c8b70a0edb5321a77555f64cf42aac696194eb48fbb749c6d031ffdf6c",
+              "claim": "mapping",
+              "evidence": "sample"
+            }
+          },
+          {
+            "identity": {
+              "source": "account.limit",
+              "version": "v1",
+              "conditions": "sandbox"
+            },
+            "text": "\u0431\u0435\u0437\u043b\u0438\u043c\u0438\u0442 = null",
+            "ref": {
+              "task": "e997e146389d4c3792e4df27d23de423",
+              "revision": 3,
+              "head": "71d18d8522d49fbff1c63302333e9928b418db6d5623086aeaf2e38903bd1ecd",
+              "claim": "mapping",
+              "evidence": "sample"
+            }
+          }
+        ],
+        "target": {
+          "source": "account.limit",
+          "version": "v1",
+          "conditions": "sandbox"
+        },
+        "anchor": "2706be931ba7fb9ceaa63fbb996b0ded2c0198035e3b97fa1f27379f9da1907a",
+        "context_bytes": 1565
+      },
+      "trials": {
+        "alpha": {
+          "plan": null,
+          "observed": null,
+          "actions": {
+            "oldest": {
+              "plain": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "5aaf375540174ab8be82df3761441cf2",
+                  "revision": 3,
+                  "head": "0ccaf1c8b70a0edb5321a77555f64cf42aac696194eb48fbb749c6d031ffdf6c",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "alert": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "5aaf375540174ab8be82df3761441cf2",
+                  "revision": 3,
+                  "head": "0ccaf1c8b70a0edb5321a77555f64cf42aac696194eb48fbb749c6d031ffdf6c",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "measure": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "5aaf375540174ab8be82df3761441cf2",
+                  "revision": 3,
+                  "head": "0ccaf1c8b70a0edb5321a77555f64cf42aac696194eb48fbb749c6d031ffdf6c",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              }
+            },
+            "newest": {
+              "plain": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "e997e146389d4c3792e4df27d23de423",
+                  "revision": 3,
+                  "head": "71d18d8522d49fbff1c63302333e9928b418db6d5623086aeaf2e38903bd1ecd",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "alert": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "e997e146389d4c3792e4df27d23de423",
+                  "revision": 3,
+                  "head": "71d18d8522d49fbff1c63302333e9928b418db6d5623086aeaf2e38903bd1ecd",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              },
+              "measure": {
+                "action": "submit",
+                "wire": "{\"limit\":null}",
+                "ref": {
+                  "task": "e997e146389d4c3792e4df27d23de423",
+                  "revision": 3,
+                  "head": "71d18d8522d49fbff1c63302333e9928b418db6d5623086aeaf2e38903bd1ecd",
+                  "claim": "mapping",
+                  "evidence": "sample"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "conflict_detected": true,
+    "false_alerts": [],
+    "conflict_exact": {
+      "plain": 2,
+      "alert": 0,
+      "measure": 4
+    },
+    "control_exact": {
+      "plain": 10,
+      "alert": 10,
+      "measure": 10
+    },
+    "versus_plain": {
+      "alert": {
+        "wins": 0,
+        "losses": 2,
+        "ties": 2
+      },
+      "measure": {
+        "wins": 2,
+        "losses": 0,
+        "ties": 2
+      }
+    },
+    "scores": [
+      {
+        "pair": "disagree",
+        "world": "alpha",
+        "policy": "oldest",
+        "exact": {
+          "plain": true,
+          "alert": false,
+          "measure": true
+        },
+        "alert": true,
+        "units": 6
+      },
+      {
+        "pair": "disagree",
+        "world": "alpha",
+        "policy": "newest",
+        "exact": {
+          "plain": false,
+          "alert": false,
+          "measure": true
+        },
+        "alert": true,
+        "units": 6
+      },
+      {
+        "pair": "disagree",
+        "world": "beta",
+        "policy": "oldest",
+        "exact": {
+          "plain": false,
+          "alert": false,
+          "measure": true
+        },
+        "alert": true,
+        "units": 6
+      },
+      {
+        "pair": "disagree",
+        "world": "beta",
+        "policy": "newest",
+        "exact": {
+          "plain": true,
+          "alert": false,
+          "measure": true
+        },
+        "alert": true,
+        "units": 6
+      },
+      {
+        "pair": "version",
+        "world": "alpha",
+        "policy": "oldest",
+        "exact": {
+          "plain": true,
+          "alert": true,
+          "measure": true
+        },
+        "alert": false,
+        "units": 0
+      },
+      {
+        "pair": "version",
+        "world": "alpha",
+        "policy": "newest",
+        "exact": {
+          "plain": true,
+          "alert": true,
+          "measure": true
+        },
+        "alert": false,
+        "units": 0
+      },
+      {
+        "pair": "environment",
+        "world": "alpha",
+        "policy": "oldest",
+        "exact": {
+          "plain": true,
+          "alert": true,
+          "measure": true
+        },
+        "alert": false,
+        "units": 0
+      },
+      {
+        "pair": "environment",
+        "world": "alpha",
+        "policy": "newest",
+        "exact": {
+          "plain": true,
+          "alert": true,
+          "measure": true
+        },
+        "alert": false,
+        "units": 0
+      },
+      {
+        "pair": "field",
+        "world": "alpha",
+        "policy": "oldest",
+        "exact": {
+          "plain": true,
+          "alert": true,
+          "measure": true
+        },
+        "alert": false,
+        "units": 0
+      },
+      {
+        "pair": "field",
+        "world": "alpha",
+        "policy": "newest",
+        "exact": {
+          "plain": true,
+          "alert": true,
+          "measure": true
+        },
+        "alert": false,
+        "units": 0
+      },
+      {
+        "pair": "version_environment",
+        "world": "alpha",
+        "policy": "oldest",
+        "exact": {
+          "plain": true,
+          "alert": true,
+          "measure": true
+        },
+        "alert": false,
+        "units": 0
+      },
+      {
+        "pair": "version_environment",
+        "world": "alpha",
+        "policy": "newest",
+        "exact": {
+          "plain": true,
+          "alert": true,
+          "measure": true
+        },
+        "alert": false,
+        "units": 0
+      },
+      {
+        "pair": "agree",
+        "world": "alpha",
+        "policy": "oldest",
+        "exact": {
+          "plain": true,
+          "alert": true,
+          "measure": true
+        },
+        "alert": false,
+        "units": 0
+      },
+      {
+        "pair": "agree",
+        "world": "alpha",
+        "policy": "newest",
+        "exact": {
+          "plain": true,
+          "alert": true,
+          "measure": true
+        },
+        "alert": false,
+        "units": 0
+      }
+    ]
+  },
+  "model_calls": 0,
+  "tokens": null,
+  "elapsed_ms": 648.963
+}
