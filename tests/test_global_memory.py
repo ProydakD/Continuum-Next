@@ -424,6 +424,22 @@ class GlobalMemory(unittest.TestCase):
         bind(self.home, self.project.identity, wings=["orders"])
         return Archive(resolve_project(self.path, self.home)), db, before
 
+    def test_archive_preview_locates_literal_tail_with_original_unicode_offsets(self):
+        text = "ßы " * 1200 + "Lichtstraße"
+        archive, db, before = self.long_archive([text])
+        for mode in ("lexical", "concepts"):
+            page = archive.search("orders", "LICHTSTRASSE", mode=mode)
+            item, = page["matches"]
+            self.assertIn("Lichtstraße", item["preview"][:360])
+            self.assertGreater(item["preview_offset"], 0)
+            self.assertEqual(item["preview"], text[item["preview_offset"]:][:600])
+            reread = archive.show("orders", task_id=item["task_id"], offset=item["preview_offset"], limit=600)
+            self.assertEqual(reread["text"], item["preview"])
+        reply = ProjectStore(archive.project).recall("LICHTSTRASSE")
+        self.assertIn("Lichtstraße", reply["history"][0]["preview"])
+        self.assertEqual(reply["history"][0]["action"], "recheck")
+        self.assertEqual(sha256(db.read_bytes()).hexdigest(), before)
+
     def test_long_archive_notes_do_not_consume_the_candidate_budget(self):
         texts = ["part " + str(i) + " " + "bar " * 5430 + "quartz" for i in range(5)]
         archive, db, before = self.long_archive(texts)

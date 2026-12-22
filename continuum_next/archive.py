@@ -96,6 +96,23 @@ def _note(store: Store, wing: str, task_id: str) -> tuple[dict, str]:
     return origin, text
 
 
+def _literal_offset(text: str, query: str) -> int:
+    """Смещение для show в символах исходника, не байтах или строке после casefold."""
+    folded = text.casefold()
+    position = folded.find(query.casefold())
+    if position < 0:
+        return 0
+    if len(folded) != len(text):
+        end = 0
+        for i, char in enumerate(text):
+            end += len(char.casefold())
+            if end > position:
+                position = i
+                break
+    # В recall остаются первые 360 символов; запрос занимает не более 250.
+    return max(0, position - 100)
+
+
 class Archive:
     """Каталог и контрольные суммы поступают из приватного профиля оператора, не из репозитория."""
 
@@ -250,7 +267,8 @@ class Archive:
         for task_id, position in list(offsets.items())[:limit]:
             origin, text = _note(store, wing, task_id)
             key = origin["id"]
-            start = min(position, max(len(text) - 600, 0))
+            start = (min(position, max(len(text) - 600, 0)) if selected == "multilingual"
+                     else _literal_offset(text, query))
             preview = text[start:start + 600]
             matches.append({"task_id": task_id, "drawer_id": key, "room": origin.get("room"),
                             "date": origin.get("date"), "redacted": key in side.get("redacted", []),
