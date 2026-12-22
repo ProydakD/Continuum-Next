@@ -23,11 +23,11 @@
 ## Проверка
 
 - `python -B -X utf8 -m unittest discover -s tests -p $OUT\compare71.py -v` → код 5 · 0 тестов.
-- `python -B -X utf8 C:/Users/User/Documents/ChatGPT/Continuum-Next-100-365d2af/compare71.py` → код 0.
-- `python -B -X utf8 C:/Users/User/Documents/ChatGPT/Continuum-Next-100-365d2af/compare71.py --mask` → код 0.
+- `python -B -X utf8 $OUT/compare71.py` → код 0.
+- `python -B -X utf8 $OUT/compare71.py --mask` → код 0.
 - `python -B -X utf8 -m unittest discover -s tests -p test_search.py -k bulk_review -v` → код 1 · 1 тестов.
 - `python -B -X utf8 -m unittest discover -s tests -p test_search.py -v` → код 0 · 16 тестов.
-- `python -B -X utf8 C:/Users/User/Documents/ChatGPT/Continuum-Next-100-365d2af/compare71.py` → код 0.
+- `python -B -X utf8 $OUT/compare71.py` → код 0.
 - `python -B -X utf8 -m unittest discover -s tests -p test_comparison.py -k natural_questions -v` → код 0 · 1 тестов.
 
 **Исправлено:** На двух прежних панелях для всех 36 вопросов совпали списки ID и состояния; обычные личные сверки остались доступны.

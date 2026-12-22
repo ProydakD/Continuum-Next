@@ -26,7 +26,7 @@
 - `python -B -X utf8 -m unittest discover -s tests -p test_search_embeddings.py -k staged_index -v` → код 0 · 2 тестов.
 - `python -B -X utf8 -m unittest discover -s tests -p test_search_embeddings.py -v` → код 0 · 12 тестов.
 - `python -B -X utf8 -m unittest discover -s tests -p test_staged_index.py -v` → код 0 · 6 тестов.
-- `python -B -X utf8 C:/Users/User/Documents/ChatGPT/Continuum-Next-100-365d2af/review-staged-086/reproduce_model_rollover.py C:/Users/User/Documents/ChatGPT/Continuum-Next` → код 0.
+- `python -B -X utf8 $OUT/review-staged-086/reproduce_model_rollover.py $REPO` → код 0.
 
 **Исправлено:** На 65 задачах новый кэш сохранился; старый процесс получил конфликт, поиск вернул по 5 результатов с кэшем и без.
 
