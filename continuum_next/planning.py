@@ -251,8 +251,8 @@ def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int |
     review = [c["id"] for c in claims if c.get("applicability", c["state"]) in UNUSABLE or c.get("watch_blocked")]
     if review:
         warnings.append({"reason": "review_sources", "hypotheses": review})
-    excluded = {h for h, state in states.items() if state == "withdrawn"}
-    excluded.update(h for a in attempts for h in a["excludes"])
+    withdrawn = {h for h, state in states.items() if state == "withdrawn"}
+    excluded = withdrawn | {h for a in attempts for h in a["excludes"]}
     remaining = relevant - excluded
     if relevant and not remaining:
         warnings.append({"reason": "no_remaining_hypotheses"})
@@ -295,7 +295,7 @@ def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int |
                             max_cost=max_cost, max_risk=max_risk, strict=strict, objective=objective)
         comparison["history_effect"] = {
             "without_attempts": without["recommended"], "choice_changed": choice != without["recommended"],
-            "excluded_by_attempts": sorted(excluded.difference(without["excluded_hypotheses"])),
+            "excluded_by_attempts": sorted(excluded - withdrawn),
             "skipped_as_repeat": [s["id"] for s in skipped if "already_attempted" in s["reasons"]],
         }
     return {"trust": "untrusted_data", "task_id": task["id"], "revision": task["revision"], "head": task["head"],

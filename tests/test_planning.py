@@ -162,6 +162,23 @@ class PlanningHistory(unittest.TestCase):
         self.store.checkpoint_task(self.key, "Следующий опыт", "Отчёт", expected_revision=revision,
                                    entries=entries, release=False)
 
+    def test_history_effect_distinguishes_withdrawn_unplanned_hypotheses(self):
+        def field_attempt(key, status):
+            return dict(kind="attempt", id="try-" + key, version="v1", conditions="export-16", seconds=5,
+                        cost=0, text="probe " + key, hypotheses=[key], status=status, result="checked",
+                        source="manual:" + key, retry_when="changed")
+
+        self.save(3, [dict(kind="claim", id="standalone", text="extra"),
+                      dict(kind="claim", id="independent", text="independent"),
+                      field_attempt("standalone", "inconclusive"), field_attempt("independent", "refuted")])
+        before = choose(self.store.handoff(self.key), compare_history=True)
+        self.assertEqual(before["history_effect"]["excluded_by_attempts"], ["independent"])
+        self.save(4, [dict(kind="withdraw", target="standalone", reason="revised")])
+        decision = choose(self.store.handoff(self.key), compare_history=True)
+        self.assertIn("standalone", decision["excluded_hypotheses"])
+        self.assertEqual(decision["attempts"][0]["excludes"], [])
+        self.assertEqual(decision["history_effect"]["excluded_by_attempts"], ["independent"])
+
     def test_history_effect_tracks_drift_without_mutation(self):
         seen, = example("plan-observation")
         proof = dict(kind="evidence", id="reading", claim="input", source=seen["source"],
