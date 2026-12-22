@@ -1,6 +1,9 @@
 """Проверка двух этапов на настоящих WAL-соединениях."""
+import json
 from pathlib import Path
 import sqlite3
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -76,6 +79,16 @@ class StagedIndex(unittest.TestCase):
         with self.assertRaisesRegex(sqlite3.IntegrityError, "stopped"):
             self.store.rebuild_index(staged=True)
         self.assertEqual(self.contents(), before)
+
+    def test_cli_explicit_and_default_have_same_receipt(self):
+        def call(*flags):
+            command = [sys.executable, "-B", "-X", "utf8", "-m", "continuum_next", "--json",
+                       "--db", str(self.store.path), "reindex", *flags]
+            result = subprocess.run(command, capture_output=True, encoding="utf-8", timeout=20)
+            self.assertEqual((result.returncode, result.stderr), (0, ""))
+            return json.loads(result.stdout)
+
+        self.assertEqual(call("--staged"), call())
 
     def test_empty_new_and_lazy_store_are_not_lost(self):
         store = Store(self.store.path.with_name("first.db"), lazy=True)

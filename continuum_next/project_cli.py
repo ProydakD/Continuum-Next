@@ -19,7 +19,8 @@ def add_parsers(sub) -> None:
     scan = sub.add_parser("scan", help="сверить разрешённые источники из --watch")
     for item in (p, scan):
         item.add_argument("--confirm", metavar="DIGEST", help="применить в точности просмотренный пересмотр")
-    sub.add_parser("reindex", help="восстановить поисковый индекс пространства из проверенного журнала")
+    index = sub.add_parser("reindex", help="восстановить поисковый индекс пространства из проверенного журнала")
+    index.add_argument("--staged", action="store_true", help="подготовить индекс в TEMP до блокировки записи")
 
     trace = sub.add_parser("rule-trace", help="сравнить закреплённое основание правила с текущими записями")
     trace.add_argument("key")
@@ -83,7 +84,7 @@ def execute(store, args) -> dict:
     if args.cmd == "recheck-plan":
         return store.recheck_plan(ws, conditions=args.conditions, version=args.version, max_checks=args.max_checks)
     if args.cmd == "reindex":
-        return store.rebuild_index(ws)
+        return store.rebuild_index(ws, staged=args.staged)
     if args.cmd == "rule-trace":
         return store.rule_trace(args.key, ws, version=args.version, conditions=args.conditions)
     if args.cmd == "rules":

@@ -1,4 +1,5 @@
 """Воспроизводим конкуренцию за один SQLite-файл без обращения к рабочему профилю."""
+import argparse
 import json
 from pathlib import Path
 import subprocess
@@ -10,7 +11,7 @@ from unittest.mock import patch
 from continuum_next import Store
 
 
-def measure():
+def measure(staged=False):
     with tempfile.TemporaryDirectory() as work:
         db = Path(work) / "database.sqlite3"
         source = Store(db, actor="indexer")
@@ -37,7 +38,7 @@ def measure():
             return original(*args)
 
         with patch.object(source, "_packet", side_effect=pause):
-            source.rebuild_index()
+            source.rebuild_index(staged=staged)
         results["after"] = writer()
         results["events_after"] = source.audit("other")["events"]
         results["same_anchor"] = source.audit() == before
@@ -45,4 +46,6 @@ def measure():
 
 
 if __name__ == "__main__":
-    print(json.dumps(measure(), ensure_ascii=False))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--staged", action="store_true")
+    print(json.dumps(measure(parser.parse_args().staged), ensure_ascii=False))
