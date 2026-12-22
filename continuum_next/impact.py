@@ -138,16 +138,19 @@ def preview_task(task: dict, ledger: Ledger, checks: dict[str, dict]) -> dict:
 def scoped_tasks(conn, workspace):
     # Общий индекс хранит термы, но статус снимка мог быть рассчитан в другой копии.
     return {r[0] for r in conn.execute(
-        """SELECT DISTINCT task_id FROM events WHERE workspace=? AND action='source_reviewed'
-           AND instr(payload, '"review_scope":')>0""", (workspace,))}
+        """SELECT DISTINCT task_id FROM events WHERE workspace=? AND (
+           (action='source_reviewed' AND instr(payload, '"review_scope":')>0)
+           OR instr(payload, '"scoped_prior":')>0)""", (workspace,))}
 
 
-def _reviews(store, conn: sqlite3.Connection, workspace: str):
+def _reviews(store, conn: sqlite3.Connection, workspace: str, *, all_scopes: bool = False):
     rows = conn.execute("SELECT * FROM events WHERE workspace=? AND action='source_reviewed' "
                         "AND request_key IS NOT NULL ORDER BY seq DESC", (workspace,))
     for row in rows:
         body = store._decode(row)["payload"]
-        if review_scope.applies(conn, body.get("review_scope")):
+        scope = body.get("review_scope", {"kind": "project"})
+        if all_scopes or (scope == (conn.binding or {}).get("target", {"kind": "project"})
+                          if conn.planning else review_scope.applies(conn, scope)):
             yield body
 
 
@@ -256,7 +259,7 @@ def _retired(report: dict) -> list[dict]:
     return [{"index": i, "field": name, "values": sorted(values)} for (i, name), values in sorted(old.items())]
 
 
-def inherited(store, conn: sqlite3.Connection, workspace: str, entries: list) -> dict:
+def inherited(store, conn: sqlite3.Connection, workspace: str, entries: list, *, history=None) -> dict:
     """Новая копия известной старой версии не становится свежей от переноса в другую задачу."""
     observations = []
     for entry in entries:
@@ -269,12 +272,13 @@ def inherited(store, conn: sqlite3.Connection, workspace: str, entries: list) ->
         return {}
     result = {}
     restored = set()
-    for body in _reviews(store, conn, workspace):
+    for body in (_reviews(store, conn, workspace) if history is None else history):
+        scope_key = canonical(body.get("review_scope", {"kind": "project"}))
         for retired in body["retired"]:
             item = body["changes"][retired["index"]]
             for obs in observations:
                 field = retired["field"]
-                if (obs["id"], field) in restored or obs.get(field) not in retired["values"]:
+                if (scope_key, obs["id"], field) in restored or obs.get(field) not in retired["values"]:
                     continue
                 if field in differences(obs, item):
                     result.setdefault(obs["id"], {**item, "review_id": body["review_id"]})
@@ -283,15 +287,39 @@ def inherited(store, conn: sqlite3.Connection, workspace: str, entries: list) ->
             item = body["changes"][index]
             for obs in observations:
                 if obs["source"] == item["source"] and obs.get("conditions", item["conditions"]) == item["conditions"]:
-                    restored.update((obs["id"], k) for k in IDENTITY if k in item and obs.get(k) == item[k])
-        observations = [obs for obs in observations if obs["id"] not in result and any(
-            k in obs and (obs["id"], k) not in restored for k in IDENTITY)]
+                    restored.update((scope_key, obs["id"], k) for k in IDENTITY if k in item and obs.get(k) == item[k])
+        observations = [obs for obs in observations if obs["id"] not in result]
         if not observations:
             break
     return result
 
 
-def publication_checks(store, conn: sqlite3.Connection, workspace: str, ledger: Ledger, entries: list) -> dict:
+def publication_history(store, conn, workspace: str, ledger: Ledger, entries: list) -> dict:
+    """Снимок долгов в каждой области: поздняя публикация из чистой копии не обходит отзыв."""
+    if not any(isinstance(row, dict) and row.get("kind") == "evidence" for row in entries):
+        publication_checks(store, conn, workspace, ledger, entries)
+        return {}
+    histories = defaultdict(list)
+    for event in _reviews(store, conn, workspace, all_scopes=True):
+        target = event.get("review_scope", {"kind": "project"})
+        histories[canonical(target)].append(event)
+    result, scoped = {}, []
+    for history in histories.values():
+        scope = history[0].get("review_scope", {"kind": "project"})
+        prior = publication_checks(store, conn, workspace, ledger, entries, history=history,
+                                   validate=review_scope.applies(conn, scope))
+        if prior:
+            if scope["kind"] == "project":
+                result["prior"] = prior
+            else:
+                scoped.append({"scope": scope, "prior": prior})
+    if scoped:
+        result["scoped_prior"] = scoped
+    return result
+
+
+def publication_checks(store, conn: sqlite3.Connection, workspace: str, ledger: Ledger, entries: list,
+                       *, history=None, validate: bool = True) -> dict:
     """Сверка старой копии не отменяет подтверждённое изменение в пространстве."""
     from .store import ConflictError
 
@@ -306,12 +334,12 @@ def publication_checks(store, conn: sqlite3.Connection, workspace: str, ledger: 
               and isinstance(entry.get("target"), str)):
             checked.setdefault(entry["target"], []).append(entry)
     if not checked:
-        return inherited(store, conn, workspace, observations)
+        return inherited(store, conn, workspace, observations, history=history)
     observations.extend(ledger.evidence[key] for key in checked if key in ledger.evidence)
-    prior = inherited(store, conn, workspace, observations)
+    prior = inherited(store, conn, workspace, observations, history=history)
     for obs in observations:
         key = obs.get("id")
-        if not isinstance(key, str) or key not in prior:
+        if not validate or not isinstance(key, str) or key not in prior:
             continue
         for check in checked.get(key, []):
             if all(str(check.get(k, "")).strip() == str(obs.get(k, "")).strip() for k in IDENTITY):

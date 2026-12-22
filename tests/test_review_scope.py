@@ -5,6 +5,9 @@ from pathlib import Path
 import tempfile
 import unittest
 
+from concurrent.futures import ThreadPoolExecutor
+
+from continuum_next import ConflictError
 from continuum_next.memory import ProjectStore
 from continuum_next.projects import resolve_project
 from test_global_memory import git, bind
@@ -61,6 +64,79 @@ class WorktreeReview(unittest.TestCase):
         store = self.open(root)
         return (self.action(store, self.note), self.action(store, self.task),
                 store.project_rules(self.ws)["rules"][0]["current"], self.action(store, self.control))
+
+    def test_global_confirmation_is_independent_and_idempotent(self):
+        exp = self.open(self.exp)
+        local = exp.scan(self.ws)
+        shared = self.open(self.exp, review_scope="project")
+        with self.assertRaises(ConflictError):
+            shared.scan(self.ws, confirm=local["digest"])
+        exp.scan(self.ws, confirm=local["digest"])
+        self.assertEqual(exp.scan(self.ws, confirm=local["digest"])["status"], "repeated")
+        plan = shared.scan(self.ws)
+        self.assertEqual(plan["affected_tasks"], 3)
+        with ThreadPoolExecutor(2) as pool:
+            states = list(pool.map(lambda _: shared.scan(self.ws, confirm=plan["digest"])["status"], range(2)))
+        self.assertCountEqual(states, ["applied", "repeated"])
+        self.assertEqual(self.state(self.main), ("recheck", "recheck", False, "use"))
+        self.assertEqual(self.open(self.main).handoff(self.note, self.ws, revision=3)["claims"][0]["state"],
+                         "supported")
+        self.assertEqual(self.open(self.main).audit(self.ws)["events"], 16)
+        # Возврат старой версии в main не отменяет отзыв всего проекта.
+        main = self.open(self.main)
+        self.assertFalse(main.scan(self.ws).get("restorations"))
+        with self.assertRaises(ConflictError):
+            main.remember("after global", "old", source="api", conditions="local",
+                          observation="old", sha256_hex=sha256(self.original).hexdigest())
+
+    def test_late_publication_and_rebuild(self):
+        store = self.open(self.exp)
+        store.scan(self.ws, confirm=store.scan(self.ws)["digest"])
+        main = self.open(self.main)
+        late = main.remember("late", "integer", source="api", conditions="local", observation="schema",
+                             sha256_hex=sha256(self.original).hexdigest())["task_id"]
+        self.assertEqual(store.handoff(late, self.ws, revision=3)["claims"][0]["state"], "stale")
+        (self.exp / "schema.json").write_bytes(self.original)
+        restoration = store.scan(self.ws)
+        self.assertEqual(len(restoration["restorations"]), 1)
+        store.scan(self.ws, confirm=restoration["digest"])
+        for reader in (main, store):
+            reader.rebuild_index(self.ws)
+            for view, expected in ((main, "use"), (store, "recheck")):
+                args = dict(workspace=self.ws, task_id=late, for_use=True)
+                self.assertEqual(view.context(**args), view.context(**args, full_scan=True))
+                self.assertEqual(self.action(view, late), expected)
+        fresh = store.remember("new", "integer", source="api", conditions="local",
+                               observation="remeasured", sha256_hex=sha256(self.original).hexdigest())
+        self.assertEqual(self.action(store, fresh["task_id"]), "use")
+
+    def test_boundaries(self):
+        change = dict(source="api", conditions="local", reason="observed",
+                      sha256=sha256(self.changed).hexdigest(), workspace=self.ws)
+        exp = self.open(self.exp)
+        local = exp.impact(**change)
+        with self.assertRaises(ConflictError):
+            self.open(self.main).impact(**change, confirm=local["digest"])
+        branch = self.open(self.exp, review_scope="branch:experiment")
+        report = branch.impact(**change)
+        git(self.exp, "switch", "--detach")
+        with self.assertRaisesRegex(ValueError, "branch"):
+            branch.impact(**change, confirm=report["digest"])
+        git(self.exp, "switch", "experiment")
+        branch.impact(**change, confirm=report["digest"])
+        self.assertEqual(exp.handoff(self.note, self.ws, revision=4)["claims"][0]["state"], "stale")
+        git(self.exp, "switch", "--detach")
+        git(self.exp, "branch", "-D", "experiment")
+        git(self.exp, "switch", "-c", "experiment")
+        self.assertEqual(exp.handoff(self.note, self.ws, revision=4)["claims"][0]["state"], "supported")
+        with self.assertRaises(ConflictError):
+            branch.impact(**change, confirm=report["digest"])
+        a, b = [self.open(self.main, review_scope="release:stable:" + c * 64) for c in "ab"]
+        report = a.impact(**change)
+        a.impact(**change, confirm=report["digest"])
+        self.assertEqual(self.action(a, self.note), "recheck")
+        self.assertEqual(self.action(b, self.note), "use")
+        self.assertEqual(self.action(self.open(self.main), self.note), "use")
 
     def test_isolate(self):
         store = self.open(self.exp)

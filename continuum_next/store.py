@@ -34,14 +34,19 @@ def _digest(event: dict) -> str:
     return sha256(canonical(event).encode()).hexdigest()
 
 
-def _apply(task: dict, ledger: Ledger, event: dict) -> None:
+def _apply(task: dict, ledger: Ledger, event: dict, conn: review_scope.Connection, *, replay=False) -> None:
     """Один интерпретатор для записи и восстановления, без зависимости от текущего времени."""
     action, body = event["action"], event["payload"]
     actor, now, revision = event["actor"], event["at"], event["revision"]
+    prior = {}
+    for group in body.get("scoped_prior", ()):
+        if review_scope.applies(conn, group["scope"]):
+            prior.update(group["prior"])
+    prior.update(body.get("prior", {}))
     if action in ("rule_published", "rule_retired"):
         rules.apply(task, ledger, event)
-        if body.get("prior"):
-            impact.mark_inherited(ledger, body["prior"], actor, revision)
+        if prior:
+            impact.mark_inherited(ledger, prior, actor, revision)
     elif not task:
         if action != "created":
             raise ValueError("missing creation event")
@@ -77,14 +82,16 @@ def _apply(task: dict, ledger: Ledger, event: dict) -> None:
             ledger.publish([body["check"]], actor, revision)
         elif action in ("checkpointed", "completed"):
             ledger.publish(body["entries"], actor, revision)
-            if body.get("prior"):
-                impact.mark_inherited(ledger, body["prior"], actor, revision)
+            if prior:
+                impact.mark_inherited(ledger, prior, actor, revision)
             done = action == "completed"
             if done:
                 claims = ledger.assess()
                 conclusions = references(body["conclusions"], claims)
                 blocked = [key for key in conclusions if claims[key]["state"] != "supported"]
-                if blocked:
+                # Завершение в другой проекции остаётся историческим фактом,
+                # даже если здесь основания неприменимы. Новую запись проверяем всегда.
+                if blocked and not (replay and body.get("review_view")):
                     raise ConflictError("unresolved conclusions: " + ", ".join(blocked))
                 task.update(status="done", next_step="", conclusions=conclusions)
             else:
@@ -271,7 +278,7 @@ class Store:
                 if event["action"] == "source_reviewed" and not review_scope.applies(conn, body.get("review_scope")):
                     task.update(revision=event["revision"], updated_seq=event["seq"], head=event["digest"])
                     continue
-                _apply(task, ledger, event)
+                _apply(task, ledger, event, conn, replay=True)
             except (ConflictError, ValueError, TypeError, KeyError) as exc:
                 raise IntegrityError(f"event {event['seq']}: invalid transition") from exc
         if not task:
@@ -290,14 +297,17 @@ class Store:
         elif action in ("checkpointed", "completed", "rule_published"):
             entries = ([*payload.get("basis", []), rules.evidence(payload["rule"])]
                        if action == "rule_published" else payload["entries"])
-            if isinstance(entries, list) and (prior := impact.publication_checks(self, conn, workspace, ledger, entries)):
-                payload = {**payload, "prior": prior}
+            if isinstance(entries, list):
+                payload = {**payload, **impact.publication_history(self, conn, workspace, ledger, entries)}
+                if action == "completed" and (conn.binding or payload.get("scoped_prior")
+                                               or key in impact.scoped_tasks(conn, workspace)):
+                    payload["review_view"] = conn.binding or {"target": {"kind": "project"}}
         event = dict(seq=seq, workspace=workspace, task_id=key,
                      revision=task.get("revision", 0) + 1, actor=self.actor, at=int(time.time()),
                      action=action, request_key=request_key, payload=payload,
                      previous=task.get("head", EMPTY_HEAD))
         event["digest"] = _digest(event)
-        _apply(task, ledger, event)
+        _apply(task, ledger, event, conn)
         self._prepare_write(conn)
         search_index.ensure_schema(conn)
         conn.execute(
