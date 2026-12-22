@@ -1,6 +1,7 @@
 from contextlib import closing
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -62,6 +63,38 @@ class TaskHistoryFile(unittest.TestCase):
         pinned = self.store.export_history(self.key, earlier, revision=2)
         self.assertEqual(pinned["revision"], 2)
         self.assertEqual([json.loads(line) for line in earlier.read_bytes().splitlines()], expected[:2])
+
+    def test_concurrent_commit_does_not_extend_snapshot(self):
+        reader = Store(self.store.path, actor="reader", create=False)
+        events = reader.changes(task_id=self.key)["events"]
+        original = reader._decode
+
+        def interleave(row):
+            event = original(row)
+            if event["revision"] == 1:
+                self.assertFalse(self.out.exists())
+                self.store.claim_task(self.key, expected_revision=3)
+            return event
+
+        with patch.object(reader, "_decode", side_effect=interleave):
+            receipt = reader.export_history(self.key, self.out)
+        self.assertEqual(receipt["head"], events[-1]["digest"])
+        self.assertEqual([json.loads(line) for line in self.out.read_bytes().splitlines()], events)
+        self.assertEqual(reader.get_task(self.key)["revision"], 4)
+
+    def test_concurrent_destination_wins_without_leaving_temp_files(self):
+        link = os.link
+
+        def interleave(source, target):
+            self.out.write_bytes(b"other writer")
+            link(source, target)
+
+        before = set(self.root.iterdir())
+        with (patch("continuum_next.store.os.link", side_effect=interleave),
+              self.assertRaises(FileExistsError)):
+            self.store.export_history(self.key, self.out)
+        self.assertEqual(self.out.read_bytes(), b"other writer")
+        self.assertEqual(set(self.root.iterdir()) - before, {self.out})
 
     def test_failed_checks_leave_no_partial_file_and_existing_output_is_preserved(self):
         self.out.write_bytes(b"keep")
