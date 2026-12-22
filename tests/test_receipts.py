@@ -33,6 +33,19 @@ class ReceiptTests(unittest.TestCase):
         self.assertFalse(stderr.getvalue())
         return json.loads(stdout.getvalue())
 
+    def test_process_exit_blocks_false_success_without_inventing_failures(self):
+        self.report.write_text("<testsuite><testcase/></testsuite>")
+        args = [*self.args, "--junit", self.report]
+        for code in (1, -9, 137):
+            row = self.invoke(*args, "--exit-code", str(code))
+            self.assertEqual((row["status"], row["exit_code"]), ("unavailable", code))
+            self.assertEqual(row["counts"]["failures"], 0)
+        self.assertEqual(self.invoke(*args, "--exit-code", "0")["status"], "passed")
+        self.assertNotIn("exit_code", self.invoke(*args))
+        self.report.write_text("<testsuite><testcase><failure/></testcase></testsuite>")
+        self.assertEqual(self.invoke(*args, "--exit-code", "1")["status"], "failed")
+        self.invoke(*self.args, "--status", "passed", "--exit-code", "1", exit_code=2)
+
     def test_junit_uses_cases_not_just_top_level_summary(self):
         for body, expected in (("", "unavailable"), ("<testcase/>", "passed"),
                                ("<testcase><failure/></testcase>", "failed"),

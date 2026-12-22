@@ -29,6 +29,7 @@ def add_parser(sub) -> None:
     result = p.add_mutually_exclusive_group(required=True)
     result.add_argument("--status", choices=STATUSES)
     result.add_argument("--junit", type=Path, help="исходный UTF-8 JUnit XML (до 16 МиБ)")
+    p.add_argument("--exit-code", type=int, help="код процесса, создавшего JUnit; не запускает проверку")
     p.add_argument("--pytest-summary", help="сверить JUnit с последней строкой pytest при наличии подтестов")
     p.add_argument("--suite-digest", action="store_true", help="добавить отпечаток состава именованных тестов JUnit")
     p.add_argument("--artifact", type=Path, help="учесть SHA-256 артефакта вместо отпечатка XML")
@@ -209,12 +210,18 @@ def execute(args) -> dict:
     if not COMMIT.fullmatch(args.commit) or any(contains_secret(s) for s in (job, environment)):
         raise ValueError("нужны полный Git ID и несекретные параметры проверки")
     row = {"schema": _SCHEMA, "kind": args.kind, "job": job, "environment": environment, "commit": args.commit}
+    if args.exit_code is not None and not args.junit:
+        raise ValueError("--exit-code требует --junit")
     if args.pytest_summary is not None and not args.junit:
         raise ValueError("--pytest-summary требует --junit")
     if args.suite_digest and not args.junit:
         raise ValueError("--suite-digest требует --junit")
     if args.junit:
         row.update(_junit(args.junit, args.pytest_summary, suite_digest=args.suite_digest))
+        if args.exit_code is not None:
+            row["exit_code"] = args.exit_code
+            if args.exit_code and row["status"] not in ("failed", "cancelled"):
+                row["status"] = "unavailable"
     else:
         row["status"] = args.status
     if args.artifact:
