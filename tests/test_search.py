@@ -57,6 +57,18 @@ class ProjectSearch(unittest.TestCase):
         self.assertEqual(self.find("core.api", semantic=True), [])
         self.assertEqual(self.find("login", workspace="foreign", semantic=True), [foreign])
 
+    def test_ambiguous_expansion_does_not_depend_on_group_order(self):
+        left = self.store.create_task("alpha beta", "UI", "Next")["id"]
+        right = self.store.create_task("gamma beta", "UI", "Next")["id"]
+        common = self.store.create_task("beta", "UI", "Next")["id"]
+        groups = [["alpha", "beta"], ["gamma", "beta"]]
+        for aliases in (groups, groups[::-1], [g[::-1] for g in groups]):
+            self.assertEqual(self.find("alpha gamma", semantic=aliases), [right, left])
+            self.assertIn(common, self.find("alpha", semantic=aliases))
+            self.assertIn(common, self.find("alpha beta gamma", semantic=aliases))
+        only_gamma = self.store.create_task("gamma", "UI", "Next")["id"]
+        self.assertNotIn(only_gamma, self.find("alpha", semantic=groups))
+
     def test_explicit_aliases_do_not_outvote_an_independent_concept(self):
         complete = self.store.create_task("login timeout", "Wait", "Check")["id"]
         repeat = self.store.create_task("login auth", "Wait", "Check")["id"]

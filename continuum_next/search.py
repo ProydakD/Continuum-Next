@@ -161,6 +161,7 @@ class Query:
             self.terms["id:" + query.casefold()] = ("id", 1)
             self.terms["id:" + query] = ("id", 2)
         originals = set(self.terms)
+        active_groups = []
         for group in _concepts(semantic):
             aliases = [_alias(x) for x in group]
             slots = {self.terms[alias][0] for alias in aliases if alias in originals}
@@ -172,8 +173,18 @@ class Query:
                 for term, (slot, weight) in self.terms.items():
                     if slot in slots:
                         self.terms[term] = (key, weight)
+            active_groups.append(aliases)
+        # Не даём общему синониму случайно усиливать первый прочитанный
+        # слот. Слоты явных слов уже объединены, новых цепочек не строим.
+        expansions = defaultdict(set)
+        for aliases in active_groups:
+            slot = next(self.terms[a][0] for a in aliases if a in originals)
             for alias in aliases:
-                self.terms.setdefault(alias, (key, 2))
+                if alias not in originals:
+                    expansions[alias].add(slot)
+        for alias, slots in expansions.items():
+            if len(slots) == 1:
+                self.terms[alias] = (next(iter(slots)), 2)
         self.explicit_names: set[str] = set()
         if query and semantic is not False:
             self._expand_name(query, embedded=False)
