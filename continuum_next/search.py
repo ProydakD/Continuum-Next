@@ -54,8 +54,13 @@ def _root(word: str) -> str:
 def _keys(*parts: str) -> set[str]:
     text = " ".join(parts).casefold()
     words = set(_WORD.findall(text)) - _STOP
+    codes = set(_CODE.findall(text))
+    # client.refresh_token и refresh_token.json содержат целое имя;
+    # внутри самого refresh_token_extra подстроки не выделяем.
+    qualified = {part for code in codes if "." in code or ":" in code
+                 for part in re.split(r"[.:]+", code) if _CODE.fullmatch(part)}
     return ({"word:" + w for w in words} | {_root(w) for w in words}
-            | {"code:" + code for code in _CODE.findall(text)})
+            | {"code:" + code for code in codes | qualified})
 
 
 def _identifiers(*parts: str) -> set[str]:

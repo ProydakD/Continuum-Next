@@ -94,6 +94,21 @@ class SnapshotIndex(unittest.TestCase):
             with self.assertRaises(ValueError):
                 search_index.source_candidates(conn, "lab", "other", "digest", "a")
 
+    def test_previous_index_falls_back_to_replay_until_explicit_rebuild(self):
+        with patch.object(search_index, "_COMPLETE", ":complete:v3"):
+            self.store.create_task("client.refresh_token", "Service", "Next")
+            self.store.rebuild_index()
+            self.assertTrue(self.store.audit(diagnostics=True)["index_ready"])
+        before = self.store.audit()
+        with patch.object(search_index, "_ranked", side_effect=AssertionError):
+            self.assertFalse(self.store.audit(diagnostics=True)["index_ready"])
+            reference = self.store.context("refreshToken", semantic=True)
+            self.assertEqual(len(reference["matches"]), 1)
+        self.store.rebuild_index()
+        self.assertTrue(self.store.audit(diagnostics=True)["index_ready"])
+        self.assertEqual(reference, self.store.context("refreshToken", semantic=True))
+        self.assertEqual(before, self.store.audit())
+
     def test_change_in_title_weight_updates_order_even_if_the_word_remains(self):
         opts = dict(kind="constraint", scope="client", source="memo", version="a", conditions="dev")
         self.store.publish_rule("guard", "nebula", reason="legacy", expected_revision=0, **opts)

@@ -100,6 +100,16 @@ class ProjectSearch(unittest.TestCase):
         self.store.create_task("carpet", "UI", "Review")
         self.assertEqual(self.find("car pet", semantic=True), [])
 
+    def test_compound_segments_survive_namespaces_and_extensions(self):
+        names = ("client.refresh_token", "refresh_token.json", "cfg::refresh-token:field")
+        targets = [self.store.create_task(name, "UI", "Next")["id"] for name in names]
+        self.store.create_task("client.prefix_refresh_token", "UI", "Next")
+        self.store.create_task("client.refresh_token_extra", "UI", "Next")
+        self.assertCountEqual(self.find("refreshToken", semantic=True), targets)
+        self.assertEqual(self.find("refreshToken"), [])
+        self.store.rebuild_index()
+        self.assertCountEqual(self.find("refreshToken", semantic=True), targets)
+
     def test_code_variant_and_its_alias_do_not_outvote_exact_title(self):
         for code, variant in (("refresh_token", "refresh-token"), ("error-code", "error_code"),
                               ("HTTP_server_error", "http-server-error"), ("syncQueue", "sync-queue")):
