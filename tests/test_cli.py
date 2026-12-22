@@ -28,6 +28,19 @@ class CLI(unittest.TestCase):
         self.assertEqual(result.stderr, "")
         return result.stdout if plain else json.loads(result.stdout)
 
+    def test_empty_entries_argument_does_not_release_or_finish(self):
+        key = self.run_cli("new", "QA", "--objective", "check", "--next", "act")["id"]
+        self.run_cli("claim", key, "--rev", "1", actor="writer")
+        before = self.run_cli("audit")
+        for cmd, extra in (("save", ["--next", "verify"]), ("finish", [])):
+            error = self.run_cli(cmd, key, "--rev", "2", "--result", "reported", *extra,
+                                 "--entries", "", actor="writer", status=2)
+            self.assertIn("--entries", error)
+            self.assertEqual(self.run_cli("audit"), before)
+            self.assertEqual(self.run_cli("show", key)["task"]["lease_owner"], "writer")
+        self.assertEqual(self.run_cli("finish", key, "--rev", "2", "--result", "note",
+                                      actor="writer")["status"], "done")
+
     def test_persistent_session_and_artifact_verification(self):
         first = self.run_cli("new", "Замеры", "--objective", "Оценить SLA", "--next", "Сверить")
         key = first["id"]

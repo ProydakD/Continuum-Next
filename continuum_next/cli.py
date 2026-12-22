@@ -170,7 +170,9 @@ def fingerprint(path: Path) -> str:
 
 def read_entries(args: argparse.Namespace) -> list:
     entries = []
-    if args.entries:
+    if args.entries is not None:
+        if not args.entries.strip():
+            raise ValueError("--entries: укажите путь к файлу или - для stdin")
         if args.entries == "-":
             raw = sys.stdin.buffer.read(65537)
         else:
