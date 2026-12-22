@@ -117,6 +117,26 @@ def _alias(word: str) -> str:
     return "code:" + word if _CODE.fullmatch(word) else _root(word)
 
 
+def _identifier_forms(query: str) -> dict[str, tuple[str, int]]:
+    """Расширяем лишь целое имя, используя уже проиндексированные слова и коды."""
+    if len(query) > 128 or not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9]*(?:[ _-][a-zA-Z0-9]+)*", query):
+        return {}
+    parts = re.split(r"[ _-]|(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", query)
+    if not 2 <= len(parts) <= 5 or any(len(p) < 2 or p.casefold() in _STOP for p in parts):
+        return {}
+    words = [p.casefold() for p in parts]
+    whole = "word:" + "".join(words)
+    forms = {"code:" + sep.join(words): (whole, 3) for sep in ("_", "-")}
+    if " " in query:
+        # У слова из текста индекс уже потерял регистр: car pet не должно находить carpet.
+        suffix = "".join(word.capitalize() for word in words[1:])
+        for first in (words[0], words[0].capitalize()):
+            forms["id:" + first + suffix] = (whole, 5)
+    elif "_" in query or "-" in query:
+        forms[whole] = (whole, 5)
+    return forms
+
+
 class Query:
     """Несколько форм одного слова и его синонимы дают максимум один голос."""
 
@@ -154,6 +174,9 @@ class Query:
                         self.terms[term] = (key, weight)
             for alias in aliases:
                 self.terms.setdefault(alias, (key, 2))
+        if query and semantic is not False:
+            for term, vote in _identifier_forms(query).items():
+                self.terms.setdefault(term, vote)
         if not focus and not self.terms:
             raise ValueError("context needs search terms or a task_id")
         self.vectors = None

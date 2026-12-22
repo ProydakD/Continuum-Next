@@ -69,6 +69,25 @@ class ProjectSearch(unittest.TestCase):
         self.assertEqual(self.find("login office portal timeout", semantic=custom, limit=1), [complete])
         self.assertEqual(self.find("login office portal timeout", semantic=custom[::-1], limit=1), [complete])
 
+    def test_semantic_identifier_variants_use_existing_whole_terms(self):
+        long_form = self.store.create_task("refreshToken", "UI", "Review")["id"]
+        self.store.claim_task(long_form, expected_revision=1)
+        self.store.finish_task(long_form, "Done", expected_revision=2, entries=[
+            {"kind": "claim", "id": "refreshToken", "text": "Поле сессии"}])
+        self.store.create_task("Refresh", "UI", "Review")
+        self.assertEqual(self.find("refresh token", semantic=True, limit=1), [long_form])
+        self.assertEqual(self.find("refresh_token", semantic=True, limit=1), [long_form])
+        self.assertNotIn(long_form, self.find("refresh_token"))
+        other = self.store.create_task("refresh_token", "UI", "Review")["id"]
+        self.assertEqual(self.find("refreshToken", semantic=True), [long_form, other])
+        self.assertEqual(self.find("refresh_token", semantic=True, limit=1), [other])
+        http = self.store.create_task("http-server-error", "UI", "Review")["id"]
+        self.assertEqual(self.find("HTTPServerError", semantic=True), [http])
+        self.assertEqual(self.find("HTTPServerError"), [])
+        self.assertEqual(self.find("refreshTokenExtra", semantic=True), [])
+        self.store.create_task("carpet", "UI", "Review")
+        self.assertEqual(self.find("car pet", semantic=True), [])
+
     def test_literal_ids_even_when_words_are_stopwords(self):
         examples = ["a-", "AND::", "of_", "a."]
         self.store.checkpoint_task(self.target, "Далее", "Наблюдения", expected_revision=3, entries=[
