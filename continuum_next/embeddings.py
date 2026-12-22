@@ -1,6 +1,7 @@
 """Опциональная локальная модель. Сеть и пути, записанные в журнале, не используются."""
 from __future__ import annotations
 
+import json
 import re
 import sqlite3
 from collections.abc import Callable, Iterable
@@ -9,13 +10,36 @@ from hashlib import sha256
 from pathlib import Path
 from statistics import median
 
-from .ledger import canonical
+from .ledger import canonical, unique_fields
 
 _TOKENS = 128
 _DIMENSIONS = 384
 _MAX_CHARS = 8192
 _FORMAT = "continuum.bert-mean/1"
 _MAX_UNCACHED = 64
+
+
+class EncoderError(ValueError):
+    """Поиск по словам остаётся доступен при отсутствии модели или её кэша."""
+
+
+def _floor(directory: Path, fingerprint: str, text: str) -> float:
+    # Не переносим порог англоязычного MiniLM на откалиброванную многоязычную модель.
+    path = directory / "retrieval.json"
+    if not path.exists():
+        return 0.67 if re.search("[А-Яа-яЁё]", text) else 0.42
+    try:
+        if not path.is_file() or path.is_symlink() or path.stat().st_size > 1024:
+            raise ValueError
+        spec = json.loads(path.read_bytes(), object_pairs_hook=unique_fields)
+        if not isinstance(spec, dict) or set(spec) != {"fingerprint", "min_cosine"}:
+            raise ValueError
+        floor = spec["min_cosine"]
+        if spec["fingerprint"] != fingerprint or type(floor) is not float or not 0.3 <= floor < 1:
+            raise ValueError
+        return floor
+    except (ValueError, OSError, RecursionError) as exc:
+        raise EncoderError("invalid or outdated retrieval.json for this encoder") from exc
 
 
 def _document(packet: dict) -> str:
@@ -34,7 +58,7 @@ class _Encoder:
             import onnxruntime as ort
             import tokenizers
         except (ImportError, OSError) as exc:
-            raise ValueError("local encoder requires the semantic extra: numpy, onnxruntime and tokenizers") from exc
+            raise EncoderError("local encoder requires the semantic extra: numpy, onnxruntime and tokenizers") from exc
         # Загружаем ровно те байты, для которых вычисляем идентификатор. Не даём
         # движку путь, относительно которого граф мог бы запрашивать другие файлы.
         model = (path / "model.onnx").read_bytes()
@@ -54,12 +78,12 @@ class _Encoder:
             options.log_severity_level = 3
             self.model = ort.InferenceSession(model, sess_options=options, providers=["CPUExecutionProvider"])
         except Exception as exc:
-            raise ValueError("cannot load local ONNX encoder or tokenizer") from exc
+            raise EncoderError("cannot load local ONNX encoder or tokenizer") from exc
         inputs = {x.name for x in self.model.get_inputs()}
         outputs = {x.name: x.shape[-1] for x in self.model.get_outputs() if x.shape}
         if (inputs != {"input_ids", "attention_mask", "token_type_ids"}
                 or outputs.get("last_hidden_state") != _DIMENSIONS):
-            raise ValueError("expected a BERT encoder with 384-dimensional last_hidden_state")
+            raise EncoderError("expected a BERT encoder with 384-dimensional last_hidden_state")
 
     def encode(self, text: str) -> bytes:
         # Одна запись на запуск: длина входа не зависит от соседних документов
@@ -73,10 +97,10 @@ class _Encoder:
             hidden = self.model.run(["last_hidden_state"], inputs)[0][0]
             vector = hidden[inputs["attention_mask"][0] != 0].mean(axis=0, dtype=np.float64)
         except Exception as exc:
-            raise ValueError("local encoder inference failed") from exc
+            raise EncoderError("local encoder inference failed") from exc
         norm = np.sqrt(np.square(vector).sum())
         if vector.shape != (_DIMENSIONS,) or not np.isfinite(norm) or norm == 0:
-            raise ValueError("invalid result from local encoder")
+            raise EncoderError("invalid result from local encoder")
         return (vector / norm).astype("<f4").tobytes()
 
     def similarity(self, left: bytes, right: bytes) -> float:
@@ -85,7 +109,9 @@ class _Encoder:
         return round(float((a * b).sum().clip(-1, 1)), 6)
 
 
-@lru_cache(maxsize=1)
+# Короткие запросы к архиву и вопросы используют две разные локальные модели.
+# Чередование режимов не должно заново открывать ONNX на каждом вызове.
+@lru_cache(maxsize=2)
 def _loaded(path: Path, stamps: tuple) -> _Encoder:
     return _Encoder(path)
 
@@ -94,7 +120,7 @@ def load(directory: str | Path) -> _Encoder:
     path = Path(directory).expanduser().resolve()
     files = [path / "model.onnx", path / "tokenizer.json"]
     if not all(item.is_file() for item in files):
-        raise ValueError("--encoder-dir requires local model.onnx and tokenizer.json")
+        raise EncoderError("--encoder-dir requires local model.onnx and tokenizer.json")
     stamps = tuple((st.st_size, st.st_mtime_ns, st.st_ino) for st in (f.stat() for f in files))
     return _loaded(path, stamps)
 
@@ -140,7 +166,7 @@ class Similarities:
         self.vector = self.encoder.encode(text)
         # Англоязычный MiniLM даёт завышенную близость для несвязанных русских
         # фраз. На кириллице консервативнее; основным остаётся поиск по словам.
-        self.floor = 0.67 if re.search("[А-Яа-яЁё]", text) else 0.42
+        self.floor = _floor(Path(directory), self.encoder.fingerprint, text)
         self.info = {"format": _FORMAT, "fingerprint": self.encoder.fingerprint, "dimensions": _DIMENSIONS,
                      "min_cosine": self.floor}
         self.full_scan = full_scan
@@ -159,8 +185,8 @@ class Similarities:
 
     def _check_limit(self, count: int) -> None:
         if not self.full_scan and count > _MAX_UNCACHED:
-            raise ValueError("too many missing or outdated embeddings; run --encoder-dir DIR reindex "
-                             "or use --full-scan")
+            raise EncoderError("too many missing or outdated embeddings; run --encoder-dir DIR reindex "
+                               "or use --full-scan")
 
     def _encode(self, packet: dict) -> float:
         self.uncached += 1

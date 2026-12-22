@@ -100,7 +100,7 @@ def _apply(task: dict, ledger: Ledger, event: dict) -> None:
 class Store:
     def __init__(self, db_path: str | Path = DEFAULT_DB, *, actor: str | None = None,
                  scope: str | None = None, watch: str | Path | None = None,
-                 encoder_dir: str | Path | None = None, create: bool = True):
+                 encoder_dir: str | Path | None = None, create: bool = True, lazy: bool = False):
         self.path = Path(db_path).expanduser().resolve()
         self.actor = require_text(actor if actor is not None else f"instance:{uuid.uuid4().hex[:12]}",
                                   "actor", 128)
@@ -111,6 +111,9 @@ class Store:
             from .watch import Watch
             self.watch = Watch(Path(watch))
         self._create = create
+        self._deferred = lazy and create and not self.path.exists()
+        if self._deferred:
+            return
         if create:
             self.path.parent.mkdir(parents=True, exist_ok=True)
         self._initialize()
@@ -151,7 +154,11 @@ class Store:
             conn.commit()
             if conn.execute("PRAGMA journal_mode=WAL").fetchone()[0] != "wal":
                 raise IntegrityError("could not enable SQLite WAL")
-            conn.executescript(f"""
+            self._create_tables(conn)
+
+    @staticmethod
+    def _create_tables(conn: sqlite3.Connection) -> None:
+        conn.executescript(f"""
                 BEGIN IMMEDIATE;
                 CREATE TABLE IF NOT EXISTS events (
                     seq INTEGER PRIMARY KEY,
@@ -182,7 +189,19 @@ class Store:
 
     @contextmanager
     def _tx(self, *, write: bool = False) -> Iterator[sqlite3.Connection]:
-        conn = self._connect()
+        # Запуск MCP и поиск в пустой папке не оставляют ни файла, ни каталога.
+        # Перечитываем наличие файла: другая сессия могла уже сохранить первую запись.
+        if self._deferred and (write or self.path.exists()):
+            if write:
+                self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+            self._initialize()
+            self._deferred = False
+        if self._deferred:
+            conn = sqlite3.connect(":memory:", isolation_level=None)
+            conn.row_factory = sqlite3.Row
+            self._create_tables(conn)
+        else:
+            conn = self._connect()
         try:
             conn.execute("BEGIN IMMEDIATE" if write else "BEGIN")
             yield conn

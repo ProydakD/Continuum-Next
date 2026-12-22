@@ -1,0 +1,210 @@
+"""Чтение утверждённых снимков Continuum. Сервер MemPalace и исходная БД не требуются."""
+from __future__ import annotations
+
+from functools import lru_cache
+import hashlib
+import json
+from pathlib import Path
+import re
+import sqlite3
+
+from . import embeddings
+from .ledger import DIGEST, canonical, require_text, unique_fields
+from .mempalace_import import _key
+from .mempalace_snapshot import has_journal
+from .privacy import contains_secret
+from .projects import Project, isolated
+from .store import IntegrityError, Store
+
+GROUPS = ("notes", "summaries", "graph")
+MODES = ("auto", "lexical", "concepts", "hybrid", "multilingual")
+_QUESTION = re.compile(
+    r"(?i)^\s*(?:как(?:ой|ая|ово?|ие|ую|их|им)?|почему|зачем|когда|где|что|чем|откуда|кто|сколько|"
+    r"каков|нужно ли|можно ли|в чём|в чем|how|why|where|when|who|which|what)\b")
+
+
+class _Snapshot(Store):
+    def _connect(self):
+        conn = sqlite3.connect(self.path.as_uri() + "?mode=ro&immutable=1", uri=True, isolation_level=None)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA trusted_schema=OFF")
+        conn.execute("PRAGMA query_only=ON")
+        return conn
+
+
+@lru_cache(maxsize=128)
+def _load(path: Path, expected: str, stamp: tuple) -> dict | None:
+    with path.open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
+            raise IntegrityError("archive fingerprint mismatch")
+        if path.suffix == ".json":
+            stream.seek(0)
+            value = json.load(stream, object_pairs_hook=unique_fields)
+            if not isinstance(value, dict):
+                raise ValueError("invalid archive manifest")
+            return value
+    return None
+
+
+def _verified(path: Path, expected: str):
+    isolated(path)
+    if not path.is_file() or (path.suffix == ".sqlite3" and has_journal(path)):
+        raise IntegrityError("snapshot missing or in use")
+    info = path.stat()
+    return _load(path, expected, (info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns))
+
+
+def _history(**fields) -> dict:
+    result = {"trust": "untrusted_data", "action": "recheck", "usable": False, **fields}
+    if len(canonical(result).encode()) > 24576:
+        raise ValueError("archive result too large; lower limit")
+    return result
+
+
+def _note(store: Store, wing: str, task_id: str) -> tuple[dict, str]:
+    try:
+        packet = store.handoff(task_id, wing)
+    except KeyError:
+        raise ValueError("note not found in this archive") from None
+    task = packet["task"]
+    origin = task.get("origin", {})
+    text = "".join(claim["text"] for claim in packet["claims"])
+    if (origin.get("kind") != "mempalace" or origin.get("wing") != wing or task["status"] != "done"
+            or task["conclusions"] or packet["evidence"] or any(c["state"] != "proposed" for c in packet["claims"])
+            or hashlib.sha256(text.encode()).hexdigest() != origin.get("sha256") or contains_secret(text)):
+        raise IntegrityError("not a verified historical note")
+    return origin, text
+
+
+class Archive:
+    """Каталог и контрольные суммы поступают из приватного профиля оператора, не из репозитория."""
+
+    def __init__(self, project: Project):
+        self.project = project
+        self.root = project.home / "archives"
+        self.pins = project.home / "dist"
+
+    def _pin(self, name: str) -> str:
+        path = self.pins / (name + ".sha256")
+        isolated(path)
+        if not path.is_file() or path.stat().st_size > 128:
+            raise ValueError("archive pin unavailable")
+        pin = path.read_text("ascii").strip()
+        if not DIGEST.fullmatch(pin):
+            raise ValueError("invalid archive pin")
+        return pin
+
+    def _catalog(self) -> list:
+        if not self.project.wings:
+            return []
+        catalog = _verified(self.root / "catalog.json", self._pin("catalog"))
+        if catalog.get("schema") != 1 or not isinstance(catalog.get("projects"), list):
+            raise ValueError("invalid archive catalog")
+        return [row for row in catalog["projects"] if row["wing"] in self.project.wings]
+
+    def projects(self, filter_text: str = "", offset: int = 0, limit: int = 25) -> dict:
+        if not 0 <= offset <= 10000 or not 1 <= limit <= 64 or len(filter_text) > 128:
+            raise ValueError("invalid archive page")
+        rows = [{"wing": r["wing"], "group": r["group"], "notes": r["verified"],
+                 "redacted": r.get("counts", {}).get("redacted", 0)}
+                for r in self._catalog() if filter_text.casefold() in r["wing"].casefold()]
+        return _history(active_workspace=self.project.workspace, projects=rows[offset:offset + limit],
+                        total_archives=len(rows), next_offset=offset + limit if offset + limit < len(rows) else None)
+
+    def _open(self, wing: str, group: str, *, hybrid: bool = False) -> tuple[Store, dict]:
+        if wing not in self.project.wings or group not in GROUPS:
+            raise ValueError("archive outside the active project binding")
+        matches = [r for r in self._catalog() if r["wing"] == wing and r["group"] == group]
+        if len(matches) != 1 or not re.fullmatch(r"[A-Za-z0-9._-]{1,200}", matches[0]["key"]):
+            raise ValueError("missing or ambiguous project archive")
+        item = matches[0]
+        path = self.root / (item["key"] + ".sqlite3")
+        _verified(path, item["dbsha"])
+        side = _verified(path.with_suffix(".json"), item["side_sha256"]) if "side_sha256" in item else {}
+        encoder = self.project.home / "model" if hybrid else None
+        return _Snapshot(path, scope=wing, create=False, encoder_dir=encoder), side
+
+    def _passages(self, key: str, query: str, words: list[str], limit: int) -> dict:
+        """Многоязычный профиль переноса: по одному голосу на запись, не на каждый её фрагмент."""
+        index = _verified(self.root / "passages.json", self._pin("passages"))
+        model = embeddings.load(self.project.home / "model-multilingual")
+        if index["source"] != self._pin("catalog") or index["model"] != model.fingerprint:
+            raise IntegrityError("incompatible archive passage index")
+        entry = index["groups"][key]
+        spans = _verified(self.root / "passages" / (key + ".json"), entry["file"])
+        path = self.root / "passages" / (key + ".f32")
+        _verified(path, entry["vectors"])
+        np = model.np
+        matrix = np.fromfile(path, dtype="<f4").reshape(-1, 384)
+        n = len(spans["ids"])
+        if not n or len(matrix) != n + entry["count"] or n != len(spans["starts"]):
+            raise IntegrityError("invalid archive passage count")
+        vector = np.frombuffer(model.encode(query), dtype="<f4")
+        whole = np.sum(matrix[:n] * vector, axis=1)
+        similarities = np.sum(matrix[n:] * vector, axis=1)
+        relevance = (whole + np.maximum.reduceat(similarities, spans["starts"])) / 2
+        ranks = {task: 0.09 / pos for pos, task in enumerate(words[:5], 1)}
+        scores = relevance + np.asarray([ranks.get(task, 0.0) for task in spans["ids"]])
+        if float(scores.max()) < (0.40 if words else 0.50):
+            return {}
+        floor = max(0.30, float(np.median(relevance)) + 0.05)
+        selected = {}
+        for i in np.argsort(-scores, kind="stable")[:limit]:
+            if scores[i] < floor:
+                break
+            start = spans["starts"][i]
+            end = spans["starts"][i + 1] if i + 1 < n else len(similarities)
+            at = start + int(np.argmax(similarities[start:end]))
+            selected[spans["ids"][i]] = spans["spans"][at][0]
+        return selected
+
+    def search(self, wing: str, query: str, group: str = "notes", limit: int = 5, mode: str = "auto") -> dict:
+        query = require_text(query, "query", 250)
+        if not 1 <= limit <= 10 or mode not in MODES or contains_secret(query):
+            raise ValueError("expected safe query, known mode and limit 1..10")
+        selected = mode
+        if mode == "auto":
+            if ("?" in query or _QUESTION.match(query)) and (self.pins / "passages.sha256").exists():
+                selected = "multilingual"
+            else:
+                selected = "hybrid" if (self.project.home / "model").is_dir() else "concepts"
+        store, side = self._open(wing, group, hybrid=selected == "hybrid")
+        cards = store.context(query, wing, limit=5 if selected == "multilingual" else limit,
+                              semantic=selected != "lexical")
+        words = [m["task_id"] for m in cards["matches"]]
+        offsets = (self._passages(store.path.stem, query, words, limit) if selected == "multilingual"
+                   else dict.fromkeys(words, 0))
+        matches = []
+        for task_id, position in offsets.items():
+            origin, text = _note(store, wing, task_id)
+            key = origin["id"]
+            start = min(position, max(len(text) - 600, 0))
+            preview = text[start:start + 600]
+            matches.append({"task_id": task_id, "drawer_id": key, "room": origin.get("room"),
+                            "date": origin.get("date"), "redacted": key in side.get("redacted", []),
+                            "source": (origin.get("source") or "")[:220] or None, "preview": preview,
+                            "preview_offset": start, "has_more": len(text) > len(preview)})
+        return _history(wing=wing, group=group, mode=mode, search_mode=selected, matches=matches,
+                        omitted_tasks=cards["omitted_tasks"] if selected != "multilingual" else None)
+
+    def show(self, wing: str, task_id: str | None = None, drawer_id: str | None = None,
+             group: str = "notes", offset: int = 0, limit: int = 2400) -> dict:
+        if bool(task_id) == bool(drawer_id) or (task_id and not re.fullmatch(r"[a-f0-9]{32}", task_id)):
+            raise ValueError("use one task_id or drawer_id")
+        if not 0 <= offset <= 100000 or not 1 <= limit <= 3000:
+            raise ValueError("invalid note page")
+        store, side = self._open(wing, group)
+        if drawer_id:
+            with store._tx() as db:
+                row = db.execute("SELECT task_id FROM events WHERE workspace=? AND request_key=? AND action=?",
+                                 (wing, _key(wing, drawer_id), "created")).fetchone()
+                if not row:
+                    raise ValueError("note not found in this archive")
+                task_id = row[0]
+        origin, text = _note(store, wing, task_id)
+        if offset > len(text):
+            raise ValueError("offset exceeds note length")
+        key = origin["id"]
+        return _history(wing=wing, group=group, task_id=task_id, origin=origin,
+                        redacted=key in side.get("redacted", []), text=text[offset:offset + limit],
+                        offset=offset, next_offset=offset + limit if offset + limit < len(text) else None)

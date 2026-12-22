@@ -44,6 +44,19 @@ class ComparisonTests(unittest.TestCase):
         for arm in result["holdout"].values():
             self.assertEqual((arm["cases"], arm["missing"], arm["stale_accepts"]), (12, 0, 0))
 
+    def test_new_run_uses_installed_core_and_rejects_an_unknown_protocol(self):
+        with tempfile.TemporaryDirectory() as work:
+            folder = Path(work) / "new"
+            with patch.object(comparison, "_palace", side_effect=RuntimeError("stop after plan")), \
+                    self.assertRaisesRegex(RuntimeError, "stop after plan"):
+                comparison.run(folder, folder, folder)
+            plan = comparison._read_plan(folder)
+            self.assertEqual(plan["core"], comparison.__version__)
+            for core in ("unknown", comparison.ARCHIVED_CORE):
+                (folder / "plan.json").write_text(json.dumps({**plan, "core": core}), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "preregistration"):
+                    comparison.check_use(folder)
+
     def test_natural_questions_and_replay_on_new_records(self):
         folder = ARCHIVE.with_name("comparison-02")
         plan = json.loads((folder / "plan.json").read_bytes())

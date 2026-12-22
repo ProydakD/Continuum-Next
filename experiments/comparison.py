@@ -22,13 +22,19 @@ LIMIT = 5
 INPUT_BYTES = 4096
 MAX_INPUT_TOKENS = 1800
 OUTPUT_TOKENS = 384
+ARCHIVED_CORE = "2.0.0"
+ARCHIVED_PLANS = {
+    "b08e8c55802da6c3a4b89a17a7b6cdd7a5db750454aee91516135206435f1241",
+    "b39521cbdc4a07afe1842cf509782d8ce3e82464e244ec9ba65efc55fe03ea2a",
+}
 
 
 def fingerprint(data) -> str:
     return sha256(canonical(data).encode()).hexdigest()
 
 
-def protocol(live: bool, panel: str = "first") -> dict:
+def protocol(live: bool, panel: str = "first", *, core: str = ARCHIVED_CORE) -> dict:
+    """По умолчанию воспроизводим две замороженные панели; новый запуск указывает своё ядро."""
     if panel == "first":
         notes, cases = corpus()
     elif panel == "natural":
@@ -41,7 +47,7 @@ def protocol(live: bool, panel: str = "first") -> dict:
             "schema": "continuum.comparison/1", "mode": "live" if live else "retrieval",
             "model": pilot.MODEL if live else None, "reasoning": "none", "limit": LIMIT,
             "max_input_bytes": INPUT_BYTES, "max_input_tokens": MAX_INPUT_TOKENS, "max_output_tokens": OUTPUT_TOKENS,
-            "max_calls": len(cases) * len(ARMS) if live else 0, "core": __version__,
+            "max_calls": len(cases) * len(ARMS) if live else 0, "core": core,
             "instructions": PROMPT, "fields": FIELDS, "notes": notes, "cases": cases,
             "retrievers": {"palace": "Chroma MiniLM + union", "continuum": "index + local concepts",
                            "both": "round robin from equal single-arm lists, deduplicate on note id"},
@@ -221,11 +227,17 @@ def _totals(plan, retrieval, schedule_rows, answers, group):
     return rows
 
 
-def evaluate(folder: Path) -> dict:
+def _read_plan(folder: Path) -> dict:
     plan = json.loads((folder / "plan.json").read_bytes())
-    live = plan["mode"] == "live"
-    if plan != protocol(live, plan.get("panel", "first")):
+    core = ARCHIVED_CORE if fingerprint(plan) in ARCHIVED_PLANS else __version__
+    if plan != protocol(plan["mode"] == "live", plan.get("panel", "first"), core=core):
         raise ValueError("protocol changed since preregistration")
+    return plan
+
+
+def evaluate(folder: Path) -> dict:
+    plan = _read_plan(folder)
+    live = plan["mode"] == "live"
     retrieval = json.loads((folder / "retrieval.json").read_bytes())
     if retrieval["plan"] != fingerprint(plan):
         raise ValueError("retrieval does not match the panel")
@@ -260,9 +272,7 @@ def evaluate(folder: Path) -> dict:
 
 def check_use(folder: Path) -> dict:
     """Повторить только выбор и фильтрацию после опыта. Это не новые ответы модели."""
-    plan = json.loads((folder / "plan.json").read_bytes())
-    if plan != protocol(plan["mode"] == "live", plan.get("panel", "first")):
-        raise ValueError("protocol changed since preregistration")
+    plan = _read_plan(folder)
     cases = [c for c in plan["cases"] if c["scenario"] == "impact" and c["split"] == "holdout"]
     notes = {note["id"]: note for note in plan["notes"]}
     results = []
@@ -299,7 +309,7 @@ def check_use(folder: Path) -> dict:
 
 
 def run(folder: Path, interpreter: Path, cache: Path, live: bool = False, *, panel: str = "first") -> dict:
-    plan = protocol(live, panel)
+    plan = protocol(live, panel, core=__version__)
     folder.mkdir(exist_ok=False, parents=True)
     pilot.write_json(folder / "plan.json", plan)
     retrieval = {"plan": fingerprint(plan), "palace": _palace(plan, interpreter, cache), "continuum": _continuum(plan)}

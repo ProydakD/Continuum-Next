@@ -117,9 +117,9 @@ def _job(path: Path, spec: dict, commit: str) -> dict:
 class Watch:
     """Список путей фиксируется при запуске. При каждом чтении проверяется разрешённая область."""
 
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, *, root: Path | None = None):
         manifest = path.expanduser().resolve(strict=True)
-        self.root = manifest.parent
+        self.root = root.resolve(strict=True) if root is not None else manifest.parent
         data = _json(manifest, 65536)
         check_fields(data, {"workspace", "sources"})
         self.workspace = require_text(data["workspace"], "workspace", 128)

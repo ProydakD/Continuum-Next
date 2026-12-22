@@ -1,0 +1,353 @@
+"""Проекты, копии, доверенные архивы и границы первого сохранения."""
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from continuum_next.archive import Archive
+from continuum_next.embeddings import EncoderError, _floor
+from continuum_next.memory import ProjectStore
+from continuum_next.mempalace_import import import_drawers
+from continuum_next.projects import bind_archive, isolated, locate, resolve_project
+from continuum_next.store import ConflictError, IntegrityError
+
+
+FACT = {"title": "Экспорт quantity", "text": "Поле стало числом", "observation": "Получено 12 без кавычек",
+        "source": "schema", "conditions": "local", "version": "api-v1"}
+
+
+def git(cwd, *params):
+    result = subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                             "-c", "commit.gpgsign=false", "-c", "core.hooksPath=" + str(cwd / ".no-hooks"),
+                             *params], cwd=cwd, timeout=15, check=True, encoding="utf-8", capture_output=True,
+                            env={k: v for k, v in os.environ.items() if not k.startswith("GIT_")})
+    return result.stdout.strip()
+
+
+def bind(home, identity, **values):
+    path = home / "bindings" / (identity + ".json")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"schema": 1, **values}), encoding="utf-8")
+    return path
+
+
+class GlobalMemory(unittest.TestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.root = Path(work.name).resolve()
+        self.home = self.root / "private"
+        self.path = self.root / "рабочий проект #1"
+        self.path.mkdir()
+        (self.path / "package.json").write_text("{}", encoding="utf-8")
+        self.sub = self.path / "src"
+        self.sub.mkdir()
+        self.project = resolve_project(self.sub, self.home)
+
+    def test_reads_do_not_create_empty_db_and_sessions_observe_first_write(self):
+        self.assertEqual(self.project.location.root, self.path)
+        self.assertEqual(resolve_project(self.path, self.home), self.project)
+        reader = ProjectStore(self.project)
+        writer = ProjectStore(self.project)
+        self.assertEqual(reader.recall("quantity")["current"]["matches"], [])
+        self.assertEqual(reader.audit(self.project.workspace)["events"], 0)
+        self.assertFalse(self.home.exists())
+        saved = writer.remember(**FACT)
+        self.assertTrue(saved["created"])
+        self.assertFalse(reader.remember(**FACT)["created"])
+        self.assertEqual(reader.audit(self.project.workspace)["events"], 3)
+        card = reader.recall("quantity")["current"]["matches"][0]
+        self.assertEqual(card["task_id"], saved["task_id"])
+        self.assertEqual(card["claims"][0]["action"], "use")
+        self.assertEqual(reader.recall("quantity", conditions="other")["current"]["matches"][0]["claims"][0]["action"],
+                         "recheck")
+        self.assertFalse((self.path / ".continuum-next").exists())
+
+    def test_folder_without_marker_is_its_own_workspace(self):
+        left = self.root / "plain"
+        left.mkdir()
+        right = self.root / "another" / "plain"
+        right.mkdir(parents=True)
+        a, b = [resolve_project(p, self.home) for p in (left, right)]
+        self.assertNotEqual(a.identity, b.identity)
+        self.assertNotEqual(a.db, b.db)
+        saved = ProjectStore(a).remember(**FACT)
+        with self.assertRaises(KeyError):
+            ProjectStore(b).handoff(saved["task_id"], b.workspace)
+        self.assertFalse(b.db.exists())
+
+    def test_proposal_is_discoverable_but_not_usable(self):
+        store = ProjectStore(self.project)
+        saved = store.remember("unverified", "HiddenCandidate")
+        self.assertEqual(saved["recorded_state"], "proposed")
+        result = store.recall("HiddenCandidate")
+        self.assertEqual(result["current"]["matches"][0]["claims"][0]["action"], "recheck")
+        self.assertNotIn("HiddenCandidate", str(result))
+        self.assertIn("HiddenCandidate", str(store.handoff(saved["task_id"], self.project.workspace)))
+
+    def test_bad_encoder_does_not_disable_reading_or_saving(self):
+        model = self.root / "model"
+        model.mkdir()
+        self.assertEqual(_floor(model, "a", "Заказ"), 0.67)
+        policy = {"fingerprint": "a", "min_cosine": 0.44}
+        (model / "retrieval.json").write_text(json.dumps(policy), encoding="utf-8")
+        self.assertEqual(_floor(model, "a", "Заказ"), 0.44)
+        with self.assertRaises(EncoderError):
+            _floor(model, "b", "Заказ")
+        store = ProjectStore(self.project, encoder_dir=model)
+        saved = store.remember(**FACT)
+        recall = store.recall("quantity")
+        self.assertIn("encoder_warning", recall)
+        self.assertEqual(recall["current"]["matches"][0]["task_id"], saved["task_id"])
+
+    def test_malformed_and_sensitive_data_do_not_leave_partial_events(self):
+        store = ProjectStore(self.project)
+        for kw in [{"version": None}, {"observation": None}, {"source": ""}, {"sha256_hex": "bad"},
+                   {"text": "password=" + "synthetic"}, {"conditions": ".env"}]:
+            with self.subTest(field=next(iter(kw))), self.assertRaises(ValueError):
+                store.remember(**(FACT | kw))
+        with self.assertRaises(ValueError):
+            store.create_task("task", "API_KEY=" + "synthetic", "step", self.project.workspace)
+        with self.assertRaises(ValueError):
+            store.create_task("task", "goal", "step", self.project.workspace, "memory:reserved")
+        self.assertEqual(store.audit(self.project.workspace)["events"], 0)
+
+    def test_concurrent_first_writers_and_retry_after_withdrawal(self):
+        def write(_):
+            return ProjectStore(self.project).remember(**FACT)
+
+        with ThreadPoolExecutor(max_workers=4) as threads:
+            results = list(threads.map(write, range(8)))
+        self.assertEqual(sum(r["created"] for r in results), 1)
+        self.assertEqual(len({r["task_id"] for r in results}), 1)
+        task = results[0]["task_id"]
+        ws = self.project.workspace
+        store = ProjectStore(self.project)
+        store.reopen_task(task, "Ошибочная запись", "Отозвать", ws, expected_revision=3)
+        store.claim_task(task, ws, expected_revision=4)
+        store.finish_task(task, "Отозвано", ws, expected_revision=5,
+                          entries=[{"kind": "withdraw", "target": "note", "reason": "Ошибка"}])
+        retry = store.remember(**FACT)
+        self.assertFalse(retry["created"])
+        self.assertEqual(retry["recorded_state"], "withdrawn")
+        self.assertEqual(store.audit(ws)["events"], 6)
+
+    def test_pinned_watch_blocks_stale_claim_and_untrusted_file_is_ignored(self):
+        path = self.path / "continuum.watch.json"
+        path.write_text("invalid", encoding="utf-8")
+        self.assertIsNone(resolve_project(self.path, self.home).watch)
+        spec = {"workspace": "test", "sources": [{"kind": "file", "conditions": "local",
+                                                "source": "schema", "path": "contract.txt"}]}
+        path.write_text(json.dumps(spec), encoding="utf-8")
+        tracked = self.path / "contract.txt"
+        tracked.write_bytes(b"old")
+        bind(self.home, self.project.identity, workspace="test", watch_sha256=sha256(path.read_bytes()).hexdigest())
+        approved = self.home / "bindings" / (self.project.identity + ".watch.json")
+        shutil.copyfile(path, approved)
+        path.unlink()
+        store = ProjectStore(resolve_project(self.path, self.home))
+        obs = FACT | {"version": None, "sha256_hex": sha256(b"old").hexdigest()}
+        store.remember(**obs)
+        tracked.write_bytes(b"new")
+        card = store.recall("quantity")["current"]["matches"][0]
+        self.assertEqual(card["claims"][0]["action"], "recheck")
+        self.assertNotIn(FACT["text"], str(card))
+        with self.assertRaises(ConflictError):
+            store.remember(**(obs | {"title": "Wrong"}))
+        self.assertEqual(store.audit("test")["events"], 3)
+        approved.write_text("{}", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            resolve_project(self.path, self.home)
+
+    def test_explicit_alias_and_rejection_of_cycles_and_own_data(self):
+        other = self.root / "copy"
+        other.mkdir()
+        identity = locate(other).identity
+        bind(self.home, identity, share=self.project.identity)
+        linked = resolve_project(other, self.home)
+        self.assertEqual(linked.db, self.project.db)
+        self.assertNotEqual(linked.location.checkout, self.project.location.checkout)
+        bind(self.home, self.project.identity, share=identity)
+        with self.assertRaises(ValueError):
+            resolve_project(other, self.home)
+        bind(self.home, identity)
+        ProjectStore(resolve_project(other, self.home)).remember(**FACT)
+        bind(self.home, identity, share=self.project.identity)
+        with self.assertRaises(ValueError):
+            resolve_project(other, self.home)
+
+    def test_rejects_replaced_root_and_unsafe_binding(self):
+        store = ProjectStore(self.project)
+        (self.path / ".git").mkdir()
+        with self.assertRaises(ValueError):
+            store.remember(**FACT)
+        path = bind(self.home, locate(self.path).identity, share="../invalid")
+        with self.assertRaises(ValueError):
+            resolve_project(self.path, self.home)
+        path.write_text('{"schema":1,"schema":1}', encoding="utf-8")
+        with self.assertRaises(ValueError):
+            resolve_project(self.path, self.home)
+
+    @unittest.skipUnless(os.name == "nt", "Windows extended paths")
+    def test_transient_extended_path_during_first_directory_creation(self):
+        db = self.project.db
+        extended = Path("\\\\?\\" + str(db.parent))
+        with patch.object(Path, "resolve", side_effect=[extended, db.parent]):
+            isolated(db)
+        with patch.object(Path, "resolve", return_value=extended), self.assertRaises(ValueError):
+            isolated(db)
+        with patch.object(Path, "resolve", return_value=self.root / "other"), self.assertRaises(ValueError):
+            isolated(db)
+        self.assertFalse(self.home.exists())
+
+    def test_hardlinked_database_rejected(self):
+        store = ProjectStore(self.project)
+        store.remember(**FACT)
+        os.link(self.project.db, self.root / "link")
+        with self.assertRaises(ValueError):
+            store.remember("should not write", "test")
+
+    def test_workspace_change_cannot_hide_or_append_to_a_different_journal(self):
+        ProjectStore(self.project).remember(**FACT)
+        bind(self.home, self.project.identity, workspace="other")
+        other = ProjectStore(resolve_project(self.path, self.home))
+        with self.assertRaises(IntegrityError):
+            other.remember(**FACT)
+        with self.assertRaises(PermissionError):
+            other.backup(self.root / "bad.sqlite3")
+
+    @unittest.skipUnless(shutil.which("git"), "requires git")
+    def test_linked_worktree_nested_repo_and_same_name_clone(self):
+        git(self.path, "init", "-q")
+        git(self.path, "commit", "-qm", "Initial", "--allow-empty")
+        git(self.path, "pack-refs", "--all")
+        primary = resolve_project(self.sub, self.home)
+        self.assertEqual(primary.revision, git(self.path, "rev-parse", "HEAD"))
+        self.assertEqual(primary.location.kind, "git")
+        linked = self.root / "linked"
+        git(self.path, "worktree", "add", "-q", "--detach", str(linked))
+        other = resolve_project(linked, self.home)
+        self.assertEqual(other.identity, primary.identity)
+        self.assertNotEqual(other.location.checkout, primary.location.checkout)
+        self.assertEqual(other.location.kind, "worktree")
+        writer = ProjectStore(primary)
+        writer.remember(**FACT)
+        reader = ProjectStore(other)
+        self.assertEqual(reader.recall("quantity")["current"]["matches"][0]["claims"][0]["action"], "use")
+        git(linked, "commit", "-qm", "Other", "--allow-empty")
+        card = reader.recall("quantity")["current"]["matches"][0]
+        self.assertEqual(card["claims"][0]["action"], "recheck")
+        self.assertNotIn(FACT["text"], str(card))
+        stale = reader.remember(**(FACT | {"title": "Past", "version": primary.revision}))
+        prior = reader.context(task_id=stale["task_id"], workspace=other.workspace, for_use=True)
+        self.assertEqual(prior["matches"][0]["claims"][0]["action"], "recheck")
+        self.assertEqual(writer.recall("quantity")["current"]["matches"][0]["claims"][0]["action"], "use")
+        fake = self.root / "unrelated"
+        fake.mkdir()
+        shutil.copyfile(linked / ".git", fake / ".git")
+        self.assertNotEqual(resolve_project(fake, self.home).identity, primary.identity)
+        clone = self.root / "independent" / self.path.name
+        git(self.root, "clone", "-q", "--no-local", str(self.path), str(clone))
+        self.assertNotEqual(resolve_project(clone, self.home).identity, primary.identity)
+        git(self.sub, "init", "-q")
+        nested = resolve_project(self.sub, self.home)
+        self.assertNotEqual(nested.identity, primary.identity)
+        self.assertEqual(ProjectStore(nested).recall("quantity")["current"]["matches"], [])
+
+    def test_recall_includes_the_best_match_from_each_wing_and_preserves_page_offsets(self):
+        bind(self.home, self.project.identity, wings=["orders", "empty", "delivery"])
+        store = ProjectStore(resolve_project(self.path, self.home))
+
+        def page(wing, query, *, limit):
+            size = {"orders": 3, "empty": 0, "delivery": 1}[wing]
+            return {"matches": [{"task_id": f"{wing}-{i}", "redacted": False, "preview": query,
+                                 "preview_offset": 800 + i} for i in range(min(limit, size))]}
+
+        with patch.object(Archive, "search", side_effect=page):
+            answer = store.recall("quantity", limit=3)
+            self.assertEqual([x["task_id"] for x in answer["history"]], ["orders-0", "delivery-0", "orders-1"])
+            self.assertEqual([x["preview_offset"] for x in answer["history"]], [800, 800, 801])
+            self.assertTrue(answer["history_omitted"])
+            self.assertTrue(all(not x["usable"] and x["action"] == "recheck" for x in answer["history"]))
+            self.assertFalse(store.recall("quantity", limit=5)["history_omitted"])
+        self.assertFalse(self.project.db.exists())
+
+    def test_only_explicitly_bound_archive_is_searchable_and_never_accepted(self):
+        snapshot = Path(__file__).resolve().parents[1] / "examples/mempalace.jsonl"
+        folder = self.home / "archives"
+        db = folder / "export.sqlite3"
+        report = import_drawers(snapshot, wing="orders", workspace="orders", target=db,
+                                expected_sha256=sha256(snapshot.read_bytes()).hexdigest(), apply=True)
+        before = sha256(db.read_bytes()).hexdigest()
+        catalog = folder / "catalog.json"
+        catalog.write_text(json.dumps({"schema": 1, "projects": [{"wing": "orders", "group": "notes",
+                           "key": "export", "dbsha": before, "verified": report["imported"]}]}), encoding="utf-8")
+        pins = self.home / "dist"
+        pins.mkdir()
+        (pins / "catalog.sha256").write_text(sha256(catalog.read_bytes()).hexdigest(), encoding="ascii")
+        with self.assertRaises(ValueError):
+            Archive(self.project).search("orders", "quantity")
+        preview = bind_archive(self.project, "orders")
+        self.assertEqual(preview["status"], "preview")
+        with self.assertRaises(ConflictError):
+            bind_archive(self.project, "orders", "0" * 64)
+        self.assertFalse((self.home / "bindings").exists())
+        self.assertEqual(bind_archive(self.project, "orders", preview["digest"])["status"], "bound")
+        approved = resolve_project(self.path, self.home)
+        self.assertEqual(bind_archive(approved, "orders", preview["digest"])["status"], "already_bound")
+        archive = Archive(approved)
+        self.assertEqual(archive.projects()["total_archives"], 1)
+        store = ProjectStore(approved)
+        result = store.recall("quantity")
+        self.assertTrue(result["history"])
+        self.assertFalse(result["history"][0]["usable"])
+        self.assertEqual(result["current"]["matches"], [])
+        self.assertEqual(store.recall("quantity", include_archive=False)["history"], [])
+        self.assertFalse(approved.db.exists())
+        task = result["history"][0]["task_id"]
+        page = archive.show("orders", task, limit=8)
+        next_page = archive.show("orders", drawer_id=page["origin"]["id"], offset=page["next_offset"])
+        self.assertEqual(page["text"] + next_page["text"], archive.show("orders", task)["text"])
+        self.assertEqual(next_page["action"], "recheck")
+        self.assertEqual(sha256(db.read_bytes()).hexdigest(), before)
+        catalog.write_text("{}", encoding="utf-8")
+        with self.assertRaises(IntegrityError):
+            archive.projects()
+        store.remember(**FACT)
+        degraded = store.recall("quantity")
+        self.assertEqual(degraded["archive_errors"], ["orders"])
+        self.assertTrue(degraded["current"]["matches"])
+
+    def test_cli_and_auto_config_do_not_pin_installation_directory(self):
+        def cli(cwd, *args, status=0):
+            env = dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parents[1]))
+            result = subprocess.run([sys.executable, "-B", "-P", "-m", "continuum_next", "--json",
+                                     "--auto", "--home", str(self.home), *args], env=env, cwd=cwd,
+                                    encoding="utf-8", capture_output=True, timeout=20)
+            self.assertEqual(result.returncode, status, result.stderr)
+            return result.stderr if status else json.loads(result.stdout)
+
+        config = cli(self.path, "mcp-config")
+        self.assertNotIn("cwd", config)
+        self.assertIn("-I", config["args"])
+        self.assertNotIn(str(self.path), config["args"])
+        self.assertFalse(cli(self.sub, "project")["initialized"])
+        self.assertFalse(self.home.exists())
+        cli(self.path, "--db", "other.db", "project", status=2)
+        cli(self.path, "--workspace", "other", "project", status=2)
+        cli(self.path, "--watch", "unknown", "project", status=2)
+        saved = cli(self.path, "remember", "Пример", "--text", "Проверка количества")
+        self.assertEqual(cli(self.sub, "recall", "Пример")["current"]["matches"][0]["task_id"], saved["task_id"])
+        audit = cli(self.path, "audit")
+        self.assertEqual(audit["events"], 3)
+        target = self.root / "backup.sqlite3"
+        self.assertEqual(cli(self.sub, "backup", str(target))["backup"], str(target))
+        from continuum_next import Store
+        self.assertEqual(Store(target, create=False).audit(self.project.workspace), audit)

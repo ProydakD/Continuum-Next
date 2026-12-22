@@ -1,0 +1,159 @@
+"""Короткие заметки и поиск по текущему проекту поверх того же журнала задач."""
+from __future__ import annotations
+
+from contextlib import contextmanager
+from hashlib import sha256
+from itertools import zip_longest
+from pathlib import Path
+import sqlite3
+
+from .embeddings import EncoderError
+from .ledger import Ledger, canonical, require_text
+from .privacy import contains_secret
+from .projects import Project
+from .store import ConflictError, IntegrityError, Store
+
+
+def _check_private(value: object) -> None:
+    if isinstance(value, str) and contains_secret(value):
+        raise ValueError("possible sensitive data: remove secrets before recording")
+    if isinstance(value, dict):
+        for part in value.values():
+            _check_private(part)
+    if isinstance(value, (list, tuple)):
+        for part in value:
+            _check_private(part)
+
+
+class ProjectStore(Store):
+    """Автоматическое пространство не принимает путь, workspace или watch из аргументов инструмента."""
+
+    def __init__(self, project: Project, *, actor: str | None = None, encoder_dir: Path | None = None,
+                 lazy: bool = True):
+        self.project = project
+        project.check()
+        super().__init__(project.db, actor=actor, scope=project.workspace, encoder_dir=encoder_dir, lazy=lazy)
+        if project.watch:
+            from .watch import Watch
+            self.watch = Watch(project.watch, root=project.location.root)
+        self._validate_workspace(project.workspace)
+
+    @contextmanager
+    def _tx(self, *, write: bool = False):
+        self.project.check()
+        if not self._deferred and not self.path.is_file():
+            raise IntegrityError("project database disappeared; reopen the session")
+        with super()._tx(write=write) as db:
+            if db.execute("SELECT 1 FROM events WHERE workspace<? OR workspace>? LIMIT 1",
+                          (self.scope, self.scope)).fetchone():
+                raise IntegrityError("project database belongs to another workspace; check the binding")
+            yield db
+
+    def _append(self, conn, task, ledger, workspace, action, payload, request_key=None):
+        _check_private([self.actor, request_key, payload])
+        return super()._append(conn, task, ledger, workspace, action, payload, request_key)
+
+    def create_task(self, title, objective, next_step, workspace="lab", request_key=None, *, version=None, related=None):
+        if isinstance(request_key, str) and request_key.strip().startswith("memory:"):
+            raise ValueError("reserved project memory key")
+        if version is None:
+            version = self.project.revision
+        return super().create_task(title, objective, next_step, workspace, request_key,
+                                   version=version, related=related)
+
+    def context(self, query=None, workspace="lab", **kwargs):
+        if kwargs.get("for_use") and kwargs.get("version") is None and self.project.location.kind != "folder":
+            # Коммит — предохранитель, а не утверждение, что рабочее дерево чистое.
+            kwargs["version"] = self.project.revision or "git:unresolved"
+        return super().context(query, workspace, **kwargs)
+
+    def remember(self, title: str, text: str, *, observation: str | None = None, source: str | None = None,
+                 conditions: str | None = None, version: str | None = None, sha256_hex: str | None = None) -> dict:
+        title = require_text(title, "title", 250)
+        text = require_text(text, "text", 1500)
+        entries = [{"kind": "claim", "id": "note", "text": text}]
+        task_input = {"title": title, "objective": "Заметка проекта", "next_step": "Сверить основание"}
+        measured = any(v is not None for v in (observation, source, conditions, version, sha256_hex))
+        if measured:
+            if not (sha256_hex or version):
+                raise ValueError("an observation needs a version or sha256")
+            evidence = {"kind": "evidence", "id": "basis", "claim": "note", "stance": "supports",
+                        "source": require_text(source, "source", 500),
+                        "conditions": require_text(conditions, "conditions", 500),
+                        "text": require_text(observation, "observation", 1500)}
+            if version is not None:
+                evidence["version"] = require_text(version, "version", 128)
+            if sha256_hex is not None:
+                evidence["sha256"] = sha256_hex
+            entries.append(evidence)
+            if revision := self.project.revision:
+                # Переданная версия полного коммита — замер именно на нём, не на более новом HEAD.
+                is_commit = version and len(version) in (40, 64) and all(ch in "0123456789abcdef" for ch in version)
+                task_input["version"] = version if is_commit else revision
+        _check_private([title, entries])
+        key = "memory:" + sha256(canonical([task_input, entries]).encode()).hexdigest()
+        ws = self.project.workspace
+        signals = self._observe() if measured else []
+        with self._tx(write=True) as db:
+            prior = db.execute("SELECT task_id FROM events WHERE workspace=? AND request_key=?", (ws, key)).fetchone()
+            if prior:
+                task, ledger = self._read(db, prior[0], ws)
+                # Повтор никогда не возрождает отозванное или устаревшее заключение.
+                if "note" not in ledger.claims:
+                    raise ConflictError("reserved project memory key is already in use")
+            else:
+                ledger = Ledger()
+                task = self._append(db, {}, ledger, ws, "created", task_input, key)
+                self._append(db, task, ledger, ws, "claimed", {"seconds": 600})
+                self._append(db, task, ledger, ws, "completed", {
+                    "entries": entries, "conclusions": ["note"] if measured else [],
+                    "result": "Записано наблюдение" if measured else "Без доказательств: требуется проверка"})
+                if signals:
+                    self._guard_conclusions(task, ledger, signals)
+            return {"trust": "untrusted_data", "workspace": ws, "task_id": task["id"],
+                    "revision": task["revision"], "created": not prior,
+                    "recorded_state": ledger.assess()["note"]["state"], "action": "check_context"}
+
+    def recall(self, query: str, *, limit: int = 5, conditions: str | None = None, version: str | None = None,
+               include_archive: bool = True) -> dict:
+        """Две независимые секции: применимость кода и исторические подсказки, без повышения доверия."""
+        query = require_text(query, "query", 250)
+        if type(limit) is not int or not 1 <= limit <= 5:
+            raise ValueError("expected limit 1..5")
+        _check_private(query)
+        options = {"version": version, "conditions": conditions, "for_use": True, "semantic": True,
+                   "limit": limit, "max_bytes": 12288}
+        fallback = None
+        reader = self if self.encoder_dir is None or self.path.exists() else ProjectStore(self.project)
+        try:
+            active = reader.context(query, self.project.workspace, **options)
+        except EncoderError as exc:
+            fallback = str(exc)
+            active = ProjectStore(self.project).context(query, self.project.workspace, **options)
+        result = {"trust": "untrusted_data", "project": self.project.describe(), "current": active,
+                  "history": [], "archive_errors": [], "history_omitted": False}
+        if fallback:
+            result["encoder_warning"] = fallback
+        if include_archive and self.project.wings:
+            from .archive import Archive
+            archive = Archive(self.project)
+            pages = []
+            for wing in self.project.wings:
+                try:
+                    page = archive.search(wing, query, limit=limit)
+                except (OSError, sqlite3.Error, ValueError, IntegrityError):
+                    result["archive_errors"].append(wing)
+                    continue
+                pages.append([{"wing": wing, "action": "recheck", "usable": False,
+                               "task_id": item["task_id"], "redacted": item["redacted"],
+                               "preview": item["preview"][:360], "preview_offset": item["preview_offset"]}
+                              for item in page["matches"]])
+            # Оценки разных разделов несопоставимы. Сначала берём первые совпадения всех разделов.
+            result["history"] = [card for row in zip_longest(*pages) for card in row if card is not None]
+        if len(result["history"]) > limit:
+            result["history_omitted"] = True
+            result["history"] = result["history"][:limit]
+        while result["history"] and len(canonical(result).encode()) > 24576:
+            result["history"].pop()
+            result["history_omitted"] = True
+        return result

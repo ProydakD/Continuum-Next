@@ -12,7 +12,9 @@ from . import __version__, mempalace_import, project_cli, receipts, suggest_cli
 from .compact import compact_context
 from .demo import demo
 from .ledger import unique_fields
+from .memory import ProjectStore
 from .planning import recommend
+from .projects import bind_archive, resolve_project
 from .selection import select_claims
 from .store import DEFAULT_DB, ConflictError, IntegrityError, Store
 
@@ -20,14 +22,31 @@ from .store import DEFAULT_DB, ConflictError, IntegrityError, Store
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="continuum-next", description="Continuum Next · журнал задач и свидетельств")
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
-    p.add_argument("--db", type=Path, default=DEFAULT_DB,
+    p.add_argument("--auto", action="store_true", help="память текущего проекта в личном профиле")
+    p.add_argument("--home", type=Path, help="абсолютный каталог личного профиля для --auto")
+    p.add_argument("--db", type=Path,
                    help="файл SQLite (по умолчанию .continuum-next/state.sqlite3)")
-    p.add_argument("--workspace", default="lab", help="пространство внутри базы")
+    p.add_argument("--workspace", help="пространство внутри базы (по умолчанию lab)")
     p.add_argument("--actor", help="имя участника, обязательно для аренды и записи результата")
     p.add_argument("--json", action="store_true", help="машинный формат")
     p.add_argument("--watch", type=Path, help="доверенный JSON-манифест локальных сверок")
     p.add_argument("--encoder-dir", type=Path, help="каталог локальной ONNX-модели для reindex и context --semantic")
     sub = p.add_subparsers(dest="cmd", required=True, metavar="команда")
+    sub.add_parser("project", help="проверить привязку --auto без создания БД")
+    bind = sub.add_parser("bind-archive", help="предпросмотр привязки точного раздела архива к проекту (--auto)")
+    bind.add_argument("wing")
+    bind.add_argument("--confirm", metavar="DIGEST", help="подтвердить просмотренную привязку")
+    recall = sub.add_parser("recall", help="актуальные выводы и отдельно архивные подсказки (--auto)")
+    recall.add_argument("query")
+    recall.add_argument("--limit", type=int, default=5)
+    recall.add_argument("--conditions")
+    recall.add_argument("--version")
+    recall.add_argument("--no-archive", action="store_true")
+    remember = sub.add_parser("remember", help="записать наблюдение или непроверенную заметку (--auto)")
+    remember.add_argument("title")
+    remember.add_argument("--text", required=True)
+    for field in ("observation", "source", "conditions", "version", "sha256"):
+        remember.add_argument("--" + field)
     sub.add_parser("init", help="создать или проверить локальную базу")
     sub.add_parser("serve", help="запустить локальный MCP по stdio")
     sub.add_parser("mcp-config", help="напечатать блок TOML для Codex, не менять конфигурацию")
@@ -185,7 +204,27 @@ def check_file(store: Store, args: argparse.Namespace) -> dict:
 
 
 def execute(args: argparse.Namespace) -> dict | None:
-    cmd, ws = args.cmd, args.workspace
+    cmd = args.cmd
+    project = None
+    if args.auto:
+        if any(value is not None for value in (args.db, args.workspace, args.watch)):
+            raise ValueError("--auto нельзя совмещать с --db, --workspace или --watch")
+        if cmd in ("import-mempalace", "upgrade"):
+            raise ValueError("для переноса укажите отдельные пути без --auto")
+        project = resolve_project(Path.cwd(), args.home)
+        args.db, args.workspace = project.db, project.workspace
+    else:
+        if args.home is not None or cmd in ("project", "remember", "recall", "bind-archive"):
+            raise ValueError("для профиля текущего проекта укажите --auto")
+        if args.db is None:
+            args.db = DEFAULT_DB
+        if args.workspace is None:
+            args.workspace = "lab"
+    ws = args.workspace
+    if cmd == "project":
+        return {**project.describe(), "root": str(project.location.root), "db": str(project.db)}
+    if cmd == "bind-archive":
+        return bind_archive(project, args.wing, args.confirm)
     if cmd == "receipt":
         return receipts.execute(args)
     if cmd == "import-mempalace":
@@ -193,15 +232,19 @@ def execute(args: argparse.Namespace) -> dict | None:
     if cmd == "demo":
         return demo(args.save_as, export=args.scenario == "export", impact=args.scenario == "impact")
     if cmd == "mcp-config":
-        args_list = ["-B", "-m", "continuum_next", "--db", str(args.db.expanduser().resolve()),
-                     "--workspace", ws]
+        if project:
+            args_list = ["-I", "-B", "-X", "utf8", "-m", "continuum_next", "--auto", "--home", str(project.home)]
+        else:
+            args_list = ["-B", "-m", "continuum_next", "--db", str(args.db.expanduser().resolve()),
+                         "--workspace", ws]
         if args.watch is not None:
             args_list.extend(["--watch", str(args.watch.expanduser().resolve())])
         if args.encoder_dir is not None:
             args_list.extend(["--encoder-dir", str(args.encoder_dir.expanduser().resolve())])
         args_list.append("serve")
-        config = {"command": sys.executable, "cwd": str(Path(__file__).resolve().parents[1]),
-                  "args": args_list, "startup_timeout_sec": 20}
+        config = {"command": sys.executable, "args": args_list, "startup_timeout_sec": 20}
+        if not project:
+            config["cwd"] = str(Path(__file__).resolve().parents[1])
         if args.json:
             return config
         print("[mcp_servers.continuum_next]")
@@ -210,18 +253,31 @@ def execute(args: argparse.Namespace) -> dict | None:
         return None
     if cmd == "serve":
         try:
-            from .mcp_server import build_server
+            from .mcp_server import build_server, serve_store
         except ImportError as e:
             raise ValueError('Установите зависимости MCP: python -m pip install ".[mcp]"') from e
-        build_server(args.db, ws, args.actor, watch=args.watch, encoder_dir=args.encoder_dir).run("stdio")
+        if project:
+            server = serve_store(ProjectStore(project, actor=args.actor, encoder_dir=args.encoder_dir), ws)
+        else:
+            server = build_server(args.db, ws, args.actor, watch=args.watch, encoder_dir=args.encoder_dir)
+        server.run("stdio")
         return None
     if (cmd in ("claim", "save", "renew", "finish", "reopen", "publish-rule", "retire-rule")
             or getattr(args, "confirm", None) is not None) and not args.actor:
         raise ValueError("перед командой нужен --actor с устойчивым именем на время аренды")
     create = cmd in ("new", "init", "publish-rule")
-    if not create and not args.db.expanduser().is_file():
+    if not create and (not project or cmd == "backup") and not args.db.expanduser().is_file():
         raise ValueError("БД не найдена. Проверьте --db или выполните init")
-    store = Store(args.db, actor=args.actor, watch=args.watch, encoder_dir=args.encoder_dir, create=create)
+    if project:
+        store = ProjectStore(project, actor=args.actor, encoder_dir=args.encoder_dir, lazy=cmd != "init")
+        if cmd == "recall":
+            return store.recall(args.query, version=args.version, conditions=args.conditions,
+                                limit=args.limit, include_archive=not args.no_archive)
+        if cmd == "remember":
+            return store.remember(args.title, args.text, observation=args.observation, source=args.source,
+                                  conditions=args.conditions, version=args.version, sha256_hex=args.sha256)
+    else:
+        store = Store(args.db, actor=args.actor, watch=args.watch, encoder_dir=args.encoder_dir, create=create)
     if cmd in ("impact", "scan", "rules", "publish-rule", "retire-rule", "reindex"):
         return project_cli.execute(store, args)
     if cmd in ("suggest", "save") and suggest_cli.requested(args):
@@ -257,6 +313,11 @@ def execute(args: argparse.Namespace) -> dict | None:
     if cmd == "audit":
         return store.audit(ws, anchor=args.anchor)
     if cmd == "backup":
+        if project:
+            # Только локальный владелец, не метод сервера: проверить принадлежность
+            # выделенного файла и копировать его штатной командой целиком, включая WAL.
+            store.audit(ws)
+            store = Store(project.db, create=False)
         return {"backup": str(store.backup(args.target))}
     if cmd == "upgrade":
         return store.upgrade_copy(args.target)
