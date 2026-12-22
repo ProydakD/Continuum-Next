@@ -126,6 +126,15 @@ class CLI(unittest.TestCase):
         self.assertEqual([card["task_id"] for card in tail["matches"]], [a])
         self.run_cli(*query, "--page", token, "--for-use", status=2)
         self.run_cli("context", status=2)
+        for rev, name in [(3, "plan-observation"), (5, "plan-failure")]:
+            self.run_cli("claim", a, "--rev", str(rev), actor="A")
+            self.run_cli("save", a, "--rev", str(rev + 1), "--result", "Опыт", "--next", "Выбрать",
+                         "--entries", f"examples/{name}.json", actor="A")
+        text = self.run_cli(*request, "--retry-failed", "compare-1", plain=True)
+        self.assertIn("Первый выбор: compare", text)
+        self.assertIn("Запись не изменена", text)
+        self.assertEqual(self.run_cli(*request)["recommended"], "replay")
+        self.run_cli(*request, "--retry-failed", "trace-1", status=2)
 
     def test_html_report_is_pinned_and_never_overwrites(self):
         key = self.run_cli("demo", "--scenario", "export", "--save-as", str(self.db))["task"]["id"]

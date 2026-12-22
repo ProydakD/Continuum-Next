@@ -86,6 +86,8 @@ def parser() -> argparse.ArgumentParser:
     plan.add_argument("--at", type=int)
     plan.add_argument("--version", required=True)
     plan.add_argument("--conditions", required=True)
+    plan.add_argument("--retry-failed", action="append", metavar="ATTEMPT_ID",
+                      help="пересчитать выбор после устранения блокера failed, можно повторять")
     for field in ("cost", "risk", "seconds"):
         plan.add_argument("--max-" + field, type=int)
     ls = sub.add_parser("list", help="текущие задачи, участники и ревизии")
@@ -312,7 +314,8 @@ def execute(args: argparse.Namespace) -> dict | None:
                 "revision": packet["task"]["revision"], "head": packet["task"]["head"]}
     if cmd == "recommend":
         return recommend(store.handoff(args.task, ws, args.at), version=args.version, conditions=args.conditions,
-                         max_cost=args.max_cost, max_risk=args.max_risk, max_seconds=args.max_seconds)
+                         max_cost=args.max_cost, max_risk=args.max_risk, max_seconds=args.max_seconds,
+                         retry_failed=args.retry_failed)
     if cmd == "history":
         return store.changes(args.after, ws, args.limit, args.task)
     if cmd == "audit":

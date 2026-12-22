@@ -93,6 +93,13 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(plan["recommended"], "trace")
                 card = expand_context(await call("context", task_id=key, compact=True, **args))["matches"][0]
                 self.assertEqual([a["guidance"] for a in card["attempts"]], ["needs_revalidation"] * 2)
+                failed = json.loads((fixtures / "plan-failure.json").read_bytes())
+                await call("checkpoint_task", task_id=key, expected_revision=9, result="Сбой",
+                           next_step="Восстановить стенд", entries=failed)
+                retry = await call("recommend", task_id=key, retry_failed=["compare-1"], **args)
+                self.assertTrue(retry["attempts"][-1]["retry_requested"])
+                self.assertIn("compare", [r["id"] for r in retry["ranked"]])
+                await call("recommend", task_id=key, retry_failed=["trace-1"], error=True, **args)
 
     async def test_stdio_handoff(self):
         from mcp import Client, StdioServerParameters

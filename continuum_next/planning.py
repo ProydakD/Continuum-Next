@@ -110,11 +110,19 @@ def _method(row: dict) -> tuple:
     return row["text"], frozenset(row["hypotheses"])
 
 
-def attempt_history(rows: list, plans: dict, version: str | None, conditions: str | None) -> tuple[list, set, list]:
+def attempt_history(rows: list, plans: dict, version: str | None, conditions: str | None, *,
+                    retry_failed: list[str] | None = None) -> tuple[list, set, list]:
     """Единый разбор до ограничения размера справки. Не смешивать опыты в разных условиях."""
     attempts, warnings = [], []
     attempted = set()
     observed = {}
+    pending = set()
+    if retry_failed is not None:
+        if not isinstance(retry_failed, list) or not 1 <= len(retry_failed) <= 16:
+            raise ValueError("retry_failed requires 1..16 attempt IDs")
+        pending = {identifier(key) for key in retry_failed}
+        if len(pending) != len(retry_failed):
+            raise ValueError("retry_failed requires distinct attempt IDs")
     for row in rows:
         if row.get("withdrawal"):
             continue
@@ -133,7 +141,12 @@ def attempt_history(rows: list, plans: dict, version: str | None, conditions: st
         # попытки берём описание метода из плана, а не из свободного отчёта.
         plan = plans[row["experiment"]] if "experiment" in row else row
         method = _method(plan)
-        attempted.add(method)
+        if row["id"] in pending and row["status"] == "failed":
+            # Не вычитаем метод из множества: другая попытка по нему всё ещё может запрещать повтор.
+            report["retry_requested"] = True
+            pending.remove(row["id"])
+        else:
+            attempted.add(method)
         if row["status"] == "refuted":
             report["excludes"] = row["hypotheses"]
         elif row["status"] == "observed":
@@ -143,6 +156,8 @@ def attempt_history(rows: list, plans: dict, version: str | None, conditions: st
             report["excludes"] = effects[row["outcome"]]
             observed.setdefault((method, row["version"], row["conditions"]), []).append(report)
 
+    if pending:
+        raise ValueError("retry_failed requires current failed attempts for this version and conditions")
     # Не объединяем несовместимые выводы одного и того же опыта.
     for reports in observed.values():
         if len({frozenset(r["excludes"]) for r in reports}) > 1:
@@ -176,7 +191,8 @@ def _rank(plan: dict, remaining: set[str]) -> dict | None:
 
 
 def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int | None = None,
-              max_cost: int | None = None, max_risk: int | None = None) -> dict:
+              max_cost: int | None = None, max_risk: int | None = None,
+              retry_failed: list[str] | None = None) -> dict:
     """Чистая проекция полного снимка задачи. Сопоставление условий точное, без догадок о тексте."""
     version = require_text(version, "version", 128)
     conditions = require_text(conditions, "conditions", 500)
@@ -196,7 +212,8 @@ def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int |
 
     plans = {p["id"]: p for p in packet.get("experiments", []) if not p.get("withdrawal")}
     relevant = {h for p in plans.values() if not _differences(p, version, conditions) for h in p["hypotheses"]}
-    attempts, attempted, warnings = attempt_history(packet.get("attempts", []), plans, version, conditions)
+    attempts, attempted, warnings = attempt_history(packet.get("attempts", []), plans, version, conditions,
+                                                    retry_failed=retry_failed)
     relevant.update(h for a in attempts if not a["reasons"] for h in a["hypotheses"])
     claims = [c for c in packet["claims"] if c["id"] in relevant]
     states = {c["id"]: c["state"] for c in claims}

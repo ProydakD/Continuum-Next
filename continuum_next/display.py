@@ -137,6 +137,8 @@ def render_recommendation(result: dict) -> str:
                      f"{attempt['source']} · повтор: {attempt['retry_when']}")
         if attempt["reasons"]:
             lines.append("  Не применено: " + ", ".join(attempt["reasons"]))
+        if attempt.get("retry_requested"):
+            lines.append("  Для этого расчёта причина сбоя считается устранённой. Запись не изменена.")
     for warning in result["warnings"]:
         lines.append("Внимание: " + warning["reason"] + " (подробности в --json).")
     return "\n".join(lines)

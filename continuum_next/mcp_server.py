@@ -379,10 +379,11 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
     def continuum_recommend(task_id: TaskId, version: Version, conditions: Short,
                             revision: Revision | None = None, max_seconds: Amount | None = None,
                             max_cost: Amount | None = None, max_risk: Risk | None = None,
-                            watch_digest: Digest | None = None) -> dict[str, Any]:
-        """Rank tests, not permission to run. Pin revision + watch_digest for live, revision alone for history."""
+                            watch_digest: Digest | None = None, retry_failed: Ids | None = None) -> dict[str, Any]:
+        """Rank tests, not permission to run. Pin revision + watch_digest for live, revision alone for history.
+        For a what-if ranking after reviewing retry_when, list the resolved failed attempt IDs in retry_failed."""
         result = recommend(pinned(task_id, revision, watch_digest), version=version, conditions=conditions,
-                           max_seconds=max_seconds, max_cost=max_cost, max_risk=max_risk)
+                           max_seconds=max_seconds, max_cost=max_cost, max_risk=max_risk, retry_failed=retry_failed)
         if len(canonical(result).encode()) > 24576:
             raise ValueError("recommendation too large; use local recommend or page through continuum_handoff")
         return result
