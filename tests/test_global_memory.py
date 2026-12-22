@@ -399,8 +399,9 @@ class GlobalMemory(unittest.TestCase):
             self.assertFalse(store.recall("quantity", limit=5)["history_omitted"])
         self.assertFalse(self.project.db.exists())
 
-    def sample_archive(self):
-        snapshot = Path(__file__).resolve().parents[1] / "examples/mempalace.jsonl"
+    def sample_archive(self, snapshot=None):
+        if snapshot is None:
+            snapshot = Path(__file__).resolve().parents[1] / "examples/mempalace.jsonl"
         folder = self.home / "archives"
         db = folder / "export.sqlite3"
         report = import_drawers(snapshot, wing="orders", workspace="orders", target=db,
@@ -413,6 +414,27 @@ class GlobalMemory(unittest.TestCase):
         pins.mkdir()
         (pins / "catalog.sha256").write_text(sha256(catalog.read_bytes()).hexdigest(), encoding="ascii")
         return catalog, db, before
+
+    def long_archive(self, texts):
+        snapshot = self.root / "panel.jsonl"
+        items = [dict(drawer_id=f"case-{i}", wing="orders", room="contracts", content=text)
+                 for i, text in enumerate(texts)]
+        snapshot.write_text("".join(canonical(item) + "\n" for item in items), encoding="utf-8")
+        _, db, before = self.sample_archive(snapshot)
+        bind(self.home, self.project.identity, wings=["orders"])
+        return Archive(resolve_project(self.path, self.home)), db, before
+
+    def test_long_archive_notes_do_not_consume_the_candidate_budget(self):
+        texts = ["part " + str(i) + " " + "bar " * 5430 + "quartz" for i in range(5)]
+        archive, db, before = self.long_archive(texts)
+        for mode, limit in (("lexical", 5), ("concepts", 10), ("auto", 3)):
+            page = archive.search("orders", "quartz", limit=limit, mode=mode)
+            self.assertEqual(len(page["matches"]), min(5, limit))
+            self.assertEqual(len({m["task_id"] for m in page["matches"]}), min(5, limit))
+            self.assertEqual(page["omitted_tasks"], max(0, 5 - limit))
+            self.assertEqual(page["has_more"], limit < 5)
+            self.assertEqual((page["action"], page["usable"]), ("recheck", False))
+        self.assertEqual(sha256(db.read_bytes()).hexdigest(), before)
 
     def test_auto_archive_falls_back_only_for_encoder_failure(self):
         self.sample_archive()

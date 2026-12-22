@@ -227,9 +227,18 @@ class Archive:
     def _search(self, wing: str, query: str, group: str, limit: int, mode: str, selected: str,
                 *, warning: str | None = None) -> dict:
         store, side = self._open(wing, group, hybrid=selected == "hybrid")
-        cards = store.context(query, wing, limit=5 if selected == "multilingual" else limit,
-                              semantic=selected != "lexical")
-        words = [m["task_id"] for m in cards["matches"]]
+        # Здесь нужны только ID. Не расходуем промежуточный бюджет на
+        # тексты неподтверждённых заметок. Проверяем каждую отдельно ниже.
+        count = 5 if selected == "multilingual" else limit
+        words = []
+        page = "first"
+        while True:
+            cards = store.context(query, wing, limit=count - len(words), semantic=selected != "lexical",
+                                  for_use=True, page=page)
+            words.extend(m["task_id"] for m in cards["matches"])
+            page = cards["next_page"]
+            if not page or len(words) >= count:
+                break
         if selected == "multilingual":
             # Ещё одна позиция различает полную и усечённую страницы без чтения лишнего текста.
             offsets = self._passages(store.path.stem, query, words, limit + 1)
