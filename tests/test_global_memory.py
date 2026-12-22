@@ -639,6 +639,27 @@ class GlobalMemory(unittest.TestCase):
         self.assertEqual(degraded["archive_errors"], ["orders"])
         self.assertTrue(degraded["current"]["matches"])
 
+    def test_staged_project_rechecks_workspace_after_snapshot_change(self):
+        store = ProjectStore(self.project)
+        ws = self.project.workspace
+        self.assertEqual(store.rebuild_index(ws, staged=True)["tasks"], 0)
+        store.remember(**FACT)
+        other = Store(store.path)
+        with other._tx(write=True) as db:
+            db.execute("DELETE FROM search_terms WHERE workspace=?", (ws,))
+        self.assertFalse(store.status(ws)["index_ready"])
+        read = store._packet
+
+        def interleave(*args):
+            other.create_task("Other", "Test", "Check", workspace="foreign")
+            return read(*args)
+
+        with (patch.object(store, "_packet", side_effect=interleave),
+              self.assertRaisesRegex(IntegrityError, "another workspace")):
+            store.rebuild_index(ws, staged=True)
+        self.assertFalse(other.status(ws)["index_ready"])
+        self.assertEqual(other.audit("foreign")["events"], 1)
+
     def test_cli_and_auto_config_do_not_pin_installation_directory(self):
         def cli(cwd, *args, status=0):
             env = dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parents[1]))
@@ -659,6 +680,7 @@ class GlobalMemory(unittest.TestCase):
         cli(self.path, "--watch", "unknown", "project", status=2)
         saved = cli(self.path, "remember", "Пример", "--text", "Проверка количества")
         self.assertEqual(cli(self.sub, "recall", "Пример")["current"]["matches"][0]["task_id"], saved["task_id"])
+        self.assertEqual(cli(self.sub, "reindex", "--staged"), cli(self.path, "reindex"))
         audit = cli(self.path, "audit")
         self.assertEqual(audit["events"], 3)
         target = self.root / "backup.sqlite3"
