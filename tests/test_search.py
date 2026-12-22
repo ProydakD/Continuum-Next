@@ -100,6 +100,21 @@ class ProjectSearch(unittest.TestCase):
         self.store.create_task("carpet", "UI", "Review")
         self.assertEqual(self.find("car pet", semantic=True), [])
 
+    def test_split_code_needs_real_camel_boundaries_not_just_folded_letters(self):
+        carpet = self.store.create_task("carpet", "app", "Next")["id"]
+        wrong = self.store.create_task("caRpet", "app", "Next")["id"]
+        proper = self.store.create_task("client.carPet", "app", "Next")["id"]
+        for query in ("car_pet", "car-pet", "где car_pet"):
+            with self.subTest(query=query):
+                found = self.find(query, semantic=True)
+                self.assertIn(proper, found)
+                self.assertNotIn(carpet, found)
+                self.assertNotIn(wrong, found)
+        upper = self.store.create_task("HTTPServerDelay", "app", "Next")["id"]
+        self.assertEqual(self.find("http_server_delay", semantic=True), [upper])
+        self.assertEqual(self.find("http_server_delay"), [])
+        self.assertEqual(self.find("car_pet"), [])
+
     def test_compound_segments_survive_namespaces_and_extensions(self):
         names = ("client.refresh_token", "refresh_token.json", "cfg::refresh-token:field")
         targets = [self.store.create_task(name, "UI", "Next")["id"] for name in names]

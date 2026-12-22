@@ -19,7 +19,7 @@ _TRACKED = ("events", "search_snapshots", "search_terms")
 _TRIGGERS = {f"search_v1_{table}_{op}": (table, op)
              for table in _TRACKED for op in ("insert", "update", "delete")}
 _OBJECTS = (*_TRIGGERS, "search_dirty", "search_snapshots", "search_terms", "search_by_task")
-_COMPLETE = ":complete:v4"  # После v3 индексируются составные сегменты внутри квалифицированных имён.
+_COMPLETE = ":complete:v5"  # Сегменты пути и регистровые границы составных имён.
 
 
 def installed(conn: sqlite3.Connection) -> bool:

@@ -51,16 +51,33 @@ def _root(word: str) -> str:
     return "root:" + stem
 
 
-def _keys(*parts: str) -> set[str]:
-    text = " ".join(parts).casefold()
+_SPLIT_NAME = re.compile(r"[ _-]|(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
+
+
+def _name_parts(token: str) -> list[str]:
+    parts = _SPLIT_NAME.split(token)
+    if not 2 <= len(parts) <= 5 or any(len(p) < 2 or p.casefold() in _STOP for p in parts):
+        return []
+    return [p.casefold() for p in parts]
+
+
+def _keys(*parts: str, query: bool = False) -> set[str]:
+    raw = " ".join(parts)
+    text = raw.casefold()
     words = set(_WORD.findall(text)) - _STOP
     codes = set(_CODE.findall(text))
     # client.refresh_token и refresh_token.json содержат целое имя;
     # внутри самого refresh_token_extra подстроки не выделяем.
     qualified = {part for code in codes if "." in code or ":" in code
                  for part in re.split(r"[.:]+", code) if _CODE.fullmatch(part)}
+    camel = set()
+    if not query:
+        for name in _NAME.findall(raw):
+            if (len(name) <= 128 and name.isalnum() and name != name.lower()
+                    and (pieces := _name_parts(name))):
+                camel.add("camel:" + "_".join(pieces))
     return ({"word:" + w for w in words} | {_root(w) for w in words}
-            | {"code:" + code for code in codes | qualified})
+            | {"code:" + code for code in codes | qualified} | camel)
 
 
 def _identifiers(*parts: str) -> set[str]:
@@ -124,21 +141,20 @@ def _alias(word: str) -> str:
 
 
 def _identifier_forms(query: str) -> dict[str, int]:
-    """Расширяем лишь целое имя, используя уже проиндексированные слова и коды."""
+    """Расширяем лишь целое имя с явными границами частей."""
     if len(query) > 128 or not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9]*(?:[ _-][a-zA-Z0-9]+)*", query):
         return {}
-    parts = re.split(r"[ _-]|(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", query)
-    if not 2 <= len(parts) <= 5 or any(len(p) < 2 or p.casefold() in _STOP for p in parts):
+    words = _name_parts(query)
+    if not words:
         return {}
-    words = [p.casefold() for p in parts]
     forms = {"code:" + sep.join(words): 3 for sep in ("_", "-")}
     if " " in query:
-        # У слова из текста индекс уже потерял регистр: car pet не должно находить carpet.
+        # Точное имя вывода может быть сильнее упоминания в тексте.
         suffix = "".join(word.capitalize() for word in words[1:])
         for first in (words[0], words[0].capitalize()):
             forms["id:" + first + suffix] = 5
-    elif "_" in query or "-" in query:
-        forms["word:" + "".join(words)] = 5
+    if " " in query or "_" in query or "-" in query:
+        forms["camel:" + "_".join(words)] = 5
     return forms
 
 
@@ -149,7 +165,7 @@ class Query:
                  encoder_dir: str | Path | None = None, full_scan: bool = False):
         text = query if query else (focus["title"] + " " + focus["objective"] if focus else "")
         self.terms: dict[str, tuple[str, int]] = {}
-        for key in sorted(_keys(text)):
+        for key in sorted(_keys(text, query=True)):
             if key.startswith("word:"):
                 root = _root(key[5:])
                 self.terms[key] = (root, 4)
