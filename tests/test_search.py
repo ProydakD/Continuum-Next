@@ -88,6 +88,18 @@ class ProjectSearch(unittest.TestCase):
         self.store.create_task("carpet", "UI", "Review")
         self.assertEqual(self.find("car pet", semantic=True), [])
 
+    def test_code_variant_and_its_alias_do_not_outvote_exact_title(self):
+        for code, variant in (("refresh_token", "refresh-token"), ("error-code", "error_code"),
+                              ("HTTP_server_error", "http-server-error"), ("syncQueue", "sync-queue")):
+            with self.subTest(code=code):
+                exact = self.store.create_task(code, "UI", "Check")["id"]
+                alternative = self.store.create_task("rotate " + variant, "UI", "Check")["id"]
+                self.store.rebuild_index()
+                for group in ([code, "rotate"], [code, "rotate", variant]):
+                    self.assertEqual(self.find(code, semantic=[group], limit=1), [exact])
+                    self.assertIn(alternative, self.find(code, semantic=[group]))
+                self.assertEqual(self.find(code, limit=1), [exact])
+
     def test_literal_ids_even_when_words_are_stopwords(self):
         examples = ["a-", "AND::", "of_", "a."]
         self.store.checkpoint_task(self.target, "Далее", "Наблюдения", expected_revision=3, entries=[

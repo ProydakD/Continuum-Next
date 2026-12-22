@@ -117,7 +117,7 @@ def _alias(word: str) -> str:
     return "code:" + word if _CODE.fullmatch(word) else _root(word)
 
 
-def _identifier_forms(query: str) -> dict[str, tuple[str, int]]:
+def _identifier_forms(query: str) -> dict[str, int]:
     """Расширяем лишь целое имя, используя уже проиндексированные слова и коды."""
     if len(query) > 128 or not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9]*(?:[ _-][a-zA-Z0-9]+)*", query):
         return {}
@@ -125,15 +125,14 @@ def _identifier_forms(query: str) -> dict[str, tuple[str, int]]:
     if not 2 <= len(parts) <= 5 or any(len(p) < 2 or p.casefold() in _STOP for p in parts):
         return {}
     words = [p.casefold() for p in parts]
-    whole = "word:" + "".join(words)
-    forms = {"code:" + sep.join(words): (whole, 3) for sep in ("_", "-")}
+    forms = {"code:" + sep.join(words): 3 for sep in ("_", "-")}
     if " " in query:
         # У слова из текста индекс уже потерял регистр: car pet не должно находить carpet.
         suffix = "".join(word.capitalize() for word in words[1:])
         for first in (words[0], words[0].capitalize()):
-            forms["id:" + first + suffix] = (whole, 5)
+            forms["id:" + first + suffix] = 5
     elif "_" in query or "-" in query:
-        forms[whole] = (whole, 5)
+        forms["word:" + "".join(words)] = 5
     return forms
 
 
@@ -174,9 +173,14 @@ class Query:
                         self.terms[term] = (key, weight)
             for alias in aliases:
                 self.terms.setdefault(alias, (key, 2))
-        if query and semantic is not False:
-            for term, vote in _identifier_forms(query).items():
-                self.terms.setdefault(term, vote)
+        if query and semantic is not False and (forms := _identifier_forms(query)):
+            # Варианты разделителя и синонимы голосуют за один исходный код.
+            name = _alias(query)
+            slot = self.terms[name][0] if name in self.terms else name
+            for term, weight in forms.items():
+                previous = self.terms.get(term)
+                if previous is None or (previous[0] == slot and previous[1] < weight):
+                    self.terms[term] = (slot, weight)
         if not focus and not self.terms:
             raise ValueError("context needs search terms or a task_id")
         self.vectors = None
