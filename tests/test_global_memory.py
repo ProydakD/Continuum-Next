@@ -342,6 +342,29 @@ class GlobalMemory(unittest.TestCase):
         (pins / "catalog.sha256").write_text(sha256(catalog.read_bytes()).hexdigest(), encoding="ascii")
         return catalog, db, before
 
+    def test_auto_archive_falls_back_only_for_encoder_failure(self):
+        self.sample_archive()
+        bind(self.home, self.project.identity, wings=["orders"])
+        project = resolve_project(self.path, self.home)
+        archive = Archive(project)
+        (self.home / "model").mkdir()
+        result = ProjectStore(project).recall("quantity")
+        self.assertEqual(result["archive_errors"], [])
+        self.assertEqual(result["archive_encoder_fallback"], ["orders"])
+        self.assertEqual(result["history"][0]["action"], "recheck")
+        page = archive.search("orders", "quantity")
+        self.assertEqual((page["mode"], page["search_mode"]), ("auto", "concepts"))
+        self.assertIn("encoder_warning", page)
+        with self.assertRaises(EncoderError):
+            archive.search("orders", "quantity", mode="hybrid")
+        (self.home / "dist/passages.sha256").write_text("0" * 64, encoding="ascii")
+        with self.assertRaises(IntegrityError):
+            archive.search("orders", "quantity?")
+        with patch.object(Archive, "_passages", side_effect=EncoderError("encoder unavailable")):
+            page = archive.search("orders", "quantity?")
+            self.assertEqual(page["search_mode"], "concepts")
+            self.assertTrue(page["matches"])
+
     def test_bad_catalog_entry_does_not_hide_current_or_adjacent_notes(self):
         catalog, _, _ = self.sample_archive()
         pin = self.home / "dist/catalog.sha256"

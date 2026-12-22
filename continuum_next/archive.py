@@ -194,6 +194,15 @@ class Archive:
                 selected = "multilingual"
             else:
                 selected = "hybrid" if (self.project.home / "model").is_dir() else "concepts"
+        try:
+            return self._search(wing, query, group, limit, mode, selected)
+        except embeddings.EncoderError as exc:
+            if mode != "auto" or selected not in ("hybrid", "multilingual"):
+                raise
+            return self._search(wing, query, group, limit, mode, "concepts", warning=str(exc))
+
+    def _search(self, wing: str, query: str, group: str, limit: int, mode: str, selected: str,
+                *, warning: str | None = None) -> dict:
         store, side = self._open(wing, group, hybrid=selected == "hybrid")
         cards = store.context(query, wing, limit=5 if selected == "multilingual" else limit,
                               semantic=selected != "lexical")
@@ -215,7 +224,8 @@ class Archive:
                             "date": origin.get("date"), "redacted": key in side.get("redacted", []),
                             "source": (origin.get("source") or "")[:220] or None, "preview": preview,
                             "preview_offset": start, "has_more": len(text) > len(preview)})
-        return _history(wing=wing, group=group, mode=mode, search_mode=selected, matches=matches,
+        diagnostics = {"encoder_warning": warning} if warning else {}
+        return _history(wing=wing, group=group, mode=mode, search_mode=selected, matches=matches, **diagnostics,
                         omitted_tasks=omitted, has_more=bool(omitted) or len(offsets) > limit)
 
     def show(self, wing: str, task_id: str | None = None, drawer_id: str | None = None,
