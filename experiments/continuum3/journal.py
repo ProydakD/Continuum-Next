@@ -135,11 +135,24 @@ class Journal:
         if episode == 0 and (not attempt.get("new_version") or not observations or
                              attempt["new_version"] == observations[0]["version"]):
             raise ValueError("expected a replacement version")
-        actual = _record(self.store, episode, observations, rule, attempt)
+        actual = _record(self.store, episode, observations, rule,
+                         {k: v for k, v in attempt.items() if k != "new_version"})
         self.episodes.append((_identity(actual or observations[0]), attempt.get("new_version")))
         if actual is not None:
             self.published.append(_json(actual))
         return actual
+
+    def observations(self):
+        result = []
+        for event in _events(self.store):
+            if event["action"] != "completed":
+                continue
+            for row in event["payload"]["entries"]:
+                if row["kind"] == "attempt":
+                    result.append(json.loads(row["result"]))
+                elif row["kind"] == "evidence" and row["claim"].startswith("sample."):
+                    result.append(json.loads(row["text"]))
+        return result
 
     def read(self) -> list[dict]:
         actual = list(_rules(self.store).values())
