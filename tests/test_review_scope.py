@@ -65,6 +65,22 @@ class WorktreeReview(unittest.TestCase):
         return (self.action(store, self.note), self.action(store, self.task),
                 store.project_rules(self.ws)["rules"][0]["current"], self.action(store, self.control))
 
+    def test_verification_search_uses_local_projection_after_another_worktree_rebuild(self):
+        main, exp = [self.open(p, actor="tester") for p in (self.main, self.exp)]
+        ws, key = self.ws, self.control
+        revision = main.handoff(key, ws)["task"]["revision"]
+        main.reopen_task(key, "new review", "check", ws, expected_revision=revision)
+        main.claim_task(key, ws, expected_revision=revision + 1)
+        main.verify_source(key, "basis", ws, expected_revision=revision + 2, conditions="local",
+                           reason="localUniqueReview", sha256=sha256(self.original).hexdigest())
+        for writer in (exp, main):
+            writer.rebuild_index(ws)
+            for view, expected in ((exp, []), (main, [key])):
+                args = dict(query="localUniqueReview", workspace=ws, page="first")
+                packet = view.context(**args)
+                self.assertEqual(packet, view.context(**args, full_scan=True))
+                self.assertEqual([m["task_id"] for m in packet["matches"]], expected)
+
     def test_global_confirmation_is_independent_and_idempotent(self):
         exp = self.open(self.exp)
         local = exp.scan(self.ws)

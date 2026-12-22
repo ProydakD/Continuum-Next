@@ -176,6 +176,21 @@ class ProjectSearch(unittest.TestCase):
         self.assertTrue(card["rule"]["retired"])
         self.assertFalse(card["rule"]["usable"])
 
+    def test_verification_hits_follow_the_current_check_not_the_history(self):
+        self.store.verify_source(self.target, "probe", expected_revision=3, conditions="dev", version="newTag",
+                                 reason="tracerTag")
+        for query in ("newTag", "tracerTag"):
+            self.assertEqual(self.find(query), [self.target])
+        limited = self.store.context("tracerTag", for_use=True)
+        self.assertNotIn("tracerTag", canonical(limited))
+        self.assertEqual(limited["matches"][0]["claims"][0]["action"], "recheck")
+        self.store.verify_source(self.target, "probe", expected_revision=4, conditions="dev", version="old",
+                                 reason="replacementTag")
+        self.assertEqual(self.find("tracerTag"), [])
+        self.assertEqual(self.find("replacementTag"), [self.target])
+        self.store.rebuild_index()
+        self.assertEqual(self.find("replacementTag"), [self.target])
+
     def test_matching_does_not_make_stale_evidence_usable(self):
         self.store.verify_source(self.target, "probe", expected_revision=3, conditions="dev", version="new",
                                  reason="Смена поставщика")

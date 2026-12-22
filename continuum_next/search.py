@@ -106,6 +106,8 @@ def document(packet: dict) -> tuple[set[str], set[str], dict[str, set[str]]]:
     for row in packet["evidence"]:
         claims[row["claim"]].update(_keys(row["id"], row["source"], row["text"]),
                                     _identifiers(row["id"], row["source"]))
+        if (check := row.get("verification")) and not check.get("pending"):
+            claims[row["claim"]].update(_keys(check.get("reason", ""), check.get("version", "")))
     for row in packet["attempts"] + packet["experiments"]:
         terms = attempt_keys(row)
         for key in row["hypotheses"]:
