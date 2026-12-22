@@ -1,0 +1,280 @@
+{
+  "legacy": "0f19fe34e106f18624063a621faaa208d4af4653",
+  "archive_revision": "0abe7fe015647f67e6f4d15e6f52d9cb61d0e632",
+  "python": "3.13.9",
+  "sqlite": "3.50.4",
+  "platform": "win32",
+  "core_sha256": "710f5f90ec0860e8a8669abdfbef166ebb712bbb10f73761812f70cd79a786a0",
+  "checked": {
+    "artifacts/dispatch-01/trial.sqlite3": {
+      "schema": 1,
+      "source_sha256": "339c039e00e6f77e2325c597384d2e488149d09eed416eed2d6b41ba6da9dee8",
+      "audits": [
+        {
+          "workspace": "lab",
+          "tasks": 12,
+          "events": 60,
+          "anchor": "f0e21f0f5f0f61f18f9031100b006520d54c1d8e8b55cf67ec8a2c2a58ca6a48"
+        }
+      ],
+      "events": 60,
+      "events_sha256": "926dc37be5db5b373cdab46ddf15012dbdddb74754d347328f429a640abc7b0e",
+      "tasks": 12,
+      "ids_sha256": "9a7ae1703685d556f07ea06bc07146acaae2ce14ded006ffb6be84aa1c02e73e",
+      "withdrawals": 6,
+      "withdrawals_sha256": "77b421db0c0e6840c3b08b9ac8aafbc12f40ef497a2b438943d9ae68ee3efc66",
+      "unscoped_reviews": 0,
+      "upgraded": 3,
+      "legacy_refusal": "not a Continuum Next database or unsupported version",
+      "rollback": true,
+      "ordinary_write_schema": 2,
+      "scoped_write_test": false
+    },
+    "artifacts/dispatch-02/trial.sqlite3": {
+      "schema": 1,
+      "source_sha256": "b3d586bd8ff677236bc865dfab07e9e889aaa3ea321276c08ca976828d05fb43",
+      "audits": [
+        {
+          "workspace": "lab",
+          "tasks": 12,
+          "events": 60,
+          "anchor": "7bad8734ddfe385180ed22bd48bbf9c532ee42445f6ed5495e3a0ab6d910ccb4"
+        }
+      ],
+      "events": 60,
+      "events_sha256": "192c558492ffc07259a3aea3aa22a5ca7ea8a7de306a643a8849b4148d7318bf",
+      "tasks": 12,
+      "ids_sha256": "7a1e54ff54913c3bbdcc880eaf1b6c7e1d5e85f7063a6e1d88435a6ff62e2e67",
+      "withdrawals": 6,
+      "withdrawals_sha256": "8045fc96da8f1cdd67f4fe9945baba10d75df13c2bf9c97a20835122fff0f2e3",
+      "unscoped_reviews": 0,
+      "upgraded": 3,
+      "legacy_refusal": "not a Continuum Next database or unsupported version",
+      "rollback": true,
+      "ordinary_write_schema": 2,
+      "scoped_write_test": false
+    },
+    "artifacts/dispatch-03/trial.sqlite3": {
+      "schema": 1,
+      "source_sha256": "cf1fbf6f4ecbace86c3e85b77a57f7cc47ea8baba40cc5aeaba8aaf066108535",
+      "audits": [
+        {
+          "workspace": "lab",
+          "tasks": 12,
+          "events": 60,
+          "anchor": "54f02dab0e73020d8584b47dd3a3265deeb3c599b12ee40bcf6021d5a4ccab51"
+        }
+      ],
+      "events": 60,
+      "events_sha256": "6840623f898c8a0c89e5193e5bce3f591191d6b2acd1c8251842021f22eaa6da",
+      "tasks": 12,
+      "ids_sha256": "a6b855f4ccdc90b8f3fca971864e063903475c7cb5e8b93192e3f9e01318adc6",
+      "withdrawals": 6,
+      "withdrawals_sha256": "bc32ed0250343e3e47868f4b67d21c0b708dae45a8a39145132529d1f7ecb102",
+      "unscoped_reviews": 0,
+      "upgraded": 3,
+      "legacy_refusal": "not a Continuum Next database or unsupported version",
+      "rollback": true,
+      "ordinary_write_schema": 2,
+      "scoped_write_test": false
+    },
+    "artifacts/dispatch-04/trial.sqlite3": {
+      "schema": 1,
+      "source_sha256": "c04ea4265bdf69b0f38f8df24d6d2d4b494629ca5822eff733f5e9b207dc32e6",
+      "audits": [
+        {
+          "workspace": "lab",
+          "tasks": 12,
+          "events": 60,
+          "anchor": "822fbe5c4d581a48c254f6e48fefdddf8e02ae2463994a999fef8d0a8bed661d"
+        }
+      ],
+      "events": 60,
+      "events_sha256": "c75767cc3b3b217e64ffcde98bfa7a64c4b32f6cd62a8a9c741de4024aed8f53",
+      "tasks": 12,
+      "ids_sha256": "4845776f31f8b9c530915cf9330eb7508e2093c7e255ef43209ea7fc416d086d",
+      "withdrawals": 6,
+      "withdrawals_sha256": "918b16c7e4e92e1342db5d64f099b2235ce555212e08d7c857a030de1c1ce1a1",
+      "unscoped_reviews": 0,
+      "upgraded": 3,
+      "legacy_refusal": "not a Continuum Next database or unsupported version",
+      "rollback": true,
+      "ordinary_write_schema": 2,
+      "scoped_write_test": false
+    },
+    "artifacts/field-01/handoff.sqlite3": {
+      "schema": 1,
+      "source_sha256": "ed500c91788a7c95c15451663024e0578f2fed42df939959aa0efbbb7c6ac41e",
+      "audits": [
+        {
+          "workspace": "inventory",
+          "tasks": 1,
+          "events": 10,
+          "anchor": "c324a1aba72a63557444a56a5e2c359e6d594568d915b5a39ead58716d0dd220"
+        }
+      ],
+      "events": 10,
+      "events_sha256": "11b7e62627a1a126093efa9622acb418f8ff3a01559a79227c3ef79076b6c452",
+      "tasks": 1,
+      "ids_sha256": "5573a5f0e4bafa6f894a9969c730231b180e0cb16ac6e74af00f309062e254f4",
+      "withdrawals": 0,
+      "withdrawals_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "unscoped_reviews": 0,
+      "upgraded": 3,
+      "legacy_refusal": "not a Continuum Next database or unsupported version",
+      "rollback": true,
+      "ordinary_write_schema": 2,
+      "scoped_write_test": false
+    },
+    "artifacts/formats-01/trial.sqlite3": {
+      "schema": 1,
+      "source_sha256": "e6f5dcd0db78f052ccacbd2e8760f127675bcb7e2343ce31c533b2a9a1b92329",
+      "audits": [
+        {
+          "workspace": "lab",
+          "tasks": 10,
+          "events": 50,
+          "anchor": "e7d0db5e53416a473199700e9045d9e6988454d6f2de6db8f9dff43465f762ad"
+        }
+      ],
+      "events": 50,
+      "events_sha256": "2cfa3d94b30c41b7e098b7cbf41062eea00f862034b8b35a0bc0c32fb5e4c4aa",
+      "tasks": 10,
+      "ids_sha256": "c146e2c2c1a43941662b94d82143e4a08151ec2b528f1d2a4f458b6f6f768bf3",
+      "withdrawals": 7,
+      "withdrawals_sha256": "d75d575e74907f8c5ee6182dcce49fc936466d9c9b890544ab07e4b1482f05e7",
+      "unscoped_reviews": 0,
+      "upgraded": 3,
+      "legacy_refusal": "not a Continuum Next database or unsupported version",
+      "rollback": true,
+      "ordinary_write_schema": 2,
+      "scoped_write_test": false
+    },
+    "artifacts/formats-transfer-01/trial.sqlite3": {
+      "schema": 1,
+      "source_sha256": "b4d790f9a964355c85a218d47a7114767fe8eba69ae1bbfd572243f0a0000c7a",
+      "audits": [
+        {
+          "workspace": "lab",
+          "tasks": 1,
+          "events": 5,
+          "anchor": "094811d07b86ff9cc3b8e8e35b2abafcabad9e6d7c4a5061504f86853a56d3fa"
+        }
+      ],
+      "events": 5,
+      "events_sha256": "1462de41e16312f461d52a022dbe192bff0627bdcddbaa7e0430e408e6ecb236",
+      "tasks": 1,
+      "ids_sha256": "c9cea60684490337ee256680d052f36f3dd49dc897c8d098dbc60040579e9a67",
+      "withdrawals": 0,
+      "withdrawals_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "unscoped_reviews": 0,
+      "upgraded": 3,
+      "legacy_refusal": "not a Continuum Next database or unsupported version",
+      "rollback": true,
+      "ordinary_write_schema": 2,
+      "scoped_write_test": false
+    },
+    "artifacts/relay-01/relay.sqlite3": {
+      "schema": 1,
+      "source_sha256": "48544111e140a2a76af4ac60bca9595539678e671e42cb57e1e0c67bee5ff808",
+      "audits": [
+        {
+          "workspace": "lab",
+          "tasks": 1,
+          "events": 7,
+          "anchor": "3343de509f16299431b0fc5667bf2a7b1335de4cf6bfa5edd13b609e92d51015"
+        }
+      ],
+      "events": 7,
+      "events_sha256": "dca3f39ba6dd02c66665d4fb5d13233a4e3de8febd1d6ec72d6fd2eea3101d9a",
+      "tasks": 1,
+      "ids_sha256": "c1e8fe231a217c64d232fe86ab6711fdfad529043e1e08bb651184f8a5447b3f",
+      "withdrawals": 0,
+      "withdrawals_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "unscoped_reviews": 0,
+      "upgraded": 3,
+      "legacy_refusal": "not a Continuum Next database or unsupported version",
+      "rollback": true,
+      "ordinary_write_schema": 2,
+      "scoped_write_test": false
+    },
+    "artifacts/relay-v2-01/relay.sqlite3": {
+      "schema": 1,
+      "source_sha256": "9ea260e70a038d63ec992c35dc901ebe300f0d299901cb0107dd94847cf381d5",
+      "audits": [
+        {
+          "workspace": "lab",
+          "tasks": 32,
+          "events": 224,
+          "anchor": "f160d0c1f5c52268e8ff8cdf4daa54bb949d6d11db5c8613fd0964c2abd9e39a"
+        }
+      ],
+      "events": 224,
+      "events_sha256": "095cbf265af8902adceee2f6a7b8ed093f6b0ddbb7ca4b6fd3769df3c727c18e",
+      "tasks": 32,
+      "ids_sha256": "221891a78261833156147a68206da42ca61061ab80965fcd9eaba4dd9c8f7c8b",
+      "withdrawals": 0,
+      "withdrawals_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "unscoped_reviews": 0,
+      "upgraded": 3,
+      "legacy_refusal": "not a Continuum Next database or unsupported version",
+      "rollback": true,
+      "ordinary_write_schema": 2,
+      "scoped_write_test": false
+    },
+    "stock_audit/research/work.sqlite3": {
+      "schema": 1,
+      "source_sha256": "31b31652dc8a5b47596f3664fcd740284bde5b553ed4753c96eccf5e801fbc38",
+      "audits": [
+        {
+          "workspace": "inventory",
+          "tasks": 1,
+          "events": 18,
+          "anchor": "cac8322a5ef8fc2f4dd82621643e1cc6d93c2f75ba2907058eb42ac2b8e04c4e"
+        }
+      ],
+      "events": 18,
+      "events_sha256": "bb995f23733f628c3694d3858688d7c68438a98cc1945978effb9065c889dc65",
+      "tasks": 1,
+      "ids_sha256": "5573a5f0e4bafa6f894a9969c730231b180e0cb16ac6e74af00f309062e254f4",
+      "withdrawals": 0,
+      "withdrawals_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "unscoped_reviews": 0,
+      "upgraded": 3,
+      "legacy_refusal": "not a Continuum Next database or unsupported version",
+      "rollback": true,
+      "ordinary_write_schema": 2,
+      "scoped_write_test": false
+    },
+    "synthetic-2.2.0": {
+      "schema": 2,
+      "source_sha256": "e9fcac697ebe7d7c9a1ca47bdc2cf6e08835c95bca2e0b92ef78cc36ad9bce21",
+      "audits": [
+        {
+          "workspace": "lab",
+          "tasks": 1,
+          "events": 5,
+          "anchor": "2fcfe6ec4bb54b32a6132826850cfd8ab9ebc6601cd5cd74e0a60dc2823b0a33"
+        },
+        {
+          "workspace": "other",
+          "tasks": 1,
+          "events": 1,
+          "anchor": "94fa8e60282a4fd7f936376d8455798d47bbaa9f9735719df37b0b6aee6099d8"
+        }
+      ],
+      "events": 6,
+      "events_sha256": "aa080d2fe1ba538bd70080dc174c6c8d61324ae0328b35c44f5f28f68c55a7bc",
+      "tasks": 2,
+      "ids_sha256": "905e48bd14c9285ff8e13da872911c8cc688d163031cfc22abb2115bf14db271",
+      "withdrawals": 1,
+      "withdrawals_sha256": "2a6b63b0b65c2b72549a84bf348c47c94079379a435449532a4220a374629f2f",
+      "unscoped_reviews": 1,
+      "upgraded": 3,
+      "legacy_refusal": "not a Continuum Next database or unsupported version",
+      "rollback": true,
+      "ordinary_write_schema": null,
+      "scoped_write_test": true
+    }
+  }
+}
