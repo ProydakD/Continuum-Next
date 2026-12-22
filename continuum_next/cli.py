@@ -357,7 +357,7 @@ def execute(args: argparse.Namespace) -> dict | None:
     if cmd == "check-file":
         return check_file(store, args)
     if cmd == "show":
-        return store.handoff(args.task, ws, args.at)
+        return store.pinned_handoff(args.task, ws, args.at)
     if cmd == "select":
         return store.select(args.task, args.ids, ws, revision=args.at, version=args.version,
                             conditions=args.conditions)

@@ -59,6 +59,22 @@ class LeaseCases(StoreCase):
         with patch("continuum_next.store.time.time", return_value=7300):
             self.assertEqual(self.b.claim_task(self.key, expected_revision=3)["lease_owner"], "b")
 
+    def test_live_handoff_marks_expiry_without_changing_history(self):
+        from continuum_next.cli import render
+
+        with patch("continuum_next.store.time.time", return_value=100):
+            self.a.claim_task(self.key, expected_revision=1, lease_seconds=30)
+            self.assertTrue(self.b.pinned_handoff(self.key)["task"]["lease_active"])
+        before = self.a.audit()
+        with patch("continuum_next.store.time.time", return_value=130):
+            live = self.b.pinned_handoff(self.key)
+            self.assertFalse(live["task"]["lease_active"])
+            self.assertIn("аренда истекла", render(live))
+            history = self.b.pinned_handoff(self.key, revision=2)
+            self.assertNotIn("lease_active", history["task"])
+            self.assertNotIn("аренда истекла", render(history))
+        self.assertEqual(self.a.audit(), before)
+
     def test_expiry_takeover_and_stale_writer(self):
         with patch("continuum_next.store.time.time", return_value=100):
             self.a.claim_task(self.key, expected_revision=1, lease_seconds=90)

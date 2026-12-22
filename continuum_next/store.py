@@ -421,13 +421,16 @@ class Store:
 
     def pinned_handoff(self, task_id: str, workspace: str = "lab", revision: int | None = None,
                        watch_digest: str | None = None) -> dict:
-        if watch_digest is None:
+        if watch_digest is None and revision is not None:
             return self.handoff(task_id, workspace, revision)
-        if type(revision) is not int or revision < 1:
+        if watch_digest is not None and (type(revision) is not int or revision < 1):
             raise ValueError("pin the task revision with watch_digest")
         packet = self.handoff(task_id, workspace)
-        if packet["task"]["revision"] != revision or packet.get("watch", {}).get("digest") != watch_digest:
+        task = packet["task"]
+        if watch_digest is not None and (task["revision"] != revision
+                                         or packet.get("watch", {}).get("digest") != watch_digest):
             raise ConflictError("watch preview changed; start with page one")
+        task["lease_active"] = (task["lease_until"] or 0) > int(time.time())
         return packet
 
     def select(self, task_id: str, ids: list[str], workspace: str = "lab", *, revision: int | None = None,
