@@ -95,6 +95,7 @@ def parser() -> argparse.ArgumentParser:
                       help="пересчитать выбор после устранения блокера failed, можно повторять")
     for field in ("cost", "risk", "seconds"):
         plan.add_argument("--max-" + field, type=int)
+    sub.add_parser("status", help="счётчики задач, аренд и правил без чтения внешних источников")
     ls = sub.add_parser("list", help="текущие задачи, участники и ревизии")
     ls.add_argument("--all", action="store_true", help="включить завершённые")
     ls.add_argument("--query", help="подстрока в истории, включая отозванные записи")
@@ -306,6 +307,8 @@ def execute(args: argparse.Namespace) -> dict | None:
         return suggest_cli.execute(store, args)
     if cmd == "init":
         return {"db": str(store.path), **store.audit(ws)}
+    if cmd == "status":
+        return store.status(ws)
     if cmd == "list":
         return store.bootstrap(ws, args.limit, before_seq=args.before, include_done=args.all, query=args.query,
                                at_seq=args.at_seq)
@@ -390,6 +393,14 @@ def render_task(task: dict) -> str:
 
 
 def render(result: dict) -> str:
+    if result.get("schema") == "continuum.status/1":
+        tasks, rules = result["tasks"], result["rules"]
+        index = "готов" if result["index_ready"] else "полное чтение"
+        return (f"{result['workspace']} · событий: {result['events']} · курсор: {result['cursor']} · индекс: {index}\n"
+                f"Задачи: открыто {tasks['open']}, в работе {tasks['active']}, "
+                f"аренда истекла {tasks['expired']}, завершено {tasks['done']}.\n"
+                f"Правила: опубликовано {rules['published']}, отозвано {rules['retired']}. "
+                "Применимость не проверялась.")
     if result.get("schema") == "continuum.demo-impact/1":
         where = f"База: {result['demo_db']}\nЗадача: {result['task_id']}" if "demo_db" in result else (
             "Временная база удалена. Ваша рабочая память не изменена.")

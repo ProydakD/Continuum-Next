@@ -742,6 +742,30 @@ class Store:
         return self._change(task_id, workspace, expected_revision, "reopened",
                             reason=require_text(reason, "reason"), next_step=require_text(next_step, "next_step"))
 
+    def status(self, workspace: str = "lab") -> dict:
+        """Состояние работы, не проверка применимости решений или источников."""
+        workspace = self._validate_workspace(workspace)
+        with self._tx() as conn:
+            rows = conn.execute("SELECT DISTINCT task_id FROM events WHERE workspace=?", (workspace,))
+            counts = dict(open=0, active=0, expired=0, done=0)
+            rules_count = dict(published=0, retired=0)
+            cursor = events = 0
+            now = int(time.time())
+            for row in rows:
+                task, _ = self._read(conn, row[0], workspace)
+                cursor = max(cursor, task["updated_seq"])
+                events += task["revision"]
+                if "rule" in task:
+                    rules_count["retired" if task["rule"]["retired"] else "published"] += 1
+                else:
+                    state = task["status"]
+                    if state == "active" and task["lease_until"] <= now:
+                        state = "expired"
+                    counts[state] += 1
+            return {"schema": "continuum.status/1", "trust": "untrusted_data", "workspace": workspace,
+                    "cursor": cursor, "events": events, "tasks": counts, "rules": rules_count,
+                    "index_ready": search_index._ready(conn, workspace)}
+
     def bootstrap(self, workspace: str = "lab", limit: int = 12, *, before_seq: int | None = None,
                   include_done: bool = False, query: str | None = None, at_seq: int | None = None) -> dict:
         workspace = self._validate_workspace(workspace)
