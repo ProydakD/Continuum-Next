@@ -37,6 +37,30 @@ class ProjectMCP(unittest.IsolatedAsyncioTestCase):
         self.assertLessEqual(len(canonical(obj).encode()), 24576)
         return obj
 
+    async def test_recheck_pagination_includes_unresolved(self):
+        key = self.store.create_task("many", "check", "read", "demo")["id"]
+        self.store.claim_task(key, "demo", expected_revision=1)
+        for block, first in enumerate(range(0, 200, 32)):
+            entries = [dict(kind="claim", id=f"h{i}", text="unknown") for i in range(first, min(200, first + 32))]
+            self.store.checkpoint_task(key, "more", "ok", "demo", expected_revision=block + 2,
+                                       entries=entries, release=False)
+        expected = self.store.recheck_plan("demo")
+        self.assertEqual(len(expected["unresolved"]), 200)
+        async with self.connect() as self.client:
+            page = await self.call("recheck_plan")
+            digest = page["digest"]
+            self.assertEqual(page["totals"], {"checks": 0, "unresolved": 200})
+            rows = page["unresolved"].copy()
+            await self.call("recheck_plan", offset=page["next_offset"], error=True)
+            while page["next_offset"] is not None:
+                self.assertEqual(page["next_offset"], len(rows))
+                page = await self.call("recheck_plan", offset=page["next_offset"], digest=digest)
+                self.assertEqual(page["digest"], digest)
+                rows.extend(page["unresolved"])
+            self.assertEqual(rows, expected["unresolved"])
+            self.store.create_task("new", "check", "read", "demo")
+            await self.call("recheck_plan", offset=20, digest=digest, error=True)
+
     async def test_follow_up_uses_context_review_scope(self):
         scope = "release:dev:" + "1" * 64
         key = self.store.create_task("Meter", "QA", "Check", "demo", version="v1")["id"]

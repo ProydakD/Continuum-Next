@@ -195,21 +195,31 @@ def _bounded(result: dict) -> dict:
     return result
 
 
-def _impact_page(report: dict, offset: int, digest: str | None, group: str = "tasks") -> dict:
+def _impact_page(report: dict, offset: int, digest: str | None,
+                 groups: tuple[str, ...] = ("tasks",)) -> dict:
     if offset and not digest:
         raise ValueError("pin the preview digest for the next page")
     if digest and digest != report["digest"]:
         raise ConflictError("review changed; preview from the start")
-    if offset > len(report[group]):
-        raise ValueError("offset exceeds the number of tasks")
-    result = {**report, group: [], "next_offset": None}
-    for i, row in enumerate(report[group][offset:], offset):
-        if len(result[group]) >= 20 or len(canonical(result).encode()) + len(canonical(row).encode()) > 24540:
-            if not result[group]:
-                raise ValueError("impact preview too large; use the local CLI")
-            result["next_offset"] = i
-            break
-        result[group].append(row)
+    totals = {name: len(report[name]) for name in groups}
+    total = sum(totals.values())
+    if offset > total:
+        raise ValueError("offset exceeds the number of records")
+    result = {**report, **{name: [] for name in groups}, "next_offset": None}
+    if len(groups) > 1:
+        result["totals"] = totals
+    start, count = 0, 0
+    for name in groups:
+        for index in range(max(0, offset - start), totals[name]):
+            row = report[name][index]
+            if count == 20 or len(canonical(result).encode()) + len(canonical(row).encode()) > 24540:
+                if not count:
+                    raise ValueError("one preview record is too large; use the local CLI")
+                result["next_offset"] = offset + count
+                return _bounded(result)
+            result[name].append(row)
+            count += 1
+        start += totals[name]
     return _bounded(result)
 
 
@@ -315,10 +325,11 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
     def continuum_recheck_plan(version: Version | None = None, conditions: Short | None = None,
                                strict: StrictBool = False, review_scope: Short | None = None,
                                offset: Offset = 0, digest: Digest | None = None) -> dict[str, Any]:
-        """Preview shared checks across tasks and rules, no execution or writes. Pin digest for next_offset."""
+        """Preview shared checks, then unresolved cases. No execution or writes.
+        Pass digest with next_offset until null; collect both lists on every page."""
         report = store.with_review_scope(review_scope).recheck_plan(workspace, version=version,
                                                                   conditions=conditions, strict=strict)
-        return _impact_page({**report, "digest": report["snapshot"]}, offset, digest, "checks")
+        return _impact_page({**report, "digest": report["snapshot"]}, offset, digest, ("checks", "unresolved"))
 
     @tool(READ)
     def continuum_suggest(task_id: TaskId, signals: Signals | None = None) -> dict[str, Any]:
