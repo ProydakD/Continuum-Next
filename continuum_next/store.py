@@ -366,7 +366,7 @@ class Store:
     def context(self, query: str | None = None, workspace: str = "lab", *, task_id: str | None = None,
                 version: str | None = None, conditions: str | None = None, limit: int = 5,
                 max_bytes: int = 24576, since: int | None = None, semantic: bool | list[list[str]] = False,
-                full_scan: bool = False, for_use: bool = False) -> dict:
+                full_scan: bool = False, for_use: bool = False, fit_compact: bool = False) -> dict:
         """Срез из одной транзакции. Внешние локальные сверки — только с явным манифестом."""
         workspace = self._validate_workspace(workspace)
         signals = self._observe()
@@ -377,7 +377,7 @@ class Store:
                 query=query, task_id=task_id, version=version, conditions=conditions,
                 limit=limit, max_bytes=max_bytes, since=since, semantic=semantic, full_scan=full_scan,
                 refresh=set(pending), notices=notices, encoder_dir=self.encoder_dir,
-                signals=signals, for_use=for_use)
+                signals=signals, for_use=for_use, fit_compact=fit_compact)
 
     def rebuild_index(self, workspace: str = "lab") -> dict:
         workspace = self._validate_workspace(workspace)

@@ -288,16 +288,18 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                           limit: Annotated[StrictInt, Field(ge=1, le=20)] = 5, since: Offset | None = None,
                           max_bytes: Annotated[StrictInt, Field(ge=2048, le=24576)] = 24576,
                           compact: StrictBool = False, semantic: StrictBool | Aliases = False,
-                          for_use: StrictBool = False) -> dict[str, Any]:
+                          for_use: StrictBool = False, fit_compact: StrictBool = False) -> dict[str, Any]:
         """Find work by keywords or task and explicit links. Compare a previous cursor via since.
         With compact=true, claims and evidence may use columns/rows; link check_no to checks.number.
+        With fit_compact=true, try to add more records within max_bytes using the same compact format.
         Check usable, reasons, source versions, attempt guidance and omissions; use handoff for full records.
         for_use=true omits free-form task text, attempts and unusable answers; follow action=use/recheck/exclude.
         Set semantic=true for local concepts and an optional operator-configured encoder,
         or pass extra word/identifier alias groups. No network."""
         context = store.context(query, workspace, task_id=task_id, version=version, conditions=conditions,
-                                limit=limit, since=since, max_bytes=max_bytes, semantic=semantic, for_use=for_use)
-        return compact_context(context) if compact else context
+                                limit=limit, since=since, max_bytes=max_bytes, semantic=semantic, for_use=for_use,
+                                fit_compact=fit_compact)
+        return compact_context(context) if compact and not fit_compact else context
 
     @tool(READ)
     def continuum_suggest(task_id: TaskId,

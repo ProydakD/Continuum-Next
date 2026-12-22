@@ -115,6 +115,9 @@ class CLI(unittest.TestCase):
         self.assertIn("version_different", self.run_cli(*query, plain=True))
         from continuum_next.compact import expand_context
         self.assertEqual(expand_context(self.run_cli(*query, "--compact")), self.run_cli(*query))
+        fitted = self.run_cli(*query, "--fit-compact", "--max-bytes", "2048", plain=True)
+        self.assertLessEqual(len(fitted.strip().encode()), 2048)
+        self.assertEqual(expand_context(json.loads(fitted))["focus"], b)
         self.run_cli("context", status=2)
 
     def test_html_report_is_pinned_and_never_overwrites(self):

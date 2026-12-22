@@ -6,6 +6,7 @@ from heapq import nlargest
 from pathlib import Path
 from typing import Callable, Iterable
 
+from .compact import fit_context
 from .freshness import UNUSABLE
 from .ledger import canonical, require_text
 from .planning import attempt_history
@@ -260,7 +261,7 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
              version: str | None, conditions: str | None, limit: int, max_bytes: int, since: int | None,
              semantic: bool | list[list[str]] = False, notices: dict | None = None,
              encoder_dir: str | Path | None = None, full_scan: bool = False,
-             for_use: bool = False,
+             for_use: bool = False, fit_compact: bool = False,
              shortlist: Callable[[Query, str | None], tuple[Iterable[dict], int]] | None = None) -> dict:
     if type(limit) is not int or not 1 <= limit <= 20:
         raise ValueError("limit must be 1..20")
@@ -299,18 +300,22 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
                 yield match
 
     ranked = nlargest(limit, candidates(), key=lambda item: item[0])
-    for match in ranked:
-        budget = max_bytes - _size(result) - 1
-        card = _card(match, version, conditions, budget, for_use)
-        if card is None:
-            break
-        result["matches"].append(card)
-        result["omitted_tasks"] -= 1
-        if card["truncated"]:
-            result["truncated"] = True
-    if result["omitted_tasks"]:
-        result["truncated"] = True
-    # Даже без карточек число пропусков может занять больше байтов, чем начальный ноль.
-    if _size(result) > max_bytes:
-        raise ValueError("max_bytes too small for version, conditions and omission counts")
-    return result
+
+    def render(capacity: int) -> dict:
+        page = {**result, "matches": []}
+        for match in ranked:
+            card = _card(match, version, conditions, capacity - _size(page) - 1, for_use)
+            if card is None:
+                break
+            page["matches"].append(card)
+            page["omitted_tasks"] -= 1
+            if card["truncated"]:
+                page["truncated"] = True
+        if page["omitted_tasks"]:
+            page["truncated"] = True
+        # Даже без карточек число пропусков может занять больше байтов, чем начальный ноль.
+        if _size(page) > capacity:
+            raise ValueError("max_bytes too small for version, conditions and omission counts")
+        return page
+
+    return fit_context(render, max_bytes, len(ranked)) if fit_compact else render(max_bytes)

@@ -57,6 +57,8 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                 from continuum_next.compact import expand_context
                 compact = await call("context", task_id=key, since=old["cursor"], compact=True, **args)
                 self.assertEqual(expand_context(compact), fresh)
+                fitted = await call("context", task_id=key, fit_compact=True, max_bytes=2048, **args)
+                self.assertEqual(expand_context(fitted)["focus"], key)
                 self.assertFalse(fresh["matches"][0]["claims"][0]["usable"])
                 self.assertEqual(fresh["matches"][0]["attempts"][0]["guidance"], "avoid_repeat")
                 self.assertEqual((await call("recommend", task_id=key, **args))["recommended"], "compare")

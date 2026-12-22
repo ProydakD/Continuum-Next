@@ -70,6 +70,7 @@ def parser() -> argparse.ArgumentParser:
     ctx.add_argument("--max-bytes", type=int, default=24576, help="бюджет компактной справки в UTF-8")
     ctx.add_argument("--since", type=int, help="сравнить с курсором предыдущей справки")
     ctx.add_argument("--compact", action="store_true", help="компактный JSON без потери полей")
+    ctx.add_argument("--fit-compact", action="store_true", help="добрать записи в бюджет компактного JSON")
     ctx.add_argument("--semantic", action="store_true", help="учитывать локальные группы понятий")
     ctx.add_argument("--concepts", type=Path, help="дополнительные группы понятий в JSON, включает --semantic")
     ctx.add_argument("--full-scan", action="store_true", help="обойти индекс и прочитать журнал")
@@ -294,8 +295,9 @@ def execute(args: argparse.Namespace) -> dict | None:
     if cmd == "context":
         context = store.context(args.query, ws, task_id=args.task, version=args.version, conditions=args.conditions,
                                 limit=args.limit, max_bytes=args.max_bytes, since=args.since,
-                                semantic=project_cli.semantic(args), full_scan=args.full_scan, for_use=args.for_use)
-        return compact_context(context) if args.compact else context
+                                semantic=project_cli.semantic(args), full_scan=args.full_scan, for_use=args.for_use,
+                                fit_compact=args.fit_compact)
+        return compact_context(context) if args.compact and not args.fit_compact else context
     if cmd == "report":
         from .report import render_report
 
@@ -450,7 +452,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         result = execute(args)
         if result is not None:
-            machine = args.json or (args.cmd == "context" and args.compact)
+            machine = args.json or (args.cmd == "context" and (args.compact or args.fit_compact))
             print(json.dumps(result, ensure_ascii=False, separators=(",", ":")) if machine else render(result))
             if args.cmd == "check-file" and result.get("applicability") in (
                     "stale", "invalidated", "withdrawn", "unconfirmed"):

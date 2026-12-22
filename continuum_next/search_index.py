@@ -258,11 +258,13 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
             version: str | None, conditions: str | None, limit: int, max_bytes: int, since: int | None,
             semantic: bool | list[list[str]] = False, full_scan: bool = False, refresh: set[str] | None = None,
             notices: dict | None = None, encoder_dir: str | Path | None = None,
-            signals: list[dict] | None = None, for_use: bool = False) -> dict:
+            signals: list[dict] | None = None, for_use: bool = False, fit_compact: bool = False) -> dict:
     if type(full_scan) is not bool:
         raise ValueError("full_scan must be boolean")
     if type(for_use) is not bool:
         raise ValueError("for_use must be boolean")
+    if type(fit_compact) is not bool:
+        raise ValueError("fit_compact must be boolean")
     cursor = _cursor(conn, workspace)
 
     def render(indexed: bool) -> dict:
@@ -301,7 +303,7 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
                         cursor=cursor, query=query, focus=focus, version=version, conditions=conditions,
                         limit=limit, max_bytes=max_bytes, since=since, semantic=semantic, notices=notices,
                         encoder_dir=encoder_dir, full_scan=full_scan, for_use=for_use,
-                        shortlist=shortlist)
+                        shortlist=shortlist, fit_compact=fit_compact)
 
     if not full_scan and _ready(conn, workspace):
         try:
