@@ -42,6 +42,27 @@ def _record(store: Store, source: str, title: str, note: str, workspace: str = "
     return key, [(created - start) / 1e6, (claimed - created) / 1e6, (end - claimed) / 1e6]
 
 
+def source_rank(cards: list[dict], expected: str, *, for_use: bool = False) -> int | None:
+    for rank, card in enumerate(cards, 1):
+        for claim in card["claims"]:
+            if for_use and claim.get("action") != "use":
+                continue
+            for obs in claim["evidence"]:
+                if obs["source"] == expected and (not for_use or obs["active"] and obs["stance"] == "supports"):
+                    return rank
+    return None
+
+
+def rank_metrics(ranks: dict[str, int | None]) -> dict:
+    count = len(ranks)
+    if not count:
+        raise ValueError("the panel needs at least one query")
+    hits = [rank for rank in ranks.values() if rank is not None]
+    return {"queries": count, "hits_at_1": hits.count(1), "hit_at_1": round(hits.count(1) / count, 4),
+            "hits_at_5": len(hits), "hit_at_5": round(len(hits) / count, 4),
+            "mrr_at_5": round(sum(1 / rank for rank in hits) / count, 4)}
+
+
 def quality(work: Path, fixture: str, encoder_dir: Path | None) -> dict:
     sample = json.loads((ROOT / f"examples/{fixture}.json").read_bytes())
     store = Store(work / f"{fixture}.sqlite", actor="study")
@@ -75,21 +96,26 @@ def quality(work: Path, fixture: str, encoder_dir: Path | None) -> dict:
             result["encoder"]["reindex_ms"] = round((perf_counter_ns() - started) / 1e6, 3)
             if anchor != store.audit():
                 raise ValueError("encoder rebuild altered the journal")
-        ranks, leaks = {}, 0
+        ranks, usable, leaks, empty = {}, {}, 0, 0
         read_ms = []
         for query, expected in sample["queries"]:
+            if query in ranks:
+                raise ValueError("duplicate benchmark query")
             started = perf_counter_ns()
             indexed = store.context(query, semantic=mode, limit=5)
             read_ms.append((perf_counter_ns() - started) / 1e6)
             if indexed != store.context(query, semantic=mode, limit=5, full_scan=True):
                 raise ValueError(f"search differs from replay: {name} {query}")
             cards = indexed["matches"]
-            leaks += sum(card["task_id"] not in local for card in cards)
-            ranks[query] = next((i for i, card in enumerate(cards, 1)
-                                 if any(obs["source"] == expected
-                                        for claim in card["claims"] for obs in claim["evidence"])), None)
-        hits = sum(rank is not None for rank in ranks.values())
-        summary = {"queries": len(ranks), "hits_at_5": hits, "hit_at_5": round(hits / len(ranks), 4),
+            applied = store.context(query, semantic=mode, limit=5, for_use=True)
+            if applied != store.context(query, semantic=mode, limit=5, full_scan=True, for_use=True):
+                raise ValueError(f"for_use differs from replay: {name} {query}")
+            leaks += len({card["task_id"] for card in cards + applied["matches"]} - local)
+            empty += not cards
+            ranks[query] = source_rank(cards, expected)
+            usable[query] = source_rank(applied["matches"], expected, for_use=True)
+        summary = {**rank_metrics(ranks), "empty_queries": empty, "empty_rate": round(empty / len(ranks), 4),
+                   "for_use": {**rank_metrics(usable), "source_ranks_in_top_5": usable},
                    "project_errors": leaks, "source_ranks_in_top_5": ranks, "reads": _timings(read_ms)}
         if "unrelated" in sample:
             summary["unrelated_hits"] = {query: len(store.context(query, semantic=mode)["matches"])
