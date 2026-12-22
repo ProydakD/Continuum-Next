@@ -37,6 +37,33 @@ class ProjectMCP(unittest.IsolatedAsyncioTestCase):
         self.assertLessEqual(len(canonical(obj).encode()), 24576)
         return obj
 
+    async def test_follow_up_uses_context_review_scope(self):
+        scope = "release:dev:" + "1" * 64
+        key = self.store.create_task("Meter", "QA", "Check", "demo", version="v1")["id"]
+        self.store.claim_task(key, "demo", expected_revision=1)
+        self.store.checkpoint_task(key, "check", "done", "demo", expected_revision=2, entries=[
+            dict(kind="claim", id="B", text="prior answer"),
+            dict(kind="evidence", id="b", text="sample", claim="B", stance="supports",
+                 conditions="prod", source="meter", project_version="v2", version="source-1")])
+        view = self.store.with_review_scope(scope)
+        change = dict(version="source-2", conditions="prod", reason="recalibration")
+        preview = view.impact("meter", "demo", **change)
+        view.impact("meter", "demo", confirm=preview["digest"], **change)
+        async with self.connect() as self.client:
+            fields = dict(task_id=key, review_scope=scope)
+            ctx = await self.call("context", **fields, for_use=True, version="v2", conditions="prod")
+            self.assertEqual(ctx["matches"][0]["claims"][0]["action"], "recheck")
+            for pin in ({}, {"revision": 4}):
+                packet = await self.call("handoff", **fields, **pin)
+                self.assertEqual(packet["claims"][0]["state"], "stale")
+                selected = await self.call("select", **fields, **pin, claim_ids=["B"],
+                                           version="v2", conditions="prod")
+                self.assertEqual(selected["included"], [])
+            await self.call("recommend", task_id=key, version="v2", conditions="prod",
+                            review_scope="invalid", error=True)
+            normal = await self.call("handoff", task_id=key)
+            self.assertEqual(normal["claims"][0]["state"], "supported")
+
     async def test_source_pagination_and_no_paths_from_clients(self):
         for i in range(23):
             self.store.publish_rule(f"orders.{i}", "Проверять количество", "demo", expected_revision=0,
