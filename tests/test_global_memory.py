@@ -89,6 +89,34 @@ class GlobalMemory(unittest.TestCase):
         self.assertEqual(packet["task"]["version"], "b" * 40)
         self.assertEqual(packet["evidence"][0]["version"], "API-V1")
 
+    def test_implicit_version_rejects_checkout_change_during_read(self):
+        git_dir = self.path / ".git"
+        git_dir.mkdir()
+        head = git_dir / "HEAD"
+        head.write_text("a" * 40, encoding="ascii")
+        store = ProjectStore(resolve_project(self.path, self.home))
+        store.remember(**FACT)
+
+        def switch_branch():
+            head.write_text("b" * 40, encoding="ascii")
+            return []
+
+        with patch.object(store, "_observe", side_effect=switch_branch):
+            with self.assertRaisesRegex(ConflictError, "HEAD"):
+                store.context("quantity", store.scope, for_use=True)
+            head.write_text("a" * 40, encoding="ascii")
+            with self.assertRaisesRegex(ConflictError, "HEAD"):
+                store.recall("quantity")
+        head.write_text("a" * 40, encoding="ascii")
+        previous = store.context("quantity", store.scope, for_use=True)
+        switch_branch()
+        with patch.object(store, "context", return_value=previous), self.assertRaisesRegex(ConflictError, "HEAD"):
+            store.recall("quantity")
+        historical = store.recall("quantity", version="a" * 40)
+        self.assertEqual(historical["project"]["git_head"], "b" * 40)
+        self.assertEqual(historical["current"]["matches"][0]["claims"][0]["action"], "use")
+        self.assertEqual(store.recall("quantity")["current"]["matches"][0]["claims"][0]["action"], "recheck")
+
     def test_folder_without_marker_is_its_own_workspace(self):
         left = self.root / "plain"
         left.mkdir()

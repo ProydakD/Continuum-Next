@@ -63,10 +63,15 @@ class ProjectStore(Store):
                                    version=version, related=related)
 
     def context(self, query=None, workspace="lab", **kwargs):
-        if kwargs.get("for_use") and kwargs.get("version") is None and self.project.location.kind != "folder":
+        implicit_head = kwargs.get("for_use") and kwargs.get("version") is None and self.project.location.kind != "folder"
+        if implicit_head:
             # Коммит — предохранитель, а не утверждение, что рабочее дерево чистое.
-            kwargs["version"] = self.project.revision or "git:unresolved"
-        return super().context(query, workspace, **kwargs)
+            head = self.project.revision
+            kwargs["version"] = head or "git:unresolved"
+        result = super().context(query, workspace, **kwargs)
+        if implicit_head and self.project.revision != head:
+            raise ConflictError("Git HEAD changed while reading context; retry the query")
+        return result
 
     def remember(self, title: str, text: str, *, observation: str | None = None, source: str | None = None,
                  conditions: str | None = None, version: str | None = None, sha256_hex: str | None = None) -> dict:
@@ -133,7 +138,11 @@ class ProjectStore(Store):
         except EncoderError as exc:
             fallback = str(exc)
             active = ProjectStore(self.project).context(query, self.project.workspace, **options)
-        result = {"trust": "untrusted_data", "project": self.project.describe(), "current": active,
+        project = self.project.describe()
+        if (version is None and project["kind"] != "folder"
+                and active["version"] != (project["git_head"] or "git:unresolved")):
+            raise ConflictError("Git HEAD changed while preparing recall; retry the query")
+        result = {"trust": "untrusted_data", "project": project, "current": active,
                   "history": [], "archive_errors": [], "history_omitted": False}
         if fallback:
             result["encoder_warning"] = fallback
