@@ -363,6 +363,11 @@ class Store:
             impact.mark(ledger, pending[key], "watch", task["revision"], pending=True)
         return ledger.packet(task)
 
+    def _restrict_context(self, conn: sqlite3.Connection, packet: dict, signals: list) -> None:
+        """Ограничения чтения в том же снимке для индекса и прямого обхода журнала."""
+        if signals:
+            restrict(packet, signals)
+
     def context(self, query: str | None = None, workspace: str = "lab", *, task_id: str | None = None,
                 version: str | None = None, conditions: str | None = None, limit: int = 5,
                 max_bytes: int = 24576, since: int | None = None, semantic: bool | list[list[str]] = False,
@@ -378,7 +383,8 @@ class Store:
                 query=query, task_id=task_id, version=version, conditions=conditions,
                 limit=limit, max_bytes=max_bytes, since=since, semantic=semantic, full_scan=full_scan,
                 refresh=set(pending), notices=notices, encoder_dir=self.encoder_dir,
-                signals=signals, for_use=for_use, fit_compact=fit_compact, page=page)
+                guard=lambda packet: self._restrict_context(conn, packet, signals),
+                for_use=for_use, fit_compact=fit_compact, page=page)
 
     def rebuild_index(self, workspace: str = "lab") -> dict:
         workspace = self._validate_workspace(workspace)

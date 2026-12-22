@@ -12,7 +12,6 @@ from .context import assemble
 from .freshness import IDENTITY, UNUSABLE
 from .ledger import canonical
 from .search import Query, document
-from .watch import restrict
 
 Read = Callable[[str], dict]
 _TRACKED = ("events", "search_snapshots", "search_terms")
@@ -274,7 +273,7 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
             version: str | None, conditions: str | None, limit: int, max_bytes: int, since: int | None,
             semantic: bool | list[list[str]] = False, full_scan: bool = False, refresh: set[str] | None = None,
             notices: dict | None = None, encoder_dir: str | Path | None = None,
-            signals: list[dict] | None = None, for_use: bool = False, fit_compact: bool = False,
+            guard: Callable[[dict], None] | None = None, for_use: bool = False, fit_compact: bool = False,
             page: str | None = None) -> dict:
     if type(full_scan) is not bool:
         raise ValueError("full_scan must be boolean")
@@ -296,8 +295,8 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
         def packets(ids):
             for key in ids:
                 packet = pinned if key == task_id else load(key)
-                if signals:
-                    restrict(packet, signals)
+                if guard:
+                    guard(packet)
                 if since is not None:
                     prior = conn.execute("SELECT COALESCE(MAX(revision),0) FROM events "
                                          "WHERE workspace=? AND task_id=? AND seq<=?",

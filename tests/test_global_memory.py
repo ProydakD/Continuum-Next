@@ -13,10 +13,11 @@ from unittest.mock import patch
 
 from continuum_next.archive import Archive
 from continuum_next.embeddings import EncoderError, _floor
+from continuum_next.ledger import canonical
 from continuum_next.memory import ProjectStore
 from continuum_next.mempalace_import import import_drawers
 from continuum_next.projects import bind_archive, isolated, locate, resolve_project
-from continuum_next.store import ConflictError, IntegrityError
+from continuum_next.store import ConflictError, IntegrityError, Store
 
 
 FACT = {"title": "Экспорт quantity", "text": "Поле стало числом", "observation": "Получено 12 без кавычек",
@@ -88,6 +89,50 @@ class GlobalMemory(unittest.TestCase):
         packet = store.handoff(api["task_id"], store.scope)
         self.assertEqual(packet["task"]["version"], "b" * 40)
         self.assertEqual(packet["evidence"][0]["version"], "API-V1")
+
+    def test_legacy_git_note_retry_preserves_withdrawal_and_blocks_wrong_binding(self):
+        private = self.path / ".git"
+        private.mkdir()
+        head = private / "HEAD"
+        head.write_text("b" * 40, encoding="ascii")
+        project = resolve_project(self.path, self.home)
+        store = ProjectStore(project)
+        ws = project.workspace
+        # Формат событий remember 2.1.1: ключ зависит от старого HEAD и исходного регистра замера.
+        original = {"title": FACT["title"], "objective": "Заметка проекта", "next_step": "Сверить основание",
+                    "version": "b" * 40}
+        entries = [{"kind": "claim", "id": "note", "text": FACT["text"]},
+                   {"kind": "evidence", "id": "basis", "claim": "note", "stance": "supports",
+                    "text": FACT["observation"], "source": FACT["source"], "conditions": FACT["conditions"],
+                    "version": "aA" * 20}]
+        key = "memory:" + sha256(canonical([original, entries]).encode()).hexdigest()
+        old = Store(project.db)
+        task = old.create_task(**original, request_key=key, workspace=ws)["id"]
+        old.claim_task(task, ws, expected_revision=1)
+        old.finish_task(task, "Записано наблюдение", ws, expected_revision=2, entries=entries, conclusions=["note"])
+        store.rebuild_index(ws)
+        for full_scan in (True, False):
+            card = store.context(task_id=task, workspace=ws, for_use=True, full_scan=full_scan)["matches"][0]
+            claim, = card["claims"]
+            self.assertEqual(claim["action"], "recheck")
+            self.assertTrue(claim["evidence"][0]["binding_conflict"])
+            self.assertFalse(claim["evidence"][0]["active"])
+            self.assertNotIn("text", claim)
+        self.assertNotIn("binding_conflict", store.handoff(task, ws, revision=3)["evidence"][0])
+        store.reopen_task(task, "Ошибка", "Отозвать", ws, expected_revision=3)
+        store.claim_task(task, ws, expected_revision=4)
+        store.finish_task(task, "Отозвано", ws, expected_revision=5,
+                          entries=[{"kind": "withdraw", "target": "note", "reason": "Ошибка"}])
+        head.write_text("a" * 40, encoding="ascii")
+        before = store.audit(ws)
+        for version in ("aA" * 20, "a" * 40, " " + "A" * 40 + " "):
+            retry = store.remember(**(FACT | {"version": version}))
+            self.assertEqual((retry["created"], retry["task_id"], retry["recorded_state"]),
+                             (False, task, "withdrawn"))
+        self.assertEqual(store.audit(ws), before)
+        self.assertEqual(store.recall("quantity")["current"]["matches"][0]["claims"][0]["action"], "exclude")
+        for change in ({"observation": "Новый замер"}, {"version": "c" * 40}, {"conditions": "CI"}):
+            self.assertTrue(store.remember(**(FACT | {"version": "a" * 40} | change))["created"])
 
     def test_implicit_version_rejects_checkout_change_during_read(self):
         git_dir = self.path / ".git"

@@ -95,8 +95,9 @@ def _claim_rows(packet: dict, fit: str, conditions: str | None, for_use: bool) -
         matching = False
         for obs in evidence[key]:
             item = _fields(obs, "id", "revision", "actor", "source", "text", "version", "conditions", "sha256",
-                           "stance", "withdrawal", "applicability", "verification", "watch_issue")
-            active = not obs["withdrawal"] and not obs.get("watch_issue") and obs.get("applicability") not in UNUSABLE
+                           "stance", "withdrawal", "applicability", "verification", "watch_issue", "binding_conflict")
+            active = (not obs["withdrawal"] and not obs.get("watch_issue") and not obs.get("binding_conflict")
+                      and obs.get("applicability") not in UNUSABLE)
             observed = obs.get("conditions") or obs.get("verification", {}).get("conditions")
             if conditions is not None and observed != conditions:
                 item["conditions_fit"] = "different" if observed else "unknown"

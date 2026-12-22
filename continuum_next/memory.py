@@ -14,6 +14,12 @@ from .privacy import contains_secret
 from .projects import Project
 from .store import ConflictError, IntegrityError, Store
 
+_COMMIT = re.compile(r"[a-fA-F0-9]{40}(?:[a-fA-F0-9]{24})?")
+
+
+def _note_key(task: dict, entries: list) -> str:
+    return "memory:" + sha256(canonical([task, entries]).encode()).hexdigest()
+
 
 def _check_private(value: object) -> None:
     if isinstance(value, str) and contains_secret(value):
@@ -73,6 +79,42 @@ class ProjectStore(Store):
             raise ConflictError("Git HEAD changed while reading context; retry the query")
         return result
 
+    def _restrict_context(self, conn, packet, signals):
+        super()._restrict_context(conn, packet, signals)
+        if self.project.location.kind == "folder":
+            return
+        task = packet["task"]
+        for obs in packet["evidence"]:
+            # В 2.1.1 SHA с пробелами или верхним регистром мог получить чужой HEAD.
+            if obs["id"] != "basis" or obs["revision"] != 3 or obs["claim"] != "note":
+                continue
+            version = obs.get("version", "")
+            if not _COMMIT.fullmatch(version) or version.lower() == task.get("version"):
+                continue
+            if conn.execute("SELECT 1 FROM events WHERE workspace=? AND task_id=? AND revision=1 "
+                            "AND request_key GLOB 'memory:*'", (self.scope, task["id"])).fetchone():
+                obs["binding_conflict"] = True
+
+    def _legacy_note(self, db: sqlite3.Connection, task: dict, entries: list) -> str | None:
+        """На промахе ключа сверяем исходные события, а не изменяемые поля текущей задачи."""
+        rows = db.execute("SELECT * FROM events WHERE workspace=? AND request_key GLOB 'memory:*' "
+                          "AND revision=1 AND instr(payload, ?) ORDER BY seq",
+                          (self.scope, '"title":' + canonical(task["title"])))
+        for row in rows:
+            original = self._decode(row)["payload"]
+            if {**original, "version": task["version"]} != task:
+                continue
+            event = db.execute("SELECT * FROM events WHERE workspace=? AND task_id=? AND revision=3 "
+                               "AND action='completed'", (self.scope, row["task_id"])).fetchone()
+            if not event:
+                continue
+            old = self._decode(event)["payload"]["entries"]
+            if len(old) != 2 or old[0] != entries[0] or _note_key(original, old) != row["request_key"]:
+                continue
+            if {**old[1], "version": old[1].get("version", "").lower()} == entries[1]:
+                return row["task_id"]
+        return None
+
     def remember(self, title: str, text: str, *, observation: str | None = None, source: str | None = None,
                  conditions: str | None = None, version: str | None = None, sha256_hex: str | None = None) -> dict:
         title = require_text(title, "title", 250)
@@ -80,6 +122,7 @@ class ProjectStore(Store):
         entries = [{"kind": "claim", "id": "note", "text": text}]
         task_input = {"title": title, "objective": "Заметка проекта", "next_step": "Сверить основание"}
         measured = any(v is not None for v in (observation, source, conditions, version, sha256_hex))
+        commit = False
         if measured:
             if not (sha256_hex or version):
                 raise ValueError("an observation needs a version or sha256")
@@ -89,8 +132,9 @@ class ProjectStore(Store):
                         "text": require_text(observation, "observation", 1500)}
             if version is not None:
                 version = require_text(version, "version", 128)
-                if self.project.location.kind != "folder" and re.fullmatch(r"[a-fA-F0-9]{40}(?:[a-fA-F0-9]{24})?", version):
+                if self.project.location.kind != "folder" and _COMMIT.fullmatch(version):
                     # Идентификатор измеренного коммита важнее HEAD, даже если HEAD пока неизвестен.
+                    commit = True
                     version = task_input["version"] = version.lower()
                 evidence["version"] = version
             if sha256_hex is not None:
@@ -99,13 +143,16 @@ class ProjectStore(Store):
             if "version" not in task_input and (revision := self.project.revision):
                 task_input["version"] = revision
         _check_private([title, entries])
-        key = "memory:" + sha256(canonical([task_input, entries]).encode()).hexdigest()
+        key = _note_key(task_input, entries)
         ws = self.project.workspace
         signals = self._observe() if measured else []
         with self._tx(write=True) as db:
-            prior = db.execute("SELECT task_id FROM events WHERE workspace=? AND request_key=?", (ws, key)).fetchone()
+            row = db.execute("SELECT task_id FROM events WHERE workspace=? AND request_key=?", (ws, key)).fetchone()
+            prior = row[0] if row else None
+            if not prior and commit:
+                prior = self._legacy_note(db, task_input, entries)
             if prior:
-                task, ledger = self._read(db, prior[0], ws)
+                task, ledger = self._read(db, prior, ws)
                 # Повтор никогда не возрождает отозванное или устаревшее заключение.
                 if "note" not in ledger.claims:
                     raise ConflictError("reserved project memory key is already in use")
