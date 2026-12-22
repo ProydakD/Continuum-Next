@@ -62,6 +62,8 @@ def _obstacles(packet, rows, meta, signals, checks):
     """И по предпосылкам, ИЛИ по независимым свидетельствам одной предпосылки."""
     task = packet["task"]
     inherited = {}
+    # При дрейфе одного из конкурентов ссылку на него хранит ещё активная сторона.
+    opposed = {key for claim in packet["claims"] for key in claim["conflicts_with"]}
     environments, versions = {}, {}
     evidence = defaultdict(list)
     for obs in packet["evidence"]:
@@ -77,7 +79,7 @@ def _obstacles(packet, rows, meta, signals, checks):
             benches.update(environments[parent])
             revisions.update(versions[parent])
         supports = [obs for obs in evidence[key] if obs["stance"] == "supports"]
-        conflict = claim["conflicts_with"] or len(supports) != len(evidence[key])
+        conflict = key in opposed or claim["conflicts_with"] or len(supports) != len(evidence[key])
         target_version = meta["version"] or task.get("version")
         # Дрейф артефакта не устраняет известное несовпадение версии проекта.
         # Если есть подходящая альтернатива, чужие версии не нужны для этой цели.

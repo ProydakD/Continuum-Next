@@ -176,6 +176,28 @@ class Projections(unittest.TestCase):
         (self.root / "x").write_bytes(b"old")
         self.assertNotEqual(plan["snapshot"], recheck_plan(self.s, "lab")["snapshot"])
 
+    def test_stale_side_of_a_live_alternative_cannot_clear_the_conflict(self):
+        for target in ("a", "b"):
+            with self.subTest(target=target):
+                store = Store(self.root / f"alternative-{target}.db", strict=True)
+                key = store.create_task("test", "check", "read", version="app")["id"]
+                store.claim_task(key, expected_revision=1)
+                store.checkpoint_task(key, "read", "old", expected_revision=2, release=False, entries=[
+                    dict(kind="claim", id="a", text="First"), self.obs("a", "a"),
+                    dict(kind="claim", id="b", text="Second", alternatives=["a"]), self.obs("b", "b")])
+                store.verify_source(key, "obs." + target, conditions="prod", sha256="1" * 64,
+                                    expected_revision=3, reason="changed")
+                plan = store.recheck_plan(max_checks=1, conditions="prod", version="app")
+                self.assertEqual((plan["bundle"]["would_clear"], plan["bundle"]["manual"]), (0, 2))
+                self.assertFalse(plan["bundle"]["check_ids"])
+                self.assertEqual(plan["checks"][0]["last_count"], 0)
+                store.checkpoint_task(key, "again", "new", expected_revision=4, release=False, entries=[
+                    dict(self.obs(target, target), id="fresh", sha256="1" * 64)])
+                self.assertEqual([row["state"] for row in store.handoff(key)["claims"]], ["contested"] * 2)
+                store.checkpoint_task(key, "resolve", "review", expected_revision=5, entries=[
+                    dict(kind="withdraw", target="b", reason="rejected")])
+                self.assertEqual(store.recheck_plan(max_checks=1)["bundle"]["total"], 0)
+
     def test_alternatives_and_conflicts(self):
         self.task(extra=[self.obs("z", "x")])
         self.task(extra=[self.obs("y", "x")])
