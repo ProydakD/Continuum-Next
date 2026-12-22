@@ -112,6 +112,19 @@ class ProjectSearch(unittest.TestCase):
                     self.assertIn(alternative, self.find(code, semantic=[group]))
                 self.assertEqual(self.find(code, limit=1), [exact])
 
+    def test_exact_source_with_stop_words_and_path_separators(self):
+        names = ["of/in", "AND#to", "где/и", "in@the", "of\\in"]
+        self.store.checkpoint_task(self.target, "Шаг", "Итог", expected_revision=3, entries=[
+            {"kind": "evidence", "id": f"ref{i}", "text": "Ручной замер", "source": name,
+             "claim": "test.mode:v2_03", "stance": "supports"} for i, name in enumerate(names)])
+        self.store.create_task("of in the", "для и", "Next")
+        for name in names:
+            self.assertEqual(self.find(name.casefold()), [self.target])
+        self.assertEqual(self.find("the/in"), [])
+        for noise in ("...", "//", "the and in", "где и"):
+            with self.assertRaises(ValueError):
+                self.store.context(noise)
+
     def test_literal_ids_even_when_words_are_stopwords(self):
         examples = ["a-", "AND::", "of_", "a."]
         self.store.checkpoint_task(self.target, "Далее", "Наблюдения", expected_revision=3, entries=[

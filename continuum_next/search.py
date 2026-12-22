@@ -6,7 +6,7 @@ from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 
-from .ledger import ID, require_text
+from .ledger import require_text
 
 _WORD = re.compile(r"[^\W_]+", re.UNICODE)
 _NAME = re.compile(r"(?<![\w-])[a-zA-Z][a-zA-Z0-9_-]*(?![\w-])")
@@ -156,7 +156,8 @@ class Query:
                 self.terms[key] = (key, 6)
             else:
                 self.terms[key] = (key, 3)
-        if query and (self.terms or _WORD.fullmatch(query) or ID.fullmatch(query)):
+        # Метки источников шире синтаксиса ID (например, of/in).
+        if query and (self.terms or (_WORD.search(query) and not re.search(r"\s", query))):
             self.terms["fold:" + query.casefold()] = ("id", 1)
             self.terms["id:" + query.casefold()] = ("id", 1)
             self.terms["id:" + query] = ("id", 2)
