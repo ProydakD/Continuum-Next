@@ -143,10 +143,17 @@ class Query:
         originals = set(self.terms)
         for group in _concepts(semantic):
             aliases = [_alias(x) for x in group]
-            key = next((alias for alias in aliases if alias in originals), None)
-            if key:
-                for alias in aliases:
-                    self.terms.setdefault(alias, (key, 2))
+            slots = {self.terms[alias][0] for alias in aliases if alias in originals}
+            if not slots:
+                continue
+            key = min(slots)
+            if len(slots) > 1:
+                # Сохраняем вес точного написания, но голосуем один раз, включая все формы слова.
+                for term, (slot, weight) in self.terms.items():
+                    if slot in slots:
+                        self.terms[term] = (key, weight)
+            for alias in aliases:
+                self.terms.setdefault(alias, (key, 2))
         if not focus and not self.terms:
             raise ValueError("context needs search terms or a task_id")
         self.vectors = None

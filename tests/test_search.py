@@ -57,6 +57,18 @@ class ProjectSearch(unittest.TestCase):
         self.assertEqual(self.find("core.api", semantic=True), [])
         self.assertEqual(self.find("login", workspace="foreign", semantic=True), [foreign])
 
+    def test_explicit_aliases_do_not_outvote_an_independent_concept(self):
+        complete = self.store.create_task("login timeout", "Wait", "Check")["id"]
+        repeat = self.store.create_task("login auth", "Wait", "Check")["id"]
+        query = "login auth timeout"
+        self.assertEqual(self.find(query, semantic=True, limit=1), [complete])
+        self.assertEqual(self.find(query, limit=1), [repeat])
+        self.assertEqual(self.find("вход авторизация login timeout", semantic=True, limit=1), [complete])
+        custom = [["login", "portal"], ["portal", "office"]]
+        self.store.create_task("portal office login", "Wait", "Check")
+        self.assertEqual(self.find("login office portal timeout", semantic=custom, limit=1), [complete])
+        self.assertEqual(self.find("login office portal timeout", semantic=custom[::-1], limit=1), [complete])
+
     def test_literal_ids_even_when_words_are_stopwords(self):
         examples = ["a-", "AND::", "of_", "a."]
         self.store.checkpoint_task(self.target, "Далее", "Наблюдения", expected_revision=3, entries=[
