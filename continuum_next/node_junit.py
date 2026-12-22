@@ -34,7 +34,7 @@ def _case(node: ElementTree.Element) -> str:
     if tags == ["failure"]:
         if failure.get("type") == "hookFailed":
             return "hook"
-        return "cancelled" if failure.get("type") == "cancelledByParent" else "fail"
+        return "cancelled" if failure.get("type") in ("cancelledByParent", "testTimeoutFailure") else "fail"
     if tags in (["skipped"], ["skipped", "failure"]):
         kind = node[0].get("type")
         if kind == "todo":

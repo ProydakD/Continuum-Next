@@ -277,6 +277,34 @@ class ReceiptTests(unittest.TestCase):
         self.assertEqual(json.loads(output.read_bytes()), row)
         self.assertFalse(self.db.exists())
 
+    def test_node_timeout_replaces_previous_pass_for_watch_without_revoking_history(self):
+        config = self.root / "watch.json"
+        config.write_text(json.dumps({"workspace": "lab", "sources": [
+            dict(kind="test", source="ci:orders", job="check_order", path=self.out.name, conditions="qa",
+                 commit=self.commit)]}))
+        watch = ["--watch", config, "--actor", "agent"]
+        key = self.invoke("new", "API", "--objective", "check", "--next", "test", "--version", self.commit)["id"]
+        self.invoke(*watch, "claim", key, "--rev", "1")
+        cmd = [*self.node_report('<testcase name="a"/>', passed=1), "--replace", "--output", self.out]
+        self.assertEqual(self.invoke(*cmd, "--exit-code", 0)["status"], "passed")
+        preview = self.invoke(*watch, "suggest", key, "--from-watch")
+        self.invoke(*watch, "save", key, "--rev", "2", "--from-watch", "--accept", preview["digest"],
+                    "--result", "Checked", "--next", "Inspect")
+
+        def action():
+            return self.invoke(*watch, "context", "--task", key, "--for-use")["matches"][0]["claims"][0]["action"]
+
+        self.assertEqual(action(), "use")
+        timeout = '<testcase name="a"><failure type="testTimeoutFailure"/></testcase>'
+        self.node_report(timeout, cancelled=1)
+        self.assertEqual(self.invoke(*cmd, "--exit-code", 1)["status"], "cancelled")
+        self.assertEqual(self.invoke(*watch, "scan")["signals"][0]["state"], "cancelled")
+        self.assertEqual(action(), "recheck")
+        self.assertEqual(Store(self.db).handoff(key)["claims"][0]["state"], "supported")
+        self.node_report(timeout, passed=1)
+        self.invoke(*cmd, "--exit-code", 1, exit_code=2)
+        self.assertEqual(json.loads(self.out.read_bytes())["status"], "cancelled")
+
     def test_watch_tracks_the_suite_and_the_build_without_runtime_noise(self):
         config = self.root / "manifest.json"
         spec = dict(kind="test", source="ci:orders", job="check_order", path=self.out.name, conditions="qa",

@@ -15,6 +15,7 @@ CASES = {
     "pass": "test('alpha',()=>{});",
     "fail": "test('alpha',()=>{throw Error('assert')});",
     "after": "describe('suite',()=>{after(()=>{throw Error('hook')});it('alpha',()=>{});});",
+    "timeout": "test('a',{timeout:10},async()=>new Promise(r=>setTimeout(r,80)));test.skip('b',()=>{});",
     "before_each": ("require('node:test').beforeEach(()=>{throw Error('bench unavailable')});"
                     "test('a',()=>{});test.skip('b',()=>{});"),
     "after_each": "require('node:test').afterEach(()=>{throw Error('hook')});test('a',()=>{});",
@@ -37,7 +38,7 @@ EXPECTED = {
     "pass": "passed", "fail": "failed", "after": "unavailable", "before": "cancelled",
     "todo": "skipped", "skip": "skipped", "empty": "unavailable", "nested": "passed",
     "log": "passed", "mixed": "failed", "nested_fail": "failed", "suite_todo": "skipped",
-    "before_each": "unavailable", "after_each": "unavailable",
+    "timeout": "cancelled", "before_each": "unavailable", "after_each": "unavailable",
     "mixed_empty": "rejected", "nested_test": "rejected", "empty_file": "passed",
 }
 
