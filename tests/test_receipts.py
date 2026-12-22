@@ -33,6 +33,46 @@ class ReceiptTests(unittest.TestCase):
         self.assertFalse(stderr.getvalue())
         return json.loads(stdout.getvalue())
 
+    def node_report(self, body, *, suites=0, passed=0, failed=0, cancelled=0, skipped=0, todo=0):
+        total = passed + failed + cancelled + skipped + todo
+        stats = dict(tests=total, suites=suites, **{"pass": passed, "fail": failed},
+                     cancelled=cancelled, skipped=skipped, todo=todo, duration_ms=54.1)
+        footer = "".join(f"<!-- {key} {value} -->" for key, value in stats.items())
+        xml = f"<testsuites>{body}{footer}</testsuites>"
+        self.report.write_text(xml, encoding="utf-8")
+        return [*self.args, "--junit", self.report, "--node-junit"]
+
+    def test_node_junit_distinguishes_skips_and_cancelled_cases_from_failures(self):
+        todo = '<testcase name="a"><skipped type="todo"/><failure type="testCodeFailure"/></testcase>'
+        args = self.node_report(todo, todo=1)
+        self.assertEqual(self.invoke(*args[:-1])["status"], "failed")
+        row = self.invoke(*args, "--exit-code", 0, "--suite-digest")
+        self.assertEqual((row["status"], row["counts"]["todo"], row["counts"]["failures"]), ("skipped", 1, 0))
+        cancelled = ('<testsuite tests="1" failures="1" errors="0" skipped="0" disabled="0">'
+                     '<testcase name="a"><failure type="cancelledByParent"/></testcase></testsuite>')
+        args = self.node_report(cancelled, suites=1, cancelled=1)
+        self.assertEqual(self.invoke(*args, "--exit-code", 1)["status"], "cancelled")
+        args = self.node_report(todo + '<testcase name="b"><failure type="testCodeFailure"/></testcase>',
+                                todo=1, failed=1)
+        self.assertEqual(self.invoke(*args, "--exit-code", 1)["status"], "failed")
+
+    def test_node_junit_rejects_mismatched_counters_unknown_cases_and_missing_exit(self):
+        case = '<testcase name="alpha"/>'
+        args = self.node_report(case, passed=1)
+        self.invoke(*args, exit_code=2)
+        self.invoke(*args, "--exit-code", 0, "--pytest-summary", "1 passed", exit_code=2)
+        self.assertEqual(self.invoke(*args, "--exit-code", 1)["status"], "unavailable")
+        self.assertEqual(self.invoke(*args, "--exit-code", 0)["status"], "passed")
+        args = self.node_report(case, suites=1)
+        self.assertEqual(self.invoke(*args, "--exit-code", 0)["status"], "unavailable")
+        self.invoke(*args, "--exit-code", 0, "--suite-digest", exit_code=2)
+        for body in (case + case, '<testcase><error/></testcase>', '<testcase status="notrun"/>',
+                     '<testcase><skipped type="todo"/><failure/></testcase>', '<testcase><skipped/></testcase>'):
+            args = self.node_report(body, passed=1)
+            self.invoke(*args, "--exit-code", 0, exit_code=2)
+        self.report.write_text("<testsuites>" + case + "</testsuites>")
+        self.invoke(*args, "--exit-code", 0, exit_code=2)
+
     def test_process_exit_blocks_false_success_without_inventing_failures(self):
         self.report.write_text("<testsuite><testcase/></testsuite>")
         args = [*self.args, "--junit", self.report]
