@@ -23,6 +23,7 @@ def add_parsers(sub) -> None:
 
     ls = sub.add_parser("rules", help="показать правила проекта или историю одного ключа")
     plan = sub.add_parser("recheck-plan", help="объединить эквивалентные проверки задач и правил без запуска")
+    plan.add_argument("--max-checks", type=int, help="оптимальный набор до K проверок, от 0 до 8")
     brief = sub.add_parser("brief", help="экспериментальная сводка для новой сессии")
     brief.add_argument("task")
     brief.add_argument("--max-bytes", type=int, default=8192)
@@ -75,7 +76,7 @@ def execute(store, args) -> dict:
     if args.cmd == "brief":
         return store.brief(args.task, ws, conditions=args.conditions, version=args.version, max_bytes=args.max_bytes)
     if args.cmd == "recheck-plan":
-        return store.recheck_plan(ws, conditions=args.conditions, version=args.version)
+        return store.recheck_plan(ws, conditions=args.conditions, version=args.version, max_checks=args.max_checks)
     if args.cmd == "reindex":
         return store.rebuild_index(ws)
     if args.cmd == "rules":

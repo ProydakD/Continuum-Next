@@ -70,8 +70,16 @@ def run(root):
             oracle = sum(all(set(group).intersection(pair) for group in case) for case in CASES)
             assert hits == oracle
             results[selection] = hits
+    bundles = {}
+    for budget in range(4):
+        plan = store.recheck_plan(conditions="lab", max_checks=budget)
+        summary = plan["bundle"]
+        selected = "".join(sorted(c["source"] for c in checks if c["id"] in summary["check_ids"]))
+        assert len(selected) <= budget
+        assert results[selected] == summary["would_clear"] == max(v for k, v in results.items() if len(k) <= budget)
+        bundles[budget] = selected
     assert store.audit() == before
-    return dict(first_two=prefix, accepted=results)
+    return dict(first_two=prefix, accepted=results, bundles=bundles)
 
 
 if __name__ == "__main__":

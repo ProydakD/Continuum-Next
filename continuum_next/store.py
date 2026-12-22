@@ -496,11 +496,12 @@ class Store:
                 guard=guard,
                 for_use=for_use, fit_compact=fit_compact, page=page)
 
-    def recheck_plan(self, workspace: str = "lab", *, version=None, conditions=None, strict=False) -> dict:
+    def recheck_plan(self, workspace: str = "lab", *, version=None, conditions=None, strict=False,
+                     max_checks: int | None = None) -> dict:
         from .recheck import recheck_plan
 
         return recheck_plan(self, self._validate_workspace(workspace), version=version, conditions=conditions,
-                            strict=self.strict or strict)
+                            strict=self.strict or strict, max_checks=max_checks)
 
     def brief(self, task_id: str, workspace: str = "lab", *, version=None, conditions=None,
               strict=False, max_bytes=8192) -> dict:

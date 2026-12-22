@@ -80,6 +80,28 @@ class Projections(unittest.TestCase):
         self.assertEqual(stage["observed_conditions"], "prod")
         self.assertEqual(prod["previous"], stage["previous"])
 
+    def test_budget_handles_manual_groups_and_minimizes_redundant_steps(self):
+        self.task()
+        self.task(extra=[self.obs("y", "x")])
+        self.task(closed=False, extra=[dict(self.obs("counter", "x"), stance="contradicts")])
+        for name in ("x", "y"):
+            (self.root / name).write_bytes(b"changed")
+        before = self.s.audit()
+        plain = self.s.recheck_plan()
+        self.assertNotIn("bundle", plain)
+        zero = self.s.recheck_plan(max_checks=0)
+        self.assertEqual(zero["bundle"]["check_ids"], [])
+        plan = self.s.recheck_plan(max_checks=2)
+        self.assertNotEqual(zero["snapshot"], plan["snapshot"])
+        self.assertEqual(plan["checks"], plain["checks"])
+        bundle = plan["bundle"]
+        self.assertEqual((bundle["would_clear"], bundle["manual"], bundle["total"]), (2, 1, 3))
+        self.assertEqual(bundle["check_ids"], [plain["checks"][0]["id"]])
+        self.assertEqual(before, self.s.audit())
+        for wrong in (True, -1, 9):
+            with self.assertRaisesRegex(ValueError, "max_checks"):
+                self.s.recheck_plan(max_checks=wrong)
+
     def test_grouping(self):
         keys = [self.task(), self.task(), self.task("xy"), self.task(env="stage")]
         self.s.publish_rule("independent", "ok", kind="business", scope="area", reason="ok",

@@ -348,13 +348,16 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
 
     @tool(READ)
     def continuum_recheck_plan(version: Version | None = None, conditions: Short | None = None,
+                               max_checks: Annotated[StrictInt, Field(ge=0, le=8)] | None = None,
                                strict: StrictBool = False, review_scope: Short | None = None,
                                offset: Offset = 0, digest: Digest | None = None) -> dict[str, Any]:
         """Preview shared checks, then unresolved cases. No execution or writes.
+        With max_checks, preview an exact bundle assuming successful checks, never accepted conclusions.
         Pass digest with next_offset until null; collect both lists on every page.
         For split checks join affected by id and affected_offset; affected_count is the full size."""
-        report = store.with_review_scope(review_scope).recheck_plan(workspace, version=version,
-                                                                  conditions=conditions, strict=strict)
+        view = store.with_review_scope(review_scope)
+        report = view.recheck_plan(workspace, version=version, conditions=conditions,
+                                   strict=strict, max_checks=max_checks)
         return _recheck_page(report, offset, digest)
 
     @tool(READ)

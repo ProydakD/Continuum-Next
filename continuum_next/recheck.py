@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from collections import defaultdict
 from hashlib import sha256
+from itertools import combinations
+from math import comb
 
 from .applicability import evaluate, project_version
 from .freshness import IDENTITY
@@ -139,10 +141,33 @@ def _obstacles(packet, rows, meta, signals, checks):
     return inherited
 
 
-def recheck_plan(store, workspace, *, version=None, conditions=None, strict=None):
+def _bundle(cases: list, budget: int) -> dict:
+    """Точный поиск по непустым группам; один случай соответствует одному выводу."""
+    eligible = [groups for groups in cases if all(groups)]
+    ids = sorted({uid for groups in eligible for group in groups for uid in group})
+    sizes = range(1, min(len(ids), budget) + 1)
+    count = sum(comb(len(ids), k) for k in sizes)
+    if count > 50_000 or count * sum(map(len, eligible)) > 2_000_000:
+        raise ValueError("too many combinations for exact planning; reduce max_checks or omit the option")
+    best, covered = (), 0
+    for size in sizes:
+        for selected in combinations(ids, size):
+            hits = sum(all(not group.isdisjoint(selected) for group in groups) for groups in eligible)
+            # Размеры возрастают, внутри размера порядок по ID; ничья не меняет победителя.
+            if hits > covered:
+                best, covered = selected, hits
+        if covered == len(eligible):
+            break
+    return dict(max_checks=budget, check_ids=list(best), would_clear=covered, total=len(cases),
+                manual=len(cases) - len(eligible), method="exact")
+
+
+def recheck_plan(store, workspace, *, version=None, conditions=None, strict=None, max_checks=None):
+    if max_checks is not None and (type(max_checks) is not int or not 0 <= max_checks <= 8):
+        raise ValueError("max_checks must be 0..8")
     meta, packets, observed = snapshot(store, workspace, version, conditions, strict)
     signals = {(s["source"], s["conditions"]): s for s in observed}
-    checks, unresolved = {}, []
+    checks, unresolved, cases = {}, [], []
     for packet, rows in packets:
         task = packet["task"]
         if task.get("rule", {}).get("retired"):
@@ -156,6 +181,8 @@ def recheck_plan(store, workspace, *, version=None, conditions=None, strict=None
                 ref["rule"] = task["rule"]["key"]
             groups = [dict(claim=k, reason=r, any_of=options)
                       for (k, r), options in blockers[key].items()]
+            if max_checks is not None:
+                cases.append([frozenset(group["any_of"]) for group in groups])
             needed = sorted({uid for group in groups for uid in group["any_of"]})
             if not needed:
                 unresolved.append(dict(**ref, remaining=groups))
@@ -168,4 +195,7 @@ def recheck_plan(store, workspace, *, version=None, conditions=None, strict=None
         check.update(affected_count=len(check["affected"]),
                      last_count=sum(not r["remaining"] for r in check["affected"]))
     chosen.sort(key=lambda c: (-c["last_count"], -c["affected_count"], c["id"]))
+    if max_checks is not None:
+        meta["bundle"] = _bundle(cases, max_checks)
+        meta["snapshot"] = _digest([meta["snapshot"], "bundle/1", meta["bundle"]])
     return dict(**meta, checks=chosen, unresolved=unresolved)
