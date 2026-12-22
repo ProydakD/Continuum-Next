@@ -99,8 +99,12 @@ def _summary(output: str) -> tuple[bool | None, str] | None:
         if lines[-1] == "OK":
             return True, f"{total} passed"
         match = re.fullmatch(r"FAILED \(failures=([0-9]{1,9})\)", lines[-1])
-        if match and 0 < int(match[1]) <= total:
-            return False, f"{int(match[1])} failed, {total - int(match[1])} passed"
+        if match and (failures := int(match[1])):
+            if failures == 1:
+                return False, f"1 failed, {total - 1} passed"
+            # Несколько subTest могут упасть в одном методе unittest.
+            unit = "test" if total == 1 else "tests"
+            return False, f"{total} {unit} run, {failures} failures"
         if lines[-1].startswith(("FAILED (", "OK (")):
             return None, "Неполная проверка unittest"
         return None

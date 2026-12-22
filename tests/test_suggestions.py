@@ -189,6 +189,26 @@ class Suggestions(unittest.TestCase):
         self.assertIn("переименовали", results["candidates"][0]["warning"])
         self.assertIn("несколько выводов", results["skipped"][0]["warning"].lower())
 
+    def test_unittest_subtests_do_not_invent_pass_counts(self):
+        from io import StringIO
+
+        class Suite(unittest.TestCase):
+            def test_many(self):
+                for i in range(3):
+                    with self.subTest(i=i):
+                        self.fail("diagnostic only")
+
+            def test_other(self):
+                pass
+
+        stream = StringIO()
+        run = unittest.TextTestRunner(stream=stream).run(unittest.defaultTestLoader.loadTestsFromTestCase(Suite))
+        self.assertEqual((run.testsRun, len(run.failures)), (2, 3))
+        result = self.preview([signal(check="x", output=stream.getvalue())])
+        self.assertEqual(result["candidates"][0]["type"], "counterexample")
+        self.assertEqual(result["candidates"][0]["entries"][-1]["text"], "x: 2 tests run, 3 failures")
+        self.assertNotIn("diagnostic only", canonical(result))
+
     def test_only_summary_boundaries_count_not_a_log_prefix(self):
         final = "1 passed in 1.25s"
         for prefix in ("1 failed download", "2 warnings emitted", "1 passedThrough"):
