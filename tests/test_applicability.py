@@ -44,6 +44,16 @@ class Applicability(unittest.TestCase):
         self.assertEqual(result, self.store.context(full_scan=True, **args))
         return next(c for c in result["matches"][0]["claims"] if c["id"] == "B")
 
+    def test_select_refuses_first_and_last_fragments(self):
+        self.store.checkpoint_task(self.key, "more", "paired", expected_revision=2, entries=chain())
+        packet = self.store.handoff(self.key)
+        complete = dict(packet, totals={"claims": 2, "evidence": 2}, next_offset=None)
+        self.assertEqual(select_claims(complete, ["B"]), select_claims(packet, ["B"]))
+        for partial in (dict(complete, next_offset=2, evidence=[]),
+                        dict(complete, claims=packet["claims"][1:])):
+            with self.assertRaisesRegex(ValueError, "complete handoff"):
+                select_claims(partial, ["B"])
+
     def test_select_names_the_projected_blocker(self):
         entries = chain()
         entries[0]["test"] = "calibrate"

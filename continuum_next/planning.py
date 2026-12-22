@@ -5,7 +5,7 @@ from itertools import combinations
 from math import fsum
 
 from .freshness import UNUSABLE
-from .ledger import check_fields, identifier, references, require_text
+from .ledger import check_fields, identifier, references, require_complete_handoff, require_text
 
 _COMMON = {"kind", "id", "text", "version", "conditions", "hypotheses", "seconds", "cost"}
 _LIMIT = 1_000_000_000
@@ -205,10 +205,7 @@ def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int |
     task = packet["task"]
     if not {"id", "revision", "head"} <= task.keys() or not isinstance(packet.get("claims"), list):
         raise ValueError("recommend requires a task handoff")
-    if packet.get("next_offset") is not None or any(
-        len(packet.get(k, [])) != n for k, n in packet.get("totals", {}).items()
-    ):
-        raise ValueError("recommend requires the complete handoff, not one page")
+    require_complete_handoff(packet, "recommend")
 
     plans = {p["id"]: p for p in packet.get("experiments", []) if not p.get("withdrawal")}
     relevant = {h for p in plans.values() if not _differences(p, version, conditions) for h in p["hypotheses"]}

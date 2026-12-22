@@ -12,6 +12,13 @@ ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}")
 DIGEST = re.compile(r"[a-f0-9]{64}")
 
 
+def require_complete_handoff(packet: dict, operation: str) -> None:
+    if packet.get("next_offset") is not None or any(
+        len(packet.get(k, [])) != n for k, n in packet.get("totals", {}).items()
+    ):
+        raise ValueError(f"{operation} requires the complete handoff, not one page")
+
+
 def canonical(value: object) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
 

@@ -3,7 +3,7 @@ from collections import defaultdict
 
 from .applicability import evaluate, flag
 from .freshness import UNUSABLE
-from .ledger import references
+from .ledger import references, require_complete_handoff
 
 
 def _observation(entry: dict, *, with_stance: bool) -> dict:
@@ -19,6 +19,7 @@ def _observation(entry: dict, *, with_stance: bool) -> dict:
 def select_claims(packet: dict, ids: list[str], *, strict: bool = False,
                   conditions: str | None = None, version: str | None = None) -> dict:
     """Явно показываем отклонённые варианты. Из их чисел нельзя молча делать расчёт."""
+    require_complete_handoff(packet, "select")
     claims = {r["id"]: r for r in packet["claims"]}
     if not references(ids, claims):
         raise ValueError("specify at least one claim")
