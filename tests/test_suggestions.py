@@ -219,6 +219,23 @@ class Suggestions(unittest.TestCase):
                        "Ran 1 test in ...s\nOK", "1 passed in 1..25s"):
             self.assertEqual(self.preview([signal(check="x", output=output)])["candidates"], [])
 
+    def test_node_partial_failures_require_manual_review_even_with_a_verified_report(self):
+        tap = ("# tests 3\n# suites 1\n# pass 1\n# fail 1\n# cancelled 0\n"
+               "# skipped 1\n# todo 0\n# duration_ms 110.2")
+        raw = self.receipt([signal(check="test_rows", output=tap)])
+        preview = self.save(raw, auto_types=["counterexample"])
+        self.assertFalse(preview["recorded"])
+        item, = preview["candidates"]
+        self.assertEqual((item["type"], item["auto_blocked"]), ("counterexample", "partial_run"))
+        self.assertIn("1 skipped", item["entries"][-1]["text"])
+        self.assertEqual(self.preview([signal(check="z", output=tap.replace("tests 3", "tests 2"))])["candidates"], [])
+        for field in ("cancelled", "todo"):
+            spec = tap.replace("#", "ℹ").replace("skipped 1", "skipped 0").replace(field + " 0", field + " 1")
+            item, = self.preview([signal(check="test_rows", output=spec)])["candidates"]
+            self.assertIn("1 " + field, item["entries"][-1]["text"])
+        self.save(raw, accept=preview["digest"])
+        self.assertEqual(self.store.handoff(self.key)["claims"][1]["state"], "contested")
+
     def test_node_hook_failure_is_not_positive_evidence(self):
         tap = ("# tests 1\n# suites 1\n# pass 1\n# fail 0\n# cancelled 0\n"
                "# skipped 0\n# todo 0\n# duration_ms 110.2")

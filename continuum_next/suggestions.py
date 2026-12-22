@@ -6,6 +6,7 @@ import operator
 import re
 from collections import defaultdict
 from hashlib import sha256
+from typing import NamedTuple
 
 from . import impact
 from .freshness import IDENTITY, UNUSABLE
@@ -55,7 +56,13 @@ def _report(signals: list[dict] | bytes) -> tuple[list[dict], str]:
     return rows, sha256(raw).hexdigest()
 
 
-def _node_summary(lines: list[str], prefix: list[str]) -> tuple[bool | None, str] | None:
+class _Summary(NamedTuple):
+    passed: bool | None
+    text: str
+    partial: bool = False
+
+
+def _node_summary(lines: list[str], prefix: list[str]) -> _Summary | None:
     """Полная сводка node --test (tap/spec). Не сохранять стеки и имена тестов."""
     if len(lines) < 8 or not re.fullmatch(r"[#ℹ] duration_ms [0-9]+(?:\.[0-9]+)?", lines[7]):
         return None
@@ -74,12 +81,14 @@ def _node_summary(lines: list[str], prefix: list[str]) -> tuple[bool | None, str
         return None
     # after может обрушить весь suite, не добавив ни одного упавшего testcase.
     failed_suite = diagnostic or any(re.match(r"^(?:not ok(?:\s|$)|✖ )", line) for line in prefix)
-    if skipped or cancelled or todo or (not failed and failed_suite):
-        return None, "Неполная проверка node --test"
-    return not failed, (f"{failed} failed, " if failed else "") + f"{passed} passed"
+    missing = [f"{n} {name}" for n, name in ((cancelled, "cancelled"), (skipped, "skipped"), (todo, "todo")) if n]
+    if not failed and (missing or failed_suite):
+        return _Summary(None, "Неполная проверка node --test")
+    result = (f"{failed} failed, " if failed else "") + f"{passed} passed"
+    return _Summary(not failed, ", ".join([result, *missing]), partial=bool(missing))
 
 
-def _summary(output: str) -> tuple[bool | None, str] | None:
+def _summary(output: str) -> _Summary | None:
     """Только завершающая сводка. Ошибка стенда не опровергает проверку."""
     lines = [line.strip() for line in output.splitlines() if line.strip()]
     if not lines:
@@ -97,16 +106,16 @@ def _summary(output: str) -> tuple[bool | None, str] | None:
         if not total:
             return None
         if lines[-1] == "OK":
-            return True, f"{total} passed"
+            return _Summary(True, f"{total} passed")
         match = re.fullmatch(r"FAILED \(failures=([0-9]{1,9})\)", lines[-1])
         if match and (failures := int(match[1])):
             if failures == 1:
-                return False, f"1 failed, {total - 1} passed"
+                return _Summary(False, f"1 failed, {total - 1} passed")
             # Несколько subTest могут упасть в одном методе unittest.
             unit = "test" if total == 1 else "tests"
-            return False, f"{total} {unit} run, {failures} failures"
+            return _Summary(False, f"{total} {unit} run, {failures} failures")
         if lines[-1].startswith(("FAILED (", "OK (")):
-            return None, "Неполная проверка unittest"
+            return _Summary(None, "Неполная проверка unittest")
         return None
     if len(lines) != 1:
         return None
@@ -114,13 +123,13 @@ def _summary(output: str) -> tuple[bool | None, str] | None:
     if not counts:
         return None
     if any(counts.get(k) for k in ("error", "errors", "xfailed", "skipped", "xpassed", "deselected")):
-        return None, "Неполная проверка pytest"
+        return _Summary(None, "Неполная проверка pytest")
     # pytest сообщает успешные subtests отдельно. Они не заменяют итог
     # верхнего уровня и не прибавляются к числу прошедших тестов.
     if not counts.get("failed") and not counts.get("passed"):
         return None
     fields = ("failed", "passed", "subtest passed", "subtests passed")
-    return not counts.get("failed"), ", ".join(f"{counts[k]} {k}" for k in fields if counts.get(k))
+    return _Summary(not counts.get("failed"), ", ".join(f"{counts[k]} {k}" for k in fields if counts.get(k)))
 
 
 def _measurement(row: dict) -> tuple[bool, str, str]:
@@ -240,6 +249,7 @@ def _check(row: dict, ledger: Ledger, project: str | None, source: str, conditio
         return error
     if target and "claim" not in row and ledger.claims[target].get("test", check) != check:
         return "different_check"
+    partial = False
     if "blocked" in row:
         check_fields(row, {"check", "blocked"}, (*_COMMON, *_COST, "claim"))
         return _attempt(row, target, check, require_text(row["blocked"], "blocked", 1500),
@@ -255,7 +265,7 @@ def _check(row: dict, ledger: Ledger, project: str | None, source: str, conditio
         summary = _summary(row["output"])
         if summary is None:
             return "no_final_summary"
-        passed, result = summary
+        passed, result, partial = summary
         if passed is None:
             return _attempt(row, target, check, result, project, source, conditions, receipt)
         kind, criterion = "test", "завершается успешно"
@@ -275,6 +285,8 @@ def _check(row: dict, ledger: Ledger, project: str | None, source: str, conditio
                           stance="supports" if passed else "contradicts", text=f"{check}: {result}"))
     draft = {"type": kind if passed else "counterexample", "claims": [target], "entries": entries,
              "reason": "check_succeeded" if passed else "check_failed"}
+    if partial:
+        draft["auto_blocked"] = "partial_run"
     # Совпадения имени измерителя недостаточно: нельзя подменить порог в отчёте.
     if kind == "observation" and target in ledger.claims and ledger.claims[target]["text"] != f"{check} {criterion}":
         draft["auto_blocked"] = "review_threshold"
