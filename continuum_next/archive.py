@@ -61,6 +61,23 @@ def _history(**fields) -> dict:
     return result
 
 
+def _check_archive_row(row: dict) -> None:
+    if (row.get("group") not in GROUPS or not isinstance(row.get("key"), str)
+            or not re.fullmatch(r"[A-Za-z0-9._-]{1,200}", row["key"])):
+        raise ValueError("invalid archive group or key")
+    for field in ("dbsha", "side_sha256"):
+        if field == "side_sha256" and field not in row:
+            continue
+        if not isinstance(row.get(field), str) or not DIGEST.fullmatch(row[field]):
+            raise ValueError("invalid archive digest")
+    counts = row.get("counts", {})
+    if not isinstance(counts, dict):
+        raise ValueError("invalid archive counts")
+    for count in (row.get("verified"), counts.get("redacted", 0)):
+        if type(count) is not int or count < 0:
+            raise ValueError("invalid archive count")
+
+
 def _note(store: Store, wing: str, task_id: str) -> tuple[dict, str]:
     try:
         packet = store.handoff(task_id, wing)
@@ -94,13 +111,22 @@ class Archive:
             raise ValueError("invalid archive pin")
         return pin
 
-    def _catalog(self) -> list:
+    def _catalog(self, wing: str | None = None) -> list:
         if not self.project.wings:
             return []
         catalog = _verified(self.root / "catalog.json", self._pin("catalog"))
-        if catalog.get("schema") != 1 or not isinstance(catalog.get("projects"), list):
+        if (type(catalog.get("schema")) is not int or catalog["schema"] != 1
+                or not isinstance(catalog.get("projects"), list)):
             raise ValueError("invalid archive catalog")
-        return [row for row in catalog["projects"] if row["wing"] in self.project.wings]
+        rows = []
+        for row in catalog["projects"]:
+            if not isinstance(row, dict) or not isinstance(row.get("wing"), str):
+                raise ValueError("invalid archive wing")
+            if row["wing"] not in self.project.wings or (wing is not None and row["wing"] != wing):
+                continue
+            _check_archive_row(row)
+            rows.append(row)
+        return rows
 
     def projects(self, filter_text: str = "", offset: int = 0, limit: int = 25) -> dict:
         if not 0 <= offset <= 10000 or not 1 <= limit <= 64 or len(filter_text) > 128:
@@ -114,8 +140,8 @@ class Archive:
     def _open(self, wing: str, group: str, *, hybrid: bool = False) -> tuple[Store, dict]:
         if wing not in self.project.wings or group not in GROUPS:
             raise ValueError("archive outside the active project binding")
-        matches = [r for r in self._catalog() if r["wing"] == wing and r["group"] == group]
-        if len(matches) != 1 or not re.fullmatch(r"[A-Za-z0-9._-]{1,200}", matches[0]["key"]):
+        matches = [r for r in self._catalog(wing) if r["group"] == group]
+        if len(matches) != 1:
             raise ValueError("missing or ambiguous project archive")
         item = matches[0]
         path = self.root / (item["key"] + ".sqlite3")

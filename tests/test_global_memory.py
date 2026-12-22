@@ -327,7 +327,7 @@ class GlobalMemory(unittest.TestCase):
             self.assertFalse(store.recall("quantity", limit=5)["history_omitted"])
         self.assertFalse(self.project.db.exists())
 
-    def test_only_explicitly_bound_archive_is_searchable_and_never_accepted(self):
+    def sample_archive(self):
         snapshot = Path(__file__).resolve().parents[1] / "examples/mempalace.jsonl"
         folder = self.home / "archives"
         db = folder / "export.sqlite3"
@@ -340,6 +340,30 @@ class GlobalMemory(unittest.TestCase):
         pins = self.home / "dist"
         pins.mkdir()
         (pins / "catalog.sha256").write_text(sha256(catalog.read_bytes()).hexdigest(), encoding="ascii")
+        return catalog, db, before
+
+    def test_bad_catalog_entry_does_not_hide_current_or_adjacent_notes(self):
+        catalog, _, _ = self.sample_archive()
+        pin = self.home / "dist/catalog.sha256"
+        doc = json.loads(catalog.read_bytes())
+        bind(self.home, self.project.identity, wings=["orders", "broken"])
+        store = ProjectStore(resolve_project(self.path, self.home))
+        store.remember(**FACT)
+        base = doc["projects"][0] | {"wing": "broken"}
+        for bad in ({"wing": "broken"}, base | {"key": None}, base | {"dbsha": []},
+                    base | {"counts": None}, base | {"verified": True}):
+            with self.subTest(row=bad):
+                catalog.write_bytes(json.dumps({"schema": 1, "projects": [bad, *doc["projects"]]}).encode())
+                pin.write_text(sha256(catalog.read_bytes()).hexdigest(), encoding="ascii")
+                result = store.recall("quantity")
+                self.assertEqual(result["archive_errors"], ["broken"])
+                self.assertEqual(result["history"][0]["wing"], "orders")
+                self.assertEqual(result["current"]["matches"][0]["claims"][0]["action"], "use")
+                with self.assertRaises(ValueError):
+                    Archive(store.project).projects()
+
+    def test_only_explicitly_bound_archive_is_searchable_and_never_accepted(self):
+        catalog, db, before = self.sample_archive()
         with self.assertRaises(ValueError):
             Archive(self.project).search("orders", "quantity")
         preview = bind_archive(self.project, "orders")
