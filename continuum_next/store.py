@@ -133,9 +133,11 @@ class Store:
             self.path.parent.mkdir(parents=True, exist_ok=True)
         self._initialize()
 
-    def _connect(self) -> sqlite3.Connection:
-        location = self.path if self._create else self.path.as_uri() + "?mode=rw"
-        conn = sqlite3.connect(location, uri=not self._create, timeout=12.0, isolation_level=None, factory=review_scope.Connection)
+    def _connect(self, *, create: bool = False) -> sqlite3.Connection:
+        # После первичной инициализации пропавший журнал не заменяем пустым файлом.
+        location = self.path if create else self.path.as_uri() + "?mode=rw"
+        conn = sqlite3.connect(location, uri=not create, timeout=12.0, isolation_level=None,
+                               factory=review_scope.Connection)
         conn.row_factory = sqlite3.Row
         return conn
 
@@ -155,7 +157,7 @@ class Store:
                 time.sleep(0.025)
 
     def _open_schema(self) -> None:
-        with closing(self._connect()) as conn:
+        with closing(self._connect(create=self._create)) as conn:
             # Маркер приложения, версия и наличие таблиц должны принадлежать
             # одному снимку, даже если соседний процесс только создаёт файл.
             conn.execute("BEGIN")

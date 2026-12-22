@@ -252,6 +252,25 @@ class LedgerCases(StoreCase):
 
 
 class IntegrityCases(StoreCase):
+    def test_missing_source_is_not_recreated_by_reads_or_backup(self):
+        before = self.a.audit()
+        moved = self.path.with_name("relocated.db")
+        self.path.rename(moved)
+        lazy = Store(self.path, lazy=True)
+        for reader in (self.a, lazy):
+            for operation in (reader.backup, reader.upgrade_copy):
+                target = moved.with_name("copy.db")
+                with self.assertRaises(sqlite3.OperationalError):
+                    operation(target)
+                self.assertFalse(target.exists())
+                self.assertFalse(self.path.exists())
+        with self.assertRaises(sqlite3.OperationalError):
+            self.a.audit()
+        self.assertFalse(self.path.exists())
+        self.assertEqual(Store(moved, create=False).audit(), before)
+        lazy.create_task("new", "goal", "step")
+        self.assertEqual(lazy.audit()["events"], 1)
+
     def test_immutable_event_and_corruption_blocks_read_and_write(self):
         self.save([])
         with closing(sqlite3.connect(self.path, isolation_level=None)) as con:

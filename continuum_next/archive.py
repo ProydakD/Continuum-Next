@@ -24,7 +24,9 @@ _QUESTION = re.compile(
 
 
 class _Snapshot(Store):
-    def _connect(self):
+    def _connect(self, *, create: bool = False):
+        if create:
+            raise PermissionError("archive snapshots are read-only")
         conn = sqlite3.connect(self.path.as_uri() + "?mode=ro&immutable=1", uri=True, isolation_level=None,
                                factory=review_scope.Connection)
         conn.row_factory = sqlite3.Row
