@@ -50,6 +50,20 @@ class Projections(unittest.TestCase):
         return dict(kind="evidence", id="obs." + source, claim=claim, stance="supports",
                     conditions=env, text="hidden-value", source=source, sha256=self.original)
 
+    def test_drift_does_not_remove_project_version_blocker(self):
+        self.task(closed=False)
+        for payload in (b"old", b"changed", b"old"):
+            (self.root / "x").write_bytes(payload)
+            check, = self.s.recheck_plan(version="next", conditions="prod")["checks"]
+            self.assertEqual(check["last_count"], 0)
+            self.assertIn("version_different", [g["reason"] for g in check["affected"][0]["remaining"]])
+
+    def test_matching_stale_alternative_is_enough_for_this_version(self):
+        self.task(closed=False, extra=[dict(self.obs("y", "x"), project_version="next")])
+        (self.root / "y").write_bytes(b"changed")
+        checks = self.s.recheck_plan(version="next", conditions="prod")["checks"]
+        self.assertEqual([(c["source"], c["last_count"]) for c in checks], [("y", 1)])
+
     def test_artifact_follows_verification_conditions_not_original_bench(self):
         store = Store(self.root / "manual.db")
         key = store.create_task("check", "meter", "read", version="app")["id"]

@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections import defaultdict
 from hashlib import sha256
 
-from .applicability import evaluate
+from .applicability import evaluate, project_version
 from .freshness import IDENTITY
 from .ledger import canonical, identifier, require_text
 
@@ -73,13 +73,31 @@ def _obstacles(packet, rows, meta, signals, checks):
         for parent in claim["requires"]:
             benches.update(environments[parent])
         supports = [obs for obs in evidence[key] if obs["stance"] == "supports"]
+        conflict = claim["conflicts_with"] or len(supports) != len(evidence[key])
+        target_version = meta["version"] or task.get("version")
+        # Дрейф артефакта не устраняет известное несовпадение версии проекта.
+        # Если есть подходящая альтернатива, чужие версии не нужны для этой цели.
+        version_block = None
+        if target_version == "git:unresolved":
+            version_block = "version_unknown"
+        elif not row["complete_basis"] and supports:
+            if target_version:
+                compatible = [obs for obs in supports if project_version(task, obs) == target_version]
+            elif meta["strict"]:
+                compatible = [obs for obs in supports if project_version(task, obs)]
+            else:
+                compatible = supports
+            if compatible:
+                supports = compatible
+            else:
+                unknown = any(not project_version(task, obs) for obs in supports)
+                version_block = "version_unknown" if unknown else "version_different"
         benches.update(obs.get("conditions") or obs.get("verification", {}).get("conditions")
                        for obs in supports if not row["active"] or obs["id"] in row["active"])
         if row["usable"]:
             continue
         for parent in claim["requires"]:
             groups.update(inherited[parent])
-        conflict = claim["conflicts_with"] or len(supports) != len(evidence[key])
         if conflict or claim["state"] == "contested":
             groups[key, "conflict"] = []
         if claim["withdrawal"]:
@@ -90,9 +108,12 @@ def _obstacles(packet, rows, meta, signals, checks):
             groups[key, "review_conditions"] = []
         # Смена версии проекта сама по себе не доказывает актуальность результата
         # даже при повторной сверке одного из источников.
-        for reason in row["reasons"]:
-            if reason.startswith("version_"):
-                groups[key, reason] = []
+        if version_block:
+            groups[key, version_block] = []
+        elif not supports:
+            for reason in row["reasons"]:
+                if reason.startswith("version_"):
+                    groups[key, reason] = []
         if not row["active"]:
             options = groups[key, "support"] = []
             for obs in supports:
