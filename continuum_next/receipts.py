@@ -63,6 +63,8 @@ def _counts(node: ElementTree.Element, depth: int = 0, *, pytest_total: int | No
         if kind in ("testsuite", "testsuites"):
             totals.update(_counts(child, depth + 1, pytest_total=pytest_total))
         elif kind == "testcase":
+            if pytest_total is not None and _name(node) != "testsuite":
+                raise ValueError("в режиме pytest каждый testcase должен входить в единственный testsuite")
             totals["tests"] += 1
             tags = {_name(element) for element in child}
             if tags & {"error", "failure"}:

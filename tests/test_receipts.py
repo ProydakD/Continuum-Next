@@ -86,6 +86,19 @@ class ReceiptTests(unittest.TestCase):
         for outcome in ("1 failed, 2 passed, 1 subtests passed", "1 failed, 1 passed, 2 subtests passed"):
             self.assertEqual(self.invoke(*cmd, "--pytest-summary", outcome)["status"], "failed")
 
+    def test_pytest_summary_cannot_fill_in_a_missing_case_from_the_wrapper(self):
+        suite = '<testsuite tests="2" failures="0" errors="0" skipped="0"><testcase/>{}</testsuite>'
+        cmd = [*self.args, "--junit", self.report, "--pytest-summary", "2 passed", "--output", self.out, "--replace"]
+        complete = suite.format("<testcase/>")
+        for xml in (complete, f"<testsuites>{complete}</testsuites>"):
+            self.report.write_text(xml, encoding="utf-8")
+            self.assertEqual(self.invoke(*cmd)["status"], "passed")
+        previous = self.out.read_bytes()
+        for extra in ("<testcase/>", "<testsuites><testcase/></testsuites>"):
+            self.report.write_text(f'<testsuites>{suite.format("")}{extra}</testsuites>', encoding="utf-8")
+            self.invoke(*cmd, exit_code=2)
+            self.assertEqual(self.out.read_bytes(), previous)
+
     def test_bad_reports_and_foreign_paths_do_not_replace_results(self):
         self.out.write_bytes(b'{"other":true}')
         for xml in ('<testsuite tests="4"><testcase/></testsuite>', "<testsuite>",
