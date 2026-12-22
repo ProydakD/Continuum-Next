@@ -34,6 +34,8 @@
 | `history` | `continuum_changes` | Начать с `after_seq=0` или `changes.after_seq` из карточки контекста (`history --task ID --after N`). Затем идти по `next_seq`, пока `has_more`. Не подставлять `after_revision`: это ревизия одной задачи. |
 | `impact`, `impact --confirm` | `continuum_impact`, `continuum_confirm_impact` | [Пересмотр по источнику](impact.md). Для подтверждения передать то же измерение и `digest`. |
 | `scan`, `scan --confirm` | `continuum_scan`, `continuum_confirm_scan` | Нужен операторский `--watch`. Страницы пересмотра: `digest` и `offset=next_offset`. Подтверждение после просмотра всех страниц. |
+| `rules --with-origin --version V --conditions C` | `continuum_rules(with_origin=true)` | Общий снимок страницы. Локальный `usable` и дополнительный `usable_with_origin`, число шагов и первый обрыв. Продолжение с прежним `digest` и `before_seq`. |
+| `rule-trace KEY --version V --conditions C` | `continuum_rule_trace` | [Подробная цепочка](applicability.md#общие-основания-при-передаче-правила). В MCP повторяйте `digest` с `offset=next_offset`. |
 | `rules`, `publish-rule`, `retire-rule` | `continuum_rules`, `continuum_publish_rule`, `continuum_retire_rule` | [Редакции правил](impact.md#правила-проекта) по ключу. Создание с ревизией 0. История по одному ключу, продолжение по `before_seq`. |
 | `suggest` | `continuum_suggest` | [Предпросмотр](suggestions.md) по сигналам или разрешённым заданиям, без публикации. |
 | `save --accept DIGEST --group ID` | `continuum_accept_suggestions` | Запись просмотренных групп с теми же сигналами, ревизией и отпечатком. Требует аренды. |

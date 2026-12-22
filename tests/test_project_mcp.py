@@ -1,6 +1,7 @@
 """Проверка новых операций через тот же stdio, что получают агенты Codex."""
 import importlib.util
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -52,12 +53,27 @@ class ProjectMCP(unittest.IsolatedAsyncioTestCase):
             head = await self.call("rule_trace", **args)
             self.assertTrue(head["usable_with_origin"])
             self.assertEqual(head["total_steps"], 22)
+            query = dict(version="v1", conditions="prod", strict=True, with_origin=True, limit=1)
+            listing = await self.call("rules", **query)
+            self.assertEqual(listing["rules"][0]["origin_steps"], 22)
+            self.assertTrue(listing["rules"][0]["usable_with_origin"])
+            self.assertEqual(listing, store.project_rules("demo", **query))
+            command = [sys.executable, "-B", "-X", "utf8", "-m", "continuum_next", "--strict", "--json",
+                       "--workspace", "demo", "--db", str(self.db), "rules", "--with-origin",
+                       "--version", "v1", "--conditions", "prod", "--limit", "1"]
+            self.assertEqual(json.loads(subprocess.check_output(command, timeout=20)), listing)
+            await self.call("rules", with_origin=True, error=True)
             tail = await self.call("rule_trace", **args, offset=head["next_offset"], digest=head["digest"])
             self.assertEqual(head["steps"] + tail["steps"], store.rule_trace(workspace="demo", **args)["steps"])
             self.assertEqual(before, store.audit("demo"))
             store.retire_rule("r0", "removed", "demo", expected_revision=1)
             await self.call("rule_trace", **args, offset=head["next_offset"], digest=head["digest"], error=True)
             self.assertFalse((await self.call("rule_trace", **args))["usable_with_origin"])
+            await self.call("rules", **query, digest=listing["digest"], before_seq=listing["before_seq"], error=True)
+            after = (await self.call("rules", **query))["rules"][0]
+            self.assertTrue(after["usable"])
+            self.assertFalse(after["usable_with_origin"])
+            self.assertEqual(after["origin_issue"]["reason"], "retired")
 
     async def test_one_shared_recheck_spans_pages_without_losing_affected(self):
         key = self.store.create_task("bulk", "test", "review", "demo", version="app")["id"]

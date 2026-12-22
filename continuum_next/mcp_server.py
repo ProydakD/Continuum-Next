@@ -433,15 +433,16 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
     def continuum_rules(key: Id | None = None, scope: Short | None = None, history: StrictBool = False,
                         limit: Annotated[StrictInt, Field(ge=1, le=10)] = 5,
                         before_seq: Revision | None = None, strict: StrictBool = False,
-                        digest: Digest | None = None,
+                        digest: Digest | None = None, with_origin: StrictBool = False,
                         version: Version | None = None, conditions: Short | None = None,
                         review_scope: Short | None = None) -> dict[str, Any]:
         """Find project decisions by key or exact scope. Use key and history=true for old editions.
-        Repeat digest with before_seq; restart on change. Check usable before applying."""
+        Repeat digest with before_seq; restart on change. Check usable before applying.
+        with_origin requires version and conditions. Inspect usable_with_origin and trace issues via rule_trace."""
         view = store.with_review_scope(review_scope)
         result = view.project_rules(workspace, key=key, scope=scope, history=history, strict=strict,
                                     limit=limit, before_seq=before_seq, digest=digest,
-                                    version=version, conditions=conditions)
+                                    version=version, conditions=conditions, with_origin=with_origin)
         return _fit_rows(result, "events" if history else "rules", "seq")
 
     @tool(WRITE)

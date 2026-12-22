@@ -37,6 +37,7 @@ def add_parsers(sub) -> None:
         parser.add_argument("--conditions")
     ls.add_argument("key", nargs="?")
     ls.add_argument("--scope", help="точная область правила")
+    ls.add_argument("--with-origin", action="store_true", help="сверить цепочки для --version и --conditions")
     ls.add_argument("--history", action="store_true", help="включая прежние редакции и отзыв")
     ls.add_argument("--limit", type=int, default=20)
     ls.add_argument("--before", type=int)
@@ -89,7 +90,7 @@ def execute(store, args) -> dict:
         return store.rule_trace(args.key, ws, version=args.version, conditions=args.conditions)
     if args.cmd == "rules":
         return store.project_rules(ws, key=args.key, scope=args.scope, history=args.history,
-                                   limit=args.limit, before_seq=args.before, digest=args.digest,
+                                   limit=args.limit, before_seq=args.before, digest=args.digest, with_origin=args.with_origin,
                                    version=args.version, conditions=args.conditions)
     if args.cmd == "publish-rule":
         return store.publish_rule(args.key, args.text, ws, kind=args.kind, scope=args.scope,
