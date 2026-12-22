@@ -86,6 +86,12 @@ def _node_summary(lines: list[str], prefix: list[str]) -> _Summary | None:
     # after может обрушить весь suite, не добавив ни одного упавшего testcase.
     failed_suite = diagnostic or any(re.match(r"^(?:not ok(?:\s|$)|✖ )", line) for line in prefix)
     missing = [f"{n} {name}" for n, name in ((cancelled, "cancelled"), (skipped, "skipped"), (todo, "todo")) if n]
+    if failed:
+        hook_failed = any(re.fullmatch(r"""failureType: ['"]hookFailed['"]""", line) for line in prefix)
+        hook_trace = any(line.startswith(("at TestHook.run ", "at TestHook.runInAsyncScope "))
+                         for line in lines[8:])
+        if hook_failed or hook_trace:
+            return _Summary(None, "Сбой окружения node --test")
     if not failed and (missing or failed_suite):
         return _Summary(None, "Неполная проверка node --test")
     result = (f"{failed} failed, " if failed else "") + f"{passed} passed"

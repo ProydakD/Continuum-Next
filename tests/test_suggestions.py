@@ -238,6 +238,17 @@ class Suggestions(unittest.TestCase):
         self.save(raw, accept=preview["digest"])
         self.assertEqual(self.store.handoff(self.key)["claims"][1]["state"], "contested")
 
+    def test_hook_diagnostics_do_not_turn_failed_setup_into_counterevidence(self):
+        tap = ("# tests 2\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n"
+               "# skipped 1\n# todo 0\n# duration_ms 110.2")
+        spec = tap.replace("#", "ℹ") + "\n✖ failing tests:\n  at TestHook.run (node:internal/test_runner/test:1:2)"
+        output = "not ok 1 - setup\n  failureType: 'hookFailed'\n" + tap
+        rows = [signal(check=f"case{i}", output=text, seconds=2, cost=0) for i, text in enumerate((output, spec))]
+        preview = self.preview(rows)
+        self.assertEqual([x["type"] for x in preview["candidates"]], ["attempt", "attempt"])
+        self.save(rows, accept=preview["digest"])
+        self.assertEqual(self.store.handoff(self.key)["evidence"], [])
+
     def test_node_hook_failure_is_not_positive_evidence(self):
         tap = ("# tests 1\n# suites 1\n# pass 1\n# fail 0\n# cancelled 0\n"
                "# skipped 0\n# todo 0\n# duration_ms 110.2")

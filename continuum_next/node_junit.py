@@ -32,6 +32,8 @@ def _case(node: ElementTree.Element) -> str:
     if not tags:
         return "pass"
     if tags == ["failure"]:
+        if failure.get("type") == "hookFailed":
+            return "hook"
         return "cancelled" if failure.get("type") == "cancelledByParent" else "fail"
     if tags in (["skipped"], ["skipped", "failure"]):
         kind = node[0].get("type")
@@ -71,7 +73,10 @@ def node_counts(root: ElementTree.Element) -> Counter:
 
     for child in root:
         visit(child, 1)
+    # Node включает в fail сбой beforeEach/afterEach, даже когда
+    # основное условие не проверялось. В квитанции это ошибка окружения.
+    expected["fail"] -= observed["hook"]
     if any(observed[key] != value for key, value in expected.items()):
         raise ValueError("сводка Node не совпадает с testcases")
-    return Counter(tests=observed["tests"], errors=0, failures=observed["fail"],
+    return Counter(tests=observed["tests"], errors=observed["hook"], failures=observed["fail"],
                    skipped=observed["skipped"], cancelled=observed["cancelled"], todo=observed["todo"])

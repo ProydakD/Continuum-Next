@@ -56,6 +56,18 @@ class ReceiptTests(unittest.TestCase):
                                 todo=1, failed=1)
         self.assertEqual(self.invoke(*args, "--exit-code", 1)["status"], "failed")
 
+    def test_node_junit_separates_setup_failed_from_failed_assertion(self):
+        hook = '<testcase name="a"><failure type="hookFailed"/></testcase>'
+        failure = '<testcase name="b"><failure type="testCodeFailure"/></testcase>'
+        args = self.node_report(hook, failed=1)
+        result = self.invoke(*args, "--exit-code", 1)
+        self.assertEqual(result["status"], "unavailable")
+        self.assertEqual(result["counts"]["errors"], 1)
+        args = self.node_report(hook + failure, failed=2)
+        result = self.invoke(*args, "--exit-code", 1)
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["counts"]["failures"], 1)
+
     def test_node_junit_counts_nested_suites_locally_and_checks_the_footer(self):
         def suite(content, cases, failed, skipped):
             return (f'<testsuite name="s" tests="{cases}" failures="{failed}" errors="0" '

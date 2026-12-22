@@ -15,6 +15,9 @@ CASES = {
     "pass": "test('alpha',()=>{});",
     "fail": "test('alpha',()=>{throw Error('assert')});",
     "after": "describe('suite',()=>{after(()=>{throw Error('hook')});it('alpha',()=>{});});",
+    "before_each": ("require('node:test').beforeEach(()=>{throw Error('bench unavailable')});"
+                    "test('a',()=>{});test.skip('b',()=>{});"),
+    "after_each": "require('node:test').afterEach(()=>{throw Error('hook')});test('a',()=>{});",
     "before": "describe('suite',()=>{before(()=>{throw Error('hook')});it('alpha',()=>{});});",
     "todo": "test.todo('alpha',()=>{throw Error('todo')});",
     "skip": "test.skip('alpha',()=>{});",
@@ -34,6 +37,7 @@ EXPECTED = {
     "pass": "passed", "fail": "failed", "after": "unavailable", "before": "cancelled",
     "todo": "skipped", "skip": "skipped", "empty": "unavailable", "nested": "passed",
     "log": "passed", "mixed": "failed", "nested_fail": "failed", "suite_todo": "skipped",
+    "before_each": "unavailable", "after_each": "unavailable",
     "mixed_empty": "rejected", "nested_test": "rejected", "empty_file": "passed",
 }
 
@@ -87,5 +91,8 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as work:
         outcomes = evaluate(Path(work))
         print(json.dumps(outcomes, sort_keys=True))
+        for key in ("before_each", "after_each"):
+            if any(outcomes[key][name] != "attempt" for name in ("tap", "spec")):
+                raise SystemExit("Node hook mismatch")
         if {key: row["node_receipt"] for key, row in outcomes.items()} != EXPECTED:
             raise SystemExit("Node receipt mismatch")
