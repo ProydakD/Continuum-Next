@@ -326,11 +326,13 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
     def continuum_bootstrap(limit: Annotated[StrictInt, Field(ge=1, le=10)] = 6,
                             before_seq: Revision | None = None, include_done: StrictBool = False,
                             query: Annotated[str, Field(min_length=1, max_length=128)] | None = None,
-                            at_seq: Offset | None = None) -> dict[str, Any]:
+                            at_seq: Offset | None = None,
+                            lease: Literal["available", "expired", "mine"] | None = None,
+                            lease_at: Offset | None = None) -> dict[str, Any]:
         """Find tasks by substring of historical JSON (even withdrawn). Follow before_seq with at_seq=first cursor.
-        Read changes after cursor for newer events, then current handoff before use."""
+        When filtering lease, keep lease_at and actor across pages. Re-read before claiming or using."""
         result = store.bootstrap(workspace, limit, before_seq=before_seq, include_done=include_done, query=query,
-                                 at_seq=at_seq)
+                                 at_seq=at_seq, lease=lease, lease_at=lease_at)
         result["tasks"] = [_short_task(t) for t in result["tasks"]]
         return _fit_rows(result, "tasks", "updated_seq")
 

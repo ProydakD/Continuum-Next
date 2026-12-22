@@ -28,6 +28,24 @@ class CLI(unittest.TestCase):
         self.assertEqual(result.stderr, "")
         return result.stdout if plain else json.loads(result.stdout)
 
+    def test_lease_queue_and_pagination_hint(self):
+        from continuum_next import Store
+
+        store = Store(self.db, actor="tester")
+        first, second, third = [store.create_task(name, "Check", "Go")["id"] for name in "ABC"]
+        store.claim_task(third, expected_revision=1)
+        self.assertIn("--actor", self.run_cli("list", "--lease", "mine", status=2))
+        mine = self.run_cli("list", "--lease", "mine", actor="tester")
+        self.assertEqual([task["id"] for task in mine["tasks"]], [third])
+        args = ["list", "--lease", "available", "--limit", "1"]
+        page = self.run_cli(*args)
+        self.assertEqual(page["tasks"][0]["id"], second)
+        self.assertIn("--lease available --lease-at", self.run_cli(*args, plain=True))
+        tail = self.run_cli(*args, "--lease-at", str(page["lease_at"]), "--at-seq", str(page["cursor"]),
+                            "--before", str(page["before_seq"]))
+        self.assertEqual([task["id"] for task in tail["tasks"]], [first])
+        self.assertIsNone(tail["before_seq"])
+
     def test_empty_entries_argument_does_not_release_or_finish(self):
         key = self.run_cli("new", "QA", "--objective", "check", "--next", "act")["id"]
         self.run_cli("claim", key, "--rev", "1", actor="writer")

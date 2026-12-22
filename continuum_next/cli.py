@@ -100,6 +100,8 @@ def parser() -> argparse.ArgumentParser:
     sub.add_parser("status", help="счётчики задач, аренд и правил без чтения внешних источников")
     ls = sub.add_parser("list", help="текущие задачи, участники и ревизии")
     ls.add_argument("--all", action="store_true", help="включить завершённые")
+    ls.add_argument("--lease", choices=("available", "mine", "expired"), help="фильтр аренды незавершённых задач")
+    ls.add_argument("--lease-at", type=int, help="вместе с --at-seq: значение lease_at первой страницы")
     ls.add_argument("--query", help="подстрока в истории, включая отозванные записи")
     ls.add_argument("--before", type=int)
     ls.add_argument("--at-seq", type=int, help="зафиксировать список по cursor первой страницы")
@@ -297,6 +299,7 @@ def execute(args: argparse.Namespace) -> dict | None:
         server.run("stdio")
         return None
     if (cmd in ("claim", "save", "renew", "finish", "reopen", "publish-rule", "retire-rule")
+            or (cmd == "list" and args.lease == "mine")
             or getattr(args, "confirm", None) is not None) and not args.actor:
         raise ValueError("перед командой нужен --actor с устойчивым именем на время аренды")
     create = cmd in ("new", "init", "publish-rule")
@@ -324,7 +327,7 @@ def execute(args: argparse.Namespace) -> dict | None:
         return store.status(ws)
     if cmd == "list":
         return store.bootstrap(ws, args.limit, before_seq=args.before, include_done=args.all, query=args.query,
-                               at_seq=args.at_seq)
+                               at_seq=args.at_seq, lease=args.lease, lease_at=args.lease_at)
     if cmd == "new":
         return store.create_task(args.title, args.objective, args.next, ws, args.key,
                                  version=args.version, related=args.related, complete_basis=args.complete_basis)
@@ -493,10 +496,14 @@ def render(result: dict) -> str:
         return render_task(result)
     if isinstance(result.get("tasks"), list) and "latest_seq" in result:
         text = "\n\n".join(render_task(t) for t in result["tasks"]) or "Нет задач по этому фильтру."
+        if "lease" in result:
+            text = f"Фильтр аренды: {result['lease']} на {result['lease_at']} UTC (epoch).\n" + text
         if result["cursor"] != result["latest_seq"]:
             text = f"Срез {result['cursor']}, сейчас {result['latest_seq']}. Перед записью перечитайте задачу.\n" + text
         if result["before_seq"]:
             text += f"\nПродолжение: --before {result['before_seq']} --at-seq {result['cursor']}"
+            if "lease" in result:
+                text += f" --lease {result['lease']} --lease-at {result['lease_at']}"
         return text
     return json.dumps(result, indent=2, ensure_ascii=False)
 
