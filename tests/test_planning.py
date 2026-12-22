@@ -226,6 +226,30 @@ class PlanningHistory(unittest.TestCase):
                 self.assertEqual("review_attempt_source" in str(store.brief(**query)), expected == "trace")
                 self.assertEqual(store.handoff(key), packet)
 
+    def test_complete_basis_does_not_redate_an_observed_experiment(self):
+        from hashlib import sha256
+
+        seen, = example("plan-observation")
+        config = self.store.path.with_name("review.json")
+        config.write_text(json.dumps({"workspace": "lab", "sources": [
+            dict(kind="file", path="result", source=seen["source"], conditions=seen["conditions"])]}),
+            encoding="utf-8")
+        config.with_name("result").write_bytes(b"observed")
+        proof = dict(kind="evidence", id="reading", claim="counter", source=seen["source"],
+                     text="15", stance="contradicts", project_version="v2",
+                     sha256=sha256(b"observed").hexdigest(), conditions=seen["conditions"])
+        self.save(3, [dict(kind="claim", id="counter", text="16", complete_basis=True),
+                      proof, dict(seen, evidence_id="reading")])
+        for strict in (False, True):
+            store = Store(self.store.path, watch=config, strict=strict)
+            result = choose(store.handoff(self.key))
+            self.assertEqual(result["recommended"], "trace")
+            self.assertEqual(result["attempts"][0]["source_issue"], "version_different")
+            self.assertFalse(result["excluded_hypotheses"])
+            args = dict(task_id=self.key, version="v1", conditions=seen["conditions"])
+            self.assertEqual(store.context(**args)["matches"][0]["attempts"][0]["guidance"], "needs_revalidation")
+            self.assertIn("review_attempt_source", str(store.brief(**args)))
+
     def test_proof_from_different_project_version_is_not_a_refutation(self):
         seen, = example("plan-observation")
         proof = dict(kind="evidence", id="reading", claim="input", source=seen["source"],

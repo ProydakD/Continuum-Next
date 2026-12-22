@@ -140,8 +140,9 @@ def attempt_history(packet: dict, plans: dict, version: str | None, conditions: 
                 raise ValueError("the handoff is missing referenced attempt evidence")
             claim = claims[obs["claim"]]
             observed_version = applicability.project_version(packet["task"], obs)
-            issue = None
-            if strict and not reasons:
+            # complete_basis может переносить вывод, но не версию проведённого опыта.
+            issue = "version_different" if observed_version and observed_version != row["version"] else None
+            if strict and not reasons and not issue:
                 if decisions is None:
                     if signals is None:
                         signals = applicability.handoff_signals(packet)
@@ -153,8 +154,6 @@ def attempt_history(packet: dict, plans: dict, version: str | None, conditions: 
                                                              strict=True)
                 if not issue and any(not decisions[p]["usable"] for p in claim["requires"]):
                     issue = "prerequisite"
-            elif observed_version and observed_version != row["version"]:
-                issue = "version_different"
             if issue or obs.get("binding_conflict"):
                 row = dict(row, source_issue=issue or "binding_conflict")
         if (row.get("source_state") in UNUSABLE or row.get("source_state") == "withdrawn"
