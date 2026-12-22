@@ -304,7 +304,7 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
              semantic: bool | list[list[str]] = False, notices: dict | None = None,
              encoder_dir: str | Path | None = None, full_scan: bool = False,
              for_use: bool = False, fit_compact: bool = False, page: str | None = None,
-             shortlist: Shortlist | None = None) -> dict:
+             shortlist: Shortlist | None = None, snapshot_key: str | None = None) -> dict:
     if type(limit) is not int or not 1 <= limit <= 20:
         raise ValueError("limit must be 1..20")
     if type(max_bytes) is not int or not 2048 <= max_bytes <= 262144:
@@ -332,7 +332,7 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
     after = None
     if page is not None:
         # Привязка к срезу, а не авторизация. Бюджет и размер следующей страницы можно менять.
-        criteria = sha256(canonical(["search-page/1", result, query, semantic, terms.terms]).encode()).hexdigest()
+        criteria = sha256(canonical(["search-page/1", result, query, semantic, terms.terms, snapshot_key]).encode()).hexdigest()
 
         def continuation(task_id: str) -> str:
             return task_id + "." + sha256((criteria + task_id).encode()).hexdigest()

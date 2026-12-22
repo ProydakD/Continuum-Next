@@ -36,10 +36,11 @@ class ProjectStore(Store):
     """Автоматическое пространство не принимает путь, workspace или watch из аргументов инструмента."""
 
     def __init__(self, project: Project, *, actor: str | None = None, encoder_dir: Path | None = None,
-                 lazy: bool = True):
+                 lazy: bool = True, review_scope: str | None = None):
         self.project = project
         project.check()
-        super().__init__(project.db, actor=actor, scope=project.workspace, encoder_dir=encoder_dir, lazy=lazy)
+        super().__init__(project.db, actor=actor, scope=project.workspace, encoder_dir=encoder_dir, lazy=lazy,
+                         review_scope=review_scope)
         if project.watch:
             from .watch import Watch
             self.watch = Watch(project.watch, root=project.location.root)

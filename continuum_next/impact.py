@@ -5,6 +5,7 @@ import sqlite3
 from collections import defaultdict, deque
 from hashlib import sha256
 
+from . import review_scope
 from .freshness import IDENTITY, UNUSABLE
 from .ledger import DIGEST, Ledger, canonical, require_text
 
@@ -134,11 +135,20 @@ def preview_task(task: dict, ledger: Ledger, checks: dict[str, dict]) -> dict:
             "revision": task["revision"], "head": task["head"], "observations": observations, "claims": claims}
 
 
+def scoped_tasks(conn, workspace):
+    # Общий индекс хранит термы, но статус снимка мог быть рассчитан в другой копии.
+    return {r[0] for r in conn.execute(
+        """SELECT DISTINCT task_id FROM events WHERE workspace=? AND action='source_reviewed'
+           AND instr(payload, '"review_scope":')>0""", (workspace,))}
+
+
 def _reviews(store, conn: sqlite3.Connection, workspace: str):
     rows = conn.execute("SELECT * FROM events WHERE workspace=? AND action='source_reviewed' "
                         "AND request_key IS NOT NULL ORDER BY seq DESC", (workspace,))
     for row in rows:
-        yield store._decode(row)["payload"]
+        body = store._decode(row)["payload"]
+        if review_scope.applies(conn, body.get("review_scope")):
+            yield body
 
 
 def _replacements(store, conn: sqlite3.Connection, workspace: str, changes: list[dict], returns: dict) -> dict:
@@ -174,7 +184,10 @@ def _replacements(store, conn: sqlite3.Connection, workspace: str, changes: list
 def plan(store, conn: sqlite3.Connection, workspace: str, changes: list[dict], *, full_scan: bool = False) -> dict:
     from .search_index import review_candidates, source_candidates
 
+    conn.planning = True
     ids = review_candidates(conn, workspace, changes, full_scan=full_scan)
+    if changes:
+        ids.update(scoped_tasks(conn, workspace))
     rows = []
     for key in sorted(ids):
         task, ledger = store._read(conn, key, workspace)
@@ -223,6 +236,9 @@ def plan(store, conn: sqlite3.Connection, workspace: str, changes: list[dict], *
             receipts.append({"task_id": key, "revision": task["revision"], "head": task["head"]})
         if receipts:
             body["receipt_tasks"] = receipts
+    conn.planning = False
+    if conn.binding:
+        body["binding"] = conn.binding
     return {**body, "schema": "continuum.impact/1", "trust": "untrusted_data", "status": "preview",
             "affected_tasks": len(rows), "digest": sha256(canonical(body).encode()).hexdigest()}
 
@@ -309,13 +325,18 @@ def review(store, workspace: str, changes: list[dict], confirm: str | None) -> d
     if confirm is not None and (not isinstance(confirm, str) or not DIGEST.fullmatch(confirm)):
         raise ValueError("confirmation requires the preview digest")
     with store._tx(write=confirm is not None) as conn:
+        if conn.binding and conn.binding["origin"].get("head", True) is None:
+            raise ValueError("unresolved Git HEAD; cannot bind a review")
         if confirm is not None:
+            if conn.binding and conn.execute("PRAGMA user_version").fetchone()[0] < 3:
+                raise ConflictError("scoped reviews require upgrade on a copy")
             request_key = "impact:" + confirm
             first = conn.execute("SELECT * FROM events WHERE workspace=? AND request_key=?",
                                  (workspace, request_key)).fetchone()
             if first:
                 event = store._decode(first)
-                if event["action"] != "source_reviewed" or event["payload"]["changes"] != changes:
+                if event["action"] != "source_reviewed" or event["payload"]["changes"] != changes or (
+                        event["payload"].get("binding") != conn.binding):
                     raise ConflictError("confirmation does not match the observed changes")
                 return {"schema": "continuum.impact/1", "workspace": workspace, "trust": "untrusted_data",
                         "status": "repeated", "digest": confirm, "affected_tasks": event["payload"]["count"],
@@ -336,6 +357,8 @@ def review(store, workspace: str, changes: list[dict], confirm: str | None) -> d
             offsets = {index: n for n, index in enumerate(selected)}
             body = {"checks": {key: offsets[j] for key, j in refs.items()}, "review_id": confirm,
                     "changes": [changes[j] for j in selected]}
+            if conn.binding:
+                body.update(review_scope=conn.binding["target"], binding=conn.binding)
             if returned:
                 body["returns"] = [changes[j] for j in returned]
             if not i:

@@ -11,14 +11,14 @@ import tempfile
 import time
 import uuid
 
-from . import impact, rules, search_index
+from . import impact, review_scope, rules, search_index
 from .watch import restrict
 from .ledger import Ledger, canonical, identifier, references, require_text
 
 
 DEFAULT_DB = Path(".continuum-next") / "state.sqlite3"
 APPLICATION = 0x434E5854  # CNXT
-SCHEMA = 2
+SCHEMA = 3
 EMPTY_HEAD = "0" * 64
 
 
@@ -100,7 +100,9 @@ def _apply(task: dict, ledger: Ledger, event: dict) -> None:
 class Store:
     def __init__(self, db_path: str | Path = DEFAULT_DB, *, actor: str | None = None,
                  scope: str | None = None, watch: str | Path | None = None,
-                 encoder_dir: str | Path | None = None, create: bool = True, lazy: bool = False):
+                 encoder_dir: str | Path | None = None, create: bool = True, lazy: bool = False,
+                 review_scope: str | None = None):
+        self.review_scope = review_scope
         self.path = Path(db_path).expanduser().resolve()
         self.actor = require_text(actor if actor is not None else f"instance:{uuid.uuid4().hex[:12]}",
                                   "actor", 128)
@@ -120,7 +122,7 @@ class Store:
 
     def _connect(self) -> sqlite3.Connection:
         location = self.path if self._create else self.path.as_uri() + "?mode=rw"
-        conn = sqlite3.connect(location, uri=not self._create, timeout=12.0, isolation_level=None)
+        conn = sqlite3.connect(location, uri=not self._create, timeout=12.0, isolation_level=None, factory=review_scope.Connection)
         conn.row_factory = sqlite3.Row
         return conn
 
@@ -146,7 +148,7 @@ class Store:
             conn.execute("BEGIN")
             app = conn.execute("PRAGMA application_id").fetchone()[0]
             version = conn.execute("PRAGMA user_version").fetchone()[0]
-            if (app == APPLICATION and version in (1, SCHEMA)
+            if (app == APPLICATION and version in (1, 2, SCHEMA)
                     and conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='events'").fetchone()):
                 return
             if not self._create or app or version or conn.execute("SELECT 1 FROM sqlite_master LIMIT 1").fetchone():
@@ -197,14 +199,18 @@ class Store:
             self._initialize()
             self._deferred = False
         if self._deferred:
-            conn = sqlite3.connect(":memory:", isolation_level=None)
+            conn = sqlite3.connect(":memory:", isolation_level=None, factory=review_scope.Connection)
             conn.row_factory = sqlite3.Row
             self._create_tables(conn)
         else:
             conn = self._connect()
         try:
             conn.execute("BEGIN IMMEDIATE" if write else "BEGIN")
+            project = getattr(self, "project", None)
+            conn.binding = review_scope.resolve(project, self.review_scope)
             yield conn
+            if conn.binding and review_scope.resolve(project, self.review_scope) != conn.binding:
+                raise ConflictError("Git HEAD or branch changed during transaction; retry")
             conn.commit()
         except BaseException:
             conn.rollback()
@@ -261,6 +267,10 @@ class Store:
                     or event["seq"] <= task.get("updated_seq", 0)):
                 raise IntegrityError(f"event {event['seq']}: discontinuous history")
             try:
+                body = event["payload"]
+                if event["action"] == "source_reviewed" and not review_scope.applies(conn, body.get("review_scope")):
+                    task.update(revision=event["revision"], updated_seq=event["seq"], head=event["digest"])
+                    continue
                 _apply(task, ledger, event)
             except (ConflictError, ValueError, TypeError, KeyError) as exc:
                 raise IntegrityError(f"event {event['seq']}: invalid transition") from exc
@@ -382,7 +392,8 @@ class Store:
                 conn, workspace, lambda key: self._packet(conn, workspace, key, pending),
                 query=query, task_id=task_id, version=version, conditions=conditions,
                 limit=limit, max_bytes=max_bytes, since=since, semantic=semantic, full_scan=full_scan,
-                refresh=set(pending), notices=notices, encoder_dir=self.encoder_dir,
+                refresh=set(pending) | impact.scoped_tasks(conn, workspace), notices=notices,
+                snapshot_key=review_scope.fingerprint(conn.binding), encoder_dir=self.encoder_dir,
                 guard=lambda packet: self._restrict_context(conn, packet, signals),
                 for_use=for_use, fit_compact=fit_compact, page=page)
 
@@ -685,6 +696,9 @@ class Store:
                 previous = conn.execute("PRAGMA user_version").fetchone()[0]
                 names = [r[0] for r in conn.execute("SELECT DISTINCT workspace FROM events ORDER BY workspace")]
             anchors = {name: copy.audit(name)["anchor"] for name in names}
+            with copy._tx(write=True) as conn:
+                copy._prepare_write(conn)
+                conn.execute(f"PRAGMA user_version={SCHEMA}")
             for name in names or ["lab"]:
                 copy.rebuild_index(name)
             verified = [copy.audit(name, anchor=anchors[name]) for name in names]
