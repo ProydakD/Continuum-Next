@@ -16,6 +16,7 @@ from .privacy import contains_secret
 from .projects import Project, isolated
 from .store import IntegrityError, Store
 
+_MAX_REPLY = 24576
 GROUPS = ("notes", "summaries", "graph")
 MODES = ("auto", "lexical", "concepts", "hybrid", "multilingual")
 _QUESTION = re.compile(
@@ -57,9 +58,17 @@ def _verified(path: Path, expected: str):
     return _load(path, expected, (info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns))
 
 
+def _history_packet(fields: dict) -> dict:
+    return {"trust": "untrusted_data", "action": "recheck", "usable": False, **fields}
+
+
+def _history_size(fields: dict) -> int:
+    return len(canonical(_history_packet(fields)).encode())
+
+
 def _history(**fields) -> dict:
-    result = {"trust": "untrusted_data", "action": "recheck", "usable": False, **fields}
-    if len(canonical(result).encode()) > 24576:
+    result = _history_packet(fields)
+    if len(canonical(result).encode()) > _MAX_REPLY:
         raise ValueError("archive result too large; lower limit")
     return result
 
@@ -275,8 +284,20 @@ class Archive:
                             "source": (origin.get("source") or "")[:220] or None, "preview": preview,
                             "preview_offset": start, "has_more": len(text) > len(preview)})
         diagnostics = {"encoder_warning": warning} if warning else {}
-        return _history(wing=wing, group=group, mode=mode, search_mode=selected, matches=matches, **diagnostics,
-                        omitted_tasks=omitted, has_more=bool(omitted) or len(offsets) > limit)
+        page = dict(wing=wing, group=group, mode=mode, search_mode=selected, matches=matches, **diagnostics,
+                    omitted_tasks=omitted, has_more=bool(omitted) or len(offsets) > limit)
+        # 600 символов не обязательно помещаются в 600 байт. Приоритет
+        # у адресов совпадений, а не у последних 240 знаков каждого фрагмента.
+        if _history_size(page) > _MAX_REPLY:
+            for item in matches:
+                if len(item["preview"]) > 360:
+                    item.update(preview=item["preview"][:360], has_more=True)
+            while len(matches) > 1 and _history_size(page) > _MAX_REPLY:
+                matches.pop()
+                page["has_more"] = True
+                if omitted is not None:
+                    page["omitted_tasks"] += 1
+        return _history(**page)
 
     def show(self, wing: str, task_id: str | None = None, drawer_id: str | None = None,
              group: str = "notes", offset: int = 0, limit: int = 2400) -> dict:

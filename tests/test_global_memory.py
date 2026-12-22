@@ -440,6 +440,23 @@ class GlobalMemory(unittest.TestCase):
         self.assertEqual(reply["history"][0]["action"], "recheck")
         self.assertEqual(sha256(db.read_bytes()).hexdigest(), before)
 
+    def test_archive_budget_counts_utf8_bytes_and_keeps_history_visible(self):
+        texts = ["quartz " + "🌏" * 640 + str(i) for i in range(10)]
+        archive, _, _ = self.long_archive(texts)
+        page = archive.search("orders", "quartz", limit=10)
+        self.assertLessEqual(len(canonical(page).encode()), 24576)
+        self.assertEqual(len(page["matches"]), 10)
+        self.assertFalse(page["has_more"])
+        self.assertTrue(all(row["has_more"] and "quartz" in row["preview"] for row in page["matches"]))
+        self.assertEqual(len(archive.search("orders", "quartz", limit=1)["matches"][0]["preview"]), 600)
+        with patch("continuum_next.archive._note", return_value=(
+                dict(id="🌏" * 500, room="🍊" * 250, source="🌳" * 220), texts[0])):
+            small = archive.search("orders", "quartz", limit=10)
+        self.assertLessEqual(len(canonical(small).encode()), 24576)
+        self.assertGreater(len(small["matches"]), 0)
+        self.assertTrue(small["has_more"])
+        self.assertEqual(small["omitted_tasks"], 10 - len(small["matches"]))
+
     def test_long_archive_notes_do_not_consume_the_candidate_budget(self):
         texts = ["part " + str(i) + " " + "bar " * 5430 + "quartz" for i in range(5)]
         archive, db, before = self.long_archive(texts)
