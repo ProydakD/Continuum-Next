@@ -1,0 +1,832 @@
+{
+  "baseline": {
+    "documents": 54,
+    "false_positives": 10,
+    "hits_at_1": 39,
+    "hits_at_5": 45,
+    "median_index_ms": 10.323,
+    "mrr_at_5": 0.933333,
+    "p95_index_ms": 14.492,
+    "positives": 45,
+    "queries": 57,
+    "revision": "365d2af59e15aec4da83a89fc8bb033c8ad70968",
+    "rows": [
+      {
+        "family": "canal/path-dotted",
+        "first": "d01",
+        "index": 0,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "coffee/qualified-alias",
+        "first": "d45",
+        "index": 1,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "chess/case-context",
+        "first": "d49",
+        "index": 2,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "fencing/paraphrase",
+        "first": "d39",
+        "index": 3,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "canal/absent-topic",
+        "first": "d18",
+        "index": 4,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "coffee/paraphrase",
+        "first": "d06",
+        "index": 5,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "weave/absent-path",
+        "first": "d46",
+        "index": 6,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "bread/absent-path",
+        "first": "d04",
+        "index": 7,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "fencing/alias-context",
+        "first": "d19",
+        "index": 8,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "lift/qualified-alias",
+        "first": "d12",
+        "index": 9,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "coffee/alias-context",
+        "first": "d05",
+        "index": 10,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "kiln/path-words",
+        "first": "d23",
+        "index": 11,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "geology/absent-metric",
+        "first": "d47",
+        "index": 12,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "chess/qualified-words",
+        "first": "d07",
+        "index": 13,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "coffee/typo",
+        "first": "d43",
+        "index": 14,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "weave/alias-context",
+        "first": "d27",
+        "index": 15,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "fencing/qualified-alias",
+        "first": "d50",
+        "index": 16,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "geology/alias-context",
+        "first": "d38",
+        "index": 17,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "canal/cross-field",
+        "first": "d09",
+        "index": 18,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "chess/paraphrase",
+        "first": "d42",
+        "index": 19,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "geology/alias-context",
+        "first": "d36",
+        "index": 20,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "weave/path-typo",
+        "first": "d34",
+        "index": 21,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "kiln/method-split",
+        "first": "d25",
+        "index": 22,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "sport/absent-topic",
+        "first": "d49",
+        "index": 23,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "instrument/absent-name",
+        "first": null,
+        "index": 24,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "canal/spelling",
+        "first": "d52",
+        "index": 25,
+        "positive": true,
+        "rank": 2
+      },
+      {
+        "family": "fencing/absent-topic",
+        "first": "d52",
+        "index": 26,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "bread/cross-field",
+        "first": "d48",
+        "index": 27,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "coffee/absent-topic",
+        "first": "d22",
+        "index": 28,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "fencing/path-dotted",
+        "first": "d50",
+        "index": 29,
+        "positive": true,
+        "rank": 2
+      },
+      {
+        "family": "geology/path-alias",
+        "first": "d32",
+        "index": 30,
+        "positive": true,
+        "rank": 2
+      },
+      {
+        "family": "lift/path-alias",
+        "first": "d13",
+        "index": 31,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "lift/absent-method",
+        "first": "d12",
+        "index": 32,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "lift/paraphrase",
+        "first": "d53",
+        "index": 33,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "kiln/typo",
+        "first": "d11",
+        "index": 34,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "weave/split-context",
+        "first": "d27",
+        "index": 35,
+        "positive": true,
+        "rank": 2
+      },
+      {
+        "family": "fencing/spelling",
+        "first": "d28",
+        "index": 36,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "geology/typo",
+        "first": "d32",
+        "index": 37,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "lift/alias-context",
+        "first": "d33",
+        "index": 38,
+        "positive": true,
+        "rank": 2
+      },
+      {
+        "family": "optics/absent-method",
+        "first": null,
+        "index": 39,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "lift/qualified-alias",
+        "first": "d12",
+        "index": 40,
+        "positive": true,
+        "rank": 2
+      },
+      {
+        "family": "bread/paraphrase",
+        "first": "d10",
+        "index": 41,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "chess/path-alias",
+        "first": "d08",
+        "index": 42,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "kiln/absent-method",
+        "first": "d54",
+        "index": 43,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "chess/absent-rule",
+        "first": "d42",
+        "index": 44,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "bread/alias-context",
+        "first": "d29",
+        "index": 45,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "kiln/alias-context",
+        "first": "d33",
+        "index": 46,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "coffee/cross-field",
+        "first": "d22",
+        "index": 47,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "kiln/alias-context",
+        "first": "d54",
+        "index": 48,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "canal/typo",
+        "first": "d24",
+        "index": 49,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "weave/path-dotted",
+        "first": "d44",
+        "index": 50,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "bread/path-words",
+        "first": "d04",
+        "index": 51,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "bread/alias-context",
+        "first": "d51",
+        "index": 52,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "weave/short",
+        "first": "d17",
+        "index": 53,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "geology/cross-field",
+        "first": "d47",
+        "index": 54,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "canal/alias-context",
+        "first": "d52",
+        "index": 55,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "chess/paraphrase",
+        "first": "d21",
+        "index": 56,
+        "positive": true,
+        "rank": 1
+      }
+    ],
+    "sha256": "ba3a630bb5405d63804f5a8a023c2bd087fa724150df34bc68ada04e8eec196a",
+    "stale_control": "recheck"
+  },
+  "candidate": {
+    "documents": 54,
+    "false_positives": 10,
+    "hits_at_1": 39,
+    "hits_at_5": 45,
+    "median_index_ms": 9.611,
+    "mrr_at_5": 0.933333,
+    "p95_index_ms": 13.035,
+    "positives": 45,
+    "queries": 57,
+    "revision": "43142b7a4c4b3948bec9b1676f88827d4cd5d9dd",
+    "rows": [
+      {
+        "family": "canal/path-dotted",
+        "first": "d01",
+        "index": 0,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "coffee/qualified-alias",
+        "first": "d45",
+        "index": 1,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "chess/case-context",
+        "first": "d49",
+        "index": 2,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "fencing/paraphrase",
+        "first": "d39",
+        "index": 3,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "canal/absent-topic",
+        "first": "d18",
+        "index": 4,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "coffee/paraphrase",
+        "first": "d06",
+        "index": 5,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "weave/absent-path",
+        "first": "d46",
+        "index": 6,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "bread/absent-path",
+        "first": "d04",
+        "index": 7,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "fencing/alias-context",
+        "first": "d19",
+        "index": 8,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "lift/qualified-alias",
+        "first": "d30",
+        "index": 9,
+        "positive": true,
+        "rank": 2
+      },
+      {
+        "family": "coffee/alias-context",
+        "first": "d05",
+        "index": 10,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "kiln/path-words",
+        "first": "d23",
+        "index": 11,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "geology/absent-metric",
+        "first": "d47",
+        "index": 12,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "chess/qualified-words",
+        "first": "d07",
+        "index": 13,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "coffee/typo",
+        "first": "d43",
+        "index": 14,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "weave/alias-context",
+        "first": "d27",
+        "index": 15,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "fencing/qualified-alias",
+        "first": "d15",
+        "index": 16,
+        "positive": true,
+        "rank": 2
+      },
+      {
+        "family": "geology/alias-context",
+        "first": "d38",
+        "index": 17,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "canal/cross-field",
+        "first": "d09",
+        "index": 18,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "chess/paraphrase",
+        "first": "d42",
+        "index": 19,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "geology/alias-context",
+        "first": "d36",
+        "index": 20,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "weave/path-typo",
+        "first": "d34",
+        "index": 21,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "kiln/method-split",
+        "first": "d25",
+        "index": 22,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "sport/absent-topic",
+        "first": "d49",
+        "index": 23,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "instrument/absent-name",
+        "first": null,
+        "index": 24,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "canal/spelling",
+        "first": "d52",
+        "index": 25,
+        "positive": true,
+        "rank": 2
+      },
+      {
+        "family": "fencing/absent-topic",
+        "first": "d52",
+        "index": 26,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "bread/cross-field",
+        "first": "d48",
+        "index": 27,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "coffee/absent-topic",
+        "first": "d22",
+        "index": 28,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "fencing/path-dotted",
+        "first": "d15",
+        "index": 29,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "geology/path-alias",
+        "first": "d32",
+        "index": 30,
+        "positive": true,
+        "rank": 2
+      },
+      {
+        "family": "lift/path-alias",
+        "first": "d13",
+        "index": 31,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "lift/absent-method",
+        "first": "d12",
+        "index": 32,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "lift/paraphrase",
+        "first": "d53",
+        "index": 33,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "kiln/typo",
+        "first": "d11",
+        "index": 34,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "weave/split-context",
+        "first": "d27",
+        "index": 35,
+        "positive": true,
+        "rank": 2
+      },
+      {
+        "family": "fencing/spelling",
+        "first": "d28",
+        "index": 36,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "geology/typo",
+        "first": "d32",
+        "index": 37,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "lift/alias-context",
+        "first": "d33",
+        "index": 38,
+        "positive": true,
+        "rank": 2
+      },
+      {
+        "family": "optics/absent-method",
+        "first": null,
+        "index": 39,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "lift/qualified-alias",
+        "first": "d30",
+        "index": 40,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "bread/paraphrase",
+        "first": "d10",
+        "index": 41,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "chess/path-alias",
+        "first": "d08",
+        "index": 42,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "kiln/absent-method",
+        "first": "d54",
+        "index": 43,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "chess/absent-rule",
+        "first": "d42",
+        "index": 44,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "bread/alias-context",
+        "first": "d29",
+        "index": 45,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "kiln/alias-context",
+        "first": "d33",
+        "index": 46,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "coffee/cross-field",
+        "first": "d22",
+        "index": 47,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "kiln/alias-context",
+        "first": "d54",
+        "index": 48,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "canal/typo",
+        "first": "d24",
+        "index": 49,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "weave/path-dotted",
+        "first": "d44",
+        "index": 50,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "bread/path-words",
+        "first": "d04",
+        "index": 51,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "bread/alias-context",
+        "first": "d51",
+        "index": 52,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "weave/short",
+        "first": "d17",
+        "index": 53,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "geology/cross-field",
+        "first": "d47",
+        "index": 54,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "canal/alias-context",
+        "first": "d52",
+        "index": 55,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "chess/paraphrase",
+        "first": "d21",
+        "index": 56,
+        "positive": true,
+        "rank": 1
+      }
+    ],
+    "sha256": "ba3a630bb5405d63804f5a8a023c2bd087fa724150df34bc68ada04e8eec196a",
+    "stale_control": "recheck"
+  }
+}
