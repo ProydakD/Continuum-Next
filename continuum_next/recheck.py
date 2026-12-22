@@ -95,6 +95,14 @@ def _obstacles(packet, rows, meta, signals, checks):
             else:
                 unknown = any(not project_version(task, obs) for obs in supports)
                 version_block = "version_unknown" if unknown else "version_different"
+        watch_missing = False
+        if row["complete_basis"] and not row["active"] and supports:
+            # Временная недоступность объявленного источника допускает повтор,
+            # но новый verify_source сам по себе не добавляет разрешение watch.
+            supports = [obs for obs in supports
+                        if (obs["source"], meta["conditions"] or obs.get("conditions")
+                            or obs.get("verification", {}).get("conditions")) in signals]
+            watch_missing = not supports
         points = set()
         for obs in supports:
             if row["active"] and obs["id"] not in row["active"]:
@@ -134,7 +142,9 @@ def _obstacles(packet, rows, meta, signals, checks):
             for reason in row["reasons"]:
                 if reason.startswith("version_"):
                     groups[key, reason] = []
-        if not row["active"]:
+        if watch_missing:
+            groups[key, "watch_required"] = []
+        elif not row["active"]:
             options = groups[key, "support"] = []
             for obs in supports:
                 prior = obs.get("verification", {})
@@ -142,7 +152,9 @@ def _obstacles(packet, rows, meta, signals, checks):
                 bench = obs.get("conditions") or prior.get("conditions")
                 target = meta["conditions"] or bench
                 signal = signals.get((source, target), {})
-                current = signal.get("observed") or (_identity(prior) if target == prior.get("conditions") else {})
+                current = signal.get("observed", {})
+                if not signal and target == prior.get("conditions"):
+                    current = _identity(prior)
                 check = dict(operation="repeat_test" if claim.get("test") else "verify_source",
                              source=source, previous=_identity(obs), artifact=current,
                              project_version=meta["version"] or task.get("version") or obs.get("project_version"),

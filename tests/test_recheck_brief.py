@@ -115,6 +115,46 @@ class Projections(unittest.TestCase):
         checks = self.s.recheck_plan(version="next", conditions="prod")["checks"]
         self.assertEqual([(c["source"], c["last_count"]) for c in checks], [("y", 1)])
 
+    def test_complete_prerequisite_needs_authorized_watch_not_just_fresh_evidence(self):
+        store = Store(self.root / "complete.db", strict=True)
+        key = store.create_task("test", "check", "read", version="app")["id"]
+        store.claim_task(key, expected_revision=1)
+        store.checkpoint_task(key, "read", "old", expected_revision=2, release=False, entries=[
+            dict(kind="claim", id="a", text="meter", complete_basis=True), self.obs("x", "a"),
+            dict(kind="claim", id="b", text="report", requires=["a"]), self.obs("y", "b")])
+        opts = dict(version="app", conditions="prod")
+
+        def blocked(view):
+            plan = view.recheck_plan(max_checks=1, **opts)
+            self.assertEqual((plan["bundle"]["would_clear"], plan["bundle"]["manual"]), (0, 2))
+            self.assertEqual(plan["checks"], [])
+            self.assertEqual([r["remaining"][0]["reason"] for r in plan["unresolved"]], ["watch_required"] * 2)
+
+        blocked(store)
+        store.verify_source(key, "obs.x", sha256=self.original, conditions="prod", expected_revision=3, reason="read")
+        store.checkpoint_task(key, "again", "new", entries=[dict(self.obs("x", "a"), id="new")], expected_revision=4)
+        blocked(store)
+        before = store.audit()
+        for src, env in (("x", "stage"), ("other", "prod")):
+            manifest = self.root / "other.json"
+            source = dict(kind="file", path="x", source=src, conditions=env)
+            manifest.write_text(json.dumps(dict(workspace="lab", sources=[source])), encoding="utf-8")
+            blocked(Store(store.path, watch=manifest, strict=True))
+        view = Store(store.path, watch=self.root / "watch.json", strict=True)
+        self.assertEqual(view.recheck_plan(max_checks=1, **opts)["bundle"]["total"], 0)
+        self.assertEqual(view.audit(), before)
+        (self.root / "x").unlink()
+        pending = view.recheck_plan(max_checks=1, **opts)
+        self.assertEqual(pending["bundle"]["would_clear"], 2)
+        self.assertEqual([c["source"] for c in pending["checks"]], ["x"])
+        self.assertEqual(pending["checks"][0]["artifact"], {})
+        store.claim_task(key, expected_revision=5)
+        store.checkpoint_task(key, "read", "more", expected_revision=6,
+                              entries=[self.obs("outside", "a")])
+        mixed = view.recheck_plan(max_checks=1, **opts)
+        self.assertEqual([c["source"] for c in mixed["checks"]], ["x"])
+        self.assertEqual(mixed["bundle"]["would_clear"], 2)
+
     def test_artifact_follows_verification_conditions_not_original_bench(self):
         store = Store(self.root / "manual.db")
         key = store.create_task("check", "meter", "read", version="app")["id"]
