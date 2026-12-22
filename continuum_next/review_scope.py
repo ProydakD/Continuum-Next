@@ -38,7 +38,7 @@ def resolve(project: Project | None, requested: str | None) -> dict | None:
     git = project and project.location.kind != "folder"
     if requested is None and not git:
         return None
-    requested = requested or "checkout"
+    requested = "checkout" if requested is None else require_text(requested, "review_scope", 500)
     origin = {}
     if project:
         origin.update(project_id=project.identity, checkout_id=project.location.checkout)

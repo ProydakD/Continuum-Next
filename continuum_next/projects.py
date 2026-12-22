@@ -167,7 +167,9 @@ def _profile(home: Path, identity: str) -> dict:
         raise ValueError("invalid project binding JSON") from exc
     if not isinstance(doc, dict):
         raise ValueError("expected a project binding object")
-    check_fields(doc, {"schema"}, ("workspace", "wings", "watch_sha256", "share"))
+    check_fields(doc, {"schema"}, ("workspace", "wings", "watch_sha256", "share", "strict"))
+    if type(doc.get("strict", False)) is not bool:
+        raise ValueError("strict must be boolean")
     if type(doc["schema"]) is not int or doc["schema"] != 1:
         raise ValueError("unknown project binding version")
     return doc
@@ -181,6 +183,7 @@ class Project:
     workspace: str
     wings: tuple[str, ...]
     watch: Path | None
+    strict: bool = False
 
     @property
     def db(self) -> Path:
@@ -194,7 +197,7 @@ class Project:
         return {"schema": "continuum.project/1", "trust": "untrusted_data", "kind": self.location.kind,
                 "root_name": self.location.root.name[:250], "project_id": self.identity,
                 "local_id": self.location.identity, "checkout_id": self.location.checkout,
-                "workspace": self.workspace, "git_head": self.revision, "watch": self.watch is not None,
+                "workspace": self.workspace, "strict": self.strict, "git_head": self.revision, "watch": self.watch is not None,
                 "archive_wings": list(self.wings), "initialized": self.db.is_file()}
 
     def check(self) -> None:
@@ -237,7 +240,7 @@ def resolve_project(cwd: Path, home: Path | None = None) -> Project:
         if (not watch.is_file() or watch.stat().st_size > 65536
                 or sha256(watch.read_bytes()).hexdigest() != profile["watch_sha256"]):
             raise ValueError("approved watch manifest missing or changed; review its binding")
-    project = Project(home, location, identity, workspace, wings, watch)
+    project = Project(home, location, identity, workspace, wings, watch, profile.get("strict", False))
     project.check()
     return project
 

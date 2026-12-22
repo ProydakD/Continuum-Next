@@ -149,11 +149,11 @@ class ProjectCLI(unittest.TestCase):
         original.context("Stock", "inventory")
         target = self.root / "migrated.db"
         result = self.run_cli("upgrade", target)
-        self.assertEqual((result["previous_schema"], result["schema"]), (1, 2))
+        self.assertEqual((result["previous_schema"], result["schema"]), (1, 3))
         upgraded = Store(target)
         self.assertEqual(upgraded.audit("inventory"), audit)
         with closing(sqlite3.connect(target)) as conn:
-            self.assertEqual(conn.execute("PRAGMA user_version").fetchone()[0], 2)
+            self.assertEqual(conn.execute("PRAGMA user_version").fetchone()[0], 3)
             self.assertEqual(list(conn.execute("SELECT * FROM events ORDER BY seq")), events)
             self.assertTrue(search_index.installed(conn))
         self.assertEqual(before, self.db.read_bytes())

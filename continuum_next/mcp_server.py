@@ -49,6 +49,7 @@ class Claim(Entry):
     alternatives: Ids = Field(default_factory=list)
     scope: Short | None = None
     test: Short | None = None
+    complete_basis: StrictBool | None = None
 
 
 class Evidence(Entry):
@@ -61,6 +62,7 @@ class Evidence(Entry):
     sha256: Digest | None = None
     version: Version | None = None
     conditions: Short | None = None
+    project_version: Version | None = None
 
 
 class Verification(Entry):
@@ -194,21 +196,21 @@ def _bounded(result: dict) -> dict:
     return result
 
 
-def _impact_page(report: dict, offset: int, digest: str | None) -> dict:
+def _impact_page(report: dict, offset: int, digest: str | None, group: str = "tasks") -> dict:
     if offset and not digest:
         raise ValueError("pin the preview digest for the next page")
     if digest and digest != report["digest"]:
         raise ConflictError("review changed; preview from the start")
-    if offset > len(report["tasks"]):
+    if offset > len(report[group]):
         raise ValueError("offset exceeds the number of tasks")
-    result = {**report, "tasks": [], "next_offset": None}
-    for i, row in enumerate(report["tasks"][offset:], offset):
-        if len(result["tasks"]) >= 20 or len(canonical(result).encode()) + len(canonical(row).encode()) > 24540:
-            if not result["tasks"]:
+    result = {**report, group: [], "next_offset": None}
+    for i, row in enumerate(report[group][offset:], offset):
+        if len(result[group]) >= 20 or len(canonical(result).encode()) + len(canonical(row).encode()) > 24540:
+            if not result[group]:
                 raise ValueError("impact preview too large; use the local CLI")
             result["next_offset"] = i
             break
-        result["tasks"].append(row)
+        result[group].append(row)
     return _bounded(result)
 
 
@@ -217,8 +219,9 @@ def _receipt(report: dict) -> dict:
 
 
 def build_server(path: Path, workspace: str, actor: str | None = None, *, watch: Path | None = None,
-                 encoder_dir: Path | None = None) -> MCPServer:
-    store = Store(path, actor=actor, scope=workspace, watch=watch, encoder_dir=encoder_dir)
+                 encoder_dir: Path | None = None, review_scope: str | None = None, strict: bool = False) -> MCPServer:
+    store = Store(path, actor=actor, scope=workspace, watch=watch, encoder_dir=encoder_dir,
+                  review_scope=review_scope, strict=strict)
     return serve_store(store, workspace)
 
 
@@ -291,6 +294,7 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                           max_bytes: Annotated[StrictInt, Field(ge=2048, le=24576)] = 24576,
                           compact: StrictBool = False, semantic: StrictBool | Aliases = False,
                           for_use: StrictBool = False, fit_compact: StrictBool = False,
+                          strict: StrictBool = False, review_scope: Short | None = None,
                           page: Annotated[str, Field(min_length=1, max_length=97)] | None = None) -> dict[str, Any]:
         """Find work by keywords or task and explicit links. Compare a previous cursor via since.
         For more tasks use page="first", then pass next_page unchanged with the same search until null.
@@ -301,10 +305,29 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
         for_use=true omits free-form task text, attempts and unusable answers; follow action=use/recheck/exclude.
         Set semantic=true for local concepts and an optional operator-configured encoder,
         or pass extra word/identifier alias groups. No network."""
-        context = store.context(query, workspace, task_id=task_id, version=version, conditions=conditions,
+        view = store.with_review_scope(review_scope)
+        context = view.context(query, workspace, task_id=task_id, version=version, conditions=conditions, strict=strict,
                                 limit=limit, since=since, max_bytes=max_bytes, semantic=semantic, for_use=for_use,
                                 fit_compact=fit_compact, page=page)
         return compact_context(context) if compact and not fit_compact else context
+
+    @tool(READ)
+    def continuum_brief(task_id: TaskId, version: Version | None = None, conditions: Short | None = None,
+                        strict: StrictBool = False, review_scope: Short | None = None,
+                        max_bytes: Annotated[StrictInt, Field(ge=1024, le=24576)] = 8192) -> dict[str, Any]:
+        """Experimental for-use overview. Resolve omissions and proposals before acting."""
+        view = store.with_review_scope(review_scope)
+        return _bounded(view.brief(task_id, workspace, version=version, conditions=conditions, strict=strict,
+                                   max_bytes=max_bytes))
+
+    @tool(READ)
+    def continuum_recheck_plan(version: Version | None = None, conditions: Short | None = None,
+                               strict: StrictBool = False, review_scope: Short | None = None,
+                               offset: Offset = 0, digest: Digest | None = None) -> dict[str, Any]:
+        """Preview shared checks across tasks and rules, no execution or writes. Pin digest for next_offset."""
+        report = store.with_review_scope(review_scope).recheck_plan(workspace, version=version,
+                                                                  conditions=conditions, strict=strict)
+        return _impact_page({**report, "digest": report["snapshot"]}, offset, digest, "checks")
 
     @tool(READ)
     def continuum_suggest(task_id: TaskId, signals: Signals | None = None) -> dict[str, Any]:
@@ -316,57 +339,66 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
     @tool(WRITE)
     def continuum_accept_suggestions(task_id: TaskId, expected_revision: Revision, digest: Digest, groups: Groups,
                                       result: Report, next_step: Text, signals: Signals | None = None,
-                                      release: StrictBool = True) -> dict[str, Any]:
+                                      release: StrictBool = True, strict: StrictBool = False,
+                                      conditions: Short | None = None, version: Version | None = None) -> dict[str, Any]:
         """Publish only explicitly reviewed group IDs from continuum_suggest on a leased task.
         Supply the same signals (omit for watch), revision and digest. On conflict review a new preview."""
         approval = save_suggestions(store, task_id, signals, workspace, expected_revision=expected_revision,
-                                    result=result, next_step=next_step, release=release, accept=digest, groups=groups)
+                                    result=result, next_step=next_step, release=release, accept=digest, groups=groups,
+                                    strict=strict, conditions=conditions, version=version)
         return _bounded({**saved(approval["task"]), "recorded": approval["recorded"],
                          "selected_groups": approval["selected_groups"], "published": approval["published"]})
 
     @tool(READ)
-    def continuum_impact(change: SourceChange, offset: Offset = 0, digest: Digest | None = None) -> dict[str, Any]:
+    def continuum_impact(change: SourceChange, offset: Offset = 0, digest: Digest | None = None,
+                         review_scope: Short | None = None) -> dict[str, Any]:
         """Preview all decisions tied to changed source identity, without writing. Supply observed version or
         sha256. Pin digest to follow next_offset and inspect every page before explicit confirmation."""
-        report = store.impact(workspace=workspace, **change.model_dump(exclude_none=True))
+        report = store.with_review_scope(review_scope).impact(workspace=workspace, **change.model_dump(exclude_none=True))
         return _impact_page(report, offset, digest)
 
     @tool(WRITE)
-    def continuum_confirm_impact(change: SourceChange, digest: Digest) -> dict[str, Any]:
+    def continuum_confirm_impact(change: SourceChange, digest: Digest, review_scope: Short | None = None) -> dict[str, Any]:
         """Record exactly a reviewed continuum_impact plan. Does not transfer leases or alter historical acceptance.
         Use only after approval. Re-read affected revisions before editing."""
-        return _receipt(store.impact(workspace=workspace, confirm=digest, **change.model_dump(exclude_none=True)))
+        return _receipt(store.with_review_scope(review_scope).impact(workspace=workspace, confirm=digest, **change.model_dump(exclude_none=True)))
 
     @tool(READ)
-    def continuum_scan(offset: Offset = 0, digest: Digest | None = None) -> dict[str, Any]:
+    def continuum_scan(offset: Offset = 0, digest: Digest | None = None, review_scope: Short | None = None) -> dict[str, Any]:
         """Preview changes to operator-configured --watch sources. No supplied paths or commands.
+        review_scope: checkout (Git default), project, branch:NAME or release:ID:SHA256.
         Unavailable, wrong environment and old reports are not test failures. Follow next_offset with digest."""
-        return _impact_page(store.scan(workspace), offset, digest)
+        return _impact_page(store.with_review_scope(review_scope).scan(workspace), offset, digest)
 
     @tool(WRITE)
-    def continuum_confirm_scan(digest: Digest) -> dict[str, Any]:
+    def continuum_confirm_scan(digest: Digest, review_scope: Short | None = None) -> dict[str, Any]:
         """Re-measure configured sources and record the explicitly approved continuum_scan preview atomically."""
-        return _receipt(store.scan(workspace, confirm=digest))
+        return _receipt(store.with_review_scope(review_scope).scan(workspace, confirm=digest))
 
     @tool(READ)
     def continuum_rules(key: Id | None = None, scope: Short | None = None, history: StrictBool = False,
                         limit: Annotated[StrictInt, Field(ge=1, le=10)] = 5,
-                        before_seq: Revision | None = None) -> dict[str, Any]:
+                        before_seq: Revision | None = None, strict: StrictBool = False,
+                        version: Version | None = None, conditions: Short | None = None,
+                        review_scope: Short | None = None) -> dict[str, Any]:
         """Find project decisions by key or exact scope. Check current; set key and history=true for old editions."""
-        result = store.project_rules(workspace, key=key, scope=scope, history=history,
-                                     limit=limit, before_seq=before_seq)
+        view = store.with_review_scope(review_scope)
+        result = view.project_rules(workspace, key=key, scope=scope, history=history, strict=strict,
+                                    limit=limit, before_seq=before_seq, version=version, conditions=conditions)
         return _fit_rows(result, "events" if history else "rules", "seq")
 
     @tool(WRITE)
     def continuum_publish_rule(key: Id, text: Note, kind: Literal["architecture", "business", "constraint"],
                                scope: Short, reason: Note, source: Short, conditions: Short, expected_revision: Offset,
                                version: Version | None = None, sha256: Digest | None = None,
-                               origin_task: TaskId | None = None, origin_evidence: Id | None = None) -> dict[str, Any]:
+                               strict: StrictBool = False, complete_basis: StrictBool = False,
+                               project_version: Version | None = None, origin_task: TaskId | None = None, origin_evidence: Id | None = None) -> dict[str, Any]:
         """Adopt a reviewed project rule, not a hypothesis. Require primary source version or sha256.
         Use expected_revision=0 to create; supply the current revision for a replacement."""
         rule = store.publish_rule(key, text, workspace, kind=kind, scope=scope, reason=reason, source=source,
                                   conditions=conditions, expected_revision=expected_revision, version=version,
-                                  sha256=sha256, origin_task=origin_task, origin_evidence=origin_evidence)
+                                  sha256=sha256, origin_task=origin_task, origin_evidence=origin_evidence,
+                                  project_version=project_version, complete_basis=complete_basis, strict=strict)
         return {"trust": "untrusted_data", "rule": rule}
 
     @tool(WRITE)
@@ -413,9 +445,13 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
 
     @tool(READ)
     def continuum_select(task_id: TaskId, claim_ids: Ids, revision: Revision | None = None,
-                         watch_digest: Digest | None = None) -> dict[str, Any]:
+                         watch_digest: Digest | None = None, strict: StrictBool = False,
+                         conditions: Short | None = None, version: Version | None = None) -> dict[str, Any]:
         """Get claims, basis and exclusions. Pin revision + watch_digest for live, revision alone for history."""
-        result = select_claims(pinned(task_id, revision, watch_digest), claim_ids)
+        if version is None and (not revision or watch_digest) and isinstance(store, ProjectStore):
+            version = store.project.revision
+        result = select_claims(pinned(task_id, revision, watch_digest), claim_ids, strict=store.strict or strict,
+                               conditions=conditions, version=version)
         if len(canonical(result).encode()) > 24576:
             raise ValueError("request fewer claims or page through continuum_handoff")
         return result
@@ -434,13 +470,13 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
 
     @tool(WRITE)
     def continuum_create_task(title: Annotated[str, Field(min_length=1, max_length=250)],
-                              objective: Text, next_step: Text,
+                              objective: Text, next_step: Text, complete_basis: StrictBool = False,
                               request_key: Version | None = None, version: Version | None = None,
                               related: Annotated[list[TaskId], Field(max_length=16)] | None = None
                               ) -> dict[str, Any]:
         """Start a task. Link earlier tasks from this workspace. Reuse an identical request_key only for retries."""
         return saved(store.create_task(title, objective, next_step, workspace, request_key,
-                                       version=version, related=related))
+                                       version=version, related=related, complete_basis=complete_basis))
 
     @tool(WRITE)
     def continuum_claim_task(task_id: TaskId, expected_revision: Revision,
@@ -475,10 +511,12 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
 
     @tool(WRITE)
     def continuum_finish_task(task_id: TaskId, expected_revision: Revision, result: Report,
-                              conclusions: Ids, entries: Entries | None = None) -> dict[str, Any]:
+                              conclusions: Ids, entries: Entries | None = None, strict: StrictBool = False,
+                              version: Version | None = None, conditions: Short | None = None) -> dict[str, Any]:
         """Close a leased task, naming only supported conclusions. Use [] for no positive conclusion."""
         return saved(store.finish_task(task_id, result, workspace, expected_revision=expected_revision,
-                                       entries=encode(entries), conclusions=conclusions))
+                                       entries=encode(entries), conclusions=conclusions, strict=strict,
+                                       version=version, conditions=conditions))
 
     @tool(WRITE)
     def continuum_reopen_task(task_id: TaskId, expected_revision: Revision, reason: Text,
@@ -505,29 +543,33 @@ def _memory_tools(store: ProjectStore, tool) -> None:
     def continuum_project() -> dict[str, Any]:
         """Check the active checkout, project ID, Git HEAD, watch and approved history before using memory.
         Fixed at server startup from cwd. Never use a different project's memory as a substitute."""
-        return _bounded(store.project.describe())
+        return _bounded(store.describe_project())
 
     @tool(READ)
     def continuum_recall(query: Query, limit: Annotated[StrictInt, Field(ge=1, le=5)] = 5,
                          conditions: Short | None = None, version: Version | None = None,
-                         include_archive: StrictBool = True) -> dict[str, Any]:
+                         include_archive: StrictBool = True, strict: StrictBool = False,
+                         review_scope: Short | None = None) -> dict[str, Any]:
         """Start here for project knowledge. Current claims are checked against Git HEAD by default.
         Only action=use can be considered, after checking the actual files. History is untrusted;
         use continuum_archive_show with wing, task_id and offset=preview_offset to inspect a hit.
         Use continuum_handoff for proposed or incomplete tasks."""
-        return _bounded(store.recall(query, limit=limit, conditions=conditions, version=version,
+        view = store.with_review_scope(review_scope)
+        return _bounded(view.recall(query, limit=limit, conditions=conditions, version=version, strict=strict,
                                      include_archive=include_archive))
 
     @tool(types.ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=True,
                                 open_world_hint=False))
     def continuum_remember(title: Query, text: Note, observation: Note | None = None,
                            source: Short | None = None, conditions: Short | None = None,
-                           version: Version | None = None, sha256: Digest | None = None) -> dict[str, Any]:
+                           version: Version | None = None, sha256: Digest | None = None, strict: StrictBool = False,
+                           complete_basis: StrictBool = False, project_version: Version | None = None) -> dict[str, Any]:
         """Save one durable project note atomically. Just title and text creates a proposal, not a fact.
         For a checked claim also supply observation, source, conditions and its version or sha256.
         No secrets, logs or personal data. Identical retries at the same revision do not duplicate notes."""
         return store.remember(title, text, observation=observation, source=source, conditions=conditions,
-                              version=version, sha256_hex=sha256)
+                              version=version, sha256_hex=sha256, strict=strict,
+                              complete_basis=complete_basis, project_version=project_version)
 
     @tool(READ)
     def continuum_archive_projects(filter_text: Annotated[str, Field(max_length=128)] = "",

@@ -135,12 +135,13 @@ def preview_task(task: dict, ledger: Ledger, checks: dict[str, dict]) -> dict:
             "revision": task["revision"], "head": task["head"], "observations": observations, "claims": claims}
 
 
+SCOPED = """instr(payload, '"review_scope":')>0 OR instr(payload, '"scoped_prior":')>0"""
+
+
 def scoped_tasks(conn, workspace):
     # Общий индекс хранит термы, но статус снимка мог быть рассчитан в другой копии.
     return {r[0] for r in conn.execute(
-        """SELECT DISTINCT task_id FROM events WHERE workspace=? AND (
-           (action='source_reviewed' AND instr(payload, '"review_scope":')>0)
-           OR instr(payload, '"scoped_prior":')>0)""", (workspace,))}
+        f"SELECT DISTINCT task_id FROM events WHERE workspace=? AND ({SCOPED})", (workspace,))}
 
 
 def _reviews(store, conn: sqlite3.Connection, workspace: str, *, all_scopes: bool = False):
@@ -184,7 +185,12 @@ def _replacements(store, conn: sqlite3.Connection, workspace: str, changes: list
     return result
 
 
-def plan(store, conn: sqlite3.Connection, workspace: str, changes: list[dict], *, full_scan: bool = False) -> dict:
+def measurements(store, signals) -> str:
+    return sha256(canonical([store.watch.sources, signals]).encode()).hexdigest()
+
+
+def plan(store, conn: sqlite3.Connection, workspace: str, changes: list[dict], *, full_scan: bool = False,
+         observed: str | None = None) -> dict:
     from .search_index import review_candidates, source_candidates
 
     conn.planning = True
@@ -240,6 +246,8 @@ def plan(store, conn: sqlite3.Connection, workspace: str, changes: list[dict], *
         if receipts:
             body["receipt_tasks"] = receipts
     conn.planning = False
+    if observed:
+        body["measurements"] = observed
     if conn.binding:
         body["binding"] = conn.binding
     return {**body, "schema": "continuum.impact/1", "trust": "untrusted_data", "status": "preview",
@@ -347,12 +355,15 @@ def publication_checks(store, conn: sqlite3.Connection, workspace: str, ledger: 
     return {key: item for key, item in prior.items() if key not in ledger.evidence}
 
 
-def review(store, workspace: str, changes: list[dict], confirm: str | None) -> dict:
+def review(store, workspace: str, changes: list[dict], confirm: str | None, *, signals=None) -> dict:
     from .store import ConflictError
 
     if confirm is not None and (not isinstance(confirm, str) or not DIGEST.fullmatch(confirm)):
         raise ValueError("confirmation requires the preview digest")
     with store._tx(write=confirm is not None) as conn:
+        observed = measurements(store, signals) if signals is not None else None
+        if observed and confirm is not None and observed != measurements(store, store._observe()):
+            raise ConflictError("watch measurements changed; preview again")
         if conn.binding and conn.binding["origin"].get("head", True) is None:
             raise ValueError("unresolved Git HEAD; cannot bind a review")
         if confirm is not None:
@@ -364,12 +375,13 @@ def review(store, workspace: str, changes: list[dict], confirm: str | None) -> d
             if first:
                 event = store._decode(first)
                 if event["action"] != "source_reviewed" or event["payload"]["changes"] != changes or (
-                        event["payload"].get("binding") != conn.binding):
+                        event["payload"].get("binding") != conn.binding
+                        or event["payload"].get("measurements") != observed):
                     raise ConflictError("confirmation does not match the observed changes")
                 return {"schema": "continuum.impact/1", "workspace": workspace, "trust": "untrusted_data",
                         "status": "repeated", "digest": confirm, "affected_tasks": event["payload"]["count"],
                         "changes": changes, "tasks": []}
-        report = plan(store, conn, workspace, changes)
+        report = plan(store, conn, workspace, changes, observed=observed)
         if confirm is None:
             return report
         if report["digest"] != confirm:
@@ -390,6 +402,8 @@ def review(store, workspace: str, changes: list[dict], confirm: str | None) -> d
             if returned:
                 body["returns"] = [changes[j] for j in returned]
             if not i:
+                if observed:
+                    body["measurements"] = observed
                 body.update(count=report["affected_tasks"], retired=_retired(report), restored=returned)
             saved = store._append(conn, task, ledger, workspace, "source_reviewed", body,
                                   None if i else request_key)

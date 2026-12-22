@@ -27,6 +27,8 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--db", type=Path,
                    help="файл SQLite (по умолчанию .continuum-next/state.sqlite3)")
     p.add_argument("--workspace", help="пространство внутри базы (по умолчанию lab)")
+    p.add_argument("--review-scope", help="checkout (Git --auto), branch:NAME, project или release:ID:SHA256")
+    p.add_argument("--strict", action="store_true", help="требовать совместимые условия и версию оснований")
     p.add_argument("--actor", help="имя участника, обязательно для аренды и записи результата")
     p.add_argument("--json", action="store_true", help="машинный формат")
     p.add_argument("--watch", type=Path, help="доверенный JSON-манифест локальных сверок")
@@ -44,6 +46,8 @@ def parser() -> argparse.ArgumentParser:
     recall.add_argument("--no-archive", action="store_true")
     remember = sub.add_parser("remember", help="записать наблюдение или непроверенную заметку (--auto)")
     remember.add_argument("title")
+    remember.add_argument("--project-version")
+    remember.add_argument("--complete-basis", action="store_true")
     remember.add_argument("--text", required=True)
     for field in ("observation", "source", "conditions", "version", "sha256"):
         remember.add_argument("--" + field)
@@ -60,6 +64,7 @@ def parser() -> argparse.ArgumentParser:
     new.add_argument("--next", required=True)
     new.add_argument("--key", help="ключ идемпотентности создания")
     new.add_argument("--version", help="версия проекта для отбора контекста")
+    new.add_argument("--complete-basis", action="store_true")
     new.add_argument("--related", action="append", metavar="TASK_ID", help="связанная задача, можно повторять")
     ctx = sub.add_parser("context", help="собрать контекст, основания, изменения и прошлые попытки")
     ctx.add_argument("query", nargs="?", help="ключевые слова (не обязательны при --task)")
@@ -104,6 +109,8 @@ def parser() -> argparse.ArgumentParser:
         q.add_argument("--at", type=int, help="версия задачи вместо текущей")
         if name == "select":
             q.add_argument("ids", nargs="+")
+            q.add_argument("--version")
+            q.add_argument("--conditions")
         if name == "check-file":
             q.add_argument("evidence_id")
             q.add_argument("file", type=Path)
@@ -123,6 +130,8 @@ def parser() -> argparse.ArgumentParser:
             cmd.add_argument("--next", required=True)
         if name in ("save", "finish"):
             cmd.add_argument("--result", required=True)
+            cmd.add_argument("--version")
+            cmd.add_argument("--conditions")
             cmd.add_argument("--entries", help="JSON-массив записей из файла или - для stdin")
             cmd.add_argument("--attach", action="append", default=[], metavar="EVIDENCE_ID=FILE",
                              help="записать SHA-256 указанного файла, не его содержимое")
@@ -138,6 +147,7 @@ def parser() -> argparse.ArgumentParser:
     hist.add_argument("--after", type=int, default=0, help="курсор событий (after_seq), не ревизия задачи")
     hist.add_argument("--limit", type=int, default=20)
     audit = sub.add_parser("audit", help="проверить цепочки выбранного пространства")
+    audit.add_argument("--diagnostics", action="store_true", help="область, версия БД, индекс и состояние watch")
     audit.add_argument("--anchor", help="сравнить с сохранённым отпечатком точно той же версии")
     sub.add_parser("backup", help="снять проверенную копию всей БД").add_argument("target", type=Path)
     sub.add_parser("upgrade", help="создать проверенную копию БД 2.0 с индексами").add_argument("target", type=Path)
@@ -226,8 +236,9 @@ def execute(args: argparse.Namespace) -> dict | None:
         if args.workspace is None:
             args.workspace = "lab"
     ws = args.workspace
+    options = dict(strict=args.strict, review_scope=args.review_scope)
     if cmd == "project":
-        return {**project.describe(), "root": str(project.location.root), "db": str(project.db)}
+        return {**ProjectStore(project, **options).describe_project(), "root": str(project.location.root), "db": str(project.db)}
     if cmd == "bind-archive":
         return bind_archive(project, args.wing, args.confirm)
     if cmd == "receipt":
@@ -246,6 +257,10 @@ def execute(args: argparse.Namespace) -> dict | None:
             args_list.extend(["--watch", str(args.watch.expanduser().resolve())])
         if args.encoder_dir is not None:
             args_list.extend(["--encoder-dir", str(args.encoder_dir.expanduser().resolve())])
+        if args.review_scope is not None:
+            args_list.extend(["--review-scope", args.review_scope])
+        if args.strict:
+            args_list.append("--strict")
         args_list.append("serve")
         config = {"command": sys.executable, "args": args_list, "startup_timeout_sec": 20}
         if not project:
@@ -262,9 +277,9 @@ def execute(args: argparse.Namespace) -> dict | None:
         except ImportError as e:
             raise ValueError('Установите зависимости MCP: python -m pip install ".[mcp]"') from e
         if project:
-            server = serve_store(ProjectStore(project, actor=args.actor, encoder_dir=args.encoder_dir), ws)
+            server = serve_store(ProjectStore(project, actor=args.actor, encoder_dir=args.encoder_dir, **options), ws)
         else:
-            server = build_server(args.db, ws, args.actor, watch=args.watch, encoder_dir=args.encoder_dir)
+            server = build_server(args.db, ws, args.actor, watch=args.watch, encoder_dir=args.encoder_dir, **options)
         server.run("stdio")
         return None
     if (cmd in ("claim", "save", "renew", "finish", "reopen", "publish-rule", "retire-rule")
@@ -274,16 +289,18 @@ def execute(args: argparse.Namespace) -> dict | None:
     if not create and (not project or cmd == "backup") and not args.db.expanduser().is_file():
         raise ValueError("БД не найдена. Проверьте --db или выполните init")
     if project:
-        store = ProjectStore(project, actor=args.actor, encoder_dir=args.encoder_dir, lazy=cmd != "init")
+        store = ProjectStore(project, actor=args.actor, encoder_dir=args.encoder_dir, lazy=cmd != "init", **options)
         if cmd == "recall":
             return store.recall(args.query, version=args.version, conditions=args.conditions,
                                 limit=args.limit, include_archive=not args.no_archive)
         if cmd == "remember":
             return store.remember(args.title, args.text, observation=args.observation, source=args.source,
-                                  conditions=args.conditions, version=args.version, sha256_hex=args.sha256)
+                                  conditions=args.conditions, version=args.version, sha256_hex=args.sha256,
+                                  project_version=args.project_version, complete_basis=args.complete_basis)
     else:
-        store = Store(args.db, actor=args.actor, watch=args.watch, encoder_dir=args.encoder_dir, create=create)
-    if cmd in ("impact", "scan", "rules", "publish-rule", "retire-rule", "reindex"):
+        store = Store(args.db, actor=args.actor, watch=args.watch, encoder_dir=args.encoder_dir, create=create,
+                      **options)
+    if cmd in ("brief", "recheck-plan", "impact", "scan", "rules", "publish-rule", "retire-rule", "reindex"):
         return project_cli.execute(store, args)
     if cmd in ("suggest", "save") and suggest_cli.requested(args):
         return suggest_cli.execute(store, args)
@@ -294,7 +311,7 @@ def execute(args: argparse.Namespace) -> dict | None:
                                at_seq=args.at_seq)
     if cmd == "new":
         return store.create_task(args.title, args.objective, args.next, ws, args.key,
-                                 version=args.version, related=args.related)
+                                 version=args.version, related=args.related, complete_basis=args.complete_basis)
     if cmd == "context":
         context = store.context(args.query, ws, task_id=args.task, version=args.version, conditions=args.conditions,
                                 limit=args.limit, max_bytes=args.max_bytes, since=args.since,
@@ -319,7 +336,7 @@ def execute(args: argparse.Namespace) -> dict | None:
     if cmd == "history":
         return store.changes(args.after, ws, args.limit, args.task)
     if cmd == "audit":
-        return store.audit(ws, anchor=args.anchor)
+        return store.audit(ws, anchor=args.anchor, diagnostics=args.diagnostics)
     if cmd == "backup":
         if project:
             # Только локальный владелец, не метод сервера: проверить принадлежность
@@ -334,7 +351,9 @@ def execute(args: argparse.Namespace) -> dict | None:
     if cmd == "show":
         return store.handoff(args.task, ws, args.at)
     if cmd == "select":
-        return select_claims(store.handoff(args.task, ws, args.at), args.ids)
+        version = args.version or (project.revision if project and not args.at else None)
+        return select_claims(store.handoff(args.task, ws, args.at), args.ids, version=version,
+                             conditions=args.conditions, strict=store.strict)
     kw = dict(task_id=args.task, workspace=ws, expected_revision=args.rev)
     if cmd == "claim":
         return store.claim_task(**kw, lease_seconds=args.seconds)
@@ -346,7 +365,8 @@ def execute(args: argparse.Namespace) -> dict | None:
         return store.checkpoint_task(**kw, next_step=args.next, result=args.result, release=not args.keep,
                                      entries=read_entries(args))
     if cmd == "finish":
-        return store.finish_task(**kw, result=args.result, entries=read_entries(args), conclusions=args.conclusion)
+        return store.finish_task(**kw, result=args.result, entries=read_entries(args), conclusions=args.conclusion,
+                                 conditions=args.conditions, version=args.version)
     raise ValueError("неизвестная команда")
 
 
@@ -437,7 +457,7 @@ def render(result: dict) -> str:
         return "\n".join(lines)
     if "updated_seq" in result:
         return render_task(result)
-    if isinstance(result.get("tasks"), list):
+    if isinstance(result.get("tasks"), list) and "latest_seq" in result:
         text = "\n\n".join(render_task(t) for t in result["tasks"]) or "Нет задач по этому фильтру."
         if result["cursor"] != result["latest_seq"]:
             text = f"Срез {result['cursor']}, сейчас {result['latest_seq']}. Перед записью перечитайте задачу.\n" + text

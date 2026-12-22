@@ -50,4 +50,5 @@ def execute(store: Store, args: argparse.Namespace) -> dict:
         return suggest(store, args.task, raw, args.workspace)
     return save_suggestions(store, args.task, raw, args.workspace, expected_revision=args.rev,
                             next_step=args.next, result=args.result, release=not args.keep,
-                            accept=args.accept, auto_types=args.auto_type, groups=args.group)
+                            accept=args.accept, auto_types=args.auto_type, groups=args.group,
+                            version=args.version, conditions=args.conditions)

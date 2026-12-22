@@ -22,6 +22,13 @@ def add_parsers(sub) -> None:
     sub.add_parser("reindex", help="восстановить поисковый индекс пространства из проверенного журнала")
 
     ls = sub.add_parser("rules", help="показать правила проекта или историю одного ключа")
+    plan = sub.add_parser("recheck-plan", help="объединить эквивалентные проверки задач и правил без запуска")
+    brief = sub.add_parser("brief", help="экспериментальная сводка для новой сессии")
+    brief.add_argument("task")
+    brief.add_argument("--max-bytes", type=int, default=8192)
+    for parser in (plan, brief, ls):
+        parser.add_argument("--version")
+        parser.add_argument("--conditions")
     ls.add_argument("key", nargs="?")
     ls.add_argument("--scope", help="точная область правила")
     ls.add_argument("--history", action="store_true", help="включая прежние редакции и отзыв")
@@ -38,6 +45,8 @@ def add_parsers(sub) -> None:
         publish.add_argument("--" + name, required=True)
     publish.add_argument("--version", help="версия первичного источника")
     publish.add_argument("--sha256", help="отпечаток первичного источника")
+    publish.add_argument("--project-version")
+    publish.add_argument("--complete-basis", action="store_true")
     publish.add_argument("--origin-task")
     publish.add_argument("--origin-evidence")
 
@@ -63,16 +72,21 @@ def semantic(args) -> bool | list[list[str]]:
 
 def execute(store, args) -> dict:
     ws = args.workspace
+    if args.cmd == "brief":
+        return store.brief(args.task, ws, conditions=args.conditions, version=args.version, max_bytes=args.max_bytes)
+    if args.cmd == "recheck-plan":
+        return store.recheck_plan(ws, conditions=args.conditions, version=args.version)
     if args.cmd == "reindex":
         return store.rebuild_index(ws)
     if args.cmd == "rules":
         return store.project_rules(ws, key=args.key, scope=args.scope, history=args.history,
-                                   limit=args.limit, before_seq=args.before)
+                                   limit=args.limit, before_seq=args.before, version=args.version, conditions=args.conditions)
     if args.cmd == "publish-rule":
         return store.publish_rule(args.key, args.text, ws, kind=args.kind, scope=args.scope,
                                   reason=args.reason, source=args.source, conditions=args.conditions,
                                   version=args.version, sha256=args.sha256, expected_revision=args.rev,
-                                  origin_task=args.origin_task, origin_evidence=args.origin_evidence)
+                                  origin_task=args.origin_task, origin_evidence=args.origin_evidence,
+                                  complete_basis=args.complete_basis, project_version=args.project_version)
     if args.cmd == "retire-rule":
         return store.retire_rule(args.key, args.reason, ws, expected_revision=args.rev)
     if args.cmd == "impact":

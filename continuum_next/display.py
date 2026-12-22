@@ -14,6 +14,8 @@ def render_impact(result: dict) -> str:
     labels = {"preview": "Предпросмотр, без записи", "applied": "Изменения зарегистрированы",
               "unchanged": "Изменений нет", "repeated": "Уже применено, повторных записей нет"}
     lines = [f"{labels[result['status']]} · {result['workspace']} · задач: {result['affected_tasks']}"]
+    if binding := result.get("binding"):
+        lines.append(f"Область: {binding['target']} · инициатор: {binding['origin']}")
     for row in result.get("signals", []):
         lines.append(f"{row['source']} · {row['conditions']} · {row['state']}")
     for change in result["changes"]:

@@ -9,7 +9,7 @@ import re
 from typing import Callable, Iterable
 
 from .compact import compact_context
-from .freshness import UNUSABLE
+from .applicability import evaluate
 from .ledger import canonical, require_text
 from .planning import attempt_history
 from .search import Query, attempt_keys, document
@@ -69,7 +69,9 @@ def _changes(packet: dict) -> dict:
     return changes
 
 
-def _claim_rows(packet: dict, fit: str, conditions: str | None, for_use: bool) -> dict:
+def _claim_rows(packet: dict, version: str | None, conditions: str | None, for_use: bool, *,
+                strict: bool = False, signals=()) -> dict:
+    decisions = evaluate(packet, version=version, conditions=conditions, strict=strict, signals=signals)
     evidence = defaultdict(list)
     for row in packet["evidence"]:
         evidence[row["claim"]].append(row)
@@ -82,32 +84,25 @@ def _claim_rows(packet: dict, fit: str, conditions: str | None, for_use: bool) -
         for field in ("alternatives", "blocked_by", "conflicts_with"):
             if not row.get(field):
                 row.pop(field, None)
-        reasons = []
-        if claim["state"] != "supported":
-            reasons.append(claim["state"])
-        if claim.get("watch_blocked"):
-            reasons.append("watch_unconfirmed")
-        if fit in ("unknown", "different"):
-            reasons.append("version_" + fit)
-        if any(not rows[parent]["usable"] for parent in claim["requires"]):
-            reasons.append("prerequisite")
+        decision = decisions[key]
+        if decision["complete_basis"]:
+            row["complete_basis"] = True
+        if not decision["usable"] and (for_use or strict or claim["state"] == "supported"):
+            row["example_path"] = decision["example_path"]
         sources = []
-        matching = False
         for obs in evidence[key]:
             item = _fields(obs, "id", "revision", "actor", "source", "text", "version", "conditions", "sha256",
                            "stance", "withdrawal", "applicability", "verification", "watch_issue", "binding_conflict")
-            active = (not obs["withdrawal"] and not obs.get("watch_issue") and not obs.get("binding_conflict")
-                      and obs.get("applicability") not in UNUSABLE)
-            observed = obs.get("conditions") or obs.get("verification", {}).get("conditions")
-            if conditions is not None and observed != conditions:
-                item["conditions_fit"] = "different" if observed else "unknown"
-                active = False
-            item["active"] = active
-            matching |= active and obs["stance"] == "supports"
+            if "project_version" in obs:
+                item["project_version"] = obs["project_version"]
+            if issue := decision["issues"].get(obs["id"]):
+                if issue.startswith("conditions_"):
+                    item["conditions_fit"] = issue.removeprefix("conditions_")
+                else:
+                    item["issue"] = issue
+            item["active"] = obs["id"] in decision["active"]
             sources.append(item)
-        if not matching and claim["state"] == "supported":
-            reasons.append("no_matching_observation")
-        row.update(usable=not reasons, reasons=reasons, evidence=sources)
+        row.update(usable=decision["usable"], reasons=decision["reasons"], evidence=sources)
         if for_use:
             row["accepted_at_close"] = key in packet["task"]["conclusions"]
             row["action"] = "use" if row["usable"] else (
@@ -162,7 +157,8 @@ def _closure(key: str, rows: dict, alternatives: dict, seen: set[str]) -> set[st
 def _card(match: tuple, version: str | None, conditions: str | None, budget: int, for_use: bool) -> dict | None:
     _, packet, relation, fit, hits, terms, similarity = match
     task = packet["task"]
-    rows = _claim_rows(packet, fit, conditions, for_use)
+    rows = _claim_rows(packet, version, conditions, for_use, strict=packet.get("_strict", False),
+                       signals=packet.get("_signals", ()))
     attempts = [] if for_use else _attempts(packet, version, conditions, terms)
     card = {"task_id": task["id"], "title": task["title"], "revision": task["revision"], "head": task["head"],
             "status": task["status"], "version": task.get("version"), "relation": relation, "version_fit": fit,
