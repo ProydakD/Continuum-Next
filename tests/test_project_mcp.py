@@ -37,6 +37,38 @@ class ProjectMCP(unittest.IsolatedAsyncioTestCase):
         self.assertLessEqual(len(canonical(obj).encode()), 24576)
         return obj
 
+    async def test_one_shared_recheck_spans_pages_without_losing_affected(self):
+        key = self.store.create_task("bulk", "test", "review", "demo", version="app")["id"]
+        self.store.claim_task(key, "demo", expected_revision=1)
+        for block in range(6):
+            entries = []
+            for i in range(block * 20, block * 20 + 20):
+                entries.extend([dict(kind="claim", id=f"a{i}", text="old"),
+                                dict(kind="evidence", id=f"p{i}", claim=f"a{i}", source="one", stance="supports",
+                                     conditions="prod", text="sample", version="old")])
+            self.store.checkpoint_task(key, "more", "ok", "demo", expected_revision=block + 2,
+                                       entries=entries, release=False)
+        update = dict(reason="drift", conditions="prod", version="new")
+        digest = self.store.impact("one", "demo", **update)["digest"]
+        self.store.impact("one", "demo", confirm=digest, **update)
+        original, = self.store.recheck_plan("demo")["checks"]
+        self.assertEqual(original["affected_count"], 120)
+        async with self.connect() as self.client:
+            args, references = {}, []
+            while True:
+                page = await self.call("recheck_plan", **args)
+                self.assertEqual(page["check_count"], 1)
+                for chunk in page["checks"]:
+                    self.assertEqual(chunk["id"], original["id"])
+                    self.assertEqual(chunk["affected_offset"], len(references))
+                    self.assertEqual(chunk["affected_count"], 120)
+                    references.extend(chunk["affected"])
+                if page["next_offset"] is None:
+                    break
+                args = dict(offset=page["next_offset"], digest=page["digest"])
+            self.assertTrue(args)
+            self.assertEqual(references, original["affected"])
+
     async def test_recheck_pagination_includes_unresolved(self):
         key = self.store.create_task("many", "check", "read", "demo")["id"]
         self.store.claim_task(key, "demo", expected_revision=1)

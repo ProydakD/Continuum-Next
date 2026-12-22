@@ -223,6 +223,31 @@ def _impact_page(report: dict, offset: int, digest: str | None,
     return _bounded(result)
 
 
+def _recheck_page(report: dict, offset: int, digest: str | None) -> dict:
+    header = {**report, "digest": report["snapshot"], "check_count": len(report["checks"]),
+              "checks": [], "unresolved": []}
+    # Резервируем место для totals и next_offset; одна ссылка с её группами неделима.
+    budget = 24576 - len(canonical(header).encode()) - 160
+    for check in report["checks"]:
+        if len(canonical(check).encode()) <= budget:
+            header["checks"].append(check)
+            continue
+        chunk = {**check, "affected": [], "affected_offset": 0}
+        free = budget - len(canonical(chunk).encode()) - 20
+        used = 0
+        for index, row in enumerate(check["affected"]):
+            size = len(canonical(row).encode()) + 1
+            if chunk["affected"] and used + size > free:
+                header["checks"].append(chunk)
+                chunk = {**chunk, "affected": [], "affected_offset": index}
+                used = 0
+            chunk["affected"].append(row)
+            used += size
+        header["checks"].append(chunk)
+    header["unresolved"] = report["unresolved"]
+    return _impact_page(header, offset, digest, ("checks", "unresolved"))
+
+
 def _receipt(report: dict) -> dict:
     return {k: report[k] for k in ("trust", "digest", "status", "affected_tasks")}
 
@@ -326,10 +351,11 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                                strict: StrictBool = False, review_scope: Short | None = None,
                                offset: Offset = 0, digest: Digest | None = None) -> dict[str, Any]:
         """Preview shared checks, then unresolved cases. No execution or writes.
-        Pass digest with next_offset until null; collect both lists on every page."""
+        Pass digest with next_offset until null; collect both lists on every page.
+        For split checks join affected by id and affected_offset; affected_count is the full size."""
         report = store.with_review_scope(review_scope).recheck_plan(workspace, version=version,
                                                                   conditions=conditions, strict=strict)
-        return _impact_page({**report, "digest": report["snapshot"]}, offset, digest, ("checks", "unresolved"))
+        return _recheck_page(report, offset, digest)
 
     @tool(READ)
     def continuum_suggest(task_id: TaskId, signals: Signals | None = None) -> dict[str, Any]:
