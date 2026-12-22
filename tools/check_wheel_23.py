@@ -79,7 +79,8 @@ async def verify(root):
         brief = await call(a, "brief", task_id=key)
         check(brief["warnings"] and "Use integer" not in str(brief), "brief")
         plan = await call(a, "recheck_plan")
-        check(plan["checks"][0]["affected_count"] == 2, "plan")
+        # У правила своя тематическая область; не склеиваем её с обычной заметкой.
+        check(sorted(row["affected_count"] for row in plan["checks"]) == [1, 1], "plan")
         check(cli(exp, "recheck-plan")["snapshot"] == plan["snapshot"], "plan snapshot")
         check(cli(exp, "brief", key) == brief, "brief snapshot")
         for status in ("applied", "repeated"):
