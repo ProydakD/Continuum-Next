@@ -42,12 +42,40 @@ def _step(recorded, current, claim, evidence, decisions):
                 changed=old["head"] != live["head"], usable=not reasons, reasons=reasons)
 
 
+def _common_basis(recorded, claim, decisions, incoming):
+    """Переносим пересечение через все публикации, а не только через последнюю пару."""
+    parents = {row["id"]: row["requires"] for row in recorded["claims"]}
+    pending = list(parents[claim])
+    seen = set()
+    outgoing = {}
+    origin = recorded["task"].get("rule", {}).get("origin")
+    while pending:
+        parent = pending.pop()
+        if parent in seen:
+            continue
+        seen.add(parent)
+        pending.extend(parents[parent])
+        shared = decisions[parent]["active"]
+        if incoming is not None:
+            shared = shared.intersection(incoming.get(parent, ()))
+        if not shared:
+            return {}, parent
+        if origin:
+            basis = origin.get("basis", {})
+            if parent not in basis or not shared.issubset(basis):
+                raise IntegrityError("cannot map prerequisite evidence to its origin")
+            outgoing[basis[parent]] = {basis[obs] for obs in shared}
+    return outgoing, None
+
+
 def trace(store, key, workspace, *, version, conditions, strict):
     version = require_text(version, "version", 128)
     conditions = require_text(conditions, "conditions", 500)
     task_id = rules.task_id(workspace, key)
     signals = store._observe()
     steps = []
+    incoming = None
+    continuous = True
     with store._tx() as conn:
         pending, watch = store._pending(conn, workspace, signals)
         current = store._packet(conn, workspace, task_id, pending)
@@ -57,7 +85,14 @@ def trace(store, key, workspace, *, version, conditions, strict):
             store._restrict_context(conn, current, signals)
             decisions = applicability.evaluate(current, version=version, conditions=conditions,
                                                 strict=strict, signals=signals)
-            steps.append(_step(recorded, current, claim, evidence, decisions))
+            step = _step(recorded, current, claim, evidence, decisions)
+            continuous = continuous and step["usable"]
+            if continuous:
+                incoming, lost = _common_basis(recorded, claim, decisions, incoming)
+                if lost:
+                    step["basis_break"] = lost
+                    continuous = False
+            steps.append(step)
             task = recorded["task"]
             ref = _next_reference(task, claim, evidence)
             if not ref:
@@ -70,5 +105,5 @@ def trace(store, key, workspace, *, version, conditions, strict):
             claim, evidence = ref["claim"], ref["evidence"]
         return dict(schema="continuum.rule-trace/1", trust="untrusted_data", workspace=workspace,
                     key=key, version=version, conditions=conditions, strict=strict,
-                    steps=steps, usable=steps[0]["usable"], usable_with_origin=all(s["usable"] for s in steps),
+                    steps=steps, usable=steps[0]["usable"], usable_with_origin=continuous,
                     **({"watch": watch} if watch else {}))

@@ -104,6 +104,32 @@ class OriginBasis(unittest.TestCase):
         self.store.retire_rule("b", "drop", expected_revision=2)
         self.assertEqual(self.store.rule_trace("outer", **target)["steps"][1]["reasons"], ["retired"])
 
+    def test_transfer_needs_a_common_observation_per_prerequisite(self):
+        key = self.origin()
+        first = self.publish(key)
+        self.store.publish_rule("outer", "published", expected_revision=0, origin_task=first,
+                                origin_evidence="primary", kind="business", scope="client", reason="measurement",
+                                source="b", conditions="prod", sha256=self.hashes["b"])
+        self.store.reopen_task(key, "new calibration", "record", expected_revision=3)
+        self.store.claim_task(key, expected_revision=4)
+        self.store.checkpoint_task(key, "verify", "new", expected_revision=5,
+                                   entries=[self.proof("c", "A"), dict(kind="withdraw", target="a", reason="old")])
+        trace = self.store.rule_trace("outer", version="v1", conditions="prod")
+        self.assertTrue(all(step["usable"] for step in trace["steps"]))
+        self.assertTrue(trace["usable"])
+        self.assertFalse(trace["usable_with_origin"])
+        self.assertEqual(trace["steps"][-1]["basis_break"], "A")
+
+    def test_one_shared_alternative_is_enough_for_transfer(self):
+        key = self.origin(extra=[self.proof("c", "A")])
+        self.publish(key)
+        self.store.reopen_task(key, "revise", "record", expected_revision=3)
+        self.store.claim_task(key, expected_revision=4)
+        self.store.checkpoint_task(key, "verify", "still c", expected_revision=5,
+                                   entries=[dict(kind="withdraw", target="a", reason="old")])
+        trace = self.store.rule_trace("b", version="v1", conditions="prod")
+        self.assertTrue(trace["usable_with_origin"])
+
     def test_rule_preserves_version_bound_parent(self):
         task = self.origin()
         rule = self.publish(task)
