@@ -30,6 +30,7 @@ def add_parser(sub) -> None:
     result.add_argument("--status", choices=STATUSES)
     result.add_argument("--junit", type=Path, help="исходный UTF-8 JUnit XML (до 16 МиБ)")
     p.add_argument("--pytest-summary", help="сверить JUnit с последней строкой pytest при наличии подтестов")
+    p.add_argument("--suite-digest", action="store_true", help="добавить отпечаток состава именованных тестов JUnit")
     p.add_argument("--artifact", type=Path, help="учесть SHA-256 артефакта вместо отпечатка XML")
     p.add_argument("--output", type=Path, help="записать результат в новый JSON (по умолчанию только stdout)")
     p.add_argument("--replace", action="store_true", help="можно обновить свою квитанцию той же проверки и среды")
@@ -110,7 +111,31 @@ def _pytest_suite(root: ElementTree.Element, summary: str) -> Counter:
     return counts
 
 
-def _junit(path: Path, summary: str | None = None) -> dict:
+def _suite_digest(root: ElementTree.Element) -> str:
+    """Мультимножество имён. Большое имя набора хешируем один раз, не повторяем для каждого теста."""
+    cases = []
+
+    def visit(node: ElementTree.Element, parent: str) -> None:
+        if _name(node) == "testsuite":
+            parent = sha256(canonical([parent, node.get("name", "")]).encode()).hexdigest()
+        for child in node:
+            if _name(child) in ("testsuite", "testsuites"):
+                visit(child, parent)
+            elif _name(child) == "testcase":
+                name = child.get("name", "")
+                if not name.strip():
+                    raise ValueError("--suite-digest требует name у каждого testcase")
+                identity = [parent, child.get("classname", ""), name]
+                cases.append(sha256(canonical(identity).encode()).digest())
+
+    visit(root, "")
+    digest = sha256(b"continuum.junit-suite/1")
+    for case in sorted(cases):
+        digest.update(case)
+    return digest.hexdigest()
+
+
+def _junit(path: Path, summary: str | None = None, *, suite_digest: bool = False) -> dict:
     if not path.is_file():
         raise ValueError("ожидается файл JUnit")
     with path.open("rb") as stream:
@@ -135,7 +160,12 @@ def _junit(path: Path, summary: str | None = None) -> dict:
         status = "skipped"
     else:
         status = "passed"
-    return {"status": status, "counts": dict(counts), "artifact_sha256": sha256(raw).hexdigest()}
+    receipt = {"status": status, "counts": dict(counts), "artifact_sha256": sha256(raw).hexdigest()}
+    if suite_digest:
+        if not counts["tests"] or counts["subtests_passed"]:
+            raise ValueError("--suite-digest требует непустой набор без неименованных подтестов")
+        receipt.update(suite_sha256=_suite_digest(root), artifact_kind="junit")
+    return receipt
 
 
 def _write(path: Path, row: dict, replace: bool) -> None:
@@ -174,8 +204,10 @@ def execute(args) -> dict:
     row = {"schema": _SCHEMA, "kind": args.kind, "job": job, "environment": environment, "commit": args.commit}
     if args.pytest_summary is not None and not args.junit:
         raise ValueError("--pytest-summary требует --junit")
+    if args.suite_digest and not args.junit:
+        raise ValueError("--suite-digest требует --junit")
     if args.junit:
-        row.update(_junit(args.junit, args.pytest_summary))
+        row.update(_junit(args.junit, args.pytest_summary, suite_digest=args.suite_digest))
     else:
         row["status"] = args.status
     if args.artifact:
@@ -183,6 +215,8 @@ def execute(args) -> dict:
             raise ValueError("ожидается файл артефакта")
         with args.artifact.open("rb") as stream:
             row["artifact_sha256"] = file_digest(stream, "sha256").hexdigest()
+        if args.suite_digest:
+            row["artifact_kind"] = "file"
     if args.output:
         if any(source and source.resolve() == args.output.resolve() for source in (args.artifact, args.junit)):
             raise ValueError("квитанция и исходный отчёт должны быть разными файлами")

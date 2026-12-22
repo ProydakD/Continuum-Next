@@ -99,6 +99,40 @@ class ReceiptTests(unittest.TestCase):
             self.invoke(*cmd, exit_code=2)
             self.assertEqual(self.out.read_bytes(), previous)
 
+    def test_suite_digest_keeps_multiplicity_but_not_runtime_noise_or_names(self):
+        first = '<testcase classname="Checkout" name="check-field" time="1.0"/>'
+        second = '<testcase name="Документ"><system-out>diagnostic</system-out></testcase>'
+        cmd = [*self.args, "--junit", self.report, "--suite-digest"]
+
+        def receipt(body, *extra, suite="CI"):
+            self.report.write_text(f'<testsuite name="{suite}">{body}</testsuite>', encoding="utf-8")
+            return self.invoke(*cmd, *extra)
+
+        before = receipt(first + second)
+        again = receipt(second.replace("diagnostic", "other") + first.replace("1.0", "7.5"))
+        self.assertNotEqual(before["artifact_sha256"], again["artifact_sha256"])
+        self.assertEqual(before["suite_sha256"], again["suite_sha256"])
+        self.assertEqual(before["artifact_kind"], "junit")
+        for name in ("Checkout", "check-field", "Документ", "diagnostic"):
+            self.assertNotIn(name, str(before))
+        for changed in (first, first + first, first + second + first, first + second.replace("Документ", "Акт"),
+                        first.replace("Checkout", "Other") + second):
+            self.assertNotEqual(receipt(changed)["suite_sha256"], before["suite_sha256"])
+        self.assertNotEqual(receipt(first + second, suite="Next")["suite_sha256"], before["suite_sha256"])
+        self.out.write_bytes(b"build")
+        built = receipt(first + second, "--artifact", self.out)
+        self.assertEqual(built["suite_sha256"], before["suite_sha256"])
+        self.assertEqual(built["artifact_kind"], "file")
+        self.assertEqual(built["artifact_sha256"], sha256(b"build").hexdigest())
+        self.assertNotIn("suite_sha256", self.invoke(*self.args, "--junit", self.report))
+        self.invoke(*self.args, "--status", "passed", "--suite-digest", exit_code=2)
+        for body in ("<testsuite/>", "<testsuite><testcase/></testsuite>"):
+            self.report.write_text(body, encoding="utf-8")
+            self.invoke(*cmd, exit_code=2)
+        self.report.write_text('<testsuite tests="2" failures="0" errors="0" skipped="0">'
+                               '<testcase name="parent"/></testsuite>', encoding="utf-8")
+        self.invoke(*cmd, "--pytest-summary", "1 passed, 1 subtest passed", exit_code=2)
+
     def test_bad_reports_and_foreign_paths_do_not_replace_results(self):
         self.out.write_bytes(b'{"other":true}')
         for xml in ('<testsuite tests="4"><testcase/></testsuite>', "<testsuite>",
