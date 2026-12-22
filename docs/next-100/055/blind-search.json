@@ -1,0 +1,526 @@
+{
+  "documents": [
+    {
+      "id": "d01",
+      "title": "Не терять дробные секунды в parseCueTime",
+      "objective": "При импорте WebVTT браузерный редактор округляет начало реплики до целой секунды.",
+      "next_step": "Сверить позицию первого слова на дорожке с короткими репликами."
+    },
+    {
+      "id": "d02",
+      "title": "Retain cue settings during subtitle export",
+      "objective": "The Python exporter drops the vertical writing direction when format_cue_line serializes a caption.",
+      "next_step": "Round-trip a vertical Japanese caption through the editor."
+    },
+    {
+      "id": "d03",
+      "title": "Cue time column in the rehearsal sheet",
+      "objective": "Show the stage manager the planned entrance of each performer as a local clock reading in the printed schedule.",
+      "next_step": "Print a sheet for a rehearsal that starts before midnight."
+    },
+    {
+      "id": "d04",
+      "title": "Восстановить переносы строк в предпросмотре субтитров",
+      "objective": "После смены масштаба в src/preview/CueCard.tsx вторая строка наезжает на первую.",
+      "next_step": "Снять размеры карточки при масштабе 125 процентов."
+    },
+    {
+      "id": "d05",
+      "title": "Пустые места при загрузке схемы зала",
+      "objective": "В load_seat_map проходы ошибочно получают номера кресел после чтения CSV.",
+      "next_step": "Повторить импорт на схеме с двумя проходами в одном ряду."
+    },
+    {
+      "id": "d06",
+      "title": "Reduce the first paint cost of SeatMap.render",
+      "objective": "The venue picker repaints all balcony rows before the user opens the upper floor.",
+      "next_step": "Profile the floor switch on a low-end tablet."
+    },
+    {
+      "id": "d07",
+      "title": "Seat map legend for the ticket counter",
+      "objective": "Print a grayscale legend that distinguishes accessible seating from companion seats without relying on color.",
+      "next_step": "Check the symbols on a thermal printer."
+    },
+    {
+      "id": "d08",
+      "title": "Ограничить срок брони при повторном выборе места",
+      "objective": "В сервисе кассы повторное нажатие на выбранное кресло продлевает бронь даже при наличии очереди.",
+      "next_step": "Согласовать с кассирами поведение счётчика ожидания."
+    },
+    {
+      "id": "d09",
+      "title": "Fix unit handling in convertWindSpeed",
+      "objective": "A weather widget treats gusts in knots as metres per second when switching between stations.",
+      "next_step": "Compare the gust readout before and after the station switch."
+    },
+    {
+      "id": "d10",
+      "title": "Пропуски в архиве порывов ветра",
+      "objective": "Задание meteo.archive.fill_gaps должно отличать отключение датчика от штиля при свёртке минутных показаний.",
+      "next_step": "Проверить суточный график на интервале технического обслуживания."
+    },
+    {
+      "id": "d11",
+      "title": "Wind speed labels on the harbor sign",
+      "objective": "Replace the scrolling text with a fixed two-line layout so boat crews can read the warning from the dock.",
+      "next_step": "Measure the longest warning in the narrow display font."
+    },
+    {
+      "id": "d12",
+      "title": "Уточнить направление ветра в отчёте станции",
+      "objective": "Шаблон reports/station/wind.html показывает север вместо прочерка для неопределённого азимута.",
+      "next_step": "Согласовать условное обозначение с дежурным метеорологом."
+    },
+    {
+      "id": "d13",
+      "title": "Режим экономии бумаги в buildPrintQueue",
+      "objective": "Клиент типографии отправляет пустой оборот отдельным заданием при нечётном числе страниц.",
+      "next_step": "Проверить двустороннюю печать документа из трёх страниц."
+    },
+    {
+      "id": "d14",
+      "title": "Print queue status on the operator dashboard",
+      "objective": "Show a distinct paused state while a technician replaces the paper roll on a label printer.",
+      "next_step": "Check the indicator when the printer returns to service."
+    },
+    {
+      "id": "d15",
+      "title": "Перенос очереди между принтерами",
+      "objective": "Модуль spool/jobs/move.py теряет выбранный лоток при переносе незавершённых заказов на резервную машину.",
+      "next_step": "Сравнить настройки обоих устройств на тестовом заказе."
+    },
+    {
+      "id": "d16",
+      "title": "Avoid duplicate dispatch in flush_print_queue",
+      "objective": "The background worker resends the last batch of posters when an acknowledgement arrives after shutdown begins.",
+      "next_step": "Simulate a delayed acknowledgement on a small batch."
+    },
+    {
+      "id": "d17",
+      "title": "Отсечение тишины в начале подкаста",
+      "objective": "В анализаторе звука trimSilence удаляет тихий вдох ведущего перед первой фразой.",
+      "next_step": "Сравнить начало записи в наушниках до и после обработки."
+    },
+    {
+      "id": "d18",
+      "title": "Silence detection in the live studio monitor",
+      "objective": "Trigger the dead-air lamp only after both stereo channels stay below the threshold for five seconds.",
+      "next_step": "Play a test tone on the right channel alone."
+    },
+    {
+      "id": "d19",
+      "title": "Сведение голосовых дорожек в mix_tracks",
+      "objective": "На стыке двух интервью появляется щелчок из-за резкой смены коэффициента усиления.",
+      "next_step": "Измерить амплитуду на границе фрагментов после плавного перехода."
+    },
+    {
+      "id": "d20",
+      "title": "Separate mix tracks in the archive download",
+      "objective": "The download page should offer a lossless instrumental stem alongside the full concert recording.",
+      "next_step": "Check the names of the files inside the exported bundle."
+    },
+    {
+      "id": "d21",
+      "title": "Cache a tile only after the image has decoded",
+      "objective": "In src/atlas/cache.ts the map viewer stores a blank square when decoding an aerial photo is interrupted.",
+      "next_step": "Cancel a slow image load and pan back to the same block."
+    },
+    {
+      "id": "d22",
+      "title": "Пересчёт границ района при смене проекции",
+      "objective": "Метод Atlas.View.fitBounds смещает центр карты при переходе из локальной системы координат в географическую.",
+      "next_step": "Сравнить контрольные точки по обе стороны от меридиана."
+    },
+    {
+      "id": "d23",
+      "title": "Tile cache eviction for offline maps",
+      "objective": "The storage budget counts obsolete hiking layers twice in offline/atlas/cache.ts after a trail update.",
+      "next_step": "Measure disk usage across two versions of the same trail."
+    },
+    {
+      "id": "d24",
+      "title": "Легенда высот для печатного атласа",
+      "objective": "У подножия гор близкие оттенки рельефа сливаются на матовой бумаге.",
+      "next_step": "Отдать на пробную печать разворот с низкогорьем."
+    },
+    {
+      "id": "d25",
+      "title": "Поддержать високосный день в next_renewal_date",
+      "objective": "Годовой читательский билет с датой выдачи 29 февраля нельзя продлить в обычном году.",
+      "next_step": "Закрепить правила выбора последнего дня февраля с библиотекарем."
+    },
+    {
+      "id": "d26",
+      "title": "Next renewal date in the membership email",
+      "objective": "The welcome message for the cycling club shows the payment date instead of the next billing date.",
+      "next_step": "Render the email for a quarterly plan."
+    },
+    {
+      "id": "d27",
+      "title": "Возврат книг после закрытия филиала",
+      "objective": "Обработчик recordReturn должен учитывать время помещения книги в уличный ящик, а не утреннее сканирование.",
+      "next_step": "Проверить начисление пени за возврат в пятницу вечером."
+    },
+    {
+      "id": "d28",
+      "title": "Branch closures in the loan calendar",
+      "objective": "The holiday import in lending.calendar.skip_closed_days does not account for a closure spanning two weeks.",
+      "next_step": "Compare due dates for loans issued on successive Fridays."
+    },
+    {
+      "id": "d29",
+      "title": "Remove duplicate pallet scans in mergeScans",
+      "objective": "A handheld terminal repeats the final warehouse event when the cradle reconnects during synchronization.",
+      "next_step": "Replay the event sequence across two docking cycles."
+    },
+    {
+      "id": "d30",
+      "title": "Merge scans of torn manuscript pages",
+      "objective": "The conservation workstation needs a manual alignment step for fragments with very little visual overlap.",
+      "next_step": "Try a page with a missing corner and inspect the seam."
+    },
+    {
+      "id": "d31",
+      "title": "Проверка штрихкода при отгрузке палеты",
+      "objective": "В shipping/labels/validate.py код с ведущим нулём становится короче при чтении таблицы поставщика.",
+      "next_step": "Сверить распечатанную этикетку с исходной строкой таблицы."
+    },
+    {
+      "id": "d32",
+      "title": "Ошибки размеров в карточке ячейки склада",
+      "objective": "Форма редактирования меняет местами ширину и глубину после поворота схемы стеллажа.",
+      "next_step": "Проверить сохранённые габариты прямоугольной ячейки."
+    },
+    {
+      "id": "d33",
+      "title": "Delay SeedTray.advance until watering is complete",
+      "objective": "The nursery conveyor advances a tray before the last nozzle closes, leaving a wet stripe on the belt.",
+      "next_step": "Check the sensor timeline at the highest conveyor speed."
+    },
+    {
+      "id": "d34",
+      "title": "Срок полива в рассаднике",
+      "objective": "Расчёт в schedule_watering не переносит утренний цикл на вечер после дождя.",
+      "next_step": "Прогнать расписание для двух дождливых дней подряд."
+    },
+    {
+      "id": "d35",
+      "title": "Seed tray inventory by greenhouse",
+      "objective": "Separate empty trays from trays in use when counting supplies for the spring planting order.",
+      "next_step": "Reconcile totals with a physical count in one greenhouse."
+    },
+    {
+      "id": "d36",
+      "title": "Датчик влажности в теплице",
+      "objective": "На графике микроклимата отсутствует отметка о замене зонда, поэтому скачок показаний выглядит как изменение влажности.",
+      "next_step": "Сопоставить время замены с журналом обслуживания."
+    },
+    {
+      "id": "d37",
+      "title": "Потеря знака в parse_offset",
+      "objective": "Преобразователь часовых поясов читает отрицательное смещение меньше часа как положительное.",
+      "next_step": "Проверить разбор смещения минус тридцать минут."
+    },
+    {
+      "id": "d38",
+      "title": "Keep local time in the departure board",
+      "objective": "A ferry departure jumps to the previous day when formatDeparture uses the device zone instead of the port zone.",
+      "next_step": "Compare the schedule on two devices set to different zones."
+    },
+    {
+      "id": "d39",
+      "title": "Смена причала в мобильном расписании",
+      "objective": "Компонент mobile/board/DepartureRow.tsx оставляет старый номер причала после оперативного переноса рейса.",
+      "next_step": "Сравнить открытую строку рейса с обновлённым табло в порту."
+    },
+    {
+      "id": "d40",
+      "title": "Wheelchair boarding window for the island route",
+      "objective": "Show the earlier arrival requirement for passengers who need the ramp on the morning sailing.",
+      "next_step": "Review the boarding notice with the dock crew."
+    }
+  ],
+  "queries": [
+    {
+      "text": "скачок влажности при замене зонда",
+      "target": "d36",
+      "family": "nursery/topic-ru"
+    },
+    {
+      "text": "протокол дорожного датчика «Гранит-72»",
+      "target": null,
+      "family": "traffic/negative-name"
+    },
+    {
+      "text": "cue time rehearsal sheet",
+      "target": "d03",
+      "family": "theatre/split-words"
+    },
+    {
+      "text": "braille translation of mathematical formulas",
+      "target": null,
+      "family": "math/negative-topic"
+    },
+    {
+      "text": "ferry departure previous day device zone",
+      "target": "d38",
+      "family": "ferry/topic-en"
+    },
+    {
+      "text": "compress_nebula_mesh",
+      "target": null,
+      "family": "graphics/negative-python"
+    },
+    {
+      "text": "wind speed scrolling text dock",
+      "target": "d11",
+      "family": "weather/split-words"
+    },
+    {
+      "text": "SeedTray.advance",
+      "target": "d33",
+      "family": "nursery/method-title"
+    },
+    {
+      "text": "отключение датчика или штиль",
+      "target": "d10",
+      "family": "weather/topic-ru"
+    },
+    {
+      "text": "blank square after interrupted decode",
+      "target": "d21",
+      "family": "map/topic-en"
+    },
+    {
+      "text": "next renewal date cycling club",
+      "target": "d26",
+      "family": "billing/split-words"
+    },
+    {
+      "text": "ширина и глубина после поворота стеллажа",
+      "target": "d32",
+      "family": "warehouse/topic-ru"
+    },
+    {
+      "text": "mobile/board/DepartureRow.tsx",
+      "target": "d39",
+      "family": "ferry/path-tsx"
+    },
+    {
+      "text": "OrbitalClock.syncEphemeris",
+      "target": null,
+      "family": "astronomy/negative-method"
+    },
+    {
+      "text": "offline/atlas/cache.ts",
+      "target": "d23",
+      "family": "map/path-ts"
+    },
+    {
+      "text": "оттенки рельефа на матовой бумаге",
+      "target": "d24",
+      "family": "map/topic-ru"
+    },
+    {
+      "text": "очередь и продление брони кресла",
+      "target": "d08",
+      "family": "seating/topic-ru"
+    },
+    {
+      "text": "trimSilence вдох",
+      "target": "d17",
+      "family": "audio/js-body"
+    },
+    {
+      "text": "lending.calendar.skip_closed_days",
+      "target": "d28",
+      "family": "library/module-body"
+    },
+    {
+      "text": "parse_offset",
+      "target": "d37",
+      "family": "timezone/python-title"
+    },
+    {
+      "text": "merge scans manuscript fragments",
+      "target": "d30",
+      "family": "archive/split-words"
+    },
+    {
+      "text": "convertWindSpeed for gusts",
+      "target": "d09",
+      "family": "weather/js-title"
+    },
+    {
+      "text": "seed tray inventory empty trays",
+      "target": "d35",
+      "family": "nursery/split-words"
+    },
+    {
+      "text": "shipping/labels/validate.py",
+      "target": "d31",
+      "family": "warehouse/path-py"
+    },
+    {
+      "text": "ошибка load_seat_map",
+      "target": "d05",
+      "family": "seating/python-body"
+    },
+    {
+      "text": "parseCueTime",
+      "target": "d01",
+      "family": "subtitles/js-title"
+    },
+    {
+      "text": "print queue paused state",
+      "target": "d14",
+      "family": "printing/split-words"
+    },
+    {
+      "text": "mergeScans",
+      "target": "d29",
+      "family": "warehouse/js-title"
+    },
+    {
+      "text": "reports/station/wind.html",
+      "target": "d12",
+      "family": "weather/path-html"
+    },
+    {
+      "text": "recordReturn",
+      "target": "d27",
+      "family": "library/js-body"
+    },
+    {
+      "text": "spool/jobs/move.py",
+      "target": "d15",
+      "family": "printing/path-py"
+    },
+    {
+      "text": "оптимизация раскроя листовой стали",
+      "target": null,
+      "family": "metallurgy/negative-topic"
+    },
+    {
+      "text": "mix tracks instrumental download",
+      "target": "d20",
+      "family": "audio/split-words"
+    },
+    {
+      "text": "flush_print_queue",
+      "target": "d16",
+      "family": "printing/python-title"
+    },
+    {
+      "text": "buildPrintQueue",
+      "target": "d13",
+      "family": "printing/js-title"
+    },
+    {
+      "text": "SeatMap.render",
+      "target": "d06",
+      "family": "seating/method-title"
+    },
+    {
+      "text": "продление читательского билета 29 февраля",
+      "target": "d25",
+      "family": "library/topic-ru"
+    },
+    {
+      "text": "Cobalt Finch synthesizer",
+      "target": null,
+      "family": "music/negative-name"
+    },
+    {
+      "text": "hydratePrismPalette",
+      "target": null,
+      "family": "graphics/negative-js"
+    },
+    {
+      "text": "ведущий ноль штрихкода палеты",
+      "target": "d31",
+      "family": "warehouse/topic-ru"
+    },
+    {
+      "text": "настройка лотка на резервной машине",
+      "target": "d15",
+      "family": "printing/topic-ru"
+    },
+    {
+      "text": "next_renewal_date",
+      "target": "d25",
+      "family": "library/python-title"
+    },
+    {
+      "text": "schedule_watering",
+      "target": "d34",
+      "family": "nursery/python-body"
+    },
+    {
+      "text": "src/preview/CueCard.tsx",
+      "target": "d04",
+      "family": "subtitles/path-tsx"
+    },
+    {
+      "text": "Atlas.View.fitBounds",
+      "target": "d22",
+      "family": "map/method-body"
+    },
+    {
+      "text": "WebVTT округление начала реплики",
+      "target": "d01",
+      "family": "subtitles/topic-ru"
+    },
+    {
+      "text": "where is format_cue_line used?",
+      "target": "d02",
+      "family": "subtitles/python-body"
+    },
+    {
+      "text": "mix_tracks",
+      "target": "d19",
+      "family": "audio/python-title"
+    },
+    {
+      "text": "meteo.archive.fill_gaps",
+      "target": "d10",
+      "family": "weather/module-body"
+    },
+    {
+      "text": "formatDeparture",
+      "target": "d38",
+      "family": "ferry/js-body"
+    },
+    {
+      "text": "dead air lamp stereo channels",
+      "target": "d18",
+      "family": "audio/topic-en"
+    },
+    {
+      "text": "wheelchair ramp morning sailing",
+      "target": "d40",
+      "family": "ferry/topic-en"
+    },
+    {
+      "text": "src/atlas/cache.ts",
+      "target": "d21",
+      "family": "map/path-ts"
+    },
+    {
+      "text": "live studio monitor five seconds",
+      "target": "d18",
+      "family": "audio/topic-en"
+    },
+    {
+      "text": "telemetry/quasar/decoder.rs",
+      "target": null,
+      "family": "telemetry/negative-path"
+    },
+    {
+      "text": "seat map grayscale legend",
+      "target": "d07",
+      "family": "seating/split-words"
+    }
+  ]
+}

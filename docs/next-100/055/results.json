@@ -1,0 +1,818 @@
+{
+  "baseline": {
+    "documents": 40,
+    "false_positives": 1,
+    "hits_at_1": 48,
+    "hits_at_5": 48,
+    "median_index_ms": 8.539,
+    "mrr_at_5": 1.0,
+    "p95_index_ms": 11.682,
+    "positives": 48,
+    "queries": 56,
+    "revision": "365d2af59e15aec4da83a89fc8bb033c8ad70968",
+    "rows": [
+      {
+        "family": "nursery/topic-ru",
+        "first": "d36",
+        "index": 0,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "traffic/negative-name",
+        "first": "d10",
+        "index": 1,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "theatre/split-words",
+        "first": "d03",
+        "index": 2,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "math/negative-topic",
+        "first": null,
+        "index": 3,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "ferry/topic-en",
+        "first": "d38",
+        "index": 4,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "graphics/negative-python",
+        "first": null,
+        "index": 5,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "weather/split-words",
+        "first": "d11",
+        "index": 6,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "nursery/method-title",
+        "first": "d33",
+        "index": 7,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "weather/topic-ru",
+        "first": "d10",
+        "index": 8,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "map/topic-en",
+        "first": "d21",
+        "index": 9,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "billing/split-words",
+        "first": "d26",
+        "index": 10,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "warehouse/topic-ru",
+        "first": "d32",
+        "index": 11,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "ferry/path-tsx",
+        "first": "d39",
+        "index": 12,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "astronomy/negative-method",
+        "first": null,
+        "index": 13,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "map/path-ts",
+        "first": "d23",
+        "index": 14,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "map/topic-ru",
+        "first": "d24",
+        "index": 15,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "seating/topic-ru",
+        "first": "d08",
+        "index": 16,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "audio/js-body",
+        "first": "d17",
+        "index": 17,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "library/module-body",
+        "first": "d28",
+        "index": 18,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "timezone/python-title",
+        "first": "d37",
+        "index": 19,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "archive/split-words",
+        "first": "d30",
+        "index": 20,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "weather/js-title",
+        "first": "d09",
+        "index": 21,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "nursery/split-words",
+        "first": "d35",
+        "index": 22,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "warehouse/path-py",
+        "first": "d31",
+        "index": 23,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "seating/python-body",
+        "first": "d05",
+        "index": 24,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "subtitles/js-title",
+        "first": "d01",
+        "index": 25,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "printing/split-words",
+        "first": "d14",
+        "index": 26,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "warehouse/js-title",
+        "first": "d29",
+        "index": 27,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "weather/path-html",
+        "first": "d12",
+        "index": 28,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "library/js-body",
+        "first": "d27",
+        "index": 29,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "printing/path-py",
+        "first": "d15",
+        "index": 30,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "metallurgy/negative-topic",
+        "first": null,
+        "index": 31,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "audio/split-words",
+        "first": "d20",
+        "index": 32,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "printing/python-title",
+        "first": "d16",
+        "index": 33,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "printing/js-title",
+        "first": "d13",
+        "index": 34,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "seating/method-title",
+        "first": "d06",
+        "index": 35,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "library/topic-ru",
+        "first": "d25",
+        "index": 36,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "music/negative-name",
+        "first": null,
+        "index": 37,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "graphics/negative-js",
+        "first": null,
+        "index": 38,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "warehouse/topic-ru",
+        "first": "d31",
+        "index": 39,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "printing/topic-ru",
+        "first": "d15",
+        "index": 40,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "library/python-title",
+        "first": "d25",
+        "index": 41,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "nursery/python-body",
+        "first": "d34",
+        "index": 42,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "subtitles/path-tsx",
+        "first": "d04",
+        "index": 43,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "map/method-body",
+        "first": "d22",
+        "index": 44,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "subtitles/topic-ru",
+        "first": "d01",
+        "index": 45,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "subtitles/python-body",
+        "first": "d02",
+        "index": 46,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "audio/python-title",
+        "first": "d19",
+        "index": 47,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "weather/module-body",
+        "first": "d10",
+        "index": 48,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "ferry/js-body",
+        "first": "d38",
+        "index": 49,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "audio/topic-en",
+        "first": "d18",
+        "index": 50,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "ferry/topic-en",
+        "first": "d40",
+        "index": 51,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "map/path-ts",
+        "first": "d21",
+        "index": 52,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "audio/topic-en",
+        "first": "d18",
+        "index": 53,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "telemetry/negative-path",
+        "first": null,
+        "index": 54,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "seating/split-words",
+        "first": "d07",
+        "index": 55,
+        "positive": true,
+        "rank": 1
+      }
+    ],
+    "sha256": "7dddf823effffc76668372a5e6e6f6f0eb9a3757ae1c784c3b04bc0fa6fd476d",
+    "stale_control": "recheck"
+  },
+  "candidate": {
+    "documents": 40,
+    "false_positives": 1,
+    "hits_at_1": 48,
+    "hits_at_5": 48,
+    "median_index_ms": 8.72,
+    "mrr_at_5": 1.0,
+    "p95_index_ms": 12.076,
+    "positives": 48,
+    "queries": 56,
+    "revision": "43142b7a4c4b3948bec9b1676f88827d4cd5d9dd",
+    "rows": [
+      {
+        "family": "nursery/topic-ru",
+        "first": "d36",
+        "index": 0,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "traffic/negative-name",
+        "first": "d10",
+        "index": 1,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "theatre/split-words",
+        "first": "d03",
+        "index": 2,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "math/negative-topic",
+        "first": null,
+        "index": 3,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "ferry/topic-en",
+        "first": "d38",
+        "index": 4,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "graphics/negative-python",
+        "first": null,
+        "index": 5,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "weather/split-words",
+        "first": "d11",
+        "index": 6,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "nursery/method-title",
+        "first": "d33",
+        "index": 7,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "weather/topic-ru",
+        "first": "d10",
+        "index": 8,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "map/topic-en",
+        "first": "d21",
+        "index": 9,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "billing/split-words",
+        "first": "d26",
+        "index": 10,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "warehouse/topic-ru",
+        "first": "d32",
+        "index": 11,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "ferry/path-tsx",
+        "first": "d39",
+        "index": 12,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "astronomy/negative-method",
+        "first": null,
+        "index": 13,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "map/path-ts",
+        "first": "d23",
+        "index": 14,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "map/topic-ru",
+        "first": "d24",
+        "index": 15,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "seating/topic-ru",
+        "first": "d08",
+        "index": 16,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "audio/js-body",
+        "first": "d17",
+        "index": 17,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "library/module-body",
+        "first": "d28",
+        "index": 18,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "timezone/python-title",
+        "first": "d37",
+        "index": 19,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "archive/split-words",
+        "first": "d30",
+        "index": 20,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "weather/js-title",
+        "first": "d09",
+        "index": 21,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "nursery/split-words",
+        "first": "d35",
+        "index": 22,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "warehouse/path-py",
+        "first": "d31",
+        "index": 23,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "seating/python-body",
+        "first": "d05",
+        "index": 24,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "subtitles/js-title",
+        "first": "d01",
+        "index": 25,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "printing/split-words",
+        "first": "d14",
+        "index": 26,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "warehouse/js-title",
+        "first": "d29",
+        "index": 27,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "weather/path-html",
+        "first": "d12",
+        "index": 28,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "library/js-body",
+        "first": "d27",
+        "index": 29,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "printing/path-py",
+        "first": "d15",
+        "index": 30,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "metallurgy/negative-topic",
+        "first": null,
+        "index": 31,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "audio/split-words",
+        "first": "d20",
+        "index": 32,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "printing/python-title",
+        "first": "d16",
+        "index": 33,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "printing/js-title",
+        "first": "d13",
+        "index": 34,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "seating/method-title",
+        "first": "d06",
+        "index": 35,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "library/topic-ru",
+        "first": "d25",
+        "index": 36,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "music/negative-name",
+        "first": null,
+        "index": 37,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "graphics/negative-js",
+        "first": null,
+        "index": 38,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "warehouse/topic-ru",
+        "first": "d31",
+        "index": 39,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "printing/topic-ru",
+        "first": "d15",
+        "index": 40,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "library/python-title",
+        "first": "d25",
+        "index": 41,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "nursery/python-body",
+        "first": "d34",
+        "index": 42,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "subtitles/path-tsx",
+        "first": "d04",
+        "index": 43,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "map/method-body",
+        "first": "d22",
+        "index": 44,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "subtitles/topic-ru",
+        "first": "d01",
+        "index": 45,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "subtitles/python-body",
+        "first": "d02",
+        "index": 46,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "audio/python-title",
+        "first": "d19",
+        "index": 47,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "weather/module-body",
+        "first": "d10",
+        "index": 48,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "ferry/js-body",
+        "first": "d38",
+        "index": 49,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "audio/topic-en",
+        "first": "d18",
+        "index": 50,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "ferry/topic-en",
+        "first": "d40",
+        "index": 51,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "map/path-ts",
+        "first": "d21",
+        "index": 52,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "audio/topic-en",
+        "first": "d18",
+        "index": 53,
+        "positive": true,
+        "rank": 1
+      },
+      {
+        "family": "telemetry/negative-path",
+        "first": null,
+        "index": 54,
+        "positive": false,
+        "rank": null
+      },
+      {
+        "family": "seating/split-words",
+        "first": "d07",
+        "index": 55,
+        "positive": true,
+        "rank": 1
+      }
+    ],
+    "sha256": "7dddf823effffc76668372a5e6e6f6f0eb9a3757ae1c784c3b04bc0fa6fd476d",
+    "stale_control": "recheck"
+  }
+}
