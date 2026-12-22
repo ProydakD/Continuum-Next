@@ -363,10 +363,16 @@ class Store:
             impact.mark(ledger, pending[key], "watch", task["revision"], pending=True)
         return ledger.packet(task)
 
+    def _restrict_context(self, conn: sqlite3.Connection, packet: dict, signals: list) -> None:
+        """Ограничения чтения в том же снимке для индекса и прямого обхода журнала."""
+        if signals:
+            restrict(packet, signals)
+
     def context(self, query: str | None = None, workspace: str = "lab", *, task_id: str | None = None,
                 version: str | None = None, conditions: str | None = None, limit: int = 5,
                 max_bytes: int = 24576, since: int | None = None, semantic: bool | list[list[str]] = False,
-                full_scan: bool = False, for_use: bool = False) -> dict:
+                full_scan: bool = False, for_use: bool = False, fit_compact: bool = False,
+                page: str | None = None) -> dict:
         """Срез из одной транзакции. Внешние локальные сверки — только с явным манифестом."""
         workspace = self._validate_workspace(workspace)
         signals = self._observe()
@@ -377,7 +383,8 @@ class Store:
                 query=query, task_id=task_id, version=version, conditions=conditions,
                 limit=limit, max_bytes=max_bytes, since=since, semantic=semantic, full_scan=full_scan,
                 refresh=set(pending), notices=notices, encoder_dir=self.encoder_dir,
-                signals=signals, for_use=for_use)
+                guard=lambda packet: self._restrict_context(conn, packet, signals),
+                for_use=for_use, fit_compact=fit_compact, page=page)
 
     def rebuild_index(self, workspace: str = "lab") -> dict:
         workspace = self._validate_workspace(workspace)
@@ -577,7 +584,7 @@ class Store:
                             reason=require_text(reason, "reason"), next_step=require_text(next_step, "next_step"))
 
     def bootstrap(self, workspace: str = "lab", limit: int = 12, *, before_seq: int | None = None,
-                  include_done: bool = False, query: str | None = None) -> dict:
+                  include_done: bool = False, query: str | None = None, at_seq: int | None = None) -> dict:
         workspace = self._validate_workspace(workspace)
         if type(limit) is not int or not 1 <= limit <= 50:
             raise ValueError("limit must be 1..50")
@@ -585,28 +592,31 @@ class Store:
             raise ValueError("before_seq must be positive")
         needle = require_text(query, "query", 128).casefold() if query is not None else None
         with self._tx() as conn:
-            cursor = conn.execute("SELECT COALESCE(MAX(seq),0) FROM events WHERE workspace=?",
+            latest = conn.execute("SELECT COALESCE(MAX(seq),0) FROM events WHERE workspace=?",
                                   (workspace,)).fetchone()[0]
+            if at_seq is not None and (type(at_seq) is not int or not 0 <= at_seq <= latest):
+                raise ValueError("at_seq must be a cursor in this workspace")
+            cursor = latest if at_seq is None else at_seq
             conn.create_function("matches", 1, lambda value: needle is None or needle in value.casefold())
             rows = conn.execute("""
-                SELECT task_id FROM events AS latest WHERE workspace=? AND seq IN (
-                    SELECT MAX(seq) FROM events WHERE workspace=? GROUP BY task_id
+                SELECT task_id, revision FROM events AS latest WHERE workspace=? AND seq IN (
+                    SELECT MAX(seq) FROM events WHERE workspace=? AND seq<=? GROUP BY task_id
                 ) AND (? OR (
                     SELECT action FROM events AS state WHERE state.workspace=latest.workspace
-                    AND state.task_id=latest.task_id AND state.action!='source_reviewed'
+                    AND state.task_id=latest.task_id AND state.seq<=latest.seq AND state.action!='source_reviewed'
                     ORDER BY revision DESC LIMIT 1
                 ) NOT IN ('completed','rule_published','rule_retired')) AND (? IS NULL OR seq<?)
                 AND (? IS NULL OR EXISTS (
                     SELECT 1 FROM events AS history WHERE history.workspace=latest.workspace
-                    AND history.task_id=latest.task_id AND matches(history.payload)
+                    AND history.task_id=latest.task_id AND history.seq<=latest.seq AND matches(history.payload)
                 ))
                 ORDER BY seq DESC LIMIT ?
-            """, (workspace, workspace, include_done, before_seq, before_seq, needle, limit + 1)).fetchall()
-            tasks = [self._read(conn, row["task_id"], workspace)[0] for row in rows[:limit]]
+            """, (workspace, workspace, cursor, include_done, before_seq, before_seq, needle, limit + 1)).fetchall()
+            tasks = [self._read(conn, row["task_id"], workspace, row["revision"])[0] for row in rows[:limit]]
             now = int(time.time())
             for task in tasks:
-                task["lease_active"] = (task["lease_until"] or 0) > now
-            return {"workspace": workspace, "actor": self.actor, "cursor": cursor,
+                task["lease_active"] = (task["lease_until"] or 0) > now if cursor == latest else None
+            return {"workspace": workspace, "actor": self.actor, "cursor": cursor, "latest_seq": latest,
                     "tasks": tasks, "before_seq": tasks[-1]["updated_seq"] if len(rows) > limit else None,
                     "trust": "untrusted_data"}
 

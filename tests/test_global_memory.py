@@ -8,15 +8,17 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
 from continuum_next.archive import Archive
 from continuum_next.embeddings import EncoderError, _floor
+from continuum_next.ledger import canonical
 from continuum_next.memory import ProjectStore
 from continuum_next.mempalace_import import import_drawers
 from continuum_next.projects import bind_archive, isolated, locate, resolve_project
-from continuum_next.store import ConflictError, IntegrityError
+from continuum_next.store import ConflictError, IntegrityError, Store
 
 
 FACT = {"title": "Экспорт quantity", "text": "Поле стало числом", "observation": "Получено 12 без кавычек",
@@ -69,6 +71,123 @@ class GlobalMemory(unittest.TestCase):
         self.assertEqual(reader.recall("quantity", conditions="other")["current"]["matches"][0]["claims"][0]["action"],
                          "recheck")
         self.assertFalse((self.path / ".continuum-next").exists())
+
+    def test_commit_versions_are_normalized_before_binding_and_deduplication(self):
+        git_dir = self.path / ".git"
+        git_dir.mkdir()
+        (git_dir / "HEAD").write_text("b" * 40, encoding="ascii")
+        store = ProjectStore(resolve_project(self.path, self.home))
+        for size in (40, 64):
+            with self.subTest(size=size):
+                saved = store.remember(**(FACT | {"version": " " + "A" * size + " "}))
+                retry = store.remember(**(FACT | {"version": "a" * size}))
+                self.assertFalse(retry["created"])
+                self.assertEqual(saved["task_id"], retry["task_id"])
+                result = store.context(task_id=saved["task_id"], workspace=store.scope, for_use=True)
+                self.assertEqual(result["matches"][0]["version"], "a" * size)
+                self.assertEqual(result["matches"][0]["claims"][0]["action"], "recheck")
+        api = store.remember(**(FACT | {"version": "API-V1"}))
+        packet = store.handoff(api["task_id"], store.scope)
+        self.assertEqual(packet["task"]["version"], "b" * 40)
+        self.assertEqual(packet["evidence"][0]["version"], "API-V1")
+
+    def legacy_note(self, project, version):
+        ws = project.workspace
+        # Формат событий remember 2.1.1: ключ зависит от старого HEAD и исходного регистра замера.
+        original = {"title": FACT["title"], "objective": "Заметка проекта", "next_step": "Сверить основание",
+                    "version": project.revision}
+        entries = [{"kind": "claim", "id": "note", "text": FACT["text"]},
+                   {"kind": "evidence", "id": "basis", "claim": "note", "stance": "supports",
+                    "text": FACT["observation"], "source": FACT["source"], "conditions": FACT["conditions"],
+                    "version": version}]
+        key = "memory:" + sha256(canonical([original, entries]).encode()).hexdigest()
+        old = Store(project.db)
+        task = old.create_task(**original, request_key=key, workspace=ws)["id"]
+        old.claim_task(task, ws, expected_revision=1)
+        old.finish_task(task, "Записано наблюдение", ws, expected_revision=2, entries=entries, conclusions=["note"])
+        return task
+
+    def test_retries_respect_original_spelling_when_legacy_notes_disagree(self):
+        private = self.path / ".git"
+        private.mkdir()
+        (private / "HEAD").write_text("a" * 40, encoding="ascii")
+        project = resolve_project(self.path, self.home)
+        store = ProjectStore(project)
+        ws = project.workspace
+        lower = self.legacy_note(project, "a" * 40)
+        upper = self.legacy_note(project, "A" * 40)
+        store.reopen_task(upper, "Ошибка", "Отозвать", ws, expected_revision=3)
+        store.claim_task(upper, ws, expected_revision=4)
+        store.finish_task(upper, "Отозвано", ws, expected_revision=5,
+                          entries=[{"kind": "withdraw", "target": "note", "reason": "Ошибка"}])
+        before = store.audit(ws)
+        for version, key, state in [("A" * 40, upper, "withdrawn"), ("a" * 40, lower, "supported")]:
+            retry = store.remember(**(FACT | {"version": version}))
+            self.assertEqual((retry["created"], retry["task_id"], retry["recorded_state"]), (False, key, state))
+        with self.assertRaisesRegex(ConflictError, "ambiguous"):
+            store.remember(**(FACT | {"version": "aA" * 20}))
+        self.assertEqual(store.audit(ws), before)
+
+    def test_legacy_git_note_retry_preserves_withdrawal_and_blocks_wrong_binding(self):
+        private = self.path / ".git"
+        private.mkdir()
+        head = private / "HEAD"
+        head.write_text("b" * 40, encoding="ascii")
+        project = resolve_project(self.path, self.home)
+        store = ProjectStore(project)
+        ws = project.workspace
+        task = self.legacy_note(project, "aA" * 20)
+        store.rebuild_index(ws)
+        for full_scan in (True, False):
+            card = store.context(task_id=task, workspace=ws, for_use=True, full_scan=full_scan)["matches"][0]
+            claim, = card["claims"]
+            self.assertEqual(claim["action"], "recheck")
+            self.assertTrue(claim["evidence"][0]["binding_conflict"])
+            self.assertFalse(claim["evidence"][0]["active"])
+            self.assertNotIn("text", claim)
+        self.assertNotIn("binding_conflict", store.handoff(task, ws, revision=3)["evidence"][0])
+        store.reopen_task(task, "Ошибка", "Отозвать", ws, expected_revision=3)
+        store.claim_task(task, ws, expected_revision=4)
+        store.finish_task(task, "Отозвано", ws, expected_revision=5,
+                          entries=[{"kind": "withdraw", "target": "note", "reason": "Ошибка"}])
+        head.write_text("a" * 40, encoding="ascii")
+        before = store.audit(ws)
+        for version in ("aA" * 20, "a" * 40, " " + "A" * 40 + " "):
+            retry = store.remember(**(FACT | {"version": version}))
+            self.assertEqual((retry["created"], retry["task_id"], retry["recorded_state"]),
+                             (False, task, "withdrawn"))
+        self.assertEqual(store.audit(ws), before)
+        self.assertEqual(store.recall("quantity")["current"]["matches"][0]["claims"][0]["action"], "exclude")
+        for change in ({"observation": "Новый замер"}, {"version": "c" * 40}, {"conditions": "CI"}):
+            self.assertTrue(store.remember(**(FACT | {"version": "a" * 40} | change))["created"])
+
+    def test_implicit_version_rejects_checkout_change_during_read(self):
+        git_dir = self.path / ".git"
+        git_dir.mkdir()
+        head = git_dir / "HEAD"
+        head.write_text("a" * 40, encoding="ascii")
+        store = ProjectStore(resolve_project(self.path, self.home))
+        store.remember(**FACT)
+
+        def switch_branch():
+            head.write_text("b" * 40, encoding="ascii")
+            return []
+
+        with patch.object(store, "_observe", side_effect=switch_branch):
+            with self.assertRaisesRegex(ConflictError, "HEAD"):
+                store.context("quantity", store.scope, for_use=True)
+            head.write_text("a" * 40, encoding="ascii")
+            with self.assertRaisesRegex(ConflictError, "HEAD"):
+                store.recall("quantity")
+        head.write_text("a" * 40, encoding="ascii")
+        previous = store.context("quantity", store.scope, for_use=True)
+        switch_branch()
+        with patch.object(store, "context", return_value=previous), self.assertRaisesRegex(ConflictError, "HEAD"):
+            store.recall("quantity")
+        historical = store.recall("quantity", version="a" * 40)
+        self.assertEqual(historical["project"]["git_head"], "b" * 40)
+        self.assertEqual(historical["current"]["matches"][0]["claims"][0]["action"], "use")
+        self.assertEqual(store.recall("quantity")["current"]["matches"][0]["claims"][0]["action"], "recheck")
 
     def test_folder_without_marker_is_its_own_workspace(self):
         left = self.root / "plain"
@@ -267,7 +386,8 @@ class GlobalMemory(unittest.TestCase):
 
         def page(wing, query, *, limit):
             size = {"orders": 3, "empty": 0, "delivery": 1}[wing]
-            return {"matches": [{"task_id": f"{wing}-{i}", "redacted": False, "preview": query,
+            return {"has_more": size > limit,
+                    "matches": [{"task_id": f"{wing}-{i}", "redacted": False, "preview": query,
                                  "preview_offset": 800 + i} for i in range(min(limit, size))]}
 
         with patch.object(Archive, "search", side_effect=page):
@@ -279,7 +399,7 @@ class GlobalMemory(unittest.TestCase):
             self.assertFalse(store.recall("quantity", limit=5)["history_omitted"])
         self.assertFalse(self.project.db.exists())
 
-    def test_only_explicitly_bound_archive_is_searchable_and_never_accepted(self):
+    def sample_archive(self):
         snapshot = Path(__file__).resolve().parents[1] / "examples/mempalace.jsonl"
         folder = self.home / "archives"
         db = folder / "export.sqlite3"
@@ -292,6 +412,136 @@ class GlobalMemory(unittest.TestCase):
         pins = self.home / "dist"
         pins.mkdir()
         (pins / "catalog.sha256").write_text(sha256(catalog.read_bytes()).hexdigest(), encoding="ascii")
+        return catalog, db, before
+
+    def test_auto_archive_falls_back_only_for_encoder_failure(self):
+        self.sample_archive()
+        bind(self.home, self.project.identity, wings=["orders"])
+        project = resolve_project(self.path, self.home)
+        archive = Archive(project)
+        (self.home / "model").mkdir()
+        result = ProjectStore(project).recall("quantity")
+        self.assertEqual(result["archive_errors"], [])
+        self.assertEqual(result["archive_encoder_fallback"], ["orders"])
+        self.assertEqual(result["history"][0]["action"], "recheck")
+        page = archive.search("orders", "quantity")
+        self.assertEqual((page["mode"], page["search_mode"]), ("auto", "concepts"))
+        self.assertIn("encoder_warning", page)
+        with self.assertRaises(EncoderError):
+            archive.search("orders", "quantity", mode="hybrid")
+        (self.home / "dist/passages.sha256").write_text("0" * 64, encoding="ascii")
+        with self.assertRaises(IntegrityError):
+            archive.search("orders", "quantity?")
+        with patch.object(Archive, "_passages", side_effect=EncoderError("encoder unavailable")):
+            page = archive.search("orders", "quantity?")
+            self.assertEqual(page["search_mode"], "concepts")
+            self.assertTrue(page["matches"])
+
+    def test_bad_catalog_entry_does_not_hide_current_or_adjacent_notes(self):
+        catalog, _, _ = self.sample_archive()
+        pin = self.home / "dist/catalog.sha256"
+        doc = json.loads(catalog.read_bytes())
+        bind(self.home, self.project.identity, wings=["orders", "broken"])
+        store = ProjectStore(resolve_project(self.path, self.home))
+        store.remember(**FACT)
+        base = doc["projects"][0] | {"wing": "broken"}
+        for bad in ({"wing": "broken"}, base | {"key": None}, base | {"dbsha": []},
+                    base | {"counts": None}, base | {"verified": True}):
+            with self.subTest(row=bad):
+                catalog.write_bytes(json.dumps({"schema": 1, "projects": [bad, *doc["projects"]]}).encode())
+                pin.write_text(sha256(catalog.read_bytes()).hexdigest(), encoding="ascii")
+                result = store.recall("quantity")
+                self.assertEqual(result["archive_errors"], ["broken"])
+                self.assertEqual(result["history"][0]["wing"], "orders")
+                self.assertEqual(result["current"]["matches"][0]["claims"][0]["action"], "use")
+                with self.assertRaises(ValueError):
+                    Archive(store.project).projects()
+
+    def test_archive_groups_fail_independently_but_do_not_resolve_ambiguity(self):
+        catalog, db, before = self.sample_archive()
+        pin = self.home / "dist/catalog.sha256"
+        row, = json.loads(catalog.read_bytes())["projects"]
+        bind(self.home, self.project.identity, wings=["orders"])
+        store = ProjectStore(resolve_project(self.path, self.home))
+        store.remember(**FACT)
+        archive = Archive(store.project)
+
+        def publish(*items):
+            catalog.write_bytes(json.dumps({"schema": 1, "projects": list(items)}).encode())
+            pin.write_text(sha256(catalog.read_bytes()).hexdigest(), encoding="ascii")
+
+        for group in ("summaries", "graph"):
+            publish(dict(row, group=group, verified=True), row)
+            page = archive.search("orders", "quantity")
+            hit, = page["matches"]
+            self.assertEqual(archive.show("orders", hit["task_id"])["text"], hit["preview"])
+            self.assertEqual(store.recall("quantity")["history"][0]["task_id"], hit["task_id"])
+            with self.assertRaises(ValueError):
+                archive.search("orders", "quantity", group=group)
+            with self.assertRaises(ValueError):
+                archive.projects()
+        for other in (row, dict(row, group=None), dict(row, verified=False)):
+            publish(row, other)
+            self.assertEqual(store.recall("quantity")["archive_errors"], ["orders"])
+        side = db.with_suffix(".json")
+        for ids in (None, "decision-01", [None], ["decision-01"], {"decision-01": True}):
+            side.write_bytes(json.dumps({"redacted": ids}).encode())
+            publish(dict(row, side_sha256=sha256(side.read_bytes()).hexdigest()))
+            result = store.recall("quantity")
+            self.assertEqual(result["current"]["matches"][0]["claims"][0]["action"], "use")
+            if not isinstance(ids, (list, dict)) or None in ids:
+                self.assertEqual(result["archive_errors"], ["orders"])
+            else:
+                self.assertTrue(result["history"][0]["redacted"])
+        self.assertEqual(sha256(db.read_bytes()).hexdigest(), before)
+
+    def test_invalid_multilingual_group_does_not_hide_active_recall(self):
+        try:
+            import numpy as np
+        except ImportError:
+            self.skipTest("optional numpy not installed")
+        catalog, _, _ = self.sample_archive()
+        bind(self.home, self.project.identity, wings=["orders"])
+        store = ProjectStore(resolve_project(self.path, self.home))
+        store.remember(**FACT)
+        archive = Archive(store.project)
+        task = archive.search("orders", "quantity")["matches"][0]["task_id"]
+        folder = catalog.parent / "passages"
+        folder.mkdir()
+        vector = np.zeros(384, dtype="<f4")
+        vector[0] = 1
+        model = SimpleNamespace(np=np, fingerprint="fixture", encode=lambda _: vector.tobytes())
+        raw = vector.tobytes() * 2
+        (folder / "export.f32").write_bytes(raw)
+        manifest = catalog.parent / "passages.json"
+        pin = self.home / "dist/passages.sha256"
+        valid = {"ids": [task], "starts": [0], "spans": [[0, 60]]}
+
+        def publish(parts, *, missing=False):
+            payload = json.dumps(parts).encode()
+            (folder / "export.json").write_bytes(payload)
+            entry = {"file": sha256(payload).hexdigest(), "vectors": sha256(raw).hexdigest(), "count": 1}
+            doc = {"source": sha256(catalog.read_bytes()).hexdigest(), "model": model.fingerprint,
+                   "groups": {} if missing else {"export": entry}}
+            manifest.write_bytes(json.dumps(doc).encode())
+            pin.write_text(sha256(manifest.read_bytes()).hexdigest(), encoding="ascii")
+
+        with patch("continuum_next.archive.embeddings.load", return_value=model):
+            publish(valid)
+            self.assertEqual(store.recall("quantity?")["history"][0]["task_id"], task)
+            for change in (None, {"ids": None}, {"ids": [[]]}, {"starts": [-1]}, {"starts": [True]},
+                           {"spans": [[]]}, {"spans": []}, {"spans": [["0"]]}):
+                with self.subTest(change=change):
+                    publish(valid | (change or {}), missing=change is None)
+                    result = store.recall("quantity?")
+                    self.assertEqual(result["archive_errors"], ["orders"])
+                    self.assertEqual(result["current"]["matches"][0]["claims"][0]["action"], "use")
+                    self.assertFalse(result["history"])
+                    with self.assertRaises(IntegrityError):
+                        archive.search("orders", "quantity?", mode="multilingual")
+
+    def test_only_explicitly_bound_archive_is_searchable_and_never_accepted(self):
+        catalog, db, before = self.sample_archive()
         with self.assertRaises(ValueError):
             Archive(self.project).search("orders", "quantity")
         preview = bind_archive(self.project, "orders")
@@ -305,6 +555,15 @@ class GlobalMemory(unittest.TestCase):
         archive = Archive(approved)
         self.assertEqual(archive.projects()["total_archives"], 1)
         store = ProjectStore(approved)
+        limited = store.recall("quantity корзину", limit=1)
+        self.assertEqual(len(limited["history"]), 1)
+        self.assertTrue(limited["history_omitted"])
+        self.assertFalse(store.recall("quantity корзину", limit=2)["history_omitted"])
+        with patch.object(Archive, "_passages", return_value={limited["history"][0]["task_id"]: 0, "next": 0}):
+            page = archive.search("orders", "quantity", mode="multilingual", limit=1)
+            self.assertTrue(page["has_more"])
+            self.assertIsNone(page["omitted_tasks"])
+            self.assertEqual(len(page["matches"]), 1)
         result = store.recall("quantity")
         self.assertTrue(result["history"])
         self.assertFalse(result["history"][0]["usable"])

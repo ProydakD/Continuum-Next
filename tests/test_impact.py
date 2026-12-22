@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest.mock import patch
 
-from continuum_next import ConflictError, Store
+from continuum_next import ConflictError, Store, impact
 from continuum_next.planning import recommend
 from continuum_next.report import render_report
 from continuum_next.selection import select_claims
@@ -265,6 +265,33 @@ class ImpactTests(unittest.TestCase):
                 key = record(self.store, contract(source, ver), status="open")
                 self.assertEqual(states(self.store.handoff(key))["schema"], "supported" if ver == "C" else "stale")
             self.assertEqual(states(self.store.handoff(first))["schema"], "stale")
+
+    def test_latest_replacements_stop_after_all_distinct_fields_and_environments(self):
+        source = "fixture:api"
+
+        def item(conditions, **fields):
+            return impact.change(source, reason="Сверка", conditions=conditions, **fields)
+
+        changes = [item("linux", version="a", sha256="a" * 64), item("windows", version="a"),
+                   item("mac", version="a", previous_version="explicit")]
+        prior = {0: item("linux", version="old", sha256="f" * 64), 1: item("windows", version="old"),
+                 2: item("mac", version="old")}
+
+        def history():
+            yield {"changes": [item("linux", version="latest"), item("mac", version="ignore")]}
+            yield {"changes": [item("linux", version="earlier", sha256="c" * 64), item("windows", version="win")]}
+            self.fail("unnecessary earlier reviews read")
+
+        with patch.object(impact, "_reviews", return_value=history()):
+            actual = impact._replacements(self.store, None, "lab", changes, prior)
+        self.assertEqual(actual, {0: {"version": "latest", "sha256": "c" * 64},
+                                  1: {"version": "win"}, 2: {"version": "explicit"}})
+        with patch.object(impact, "_reviews", side_effect=AssertionError("explicit versions need no lookup")):
+            self.assertEqual(impact._replacements(self.store, None, "lab", changes, {2: prior[2]}),
+                             {2: {"version": "explicit"}})
+        with patch.object(impact, "_reviews", return_value=iter(())):
+            self.assertEqual(impact._replacements(self.store, None, "lab", changes, {1: prior[1]}),
+                             {1: {"version": "old"}})
 
     def test_return_after_local_verification_requires_a_new_measurement(self):
         key = record(self.store, status="active")

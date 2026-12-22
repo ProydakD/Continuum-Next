@@ -7,12 +7,12 @@ import re
 import subprocess
 import tomllib
 from collections import Counter
-from hashlib import file_digest
+from hashlib import file_digest, sha256
 from pathlib import Path, PureWindowsPath
 
 from .freshness import UNUSABLE
 from .impact import change
-from .ledger import DIGEST, check_fields, require_text, unique_fields
+from .ledger import DIGEST, canonical, check_fields, require_text, unique_fields
 from .privacy import contains_secret
 from .receipts import COMMIT, JOBS
 
@@ -110,6 +110,17 @@ def _job(path: Path, spec: dict, commit: str) -> dict:
         if not DIGEST.fullmatch(record["artifact_sha256"]):
             raise ValueError("invalid artifact hash")
         observed["sha256"] = record["artifact_sha256"]
+    if "identity" in spec:
+        suite = record.get("suite_sha256")
+        if not isinstance(suite, str) or not DIGEST.fullmatch(suite):
+            raise ValueError("missing suite digest")
+        if spec["identity"] == "suite":
+            observed["sha256"] = suite
+        else:
+            if record.get("artifact_kind") != "file" or "artifact_sha256" not in record:
+                raise ValueError("missing separate build artifact")
+            pair = ["continuum.suite-artifact/1", suite, record["artifact_sha256"]]
+            observed["sha256"] = sha256(canonical(pair).encode()).hexdigest()
     return {"state": status, "commit": commit, "observed": observed,
             "guidance": "review_counterexample" if status == "failed" else "inspect_report"}
 
@@ -139,8 +150,10 @@ class Watch:
                 required.add("package")
             elif kind not in ("file", "git"):
                 raise ValueError("unknown watch source kind")
-            check_fields(row, required, ("commit",) if kind in JOBS else ())
+            check_fields(row, required, ("commit", "identity") if kind in JOBS else ())
             spec = {k: require_text(v, k, 1000 if k == "path" else 500) for k, v in row.items()}
+            if "identity" in spec and spec["identity"] not in ("suite", "suite+artifact"):
+                raise ValueError("watch identity must be suite or suite+artifact")
             if "commit" in spec and not COMMIT.fullmatch(spec["commit"]):
                 raise ValueError("watch commit must be a full Git object id")
             if any(contains_secret(v) for v in spec.values()):
@@ -160,6 +173,8 @@ class Watch:
             row = {k: spec[k] for k in ("kind", "source", "conditions")}
             if "job" in spec:
                 row["job"] = spec["job"]
+                if "identity" in spec:
+                    row["identity"] = spec["identity"]
             try:
                 path = _path(self.root, spec["path"])
                 if head is None and (kind == "git" or (kind in JOBS and "commit" not in spec)):

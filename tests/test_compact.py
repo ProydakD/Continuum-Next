@@ -32,6 +32,28 @@ class TableContext(unittest.TestCase):
                 self.assertEqual(canonical(full), before)
             self.assertEqual(packed["schema"], "continuum.context-table/1")
 
+    def test_fit_adds_whole_groups_without_exposing_hidden_text(self):
+        with tempfile.TemporaryDirectory() as work:
+            store = Store(Path(work) / "study.db")
+            task = store.create_task("Проверка", "Цепочка", "Шаг")["id"]
+            store.claim_task(task, expected_revision=1)
+            entries = [{"kind": "claim", "id": f"c{i}", "text": "Hidden proposal",
+                        "requires": [f"c{i-1}"] if i else []} for i in range(48)]
+            store.checkpoint_task(task, "Далее", "Результат", expected_revision=2, entries=entries)
+            for budget in (2048, 4096, 8192):
+                args = dict(task_id=task, for_use=True, max_bytes=budget)
+                base = store.context(**args)
+                fit = store.context(**args, fit_compact=True)
+                self.assertEqual(fit, store.context(**args, fit_compact=True, full_scan=True))
+                self.assertNotIn("Hidden proposal", canonical(fit))
+                self.assertLessEqual(len(canonical(fit).encode()), budget)
+                before = base["matches"][0]["claims"]
+                after = expand_context(fit)["matches"][0]["claims"]
+                self.assertEqual(before, after[:len(before)])
+                self.assertGreater(len(after), len(before))
+                self.assertEqual([row["id"] for row in after], [f"c{i}" for i in range(len(after))])
+                self.assertTrue(all(row["action"] == "recheck" for row in after))
+
     def test_do_not_expand_short_cards_or_unrelated_schemas(self):
         obj = {"schema": "continuum.context/1", "matches": [{"claims": []}]}
         self.assertEqual(compact_context(obj), obj)

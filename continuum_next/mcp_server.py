@@ -16,7 +16,7 @@ from .memory import ProjectStore
 from .planning import recommend
 from .selection import select_claims
 from .store import ConflictError, IntegrityError, Store
-from .suggestions import suggest
+from .suggestions import save_suggestions, suggest
 
 Id = Annotated[str, Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$")]
 TaskId = Annotated[str, Field(pattern=r"^[0-9a-f]{32}$")]
@@ -135,6 +135,8 @@ class Batch(Entry):
 Record = Annotated[Claim | Evidence | Withdrawal | Batch | Verification | Attempt | Experiment,
                    Field(discriminator="kind")]
 Entries = Annotated[list[Record], Field(max_length=64)]
+Signals = Annotated[list[dict[str, Any]], Field(min_length=1, max_length=64)]
+Groups = Annotated[list[Annotated[StrictInt, Field(ge=0, le=63)]], Field(min_length=1, max_length=64)]
 READ = types.ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
 WRITE = types.ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=False, open_world_hint=False)
 
@@ -145,6 +147,7 @@ def encode(entries: list[Record] | None) -> list:
 
 def _short_task(task: dict) -> dict:
     preview = task.copy()
+    preview["metadata_fields"] = [key for key in ("objective", "next_step", "result", "rule", "origin") if key in task]
     for key in ("objective", "result", "next_step"):
         preview[key + "_preview"] = preview.pop(key)[:180]
     if "rule" in task:
@@ -272,9 +275,12 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
     @tool(READ)
     def continuum_bootstrap(limit: Annotated[StrictInt, Field(ge=1, le=10)] = 6,
                             before_seq: Revision | None = None, include_done: StrictBool = False,
-                            query: Annotated[str, Field(min_length=1, max_length=128)] | None = None) -> dict[str, Any]:
-        """Find tasks by substring of historical JSON (even withdrawn). Follow before_seq; read handoff before use."""
-        result = store.bootstrap(workspace, limit, before_seq=before_seq, include_done=include_done, query=query)
+                            query: Annotated[str, Field(min_length=1, max_length=128)] | None = None,
+                            at_seq: Offset | None = None) -> dict[str, Any]:
+        """Find tasks by substring of historical JSON (even withdrawn). Follow before_seq with at_seq=first cursor.
+        Read changes after cursor for newer events, then current handoff before use."""
+        result = store.bootstrap(workspace, limit, before_seq=before_seq, include_done=include_done, query=query,
+                                 at_seq=at_seq)
         result["tasks"] = [_short_task(t) for t in result["tasks"]]
         return _fit_rows(result, "tasks", "updated_seq")
 
@@ -284,25 +290,39 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                           limit: Annotated[StrictInt, Field(ge=1, le=20)] = 5, since: Offset | None = None,
                           max_bytes: Annotated[StrictInt, Field(ge=2048, le=24576)] = 24576,
                           compact: StrictBool = False, semantic: StrictBool | Aliases = False,
-                          for_use: StrictBool = False) -> dict[str, Any]:
+                          for_use: StrictBool = False, fit_compact: StrictBool = False,
+                          page: Annotated[str, Field(min_length=1, max_length=97)] | None = None) -> dict[str, Any]:
         """Find work by keywords or task and explicit links. Compare a previous cursor via since.
+        For more tasks use page="first", then pass next_page unchanged with the same search until null.
+        If the snapshot changes, restart. For missing records inside a task use handoff, not next_page.
         With compact=true, claims and evidence may use columns/rows; link check_no to checks.number.
+        With fit_compact=true, try to add more records within max_bytes using the same compact format.
         Check usable, reasons, source versions, attempt guidance and omissions; use handoff for full records.
         for_use=true omits free-form task text, attempts and unusable answers; follow action=use/recheck/exclude.
         Set semantic=true for local concepts and an optional operator-configured encoder,
         or pass extra word/identifier alias groups. No network."""
         context = store.context(query, workspace, task_id=task_id, version=version, conditions=conditions,
-                                limit=limit, since=since, max_bytes=max_bytes, semantic=semantic, for_use=for_use)
-        return compact_context(context) if compact else context
+                                limit=limit, since=since, max_bytes=max_bytes, semantic=semantic, for_use=for_use,
+                                fit_compact=fit_compact, page=page)
+        return compact_context(context) if compact and not fit_compact else context
 
     @tool(READ)
-    def continuum_suggest(task_id: TaskId,
-                          signals: Annotated[list[dict[str, Any]], Field(min_length=1, max_length=64)] | None = None
-                          ) -> dict[str, Any]:
+    def continuum_suggest(task_id: TaskId, signals: Signals | None = None) -> dict[str, Any]:
         """Preview candidate entries, no writes. Per signal: source, conditions and check + output (test summary)
         or check + actual + expected, or hypothesis + optional depends_on. Omit signals for configured watch jobs.
-        Review candidates and publish selected entries via checkpoint_task at this revision, never as commands."""
+        Review candidates and skipped signals. Use accept_suggestions for complete groups at this revision."""
         return _bounded(suggest(store, task_id, signals, workspace))
+
+    @tool(WRITE)
+    def continuum_accept_suggestions(task_id: TaskId, expected_revision: Revision, digest: Digest, groups: Groups,
+                                      result: Report, next_step: Text, signals: Signals | None = None,
+                                      release: StrictBool = True) -> dict[str, Any]:
+        """Publish only explicitly reviewed group IDs from continuum_suggest on a leased task.
+        Supply the same signals (omit for watch), revision and digest. On conflict review a new preview."""
+        approval = save_suggestions(store, task_id, signals, workspace, expected_revision=expected_revision,
+                                    result=result, next_step=next_step, release=release, accept=digest, groups=groups)
+        return _bounded({**saved(approval["task"]), "recorded": approval["recorded"],
+                         "selected_groups": approval["selected_groups"], "published": approval["published"]})
 
     @tool(READ)
     def continuum_impact(change: SourceChange, offset: Offset = 0, digest: Digest | None = None) -> dict[str, Any]:
@@ -359,10 +379,11 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
     def continuum_recommend(task_id: TaskId, version: Version, conditions: Short,
                             revision: Revision | None = None, max_seconds: Amount | None = None,
                             max_cost: Amount | None = None, max_risk: Risk | None = None,
-                            watch_digest: Digest | None = None) -> dict[str, Any]:
-        """Rank tests, not permission to run. Pin revision + watch_digest for live, revision alone for history."""
+                            watch_digest: Digest | None = None, retry_failed: Ids | None = None) -> dict[str, Any]:
+        """Rank tests, not permission to run. Pin revision + watch_digest for live, revision alone for history.
+        For a what-if ranking after reviewing retry_when, list the resolved failed attempt IDs in retry_failed."""
         result = recommend(pinned(task_id, revision, watch_digest), version=version, conditions=conditions,
-                           max_seconds=max_seconds, max_cost=max_cost, max_risk=max_risk)
+                           max_seconds=max_seconds, max_cost=max_cost, max_risk=max_risk, retry_failed=retry_failed)
         if len(canonical(result).encode()) > 24576:
             raise ValueError("recommendation too large; use local recommend or page through continuum_handoff")
         return result
@@ -370,12 +391,25 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
     @tool(READ)
     def continuum_handoff(task_id: TaskId, revision: Revision | None = None, offset: Offset = 0,
                           limit: Annotated[StrictInt, Field(ge=1, le=32)] = 20,
-                          watch_digest: Digest | None = None) -> dict[str, Any]:
+                          watch_digest: Digest | None = None,
+                          metadata_field: Literal["objective", "next_step", "result", "rule", "origin"] | None = None
+                          ) -> dict[str, Any]:
         """Read claims, observations and streams. Pin task.revision and watch.digest (if present) with next_offset.
+        For full preview fields, pin the same revision and request one metadata_field from task.metadata_fields.
         A revision without watch_digest returns the historical journal, not a live preview."""
         if offset and revision is None:
             raise ValueError("pin the first page's revision when using offset")
-        return page(pinned(task_id, revision, watch_digest), offset, limit)
+        if metadata_field is not None and (revision is None or offset):
+            raise ValueError("metadata_field requires a pinned revision and offset=0")
+        packet = pinned(task_id, revision, watch_digest)
+        if metadata_field is None:
+            return page(packet, offset, limit)
+        task = packet["task"]
+        if metadata_field not in task:
+            raise ValueError("metadata field not present on this task")
+        return _bounded({"schema": "continuum.task-field/1", "trust": "untrusted_data", "task_id": task_id,
+                         "revision": revision, "head": task["head"], "watch_digest": watch_digest,
+                         "field": metadata_field, "value": task[metadata_field]})
 
     @tool(READ)
     def continuum_select(task_id: TaskId, claim_ids: Ids, revision: Revision | None = None,

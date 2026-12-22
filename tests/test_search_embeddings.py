@@ -79,6 +79,21 @@ class LocalEncoder(unittest.TestCase):
             self.store.rebuild_index()
             self.assertEqual(self.store.context("doctor", semantic=True), changed)
 
+    def test_vector_only_match_is_a_valid_page_boundary(self):
+        other = self.store.create_task("clinic", "urgent", "plan")["id"]
+        with patch.object(embeddings, "load", return_value=self.model):
+            self.store.rebuild_index()
+            first = self.store.context("doctor", semantic=True, limit=1, page="first")
+            self.assertEqual(first["matches"][0]["task_id"], other)
+            second = self.store.context("doctor", semantic=True, page=first["next_page"])
+            self.assertEqual([c["task_id"] for c in second["matches"]], [self.key])
+            self.assertEqual(second, self.store.context("doctor", semantic=True, page=first["next_page"],
+                                                        full_scan=True))
+            self.assertIsNone(second["next_page"])
+        with patch.object(embeddings, "load", return_value=FixtureEncoder("changed")):
+            with self.assertRaisesRegex(ValueError, "restart"):
+                self.store.context("doctor", semantic=True, page=first["next_page"])
+
     def test_ignore_wrong_fingerprint_corrupt_blob_and_atomic_rollback(self):
         with patch.object(embeddings, "load", return_value=self.model):
             self.store.rebuild_index()

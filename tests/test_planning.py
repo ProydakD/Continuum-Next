@@ -220,6 +220,36 @@ class PlanningHistory(unittest.TestCase):
         self.assertEqual(choose(self.store.handoff(self.key, revision=3)), initial)
         self.assertEqual(self.store.audit()["events"], 6)
 
+    def test_retry_is_scoped_to_one_failure_and_does_not_change_history(self):
+        self.save(3, example("plan-observation"))
+        failed, = example("plan-failure")
+        self.save(4, [failed])
+        packet = self.store.handoff(self.key)
+        default = choose(packet)
+        retry = ["compare-1"]
+        result = choose(packet, retry_failed=retry)
+        self.assertEqual((default["recommended"], result["recommended"]), ("replay", "compare"))
+        self.assertTrue(result["attempts"][1]["retry_requested"])
+        self.assertEqual(result["excluded_hypotheses"], default["excluded_hypotheses"])
+        self.assertIsNone(choose(packet, retry_failed=retry, max_seconds=5)["recommended"])
+        self.assertEqual(choose(packet), default)
+        self.assertEqual(self.store.handoff(self.key), packet)
+        for value in ([], "compare-1", [False], ["missing"], ["trace-1"], retry * 2,
+                      [str(i) for i in range(17)]):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                choose(packet, retry_failed=value)
+        for change in (dict(version="v2"), dict(conditions="another")):
+            with self.assertRaises(ValueError):
+                choose(packet, retry_failed=retry, **change)
+        self.save(5, [dict(failed, id="compare-2")])
+        packet = self.store.handoff(self.key)
+        for key in ("compare-1", "compare-2"):
+            self.assertEqual(choose(packet, retry_failed=[key])["recommended"], "replay")
+        self.assertEqual(choose(packet, retry_failed=["compare-1", "compare-2"])["recommended"], "compare")
+        self.save(6, [{"kind": "withdraw", "target": "compare-1", "reason": "Ошибка отчёта"}])
+        with self.assertRaises(ValueError):
+            choose(self.store.handoff(self.key), retry_failed=retry)
+
     def test_conflicting_reports_under_distinct_plan_ids_and_withdrawals(self):
         trace = next(row for row in example("plan") if row["id"] == "trace")
         first, = example("plan-observation")

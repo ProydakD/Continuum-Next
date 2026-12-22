@@ -55,6 +55,9 @@ class CLI(unittest.TestCase):
         self.assertIn("Расхождение", current)
         self.assertEqual(self.run_cli("list", "--query", "СИНХРОНИЗИРОВАНЫ")["tasks"][0]["id"], key)
         self.assertFalse(self.run_cli("list", "--query", "missing")["tasks"])
+        historical = self.run_cli("list", "--at-seq", "3")
+        self.assertEqual(historical["tasks"][0]["revision"], 3)
+        self.assertEqual(historical["latest_seq"], 5)
         self.assertEqual(len(self.run_cli("select", key, "sla", "--at", "3")["included"]), 1)
         self.assertEqual(len(self.run_cli("select", key, "sla")["excluded"]), 1)
         self.assertEqual(self.run_cli("audit")["events"], 5)
@@ -112,7 +115,26 @@ class CLI(unittest.TestCase):
         self.assertIn("version_different", self.run_cli(*query, plain=True))
         from continuum_next.compact import expand_context
         self.assertEqual(expand_context(self.run_cli(*query, "--compact")), self.run_cli(*query))
+        fitted = self.run_cli(*query, "--fit-compact", "--max-bytes", "2048", plain=True)
+        self.assertLessEqual(len(fitted.strip().encode()), 2048)
+        self.assertEqual(expand_context(json.loads(fitted))["focus"], b)
+        first = self.run_cli(*query, "--page", "first", "--limit", "1")
+        token = first["next_page"]
+        self.assertIn("--page " + token, self.run_cli(*query, "--limit", "1", "--page", "first", plain=True))
+        tail = self.run_cli(*query, "--page", token, "--fit-compact", "--max-bytes", "4096")
+        self.assertIsNone(tail["next_page"])
+        self.assertEqual([card["task_id"] for card in tail["matches"]], [a])
+        self.run_cli(*query, "--page", token, "--for-use", status=2)
         self.run_cli("context", status=2)
+        for rev, name in [(3, "plan-observation"), (5, "plan-failure")]:
+            self.run_cli("claim", a, "--rev", str(rev), actor="A")
+            self.run_cli("save", a, "--rev", str(rev + 1), "--result", "Опыт", "--next", "Выбрать",
+                         "--entries", f"examples/{name}.json", actor="A")
+        text = self.run_cli(*request, "--retry-failed", "compare-1", plain=True)
+        self.assertIn("Первый выбор: compare", text)
+        self.assertIn("Запись не изменена", text)
+        self.assertEqual(self.run_cli(*request)["recommended"], "replay")
+        self.run_cli(*request, "--retry-failed", "trace-1", status=2)
 
     def test_html_report_is_pinned_and_never_overwrites(self):
         key = self.run_cli("demo", "--scenario", "export", "--save-as", str(self.db))["task"]["id"]

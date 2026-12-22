@@ -95,6 +95,48 @@ class Suggestions(unittest.TestCase):
         with self.assertRaises(ConflictError):
             self.store.finish_task(self.key, "ok", expected_revision=self.rev, conclusions=[guess["id"]])
 
+    def test_review_groups_preserve_earlier_links_and_both_sides_of_disagreements(self):
+        self.publish({"kind": "claim", "id": "a", "text": "Variant A"},
+                     {"kind": "claim", "id": "b", "text": "Variant B", "alternatives": ["a"]},
+                     {"kind": "claim", "id": "c", "text": "Variant C", "requires": ["b"]})
+        rows = [signal(hypothesis="Следствие", inputs=["ci:precheck"]),
+                signal(check="a", output="1 passed in 1s"),
+                signal(check="other", output="1 passed in 1s"),
+                signal(check="new", source="ci:precheck", output="1 passed in 1s"),
+                signal(check="c", output="1 passed in 1s"),
+                signal(check="other", output="1 failed in 1s"),
+                signal(check="other", output="...")]
+        before = self.store.audit()
+        preview = self.preview(rows)
+        self.assertEqual(preview["groups"], [{"id": 0, "signals": [0, 3]}, {"id": 1, "signals": [1, 4]},
+                                             {"id": 2, "signals": [2, 5]}])
+        self.assertEqual(preview["candidates"][-1]["signal"], 0)
+        self.assertEqual(preview["skipped"][0]["signal"], 6)
+        self.assertEqual(preview["digest"], self.preview(rows)["digest"])
+        self.assertEqual(before, self.store.audit())
+
+    def test_group_selection_preserves_disagreement_and_full_report_binding(self):
+        rows = [signal(check="x", output="1 passed in 1s"), signal(check="y", output="1 passed in 1s"),
+                signal(check="x", output="1 failed in 1s"), signal(check="z", output="1 passed in 1s")]
+        preview = self.preview(rows)
+        digest = preview["digest"]
+        before = self.store.audit()
+        for bad in ([], [True], [0, 0], [2], [-1], [1, 123], "1"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.save(rows, accept=digest, groups=bad)
+        with self.assertRaises(ValueError):
+            self.save(rows, groups=[0], auto_types=["test"])
+        changed = [*rows[:3], signal(check="different", output="1 passed in 1s")]
+        with self.assertRaises(ConflictError):
+            self.save(changed, accept=digest, groups=[0])
+        self.assertEqual(self.store.audit(), before)
+        saved = self.save(rows, accept=digest, groups=[1, 0])
+        self.assertEqual(saved["report_sha256"], preview["report_sha256"])
+        self.assertEqual(saved["selected_groups"], [0, 1])
+        self.assertEqual(saved["task"]["revision"], 3)
+        self.assertEqual([(c["test"], c["state"]) for c in self.store.handoff(self.key)["claims"]],
+                         [("x", "contested"), ("y", "supported")])
+
     def test_real_test_summaries_do_not_turn_skips_or_infra_errors_into_counterexamples(self):
         self.publish({"kind": "claim", "id": "rows", "test": "test_rows", "text": "Счётчик верен"})
         signals = [

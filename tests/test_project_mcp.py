@@ -66,6 +66,30 @@ class ProjectMCP(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(all(not rule["current"] for rule in lookup["rules"]))
             self.assertGreater(lookup["before_seq"], 0)
 
+    async def test_accept_only_reviewed_groups_at_the_preview_revision(self):
+        rows = [dict(source="ci", conditions="dev", check="export", output="3 passed in 1s"),
+                dict(source="ci", conditions="dev", check="import", output="1 failed in 1s")]
+        async with self.connect() as self.client:
+            task = (await self.call("create_task", title="Orders", objective="QA", next_step="Check"))["task"]
+            key = task["id"]
+            await self.call("claim_task", task_id=key, expected_revision=1)
+            preview = await self.call("suggest", task_id=key, signals=rows)
+            request = dict(task_id=key, expected_revision=preview["revision"], digest=preview["digest"],
+                           signals=rows, result="Import only", next_step="Inspect", groups=[1])
+            for change in ({"groups": []}, {"groups": [True]}, {"groups": [2]}, {"signals": rows[1:]},
+                           {"digest": "0" * 64}, {"expected_revision": 1}):
+                await self.call("accept_suggestions", error=True, **(request | change))
+            self.assertEqual(self.store.audit("demo")["events"], 2)
+            answer = await self.call("accept_suggestions", **request)
+            self.assertNotIn("candidates", answer)
+            self.assertEqual(answer["selected_groups"], [1])
+            self.assertEqual(answer["published"], [e["id"] for e in preview["candidates"][1]["entries"]])
+            self.assertEqual(answer["task"]["status"], "open")
+            packet = await self.call("handoff", task_id=key)
+            self.assertEqual([c["test"] for c in packet["claims"]], ["import"])
+            await self.call("accept_suggestions", error=True, **request)
+            self.assertEqual(self.store.audit("demo")["events"], 3)
+
     async def test_watched_handoff_suggest_confirm_and_rules(self):
         contract = self.root / "orders.json"
         contract.write_bytes(b"v1")
@@ -89,6 +113,11 @@ class ProjectMCP(unittest.IsolatedAsyncioTestCase):
             result = await self.call("suggest", task_id=key)
             self.assertEqual(result["candidates"][0]["claims"], ["invoice"])
             self.assertFalse(result["recorded"])
+            original = receipt.read_bytes()
+            receipt.write_bytes(original.replace(b"passed", b"failed"))
+            await self.call("accept_suggestions", task_id=key, expected_revision=3, digest=result["digest"],
+                            groups=[0], result="Stale", next_step="Inspect", error=True)
+            receipt.write_bytes(original)
             proposed = await self.call("suggest", task_id=key, signals=[
                 dict(source="report", conditions="test", check="check_invoice", output="3 passed in 0.1s")])
             self.assertEqual(proposed["candidates"][0]["type"], "test")
@@ -112,6 +141,12 @@ class ProjectMCP(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(last["verifications"][0]["pending"])
             historical = await self.call("handoff", task_id=key, revision=3)
             self.assertEqual(historical["claims"][0]["state"], "supported")
+            detail = await self.call("handoff", task_id=key, revision=3, metadata_field="objective",
+                                     watch_digest=preview["digest"])
+            self.assertEqual(detail["value"], "QA")
+            self.assertEqual(detail["watch_digest"], preview["digest"])
+            await self.call("handoff", task_id=key, revision=3, metadata_field="objective",
+                            watch_digest="1" * 64, error=True)
             for name, fields in [("select", dict(claim_ids=["invoice"])),
                                  ("recommend", dict(version="v1", conditions="test"))]:
                 result = await self.call(name, task_id=key, revision=3, watch_digest=preview["digest"], **fields)
@@ -174,6 +209,18 @@ class ProjectMCP(unittest.IsolatedAsyncioTestCase):
                 page = await self.call("handoff", task_id=key, revision=3, offset=page["next_offset"])
                 ids.extend(row["id"] for row in page["claims"])
             self.assertEqual(ids, [e["id"] for e in entries])
+            self.assertEqual(len(page["task"]["result_preview"]), 180)
+            self.store.claim_task(key, "demo", expected_revision=3)
+            self.store.finish_task(key, "Закрыта", "demo", expected_revision=4)
+            expected = {"objective": "Я" * 2000, "next_step": "Я" * 2000, "result": "И" * 4000}
+            self.assertEqual(set(page["task"]["metadata_fields"]), set(expected))
+            for name, value in expected.items():
+                detail = await self.call("handoff", task_id=key, revision=3, metadata_field=name)
+                self.assertEqual(detail["head"], page["task"]["head"])
+                self.assertEqual(detail["value"], value)
+            await self.call("handoff", task_id=key, metadata_field="result", error=True)
+            await self.call("handoff", task_id=key, revision=3, metadata_field="result", offset=1, error=True)
+            await self.call("handoff", task_id=key, revision=3, metadata_field="rule", error=True)
 
     async def test_one_review_of_many_observations_fits_in_a_single_event(self):
         key = self.store.create_task("Тест", "Сверка", "Сохранить", "demo")["id"]

@@ -57,6 +57,8 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                 from continuum_next.compact import expand_context
                 compact = await call("context", task_id=key, since=old["cursor"], compact=True, **args)
                 self.assertEqual(expand_context(compact), fresh)
+                fitted = await call("context", task_id=key, fit_compact=True, max_bytes=2048, **args)
+                self.assertEqual(expand_context(fitted)["focus"], key)
                 self.assertFalse(fresh["matches"][0]["claims"][0]["usable"])
                 self.assertEqual(fresh["matches"][0]["attempts"][0]["guidance"], "avoid_repeat")
                 self.assertEqual((await call("recommend", task_id=key, **args))["recommended"], "compare")
@@ -72,7 +74,14 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                                     version="v2", related=[key])
                 ctx = await call("context", task_id=linked["task"]["id"])
                 self.assertEqual(ctx["matches"][1]["attempts"][0]["guidance"], "version_changed")
+                search = {"task_id": linked["task"]["id"], "for_use": True}
+                first = await call("context", **search, limit=1, page="first")
+                token = first["next_page"]
+                tail = await call("context", **search, page=token, compact=True)
+                self.assertEqual([row["task_id"] for row in tail["matches"]], [key])
+                self.assertIsNone(tail["next_page"])
                 await call("claim_task", task_id=key, expected_revision=6)
+                await call("context", **search, page=token, error=True)
                 log = dict(observation, id="log", source=attempt[0]["source"])
                 bound = dict(attempt[0], id="bound", evidence_id="log")
                 await call("checkpoint_task", task_id=key, expected_revision=7, result="Новая сверка",
@@ -84,6 +93,13 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(plan["recommended"], "trace")
                 card = expand_context(await call("context", task_id=key, compact=True, **args))["matches"][0]
                 self.assertEqual([a["guidance"] for a in card["attempts"]], ["needs_revalidation"] * 2)
+                failed = json.loads((fixtures / "plan-failure.json").read_bytes())
+                await call("checkpoint_task", task_id=key, expected_revision=9, result="Сбой",
+                           next_step="Восстановить стенд", entries=failed)
+                retry = await call("recommend", task_id=key, retry_failed=["compare-1"], **args)
+                self.assertTrue(retry["attempts"][-1]["retry_requested"])
+                self.assertIn("compare", [r["id"] for r in retry["ranked"]])
+                await call("recommend", task_id=key, retry_failed=["trace-1"], error=True, **args)
 
     async def test_stdio_handoff(self):
         from mcp import Client, StdioServerParameters
@@ -116,10 +132,10 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
             async with asyncio.timeout(90):
                 async with session("worker-a") as a:
                     tools = {t.name: t for t in (await a.list_tools()).tools}
-                    self.assertEqual(len(tools), 21)
+                    self.assertEqual(len(tools), 22)
                     for name in ("suggest", "impact", "scan", "rules"):
                         self.assertTrue(tools["continuum_" + name].annotations.read_only_hint)
-                    for name in ("confirm_impact", "confirm_scan", "publish_rule", "retire_rule"):
+                    for name in ("confirm_impact", "confirm_scan", "publish_rule", "retire_rule", "accept_suggestions"):
                         self.assertFalse(tools["continuum_" + name].annotations.read_only_hint)
                     self.assertTrue(tools["continuum_context"].annotations.read_only_hint)
                     self.assertTrue(tools["continuum_recommend"].annotations.read_only_hint)
@@ -147,6 +163,9 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                     await refused(b, "handoff", task_id=key, offset=1)
                     await call(b, "claim_task", task_id=key, expected_revision=3)
                     await call(b, "renew_lease", task_id=key, expected_revision=4)
+                    prior = await call(b, "bootstrap", at_seq=tasks[0]["updated_seq"])
+                    self.assertEqual(prior["tasks"][0]["revision"], 3)
+                    self.assertGreater(prior["latest_seq"], prior["cursor"])
                     await call(b, "checkpoint_task", task_id=key, expected_revision=5,
                                result="Сбой", next_step="Разобраться", entries=challenge)
                     page2 = await call(b, "handoff", task_id=key, revision=3, offset=1)
@@ -167,4 +186,4 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                                reason="Новые данные", next_step="Проверить")
                     tail = await call(c, "changes", task_id=key, after_seq=7)
                     self.assertEqual([r["action"] for r in tail["events"]], ["completed", "reopened"])
-                    print("stdio: A -> B -> C, 21 tools, 9 events, blocked contested conclusion")
+                    print("stdio: A -> B -> C, 22 tools, 9 events, blocked contested conclusion")

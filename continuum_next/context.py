@@ -2,14 +2,19 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from hashlib import sha256
 from heapq import nlargest
 from pathlib import Path
+import re
 from typing import Callable, Iterable
 
+from .compact import compact_context
 from .freshness import UNUSABLE
 from .ledger import canonical, require_text
 from .planning import attempt_history
 from .search import Query, attempt_keys, document
+
+Shortlist = Callable[[Query, str | None, str | None], tuple[Iterable[dict], int, dict | None]]
 
 
 def _size(obj: object) -> int:
@@ -47,7 +52,7 @@ def _match(packet: dict, focus: dict | None, terms: Query, version: str | None):
 def _changes(packet: dict) -> dict:
     """Показываем, с какой ревизии запросить историю, даже если изменилось только описание."""
     at = packet["since_revision"]
-    changes = {"after_revision": at, "changed": packet["task"]["revision"] > at}
+    changes = {"after_revision": at, "after_seq": packet["since_seq"], "changed": packet["task"]["revision"] > at}
     for name in ("claims", "evidence", "experiments", "attempts", "verifications"):
         ids = [row.get("id", row.get("target")) for row in packet[name] if row["revision"] > at]
         if ids:
@@ -90,8 +95,9 @@ def _claim_rows(packet: dict, fit: str, conditions: str | None, for_use: bool) -
         matching = False
         for obs in evidence[key]:
             item = _fields(obs, "id", "revision", "actor", "source", "text", "version", "conditions", "sha256",
-                           "stance", "withdrawal", "applicability", "verification", "watch_issue")
-            active = not obs["withdrawal"] and not obs.get("watch_issue") and obs.get("applicability") not in UNUSABLE
+                           "stance", "withdrawal", "applicability", "verification", "watch_issue", "binding_conflict")
+            active = (not obs["withdrawal"] and not obs.get("watch_issue") and not obs.get("binding_conflict")
+                      and obs.get("applicability") not in UNUSABLE)
             observed = obs.get("conditions") or obs.get("verification", {}).get("conditions")
             if conditions is not None and observed != conditions:
                 item["conditions_fit"] = "different" if observed else "unknown"
@@ -193,7 +199,8 @@ def _card(match: tuple, version: str | None, conditions: str | None, budget: int
     if "since_revision" in packet:
         card["changes"] = _changes(packet)
         if _size(card) > budget:
-            card["changes"] = {"after_revision": packet["since_revision"], "read_history": True}
+            card["changes"] = {"after_revision": packet["since_revision"], "after_seq": packet["since_seq"],
+                               "read_history": True}
             if _size(card) > budget:
                 return None
         if card["changes"].get("read_history"):
@@ -255,12 +262,49 @@ def _card(match: tuple, version: str | None, conditions: str | None, budget: int
     return card
 
 
+def _included(context: dict) -> set[tuple]:
+    records = set()
+    for card in context["matches"]:
+        key = card["task_id"]
+        records.add((key,))
+        for group in ("claims", "attempts"):
+            records.update((key, group, row["id"]) for row in card[group])
+    return records
+
+
+def _fit_context(render: Callable[[int], dict], budget: int, candidates: int) -> dict:
+    """До четырёх проб на том же снимке. Не заменяем уже попавшие в ответ группы."""
+    initial = render(budget)
+    best = compact_context(initial)
+    if len(initial["matches"]) == candidates and not any(card["truncated"] for card in initial["matches"]):
+        return best
+    kept = _included(initial)
+    low, high = budget, min(4 * budget, 262144)
+    trial = min(2 * budget, high)
+    for _ in range(4):
+        if trial <= low:
+            break
+        native = render(trial)
+        compact = compact_context(native)
+        if _size(compact) > budget:
+            high = trial - 1
+        else:
+            low = trial
+            included = _included(native)
+            if included > kept:
+                best, kept = compact, included
+            if len(native["matches"]) == candidates and not any(card["truncated"] for card in native["matches"]):
+                break
+        trial = (low + high + 1) // 2
+    return best
+
+
 def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str | None, focus: dict | None,
              version: str | None, conditions: str | None, limit: int, max_bytes: int, since: int | None,
              semantic: bool | list[list[str]] = False, notices: dict | None = None,
              encoder_dir: str | Path | None = None, full_scan: bool = False,
-             for_use: bool = False,
-             shortlist: Callable[[Query, str | None], tuple[Iterable[dict], int]] | None = None) -> dict:
+             for_use: bool = False, fit_compact: bool = False, page: str | None = None,
+             shortlist: Shortlist | None = None) -> dict:
     if type(limit) is not int or not 1 <= limit <= 20:
         raise ValueError("limit must be 1..20")
     if type(max_bytes) is not int or not 2048 <= max_bytes <= 262144:
@@ -285,31 +329,63 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
         result["watch"] = notices
     if terms.vectors:
         result["encoder"] = terms.vectors.info
+    after = None
+    if page is not None:
+        # Привязка к срезу, а не авторизация. Бюджет и размер следующей страницы можно менять.
+        criteria = sha256(canonical(["search-page/1", result, query, semantic, terms.terms]).encode()).hexdigest()
+
+        def continuation(task_id: str) -> str:
+            return task_id + "." + sha256((criteria + task_id).encode()).hexdigest()
+
+        if page != "first":
+            if not isinstance(page, str) or not re.fullmatch(r"[a-f0-9]{32}\.[a-f0-9]{64}", page):
+                raise ValueError("expected first or next_page from a previous search")
+            after = page[:32]
+            if page != continuation(after):
+                raise ValueError("search or snapshot changed; restart from the first page")
+        result["next_page"] = None
     if _size(result) > max_bytes:
         raise ValueError("max_bytes too small for version and conditions")
+    boundary = None
     if shortlist:
-        packets, result["omitted_tasks"] = shortlist(terms, version)
+        packets, result["omitted_tasks"], previous = shortlist(terms, version, after)
+        if previous is not None:
+            match = _match(previous, focus, terms, version)
+            if not match:
+                raise ValueError("previous match missing; restart from the first page")
+            boundary = match[0]
 
     def candidates():
         for packet in packets:
             match = _match(packet, focus, terms, version)
-            if match:
+            if match and (boundary is None or match[0] < boundary):
                 result["omitted_tasks"] += 1
                 yield match
 
     ranked = nlargest(limit, candidates(), key=lambda item: item[0])
-    for match in ranked:
-        budget = max_bytes - _size(result) - 1
-        card = _card(match, version, conditions, budget, for_use)
-        if card is None:
-            break
-        result["matches"].append(card)
-        result["omitted_tasks"] -= 1
-        if card["truncated"]:
-            result["truncated"] = True
-    if result["omitted_tasks"]:
-        result["truncated"] = True
-    # Даже без карточек число пропусков может занять больше байтов, чем начальный ноль.
-    if _size(result) > max_bytes:
-        raise ValueError("max_bytes too small for version, conditions and omission counts")
-    return result
+
+    def render(capacity: int) -> dict:
+        page = {**result, "matches": []}
+        if "next_page" in result and result["omitted_tasks"] > 1:
+            # Резервируем место под маркер ровно той же длины до отбора карточек.
+            page["next_page"] = continuation("0" * 32)
+        for match in ranked:
+            card = _card(match, version, conditions, capacity - _size(page) - 1, for_use)
+            if card is None:
+                break
+            page["matches"].append(card)
+            page["omitted_tasks"] -= 1
+            if card["truncated"]:
+                page["truncated"] = True
+        if page["omitted_tasks"]:
+            page["truncated"] = True
+        if "next_page" in result:
+            if not page["matches"] and page["omitted_tasks"]:
+                raise ValueError("max_bytes too small for a search page; increase the budget")
+            page["next_page"] = continuation(page["matches"][-1]["task_id"]) if page["omitted_tasks"] else None
+        # Даже без карточек число пропусков может занять больше байтов, чем начальный ноль.
+        if _size(page) > capacity:
+            raise ValueError("max_bytes too small for version, conditions and omission counts")
+        return page
+
+    return _fit_context(render, max_bytes, len(ranked)) if fit_compact else render(max_bytes)

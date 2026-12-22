@@ -117,6 +117,25 @@ def _alias(word: str) -> str:
     return "code:" + word if _CODE.fullmatch(word) else _root(word)
 
 
+def _identifier_forms(query: str) -> dict[str, int]:
+    """Расширяем лишь целое имя, используя уже проиндексированные слова и коды."""
+    if len(query) > 128 or not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9]*(?:[ _-][a-zA-Z0-9]+)*", query):
+        return {}
+    parts = re.split(r"[ _-]|(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", query)
+    if not 2 <= len(parts) <= 5 or any(len(p) < 2 or p.casefold() in _STOP for p in parts):
+        return {}
+    words = [p.casefold() for p in parts]
+    forms = {"code:" + sep.join(words): 3 for sep in ("_", "-")}
+    if " " in query:
+        # У слова из текста индекс уже потерял регистр: car pet не должно находить carpet.
+        suffix = "".join(word.capitalize() for word in words[1:])
+        for first in (words[0], words[0].capitalize()):
+            forms["id:" + first + suffix] = 5
+    elif "_" in query or "-" in query:
+        forms["word:" + "".join(words)] = 5
+    return forms
+
+
 class Query:
     """Несколько форм одного слова и его синонимы дают максимум один голос."""
 
@@ -143,10 +162,25 @@ class Query:
         originals = set(self.terms)
         for group in _concepts(semantic):
             aliases = [_alias(x) for x in group]
-            key = next((alias for alias in aliases if alias in originals), None)
-            if key:
-                for alias in aliases:
-                    self.terms.setdefault(alias, (key, 2))
+            slots = {self.terms[alias][0] for alias in aliases if alias in originals}
+            if not slots:
+                continue
+            key = min(slots)
+            if len(slots) > 1:
+                # Сохраняем вес точного написания, но голосуем один раз, включая все формы слова.
+                for term, (slot, weight) in self.terms.items():
+                    if slot in slots:
+                        self.terms[term] = (key, weight)
+            for alias in aliases:
+                self.terms.setdefault(alias, (key, 2))
+        if query and semantic is not False and (forms := _identifier_forms(query)):
+            # Варианты разделителя и синонимы голосуют за один исходный код.
+            name = _alias(query)
+            slot = self.terms[name][0] if name in self.terms else name
+            for term, weight in forms.items():
+                previous = self.terms.get(term)
+                if previous is None or (previous[0] == slot and previous[1] < weight):
+                    self.terms[term] = (slot, weight)
         if not focus and not self.terms:
             raise ValueError("context needs search terms or a task_id")
         self.vectors = None

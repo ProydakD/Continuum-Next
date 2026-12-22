@@ -53,6 +53,23 @@ class SuggestCLI(unittest.TestCase):
         self.assertEqual(packet["claims"][2]["requires"], [packet["claims"][0]["id"]])
         self.run_cli(*save, "--signals", str(path), "--accept", preview["digest"], code=3)
 
+    def test_accept_whole_group_retains_original_dependency_order(self):
+        path = str(ROOT / "examples/suggestions.json")
+        preview = self.run_cli("suggest", self.key, "--signals", path)
+        self.assertEqual(preview["groups"], [{"id": 0, "signals": [0, 3, 4]}, {"id": 2, "signals": [2]}])
+        cmd = ["save", self.key, "--rev", "2", "--next", "Дальше", "--result", "Проверено", "--group", "0"]
+        self.run_cli(*cmd, code=2)
+        self.run_cli(*cmd, "--signals", path, code=2)
+        self.run_cli(*cmd, "--signals", path, "--auto-type", "test", code=2)
+        self.assertEqual(self.store.audit()["events"], 2)
+        saved = self.run_cli(*cmd, "--signals", path, "--accept", preview["digest"])
+        packet = self.store.handoff(self.key)
+        self.assertEqual(saved["selected_groups"], [0])
+        self.assertEqual(len(packet["attempts"]), 1)
+        parent, child = packet["claims"]
+        self.assertEqual(child["requires"], [parent["id"]])
+        self.assertNotIn("latency_ms", str(packet))
+
     def test_auto_types_read_original_bytes(self):
         path = "examples/suggestions-auto.json"
         self.run_cli("save", self.key, "--rev", "2", "--next", "review", "--result", "imported",

@@ -12,7 +12,6 @@ from .context import assemble
 from .freshness import IDENTITY, UNUSABLE
 from .ledger import canonical
 from .search import Query, document
-from .watch import restrict
 
 Read = Callable[[str], dict]
 _TRACKED = ("events", "search_snapshots", "search_terms")
@@ -217,7 +216,7 @@ def _snapshot(conn: sqlite3.Connection, workspace: str, task_id: str) -> dict:
 
 
 def _ranked(conn: sqlite3.Connection, workspace: str, query: Query, focus: dict | None,
-            version: str | None, limit: int, read: Read) -> tuple[list[str], int]:
+            version: str | None, limit: int, read: Read, after: str | None) -> tuple[list[str], int]:
     """Ранжируем только совпавшие токены, JSON загружаем лишь для первых limit задач."""
     links = set()
     if focus:
@@ -250,19 +249,38 @@ def _ranked(conn: sqlite3.Connection, workspace: str, query: Query, focus: dict 
             relation = "search" if links.isdisjoint(found) else "linked"
         return query.rank(relation, same, found, title, seq, scores.get(key))
 
-    top = nlargest(limit, hits, key=rank)
-    return top, len(hits) - len(top)
+    if after is None:
+        top = nlargest(limit, hits, key=rank)
+        return top, len(hits) - len(top)
+    if after not in hits:
+        raise _InvalidSnapshot
+    boundary = rank(after)
+    count = 0
+
+    def remaining():
+        nonlocal count
+        for key in hits:
+            score = rank(key)
+            if score < boundary:
+                count += 1
+                yield score, key
+
+    top = [key for _, key in nlargest(limit, remaining())]
+    return top, count - len(top)
 
 
 def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str | None, task_id: str | None,
             version: str | None, conditions: str | None, limit: int, max_bytes: int, since: int | None,
             semantic: bool | list[list[str]] = False, full_scan: bool = False, refresh: set[str] | None = None,
             notices: dict | None = None, encoder_dir: str | Path | None = None,
-            signals: list[dict] | None = None, for_use: bool = False) -> dict:
+            guard: Callable[[dict], None] | None = None, for_use: bool = False, fit_compact: bool = False,
+            page: str | None = None) -> dict:
     if type(full_scan) is not bool:
         raise ValueError("full_scan must be boolean")
     if type(for_use) is not bool:
         raise ValueError("for_use must be boolean")
+    if type(fit_compact) is not bool:
+        raise ValueError("fit_compact must be boolean")
     cursor = _cursor(conn, workspace)
 
     def render(indexed: bool) -> dict:
@@ -277,31 +295,31 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
         def packets(ids):
             for key in ids:
                 packet = pinned if key == task_id else load(key)
-                if signals:
-                    restrict(packet, signals)
+                if guard:
+                    guard(packet)
                 if since is not None:
                     prior = conn.execute("SELECT COALESCE(MAX(revision),0) FROM events "
                                          "WHERE workspace=? AND task_id=? AND seq<=?",
                                          (workspace, key, since)).fetchone()[0]
-                    packet = {**packet, "since_revision": prior}
+                    packet = {**packet, "since_revision": prior, "since_seq": since}
                 yield packet
 
-        def shortlist(terms: Query, effective_version: str | None):
+        def shortlist(terms: Query, effective_version: str | None, after: str | None):
             if not indexed:
                 ids = _task_ids(conn, workspace)
                 if terms.vectors:
                     # Отдельный проход по тому же снимку вместо хранения всех
                     # громоздких пакетов в памяти для вычисления общего порога.
                     terms.vectors.from_packets(packets(ids))
-                return packets(ids), 0
-            ids, omitted = _ranked(conn, workspace, terms, focus, effective_version, limit, load)
-            return packets(ids), omitted
+                return packets(ids), 0, load(after) if after is not None else None
+            ids, omitted = _ranked(conn, workspace, terms, focus, effective_version, limit, load, after)
+            return packets(ids), omitted, None
 
         return assemble((), workspace=workspace,
                         cursor=cursor, query=query, focus=focus, version=version, conditions=conditions,
                         limit=limit, max_bytes=max_bytes, since=since, semantic=semantic, notices=notices,
                         encoder_dir=encoder_dir, full_scan=full_scan, for_use=for_use,
-                        shortlist=shortlist)
+                        shortlist=shortlist, fit_compact=fit_compact, page=page)
 
     if not full_scan and _ready(conn, workspace):
         try:

@@ -57,6 +57,49 @@ class ProjectSearch(unittest.TestCase):
         self.assertEqual(self.find("core.api", semantic=True), [])
         self.assertEqual(self.find("login", workspace="foreign", semantic=True), [foreign])
 
+    def test_explicit_aliases_do_not_outvote_an_independent_concept(self):
+        complete = self.store.create_task("login timeout", "Wait", "Check")["id"]
+        repeat = self.store.create_task("login auth", "Wait", "Check")["id"]
+        query = "login auth timeout"
+        self.assertEqual(self.find(query, semantic=True, limit=1), [complete])
+        self.assertEqual(self.find(query, limit=1), [repeat])
+        self.assertEqual(self.find("вход авторизация login timeout", semantic=True, limit=1), [complete])
+        custom = [["login", "portal"], ["portal", "office"]]
+        self.store.create_task("portal office login", "Wait", "Check")
+        self.assertEqual(self.find("login office portal timeout", semantic=custom, limit=1), [complete])
+        self.assertEqual(self.find("login office portal timeout", semantic=custom[::-1], limit=1), [complete])
+
+    def test_semantic_identifier_variants_use_existing_whole_terms(self):
+        long_form = self.store.create_task("refreshToken", "UI", "Review")["id"]
+        self.store.claim_task(long_form, expected_revision=1)
+        self.store.finish_task(long_form, "Done", expected_revision=2, entries=[
+            {"kind": "claim", "id": "refreshToken", "text": "Поле сессии"}])
+        self.store.create_task("Refresh", "UI", "Review")
+        self.assertEqual(self.find("refresh token", semantic=True, limit=1), [long_form])
+        self.assertEqual(self.find("refresh_token", semantic=True, limit=1), [long_form])
+        self.assertNotIn(long_form, self.find("refresh_token"))
+        other = self.store.create_task("refresh_token", "UI", "Review")["id"]
+        self.assertEqual(self.find("refreshToken", semantic=True), [long_form, other])
+        self.assertEqual(self.find("refresh_token", semantic=True, limit=1), [other])
+        http = self.store.create_task("http-server-error", "UI", "Review")["id"]
+        self.assertEqual(self.find("HTTPServerError", semantic=True), [http])
+        self.assertEqual(self.find("HTTPServerError"), [])
+        self.assertEqual(self.find("refreshTokenExtra", semantic=True), [])
+        self.store.create_task("carpet", "UI", "Review")
+        self.assertEqual(self.find("car pet", semantic=True), [])
+
+    def test_code_variant_and_its_alias_do_not_outvote_exact_title(self):
+        for code, variant in (("refresh_token", "refresh-token"), ("error-code", "error_code"),
+                              ("HTTP_server_error", "http-server-error"), ("syncQueue", "sync-queue")):
+            with self.subTest(code=code):
+                exact = self.store.create_task(code, "UI", "Check")["id"]
+                alternative = self.store.create_task("rotate " + variant, "UI", "Check")["id"]
+                self.store.rebuild_index()
+                for group in ([code, "rotate"], [code, "rotate", variant]):
+                    self.assertEqual(self.find(code, semantic=[group], limit=1), [exact])
+                    self.assertIn(alternative, self.find(code, semantic=[group]))
+                self.assertEqual(self.find(code, limit=1), [exact])
+
     def test_literal_ids_even_when_words_are_stopwords(self):
         examples = ["a-", "AND::", "of_", "a."]
         self.store.checkpoint_task(self.target, "Далее", "Наблюдения", expected_revision=3, entries=[

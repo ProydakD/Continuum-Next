@@ -51,6 +51,18 @@ class ReceiptTests(unittest.TestCase):
             self.assertNotIn("private", self.out.read_text(encoding="utf-8"))
         self.assertFalse(self.db.exists())
 
+    def test_failure_is_not_hidden_by_an_error_in_the_same_case(self):
+        cmd = [*self.args, "--junit", self.report, "--output", self.out, "--replace"]
+        for tags in ("<failure/><error/>", "<error/><failure/><failure/>"):
+            xml = f'<testsuite tests="1" failures="1" errors="1"><testcase>{tags}</testcase></testsuite>'
+            self.report.write_text(xml, encoding="utf-8")
+            row = self.invoke(*cmd)
+            self.assertEqual(row["status"], "failed")
+            self.assertEqual(row["counts"], dict(tests=1, failures=1, errors=1, skipped=0))
+            self.report.write_text(xml.replace('failures="1"', 'failures="0"'), encoding="utf-8")
+            self.invoke(*cmd, exit_code=2)
+            self.assertEqual(json.loads(self.out.read_bytes()), row)
+
     def test_pytest_parent_and_subtests_require_independent_balanced_counts(self):
         body = ('<testsuites name="pytest tests"><testsuite name="pytest" tests="4" '
                 'failures="0" errors="0" skipped="0"><testcase/><testcase/></testsuite></testsuites>')
@@ -74,6 +86,73 @@ class ReceiptTests(unittest.TestCase):
         for outcome in ("1 failed, 2 passed, 1 subtests passed", "1 failed, 1 passed, 2 subtests passed"):
             self.assertEqual(self.invoke(*cmd, "--pytest-summary", outcome)["status"], "failed")
 
+    def test_pytest_summary_cannot_fill_in_a_missing_case_from_the_wrapper(self):
+        suite = '<testsuite tests="2" failures="0" errors="0" skipped="0"><testcase/>{}</testsuite>'
+        cmd = [*self.args, "--junit", self.report, "--pytest-summary", "2 passed", "--output", self.out, "--replace"]
+        complete = suite.format("<testcase/>")
+        for xml in (complete, f"<testsuites>{complete}</testsuites>"):
+            self.report.write_text(xml, encoding="utf-8")
+            self.assertEqual(self.invoke(*cmd)["status"], "passed")
+        previous = self.out.read_bytes()
+        for extra in ("<testcase/>", "<testsuites><testcase/></testsuites>"):
+            self.report.write_text(f'<testsuites>{suite.format("")}{extra}</testsuites>', encoding="utf-8")
+            self.invoke(*cmd, exit_code=2)
+            self.assertEqual(self.out.read_bytes(), previous)
+
+    def test_suite_digest_keeps_multiplicity_but_not_runtime_noise_or_names(self):
+        first = '<testcase classname="Checkout" name="check-field" time="1.0"/>'
+        second = '<testcase name="Документ"><system-out>diagnostic</system-out></testcase>'
+        cmd = [*self.args, "--junit", self.report, "--suite-digest"]
+
+        def receipt(body, *extra, suite="CI"):
+            self.report.write_text(f'<testsuite name="{suite}">{body}</testsuite>', encoding="utf-8")
+            return self.invoke(*cmd, *extra)
+
+        before = receipt(first + second)
+        again = receipt(second.replace("diagnostic", "other") + first.replace("1.0", "7.5"))
+        self.assertNotEqual(before["artifact_sha256"], again["artifact_sha256"])
+        self.assertEqual(before["suite_sha256"], again["suite_sha256"])
+        self.assertEqual(before["artifact_kind"], "junit")
+        for name in ("Checkout", "check-field", "Документ", "diagnostic"):
+            self.assertNotIn(name, str(before))
+        for changed in (first, first + first, first + second + first, first + second.replace("Документ", "Акт"),
+                        first.replace("Checkout", "Other") + second):
+            self.assertNotEqual(receipt(changed)["suite_sha256"], before["suite_sha256"])
+        self.assertNotEqual(receipt(first + second, suite="Next")["suite_sha256"], before["suite_sha256"])
+        self.out.write_bytes(b"build")
+        built = receipt(first + second, "--artifact", self.out)
+        self.assertEqual(built["suite_sha256"], before["suite_sha256"])
+        self.assertEqual(built["artifact_kind"], "file")
+        self.assertEqual(built["artifact_sha256"], sha256(b"build").hexdigest())
+        self.assertNotIn("suite_sha256", self.invoke(*self.args, "--junit", self.report))
+        self.invoke(*self.args, "--status", "passed", "--suite-digest", exit_code=2)
+        for body in ("<testsuite/>", "<testsuite><testcase/></testsuite>"):
+            self.report.write_text(body, encoding="utf-8")
+            self.invoke(*cmd, exit_code=2)
+        self.report.write_text('<testsuite tests="2" failures="0" errors="0" skipped="0">'
+                               '<testcase name="parent"/></testsuite>', encoding="utf-8")
+        self.invoke(*cmd, "--pytest-summary", "1 passed, 1 subtest passed", exit_code=2)
+
+    def test_suite_artifact_must_not_be_the_report_or_its_copy(self):
+        body = b'<testsuite time="1"><testcase name="alpha"/></testsuite>'
+        self.report.write_bytes(body)
+        build = self.root / "build"
+        build.write_bytes(b"package")
+        base = [*self.args, "--junit", self.report]
+        cmd = [*base, "--suite-digest", "--output", self.out, "--replace"]
+        self.invoke(*cmd, "--artifact", build)
+        previous = self.out.read_bytes()
+        alias = self.root / "same-file"
+        alias.hardlink_to(self.report)
+        copy = self.root / "report-copy"
+        copy.write_bytes(body)
+        for path in (self.report, alias, copy):
+            with self.subTest(path=path.name):
+                message = self.invoke(*cmd, "--artifact", path, exit_code=2)
+                self.assertIn("JUnit", message)
+                self.assertEqual(self.out.read_bytes(), previous)
+        self.assertEqual(self.invoke(*base, "--artifact", self.report), self.invoke(*base))
+
     def test_bad_reports_and_foreign_paths_do_not_replace_results(self):
         self.out.write_bytes(b'{"other":true}')
         for xml in ('<testsuite tests="4"><testcase/></testsuite>', "<testsuite>",
@@ -95,6 +174,53 @@ class ReceiptTests(unittest.TestCase):
         self.invoke(*failed, "--replace", "--artifact", output, exit_code=2)
         self.assertEqual(json.loads(output.read_bytes()), row)
         self.assertFalse(self.db.exists())
+
+    def test_watch_tracks_the_suite_and_the_build_without_runtime_noise(self):
+        config = self.root / "manifest.json"
+        spec = dict(kind="test", source="ci:orders", job="check_order", path=self.out.name, conditions="qa",
+                    commit=self.commit)
+
+        def configure(**fields):
+            config.write_text(json.dumps({"workspace": "lab", "sources": [spec | fields]}), encoding="utf-8")
+
+        configure(identity="suite+artifact")
+        build = self.root / "build"
+        build.write_bytes(b"first")
+        args = ["--watch", config, "--actor", "agent"]
+        cmd = [*self.args, "--junit", self.report, "--output", self.out, "--replace"]
+        complete = [*cmd, "--suite-digest", "--artifact", build]
+        body = '<testsuite time="1"><testcase name="alpha"/><testcase name="beta"/></testsuite>'
+        self.report.write_text(body, encoding="utf-8")
+        key = self.invoke("new", "API", "--objective", "Goal", "--next", "Step", "--version", self.commit)["id"]
+        self.invoke(*args, "claim", key, "--rev", "1")
+        first = self.invoke(*complete)
+        preview = self.invoke(*args, "suggest", key, "--from-watch")
+        self.invoke(*args, "save", key, "--rev", "2", "--from-watch", "--accept", preview["digest"],
+                    "--result", "Checked", "--next", "Inspect")
+        self.report.write_text(body.replace('time="1"', 'time="2"'), encoding="utf-8")
+        self.invoke(*complete)
+        self.assertEqual(self.invoke(*args, "scan")["affected_tasks"], 0)
+        self.assertEqual(self.invoke(*args, "context", "--task", key, "--for-use")["matches"][0]
+                         ["claims"][0]["action"], "use")
+        self.report.write_text(body.replace('<testcase name="beta"/>', ''), encoding="utf-8")
+        self.invoke(*complete)
+        self.assertEqual(self.invoke(*args, "scan")["affected_tasks"], 1)
+        self.report.write_text(body, encoding="utf-8")
+        build.write_bytes(b"second")
+        self.invoke(*complete)
+        self.assertEqual(self.invoke(*args, "scan")["affected_tasks"], 1)
+        for incomplete in (cmd, [*cmd, "--suite-digest"]):
+            self.invoke(*incomplete)
+            self.assertEqual(self.invoke(*args, "scan")["signals"][0]["state"], "unavailable")
+            self.assertEqual(self.invoke(*args, "context", "--task", key, "--for-use")["matches"][0]
+                             ["claims"][0]["action"], "recheck")
+        configure(identity="suite")
+        self.assertEqual(self.invoke(*args, "scan")["signals"][0]["observed"]["sha256"], first["suite_sha256"])
+        configure()
+        self.assertEqual(self.invoke(*args, "scan")["signals"][0]["observed"]["sha256"],
+                         sha256(self.report.read_bytes()).hexdigest())
+        configure(identity="unknown")
+        self.invoke(*args, "scan", exit_code=2)
 
     def test_cli_junit_to_watch_to_suggestion_then_drift_at_same_commit(self):
         config = self.root / "manifest.json"

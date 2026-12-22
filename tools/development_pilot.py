@@ -47,12 +47,15 @@ def _verify() -> tuple[str, str, str]:
     actions = (f"Срез --for-use: {reuse['correct']}/{reuse['cases']} решений по API. "
                "Старые ответы скрыты, соседние правки не заблокированы. Это проверка кода, не ответов модели.")
     observed = benchmark_suggestions.run()
-    original = json.loads((ROOT / "artifacts/suggestions-04/summary.json").read_bytes())
+    original = json.loads((ROOT / "artifacts/suggestions-05/summary.json").read_bytes())
     for field in ("fixture_sha256", "suggestions_sha256", "receipts_sha256", "cases", "signals", "manual",
                   "proposed", "published",
                   "exact", "errors"):
         if observed[field] != original[field]:
             raise ValueError(f"разошлись результаты подбора оснований: {field}")
+    for actual, expected in zip(observed["trials"], original["trials"], strict=True):
+        if any(actual[field] != expected[field] for field in ("topic", "labels", "errors", "warnings")):
+            raise ValueError("изменились привязки или предупреждения в отдельной передаче")
     links = (f"До исправления привязок: точных передач {observed['exact']}/{observed['cases']}, "
              f"ложных связей {observed['errors']['false_links']}. Нужна проверка при смене имени теста.")
     return transfer, links, actions

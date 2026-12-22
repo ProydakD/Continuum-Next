@@ -69,7 +69,9 @@ def parser() -> argparse.ArgumentParser:
     ctx.add_argument("--limit", type=int, default=5, help="до 20 задач")
     ctx.add_argument("--max-bytes", type=int, default=24576, help="бюджет компактной справки в UTF-8")
     ctx.add_argument("--since", type=int, help="сравнить с курсором предыдущей справки")
+    ctx.add_argument("--page", help="first для первой страницы задач, далее значение next_page")
     ctx.add_argument("--compact", action="store_true", help="компактный JSON без потери полей")
+    ctx.add_argument("--fit-compact", action="store_true", help="добрать записи в бюджет компактного JSON")
     ctx.add_argument("--semantic", action="store_true", help="учитывать локальные группы понятий")
     ctx.add_argument("--concepts", type=Path, help="дополнительные группы понятий в JSON, включает --semantic")
     ctx.add_argument("--full-scan", action="store_true", help="обойти индекс и прочитать журнал")
@@ -84,12 +86,15 @@ def parser() -> argparse.ArgumentParser:
     plan.add_argument("--at", type=int)
     plan.add_argument("--version", required=True)
     plan.add_argument("--conditions", required=True)
+    plan.add_argument("--retry-failed", action="append", metavar="ATTEMPT_ID",
+                      help="пересчитать выбор после устранения блокера failed, можно повторять")
     for field in ("cost", "risk", "seconds"):
         plan.add_argument("--max-" + field, type=int)
     ls = sub.add_parser("list", help="текущие задачи, участники и ревизии")
     ls.add_argument("--all", action="store_true", help="включить завершённые")
     ls.add_argument("--query", help="подстрока в истории, включая отозванные записи")
     ls.add_argument("--before", type=int)
+    ls.add_argument("--at-seq", type=int, help="зафиксировать список по cursor первой страницы")
     ls.add_argument("--limit", type=int, default=12)
     for name, info in (("show", "восстановить задачу и основания выводов"),
                        ("select", "разделить допустимые и спорные варианты"),
@@ -130,7 +135,7 @@ def parser() -> argparse.ArgumentParser:
             cmd.add_argument("--reason", required=True)
     hist = sub.add_parser("history", help="публичный журнал в JSON")
     hist.add_argument("--task")
-    hist.add_argument("--after", type=int, default=0)
+    hist.add_argument("--after", type=int, default=0, help="курсор событий (after_seq), не ревизия задачи")
     hist.add_argument("--limit", type=int, default=20)
     audit = sub.add_parser("audit", help="проверить цепочки выбранного пространства")
     audit.add_argument("--anchor", help="сравнить с сохранённым отпечатком точно той же версии")
@@ -285,15 +290,17 @@ def execute(args: argparse.Namespace) -> dict | None:
     if cmd == "init":
         return {"db": str(store.path), **store.audit(ws)}
     if cmd == "list":
-        return store.bootstrap(ws, args.limit, before_seq=args.before, include_done=args.all, query=args.query)
+        return store.bootstrap(ws, args.limit, before_seq=args.before, include_done=args.all, query=args.query,
+                               at_seq=args.at_seq)
     if cmd == "new":
         return store.create_task(args.title, args.objective, args.next, ws, args.key,
                                  version=args.version, related=args.related)
     if cmd == "context":
         context = store.context(args.query, ws, task_id=args.task, version=args.version, conditions=args.conditions,
                                 limit=args.limit, max_bytes=args.max_bytes, since=args.since,
-                                semantic=project_cli.semantic(args), full_scan=args.full_scan, for_use=args.for_use)
-        return compact_context(context) if args.compact else context
+                                semantic=project_cli.semantic(args), full_scan=args.full_scan, for_use=args.for_use,
+                                fit_compact=args.fit_compact, page=args.page)
+        return compact_context(context) if args.compact and not args.fit_compact else context
     if cmd == "report":
         from .report import render_report
 
@@ -307,7 +314,8 @@ def execute(args: argparse.Namespace) -> dict | None:
                 "revision": packet["task"]["revision"], "head": packet["task"]["head"]}
     if cmd == "recommend":
         return recommend(store.handoff(args.task, ws, args.at), version=args.version, conditions=args.conditions,
-                         max_cost=args.max_cost, max_risk=args.max_risk, max_seconds=args.max_seconds)
+                         max_cost=args.max_cost, max_risk=args.max_risk, max_seconds=args.max_seconds,
+                         retry_failed=args.retry_failed)
     if cmd == "history":
         return store.changes(args.after, ws, args.limit, args.task)
     if cmd == "audit":
@@ -431,8 +439,10 @@ def render(result: dict) -> str:
         return render_task(result)
     if isinstance(result.get("tasks"), list):
         text = "\n\n".join(render_task(t) for t in result["tasks"]) or "Нет задач по этому фильтру."
+        if result["cursor"] != result["latest_seq"]:
+            text = f"Срез {result['cursor']}, сейчас {result['latest_seq']}. Перед записью перечитайте задачу.\n" + text
         if result["before_seq"]:
-            text += f"\nПродолжение: --before {result['before_seq']}"
+            text += f"\nПродолжение: --before {result['before_seq']} --at-seq {result['cursor']}"
         return text
     return json.dumps(result, indent=2, ensure_ascii=False)
 
@@ -446,7 +456,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         result = execute(args)
         if result is not None:
-            machine = args.json or (args.cmd == "context" and args.compact)
+            machine = args.json or (args.cmd == "context" and (args.compact or args.fit_compact))
             print(json.dumps(result, ensure_ascii=False, separators=(",", ":")) if machine else render(result))
             if args.cmd == "check-file" and result.get("applicability") in (
                     "stale", "invalidated", "withdrawn", "unconfirmed"):

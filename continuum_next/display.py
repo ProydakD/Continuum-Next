@@ -78,6 +78,8 @@ def render_context(result: dict) -> str:
             changes = card["changes"]
             state = "есть новые события" if changes.get("changed", True) else "нет изменений"
             lines.append(f"После ревизии {changes['after_revision']}: {state}")
+            if changes.get("read_history") and "after_seq" in changes:
+                lines.append(f"  История: history --task {card['task_id']} --after {changes['after_seq']}")
             for name in ("claims", "evidence", "verifications", "withdrawn", "experiments", "attempts"):
                 if name in changes:
                     lines.append(f"  {name} ({changes[name + '_count']}): " + ", ".join(changes[name]))
@@ -106,8 +108,13 @@ def render_context(result: dict) -> str:
                 lines.append(f"    Основание: {attempt.get('evidence_id', attempt['source'])} · {attempt['source_state']}")
         if card["omitted_claims"] or card["omitted_attempts"]:
             lines.append(f"  Не вошло: выводов {card['omitted_claims']}, попыток {card['omitted_attempts']}.")
+            lines.append(f"  История без текущей сверки: show {card['task_id']} --at {card['revision']}")
     if result["omitted_tasks"]:
         lines.append(f"\nНе вошло задач: {result['omitted_tasks']}.")
+        if result.get("next_page"):
+            lines.append(f"Следующие задачи: повторите поиск с --page {result['next_page']}")
+        else:
+            lines.append("Для обхода всех задач повторите поиск с --page first.")
     return "\n".join(lines)
 
 
@@ -130,6 +137,8 @@ def render_recommendation(result: dict) -> str:
                      f"{attempt['source']} · повтор: {attempt['retry_when']}")
         if attempt["reasons"]:
             lines.append("  Не применено: " + ", ".join(attempt["reasons"]))
+        if attempt.get("retry_requested"):
+            lines.append("  Для этого расчёта причина сбоя считается устранённой. Запись не изменена.")
     for warning in result["warnings"]:
         lines.append("Внимание: " + warning["reason"] + " (подробности в --json).")
     return "\n".join(lines)

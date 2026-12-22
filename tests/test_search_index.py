@@ -30,6 +30,39 @@ class SnapshotIndex(unittest.TestCase):
         self.two = self.store.create_task("Сосед", "Цель", "X", related=[self.one])["id"]
         self.foreign = self.store.create_task("Экспорт", "Общая цель", "Y", "elsewhere")["id"]
 
+    def test_keyset_pages_use_last_emitted_card_and_one_search_snapshot(self):
+        created = [self.store.create_task("Quartz", "Long " * 25, "Next")["id"] for _ in range(24)]
+        args = dict(query="Quartz", task_id=self.two, since=1, semantic=True)
+        expected = [self.two, self.one, *reversed(created)]
+        seen = []
+        token = "first"
+        while token:
+            options = dict(args, limit=7, max_bytes=2048 if not seen else 5000, page=token)
+            page = self.store.context(**options)
+            self.assertEqual(self.store.context(**options, full_scan=True), page)
+            self.assertLessEqual(len(canonical(page).encode()), options["max_bytes"])
+            if not seen:
+                self.assertLess(len(page["matches"]), options["limit"])
+            seen.extend(c["task_id"] for c in page["matches"])
+            self.assertEqual(seen, expected[:len(seen)])
+            self.assertEqual(page["omitted_tasks"], len(expected) - len(seen))
+            token = page["next_page"]
+        self.assertEqual(seen, expected)
+        self.assertNotIn("next_page", self.store.context(**args))
+        token = self.store.context(**args, limit=1, page="first")["next_page"]
+        for change in (dict(query="changed"), dict(since=None), dict(for_use=True), dict(semantic=False),
+                       dict(version="v2"), dict(conditions="local")):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "restart"):
+                self.store.context(**(args | change), page=token)
+        for invalid in ("", True, "bad", "0" * 32 + "." + "a" * 64):
+            with self.assertRaises(ValueError):
+                self.store.context(**args, page=invalid)
+        self.store.create_task("Foreign update", "Work", "Step", "elsewhere")
+        self.assertEqual(self.store.context(**args, page=token)["matches"][0]["task_id"], self.one)
+        self.store.create_task("Later", "New", "Step")
+        with self.assertRaisesRegex(ValueError, "restart"):
+            self.store.context(**args, page=token)
+
     def test_scoped_exact_source_and_identity(self):
         with self.store._tx() as conn:
             for args in [("QA:V1",), ("QA:V1", "version", "old"), ("other", "sha256", "a" * 64)]:

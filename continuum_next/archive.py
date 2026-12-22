@@ -61,6 +61,23 @@ def _history(**fields) -> dict:
     return result
 
 
+def _check_archive_row(row: dict) -> None:
+    if (row.get("group") not in GROUPS or not isinstance(row.get("key"), str)
+            or not re.fullmatch(r"[A-Za-z0-9._-]{1,200}", row["key"])):
+        raise ValueError("invalid archive group or key")
+    for field in ("dbsha", "side_sha256"):
+        if field == "side_sha256" and field not in row:
+            continue
+        if not isinstance(row.get(field), str) or not DIGEST.fullmatch(row[field]):
+            raise ValueError("invalid archive digest")
+    counts = row.get("counts", {})
+    if not isinstance(counts, dict):
+        raise ValueError("invalid archive counts")
+    for count in (row.get("verified"), counts.get("redacted", 0)):
+        if type(count) is not int or count < 0:
+            raise ValueError("invalid archive count")
+
+
 def _note(store: Store, wing: str, task_id: str) -> tuple[dict, str]:
     try:
         packet = store.handoff(task_id, wing)
@@ -94,13 +111,25 @@ class Archive:
             raise ValueError("invalid archive pin")
         return pin
 
-    def _catalog(self) -> list:
+    def _catalog(self, wing: str | None = None, group: str | None = None) -> list:
         if not self.project.wings:
             return []
         catalog = _verified(self.root / "catalog.json", self._pin("catalog"))
-        if catalog.get("schema") != 1 or not isinstance(catalog.get("projects"), list):
+        if (type(catalog.get("schema")) is not int or catalog["schema"] != 1
+                or not isinstance(catalog.get("projects"), list)):
             raise ValueError("invalid archive catalog")
-        return [row for row in catalog["projects"] if row["wing"] in self.project.wings]
+        rows = []
+        for row in catalog["projects"]:
+            if not isinstance(row, dict) or not isinstance(row.get("wing"), str):
+                raise ValueError("invalid archive wing")
+            if row["wing"] not in self.project.wings or (wing is not None and row["wing"] != wing):
+                continue
+            # Не игнорируем строки без распознаваемой группы: их нельзя безопасно отделить.
+            if group is not None and row.get("group") in GROUPS and row["group"] != group:
+                continue
+            _check_archive_row(row)
+            rows.append(row)
+        return rows
 
     def projects(self, filter_text: str = "", offset: int = 0, limit: int = 25) -> dict:
         if not 0 <= offset <= 10000 or not 1 <= limit <= 64 or len(filter_text) > 128:
@@ -114,13 +143,16 @@ class Archive:
     def _open(self, wing: str, group: str, *, hybrid: bool = False) -> tuple[Store, dict]:
         if wing not in self.project.wings or group not in GROUPS:
             raise ValueError("archive outside the active project binding")
-        matches = [r for r in self._catalog() if r["wing"] == wing and r["group"] == group]
-        if len(matches) != 1 or not re.fullmatch(r"[A-Za-z0-9._-]{1,200}", matches[0]["key"]):
+        matches = self._catalog(wing, group)
+        if len(matches) != 1:
             raise ValueError("missing or ambiguous project archive")
         item = matches[0]
         path = self.root / (item["key"] + ".sqlite3")
         _verified(path, item["dbsha"])
         side = _verified(path.with_suffix(".json"), item["side_sha256"]) if "side_sha256" in item else {}
+        redacted = side.get("redacted", [])
+        if not isinstance(redacted, (dict, list)) or not all(isinstance(key, str) for key in redacted):
+            raise IntegrityError("invalid archive redaction map")
         encoder = self.project.home / "model" if hybrid else None
         return _Snapshot(path, scope=wing, create=False, encoder_dir=encoder), side
 
@@ -128,23 +160,34 @@ class Archive:
         """Многоязычный профиль переноса: по одному голосу на запись, не на каждый её фрагмент."""
         index = _verified(self.root / "passages.json", self._pin("passages"))
         model = embeddings.load(self.project.home / "model-multilingual")
-        if index["source"] != self._pin("catalog") or index["model"] != model.fingerprint:
+        if index.get("source") != self._pin("catalog") or index.get("model") != model.fingerprint:
             raise IntegrityError("incompatible archive passage index")
-        entry = index["groups"][key]
+        groups = index.get("groups")
+        entry = groups.get(key) if isinstance(groups, dict) else None
+        if (not isinstance(entry, dict) or type(entry.get("count")) is not int or entry["count"] < 1
+                or not all(isinstance(entry.get(k), str) and DIGEST.fullmatch(entry[k]) for k in ("file", "vectors"))):
+            raise IntegrityError("invalid archive passage group")
         spans = _verified(self.root / "passages" / (key + ".json"), entry["file"])
         path = self.root / "passages" / (key + ".f32")
         _verified(path, entry["vectors"])
         np = model.np
         matrix = np.fromfile(path, dtype="<f4").reshape(-1, 384)
-        n = len(spans["ids"])
-        if not n or len(matrix) != n + entry["count"] or n != len(spans["starts"]):
+        ids, starts, parts = spans.get("ids"), spans.get("starts"), spans.get("spans")
+        if not all(isinstance(value, list) for value in (ids, starts, parts)):
+            raise IntegrityError("invalid archive passage lists")
+        n = len(ids)
+        if not n or len(matrix) != n + entry["count"] or n != len(starts) or len(parts) != entry["count"]:
             raise IntegrityError("invalid archive passage count")
+        if (not all(isinstance(task, str) for task in ids) or len(set(ids)) != n
+                or not all(type(pos) is int and 0 <= pos < len(parts) for pos in starts)
+                or any(left >= right for left, right in zip(starts, starts[1:]))):
+            raise IntegrityError("invalid archive passage offsets")
         vector = np.frombuffer(model.encode(query), dtype="<f4")
         whole = np.sum(matrix[:n] * vector, axis=1)
         similarities = np.sum(matrix[n:] * vector, axis=1)
-        relevance = (whole + np.maximum.reduceat(similarities, spans["starts"])) / 2
+        relevance = (whole + np.maximum.reduceat(similarities, starts)) / 2
         ranks = {task: 0.09 / pos for pos, task in enumerate(words[:5], 1)}
-        scores = relevance + np.asarray([ranks.get(task, 0.0) for task in spans["ids"]])
+        scores = relevance + np.asarray([ranks.get(task, 0.0) for task in ids])
         if float(scores.max()) < (0.40 if words else 0.50):
             return {}
         floor = max(0.30, float(np.median(relevance)) + 0.05)
@@ -152,10 +195,13 @@ class Archive:
         for i in np.argsort(-scores, kind="stable")[:limit]:
             if scores[i] < floor:
                 break
-            start = spans["starts"][i]
-            end = spans["starts"][i + 1] if i + 1 < n else len(similarities)
+            start = starts[i]
+            end = starts[i + 1] if i + 1 < n else len(similarities)
             at = start + int(np.argmax(similarities[start:end]))
-            selected[spans["ids"][i]] = spans["spans"][at][0]
+            part = parts[at]
+            if not isinstance(part, list) or not part or type(part[0]) is not int or part[0] < 0:
+                raise IntegrityError("invalid archive passage position")
+            selected[ids[i]] = part[0]
         return selected
 
     def search(self, wing: str, query: str, group: str = "notes", limit: int = 5, mode: str = "auto") -> dict:
@@ -168,14 +214,28 @@ class Archive:
                 selected = "multilingual"
             else:
                 selected = "hybrid" if (self.project.home / "model").is_dir() else "concepts"
+        try:
+            return self._search(wing, query, group, limit, mode, selected)
+        except embeddings.EncoderError as exc:
+            if mode != "auto" or selected not in ("hybrid", "multilingual"):
+                raise
+            return self._search(wing, query, group, limit, mode, "concepts", warning=str(exc))
+
+    def _search(self, wing: str, query: str, group: str, limit: int, mode: str, selected: str,
+                *, warning: str | None = None) -> dict:
         store, side = self._open(wing, group, hybrid=selected == "hybrid")
         cards = store.context(query, wing, limit=5 if selected == "multilingual" else limit,
                               semantic=selected != "lexical")
         words = [m["task_id"] for m in cards["matches"]]
-        offsets = (self._passages(store.path.stem, query, words, limit) if selected == "multilingual"
-                   else dict.fromkeys(words, 0))
+        if selected == "multilingual":
+            # Ещё одна позиция различает полную и усечённую страницы без чтения лишнего текста.
+            offsets = self._passages(store.path.stem, query, words, limit + 1)
+            omitted = None
+        else:
+            offsets = dict.fromkeys(words, 0)
+            omitted = cards["omitted_tasks"]
         matches = []
-        for task_id, position in offsets.items():
+        for task_id, position in list(offsets.items())[:limit]:
             origin, text = _note(store, wing, task_id)
             key = origin["id"]
             start = min(position, max(len(text) - 600, 0))
@@ -184,8 +244,9 @@ class Archive:
                             "date": origin.get("date"), "redacted": key in side.get("redacted", []),
                             "source": (origin.get("source") or "")[:220] or None, "preview": preview,
                             "preview_offset": start, "has_more": len(text) > len(preview)})
-        return _history(wing=wing, group=group, mode=mode, search_mode=selected, matches=matches,
-                        omitted_tasks=cards["omitted_tasks"] if selected != "multilingual" else None)
+        diagnostics = {"encoder_warning": warning} if warning else {}
+        return _history(wing=wing, group=group, mode=mode, search_mode=selected, matches=matches, **diagnostics,
+                        omitted_tasks=omitted, has_more=bool(omitted) or len(offsets) > limit)
 
     def show(self, wing: str, task_id: str | None = None, drawer_id: str | None = None,
              group: str = "notes", offset: int = 0, limit: int = 2400) -> dict:

@@ -5,6 +5,7 @@ from contextlib import contextmanager
 from hashlib import sha256
 from itertools import zip_longest
 from pathlib import Path
+import re
 import sqlite3
 
 from .embeddings import EncoderError
@@ -12,6 +13,12 @@ from .ledger import Ledger, canonical, require_text
 from .privacy import contains_secret
 from .projects import Project
 from .store import ConflictError, IntegrityError, Store
+
+_COMMIT = re.compile(r"[a-fA-F0-9]{40}(?:[a-fA-F0-9]{24})?")
+
+
+def _note_key(task: dict, entries: list) -> str:
+    return "memory:" + sha256(canonical([task, entries]).encode()).hexdigest()
 
 
 def _check_private(value: object) -> None:
@@ -62,10 +69,59 @@ class ProjectStore(Store):
                                    version=version, related=related)
 
     def context(self, query=None, workspace="lab", **kwargs):
-        if kwargs.get("for_use") and kwargs.get("version") is None and self.project.location.kind != "folder":
+        implicit_head = kwargs.get("for_use") and kwargs.get("version") is None and self.project.location.kind != "folder"
+        if implicit_head:
             # Коммит — предохранитель, а не утверждение, что рабочее дерево чистое.
-            kwargs["version"] = self.project.revision or "git:unresolved"
-        return super().context(query, workspace, **kwargs)
+            head = self.project.revision
+            kwargs["version"] = head or "git:unresolved"
+        result = super().context(query, workspace, **kwargs)
+        if implicit_head and self.project.revision != head:
+            raise ConflictError("Git HEAD changed while reading context; retry the query")
+        return result
+
+    def _restrict_context(self, conn, packet, signals):
+        super()._restrict_context(conn, packet, signals)
+        if self.project.location.kind == "folder":
+            return
+        task = packet["task"]
+        for obs in packet["evidence"]:
+            # В 2.1.1 SHA с пробелами или верхним регистром мог получить чужой HEAD.
+            if obs["id"] != "basis" or obs["revision"] != 3 or obs["claim"] != "note":
+                continue
+            version = obs.get("version", "")
+            if not _COMMIT.fullmatch(version) or version.lower() == task.get("version"):
+                continue
+            if conn.execute("SELECT 1 FROM events WHERE workspace=? AND task_id=? AND revision=1 "
+                            "AND request_key GLOB 'memory:*'", (self.scope, task["id"])).fetchone():
+                obs["binding_conflict"] = True
+
+    def _legacy_note(self, db: sqlite3.Connection, task: dict, entries: list, spelling: str) -> str | None:
+        """При смене написания или промахе ключа сверяем исходные события, не текущие поля задачи."""
+        matches, exact = [], []
+        rows = db.execute("SELECT * FROM events WHERE workspace=? AND request_key GLOB 'memory:*' "
+                          "AND revision=1 AND instr(payload, ?) ORDER BY seq",
+                          (self.scope, '"title":' + canonical(task["title"])))
+        for row in rows:
+            original = self._decode(row)["payload"]
+            if {**original, "version": task["version"]} != task:
+                continue
+            event = db.execute("SELECT * FROM events WHERE workspace=? AND task_id=? AND revision=3 "
+                               "AND action='completed'", (self.scope, row["task_id"])).fetchone()
+            if not event:
+                continue
+            old = self._decode(event)["payload"]["entries"]
+            if len(old) != 2 or old[0] != entries[0] or _note_key(original, old) != row["request_key"]:
+                continue
+            recorded = old[1].get("version", "")
+            if {**old[1], "version": recorded.lower()} == entries[1]:
+                matches.append(row["task_id"])
+                if recorded == spelling:
+                    exact.append(row["task_id"])
+        # У дублей из 2.1.1 могли быть разные отзывы. Не выбираем статус по порядку вставки.
+        candidates = exact or matches
+        if len(candidates) > 1:
+            raise ConflictError("ambiguous legacy Git notes; check the original spelling and task history")
+        return candidates[0] if candidates else None
 
     def remember(self, title: str, text: str, *, observation: str | None = None, source: str | None = None,
                  conditions: str | None = None, version: str | None = None, sha256_hex: str | None = None) -> dict:
@@ -74,6 +130,7 @@ class ProjectStore(Store):
         entries = [{"kind": "claim", "id": "note", "text": text}]
         task_input = {"title": title, "objective": "Заметка проекта", "next_step": "Сверить основание"}
         measured = any(v is not None for v in (observation, source, conditions, version, sha256_hex))
+        commit_spelling = None
         if measured:
             if not (sha256_hex or version):
                 raise ValueError("an observation needs a version or sha256")
@@ -82,22 +139,29 @@ class ProjectStore(Store):
                         "conditions": require_text(conditions, "conditions", 500),
                         "text": require_text(observation, "observation", 1500)}
             if version is not None:
-                evidence["version"] = require_text(version, "version", 128)
+                supplied = version
+                version = require_text(version, "version", 128)
+                if self.project.location.kind != "folder" and _COMMIT.fullmatch(version):
+                    # Идентификатор измеренного коммита важнее HEAD, даже если HEAD пока неизвестен.
+                    commit_spelling = supplied
+                    version = task_input["version"] = version.lower()
+                evidence["version"] = version
             if sha256_hex is not None:
                 evidence["sha256"] = sha256_hex
             entries.append(evidence)
-            if revision := self.project.revision:
-                # Переданная версия полного коммита — замер именно на нём, не на более новом HEAD.
-                is_commit = version and len(version) in (40, 64) and all(ch in "0123456789abcdef" for ch in version)
-                task_input["version"] = version if is_commit else revision
+            if "version" not in task_input and (revision := self.project.revision):
+                task_input["version"] = revision
         _check_private([title, entries])
-        key = "memory:" + sha256(canonical([task_input, entries]).encode()).hexdigest()
+        key = _note_key(task_input, entries)
         ws = self.project.workspace
         signals = self._observe() if measured else []
         with self._tx(write=True) as db:
-            prior = db.execute("SELECT task_id FROM events WHERE workspace=? AND request_key=?", (ws, key)).fetchone()
+            row = db.execute("SELECT task_id FROM events WHERE workspace=? AND request_key=?", (ws, key)).fetchone()
+            prior = row[0] if row else None
+            if commit_spelling is not None and (not prior or commit_spelling != version):
+                prior = self._legacy_note(db, task_input, entries, commit_spelling.strip()) or prior
             if prior:
-                task, ledger = self._read(db, prior[0], ws)
+                task, ledger = self._read(db, prior, ws)
                 # Повтор никогда не возрождает отозванное или устаревшее заключение.
                 if "note" not in ledger.claims:
                     raise ConflictError("reserved project memory key is already in use")
@@ -130,7 +194,11 @@ class ProjectStore(Store):
         except EncoderError as exc:
             fallback = str(exc)
             active = ProjectStore(self.project).context(query, self.project.workspace, **options)
-        result = {"trust": "untrusted_data", "project": self.project.describe(), "current": active,
+        project = self.project.describe()
+        if (version is None and project["kind"] != "folder"
+                and active["version"] != (project["git_head"] or "git:unresolved")):
+            raise ConflictError("Git HEAD changed while preparing recall; retry the query")
+        result = {"trust": "untrusted_data", "project": project, "current": active,
                   "history": [], "archive_errors": [], "history_omitted": False}
         if fallback:
             result["encoder_warning"] = fallback
@@ -144,6 +212,10 @@ class ProjectStore(Store):
                 except (OSError, sqlite3.Error, ValueError, IntegrityError):
                     result["archive_errors"].append(wing)
                     continue
+                if page["has_more"]:
+                    result["history_omitted"] = True
+                if "encoder_warning" in page:
+                    result.setdefault("archive_encoder_fallback", []).append(wing)
                 pages.append([{"wing": wing, "action": "recheck", "usable": False,
                                "task_id": item["task_id"], "redacted": item["redacted"],
                                "preview": item["preview"][:360], "preview_offset": item["preview_offset"]}
