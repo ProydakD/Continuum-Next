@@ -30,6 +30,14 @@ class IntegrityError(RuntimeError):
     """Запись/снимок не прошли проверку. Публикация запрещена."""
 
 
+def _workspace_heads(conn: sqlite3.Connection, workspace: str) -> list:
+    """Отпечатки последних событий, а не только общий номер хвоста."""
+    return [tuple(row) for row in conn.execute("""
+        SELECT task_id, digest FROM events WHERE workspace=? AND seq IN (
+            SELECT MAX(seq) FROM events WHERE workspace=? GROUP BY task_id
+        ) ORDER BY task_id""", (workspace, workspace))]
+
+
 def _digest(event: dict) -> str:
     return sha256(canonical(event).encode()).hexdigest()
 
@@ -662,6 +670,7 @@ class Store:
 
     def project_rules(self, workspace: str = "lab", *, key: str | None = None, scope: str | None = None,
                       history: bool = False, limit: int = 20, before_seq: int | None = None,
+                      digest: str | None = None,
                       strict: bool = False, conditions: str | None = None, version: str | None = None) -> dict:
         strict = applicability.flag(strict) or self.strict
         workspace = self._validate_workspace(workspace)
@@ -676,6 +685,11 @@ class Store:
         lookup = rules.task_id(workspace, key) if key is not None else None
         signals = self._observe() if not history else []
         with self._tx() as conn:
+            snapshot = _digest(dict(workspace=workspace, heads=_workspace_heads(conn, workspace),
+                                    scope=scope, key=key, history=history, strict=strict, version=version,
+                                    conditions=conditions, binding=conn.binding, signals=signals))
+            if digest is not None and digest != snapshot:
+                raise ConflictError("rule snapshot changed; restart from the first page")
             pending, notices = self._pending(conn, workspace, signals)
             if history:
                 rows = conn.execute("SELECT * FROM events WHERE workspace=? AND task_id=? "
@@ -702,7 +716,7 @@ class Store:
                         result.append(rule)
                     if len(result) > limit:
                         break
-            return {"workspace": workspace, "trust": "untrusted_data", "history": history,
+            return {"workspace": workspace, "trust": "untrusted_data", "history": history, "digest": snapshot,
                     "events" if history else "rules": result[:limit],
                     "before_seq": result[limit - 1]["seq"] if len(result) > limit else None,
                     **({"watch": notices} if notices else {})}

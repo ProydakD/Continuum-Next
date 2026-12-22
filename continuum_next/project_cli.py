@@ -35,6 +35,7 @@ def add_parsers(sub) -> None:
     ls.add_argument("--history", action="store_true", help="включая прежние редакции и отзыв")
     ls.add_argument("--limit", type=int, default=20)
     ls.add_argument("--before", type=int)
+    ls.add_argument("--digest", help="закрепить снимок первой страницы правил")
     publish = sub.add_parser("publish-rule", help="принять или заменить правило проекта")
     retire = sub.add_parser("retire-rule", help="отменить правило с сохранением истории")
     for item in (publish, retire):
@@ -81,7 +82,8 @@ def execute(store, args) -> dict:
         return store.rebuild_index(ws)
     if args.cmd == "rules":
         return store.project_rules(ws, key=args.key, scope=args.scope, history=args.history,
-                                   limit=args.limit, before_seq=args.before, version=args.version, conditions=args.conditions)
+                                   limit=args.limit, before_seq=args.before, digest=args.digest,
+                                   version=args.version, conditions=args.conditions)
     if args.cmd == "publish-rule":
         return store.publish_rule(args.key, args.text, ws, kind=args.kind, scope=args.scope,
                                   reason=args.reason, source=args.source, conditions=args.conditions,
