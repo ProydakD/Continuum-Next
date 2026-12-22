@@ -132,8 +132,7 @@ def source_candidates(conn: sqlite3.Connection, workspace: str, source: str, fie
         "SELECT task_id FROM search_terms WHERE workspace=? AND token=? ORDER BY task_id", (workspace, token))]
 
 
-def update(conn: sqlite3.Connection, packet: dict) -> int:
-    """Вызывать после записи события. До INSERT журналу нужна ensure_schema."""
+def _projection(packet: dict) -> tuple[tuple, set[str], set[str]]:
     task = packet["task"]
     workspace, task_id = task["workspace"], task["id"]
     keys, title, _ = document(packet)
@@ -151,21 +150,28 @@ def update(conn: sqlite3.Connection, packet: dict) -> int:
                     keys.add(_live_prefix(row["source"], row.get("conditions"), field) + row[field])
     raw = canonical(packet)
     retired = bool(task.get("rule", {}).get("retired"))
+    snapshot = (workspace, task_id, task.get("version"), retired, task["updated_seq"],
+                sha256(raw.encode()).hexdigest(), raw)
+    return snapshot, keys, title
+
+
+def update(conn: sqlite3.Connection, packet: dict) -> int:
+    """Вызывать после записи события. До INSERT журналу нужна ensure_schema."""
+    snapshot, keys, title = _projection(packet)
+    workspace, task_id = snapshot[:2]
     # При продлении аренды или перепроверке меняется снимок, но обычно не
     # термы. Читаем покрывающий индекс одной задачи и пишем только дельту.
     before = dict(conn.execute("SELECT token, in_title FROM search_terms INDEXED BY search_by_task "
                                "WHERE workspace=? AND task_id=?", (workspace, task_id)))
     conn.executemany("DELETE FROM search_terms WHERE workspace=? AND token=? AND task_id=?",
                      ((workspace, term, task_id) for term in before.keys() - keys))
-    conn.execute("INSERT OR REPLACE INTO search_snapshots VALUES(?,?,?,?,?,?,?)", (
-        workspace, task_id, task.get("version"), retired, task["updated_seq"],
-        sha256(raw.encode()).hexdigest(), raw))
+    conn.execute("INSERT OR REPLACE INTO search_snapshots VALUES(?,?,?,?,?,?,?)", snapshot)
     conn.executemany("INSERT OR REPLACE INTO search_terms VALUES(?,?,?,?)", (
         (workspace, key, task_id, key in title) for key in sorted(keys) if before.get(key) != (key in title)))
     conn.execute("DELETE FROM search_dirty WHERE workspace=? AND task_id=?", (workspace, task_id))
     # Полное покрытие известно только при первом событии пространства или
     # после атомарной перестройки. Остальные события не восстанавливают маркер.
-    if task["revision"] == 1 and not conn.execute(
+    if packet["task"]["revision"] == 1 and not conn.execute(
             "SELECT 1 FROM events WHERE workspace=? LIMIT 1 OFFSET 1", (workspace,)).fetchone():
         _seal(conn, workspace)
     return len(keys)

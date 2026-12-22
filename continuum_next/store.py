@@ -223,7 +223,7 @@ class Store:
             """)
 
     @contextmanager
-    def _tx(self, *, write: bool = False) -> Iterator[sqlite3.Connection]:
+    def _tx(self, *, write: bool = False, defer_lock: bool = False) -> Iterator[sqlite3.Connection]:
         # Запуск MCP и поиск в пустой папке не оставляют ни файла, ни каталога.
         # Перечитываем наличие файла: другая сессия могла уже сохранить первую запись.
         if self._deferred and (write or self.path.exists()):
@@ -238,7 +238,7 @@ class Store:
         else:
             conn = self._connect()
         try:
-            conn.execute("BEGIN IMMEDIATE" if write else "BEGIN")
+            conn.execute("BEGIN IMMEDIATE" if write and not defer_lock else "BEGIN")
             project = getattr(self, "project", None)
             conn.binding = review_scope.resolve(project, self.review_scope)
             yield conn
@@ -555,8 +555,22 @@ class Store:
         return {**project.describe(), "strict": self.strict, "binding": review_scope.resolve(project, self.review_scope),
                 "manifest": "approved" if self.watch else "none"}
 
-    def rebuild_index(self, workspace: str = "lab") -> dict:
+    def rebuild_index(self, workspace: str = "lab", *, staged: bool = False) -> dict:
         workspace = self._validate_workspace(workspace)
+        if type(staged) is not bool:
+            raise ValueError("staged must be a boolean")
+        if staged:
+            from . import staged_index
+
+            if self.encoder_dir is not None:
+                raise ValueError("staged rebuild currently requires a lexical index")
+            with self._tx(write=True, defer_lock=True) as conn:
+                report = staged_index.prepare(conn, workspace, lambda key: self._packet(conn, workspace, key))
+                if not staged_index.acquire(conn, workspace):
+                    raise ConflictError("workspace changed during preparation; rebuild the index again")
+                self._prepare_write(conn)
+                staged_index.publish(conn, workspace)
+                return report
         with self._tx(write=True) as conn:
             self._prepare_write(conn)
             return search_index.rebuild(conn, workspace, lambda key: self._packet(conn, workspace, key),
