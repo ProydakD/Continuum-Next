@@ -214,9 +214,12 @@ def execute(args) -> dict:
         if not args.artifact.is_file():
             raise ValueError("ожидается файл артефакта")
         with args.artifact.open("rb") as stream:
-            row["artifact_sha256"] = file_digest(stream, "sha256").hexdigest()
+            digest = file_digest(stream, "sha256").hexdigest()
         if args.suite_digest:
+            if args.artifact.samefile(args.junit) or digest == row["artifact_sha256"]:
+                raise ValueError("--artifact должен отличаться от отчёта JUnit и его копии")
             row["artifact_kind"] = "file"
+        row["artifact_sha256"] = digest
     if args.output:
         if any(source and source.resolve() == args.output.resolve() for source in (args.artifact, args.junit)):
             raise ValueError("квитанция и исходный отчёт должны быть разными файлами")

@@ -133,6 +133,26 @@ class ReceiptTests(unittest.TestCase):
                                '<testcase name="parent"/></testsuite>', encoding="utf-8")
         self.invoke(*cmd, "--pytest-summary", "1 passed, 1 subtest passed", exit_code=2)
 
+    def test_suite_artifact_must_not_be_the_report_or_its_copy(self):
+        body = b'<testsuite time="1"><testcase name="alpha"/></testsuite>'
+        self.report.write_bytes(body)
+        build = self.root / "build"
+        build.write_bytes(b"package")
+        base = [*self.args, "--junit", self.report]
+        cmd = [*base, "--suite-digest", "--output", self.out, "--replace"]
+        self.invoke(*cmd, "--artifact", build)
+        previous = self.out.read_bytes()
+        alias = self.root / "same-file"
+        alias.hardlink_to(self.report)
+        copy = self.root / "report-copy"
+        copy.write_bytes(body)
+        for path in (self.report, alias, copy):
+            with self.subTest(path=path.name):
+                message = self.invoke(*cmd, "--artifact", path, exit_code=2)
+                self.assertIn("JUnit", message)
+                self.assertEqual(self.out.read_bytes(), previous)
+        self.assertEqual(self.invoke(*base, "--artifact", self.report), self.invoke(*base))
+
     def test_bad_reports_and_foreign_paths_do_not_replace_results(self):
         self.out.write_bytes(b'{"other":true}')
         for xml in ('<testsuite tests="4"><testcase/></testsuite>', "<testsuite>",
