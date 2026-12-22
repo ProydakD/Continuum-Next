@@ -16,14 +16,14 @@ from experiments import comparison
 from tools import benchmark_suggestions
 
 ROOT = Path(__file__).resolve().parents[1]
-WATCH = ROOT / "continuum.watch.json"
+WATCH = ROOT / "continuum.pilot-24.watch.json"
 WS = "continuum-next"
 
 
 def _measurements() -> dict:
     rows = Watch(WATCH).observe()
     if not all(row["state"] == "measured" for row in rows):
-        raise ValueError("источники пилота недоступны; проверьте continuum.watch.json")
+        raise ValueError(f"источники пилота недоступны; проверьте {WATCH.name}")
     return {row["source"]: row["observed"]["sha256"] for row in rows}
 
 
@@ -48,17 +48,25 @@ def _verify() -> tuple[str, str, str]:
                "Старые ответы скрыты, соседние правки не заблокированы. Это проверка кода, не ответов модели.")
     observed = benchmark_suggestions.run()
     original = json.loads((ROOT / "artifacts/suggestions-05/summary.json").read_bytes())
-    current = json.loads((ROOT / "artifacts/suggestions-23/summary.json").read_bytes())
-    # Код 2.3 проверяем по его отпечаткам, а не приписываем старому результату новый движок.
-    for field in ("suggestions_sha256", "receipts_sha256"):
+    previous = json.loads((ROOT / "artifacts/suggestions-23/summary.json").read_bytes())
+    current = json.loads((ROOT / "artifacts/suggestions-24/summary.json").read_bytes())
+    for field in ("suggestions_sha256", "receipts_sha256", "node_junit_sha256"):
         if observed[field] != current[field]:
-            raise ValueError(f"изменился код пилота 2.3: {field}")
-    for reference in (original, current):
+            raise ValueError(f"изменился код пилота 2.4: {field}")
+    # Единственное изменение разметки: четыре явные подсказки для ручного контроля порога.
+    warning = "У вывода нет точного машинного критерия. Вручную сверьте порог и смысл замера."
+    added = {1: [0, 2, 3], 4: [1]}
+    for reference in (original, previous, current):
         for field in ("fixture_sha256", "cases", "signals", "manual", "proposed", "published", "exact", "errors"):
             if observed[field] != reference[field]:
                 raise ValueError(f"разошлись результаты подбора оснований: {field}")
-        for actual, expected in zip(observed["trials"], reference["trials"], strict=True):
-            if any(actual[field] != expected[field] for field in ("topic", "labels", "errors", "warnings")):
+        pairs = zip(observed["trials"], reference["trials"], strict=True)
+        for i, (actual, expected) in enumerate(pairs):
+            warnings = expected["warnings"]
+            if reference is not current:
+                warnings = warnings + [[index, warning] for index in added.get(i, [])]
+            if (actual["warnings"] != warnings
+                    or any(actual[field] != expected[field] for field in ("topic", "labels", "errors"))):
                 raise ValueError("изменились привязки или предупреждения в отдельной передаче")
     links = (f"До исправления привязок: точных передач {observed['exact']}/{observed['cases']}, "
              f"ложных связей {observed['errors']['false_links']}. Нужна проверка при смене имени теста.")
@@ -110,7 +118,9 @@ def start(destination: Path | None = None) -> dict:
         benchmark = _record(store, digests, "suggestions", "Точность связей между проверками", links, {
             "cases": "Разметка совпала с исходным набором передач.",
             "parser": "Проверена версия разбора результатов тестов.",
-            "engine": "Отбор заново выполнен кодом 2.3, без публикации.",
+            "engine": "Отбор выполнен заново, без публикации.",
+            "node": "Сверен отпечаток разбора Node JUnit.",
+            "previous": "Отдельно проверена разница четырёх предупреждений с серией 2.3.",
             "baseline": "Проверены исторические привязки, ошибки и предупреждения."})
         guarded = _record(store, digests, "reuse", "Применение решений после изменения API", actions, {
             "comparison:natural-plan": "Проверены целевые решения по API на второй панели.",

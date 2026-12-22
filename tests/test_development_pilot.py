@@ -19,6 +19,19 @@ class DevelopmentPilot(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "привязки"):
                 pilot._verify()
 
+    def test_new_warning_positions_and_node_digest_are_checked(self):
+        changed = pilot.benchmark_suggestions.run()
+        reuse = json.loads((pilot.ROOT / "artifacts/reuse-01/summary.json").read_bytes())
+        with (patch.object(pilot, "_scores", return_value="OK"),
+              patch.object(pilot.comparison, "check_use", return_value=reuse),
+              patch.object(pilot.benchmark_suggestions, "run", return_value=changed)):
+            changed["trials"][1]["warnings"][0][0] = 1
+            with self.assertRaisesRegex(ValueError, "предупреждения"):
+                pilot._verify()
+            changed["node_junit_sha256"] = "0" * 64
+            with self.assertRaisesRegex(ValueError, "node_junit_sha256"):
+                pilot._verify()
+
     def test_self_hosted_archive_and_decision_link_to_the_same_inputs(self):
         with tempfile.TemporaryDirectory() as work:
             db = Path(work) / "nested" / "development.sqlite3"

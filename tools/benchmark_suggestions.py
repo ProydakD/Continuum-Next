@@ -117,6 +117,7 @@ def run(reviewer: str | None = None) -> dict:
         "schema": "continuum.handoff-comparison/1", "fixture_sha256": sha256(raw).hexdigest(),
         "suggestions_sha256": sha256((ROOT / "continuum_next/suggestions.py").read_bytes()).hexdigest(),
         "receipts_sha256": sha256((ROOT / "continuum_next/receipts.py").read_bytes()).hexdigest(),
+        "node_junit_sha256": sha256((ROOT / "continuum_next/node_junit.py").read_bytes()).hexdigest(),
         "cases": len(trials), "signals": sum(len(case["signals"]) for case in fixture["cases"]),
         "manual": sum(len(case["manual"]) for case in fixture["cases"]),
         "proposed": sum(len(row["labels"]) for row in trials), "published": 0,
