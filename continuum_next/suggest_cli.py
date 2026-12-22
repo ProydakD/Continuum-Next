@@ -17,14 +17,16 @@ def add_parsers(sub, save: argparse.ArgumentParser) -> None:
         source.add_argument("--signals", metavar="FILE", help="JSON-массив сигналов или - для stdin")
         source.add_argument("--from-watch", action="store_true", help="разобрать результаты заданий из --watch")
     approval = save.add_mutually_exclusive_group()
-    approval.add_argument("--accept", metavar="DIGEST", help="принять все предложения после просмотра suggest")
+    approval.add_argument("--accept", metavar="DIGEST", help="принять просмотренные предложения (все без --group)")
+    save.add_argument("--group", type=int, action="append", metavar="ID",
+                      help="с --accept опубликовать только группу из suggest; можно повторять")
     approval.add_argument("--auto-type", action="append", choices=AUTO_TYPES,
                           help="записать только этот тип из сверенного отчёта, можно повторять")
 
 
 def requested(args: argparse.Namespace) -> bool:
     return args.cmd == "suggest" or args.from_watch or any(
-        getattr(args, field, None) is not None for field in ("signals", "auto_type", "accept"))
+        getattr(args, field, None) is not None for field in ("signals", "auto_type", "accept", "group"))
 
 
 def execute(store: Store, args: argparse.Namespace) -> dict:
@@ -48,4 +50,4 @@ def execute(store: Store, args: argparse.Namespace) -> dict:
         return suggest(store, args.task, raw, args.workspace)
     return save_suggestions(store, args.task, raw, args.workspace, expected_revision=args.rev,
                             next_step=args.next, result=args.result, release=not args.keep,
-                            accept=args.accept, auto_types=args.auto_type)
+                            accept=args.accept, auto_types=args.auto_type, groups=args.group)

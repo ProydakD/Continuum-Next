@@ -115,6 +115,28 @@ class Suggestions(unittest.TestCase):
         self.assertEqual(preview["digest"], self.preview(rows)["digest"])
         self.assertEqual(before, self.store.audit())
 
+    def test_group_selection_preserves_disagreement_and_full_report_binding(self):
+        rows = [signal(check="x", output="1 passed in 1s"), signal(check="y", output="1 passed in 1s"),
+                signal(check="x", output="1 failed in 1s"), signal(check="z", output="1 passed in 1s")]
+        preview = self.preview(rows)
+        digest = preview["digest"]
+        before = self.store.audit()
+        for bad in ([], [True], [0, 0], [2], [-1], [1, 123], "1"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.save(rows, accept=digest, groups=bad)
+        with self.assertRaises(ValueError):
+            self.save(rows, groups=[0], auto_types=["test"])
+        changed = [*rows[:3], signal(check="different", output="1 passed in 1s")]
+        with self.assertRaises(ConflictError):
+            self.save(changed, accept=digest, groups=[0])
+        self.assertEqual(self.store.audit(), before)
+        saved = self.save(rows, accept=digest, groups=[1, 0])
+        self.assertEqual(saved["report_sha256"], preview["report_sha256"])
+        self.assertEqual(saved["selected_groups"], [0, 1])
+        self.assertEqual(saved["task"]["revision"], 3)
+        self.assertEqual([(c["test"], c["state"]) for c in self.store.handoff(self.key)["claims"]],
+                         [("x", "contested"), ("y", "supported")])
+
     def test_real_test_summaries_do_not_turn_skips_or_infra_errors_into_counterexamples(self):
         self.publish({"kind": "claim", "id": "rows", "test": "test_rows", "text": "Счётчик верен"})
         signals = [
