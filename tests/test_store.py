@@ -134,6 +134,51 @@ class LeaseCases(StoreCase):
         with self.assertRaises(ValueError):
             self.b.checkpoint_task(second, "x", "y", expected_revision=2, entries=[observation("o", "unique")])
 
+    def test_queue_filters_skip_busy_pages_and_pin_expiration_without_writing(self):
+        def ids(page):
+            return [task["id"] for task in page["tasks"]]
+
+        with patch("continuum_next.store.time.time", return_value=100):
+            expired = self.a.create_task("Old", "Work", "Step")["id"]
+            self.a.claim_task(expired, lease_seconds=30, expected_revision=1)
+            soon = self.b.create_task("Soon", "Work", "Step")["id"]
+            self.b.claim_task(soon, lease_seconds=40, expected_revision=1)
+            free = self.a.create_task("Free", "Work", "Step")["id"]
+            mine = self.a.create_task("Mine", "Work", "Step")["id"]
+            self.a.claim_task(mine, lease_seconds=60, expected_revision=1)
+            for i in range(3):
+                busy = self.b.create_task("Busy" + str(i), "Work", "Step")["id"]
+                self.b.claim_task(busy, lease_seconds=90, expected_revision=1)
+        anchor = self.a.audit()
+        with patch("continuum_next.store.time.time", return_value=130):
+            self.assertEqual(ids(self.a.bootstrap(lease="mine")), [mine])
+            self.assertEqual(ids(self.a.bootstrap(lease="expired")), [expired])
+            self.assertEqual(ids(self.a.bootstrap(lease="available", query="Work")), [free, expired])
+            first = self.a.bootstrap(lease="available", limit=1)
+            self.assertEqual(ids(first), [free])
+            self.assertEqual(first["lease_at"], 130)
+        with patch("continuum_next.store.time.time", return_value=140):
+            rest = self.a.bootstrap(lease="available", before_seq=first["before_seq"], at_seq=first["cursor"],
+                                    lease_at=first["lease_at"])
+            self.assertEqual(ids(rest), [expired, self.key])
+            self.assertIsNone(rest["before_seq"])
+            self.assertIsNone(rest["tasks"][0]["lease_active"])
+            self.assertEqual(ids(self.a.bootstrap(lease="expired")), [soon, expired])
+            self.assertEqual(self.a.audit(), anchor)
+            self.b.claim_task(free, expected_revision=1)
+            old = self.a.bootstrap(lease="available", at_seq=first["cursor"], lease_at=first["lease_at"])
+            self.assertEqual(ids(old), [free, expired, self.key])
+            self.assertIsNone(old["tasks"][0]["lease_active"])
+
+    def test_queue_filters_reject_broken_pins(self):
+        options = [dict(lease="unknown"), dict(lease=False), dict(lease_at=1), dict(lease="mine", include_done=True),
+                   dict(lease="mine", before_seq=1), dict(lease="mine", at_seq=1),
+                   dict(lease="mine", lease_at=1), dict(lease="expired", at_seq=1, lease_at=True),
+                   dict(lease="expired", at_seq=1, lease_at=2**63)]
+        for opts in options:
+            with self.subTest(opts=opts), self.assertRaises(ValueError):
+                self.a.bootstrap(**opts)
+
     def test_pinned_bootstrap_keeps_order_state_and_filter_during_other_writes(self):
         middle = self.a.create_task("B", "Work", "Step")["id"]
         newest = self.a.create_task("C", "Work", "Step")["id"]

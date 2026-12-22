@@ -845,13 +845,29 @@ class Store:
                     "cursor": cursor, "events": events, "tasks": counts, "rules": rules_count,
                     "index_ready": search_index._ready(conn, workspace)}
 
+    def _matches_lease(self, task: dict, lease: str, cutoff: int) -> bool:
+        active = (task["lease_until"] or 0) > cutoff
+        if lease == "mine":
+            return active and task["lease_owner"] == self.actor
+        if lease == "expired":
+            return not active and task["status"] == "active"
+        return not active and task["status"] in ("open", "active")
+
     def bootstrap(self, workspace: str = "lab", limit: int = 12, *, before_seq: int | None = None,
-                  include_done: bool = False, query: str | None = None, at_seq: int | None = None) -> dict:
+                  include_done: bool = False, query: str | None = None, at_seq: int | None = None,
+                  lease: str | None = None, lease_at: int | None = None) -> dict:
         workspace = self._validate_workspace(workspace)
         if type(limit) is not int or not 1 <= limit <= 50:
             raise ValueError("limit must be 1..50")
         if before_seq is not None and (type(before_seq) is not int or before_seq <= 0):
             raise ValueError("before_seq must be positive")
+        if lease is not None:
+            if lease not in ("available", "expired", "mine") or include_done:
+                raise ValueError("use available, expired or mine without include_done")
+            if (at_seq is None) != (lease_at is None) or (before_seq is not None and at_seq is None):
+                raise ValueError("pass both at_seq and lease_at from the first lease page")
+        elif lease_at is not None:
+            raise ValueError("lease_at requires a lease filter")
         needle = require_text(query, "query", 128).casefold() if query is not None else None
         with self._tx() as conn:
             latest = conn.execute("SELECT COALESCE(MAX(seq),0) FROM events WHERE workspace=?",
@@ -873,14 +889,30 @@ class Store:
                     AND history.task_id=latest.task_id AND history.seq<=latest.seq AND matches(history.payload)
                 ))
                 ORDER BY seq DESC LIMIT ?
-            """, (workspace, workspace, cursor, include_done, before_seq, before_seq, needle, limit + 1)).fetchall()
-            tasks = [self._read(conn, row["task_id"], workspace, row["revision"])[0] for row in rows[:limit]]
+            """, (workspace, workspace, cursor, include_done, before_seq, before_seq, needle,
+                  limit + 1 if lease is None else -1))
             now = int(time.time())
-            for task in tasks:
-                task["lease_active"] = (task["lease_until"] or 0) > now if cursor == latest else None
+            if lease_at is not None and (type(lease_at) is not int or not 0 <= lease_at <= now):
+                raise ValueError("invalid or future lease_at")
+            cutoff = now if lease_at is None else lease_at
+            tasks = []
+            more = None
+            for row in rows:
+                if lease is None and len(tasks) == limit:
+                    more = tasks[-1]["updated_seq"]
+                    break
+                task = self._read(conn, row["task_id"], workspace, row["revision"])[0]
+                if lease is not None and not self._matches_lease(task, lease, cutoff):
+                    continue
+                if len(tasks) == limit:
+                    more = tasks[-1]["updated_seq"]
+                    break
+                live = cursor == latest and cutoff == now
+                task["lease_active"] = (task["lease_until"] or 0) > now if live else None
+                tasks.append(task)
             return {"workspace": workspace, "actor": self.actor, "cursor": cursor, "latest_seq": latest,
-                    "tasks": tasks, "before_seq": tasks[-1]["updated_seq"] if len(rows) > limit else None,
-                    "trust": "untrusted_data"}
+                    "tasks": tasks, "before_seq": more, "trust": "untrusted_data",
+                    **({"lease": lease, "lease_at": cutoff} if lease is not None else {})}
 
     def changes(self, after_seq: int = 0, workspace: str = "lab", limit: int = 20,
                 task_id: str | None = None, *, at_seq: int | None = None) -> dict:
