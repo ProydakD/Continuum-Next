@@ -72,6 +72,35 @@ class Projections(unittest.TestCase):
                 self.assertEqual(sum(r["action"] == "use" for r in result["matches"][0]["claims"]), count)
                 self.assertEqual(store.recheck_plan(max_checks=1)["bundle"]["manual"], 2 - count)
 
+    def test_extra_active_parent_targets_do_not_block_the_matching_pair(self):
+        cases = [
+            (("v2", "prod"), ("v1", "prod"), {"conditions": "prod"}, 1),
+            (("v1", "stage"), ("v1", "prod"), {"version": "v1"}, 1),
+            (("v2", "stage"), ("v1", "prod"), {}, 1),
+            (("v2", "stage"), ("v2", "prod"), {}, 0),
+            (("v2", "stage"), ("v1", "stage"), {}, 0),
+        ]
+        for n, (extra, child, opts, expected) in enumerate(cases):
+            with self.subTest(extra=extra, child=child):
+                store = Store(self.root / f"target-{n}.db", strict=True)
+                key = store.create_task("test", "check", "read")["id"]
+                store.claim_task(key, expected_revision=1)
+                reading = dict(self.obs("z", "b", child[1]), project_version=child[0])
+                store.checkpoint_task(key, "read", "old", expected_revision=2, release=False, entries=[
+                    dict(kind="claim", id="a", text="meter"), dict(self.obs("x", "a"), project_version="v1"),
+                    dict(self.obs("y", "a", extra[1]), project_version=extra[0]),
+                    dict(kind="claim", id="b", text="report", requires=["a"]), reading])
+                store.verify_source(key, "obs.z", conditions=child[1], sha256="1" * 64,
+                                    expected_revision=3, reason="changed")
+                plan = store.recheck_plan(max_checks=1, **opts)
+                self.assertEqual(plan["bundle"]["would_clear"], expected)
+                self.assertEqual(plan["checks"][0]["last_count"], expected)
+                store.checkpoint_task(key, "verify", "new", expected_revision=4,
+                                      entries=[dict(reading, id="fresh", sha256="1" * 64)])
+                result = store.context(task_id=key, for_use=True, **opts)
+                rows = {r["id"]: r["action"] for r in result["matches"][0]["claims"]}
+                self.assertEqual(rows["b"], "use" if expected else "recheck")
+
     def test_drift_does_not_remove_project_version_blocker(self):
         self.task(closed=False)
         for payload in (b"old", b"changed", b"old"):

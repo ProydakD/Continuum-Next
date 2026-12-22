@@ -75,9 +75,6 @@ def _obstacles(packet, rows, meta, signals, checks):
         groups = inherited[key] = {}
         benches = environments[key] = set()
         revisions = versions[key] = set()
-        for parent in claim["requires"]:
-            benches.update(environments[parent])
-            revisions.update(versions[parent])
         supports = [obs for obs in evidence[key] if obs["stance"] == "supports"]
         conflict = key in opposed or claim["conflicts_with"] or len(supports) != len(evidence[key])
         target_version = meta["version"] or task.get("version")
@@ -98,15 +95,25 @@ def _obstacles(packet, rows, meta, signals, checks):
             else:
                 unknown = any(not project_version(task, obs) for obs in supports)
                 version_block = "version_unknown" if unknown else "version_different"
+        points = set()
         for obs in supports:
             if row["active"] and obs["id"] not in row["active"]:
                 continue
-            benches.add(obs.get("conditions") or obs.get("verification", {}).get("conditions"))
-            revisions.add(target_version if row["complete_basis"] else project_version(task, obs))
+            env = obs.get("conditions") or obs.get("verification", {}).get("conditions")
+            revision = target_version if row["complete_basis"] else project_version(task, obs)
+            benches.add(env)
+            revisions.add(revision)
+            points.add((meta["conditions"] or env, revision))
         if row["usable"]:
             continue
         for parent in claim["requires"]:
             groups.update(inherited[parent])
+            # Дополнительное подтверждение на другом стенде не мешает, если
+            # всякая предлагаемая пара уже покрыта активной предпосылкой.
+            if points and points <= rows[parent]["targets"]:
+                continue
+            benches.update(environments[parent])
+            revisions.update(versions[parent])
         if conflict or claim["state"] == "contested":
             groups[key, "conflict"] = []
         if claim["withdrawal"]:
