@@ -145,6 +145,10 @@ def parser() -> argparse.ArgumentParser:
             cmd.add_argument("--conclusion", action="append", help="ID принятого вывода, можно повторять")
         if name == "reopen":
             cmd.add_argument("--reason", required=True)
+    export = sub.add_parser("export-history", help="проверить и выгрузить сырые события одной задачи в новый JSONL")
+    export.add_argument("task")
+    export.add_argument("output", type=Path)
+    export.add_argument("--at", type=int, help="включительно до ревизии задачи (не общего курсора)")
     hist = sub.add_parser("history", help="публичный журнал в JSON")
     hist.add_argument("--task")
     hist.add_argument("--at-seq", type=int, help="верхняя граница истории: cursor первой страницы")
@@ -342,6 +346,8 @@ def execute(args: argparse.Namespace) -> dict | None:
                          max_cost=args.max_cost, max_risk=args.max_risk, max_seconds=args.max_seconds,
                          retry_failed=args.retry_failed, strict=store.strict,
                          objective=args.objective, compare_history=args.compare_history)
+    if cmd == "export-history":
+        return store.export_history(args.task, args.output, ws, revision=args.at)
     if cmd == "history":
         return store.changes(args.after, ws, args.limit, args.task, at_seq=args.at_seq)
     if cmd == "audit":
@@ -406,6 +412,9 @@ def render(result: dict) -> str:
                 f"аренда истекла {tasks['expired']}, завершено {tasks['done']}.\n"
                 f"Правила: опубликовано {rules['published']}, отозвано {rules['retired']}. "
                 "Применимость не проверялась.")
+    if result.get("schema") == "continuum.history-file/1":
+        return (f"{result['task_id']} · ревизия {result['revision']} · {result['bytes']} байт\n"
+                f"Сырые события: {result['output']}\nSHA-256: {result['sha256']}")
     if result.get("schema") == "continuum.demo-impact/1":
         where = f"База: {result['demo_db']}\nЗадача: {result['task_id']}" if "demo_db" in result else (
             "Временная база удалена. Ваша рабочая память не изменена.")

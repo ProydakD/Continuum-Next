@@ -2,6 +2,8 @@ from contextlib import closing
 from hashlib import sha256
 import json
 from pathlib import Path
+import subprocess
+import sys
 import sqlite3
 import tempfile
 import unittest
@@ -22,6 +24,27 @@ class TaskHistoryFile(unittest.TestCase):
         self.store.claim_task(self.key, expected_revision=1)
         self.store.checkpoint_task(self.key, "Ещё", "Итог", expected_revision=2)
         self.out = self.root / "task.jsonl"
+
+    def cli(self, *args):
+        return subprocess.run([sys.executable, "-B", "-X", "utf8", "-m", "continuum_next",
+                               "--db", str(self.store.path), *map(str, args)],
+                              capture_output=True, encoding="utf-8", timeout=20)
+
+    def test_cli_writes_bounded_receipt_and_does_not_replace(self):
+        args = ["export-history", self.key, self.out, "--at", "2"]
+        result = self.cli("--json", *args)
+        self.assertEqual((result.returncode, result.stderr), (0, ""))
+        receipt = json.loads(result.stdout)
+        self.assertEqual(receipt["revision"], 2)
+        self.assertEqual(receipt["sha256"], sha256(self.out.read_bytes()).hexdigest())
+        self.assertNotIn("Первая", result.stdout)
+        self.assertEqual(self.cli(*args).returncode, 2)
+        self.assertEqual(self.cli("export-history", self.key, self.root / "wrong.txt").returncode, 2)
+        self.assertEqual(self.cli("export-history", self.key, self.root / "future.jsonl", "--at", "4").returncode, 3)
+        self.assertFalse((self.root / "future.jsonl").exists())
+        text = self.cli("export-history", self.key, self.root / "copy.jsonl")
+        self.assertIn("ревизия 3", text.stdout)
+        self.assertNotIn("Первая", text.stdout)
 
     def test_exact_history_in_one_pass_with_interleaved_tasks(self):
         before = self.store.audit()
