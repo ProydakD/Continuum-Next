@@ -188,10 +188,10 @@ class Query:
                 self.terms[alias] = (next(iter(slots)), 2)
         self.explicit_names: set[str] = set()
         if query and semantic is not False:
-            self._expand_name(query, embedded=False)
+            self._expand_name(query)
             for token in _NAME.findall(query):
                 if token != query:
-                    self._expand_name(token, embedded=True)
+                    self._expand_name(token)
         if not focus and not self.terms:
             raise ValueError("context needs search terms or a task_id")
         self.vectors = None
@@ -200,13 +200,13 @@ class Query:
 
             self.vectors = Similarities(encoder_dir, text, full_scan)
 
-    def _expand_name(self, token: str, *, embedded: bool) -> None:
+    def _expand_name(self, token: str) -> None:
         forms = _identifier_forms(token)
         if not forms:
             return
         name = _alias(token)
         slot = self.terms[name][0] if name in self.terms else name
-        if embedded:
+        if " " not in token:
             # Только целое составное имя, не его отдельные части или синонимы.
             self.explicit_names.add(name)
             self.explicit_names.update(forms)

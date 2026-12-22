@@ -31,6 +31,19 @@ class PhraseSearchTests(unittest.TestCase):
                              ["matches"][0]["task_id"], other)
             self.assertEqual(self.store.context(**args, task_id=other)["matches"][0]["task_id"], other)
 
+    def test_compound_name_outranks_loose_words_with_or_without_question(self):
+        target = self.store.create_task("errorCode", "API", "Next")["id"]
+        for i in range(6):
+            self.store.create_task(f"Report {i}", "error code", "Next")
+        for text in ("error_code", "где error_code", "error-code", "errorCode"):
+            options = dict(query=text, semantic=True, limit=1)
+            indexed = self.store.context(**options)
+            self.assertEqual(self.store.context(**options, full_scan=True), indexed)
+            self.assertEqual(indexed["matches"][0]["task_id"], target)
+        self.assertNotEqual(self.store.context("error_code")["matches"][0]["task_id"], target)
+        exact = self.store.create_task("error_code", "API", "Next")["id"]
+        self.assertEqual(self.store.context("error_code", semantic=True)["matches"][0]["task_id"], exact)
+
     def test_only_whole_unambiguous_names_expand(self):
         key, _ = _record(self.store, "ui", "JavaScript", "HTTPRetryDelay")
         query = "Актуален ли http_retry_delay?"
