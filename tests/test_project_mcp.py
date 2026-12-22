@@ -112,6 +112,12 @@ class ProjectMCP(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(last["verifications"][0]["pending"])
             historical = await self.call("handoff", task_id=key, revision=3)
             self.assertEqual(historical["claims"][0]["state"], "supported")
+            detail = await self.call("handoff", task_id=key, revision=3, metadata_field="objective",
+                                     watch_digest=preview["digest"])
+            self.assertEqual(detail["value"], "QA")
+            self.assertEqual(detail["watch_digest"], preview["digest"])
+            await self.call("handoff", task_id=key, revision=3, metadata_field="objective",
+                            watch_digest="1" * 64, error=True)
             for name, fields in [("select", dict(claim_ids=["invoice"])),
                                  ("recommend", dict(version="v1", conditions="test"))]:
                 result = await self.call(name, task_id=key, revision=3, watch_digest=preview["digest"], **fields)
@@ -174,6 +180,18 @@ class ProjectMCP(unittest.IsolatedAsyncioTestCase):
                 page = await self.call("handoff", task_id=key, revision=3, offset=page["next_offset"])
                 ids.extend(row["id"] for row in page["claims"])
             self.assertEqual(ids, [e["id"] for e in entries])
+            self.assertEqual(len(page["task"]["result_preview"]), 180)
+            self.store.claim_task(key, "demo", expected_revision=3)
+            self.store.finish_task(key, "Закрыта", "demo", expected_revision=4)
+            expected = {"objective": "Я" * 2000, "next_step": "Я" * 2000, "result": "И" * 4000}
+            self.assertEqual(set(page["task"]["metadata_fields"]), set(expected))
+            for name, value in expected.items():
+                detail = await self.call("handoff", task_id=key, revision=3, metadata_field=name)
+                self.assertEqual(detail["head"], page["task"]["head"])
+                self.assertEqual(detail["value"], value)
+            await self.call("handoff", task_id=key, metadata_field="result", error=True)
+            await self.call("handoff", task_id=key, revision=3, metadata_field="result", offset=1, error=True)
+            await self.call("handoff", task_id=key, revision=3, metadata_field="rule", error=True)
 
     async def test_one_review_of_many_observations_fits_in_a_single_event(self):
         key = self.store.create_task("Тест", "Сверка", "Сохранить", "demo")["id"]

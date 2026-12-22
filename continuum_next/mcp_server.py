@@ -145,6 +145,7 @@ def encode(entries: list[Record] | None) -> list:
 
 def _short_task(task: dict) -> dict:
     preview = task.copy()
+    preview["metadata_fields"] = [key for key in ("objective", "next_step", "result", "rule", "origin") if key in task]
     for key in ("objective", "result", "next_step"):
         preview[key + "_preview"] = preview.pop(key)[:180]
     if "rule" in task:
@@ -373,12 +374,25 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
     @tool(READ)
     def continuum_handoff(task_id: TaskId, revision: Revision | None = None, offset: Offset = 0,
                           limit: Annotated[StrictInt, Field(ge=1, le=32)] = 20,
-                          watch_digest: Digest | None = None) -> dict[str, Any]:
+                          watch_digest: Digest | None = None,
+                          metadata_field: Literal["objective", "next_step", "result", "rule", "origin"] | None = None
+                          ) -> dict[str, Any]:
         """Read claims, observations and streams. Pin task.revision and watch.digest (if present) with next_offset.
+        For full preview fields, pin the same revision and request one metadata_field from task.metadata_fields.
         A revision without watch_digest returns the historical journal, not a live preview."""
         if offset and revision is None:
             raise ValueError("pin the first page's revision when using offset")
-        return page(pinned(task_id, revision, watch_digest), offset, limit)
+        if metadata_field is not None and (revision is None or offset):
+            raise ValueError("metadata_field requires a pinned revision and offset=0")
+        packet = pinned(task_id, revision, watch_digest)
+        if metadata_field is None:
+            return page(packet, offset, limit)
+        task = packet["task"]
+        if metadata_field not in task:
+            raise ValueError("metadata field not present on this task")
+        return _bounded({"schema": "continuum.task-field/1", "trust": "untrusted_data", "task_id": task_id,
+                         "revision": revision, "head": task["head"], "watch_digest": watch_digest,
+                         "field": metadata_field, "value": task[metadata_field]})
 
     @tool(READ)
     def continuum_select(task_id: TaskId, claim_ids: Ids, revision: Revision | None = None,

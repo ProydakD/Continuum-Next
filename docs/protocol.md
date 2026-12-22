@@ -17,7 +17,7 @@
 | `list` | `continuum_bootstrap` | Список открытых задач. `query` ищет регистронезависимую подстроку в JSON всех публикаций, включая старые и отозванные. Это навигация, не доказательство. |
 | `new` | `continuum_create_task` | Создание, ревизия 1. Повтор с тем же `request_key` и теми же данными вернёт текущее состояние. Необязательны версия проекта `version` и до 16 ранее созданных задач `related` в том же workspace. |
 | `context` | `continuum_context` | Отбор по фокусу, явным связям, словам, версии. Состояние, источники, попытки, изменения с курсора. |
-| `show` | `continuum_handoff` | Состояние задачи. Передавайте `revision=task.revision`, `watch_digest=watch.digest` при наличии и `offset=next_offset` до null. |
+| `show` | `continuum_handoff` | Передавайте `revision=task.revision`, `watch_digest=watch.digest` при наличии и `offset=next_offset` до null. При `metadata_omitted` отдельно запросите нужный `metadata_field` из `task.metadata_fields` с той же привязкой без offset. Полное поле вернётся в `value`, а не в превью. |
 | `select` | `continuum_select` | От 1 до 16 ID. Поддержанные записи с активными наблюдениями, отклонённые с примером пути до причины, общие предпосылки в `basis`. |
 | `claim`, `renew` | `continuum_claim_task`, `continuum_renew_lease` | Аренда 30–7200 секунд, обычно 600. Если процесс пропал, после истечения аренды другой участник запрашивает актуальную ревизию и забирает задачу. |
 | `save` | `continuum_checkpoint_task` | Одним событием: публикация записей, результат, следующий шаг и по умолчанию освобождение. Удержание: `--keep` / `release=false`. |
