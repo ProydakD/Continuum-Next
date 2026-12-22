@@ -69,6 +69,7 @@ def parser() -> argparse.ArgumentParser:
     ctx.add_argument("--limit", type=int, default=5, help="до 20 задач")
     ctx.add_argument("--max-bytes", type=int, default=24576, help="бюджет компактной справки в UTF-8")
     ctx.add_argument("--since", type=int, help="сравнить с курсором предыдущей справки")
+    ctx.add_argument("--page", help="first для первой страницы задач, далее значение next_page")
     ctx.add_argument("--compact", action="store_true", help="компактный JSON без потери полей")
     ctx.add_argument("--fit-compact", action="store_true", help="добрать записи в бюджет компактного JSON")
     ctx.add_argument("--semantic", action="store_true", help="учитывать локальные группы понятий")
@@ -296,7 +297,7 @@ def execute(args: argparse.Namespace) -> dict | None:
         context = store.context(args.query, ws, task_id=args.task, version=args.version, conditions=args.conditions,
                                 limit=args.limit, max_bytes=args.max_bytes, since=args.since,
                                 semantic=project_cli.semantic(args), full_scan=args.full_scan, for_use=args.for_use,
-                                fit_compact=args.fit_compact)
+                                fit_compact=args.fit_compact, page=args.page)
         return compact_context(context) if args.compact and not args.fit_compact else context
     if cmd == "report":
         from .report import render_report

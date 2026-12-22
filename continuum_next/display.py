@@ -108,8 +108,13 @@ def render_context(result: dict) -> str:
                 lines.append(f"    Основание: {attempt.get('evidence_id', attempt['source'])} · {attempt['source_state']}")
         if card["omitted_claims"] or card["omitted_attempts"]:
             lines.append(f"  Не вошло: выводов {card['omitted_claims']}, попыток {card['omitted_attempts']}.")
+            lines.append(f"  История без текущей сверки: show {card['task_id']} --at {card['revision']}")
     if result["omitted_tasks"]:
         lines.append(f"\nНе вошло задач: {result['omitted_tasks']}.")
+        if result.get("next_page"):
+            lines.append(f"Следующие задачи: повторите поиск с --page {result['next_page']}")
+        else:
+            lines.append("Для обхода всех задач повторите поиск с --page first.")
     return "\n".join(lines)
 
 

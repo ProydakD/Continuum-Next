@@ -288,8 +288,11 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                           limit: Annotated[StrictInt, Field(ge=1, le=20)] = 5, since: Offset | None = None,
                           max_bytes: Annotated[StrictInt, Field(ge=2048, le=24576)] = 24576,
                           compact: StrictBool = False, semantic: StrictBool | Aliases = False,
-                          for_use: StrictBool = False, fit_compact: StrictBool = False) -> dict[str, Any]:
+                          for_use: StrictBool = False, fit_compact: StrictBool = False,
+                          page: Annotated[str, Field(min_length=1, max_length=97)] | None = None) -> dict[str, Any]:
         """Find work by keywords or task and explicit links. Compare a previous cursor via since.
+        For more tasks use page="first", then pass next_page unchanged with the same search until null.
+        If the snapshot changes, restart. For missing records inside a task use handoff, not next_page.
         With compact=true, claims and evidence may use columns/rows; link check_no to checks.number.
         With fit_compact=true, try to add more records within max_bytes using the same compact format.
         Check usable, reasons, source versions, attempt guidance and omissions; use handoff for full records.
@@ -298,7 +301,7 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
         or pass extra word/identifier alias groups. No network."""
         context = store.context(query, workspace, task_id=task_id, version=version, conditions=conditions,
                                 limit=limit, since=since, max_bytes=max_bytes, semantic=semantic, for_use=for_use,
-                                fit_compact=fit_compact)
+                                fit_compact=fit_compact, page=page)
         return compact_context(context) if compact and not fit_compact else context
 
     @tool(READ)

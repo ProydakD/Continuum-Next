@@ -74,7 +74,14 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                                     version="v2", related=[key])
                 ctx = await call("context", task_id=linked["task"]["id"])
                 self.assertEqual(ctx["matches"][1]["attempts"][0]["guidance"], "version_changed")
+                search = {"task_id": linked["task"]["id"], "for_use": True}
+                first = await call("context", **search, limit=1, page="first")
+                token = first["next_page"]
+                tail = await call("context", **search, page=token, compact=True)
+                self.assertEqual([row["task_id"] for row in tail["matches"]], [key])
+                self.assertIsNone(tail["next_page"])
                 await call("claim_task", task_id=key, expected_revision=6)
+                await call("context", **search, page=token, error=True)
                 log = dict(observation, id="log", source=attempt[0]["source"])
                 bound = dict(attempt[0], id="bound", evidence_id="log")
                 await call("checkpoint_task", task_id=key, expected_revision=7, result="Новая сверка",

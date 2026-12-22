@@ -118,6 +118,13 @@ class CLI(unittest.TestCase):
         fitted = self.run_cli(*query, "--fit-compact", "--max-bytes", "2048", plain=True)
         self.assertLessEqual(len(fitted.strip().encode()), 2048)
         self.assertEqual(expand_context(json.loads(fitted))["focus"], b)
+        first = self.run_cli(*query, "--page", "first", "--limit", "1")
+        token = first["next_page"]
+        self.assertIn("--page " + token, self.run_cli(*query, "--limit", "1", "--page", "first", plain=True))
+        tail = self.run_cli(*query, "--page", token, "--fit-compact", "--max-bytes", "4096")
+        self.assertIsNone(tail["next_page"])
+        self.assertEqual([card["task_id"] for card in tail["matches"]], [a])
+        self.run_cli(*query, "--page", token, "--for-use", status=2)
         self.run_cli("context", status=2)
 
     def test_html_report_is_pinned_and_never_overwrites(self):
