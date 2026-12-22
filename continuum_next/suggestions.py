@@ -564,6 +564,13 @@ def suggest(store: Store, task_id: str, signals: list[dict] | bytes | None = Non
     for index, row in _ordered_signals(rows, ledger, attempts):
         draft = "ambiguous_criterion" if index in conflicts else candidate(index, row)
         if isinstance(draft, str):
+            if draft == "changed_criterion" and (key := _check_key(row)) is not None:
+                # Строку нельзя принять, но её отбрасывание не должно
+                # превращать весь несовместимый отчёт в автоматическое «за».
+                name, env = key
+                target, _ = _target(name, ledger, row.get("claim"), conditions=env)
+                if target:
+                    outcomes.setdefault(target, set()).add("criterion_conflict")
             skipped.append({"signal": index, "reason": draft,
                             **({"warning": _WARNINGS[draft]} if draft in _WARNINGS else {})})
             continue

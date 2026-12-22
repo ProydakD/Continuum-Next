@@ -334,6 +334,22 @@ class Suggestions(unittest.TestCase):
         self.assertEqual(result["candidates"][0]["auto_blocked"], "sensitive_report")
         self.assertNotIn("demo", canonical(result))
 
+    def test_skipped_criterion_still_blocks_auto_for_that_target(self):
+        rows = [signal(check="test_schema", actual="XML", expected="XML"),
+                signal(check="test_schema", actual="CSV", expected="JSON"),
+                signal(check="test_schema", output="1 failed"),
+                signal(check="test_rows", output="1 passed")]
+        raw = self.receipt(rows)
+        result = self.save(raw, auto_types=["observation"])
+        self.assertFalse(result["recorded"])
+        self.assertEqual([s["reason"] for s in result["skipped"]], ["changed_criterion"] * 2)
+        suspect, safe = result["candidates"]
+        self.assertEqual(suspect["auto_blocked"], "mixed_outcomes")
+        self.assertTrue(safe["auto_eligible"])
+        self.assertEqual(self.store.handoff(self.key)["claims"][2]["state"], "proposed")
+        self.assertTrue(self.save(raw, auto_types=["test"])["recorded"])
+        self.assertEqual(self.store.handoff(self.key)["claims"][2]["state"], "proposed")
+
     def test_machine_criterion_cannot_be_substituted_even_by_manual_accept(self):
         raw = self.receipt([signal(check="test_schema", actual="CSV", expected="CSV"),
                             signal(check="renamed", claim="schema", actual="CSV", expected="CSV"),
