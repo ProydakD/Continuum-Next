@@ -45,6 +45,24 @@ class LocalEncoder(unittest.TestCase):
         self.outside = self.store.create_task("doctor", "in another project", "plan", workspace="foreign")["id"]
         self.model = FixtureEncoder("first")
 
+    def test_upgrade_builds_requested_vectors_only_on_the_copy(self):
+        target = self.root / "upgraded.db"
+        before = self.store.audit()
+        with self.assertRaisesRegex(ValueError, "model.onnx"):
+            self.store.upgrade_copy(target)
+        self.assertFalse(target.exists())
+        with patch.object(embeddings, "load", return_value=self.model):
+            result = self.store.upgrade_copy(target)
+            sizes = {r["workspace"]: r["encoder"]["vectors"] for r in result["indexes"]}
+            self.assertEqual(sizes, {"foreign": 1, "lab": 2})
+            upgraded = Store(target, encoder_dir=self.root, create=False)
+            self.model.calls.clear()
+            first = upgraded.context("doctor", semantic=True)
+            self.assertEqual(self.model.calls, ["doctor"])
+            self.assertEqual(first, upgraded.context("doctor", semantic=True, full_scan=True))
+        self.assertEqual(upgraded.audit(), before)
+        self.assertEqual(self.store.audit(), before)
+
     def test_explicit_opt_in_and_clear_errors_when_model_or_dependencies_are_missing(self):
         self.assertNotIn("encoder", self.store.context("clinic"))
         with self.assertRaisesRegex(ValueError, "model.onnx"):

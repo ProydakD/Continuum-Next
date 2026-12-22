@@ -31,7 +31,7 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--actor", help="имя участника, обязательно для аренды и записи результата")
     p.add_argument("--json", action="store_true", help="машинный формат")
     p.add_argument("--watch", type=Path, help="доверенный JSON-манифест локальных сверок")
-    p.add_argument("--encoder-dir", type=Path, help="каталог локальной ONNX-модели для reindex и context --semantic")
+    p.add_argument("--encoder-dir", type=Path, help="каталог локальной ONNX-модели для reindex, upgrade и context --semantic")
     sub = p.add_subparsers(dest="cmd", required=True, metavar="команда")
     sub.add_parser("project", help="проверить привязку --auto без создания БД")
     bind = sub.add_parser("bind-archive", help="предпросмотр привязки точного раздела архива к проекту (--auto)")

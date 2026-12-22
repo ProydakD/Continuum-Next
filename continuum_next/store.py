@@ -900,7 +900,7 @@ class Store:
         if destination.exists():
             raise FileExistsError("upgrade requires a new file")
         with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
-            copy = Store(self.backup(Path(temp) / "migration.sqlite3"))
+            copy = Store(self.backup(Path(temp) / "migration.sqlite3"), encoder_dir=self.encoder_dir)
             with copy._tx() as conn:
                 previous = conn.execute("PRAGMA user_version").fetchone()[0]
                 names = [r[0] for r in conn.execute("SELECT DISTINCT workspace FROM events ORDER BY workspace")]
@@ -910,8 +910,8 @@ class Store:
                 conn.execute(f"CREATE INDEX IF NOT EXISTS scoped_by_task ON events(workspace, task_id) "
                              f"WHERE {impact.SCOPED}")
                 conn.execute(f"PRAGMA user_version={SCHEMA}")
-            for name in names or ["lab"]:
-                copy.rebuild_index(name)
+            indexes = [copy.rebuild_index(name) for name in names or ["lab"]]
             verified = [copy.audit(name, anchor=anchors[name]) for name in names]
             copy.backup(destination)
-        return {"db": str(destination), "previous_schema": previous, "schema": SCHEMA, "verified": verified}
+        return {"db": str(destination), "previous_schema": previous, "schema": SCHEMA,
+                "verified": verified, "indexes": indexes}
