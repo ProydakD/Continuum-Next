@@ -1,0 +1,269 @@
+{
+  "schema": "continuum.handoff-comparison/1",
+  "fixture_sha256": "84996cae11c638b332ef19cac13a171463cd18cbc82d76c66640929e13d4cd44",
+  "suggestions_sha256": "f7d6c19ffe40b184b0a7c046b7dbeb7c11d31cc7cb75a8040677b1cb54c4ac6a",
+  "receipts_sha256": "18d329d7457e18b998b92d488e930dc079f93d94e8cff9c0e6edfff669192e9f",
+  "cases": 8,
+  "signals": 30,
+  "manual": 17,
+  "proposed": 17,
+  "published": 0,
+  "exact": 7,
+  "errors": {
+    "missed_bases": 0,
+    "wrong_types": 0,
+    "false_links": 2,
+    "missing_links": 2,
+    "duplicates": 0,
+    "extra": 0
+  },
+  "generation_ms": 22.201,
+  "reviewer": null,
+  "review_seconds": null,
+  "correction_seconds": null,
+  "corrected_exact": null,
+  "trials": [
+    {
+      "topic": "Передача проверки выгрузки",
+      "labels": [
+        [
+          1,
+          "test",
+          [
+            "rows"
+          ]
+        ],
+        [
+          3,
+          "counterexample",
+          [
+            "format"
+          ]
+        ]
+      ],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 0,
+        "missing_links": 0,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 3.216,
+      "warnings": []
+    },
+    {
+      "topic": "Предельная задержка и другой стенд",
+      "labels": [
+        [
+          0,
+          "observation",
+          [
+            "latency"
+          ]
+        ],
+        [
+          2,
+          "counterexample",
+          [
+            "latency"
+          ]
+        ],
+        [
+          3,
+          "observation",
+          [
+            "format"
+          ]
+        ]
+      ],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 0,
+        "missing_links": 0,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 2.538,
+      "warnings": []
+    },
+    {
+      "topic": "Зависимости и неподтверждённое предположение",
+      "labels": [
+        [
+          0,
+          "dependency",
+          [
+            "format"
+          ]
+        ],
+        [
+          1,
+          "dependency",
+          [
+            "format",
+            "rows"
+          ]
+        ],
+        [
+          2,
+          "hypothesis",
+          []
+        ]
+      ],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 0,
+        "missing_links": 0,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 2.81,
+      "warnings": []
+    },
+    {
+      "topic": "Сбой инфраструктуры не опровергает контракт",
+      "labels": [
+        [
+          0,
+          "attempt",
+          [
+            "rows"
+          ]
+        ],
+        [
+          1,
+          "attempt",
+          [
+            "format"
+          ]
+        ],
+        [
+          3,
+          "counterexample",
+          [
+            "client"
+          ]
+        ]
+      ],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 0,
+        "missing_links": 0,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 2.865,
+      "warnings": []
+    },
+    {
+      "topic": "Две версии контракта",
+      "labels": [
+        [
+          1,
+          "counterexample",
+          [
+            "rows"
+          ]
+        ]
+      ],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 0,
+        "missing_links": 0,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 2.782,
+      "warnings": []
+    },
+    {
+      "topic": "Node.js: один успех и один незавершённый запуск",
+      "labels": [
+        [
+          0,
+          "test",
+          [
+            "client"
+          ]
+        ],
+        [
+          1,
+          "attempt",
+          [
+            "client"
+          ]
+        ],
+        [
+          2,
+          "counterexample",
+          [
+            "client"
+          ]
+        ]
+      ],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 0,
+        "missing_links": 0,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 3.22,
+      "warnings": []
+    },
+    {
+      "topic": "Мусор и неподписанные заметки",
+      "labels": [],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 0,
+        "missing_links": 0,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 2.326,
+      "warnings": []
+    },
+    {
+      "topic": "Смена имени проверки: владелец связывает export_row_count с rows",
+      "labels": [
+        [
+          0,
+          "test",
+          [
+            "new:export_row_count"
+          ]
+        ],
+        [
+          1,
+          "dependency",
+          [
+            "new:export_row_count"
+          ]
+        ]
+      ],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 2,
+        "missing_links": 2,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 2.444,
+      "warnings": [
+        [
+          0,
+          "Нет привязки к прежнему выводу в этих условиях. Если проверку переименовали, сверьте ID для claim."
+        ]
+      ]
+    }
+  ]
+}

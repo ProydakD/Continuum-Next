@@ -48,14 +48,18 @@ def _verify() -> tuple[str, str, str]:
                "Старые ответы скрыты, соседние правки не заблокированы. Это проверка кода, не ответов модели.")
     observed = benchmark_suggestions.run()
     original = json.loads((ROOT / "artifacts/suggestions-05/summary.json").read_bytes())
-    for field in ("fixture_sha256", "suggestions_sha256", "receipts_sha256", "cases", "signals", "manual",
-                  "proposed", "published",
-                  "exact", "errors"):
-        if observed[field] != original[field]:
-            raise ValueError(f"разошлись результаты подбора оснований: {field}")
-    for actual, expected in zip(observed["trials"], original["trials"], strict=True):
-        if any(actual[field] != expected[field] for field in ("topic", "labels", "errors", "warnings")):
-            raise ValueError("изменились привязки или предупреждения в отдельной передаче")
+    current = json.loads((ROOT / "artifacts/suggestions-23/summary.json").read_bytes())
+    # Код 2.3 проверяем по его отпечаткам, а не приписываем старому результату новый движок.
+    for field in ("suggestions_sha256", "receipts_sha256"):
+        if observed[field] != current[field]:
+            raise ValueError(f"изменился код пилота 2.3: {field}")
+    for reference in (original, current):
+        for field in ("fixture_sha256", "cases", "signals", "manual", "proposed", "published", "exact", "errors"):
+            if observed[field] != reference[field]:
+                raise ValueError(f"разошлись результаты подбора оснований: {field}")
+        for actual, expected in zip(observed["trials"], reference["trials"], strict=True):
+            if any(actual[field] != expected[field] for field in ("topic", "labels", "errors", "warnings")):
+                raise ValueError("изменились привязки или предупреждения в отдельной передаче")
     links = (f"До исправления привязок: точных передач {observed['exact']}/{observed['cases']}, "
              f"ложных связей {observed['errors']['false_links']}. Нужна проверка при смене имени теста.")
     return transfer, links, actions
@@ -106,7 +110,8 @@ def start(destination: Path | None = None) -> dict:
         benchmark = _record(store, digests, "suggestions", "Точность связей между проверками", links, {
             "cases": "Разметка совпала с исходным набором передач.",
             "parser": "Проверена версия разбора результатов тестов.",
-            "engine": "Отбор заново выполнен тем же кодом, без публикации."})
+            "engine": "Отбор заново выполнен кодом 2.3, без публикации.",
+            "baseline": "Проверены исторические привязки, ошибки и предупреждения."})
         guarded = _record(store, digests, "reuse", "Применение решений после изменения API", actions, {
             "comparison:natural-plan": "Проверены целевые решения по API на второй панели.",
             "comparison:engine": "Контрольные и изменённые контракты проверены по исходной разметке.",
