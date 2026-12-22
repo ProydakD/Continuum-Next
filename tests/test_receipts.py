@@ -155,6 +155,53 @@ class ReceiptTests(unittest.TestCase):
         self.assertEqual(json.loads(output.read_bytes()), row)
         self.assertFalse(self.db.exists())
 
+    def test_watch_tracks_the_suite_and_the_build_without_runtime_noise(self):
+        config = self.root / "manifest.json"
+        spec = dict(kind="test", source="ci:orders", job="check_order", path=self.out.name, conditions="qa",
+                    commit=self.commit)
+
+        def configure(**fields):
+            config.write_text(json.dumps({"workspace": "lab", "sources": [spec | fields]}), encoding="utf-8")
+
+        configure(identity="suite+artifact")
+        build = self.root / "build"
+        build.write_bytes(b"first")
+        args = ["--watch", config, "--actor", "agent"]
+        cmd = [*self.args, "--junit", self.report, "--output", self.out, "--replace"]
+        complete = [*cmd, "--suite-digest", "--artifact", build]
+        body = '<testsuite time="1"><testcase name="alpha"/><testcase name="beta"/></testsuite>'
+        self.report.write_text(body, encoding="utf-8")
+        key = self.invoke("new", "API", "--objective", "Goal", "--next", "Step", "--version", self.commit)["id"]
+        self.invoke(*args, "claim", key, "--rev", "1")
+        first = self.invoke(*complete)
+        preview = self.invoke(*args, "suggest", key, "--from-watch")
+        self.invoke(*args, "save", key, "--rev", "2", "--from-watch", "--accept", preview["digest"],
+                    "--result", "Checked", "--next", "Inspect")
+        self.report.write_text(body.replace('time="1"', 'time="2"'), encoding="utf-8")
+        self.invoke(*complete)
+        self.assertEqual(self.invoke(*args, "scan")["affected_tasks"], 0)
+        self.assertEqual(self.invoke(*args, "context", "--task", key, "--for-use")["matches"][0]
+                         ["claims"][0]["action"], "use")
+        self.report.write_text(body.replace('<testcase name="beta"/>', ''), encoding="utf-8")
+        self.invoke(*complete)
+        self.assertEqual(self.invoke(*args, "scan")["affected_tasks"], 1)
+        self.report.write_text(body, encoding="utf-8")
+        build.write_bytes(b"second")
+        self.invoke(*complete)
+        self.assertEqual(self.invoke(*args, "scan")["affected_tasks"], 1)
+        for incomplete in (cmd, [*cmd, "--suite-digest"]):
+            self.invoke(*incomplete)
+            self.assertEqual(self.invoke(*args, "scan")["signals"][0]["state"], "unavailable")
+            self.assertEqual(self.invoke(*args, "context", "--task", key, "--for-use")["matches"][0]
+                             ["claims"][0]["action"], "recheck")
+        configure(identity="suite")
+        self.assertEqual(self.invoke(*args, "scan")["signals"][0]["observed"]["sha256"], first["suite_sha256"])
+        configure()
+        self.assertEqual(self.invoke(*args, "scan")["signals"][0]["observed"]["sha256"],
+                         sha256(self.report.read_bytes()).hexdigest())
+        configure(identity="unknown")
+        self.invoke(*args, "scan", exit_code=2)
+
     def test_cli_junit_to_watch_to_suggestion_then_drift_at_same_commit(self):
         config = self.root / "manifest.json"
         config.write_text(json.dumps({"workspace": "lab", "sources": [
