@@ -40,7 +40,10 @@ def snapshot(store, workspace, version, conditions, strict, *, focus=None):
         for key in keys:
             packet = store._packet(conn, workspace, key, pending)
             store._restrict_context(conn, packet, signals)
-            rows = evaluate(packet, version=version, conditions=conditions, strict=strict, signals=signals)
+            target = store._target_version(packet["task"], version)
+            if focus is not None:
+                version = target
+            rows = evaluate(packet, version=target, conditions=conditions, strict=strict, signals=signals)
             packets.append((packet, rows))
     meta = dict(workspace=workspace, origin=origin, scope=scope["target"], version=version,
                 conditions=conditions, strict=strict, trust="untrusted_data")
@@ -101,7 +104,7 @@ def _obstacles(packet, rows, meta, signals, checks):
                 current = signal.get("observed") or (_identity(prior) if target == bench else {})
                 check = dict(operation="repeat_test" if claim.get("test") else "verify_source",
                              source=source, previous=_identity(obs), artifact=current,
-                             project_version=meta["version"] or obs.get("project_version") or task.get("version"),
+                             project_version=meta["version"] or task.get("version") or obs.get("project_version"),
                              scope=meta["scope"], conditions=target, observed_conditions=bench,
                              parameters=_digest([claim.get("test"), claim.get("scope"), signal]))
                 if not bench or not check["previous"]:

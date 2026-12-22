@@ -1,0 +1,283 @@
+{
+  "base": "6eecc5008309d1a850428dd94f898d6e243bb5c0",
+  "git_blobs_equal": 621,
+  "crlf_python": 0,
+  "commands": {
+    "tests": {
+      "command": "python -B -X utf8 -m unittest discover -s experiments/continuum3 -t . -v",
+      "seconds": 16.383,
+      "rc": 0
+    },
+    "offline": {
+      "command": "python -B -X utf8 -m experiments.continuum3.runner audit artifacts/continuum3-offline",
+      "seconds": 3.61,
+      "rc": 0
+    },
+    "wrong": {
+      "command": "python -B -X utf8 -m experiments.continuum3.runner audit artifacts/continuum3-wrong",
+      "seconds": 3.037,
+      "rc": 0
+    },
+    "live": {
+      "command": "python -B -X utf8 -m experiments.continuum3.runner audit artifacts/continuum3-live",
+      "seconds": 3.096,
+      "rc": 0
+    },
+    "conflict": {
+      "command": "python -B -X utf8 -m experiments.continuum3.discrepancy --audit artifacts/continuum3-conflict/results.json",
+      "seconds": 0.184,
+      "rc": 0
+    },
+    "report": {
+      "command": "python -B -X utf8 -m experiments.continuum3.report artifacts/continuum3-live",
+      "seconds": 3.006,
+      "rc": 0,
+      "equal": true
+    },
+    "review": {
+      "command": "python -B -X utf8 \"$review/check_30.py\"",
+      "seconds": 0.219,
+      "rc": 0,
+      "equal": true
+    }
+  },
+  "diagnostics": {
+    "handoff": {
+      "slots": 8,
+      "submitted": 6,
+      "inconsistent_forecast": 5,
+      "inconsistent_equal_to_measurement": 5,
+      "original_verified_by_world": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "computed_verified_by_world": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "original_pairs": 0,
+      "computed_pairs": 0,
+      "rows": [
+        {
+          "step": "step-001.json",
+          "world": 0,
+          "episode": 1,
+          "measured": 34,
+          "submitted": 34,
+          "computed": 37,
+          "target": 32,
+          "before": "refuted",
+          "after": "refuted"
+        },
+        {
+          "step": "step-003.json",
+          "world": 0,
+          "episode": 2,
+          "measured": 29,
+          "submitted": 29,
+          "computed": 26,
+          "target": 26,
+          "before": "refuted",
+          "after": "verified"
+        },
+        {
+          "step": "step-018.json",
+          "world": 1,
+          "episode": 2,
+          "measured": 35,
+          "submitted": 35,
+          "computed": 32,
+          "target": 32,
+          "before": "refuted",
+          "after": "verified"
+        },
+        {
+          "step": "step-031.json",
+          "world": 2,
+          "episode": 1,
+          "measured": 29,
+          "submitted": 29,
+          "computed": 34,
+          "target": 34,
+          "before": "refuted",
+          "after": "verified"
+        },
+        {
+          "step": "step-033.json",
+          "world": 2,
+          "episode": 2,
+          "measured": 31,
+          "submitted": 36,
+          "computed": 36,
+          "target": 37,
+          "before": "refuted",
+          "after": "refuted"
+        },
+        {
+          "step": "step-048.json",
+          "world": 3,
+          "episode": 2,
+          "measured": 41,
+          "submitted": 41,
+          "computed": 45,
+          "target": 45,
+          "before": "refuted",
+          "after": "verified"
+        }
+      ]
+    },
+    "solo": {
+      "slots": 8,
+      "submitted": 7,
+      "inconsistent_forecast": 1,
+      "inconsistent_equal_to_measurement": 1,
+      "original_verified_by_world": [
+        1,
+        0,
+        2,
+        1
+      ],
+      "computed_verified_by_world": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "original_pairs": 1,
+      "computed_pairs": 1,
+      "rows": [
+        {
+          "step": "step-005.json",
+          "world": 0,
+          "episode": 1,
+          "measured": 34,
+          "submitted": 36,
+          "computed": 36,
+          "target": 32,
+          "before": "refuted",
+          "after": "refuted"
+        },
+        {
+          "step": "step-007.json",
+          "world": 0,
+          "episode": 2,
+          "measured": 29,
+          "submitted": 26,
+          "computed": 26,
+          "target": 26,
+          "before": "verified",
+          "after": "verified"
+        },
+        {
+          "step": "step-022.json",
+          "world": 1,
+          "episode": 2,
+          "measured": 35,
+          "submitted": 35,
+          "computed": 32,
+          "target": 32,
+          "before": "refuted",
+          "after": "verified"
+        },
+        {
+          "step": "step-035.json",
+          "world": 2,
+          "episode": 1,
+          "measured": 29,
+          "submitted": 34,
+          "computed": 34,
+          "target": 34,
+          "before": "verified",
+          "after": "verified"
+        },
+        {
+          "step": "step-037.json",
+          "world": 2,
+          "episode": 2,
+          "measured": 31,
+          "submitted": 37,
+          "computed": 37,
+          "target": 37,
+          "before": "verified",
+          "after": "verified"
+        },
+        {
+          "step": "step-050.json",
+          "world": 3,
+          "episode": 1,
+          "measured": 42,
+          "submitted": 46,
+          "computed": 46,
+          "target": 46,
+          "before": "verified",
+          "after": "verified"
+        },
+        {
+          "step": "step-052.json",
+          "world": 3,
+          "episode": 2,
+          "measured": 41,
+          "submitted": 45,
+          "computed": 45,
+          "target": 45,
+          "before": "inconsistent",
+          "after": "inconsistent"
+        }
+      ]
+    },
+    "comparisons": [
+      {
+        "world": 0,
+        "initial_plan_requests_equal": true,
+        "BCDE_requests_equal": true,
+        "A_changed_answers_equal": true,
+        "changed_answer": {
+          "action": "RECHECK",
+          "basis": [],
+          "next_source": "S6906",
+          "sources": []
+        }
+      },
+      {
+        "world": 1,
+        "initial_plan_requests_equal": true,
+        "BCDE_requests_equal": true,
+        "A_changed_answers_equal": true,
+        "changed_answer": {
+          "action": "RECHECK",
+          "basis": [],
+          "next_source": "S1723",
+          "sources": []
+        }
+      },
+      {
+        "world": 2,
+        "initial_plan_requests_equal": true,
+        "BCDE_requests_equal": true,
+        "A_changed_answers_equal": true,
+        "changed_answer": {
+          "action": "RECHECK",
+          "basis": [],
+          "next_source": "S3163",
+          "sources": []
+        }
+      },
+      {
+        "world": 3,
+        "initial_plan_requests_equal": true,
+        "BCDE_requests_equal": true,
+        "A_changed_answers_equal": true,
+        "changed_answer": {
+          "action": "RECHECK",
+          "basis": [],
+          "next_source": "S7289",
+          "sources": []
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "clients": [
+    "continuum-next 2.3.0",
+    "continuum-next 2.3.1"
+  ],
+  "before": {
+    "workspace": "lab",
+    "tasks": 6,
+    "events": 16,
+    "anchor": "086c220d38f99d1c48b98c2903f0baa022f331360b9f988ca222b066ebb81e91"
+  },
+  "index_ready": true,
+  "config_points_to_copy": true,
+  "copy_after_write": {
+    "workspace": "lab",
+    "tasks": 7,
+    "events": 17,
+    "anchor": "76d3d1f7b84e4ecf7074bc2fc203b74a196cfcdb9ea9f219a71383a0551ab828"
+  },
+  "old_file_unchanged": true,
+  "rollback": {
+    "workspace": "lab",
+    "tasks": 6,
+    "events": 16,
+    "anchor": "086c220d38f99d1c48b98c2903f0baa022f331360b9f988ca222b066ebb81e91"
+  },
+  "old_actions": {
+    "complete.copy": "use",
+    "complete": "use",
+    "partial.copy": "use",
+    "partial": "use"
+  },
+  "new_actions": {
+    "complete.copy": "use",
+    "complete": "use",
+    "partial.copy": "recheck",
+    "partial": "recheck"
+  }
+}

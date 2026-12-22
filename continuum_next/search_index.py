@@ -8,6 +8,7 @@ from hashlib import sha256
 from heapq import nlargest
 from pathlib import Path
 
+from . import rules
 from .context import assemble
 from .freshness import IDENTITY, UNUSABLE
 from .ledger import canonical
@@ -18,7 +19,7 @@ _TRACKED = ("events", "search_snapshots", "search_terms")
 _TRIGGERS = {f"search_v1_{table}_{op}": (table, op)
              for table in _TRACKED for op in ("insert", "update", "delete")}
 _OBJECTS = (*_TRIGGERS, "search_dirty", "search_snapshots", "search_terms", "search_by_task")
-_COMPLETE = ":complete:v2"  # Не может совпасть с ID задачи.
+_COMPLETE = ":complete:v3"  # 2.3.0 терял версию производного правила, в том числе в ранжировании.
 
 
 def installed(conn: sqlite3.Connection) -> bool:
@@ -211,6 +212,8 @@ def _snapshot(conn: sqlite3.Connection, workspace: str, task_id: str) -> dict:
     packet = json.loads(row[0])
     task = packet["task"]
     if (task["workspace"], task["id"], task["head"]) != (workspace, task_id, row[2]):
+        raise _InvalidSnapshot
+    if rules.legacy_origin(task, packet["claims"]):
         raise _InvalidSnapshot
     return packet
 

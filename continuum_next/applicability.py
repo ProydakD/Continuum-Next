@@ -18,6 +18,18 @@ def measured_sources(signals):
             if s["state"] in ("passed", "measured") and s.get("observed")}
 
 
+def complete_basis(task: dict, claim: dict, *, declared: bool = False) -> bool:
+    return claim.get("complete_basis", declared or task.get("complete_basis", False))
+
+
+def project_version(task: dict, obs: dict) -> str | None:
+    # В правило версии предпосылок копируются отдельно. Утерянный замер
+    # нельзя датировать версией основного вывода.
+    if "rule" in task and obs["claim"] != "rule":
+        return obs.get("project_version")
+    return obs.get("project_version", task.get("version"))
+
+
 def evaluate(packet: dict, *, version: str | None = None, conditions: str | None = None,
              strict: bool = False, signals=(), legacy_selection: bool = False) -> dict:
     """Объединение подтверждений, пересечение обязательных предпосылок в порядке DAG.
@@ -38,7 +50,7 @@ def evaluate(packet: dict, *, version: str | None = None, conditions: str | None
     rows = {}
     for claim in packet["claims"]:
         key = claim["id"]
-        complete = claim.get("complete_basis", task.get("complete_basis", False))
+        complete = complete_basis(task, claim)
         reasons, path, issues = [], [key], {}
         if claim["state"] != "supported":
             reasons.append(claim["state"])
@@ -51,9 +63,11 @@ def evaluate(packet: dict, *, version: str | None = None, conditions: str | None
                 continue
             check = obs.get("verification", {})
             env = obs.get("conditions") or check.get("conditions")
-            revision = obs.get("project_version", task.get("version"))
+            revision = project_version(task, obs)
             identity = {k: obs.get(k, check.get(k)) for k in IDENTITY if k in obs or k in check}
-            if not env and (strict or conditions or not legacy_selection):
+            if claim.get("origin_unresolved"):
+                issues[obs["id"]] = "origin_unresolved"
+            elif not env and (strict or conditions or not legacy_selection):
                 issues[obs["id"]] = "conditions_unknown"
             elif conditions and env != conditions:
                 issues[obs["id"]] = "conditions_different"

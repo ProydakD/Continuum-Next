@@ -1,0 +1,68 @@
+{
+  "legacy": "6eecc5008309d1a850428dd94f898d6e243bb5c0",
+  "before": {
+    "audit": {
+      "workspace": "lab",
+      "tasks": 6,
+      "events": 16,
+      "anchor": "17c6dd9adca38839215e0d67bc0b1b9273c7532f1809a1a08d513be0e849668f"
+    },
+    "events": "7b30c05e021caab63913047ea141ff96f250746e5c84ac1274caa44d2f437b48",
+    "ready": true,
+    "actions": {
+      "v1": {
+        "complete.copy": "use",
+        "complete": "use",
+        "partial.copy": "use",
+        "partial": "use"
+      },
+      "v2": {
+        "complete.copy": "use",
+        "complete": "use",
+        "partial.copy": "use",
+        "partial": "use"
+      },
+      "v3": {
+        "complete.copy": "use",
+        "complete": "use",
+        "partial.copy": "use",
+        "partial": "use"
+      }
+    },
+    "client": "2.3.0"
+  },
+  "after": {
+    "audit": {
+      "workspace": "lab",
+      "tasks": 6,
+      "events": 16,
+      "anchor": "17c6dd9adca38839215e0d67bc0b1b9273c7532f1809a1a08d513be0e849668f"
+    },
+    "events": "7b30c05e021caab63913047ea141ff96f250746e5c84ac1274caa44d2f437b48",
+    "ready": false,
+    "actions": {
+      "v1": {
+        "complete.copy": "use",
+        "complete": "use",
+        "partial.copy": "use",
+        "partial": "use"
+      },
+      "v2": {
+        "complete.copy": "use",
+        "complete": "use",
+        "partial.copy": "recheck",
+        "partial": "recheck"
+      },
+      "v3": {
+        "complete.copy": "use",
+        "complete": "use",
+        "partial.copy": "recheck",
+        "partial": "recheck"
+      }
+    },
+    "client": "2.3.1"
+  },
+  "reindex": true,
+  "upgrade": true,
+  "rollback": true
+}

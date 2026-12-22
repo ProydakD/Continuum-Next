@@ -110,6 +110,73 @@ class WorktreeReview(unittest.TestCase):
                                observation="remeasured", sha256_hex=sha256(self.original).hexdigest())
         self.assertEqual(self.action(store, fresh["task_id"]), "use")
 
+    def test_project_check_does_not_clear_a_checkout_retirement(self):
+        main, exp = [self.open(p, actor="review", strict=True) for p in (self.main, self.exp)]
+        key, ws = self.control, self.ws
+        old, new = (sha256(value).hexdigest() for value in (self.original, self.changed))
+
+        def review(view, digest):
+            change = dict(workspace=ws, source="other", conditions="local", sha256=digest, reason="change")
+            plan = view.impact(**change)
+            self.assertEqual(view.impact(**change, confirm=plan["digest"])["status"], "applied")
+            return plan
+
+        def publish(view, title):
+            return view.remember(title, "text", source="other", conditions="local",
+                                 observation="measure", sha256_hex=old)["task_id"]
+
+        def actions(task, expected):
+            self.assertEqual([self.action(view, task) for view in (main, exp)], expected)
+
+        review(exp, new)
+        actions(key, ["use", "recheck"])
+        revision = main.handoff(key, ws)["task"]["revision"]
+        main.reopen_task(key, "check", "verify", ws, expected_revision=revision)
+        main.claim_task(key, ws, expected_revision=revision + 1)
+        check = dict(conditions="local", reason="old", sha256=old)
+        project = main.with_review_scope("project")
+        project.verify_source(key, "basis", ws, expected_revision=revision + 2, **check)
+        actions(key, ["use", "recheck"])
+        # Тот же замер через пакет записей. Одна проекция не разрешает
+        # применять чужую сверку до локального возврата источника.
+        project.checkpoint_task(key, "verify", "checked", ws, expected_revision=revision + 3,
+                                entries=[dict(kind="verification", target="basis", verdict="checked", **check)],
+                                release=False)
+        actions(key, ["use", "recheck"])
+        late = publish(main, "published in main")
+        actions(late, ["use", "recheck"])
+        before = exp.audit(ws)
+        with self.assertRaises(ConflictError):
+            publish(exp, "blocked")
+        with self.assertRaisesRegex(ConflictError, "superseded"):
+            exp.verify_source(key, "basis", ws, expected_revision=revision + 4, **check)
+        self.assertEqual(exp.audit(ws), before)
+
+        self.assertEqual(len(review(exp, old)["restorations"]), 1)
+        fresh = publish(exp, "after return")
+        actions(fresh, ["use", "use"])
+        actions(key, ["use", "recheck"])
+        actions(late, ["use", "recheck"])
+        # Возврат не меняет ни запись, ни смысл предшествующего события.
+        prior = exp.handoff(key, ws, revision=revision + 3)
+        self.assertEqual(prior["claims"][0]["state"], "stale")
+        new_revision = exp.handoff(key, ws)["task"]["revision"]
+        exp.verify_source(key, "basis", ws, expected_revision=new_revision, **check)
+        actions(key, ["use", "use"])
+        actions(late, ["use", "recheck"])
+
+        review(project, new)
+        for task in (key, late, fresh):
+            actions(task, ["recheck", "recheck"])
+        for view in (main, exp):
+            with self.assertRaises(ConflictError):
+                publish(view, "blocked everywhere")
+            view.rebuild_index(ws)
+            query = dict(workspace=ws, task_id=key, for_use=True)
+            self.assertEqual(view.context(**query), view.context(**query, full_scan=True))
+        with self.assertRaisesRegex(ConflictError, "superseded"):
+            exp.verify_source(key, "basis", ws, expected_revision=exp.get_task(key, ws)["revision"], **check)
+
     def test_boundaries(self):
         change = dict(source="api", conditions="local", reason="observed",
                       sha256=sha256(self.changed).hexdigest(), workspace=self.ws)

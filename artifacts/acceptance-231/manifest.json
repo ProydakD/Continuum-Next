@@ -1,0 +1,156 @@
+{
+  "base": "6eecc5008309d1a850428dd94f898d6e243bb5c0",
+  "core_sha256": "7d350a747dd7dad87a009a41e1d070c2c153276633d77c822ad78e8d77b5bff4",
+  "modules": {
+    "__init__.py": "390c60580afd94cbdd42af6d29034b8c70d76c05dc47ad8f0cf678cfd3330bd1",
+    "__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "applicability.py": "39c117ef676c4d78b4d379624658196567e9df52684c17fe7e94e708a802491c",
+    "archive.py": "2ef2c16c985ac2b980509f4da9e8d703f66859f0097c6a509bf0f322fa5b6fe4",
+    "brief.py": "2172affd58aeb363f94ab6261aa26429e1b611985cf09b186e237e5731a538be",
+    "cli.py": "92e0f36c04d097a640deaed76ccf241c58c8e2e1c9b268bc42b84f5db05bc38a",
+    "compact.py": "843bdb124484463512d9cff96c4dbd1d1afcb1c2582e6f8f395a0e0251987bbe",
+    "context.py": "626a2f8e6dbd8cc2e3af040d1adc37fd7c6b8626eb999f3cd42e79cd474890b4",
+    "demo.py": "d40ddcd748fa199ed2f72cd350798b435ab28a458f430260ce0298aa9fc57ca2",
+    "display.py": "ca7a0b90881aa3d53669c3a181ca04e027020440ee77cf172a96fa7ff31d0c38",
+    "embeddings.py": "e837f367c3a2c1bebf51580818095ec1db9382883c4ac1c60c9784ee11cd9846",
+    "freshness.py": "8a09c44f238300d0efdbfd25f948ff98421f0feaed1ebf652da9886695b42816",
+    "impact.py": "cb2f90eecaad862e65ee3787af79a839a324bac592912f7c00c5a0a75b20b98e",
+    "ledger.py": "cf5f11876c98ed3bc3cb702c1912f1eba6061498fe3bab345db30b7c7494694e",
+    "mcp_server.py": "2786f8c4d4c4985bc7fa1b4afbf5285b5d155481b8b09c28fe28e948644c9df2",
+    "memory.py": "15774674178c78afb780bd5c2758f339e49453d61b34e60188270852cd154e66",
+    "mempalace_import.py": "12fd41873613f30f16c7496646efe9bec70659a046345908b99e369770342f4d",
+    "mempalace_snapshot.py": "199ce018dff6351642ee3705b5be3c0e291d88f14a0acb18beafd0984d5f5140",
+    "planning.py": "97c5a528295c3e1ce528000a758cac1055c62705b97fa3cfd88ce65e4145c82b",
+    "privacy.py": "88e9c61d5066674c9b1a7dbaf5d762f3d7455ce054660d22ff756da3eddc9362",
+    "project_cli.py": "a76abd63f2a6613aa10a81d8326c5aac17f4f1cce866cf13a8d3cb38e61c1ff1",
+    "projects.py": "7ea43ea65addb6acef73991005be7e1aac4ddaa84f4a7ab2ea74f15e57f0cfdb",
+    "receipts.py": "18d329d7457e18b998b92d488e930dc079f93d94e8cff9c0e6edfff669192e9f",
+    "recheck.py": "df021c0b12e0a816b1945bee2dd4849d0c1b4a607feadb90bc6cf5118e090f10",
+    "report.py": "4834acc2ffe16a199f0c2866e64283bb863c79b557ff15f1d36da3e6fcbaaaeb",
+    "review_scope.py": "6e32d71db06654a8996294bbc5d97c7363d07e31c622ce8418e83f732c2036c5",
+    "rules.py": "d416067c0a9b2bb54bb8e39b427ee78eb868aa208dacb5f0dd25b978a883fada",
+    "search.py": "8c00d153809fa69df9a7fed6f902f00b6c104d3a0c4e590bdca8013edd70eb08",
+    "search_index.py": "a5181c57cb7e006783f2dce2d9c0c6bdb8c81281625ee60a5eda437f8592bd90",
+    "selection.py": "3eabb6567bc18685099474675c086c45cd5a647b2f29ad7ffd4f9f1652b2a12d",
+    "store.py": "c223e2e366bd95c4d8f1c163cc79617341979be90622a0479b783b02332172e2",
+    "streams.py": "fb0bd47641fe69a0b5b4e77ba5d2b9ba5e40d8a198a7fb32b6353de2d3b50797",
+    "suggest_cli.py": "cf3193a2975d9d6d3bb19242e4d079ff482dee753137821f828c20b4ec6ac9be",
+    "suggestions.py": "f7d6c19ffe40b184b0a7c046b7dbeb7c11d31cc7cb75a8040677b1cb54c4ac6a",
+    "watch.py": "e8e8b16c0fded7198fa8d07924ef0d76c71a223f386a7959c4bbd8ac32fc78bc"
+  },
+  "package": {
+    "version": "2.3.1",
+    "mcp": "2.3.0",
+    "tools": 30,
+    "sessions": 2,
+    "events": 8,
+    "schema": 3,
+    "status": "passed",
+    "wheel": "continuum_next-2.3.1-py3-none-any.whl",
+    "sha256": "942d85ba18290dd1944d929c16dbff2a8f81a4dd5f33f4e82563bce8fbd956cf",
+    "modules": 35
+  },
+  "tests": {
+    "run": 283,
+    "skipped": 1
+  },
+  "stock": 39,
+  "checks": {
+    "230": {
+      "cmd": "python -B -X utf8 -m tools.upgrade_check_231",
+      "exit": 0,
+      "seconds": 2.508,
+      "unchanged": true
+    },
+    "brief": {
+      "cmd": "python -B -X utf8 tools/brief_pilot.py",
+      "exit": 0,
+      "seconds": 3.346,
+      "unchanged": true
+    },
+    "check-use": {
+      "cmd": "python -B -X utf8 -m experiments.comparison artifacts/comparison-02 --check-use",
+      "exit": 0,
+      "seconds": 2.92,
+      "unchanged": true
+    },
+    "cli": {
+      "cmd": "python -B -X utf8 -m continuum_next --version",
+      "exit": 0,
+      "seconds": 0.177,
+      "unchanged": true
+    },
+    "cold": {
+      "cmd": "python -B -X utf8 tools/cold_start.py",
+      "exit": 0,
+      "seconds": 1.909,
+      "unchanged": true
+    },
+    "comparison1": {
+      "cmd": "python -B -X utf8 -m experiments.comparison artifacts/comparison-01 --audit",
+      "exit": 0,
+      "seconds": 0.148,
+      "unchanged": true
+    },
+    "comparison2": {
+      "cmd": "python -B -X utf8 -m experiments.comparison artifacts/comparison-02 --audit",
+      "exit": 0,
+      "seconds": 0.15,
+      "unchanged": true
+    },
+    "development": {
+      "cmd": "python -B -X utf8 tools/development_pilot.py",
+      "exit": 0,
+      "seconds": 3.436,
+      "unchanged": true
+    },
+    "external": {
+      "cmd": "python -B -X utf8 .work/CONTINUUM-2.3.1-3.0/review/check_23.py",
+      "exit": 0,
+      "seconds": 0.349,
+      "unchanged": true
+    },
+    "pilots": {
+      "cmd": "python -B -X utf8 tools/audit_pilots.py",
+      "exit": 0,
+      "seconds": 0.575,
+      "unchanged": true
+    },
+    "release": {
+      "cmd": "python -B -X utf8 tools/audit_release.py",
+      "exit": 0,
+      "seconds": 0.886,
+      "unchanged": true
+    },
+    "scopes": {
+      "cmd": "python -B -X utf8 .work/CONTINUUM-2.3.1-3.0/review/check_23.py --observe-scopes",
+      "exit": 0,
+      "seconds": 0.768,
+      "unchanged": true
+    },
+    "search": {
+      "cmd": "python -B -X utf8 -m tools.search_gate",
+      "exit": 0,
+      "seconds": 6.234,
+      "unchanged": true
+    },
+    "stock": {
+      "cmd": "python -B -X utf8 -m unittest discover -s stock_audit -v",
+      "exit": 0,
+      "seconds": 1.105,
+      "unchanged": true
+    },
+    "tests": {
+      "cmd": "python -B -X utf8 -m unittest discover -s tests -v",
+      "exit": 0,
+      "seconds": 123.434,
+      "unchanged": true
+    },
+    "upgrade": {
+      "cmd": "python -B -X utf8 -m tools.upgrade_check",
+      "exit": 0,
+      "seconds": 12.175,
+      "unchanged": true
+    }
+  }
+}

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from hashlib import sha256
 
+from . import applicability
 from .freshness import IDENTITY, UNUSABLE
 from .ledger import Ledger, identifier, require_text
 
@@ -41,20 +42,22 @@ def attach_origin(rule: dict, origin: dict, evidence_id: str) -> dict:
         raise ValueError("origin requires an applicable supporting observation with the same identity and conditions")
     task = origin["task"]
     claims = {c["id"]: c for c in origin["claims"]}
-    measured = obs.get("project_version", task.get("version"))
-    if claims[obs["claim"]].get("complete_basis", task.get("complete_basis")):
+    measured = applicability.project_version(task, obs)
+    declared = rule.get("complete_basis", False)
+    complete_rule = declared or applicability.complete_basis(task, claims[obs["claim"]])
+    if complete_rule:
         rule["complete_basis"] = True
-    if not rule.get("complete_basis") and rule.get("project_version") and not measured:
+    if not complete_rule and rule.get("project_version") and not measured:
         raise ValueError("origin has no project version")
-    if measured and not rule.get("complete_basis"):
-        if rule.get("project_version", measured) != measured:
+    if measured:
+        if not complete_rule and rule.get("project_version", measured) != measured:
             raise ValueError("rule and origin have different project versions")
-        rule["project_version"] = measured
+        rule.setdefault("project_version", measured)
     rule["origin"] = {"task_id": task["id"], "revision": task["revision"], "head": task["head"],
                       "claim": obs["claim"], "evidence": evidence_id}
+    # В новых событиях полнота явно задана для каждого узла полного правила.
+    result = {"claim_complete_basis": True} if complete_rule else {}
     parents = claims[obs["claim"]]["requires"]
-    if not parents:
-        return {}
     # Не превращаем зависимый результат теста в независимое правило. Сохраняем
     # снимок проверяемых оснований DAG вместе с адресами в исходной ревизии.
     pending = parents.copy()
@@ -64,15 +67,22 @@ def attach_origin(rule: dict, origin: dict, evidence_id: str) -> dict:
         if name not in needed:
             needed.add(name)
             pending.extend(claims[name]["requires"])
+    if any(claims[name].get("origin_unresolved") for name in needed | {obs["claim"]}):
+        raise ValueError("unresolved origin basis")
+    if not parents:
+        return result
     ids, references, entries = {}, {}, []
     for name, claim in claims.items():
         if name not in needed:
             continue
         key = ids[name] = f"dep.{len(ids) + 1}"
         references[key] = name
+        # Вывод может быть полным сам по себе. Дефолт для родителей
+        # задаёт автор правила, а не перенесённый с вывода флаг.
+        complete = applicability.complete_basis(task, claim, declared=declared)
         entries.append({"kind": "claim", "id": key, "text": claim["text"],
                         "requires": [ids[k] for k in claim["requires"]],
-                        **({"complete_basis": True} if claim.get("complete_basis", task.get("complete_basis")) else {}),
+                        **({"complete_basis": complete} if complete or complete_rule or "complete_basis" in claim else {}),
                         **{k: claim[k] for k in ("scope", "test") if k in claim}})
         supports = [e for e in origin["evidence"] if e["claim"] == name and not e["withdrawal"]
                     and e["stance"] == "supports" and e.get("applicability") not in UNUSABLE and not e.get("watch_issue")
@@ -82,14 +92,48 @@ def attach_origin(rule: dict, origin: dict, evidence_id: str) -> dict:
         for i, support in enumerate(supports, 1):
             obs_id = f"{key}.{i}"
             references[obs_id] = support["id"]
-            project_version = support.get("project_version", task.get("version"))
-            if not project_version and rule.get("project_version") and not rule.get("complete_basis"):
+            project_version = applicability.project_version(task, support)
+            if not project_version and rule.get("project_version") and not complete_rule:
                 raise ValueError("origin prerequisite has no project version")
             entries.append({"kind": "evidence", "id": obs_id, "claim": key, "stance": "supports",
                             **({"project_version": project_version} if project_version else {}),
                             **{k: support[k] for k in ("text", "source", "conditions", *IDENTITY) if k in support}})
     rule["origin"]["basis"] = references
-    return {"basis": entries, "requires": [ids[k] for k in parents]}
+    return {**result, "basis": entries, "requires": [ids[k] for k in parents]}
+
+
+def legacy_origin(task: dict, claims) -> dict | None:
+    if task.get("complete_basis") and "rule" in task and any("complete_basis" not in c for c in claims):
+        return task["rule"].get("origin")
+    return None
+
+
+def restore_basis(task: dict, ledger: Ledger, source: tuple[dict, Ledger] | None) -> None:
+    """В 2.3.0 даже явный True у предка мог прийти из дефолта предыдущего правила."""
+    rule = task["rule"]
+    ref = rule["origin"]
+    prior, proof = source or ({}, Ledger())
+    primary = proof.evidence.get(ref.get("evidence"))
+    claim = proof.claims.get(ref.get("claim"))
+    if not primary or not claim or primary["claim"] != claim["id"] or claim.get("origin_unresolved"):
+        for node in ledger.claims.values():
+            node.update(complete_basis=False, origin_unresolved=True)
+        return
+    # Только неполный исходный вывод доказывает явное объявление автора.
+    # У исправленного старого правила прежний дефолт мог скрыть частичный узел.
+    complete = applicability.complete_basis(prior, claim)
+    declared = not complete and not ("rule" in prior and prior.get("complete_basis"))
+    ledger.claims["rule"]["complete_basis"] = complete or declared
+    if measured := applicability.project_version(prior, primary):
+        task["version"] = rule.setdefault("project_version", measured)
+    for key, parent in ledger.claims.items():
+        if key == "rule":
+            continue
+        original = proof.claims.get(ref.get("basis", {}).get(key))
+        if not original or original.get("origin_unresolved"):
+            parent.update(complete_basis=False, origin_unresolved=True)
+        else:
+            parent["complete_basis"] = applicability.complete_basis(prior, original, declared=declared)
 
 
 def evidence(rule: dict) -> dict:
@@ -117,6 +161,7 @@ def apply(task: dict, ledger: Ledger, event: dict) -> None:
     ledger.reset()
     ledger.publish([*body.get("basis", []),
                     {"kind": "claim", "id": "rule", "text": rule["text"], "scope": rule["scope"],
+                     **({"complete_basis": True} if body.get("claim_complete_basis") else {}),
                      "requires": body.get("requires", [])},
                     evidence(rule)], actor, rev)
     task.update(id=event["task_id"], workspace=event["workspace"], created_at=task.get("created_at", event["at"]),

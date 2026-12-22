@@ -34,7 +34,7 @@ def _digest(event: dict) -> str:
     return sha256(canonical(event).encode()).hexdigest()
 
 
-def _apply(task: dict, ledger: Ledger, event: dict, conn: review_scope.Connection, *, replay=False) -> None:
+def _apply(task: dict, ledger: Ledger, event: dict, conn: review_scope.Connection, *, replay_store=None) -> None:
     """Один интерпретатор для записи и восстановления, без зависимости от текущего времени."""
     action, body = event["action"], event["payload"]
     actor, now, revision = event["actor"], event["at"], event["revision"]
@@ -78,17 +78,19 @@ def _apply(task: dict, ledger: Ledger, event: dict, conn: review_scope.Connectio
             raise ConflictError("task must have a live lease owned by this actor")
         if action == "lease_renewed":
             task["lease_until"] = max(task["lease_until"], now + body["seconds"])
-        elif action == "source_checked":
-            if body["check"].get("verdict") == "invalidated" or review_scope.applies(conn, body.get("review_scope")):
-                ledger.publish([body["check"]], actor, revision)
-        elif action in ("checkpointed", "completed"):
-            entries = body["entries"]
+        elif action in ("source_checked", "checkpointed", "completed"):
+            entries = [body["check"]] if action == "source_checked" else body["entries"]
             if not review_scope.applies(conn, body.get("review_scope")):
                 entries = [row for row in entries if row.get("kind") != "verification"
                            or row.get("verdict") == "invalidated"]
+            elif replay_store is not None:
+                entries = impact.projected_checks(replay_store, conn, ledger, event, entries)
             ledger.publish(entries, actor, revision)
             if prior:
                 impact.mark_inherited(ledger, prior, actor, revision)
+        else:
+            raise ValueError("unknown event action")
+        if action in ("checkpointed", "completed"):
             done = action == "completed"
             if done:
                 claims = ledger.assess()
@@ -96,7 +98,7 @@ def _apply(task: dict, ledger: Ledger, event: dict, conn: review_scope.Connectio
                 blocked = [key for key in conclusions if claims[key]["state"] != "supported"]
                 # Завершение в другой проекции остаётся историческим фактом,
                 # даже если здесь основания неприменимы. Новую запись проверяем всегда.
-                if blocked and not (replay and body.get("review_view")):
+                if blocked and not (replay_store is not None and body.get("review_view")):
                     raise ConflictError("unresolved conclusions: " + ", ".join(blocked))
                 task.update(status="done", next_step="", conclusions=conclusions)
             else:
@@ -104,8 +106,6 @@ def _apply(task: dict, ledger: Ledger, event: dict, conn: review_scope.Connectio
             task["result"] = body["result"]
             if done or body["release"]:
                 task.update(lease_owner=None, lease_until=None)
-        else:
-            raise ValueError("unknown event action")
     task.update(revision=revision, updated_seq=event["seq"], head=event["digest"])
 
 
@@ -268,6 +268,28 @@ class Store:
 
     def _read(self, conn: sqlite3.Connection, task_id: str, workspace: str,
               revision: int | None = None) -> tuple[dict, Ledger]:
+        task, ledger = self._replay(conn, task_id, workspace, revision)
+        pending = []
+        # У 2.3.0 возможны цепочки «правило из правила». Идём только к более
+        # ранним событиям и восстанавливаем снизу вверх, без рекурсии.
+        while ref := rules.legacy_origin(task, ledger.claims.values()):
+            key, rev = ref.get("task_id"), ref.get("revision")
+            pinned = conn.execute("SELECT 1 FROM events WHERE workspace=? AND task_id=? "
+                                  "AND revision=? AND digest=? AND seq<?",
+                                  (workspace, key, rev, ref.get("head"), task["updated_seq"])).fetchone()
+            if not pinned:
+                rules.restore_basis(task, ledger, None)
+                break
+            pending.append((task, ledger))
+            task, ledger = self._replay(conn, key, workspace, rev)
+        while pending:
+            source = task, ledger
+            task, ledger = pending.pop()
+            rules.restore_basis(task, ledger, source)
+        return task, ledger
+
+    def _replay(self, conn: sqlite3.Connection, task_id: str, workspace: str,
+                revision: int | None) -> tuple[dict, Ledger]:
         if revision is not None and (type(revision) is not int or revision < 1):
             raise ValueError("revision must be a positive integer")
         rows = conn.execute("SELECT * FROM events WHERE workspace=? AND task_id=? "
@@ -285,7 +307,7 @@ class Store:
                 if event["action"] == "source_reviewed" and not review_scope.applies(conn, body.get("review_scope")):
                     task.update(revision=event["revision"], updated_seq=event["seq"], head=event["digest"])
                     continue
-                _apply(task, ledger, event, conn, replay=True)
+                _apply(task, ledger, event, conn, replay_store=self)
             except (ConflictError, ValueError, TypeError, KeyError) as exc:
                 raise IntegrityError(f"event {event['seq']}: invalid transition") from exc
         if not task:

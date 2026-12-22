@@ -144,9 +144,11 @@ def scoped_tasks(conn, workspace):
         f"SELECT DISTINCT task_id FROM events WHERE workspace=? AND ({SCOPED})", (workspace,))}
 
 
-def _reviews(store, conn: sqlite3.Connection, workspace: str, *, all_scopes: bool = False):
+def _reviews(store, conn: sqlite3.Connection, workspace: str, *, all_scopes: bool = False,
+             before_seq: int | None = None):
     rows = conn.execute("SELECT * FROM events WHERE workspace=? AND action='source_reviewed' "
-                        "AND request_key IS NOT NULL ORDER BY seq DESC", (workspace,))
+                        "AND request_key IS NOT NULL AND (? IS NULL OR seq<?) ORDER BY seq DESC",
+                        (workspace, before_seq, before_seq))
     for row in rows:
         body = store._decode(row)["payload"]
         scope = body.get("review_scope", {"kind": "project"})
@@ -326,6 +328,30 @@ def publication_history(store, conn, workspace: str, ledger: Ledger, entries: li
     return result
 
 
+def _confirms(check: dict, obs: dict) -> bool:
+    return all(str(check.get(k, "")).strip() == str(obs.get(k, "")).strip() for k in IDENTITY)
+
+
+def projected_checks(store, conn, ledger: Ledger, event: dict, entries: list) -> list:
+    """Сверка могла пройти в другой копии, где эту идентичность не отзывали."""
+    matches = {}
+    for i, row in enumerate(entries):
+        if isinstance(row, dict) and row.get("kind") == "verification" and row.get("verdict") == "checked":
+            key = row["target"]
+            if (key in ledger.evidence and ledger.checks.state(key) == "stale"
+                    and _confirms(row, ledger.evidence[key])):
+                matches[i] = key
+    if not matches:
+        return entries
+    # Важен префикс журнала ДО сверки. Позднейший возврат разрешает новый
+    # замер, но не делает ранее отвергнутую сверку действительной задним числом.
+    workspace = event["workspace"]
+    history = _reviews(store, conn, workspace, before_seq=event["seq"])
+    observations = [ledger.evidence[key] for key in set(matches.values())]
+    blocked = inherited(store, conn, workspace, observations, history=history)
+    return [row for i, row in enumerate(entries) if matches.get(i) not in blocked]
+
+
 def publication_checks(store, conn: sqlite3.Connection, workspace: str, ledger: Ledger, entries: list,
                        *, history=None, validate: bool = True) -> dict:
     """Сверка старой копии не отменяет подтверждённое изменение в пространстве."""
@@ -350,7 +376,7 @@ def publication_checks(store, conn: sqlite3.Connection, workspace: str, ledger: 
         if not validate or not isinstance(key, str) or key not in prior:
             continue
         for check in checked.get(key, []):
-            if all(str(check.get(k, "")).strip() == str(obs.get(k, "")).strip() for k in IDENTITY):
+            if _confirms(check, obs):
                 raise ConflictError("source version superseded; confirm a return with impact or scan first")
     return {key: item for key, item in prior.items() if key not in ledger.evidence}
 
