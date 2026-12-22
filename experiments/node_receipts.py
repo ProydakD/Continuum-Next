@@ -1,9 +1,10 @@
-"""Сравнение трёх представлений одного node --test. Только заданные здесь программы."""
+"""Сравнение представлений одного node --test и квитанции по его коду. Только заданные здесь программы."""
 from __future__ import annotations
 
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
 from continuum_next import Store
@@ -20,7 +21,20 @@ CASES = {
     "empty": "describe('suite',()=>{});",
     "nested": "describe('suite',()=>describe('subs',()=>{it('a',()=>{});it('b',()=>{});}));",
     "log": "test('alpha',()=>console.log('1 failed download'));",
+    "nested_fail": "describe('S',()=>describe('I',()=>{it('a',()=>{throw Error()});it('b',()=>{throw Error()});}));",
+    "suite_todo": "describe('S',()=>{it.todo('T',()=>{throw Error()});it('P',()=>{});});",
+    "mixed_empty": "describe('empty',()=>{});test('x',()=>{});",
+    "nested_test": "test('parent',async t=>{await t.test('t',()=>{});});",
+    "empty_file": "",
     "mixed": "test.skip('ignored',()=>{});test('bad',()=>{throw Error('assert')});",
+}
+
+
+EXPECTED = {
+    "pass": "passed", "fail": "failed", "after": "unavailable", "before": "cancelled",
+    "todo": "skipped", "skip": "skipped", "empty": "unavailable", "nested": "passed",
+    "log": "passed", "mixed": "failed", "nested_fail": "failed", "suite_todo": "skipped",
+    "mixed_empty": "rejected", "nested_test": "rejected", "empty_file": "passed",
 }
 
 
@@ -31,6 +45,18 @@ def run_node(folder, script):
     for name in ("tap", "spec", "junit"):
         args += ["--test-reporter=" + name, "--test-reporter-destination=" + name]
     return subprocess.run([*args, test.name], cwd=folder, capture_output=True, timeout=20).returncode
+
+
+def node_receipt(path, code):
+    result = subprocess.run(
+        [sys.executable, "-B", "-X", "utf8", "-m", "continuum_next", "--json", "receipt",
+         "--kind", "test", "--job", "unit", "--commit", "a" * 40, "--conditions", "local",
+         "--junit", str(path), "--node-junit", "--exit-code", str(code)],
+        capture_output=True, timeout=30)
+    if result.returncode == 2 and b"ValueError:" in result.stderr and not result.stdout:
+        return "rejected"
+    result.check_returncode()
+    return json.loads(result.stdout)["status"]
 
 
 def evaluate(folder):
@@ -52,10 +78,14 @@ def evaluate(folder):
             row["junit"] = _junit(work / "junit")["status"]
         except ValueError:
             row["junit"] = "rejected"
+        row["node_receipt"] = node_receipt(work / "junit", row["exit"])
     assert store.audit() == anchor
     return rows
 
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as work:
-        print(json.dumps(evaluate(Path(work)), sort_keys=True))
+        outcomes = evaluate(Path(work))
+        print(json.dumps(outcomes, sort_keys=True))
+        if {key: row["node_receipt"] for key, row in outcomes.items()} != EXPECTED:
+            raise SystemExit("Node receipt mismatch")
