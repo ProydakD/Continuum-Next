@@ -123,7 +123,7 @@ def _claim_rows(packet: dict, version: str | None, conditions: str | None, for_u
 
 def _attempts(packet: dict, version: str | None, conditions: str | None, terms: Query) -> list:
     plans = {p["id"]: p for p in packet["experiments"] if not p.get("withdrawal")}
-    reports = {r["id"]: r for r in attempt_history(packet["attempts"], plans, version, conditions)[0]}
+    reports = {r["id"]: r for r in attempt_history(packet, plans, version, conditions)[0]}
     results = []
     for attempt in reversed(packet["attempts"]):
         report = reports.get(attempt["id"])

@@ -4,6 +4,7 @@ from __future__ import annotations
 from itertools import combinations
 from math import fsum
 
+from .applicability import project_version
 from .freshness import UNUSABLE
 from .ledger import check_fields, identifier, references, require_complete_handoff, require_text
 
@@ -110,9 +111,10 @@ def _method(row: dict) -> tuple:
     return row["text"], frozenset(row["hypotheses"])
 
 
-def attempt_history(rows: list, plans: dict, version: str | None, conditions: str | None, *,
+def attempt_history(packet: dict, plans: dict, version: str | None, conditions: str | None, *,
                     retry_failed: list[str] | None = None) -> tuple[list, set, list]:
     """Единый разбор до ограничения размера справки. Не смешивать опыты в разных условиях."""
+    evidence = {obs["id"]: obs for obs in packet.get("evidence", [])}
     attempts, warnings = [], []
     attempted = set()
     observed = {}
@@ -123,13 +125,21 @@ def attempt_history(rows: list, plans: dict, version: str | None, conditions: st
         pending = {identifier(key) for key in retry_failed}
         if len(pending) != len(retry_failed):
             raise ValueError("retry_failed requires distinct attempt IDs")
-    for row in rows:
+    for row in packet.get("attempts", []):
         if row.get("withdrawal"):
             continue
         reasons = _differences(row, version, conditions)
         if "experiment" in row and row["experiment"] not in plans:
             reasons.append("experiment_withdrawn")
-        if row.get("source_state") in UNUSABLE or row.get("source_state") == "withdrawn" or row.get("watch_issue"):
+        if key := row.get("evidence_id"):
+            obs = evidence.get(key)
+            if obs is None:
+                raise ValueError("the handoff is missing referenced attempt evidence")
+            observed_version = project_version(packet["task"], obs)
+            if observed_version and observed_version != row["version"]:
+                row = dict(row, source_issue="version_different")
+        if (row.get("source_state") in UNUSABLE or row.get("source_state") == "withdrawn"
+                or row.get("watch_issue") or row.get("source_issue")):
             if not reasons:
                 warnings.append({"reason": "review_attempt_source", "attempt": row["id"], "source": row["source"]})
             reasons.append("needs_revalidation")
@@ -209,7 +219,7 @@ def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int |
 
     plans = {p["id"]: p for p in packet.get("experiments", []) if not p.get("withdrawal")}
     relevant = {h for p in plans.values() if not _differences(p, version, conditions) for h in p["hypotheses"]}
-    attempts, attempted, warnings = attempt_history(packet.get("attempts", []), plans, version, conditions,
+    attempts, attempted, warnings = attempt_history(packet, plans, version, conditions,
                                                     retry_failed=retry_failed)
     relevant.update(h for a in attempts if not a["reasons"] for h in a["hypotheses"])
     claims = [c for c in packet["claims"] if c["id"] in relevant]

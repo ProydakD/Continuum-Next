@@ -25,7 +25,7 @@ def brief(store, workspace, task_id, *, version=None, conditions=None, strict=No
                                   accepted_at_close=key in task["conclusions"],
                                   requires=claim["requires"], evidence=sorted(row["active"])))
     plans = {p["id"]: p for p in packet["experiments"] if not p.get("withdrawal")}
-    attempts, _, alerts = attempt_history(packet["attempts"], plans, meta["version"], meta["conditions"])
+    attempts, _, alerts = attempt_history(packet, plans, meta["version"], meta["conditions"])
     for row in attempts:
         if row["status"] == "failed":
             failures.append(dict(attempt=row["id"], guidance="compare_conditions" if row["reasons"] or not (

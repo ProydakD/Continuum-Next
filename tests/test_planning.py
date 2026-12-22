@@ -134,6 +134,26 @@ class PlanningHistory(unittest.TestCase):
         self.store.checkpoint_task(self.key, "Следующий опыт", "Отчёт", expected_revision=revision,
                                    entries=entries, release=False)
 
+    def test_proof_from_different_project_version_is_not_a_refutation(self):
+        seen, = example("plan-observation")
+        proof = dict(kind="evidence", id="reading", claim="input", source=seen["source"],
+                     text="15", stance="supports", project_version="v2", version="trace:1",
+                     conditions=seen["conditions"])
+        self.save(3, [proof, dict(seen, evidence_id="reading")])
+        query = dict(task_id=self.key, version="v1", conditions=seen["conditions"])
+        result = choose(self.store.handoff(self.key))
+        self.assertEqual(result["excluded_hypotheses"], [])
+        self.assertEqual(result["recommended"], "trace")
+        self.assertEqual(result["attempts"][0]["source_issue"], "version_different")
+        self.assertEqual(result["warnings"][0]["reason"], "review_attempt_source")
+        ctx = self.store.context(**query)
+        self.assertEqual(ctx, self.store.context(**query, full_scan=True))
+        self.assertEqual(ctx["matches"][0]["attempts"][0]["guidance"], "needs_revalidation")
+        self.assertIn("review_attempt_source", str(self.store.brief(**query)))
+        self.save(4, [dict(proof, id="right", project_version="v1"),
+                      dict(seen, id="again", evidence_id="right")])
+        self.assertEqual(choose(self.store.handoff(self.key))["recommended"], "compare")
+
     def test_missing_counterexample_cannot_eliminate_hypotheses(self):
         seen, = example("plan-observation")
         proof = dict(kind="evidence", id="counter", claim="input", source=seen["source"],
