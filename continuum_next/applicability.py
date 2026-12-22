@@ -105,8 +105,11 @@ def evaluate(packet: dict, *, version: str | None = None, conditions: str | None
         for parent in claim["requires"]:
             previous = rows[parent]
             if not previous["usable"]:
+                # При разных препятствиях первая причина относится к самому
+                # тезису. Одинаковую причину отслеживаем до её основания.
+                if not reasons or claim["state"] != "supported" or reasons[0] == previous["reasons"][0]:
+                    path.extend(previous["example_path"])
                 reasons.append("prerequisite")
-                path.extend(previous["example_path"])
                 break
             if targets:
                 targets.intersection_update(previous["targets"])

@@ -54,6 +54,24 @@ class Applicability(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "complete handoff"):
                 select_claims(partial, ["B"])
 
+    def test_local_reason_and_suggested_check_point_to_the_same_claim(self):
+        entries = chain()
+        entries[0]["test"] = "calibrate"
+        entries[1]["project_version"] = "v2"
+        entries[2]["test"] = "measure"
+        self.store.checkpoint_task(self.key, "more", "paired", expected_revision=2, entries=entries)
+        selection = self.store.select(self.key, ["B"], conditions="staging", version="v1")
+        item, = selection["excluded"]
+        self.assertEqual(item["reason"], "conditions_different")
+        self.assertEqual(item["example_path"], ["B"])
+        self.assertEqual(item["suggested_check"], "measure")
+        self.assertEqual(item["blocked_by"], ["A"])
+        same = self.read(conditions="staging", version="v1")
+        self.assertEqual(same["example_path"], item["example_path"])
+        self.assertIn("prerequisite", same["reasons"])
+        other = self.store.select(self.key, ["B"], conditions="prod", version="v1")["excluded"][0]
+        self.assertEqual((other["example_path"], other["suggested_check"]), (["B", "A"], "calibrate"))
+
     def test_select_names_the_projected_blocker(self):
         entries = chain()
         entries[0]["test"] = "calibrate"
