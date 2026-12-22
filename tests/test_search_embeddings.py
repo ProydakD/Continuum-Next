@@ -8,7 +8,7 @@ from hashlib import sha256
 from pathlib import Path
 from unittest.mock import patch
 
-from continuum_next import Store, embeddings
+from continuum_next import ConflictError, Store, embeddings
 from continuum_next.compact import compact_context, expand_context
 
 
@@ -44,6 +44,84 @@ class LocalEncoder(unittest.TestCase):
         self.other = self.store.create_task("whale", "mammal", "plan")["id"]
         self.outside = self.store.create_task("doctor", "in another project", "plan", workspace="foreign")["id"]
         self.model = FixtureEncoder("first")
+
+    def test_upgrade_builds_requested_vectors_only_on_the_copy(self):
+        target = self.root / "upgraded.db"
+        before = self.store.audit()
+        with self.assertRaisesRegex(ValueError, "model.onnx"):
+            self.store.upgrade_copy(target)
+        self.assertFalse(target.exists())
+        with patch.object(embeddings, "load", return_value=self.model):
+            result = self.store.upgrade_copy(target)
+            sizes = {r["workspace"]: r["encoder"]["vectors"] for r in result["indexes"]}
+            self.assertEqual(sizes, {"foreign": 1, "lab": 2})
+            upgraded = Store(target, encoder_dir=self.root, create=False)
+            self.model.calls.clear()
+            first = upgraded.context("doctor", semantic=True)
+            self.assertEqual(self.model.calls, ["doctor"])
+            self.assertEqual(first, upgraded.context("doctor", semantic=True, full_scan=True))
+        self.assertEqual(upgraded.audit(), before)
+        self.assertEqual(self.store.audit(), before)
+
+    def test_staged_vectors_match_and_allow_writes_during_encoding(self):
+        def vectors():
+            with self.store._tx() as conn:
+                return list(map(tuple, conn.execute("SELECT * FROM search_vectors ORDER BY task_id")))
+
+        peer = Store(self.store.path, actor="another")
+        encode = self.model.encode
+
+        def write_during_inference(text):
+            peer.create_task("During", "Encode", "Check", workspace="foreign", request_key="one")
+            return encode(text)
+
+        with patch.object(embeddings, "load", return_value=self.model):
+            self.store.rebuild_index("foreign")
+            report = self.store.rebuild_index()
+            old = vectors()
+            with patch.object(self.model, "encode", side_effect=write_during_inference):
+                self.assertEqual(self.store.rebuild_index(staged=True), report)
+            self.assertEqual(vectors(), old)
+            self.assertEqual(peer.audit("foreign")["events"], 2)
+            self.model.calls.clear()
+            result = self.store.context("ocean", semantic=True)
+            self.assertEqual(self.model.calls, ["ocean"])
+            self.assertEqual(result, self.store.context("ocean", semantic=True, full_scan=True))
+            with (patch.object(self.model, "encode", side_effect=ValueError("inference failed")),
+                  self.assertRaisesRegex(ValueError, "inference failed")):
+                self.store.rebuild_index(staged=True)
+            self.assertEqual(vectors(), old)
+            peer.rebuild_index(staged=True)
+            self.assertEqual([r[1] for r in vectors()], [self.outside])
+
+    def test_staged_index_does_not_replace_a_newer_vector_profile(self):
+        old = FixtureEncoder("old")
+        peer = Store(self.store.path, encoder_dir=self.root, actor="another")
+        for encoder_dir, version in ((self.root, "second"), (None, "third")):
+            store = Store(self.store.path, encoder_dir=encoder_dir)
+            read = store._packet
+            newer = FixtureEncoder(version)
+
+            def interleave(*args):
+                if not newer.calls:
+                    with patch.object(embeddings, "load", return_value=newer):
+                        peer.rebuild_index()
+                return read(*args)
+
+            with (patch.object(embeddings, "load", return_value=old),
+                  patch.object(store, "_packet", side_effect=interleave),
+                  self.assertRaises(ConflictError)):
+                store.rebuild_index(staged=True)
+            with self.store._tx() as conn:
+                rows = conn.execute("SELECT model FROM search_vectors WHERE workspace='lab'").fetchall()
+                self.assertEqual([r[0] for r in rows], [version, version])
+
+    def test_staged_index_rejects_a_model_change_before_publishing(self):
+        with patch.object(embeddings, "load", side_effect=[self.model, FixtureEncoder("new")]):
+            with self.assertRaisesRegex(ConflictError, "encoder"):
+                self.store.rebuild_index(staged=True)
+        with self.store._tx() as conn:
+            self.assertFalse(embeddings._has_cache(conn))
 
     def test_explicit_opt_in_and_clear_errors_when_model_or_dependencies_are_missing(self):
         self.assertNotIn("encoder", self.store.context("clinic"))

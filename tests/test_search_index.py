@@ -63,6 +63,27 @@ class SnapshotIndex(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "restart"):
             self.store.context(**args, page=token)
 
+    def test_page_token_cannot_cross_databases_with_equal_cursors_and_same_rule_anchor(self):
+        def seed(suffix):
+            store = Store(self.db.with_name(suffix + ".db"))
+            store.create_task("Quartz " + suffix, "Work", "Next")
+            store.publish_rule("cart", "Quartz " + suffix, kind="architecture", source="ADR:1",
+                               scope="client", reason="why", conditions="dev", version="a", expected_revision=0)
+            return store
+
+        left, right = seed("left"), seed("right")
+        a = left.context("Quartz", limit=1, page="first")
+        b = right.context("Quartz", limit=1, page="first")
+        self.assertEqual(a["cursor"], b["cursor"])
+        self.assertEqual(a["matches"][0]["task_id"], b["matches"][0]["task_id"])
+        self.assertIsNotNone(a["next_page"])
+        for full_scan in (True, False):
+            with self.assertRaisesRegex(ValueError, "restart"):
+                right.context("Quartz", page=a["next_page"], full_scan=full_scan)
+        self.assertNotEqual(a["next_page"], b["next_page"])
+        with patch("continuum_next.store._workspace_heads", side_effect=AssertionError):
+            self.assertEqual(len(left.context("Quartz")["matches"]), 2)
+
     def test_scoped_exact_source_and_identity(self):
         with self.store._tx() as conn:
             for args in [("QA:V1",), ("QA:V1", "version", "old"), ("other", "sha256", "a" * 64)]:
@@ -72,6 +93,21 @@ class SnapshotIndex(unittest.TestCase):
             self.assertEqual(search_index.source_candidates(conn, "elsewhere", "QA:V1"), [])
             with self.assertRaises(ValueError):
                 search_index.source_candidates(conn, "lab", "other", "digest", "a")
+
+    def test_previous_index_falls_back_to_replay_until_explicit_rebuild(self):
+        with patch.object(search_index, "_COMPLETE", ":complete:v3"):
+            self.store.create_task("client.refresh_token", "Service", "Next")
+            self.store.rebuild_index()
+            self.assertTrue(self.store.audit(diagnostics=True)["index_ready"])
+        before = self.store.audit()
+        with patch.object(search_index, "_ranked", side_effect=AssertionError):
+            self.assertFalse(self.store.audit(diagnostics=True)["index_ready"])
+            reference = self.store.context("refreshToken", semantic=True)
+            self.assertEqual(len(reference["matches"]), 1)
+        self.store.rebuild_index()
+        self.assertTrue(self.store.audit(diagnostics=True)["index_ready"])
+        self.assertEqual(reference, self.store.context("refreshToken", semantic=True))
+        self.assertEqual(before, self.store.audit())
 
     def test_change_in_title_weight_updates_order_even_if_the_word_remains(self):
         opts = dict(kind="constraint", scope="client", source="memo", version="a", conditions="dev")

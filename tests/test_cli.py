@@ -28,6 +28,50 @@ class CLI(unittest.TestCase):
         self.assertEqual(result.stderr, "")
         return result.stdout if plain else json.loads(result.stdout)
 
+    def test_history_cursor_with_concurrent_append(self):
+        from continuum_next import Store
+
+        store = Store(self.db)
+        for name in "AB":
+            store.create_task(name, "Check", "Go")
+        page = self.run_cli("history", "--limit", "1")
+        self.assertEqual((page["cursor"], page["latest_seq"], page["next_seq"]), (2, 2, 1))
+        store.create_task("C", "Check", "Go")
+        tail = self.run_cli("history", "--after", str(page["next_seq"]), "--at-seq", str(page["cursor"]))
+        self.assertEqual([event["seq"] for event in tail["events"]], [2])
+        self.assertEqual((tail["cursor"], tail["latest_seq"]), (2, 3))
+
+    def test_lease_queue_and_pagination_hint(self):
+        from continuum_next import Store
+
+        store = Store(self.db, actor="tester")
+        first, second, third = [store.create_task(name, "Check", "Go")["id"] for name in "ABC"]
+        store.claim_task(third, expected_revision=1)
+        self.assertIn("--actor", self.run_cli("list", "--lease", "mine", status=2))
+        mine = self.run_cli("list", "--lease", "mine", actor="tester")
+        self.assertEqual([task["id"] for task in mine["tasks"]], [third])
+        args = ["list", "--lease", "available", "--limit", "1"]
+        page = self.run_cli(*args)
+        self.assertEqual(page["tasks"][0]["id"], second)
+        self.assertIn("--lease available --lease-at", self.run_cli(*args, plain=True))
+        tail = self.run_cli(*args, "--lease-at", str(page["lease_at"]), "--at-seq", str(page["cursor"]),
+                            "--before", str(page["before_seq"]))
+        self.assertEqual([task["id"] for task in tail["tasks"]], [first])
+        self.assertIsNone(tail["before_seq"])
+
+    def test_empty_entries_argument_does_not_release_or_finish(self):
+        key = self.run_cli("new", "QA", "--objective", "check", "--next", "act")["id"]
+        self.run_cli("claim", key, "--rev", "1", actor="writer")
+        before = self.run_cli("audit")
+        for cmd, extra in (("save", ["--next", "verify"]), ("finish", [])):
+            error = self.run_cli(cmd, key, "--rev", "2", "--result", "reported", *extra,
+                                 "--entries", "", actor="writer", status=2)
+            self.assertIn("--entries", error)
+            self.assertEqual(self.run_cli("audit"), before)
+            self.assertEqual(self.run_cli("show", key)["task"]["lease_owner"], "writer")
+        self.assertEqual(self.run_cli("finish", key, "--rev", "2", "--result", "note",
+                                      actor="writer")["status"], "done")
+
     def test_persistent_session_and_artifact_verification(self):
         first = self.run_cli("new", "Замеры", "--objective", "Оценить SLA", "--next", "Сверить")
         key = first["id"]
@@ -134,6 +178,11 @@ class CLI(unittest.TestCase):
         self.assertIn("Первый выбор: compare", text)
         self.assertIn("Запись не изменена", text)
         self.assertEqual(self.run_cli(*request)["recommended"], "replay")
+        analysis = self.run_cli(*request, "--compare-history")
+        self.assertEqual(analysis["history_effect"]["without_attempts"], "trace")
+        self.assertTrue(analysis["history_effect"]["choice_changed"])
+        self.assertIn("compare", analysis["history_effect"]["skipped_as_repeat"])
+        self.assertIn("Одна проверка:", self.run_cli(*request, "--objective", "one_probe", plain=True))
         self.run_cli(*request, "--retry-failed", "trace-1", status=2)
 
     def test_html_report_is_pinned_and_never_overwrites(self):

@@ -44,6 +44,37 @@ class StoreCase(unittest.TestCase):
 
 
 class LeaseCases(StoreCase):
+    def test_claim_cannot_accidentally_shorten_own_lease(self):
+        with patch("continuum_next.store.time.time", return_value=100):
+            self.a.claim_task(self.key, expected_revision=1, lease_seconds=7200)
+        anchor = self.a.audit()
+        with patch("continuum_next.store.time.time", return_value=110):
+            with self.assertRaisesRegex(ConflictError, "renew"):
+                self.a.claim_task(self.key, expected_revision=2, lease_seconds=30)
+            self.assertEqual(self.a.audit(), anchor)
+            self.assertEqual(self.a.renew_lease(self.key, 2, 30)["lease_until"], 7300)
+        with patch("continuum_next.store.time.time", return_value=140):
+            with self.assertRaises(ConflictError):
+                self.b.claim_task(self.key, expected_revision=3)
+        with patch("continuum_next.store.time.time", return_value=7300):
+            self.assertEqual(self.b.claim_task(self.key, expected_revision=3)["lease_owner"], "b")
+
+    def test_live_handoff_marks_expiry_without_changing_history(self):
+        from continuum_next.cli import render
+
+        with patch("continuum_next.store.time.time", return_value=100):
+            self.a.claim_task(self.key, expected_revision=1, lease_seconds=30)
+            self.assertTrue(self.b.pinned_handoff(self.key)["task"]["lease_active"])
+        before = self.a.audit()
+        with patch("continuum_next.store.time.time", return_value=130):
+            live = self.b.pinned_handoff(self.key)
+            self.assertFalse(live["task"]["lease_active"])
+            self.assertIn("аренда истекла", render(live))
+            history = self.b.pinned_handoff(self.key, revision=2)
+            self.assertNotIn("lease_active", history["task"])
+            self.assertNotIn("аренда истекла", render(history))
+        self.assertEqual(self.a.audit(), before)
+
     def test_expiry_takeover_and_stale_writer(self):
         with patch("continuum_next.store.time.time", return_value=100):
             self.a.claim_task(self.key, expected_revision=1, lease_seconds=90)
@@ -102,6 +133,51 @@ class LeaseCases(StoreCase):
         self.b.claim_task(second, expected_revision=1)
         with self.assertRaises(ValueError):
             self.b.checkpoint_task(second, "x", "y", expected_revision=2, entries=[observation("o", "unique")])
+
+    def test_queue_filters_skip_busy_pages_and_pin_expiration_without_writing(self):
+        def ids(page):
+            return [task["id"] for task in page["tasks"]]
+
+        with patch("continuum_next.store.time.time", return_value=100):
+            expired = self.a.create_task("Old", "Work", "Step")["id"]
+            self.a.claim_task(expired, lease_seconds=30, expected_revision=1)
+            soon = self.b.create_task("Soon", "Work", "Step")["id"]
+            self.b.claim_task(soon, lease_seconds=40, expected_revision=1)
+            free = self.a.create_task("Free", "Work", "Step")["id"]
+            mine = self.a.create_task("Mine", "Work", "Step")["id"]
+            self.a.claim_task(mine, lease_seconds=60, expected_revision=1)
+            for i in range(3):
+                busy = self.b.create_task("Busy" + str(i), "Work", "Step")["id"]
+                self.b.claim_task(busy, lease_seconds=90, expected_revision=1)
+        anchor = self.a.audit()
+        with patch("continuum_next.store.time.time", return_value=130):
+            self.assertEqual(ids(self.a.bootstrap(lease="mine")), [mine])
+            self.assertEqual(ids(self.a.bootstrap(lease="expired")), [expired])
+            self.assertEqual(ids(self.a.bootstrap(lease="available", query="Work")), [free, expired])
+            first = self.a.bootstrap(lease="available", limit=1)
+            self.assertEqual(ids(first), [free])
+            self.assertEqual(first["lease_at"], 130)
+        with patch("continuum_next.store.time.time", return_value=140):
+            rest = self.a.bootstrap(lease="available", before_seq=first["before_seq"], at_seq=first["cursor"],
+                                    lease_at=first["lease_at"])
+            self.assertEqual(ids(rest), [expired, self.key])
+            self.assertIsNone(rest["before_seq"])
+            self.assertIsNone(rest["tasks"][0]["lease_active"])
+            self.assertEqual(ids(self.a.bootstrap(lease="expired")), [soon, expired])
+            self.assertEqual(self.a.audit(), anchor)
+            self.b.claim_task(free, expected_revision=1)
+            old = self.a.bootstrap(lease="available", at_seq=first["cursor"], lease_at=first["lease_at"])
+            self.assertEqual(ids(old), [free, expired, self.key])
+            self.assertIsNone(old["tasks"][0]["lease_active"])
+
+    def test_queue_filters_reject_broken_pins(self):
+        options = [dict(lease="unknown"), dict(lease=False), dict(lease_at=1), dict(lease="mine", include_done=True),
+                   dict(lease="mine", before_seq=1), dict(lease="mine", at_seq=1),
+                   dict(lease="mine", lease_at=1), dict(lease="expired", at_seq=1, lease_at=True),
+                   dict(lease="expired", at_seq=1, lease_at=2**63)]
+        for opts in options:
+            with self.subTest(opts=opts), self.assertRaises(ValueError):
+                self.a.bootstrap(**opts)
 
     def test_pinned_bootstrap_keeps_order_state_and_filter_during_other_writes(self):
         middle = self.a.create_task("B", "Work", "Step")["id"]
@@ -252,6 +328,25 @@ class LedgerCases(StoreCase):
 
 
 class IntegrityCases(StoreCase):
+    def test_missing_source_is_not_recreated_by_reads_or_backup(self):
+        before = self.a.audit()
+        moved = self.path.with_name("relocated.db")
+        self.path.rename(moved)
+        lazy = Store(self.path, lazy=True)
+        for reader in (self.a, lazy):
+            for operation in (reader.backup, reader.upgrade_copy):
+                target = moved.with_name("copy.db")
+                with self.assertRaises(sqlite3.OperationalError):
+                    operation(target)
+                self.assertFalse(target.exists())
+                self.assertFalse(self.path.exists())
+        with self.assertRaises(sqlite3.OperationalError):
+            self.a.audit()
+        self.assertFalse(self.path.exists())
+        self.assertEqual(Store(moved, create=False).audit(), before)
+        lazy.create_task("new", "goal", "step")
+        self.assertEqual(lazy.audit()["events"], 1)
+
     def test_immutable_event_and_corruption_blocks_read_and_write(self):
         self.save([])
         with closing(sqlite3.connect(self.path, isolation_level=None)) as con:
@@ -264,6 +359,39 @@ class IntegrityCases(StoreCase):
                       lambda: self.a.finish_task(self.key, "trust", expected_revision=3)):
             with self.assertRaises(IntegrityError):
                 check()
+
+    def test_history_rejects_future_cursor_after_restore(self):
+        path = self.a.backup(self.path.with_name("older.db"))
+        self.save([])
+        cursor = self.a.bootstrap()["cursor"]
+        older = Store(path)
+        key = older.create_task("after", "copy", "read")["id"]
+        older.create_task("unrelated", "new", "row", "elsewhere")
+        with self.assertRaisesRegex(ConflictError, "cursor"):
+            older.changes(cursor)
+        self.assertEqual(older.changes(1)["events"][0]["task_id"], key)
+        self.assertFalse(older.changes(2, task_id=self.key)["events"])
+
+    def test_history_preserves_default_publication_layout(self):
+        page = self.a.changes(task_id=self.key)
+        self.assertEqual(set(page), {"workspace", "trust", "events", "next_seq", "has_more"})
+        window = self.a.changes(task_id=self.key, include_cursor=True)
+        self.assertEqual(window, {**page, "cursor": 1, "latest_seq": 1})
+        with self.assertRaisesRegex(ValueError, "include_cursor"):
+            self.a.changes(include_cursor=1)
+
+    def test_history_finite_window_preserves_new_writes_for_next_poll(self):
+        self.save([])
+        first = self.a.changes(limit=1, include_cursor=True)
+        self.b.create_task("later", "read", "now")
+        tail = self.a.changes(after_seq=first["next_seq"], at_seq=first["cursor"])
+        self.assertEqual([e["seq"] for e in tail["events"]], [2, 3])
+        self.assertFalse(tail["has_more"])
+        self.assertEqual((tail["cursor"], tail["latest_seq"]), (3, 4))
+        self.assertEqual([e["seq"] for e in self.a.changes(tail["cursor"])["events"]], [4])
+        self.assertEqual(self.a.changes(at_seq=0)["events"], [])
+        with self.assertRaises(ValueError):
+            self.a.changes(3, at_seq=2)
 
     def test_backup_anchor_and_tail_loss(self):
         self.save([claim("test")])

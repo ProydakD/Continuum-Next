@@ -33,6 +33,92 @@ class ReceiptTests(unittest.TestCase):
         self.assertFalse(stderr.getvalue())
         return json.loads(stdout.getvalue())
 
+    def node_report(self, body, *, suites=0, passed=0, failed=0, cancelled=0, skipped=0, todo=0):
+        total = passed + failed + cancelled + skipped + todo
+        stats = dict(tests=total, suites=suites, **{"pass": passed, "fail": failed},
+                     cancelled=cancelled, skipped=skipped, todo=todo, duration_ms=54.1)
+        footer = "".join(f"<!-- {key} {value} -->" for key, value in stats.items())
+        xml = f"<testsuites>{body}{footer}</testsuites>"
+        self.report.write_text(xml, encoding="utf-8")
+        return [*self.args, "--junit", self.report, "--node-junit"]
+
+    def test_node_junit_distinguishes_skips_and_cancelled_cases_from_failures(self):
+        todo = '<testcase name="a"><skipped type="todo"/><failure type="testCodeFailure"/></testcase>'
+        args = self.node_report(todo, todo=1)
+        self.assertEqual(self.invoke(*args[:-1])["status"], "failed")
+        row = self.invoke(*args, "--exit-code", 0, "--suite-digest")
+        self.assertEqual((row["status"], row["counts"]["todo"], row["counts"]["failures"]), ("skipped", 1, 0))
+        cancelled = ('<testsuite tests="1" failures="1" errors="0" skipped="0" disabled="0">'
+                     '<testcase name="a"><failure type="cancelledByParent"/></testcase></testsuite>')
+        args = self.node_report(cancelled, suites=1, cancelled=1)
+        self.assertEqual(self.invoke(*args, "--exit-code", 1)["status"], "cancelled")
+        args = self.node_report(todo + '<testcase name="b"><failure type="testCodeFailure"/></testcase>',
+                                todo=1, failed=1)
+        self.assertEqual(self.invoke(*args, "--exit-code", 1)["status"], "failed")
+
+    def test_node_junit_separates_setup_failed_from_failed_assertion(self):
+        hook = '<testcase name="a"><failure type="hookFailed"/></testcase>'
+        failure = '<testcase name="b"><failure type="testCodeFailure"/></testcase>'
+        args = self.node_report(hook, failed=1)
+        result = self.invoke(*args, "--exit-code", 1)
+        self.assertEqual(result["status"], "unavailable")
+        self.assertEqual(result["counts"]["errors"], 1)
+        args = self.node_report(hook + failure, failed=2)
+        result = self.invoke(*args, "--exit-code", 1)
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["counts"]["failures"], 1)
+
+    def test_node_junit_counts_nested_suites_locally_and_checks_the_footer(self):
+        def suite(content, cases, failed, skipped):
+            return (f'<testsuite name="s" tests="{cases}" failures="{failed}" errors="0" '
+                    f'skipped="{skipped}" disabled="0">{content}</testsuite>')
+
+        fail = '<testcase name="a" file="invisible"><failure type="testCodeFailure"/></testcase>'
+        skip = '<testcase name="b" file="invisible"><skipped type="skipped"/></testcase>'
+        inner = suite(fail * 2 + skip * 2, 4, 2, 2)
+        args = self.node_report(suite(inner, 1, 1, 1), suites=2, failed=2, skipped=2)
+        row = self.invoke(*args, "--exit-code", 1, "--suite-digest")
+        self.assertNotIn("invisible", str(row))
+        self.assertEqual((row["status"], row["counts"]["tests"], row["counts"]["failures"]), ("failed", 4, 2))
+        for outer in (suite(inner, 4, 2, 2), suite(inner, 1, 1, 0), suite(inner, 1, 0, 1)):
+            args = self.node_report(outer, suites=2, failed=2, skipped=2)
+            self.invoke(*args, "--exit-code", 1, exit_code=2)
+        deep = '<testcase name="alpha" file="sample.cjs"/>'
+        for _ in range(33):
+            deep = suite(deep, 1, 0, 0)
+        args = self.node_report(deep, suites=33, passed=1)
+        self.invoke(*args, "--exit-code", 0, exit_code=2)
+
+    def test_node_junit_rejects_mismatched_counters_unknown_cases_and_missing_exit(self):
+        case = '<testcase name="alpha"/>'
+        args = self.node_report(case, passed=1)
+        self.invoke(*args, exit_code=2)
+        self.invoke(*args, "--exit-code", 0, "--pytest-summary", "1 passed", exit_code=2)
+        self.assertEqual(self.invoke(*args, "--exit-code", 1)["status"], "unavailable")
+        self.assertEqual(self.invoke(*args, "--exit-code", 0)["status"], "passed")
+        args = self.node_report(case, suites=1)
+        self.assertEqual(self.invoke(*args, "--exit-code", 0)["status"], "unavailable")
+        self.invoke(*args, "--exit-code", 0, "--suite-digest", exit_code=2)
+        for body in (case + case, '<testcase><error/></testcase>', '<testcase status="notrun"/>',
+                     '<testcase><skipped type="todo"/><failure/></testcase>', '<testcase><skipped/></testcase>'):
+            args = self.node_report(body, passed=1)
+            self.invoke(*args, "--exit-code", 0, exit_code=2)
+        self.report.write_text("<testsuites>" + case + "</testsuites>")
+        self.invoke(*args, "--exit-code", 0, exit_code=2)
+
+    def test_process_exit_blocks_false_success_without_inventing_failures(self):
+        self.report.write_text("<testsuite><testcase/></testsuite>")
+        args = [*self.args, "--junit", self.report]
+        for code in (1, -9, 137):
+            row = self.invoke(*args, "--exit-code", str(code))
+            self.assertEqual((row["status"], row["exit_code"]), ("unavailable", code))
+            self.assertEqual(row["counts"]["failures"], 0)
+        self.assertEqual(self.invoke(*args, "--exit-code", "0")["status"], "passed")
+        self.assertNotIn("exit_code", self.invoke(*args))
+        self.report.write_text("<testsuite><testcase><failure/></testcase></testsuite>")
+        self.assertEqual(self.invoke(*args, "--exit-code", "1")["status"], "failed")
+        self.invoke(*self.args, "--status", "passed", "--exit-code", "1", exit_code=2)
+
     def test_junit_uses_cases_not_just_top_level_summary(self):
         for body, expected in (("", "unavailable"), ("<testcase/>", "passed"),
                                ("<testcase><failure/></testcase>", "failed"),
@@ -190,6 +276,34 @@ class ReceiptTests(unittest.TestCase):
         self.invoke(*failed, "--replace", "--artifact", output, exit_code=2)
         self.assertEqual(json.loads(output.read_bytes()), row)
         self.assertFalse(self.db.exists())
+
+    def test_node_timeout_replaces_previous_pass_for_watch_without_revoking_history(self):
+        config = self.root / "watch.json"
+        config.write_text(json.dumps({"workspace": "lab", "sources": [
+            dict(kind="test", source="ci:orders", job="check_order", path=self.out.name, conditions="qa",
+                 commit=self.commit)]}))
+        watch = ["--watch", config, "--actor", "agent"]
+        key = self.invoke("new", "API", "--objective", "check", "--next", "test", "--version", self.commit)["id"]
+        self.invoke(*watch, "claim", key, "--rev", "1")
+        cmd = [*self.node_report('<testcase name="a"/>', passed=1), "--replace", "--output", self.out]
+        self.assertEqual(self.invoke(*cmd, "--exit-code", 0)["status"], "passed")
+        preview = self.invoke(*watch, "suggest", key, "--from-watch")
+        self.invoke(*watch, "save", key, "--rev", "2", "--from-watch", "--accept", preview["digest"],
+                    "--result", "Checked", "--next", "Inspect")
+
+        def action():
+            return self.invoke(*watch, "context", "--task", key, "--for-use")["matches"][0]["claims"][0]["action"]
+
+        self.assertEqual(action(), "use")
+        timeout = '<testcase name="a"><failure type="testTimeoutFailure"/></testcase>'
+        self.node_report(timeout, cancelled=1)
+        self.assertEqual(self.invoke(*cmd, "--exit-code", 1)["status"], "cancelled")
+        self.assertEqual(self.invoke(*watch, "scan")["signals"][0]["state"], "cancelled")
+        self.assertEqual(action(), "recheck")
+        self.assertEqual(Store(self.db).handoff(key)["claims"][0]["state"], "supported")
+        self.node_report(timeout, passed=1)
+        self.invoke(*cmd, "--exit-code", 1, exit_code=2)
+        self.assertEqual(json.loads(self.out.read_bytes())["status"], "cancelled")
 
     def test_watch_tracks_the_suite_and_the_build_without_runtime_noise(self):
         config = self.root / "manifest.json"

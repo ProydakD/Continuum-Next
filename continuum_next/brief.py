@@ -9,7 +9,7 @@ from .recheck import snapshot
 def brief(store, workspace, task_id, *, version=None, conditions=None, strict=None, max_bytes=8192):
     if type(max_bytes) is not int or not 1024 <= max_bytes <= 24576:
         raise ValueError("max_bytes must be 1024..24576")
-    meta, packets, _ = snapshot(store, workspace, version, conditions, strict, focus=identifier(task_id))
+    meta, packets, signals = snapshot(store, workspace, version, conditions, strict, focus=identifier(task_id))
     (packet, rows), = packets
     task = packet["task"]
     ref = dict(task_id=task_id, revision=task["revision"])
@@ -25,7 +25,8 @@ def brief(store, workspace, task_id, *, version=None, conditions=None, strict=No
                                   accepted_at_close=key in task["conclusions"],
                                   requires=claim["requires"], evidence=sorted(row["active"])))
     plans = {p["id"]: p for p in packet["experiments"] if not p.get("withdrawal")}
-    attempts, _, alerts = attempt_history(packet["attempts"], plans, meta["version"], meta["conditions"])
+    attempts, _, alerts = attempt_history(packet, plans, meta["version"], meta["conditions"],
+                                          strict=meta["strict"], signals=signals)
     for row in attempts:
         if row["status"] == "failed":
             failures.append(dict(attempt=row["id"], guidance="compare_conditions" if row["reasons"] or not (
@@ -40,7 +41,8 @@ def brief(store, workspace, task_id, *, version=None, conditions=None, strict=No
         nearest = dict(operation="inspect_proposal")
     else:
         nearest = None
-    warnings.extend(alerts)
+    for alert in alerts:
+        warnings.append({k: alert[k] for k in ("reason", "attempt", "experiment", "attempts") if k in alert})
     result = dict(**meta, task=dict(**ref, status=task["status"], recorded_version=task.get("version")),
                   proposed=proposal, next_check=nearest, warnings=[], decisions=[], failures=[],
                   read_more="context --for-use (same task, version and conditions); handoff at revision for history",

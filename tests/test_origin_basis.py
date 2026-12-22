@@ -72,6 +72,94 @@ class OriginBasis(unittest.TestCase):
                 self.assertEqual(derived["rule"]["example_path"], ["rule", "dep.1"])
                 self.assertEqual(derived["rule"]["example_path"], record["example_path"])
 
+    def test_live_trace_distinguishes_metadata_withdrawal_and_republication(self):
+        key = self.origin()
+        first = self.publish(key)
+        republish = dict(kind="constraint", scope="client", source="b", reason="measurement",
+                         conditions="prod", sha256=self.hashes["b"])
+        self.store.publish_rule("outer", "published", expected_revision=0, origin_task=first,
+                                origin_evidence="primary", **republish)
+        target = dict(version="v1", conditions="prod")
+        before = self.store.audit()
+        trace = self.store.rule_trace("outer", **target)
+        self.assertEqual(len(trace["steps"]), 3)
+        self.assertTrue(trace["usable_with_origin"])
+        self.assertEqual(self.store.audit(), before)
+        self.store.reopen_task(key, "new note", "read", expected_revision=3)
+        self.store.claim_task(key, expected_revision=4)
+        after = self.store.rule_trace("outer", **target)
+        self.assertTrue(after["steps"][-1]["changed"])
+        self.assertTrue(after["usable_with_origin"])
+        self.store.checkpoint_task(key, "verify", "lost", expected_revision=5,
+                                   entries=[dict(kind="withdraw", target="b", reason="mistake")])
+        after = self.store.rule_trace("outer", **target)
+        self.assertTrue(after["usable"])
+        self.assertFalse(after["usable_with_origin"])
+        self.assertEqual(after["steps"][-1]["reasons"], ["observation_withdrawn"])
+        self.assertTrue(self.store.project_rules(key="outer", **target)["rules"][0]["usable"])
+        self.store.publish_rule("b", "replacement", expected_revision=1, project_version="v1", **republish)
+        after = self.store.rule_trace("outer", **target)
+        self.assertEqual(after["steps"][1]["reasons"], ["replaced"])
+        self.assertEqual(after["steps"][-1]["task_id"], key)
+        self.store.retire_rule("b", "drop", expected_revision=2)
+        self.assertEqual(self.store.rule_trace("outer", **target)["steps"][1]["reasons"], ["retired"])
+
+    def test_transfer_needs_a_common_observation_per_prerequisite(self):
+        key = self.origin()
+        first = self.publish(key)
+        self.store.publish_rule("outer", "published", expected_revision=0, origin_task=first,
+                                origin_evidence="primary", kind="business", scope="client", reason="measurement",
+                                source="b", conditions="prod", sha256=self.hashes["b"])
+        self.store.reopen_task(key, "new calibration", "record", expected_revision=3)
+        self.store.claim_task(key, expected_revision=4)
+        self.store.checkpoint_task(key, "verify", "new", expected_revision=5,
+                                   entries=[self.proof("c", "A"), dict(kind="withdraw", target="a", reason="old")])
+        trace = self.store.rule_trace("outer", version="v1", conditions="prod")
+        self.assertTrue(all(step["usable"] for step in trace["steps"]))
+        self.assertTrue(trace["usable"])
+        self.assertFalse(trace["usable_with_origin"])
+        self.assertEqual(trace["steps"][-1]["basis_break"], "A")
+
+    def test_rule_list_checks_origins_in_one_snapshot_and_pins_mode(self):
+        key = self.origin()
+        self.publish(key)
+        self.store.publish_rule("copy", "second", expected_revision=0, origin_task=key,
+                                origin_evidence="b", kind="business", scope="client", reason="measurement",
+                                source="b", conditions="prod", sha256=self.hashes["b"])
+        opts = dict(conditions="prod", version="v1")
+        plain = self.store.project_rules(**opts)
+        self.assertNotIn("usable_with_origin", plain["rules"][0])
+        with self.assertRaises(ConflictError):
+            self.store.project_rules(**opts, with_origin=True, digest=plain["digest"])
+        self.store.reopen_task(key, "revise", "record", expected_revision=3)
+        self.store.claim_task(key, expected_revision=4)
+        self.store.checkpoint_task(key, "verify", "lost", expected_revision=5,
+                                   entries=[dict(kind="withdraw", target="b", reason="old")])
+        with (patch.object(self.store, "_observe", wraps=self.store._observe) as observe,
+              patch.object(self.store, "_connect", wraps=self.store._connect) as connect):
+            result = self.store.project_rules(**opts, with_origin=True)
+            self.assertEqual((observe.call_count, connect.call_count), (1, 1))
+        self.assertEqual(len(result["rules"]), 2)
+        for row in result["rules"]:
+            self.assertTrue(row["usable"])
+            self.assertFalse(row["usable_with_origin"])
+            self.assertEqual(row["origin_steps"], 2)
+            self.assertEqual(row["origin_issue"]["reason"], "observation_withdrawn")
+            self.assertEqual(row["origin_issue"]["task_id"], key)
+        for fields in ({"conditions": "dev"}, {"version": "v1"}, dict(opts, history=True, key="b")):
+            with self.assertRaises(ValueError):
+                self.store.project_rules(**fields, with_origin=True)
+
+    def test_one_shared_alternative_is_enough_for_transfer(self):
+        key = self.origin(extra=[self.proof("c", "A")])
+        self.publish(key)
+        self.store.reopen_task(key, "revise", "record", expected_revision=3)
+        self.store.claim_task(key, expected_revision=4)
+        self.store.checkpoint_task(key, "verify", "still c", expected_revision=5,
+                                   entries=[dict(kind="withdraw", target="a", reason="old")])
+        trace = self.store.rule_trace("b", version="v1", conditions="prod")
+        self.assertTrue(trace["usable_with_origin"])
+
     def test_rule_preserves_version_bound_parent(self):
         task = self.origin()
         rule = self.publish(task)

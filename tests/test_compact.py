@@ -54,6 +54,22 @@ class TableContext(unittest.TestCase):
                 self.assertEqual([row["id"] for row in after], [f"c{i}" for i in range(len(after))])
                 self.assertTrue(all(row["action"] == "recheck" for row in after))
 
+    def test_fit_keeps_metadata_when_the_same_claims_already_fit(self):
+        with tempfile.TemporaryDirectory() as work:
+            store = Store(Path(work) / "study.db")
+            store.create_task("Quartz", "x", "N" * 380)
+            task = store.create_task("Quartz", "x", "y")["id"]
+            store.claim_task(task, expected_revision=1)
+            entries = [{"kind": "claim", "id": f"key{i}", "text": "short"} for i in range(10)]
+            store.checkpoint_task(task, "next", "done", expected_revision=2, entries=entries)
+            full = store.context("Quartz")
+            self.assertLessEqual(len(canonical(compact_context(full)).encode()), 2148)
+            for budget in (2048, 2148, 2222, 2300, 2650, 4000):
+                with self.subTest(budget=budget):
+                    fit = store.context("Quartz", max_bytes=budget, fit_compact=True)
+                    self.assertLessEqual(len(canonical(fit).encode()), budget)
+                    self.assertEqual(expand_context(fit), full)
+
     def test_do_not_expand_short_cards_or_unrelated_schemas(self):
         obj = {"schema": "continuum.context/1", "matches": [{"claims": []}]}
         self.assertEqual(compact_context(obj), obj)

@@ -399,8 +399,9 @@ class GlobalMemory(unittest.TestCase):
             self.assertFalse(store.recall("quantity", limit=5)["history_omitted"])
         self.assertFalse(self.project.db.exists())
 
-    def sample_archive(self):
-        snapshot = Path(__file__).resolve().parents[1] / "examples/mempalace.jsonl"
+    def sample_archive(self, snapshot=None):
+        if snapshot is None:
+            snapshot = Path(__file__).resolve().parents[1] / "examples/mempalace.jsonl"
         folder = self.home / "archives"
         db = folder / "export.sqlite3"
         report = import_drawers(snapshot, wing="orders", workspace="orders", target=db,
@@ -413,6 +414,60 @@ class GlobalMemory(unittest.TestCase):
         pins.mkdir()
         (pins / "catalog.sha256").write_text(sha256(catalog.read_bytes()).hexdigest(), encoding="ascii")
         return catalog, db, before
+
+    def long_archive(self, texts):
+        snapshot = self.root / "panel.jsonl"
+        items = [dict(drawer_id=f"case-{i}", wing="orders", room="contracts", content=text)
+                 for i, text in enumerate(texts)]
+        snapshot.write_text("".join(canonical(item) + "\n" for item in items), encoding="utf-8")
+        _, db, before = self.sample_archive(snapshot)
+        bind(self.home, self.project.identity, wings=["orders"])
+        return Archive(resolve_project(self.path, self.home)), db, before
+
+    def test_archive_preview_locates_literal_tail_with_original_unicode_offsets(self):
+        text = "ßы " * 1200 + "Lichtstraße"
+        archive, db, before = self.long_archive([text])
+        for mode in ("lexical", "concepts"):
+            page = archive.search("orders", "LICHTSTRASSE", mode=mode)
+            item, = page["matches"]
+            self.assertIn("Lichtstraße", item["preview"][:360])
+            self.assertGreater(item["preview_offset"], 0)
+            self.assertEqual(item["preview"], text[item["preview_offset"]:][:600])
+            reread = archive.show("orders", task_id=item["task_id"], offset=item["preview_offset"], limit=600)
+            self.assertEqual(reread["text"], item["preview"])
+        reply = ProjectStore(archive.project).recall("LICHTSTRASSE")
+        self.assertIn("Lichtstraße", reply["history"][0]["preview"])
+        self.assertEqual(reply["history"][0]["action"], "recheck")
+        self.assertEqual(sha256(db.read_bytes()).hexdigest(), before)
+
+    def test_archive_budget_counts_utf8_bytes_and_keeps_history_visible(self):
+        texts = ["quartz " + "🌏" * 640 + str(i) for i in range(10)]
+        archive, _, _ = self.long_archive(texts)
+        page = archive.search("orders", "quartz", limit=10)
+        self.assertLessEqual(len(canonical(page).encode()), 24576)
+        self.assertEqual(len(page["matches"]), 10)
+        self.assertFalse(page["has_more"])
+        self.assertTrue(all(row["has_more"] and "quartz" in row["preview"] for row in page["matches"]))
+        self.assertEqual(len(archive.search("orders", "quartz", limit=1)["matches"][0]["preview"]), 600)
+        with patch("continuum_next.archive._note", return_value=(
+                dict(id="🌏" * 500, room="🍊" * 250, source="🌳" * 220), texts[0])):
+            small = archive.search("orders", "quartz", limit=10)
+        self.assertLessEqual(len(canonical(small).encode()), 24576)
+        self.assertGreater(len(small["matches"]), 0)
+        self.assertTrue(small["has_more"])
+        self.assertEqual(small["omitted_tasks"], 10 - len(small["matches"]))
+
+    def test_long_archive_notes_do_not_consume_the_candidate_budget(self):
+        texts = ["part " + str(i) + " " + "bar " * 5430 + "quartz" for i in range(5)]
+        archive, db, before = self.long_archive(texts)
+        for mode, limit in (("lexical", 5), ("concepts", 10), ("auto", 3)):
+            page = archive.search("orders", "quartz", limit=limit, mode=mode)
+            self.assertEqual(len(page["matches"]), min(5, limit))
+            self.assertEqual(len({m["task_id"] for m in page["matches"]}), min(5, limit))
+            self.assertEqual(page["omitted_tasks"], max(0, 5 - limit))
+            self.assertEqual(page["has_more"], limit < 5)
+            self.assertEqual((page["action"], page["usable"]), ("recheck", False))
+        self.assertEqual(sha256(db.read_bytes()).hexdigest(), before)
 
     def test_auto_archive_falls_back_only_for_encoder_failure(self):
         self.sample_archive()
@@ -584,6 +639,27 @@ class GlobalMemory(unittest.TestCase):
         self.assertEqual(degraded["archive_errors"], ["orders"])
         self.assertTrue(degraded["current"]["matches"])
 
+    def test_staged_project_rechecks_workspace_after_snapshot_change(self):
+        store = ProjectStore(self.project)
+        ws = self.project.workspace
+        self.assertEqual(store.rebuild_index(ws, staged=True)["tasks"], 0)
+        store.remember(**FACT)
+        other = Store(store.path)
+        with other._tx(write=True) as db:
+            db.execute("DELETE FROM search_terms WHERE workspace=?", (ws,))
+        self.assertFalse(store.status(ws)["index_ready"])
+        read = store._packet
+
+        def interleave(*args):
+            other.create_task("Other", "Test", "Check", workspace="foreign")
+            return read(*args)
+
+        with (patch.object(store, "_packet", side_effect=interleave),
+              self.assertRaisesRegex(IntegrityError, "another workspace")):
+            store.rebuild_index(ws, staged=True)
+        self.assertFalse(other.status(ws)["index_ready"])
+        self.assertEqual(other.audit("foreign")["events"], 1)
+
     def test_cli_and_auto_config_do_not_pin_installation_directory(self):
         def cli(cwd, *args, status=0):
             env = dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parents[1]))
@@ -604,6 +680,7 @@ class GlobalMemory(unittest.TestCase):
         cli(self.path, "--watch", "unknown", "project", status=2)
         saved = cli(self.path, "remember", "Пример", "--text", "Проверка количества")
         self.assertEqual(cli(self.sub, "recall", "Пример")["current"]["matches"][0]["task_id"], saved["task_id"])
+        self.assertEqual(cli(self.sub, "reindex", "--staged"), cli(self.path, "reindex"))
         audit = cli(self.path, "audit")
         self.assertEqual(audit["events"], 3)
         target = self.root / "backup.sqlite3"

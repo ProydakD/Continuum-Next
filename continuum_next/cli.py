@@ -15,8 +15,7 @@ from .ledger import unique_fields
 from .memory import ProjectStore
 from .planning import recommend
 from .projects import bind_archive, resolve_project
-from .selection import select_claims
-from .store import DEFAULT_DB, ConflictError, IntegrityError, Store
+from .store import DEFAULT_DB, ConflictError, IntegrityError, Store, storage_busy
 
 
 def parser() -> argparse.ArgumentParser:
@@ -32,7 +31,7 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--actor", help="имя участника, обязательно для аренды и записи результата")
     p.add_argument("--json", action="store_true", help="машинный формат")
     p.add_argument("--watch", type=Path, help="доверенный JSON-манифест локальных сверок")
-    p.add_argument("--encoder-dir", type=Path, help="каталог локальной ONNX-модели для reindex и context --semantic")
+    p.add_argument("--encoder-dir", type=Path, help="каталог локальной ONNX-модели для reindex, upgrade и context --semantic")
     sub = p.add_subparsers(dest="cmd", required=True, metavar="команда")
     sub.add_parser("project", help="проверить привязку --auto без создания БД")
     bind = sub.add_parser("bind-archive", help="предпросмотр привязки точного раздела архива к проекту (--auto)")
@@ -91,12 +90,18 @@ def parser() -> argparse.ArgumentParser:
     plan.add_argument("--at", type=int)
     plan.add_argument("--version", required=True)
     plan.add_argument("--conditions", required=True)
+    plan.add_argument("--compare-history", action="store_true", help="сравнить выбор с расчётом без попыток")
+    plan.add_argument("--objective", choices=("score", "one_probe"), default="score",
+                      help="отдача на затраты или минимум гипотез в худшем случае за одну проверку")
     plan.add_argument("--retry-failed", action="append", metavar="ATTEMPT_ID",
                       help="пересчитать выбор после устранения блокера failed, можно повторять")
     for field in ("cost", "risk", "seconds"):
         plan.add_argument("--max-" + field, type=int)
+    sub.add_parser("status", help="счётчики задач, аренд и правил без чтения внешних источников")
     ls = sub.add_parser("list", help="текущие задачи, участники и ревизии")
     ls.add_argument("--all", action="store_true", help="включить завершённые")
+    ls.add_argument("--lease", choices=("available", "mine", "expired"), help="фильтр аренды незавершённых задач")
+    ls.add_argument("--lease-at", type=int, help="вместе с --at-seq: значение lease_at первой страницы")
     ls.add_argument("--query", help="подстрока в истории, включая отозванные записи")
     ls.add_argument("--before", type=int)
     ls.add_argument("--at-seq", type=int, help="зафиксировать список по cursor первой страницы")
@@ -142,8 +147,17 @@ def parser() -> argparse.ArgumentParser:
             cmd.add_argument("--conclusion", action="append", help="ID принятого вывода, можно повторять")
         if name == "reopen":
             cmd.add_argument("--reason", required=True)
+    export = sub.add_parser("export-history", help="проверить и выгрузить сырые события одной задачи в новый JSONL")
+    export.add_argument("task")
+    export.add_argument("output", type=Path)
+    export.add_argument("--at", type=int, help="включительно до ревизии задачи (не общего курсора)")
+    verify = sub.add_parser("check-history", help="сверить JSONL с цепочкой журнала без импорта")
+    verify.add_argument("task")
+    verify.add_argument("history", type=Path)
+    verify.add_argument("--at", type=int, help="ревизия задачи в квитанции экспорта, иначе текущая")
     hist = sub.add_parser("history", help="публичный журнал в JSON")
     hist.add_argument("--task")
+    hist.add_argument("--at-seq", type=int, help="верхняя граница истории: cursor первой страницы")
     hist.add_argument("--after", type=int, default=0, help="курсор событий (after_seq), не ревизия задачи")
     hist.add_argument("--limit", type=int, default=20)
     audit = sub.add_parser("audit", help="проверить цепочки выбранного пространства")
@@ -167,7 +181,9 @@ def fingerprint(path: Path) -> str:
 
 def read_entries(args: argparse.Namespace) -> list:
     entries = []
-    if args.entries:
+    if args.entries is not None:
+        if not args.entries.strip():
+            raise ValueError("--entries: укажите путь к файлу или - для stdin")
         if args.entries == "-":
             raw = sys.stdin.buffer.read(65537)
         else:
@@ -283,6 +299,7 @@ def execute(args: argparse.Namespace) -> dict | None:
         server.run("stdio")
         return None
     if (cmd in ("claim", "save", "renew", "finish", "reopen", "publish-rule", "retire-rule")
+            or (cmd == "list" and args.lease == "mine")
             or getattr(args, "confirm", None) is not None) and not args.actor:
         raise ValueError("перед командой нужен --actor с устойчивым именем на время аренды")
     create = cmd in ("new", "init", "publish-rule")
@@ -300,15 +317,17 @@ def execute(args: argparse.Namespace) -> dict | None:
     else:
         store = Store(args.db, actor=args.actor, watch=args.watch, encoder_dir=args.encoder_dir, create=create,
                       **options)
-    if cmd in ("brief", "recheck-plan", "impact", "scan", "rules", "publish-rule", "retire-rule", "reindex"):
+    if cmd in ("brief", "recheck-plan", "impact", "scan", "rule-trace", "rules", "publish-rule", "retire-rule", "reindex"):
         return project_cli.execute(store, args)
     if cmd in ("suggest", "save") and suggest_cli.requested(args):
         return suggest_cli.execute(store, args)
     if cmd == "init":
         return {"db": str(store.path), **store.audit(ws)}
+    if cmd == "status":
+        return store.status(ws)
     if cmd == "list":
         return store.bootstrap(ws, args.limit, before_seq=args.before, include_done=args.all, query=args.query,
-                               at_seq=args.at_seq)
+                               at_seq=args.at_seq, lease=args.lease, lease_at=args.lease_at)
     if cmd == "new":
         return store.create_task(args.title, args.objective, args.next, ws, args.key,
                                  version=args.version, related=args.related, complete_basis=args.complete_basis)
@@ -332,9 +351,14 @@ def execute(args: argparse.Namespace) -> dict | None:
     if cmd == "recommend":
         return recommend(store.handoff(args.task, ws, args.at), version=args.version, conditions=args.conditions,
                          max_cost=args.max_cost, max_risk=args.max_risk, max_seconds=args.max_seconds,
-                         retry_failed=args.retry_failed)
+                         retry_failed=args.retry_failed, strict=store.strict,
+                         objective=args.objective, compare_history=args.compare_history)
+    if cmd == "check-history":
+        return store.check_history(args.task, args.history, ws, revision=args.at)
+    if cmd == "export-history":
+        return store.export_history(args.task, args.output, ws, revision=args.at)
     if cmd == "history":
-        return store.changes(args.after, ws, args.limit, args.task)
+        return store.changes(args.after, ws, args.limit, args.task, at_seq=args.at_seq, include_cursor=True)
     if cmd == "audit":
         return store.audit(ws, anchor=args.anchor, diagnostics=args.diagnostics)
     if cmd == "backup":
@@ -349,11 +373,10 @@ def execute(args: argparse.Namespace) -> dict | None:
     if cmd == "check-file":
         return check_file(store, args)
     if cmd == "show":
-        return store.handoff(args.task, ws, args.at)
+        return store.pinned_handoff(args.task, ws, args.at)
     if cmd == "select":
-        version = args.version or (project.revision if project and not args.at else None)
-        return select_claims(store.handoff(args.task, ws, args.at), args.ids, version=version,
-                             conditions=args.conditions, strict=store.strict)
+        return store.select(args.task, args.ids, ws, revision=args.at, version=args.version,
+                            conditions=args.conditions)
     kw = dict(task_id=args.task, workspace=ws, expected_revision=args.rev)
     if cmd == "claim":
         return store.claim_task(**kw, lease_seconds=args.seconds)
@@ -390,6 +413,20 @@ def render_task(task: dict) -> str:
 
 
 def render(result: dict) -> str:
+    if result.get("schema") == "continuum.status/1":
+        tasks, rules = result["tasks"], result["rules"]
+        index = "готов" if result["index_ready"] else "полное чтение"
+        return (f"{result['workspace']} · событий: {result['events']} · курсор: {result['cursor']} · индекс: {index}\n"
+                f"Задачи: открыто {tasks['open']}, в работе {tasks['active']}, "
+                f"аренда истекла {tasks['expired']}, завершено {tasks['done']}.\n"
+                f"Правила: опубликовано {rules['published']}, отозвано {rules['retired']}. "
+                "Применимость не проверялась.")
+    if result.get("schema") == "continuum.history-check/1":
+        return (f"Совпадает с журналом: {result['task_id']} · ревизия {result['revision']} · "
+                f"{result['bytes']} байт\nSHA-256: {result['sha256']}")
+    if result.get("schema") == "continuum.history-file/1":
+        return (f"{result['task_id']} · ревизия {result['revision']} · {result['bytes']} байт\n"
+                f"Сырые события: {result['output']}\nSHA-256: {result['sha256']}")
     if result.get("schema") == "continuum.demo-impact/1":
         where = f"База: {result['demo_db']}\nЗадача: {result['task_id']}" if "demo_db" in result else (
             "Временная база удалена. Ваша рабочая память не изменена.")
@@ -459,10 +496,14 @@ def render(result: dict) -> str:
         return render_task(result)
     if isinstance(result.get("tasks"), list) and "latest_seq" in result:
         text = "\n\n".join(render_task(t) for t in result["tasks"]) or "Нет задач по этому фильтру."
+        if "lease" in result:
+            text = f"Фильтр аренды: {result['lease']} на {result['lease_at']} UTC (epoch).\n" + text
         if result["cursor"] != result["latest_seq"]:
             text = f"Срез {result['cursor']}, сейчас {result['latest_seq']}. Перед записью перечитайте задачу.\n" + text
         if result["before_seq"]:
             text += f"\nПродолжение: --before {result['before_seq']} --at-seq {result['cursor']}"
+            if "lease" in result:
+                text += f" --lease {result['lease']} --lease-at {result['lease_at']}"
         return text
     return json.dumps(result, indent=2, ensure_ascii=False)
 
@@ -483,5 +524,9 @@ def main(argv: list[str] | None = None) -> int:
                 return 2
         return 0
     except (ValueError, KeyError, OSError, sqlite3.Error, ConflictError, IntegrityError, OverflowError) as error:
+        if isinstance(error, sqlite3.Error) and storage_busy(error):
+            print("StorageBusy: база занята. Дождитесь окончания операции и перечитайте состояние "
+                  "перед повтором.", file=sys.stderr)
+            return 2
         print(f"{type(error).__name__}: {error}", file=sys.stderr)
         return 3 if isinstance(error, ConflictError) else 2

@@ -51,6 +51,7 @@ class GlobalMCP(unittest.IsolatedAsyncioTestCase):
                     self.assertFalse({"path", "db", "cwd", "workspace", "home"} & tool.input_schema["properties"].keys())
                 info = await call("project")
                 self.assertFalse(info["initialized"])
+                self.assertEqual((await call("status"))["events"], 0)
                 self.assertEqual((await call("archive_projects"))["projects"], [])
                 self.assertFalse(home.exists())
                 await call("archive_search", wing="other", query="Shipment", error=True)

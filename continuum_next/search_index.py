@@ -19,7 +19,7 @@ _TRACKED = ("events", "search_snapshots", "search_terms")
 _TRIGGERS = {f"search_v1_{table}_{op}": (table, op)
              for table in _TRACKED for op in ("insert", "update", "delete")}
 _OBJECTS = (*_TRIGGERS, "search_dirty", "search_snapshots", "search_terms", "search_by_task")
-_COMPLETE = ":complete:v3"  # 2.3.0 терял версию производного правила, в том числе в ранжировании.
+_COMPLETE = ":complete:v7"  # Квалифицированные имена, регистровые границы и текущие сверки.
 
 
 def installed(conn: sqlite3.Connection) -> bool:
@@ -132,8 +132,7 @@ def source_candidates(conn: sqlite3.Connection, workspace: str, source: str, fie
         "SELECT task_id FROM search_terms WHERE workspace=? AND token=? ORDER BY task_id", (workspace, token))]
 
 
-def update(conn: sqlite3.Connection, packet: dict) -> int:
-    """Вызывать после записи события. До INSERT журналу нужна ensure_schema."""
+def _projection(packet: dict) -> tuple[tuple, set[str], set[str]]:
     task = packet["task"]
     workspace, task_id = task["workspace"], task["id"]
     keys, title, _ = document(packet)
@@ -151,21 +150,28 @@ def update(conn: sqlite3.Connection, packet: dict) -> int:
                     keys.add(_live_prefix(row["source"], row.get("conditions"), field) + row[field])
     raw = canonical(packet)
     retired = bool(task.get("rule", {}).get("retired"))
+    snapshot = (workspace, task_id, task.get("version"), retired, task["updated_seq"],
+                sha256(raw.encode()).hexdigest(), raw)
+    return snapshot, keys, title
+
+
+def update(conn: sqlite3.Connection, packet: dict) -> int:
+    """Вызывать после записи события. До INSERT журналу нужна ensure_schema."""
+    snapshot, keys, title = _projection(packet)
+    workspace, task_id = snapshot[:2]
     # При продлении аренды или перепроверке меняется снимок, но обычно не
     # термы. Читаем покрывающий индекс одной задачи и пишем только дельту.
     before = dict(conn.execute("SELECT token, in_title FROM search_terms INDEXED BY search_by_task "
                                "WHERE workspace=? AND task_id=?", (workspace, task_id)))
     conn.executemany("DELETE FROM search_terms WHERE workspace=? AND token=? AND task_id=?",
                      ((workspace, term, task_id) for term in before.keys() - keys))
-    conn.execute("INSERT OR REPLACE INTO search_snapshots VALUES(?,?,?,?,?,?,?)", (
-        workspace, task_id, task.get("version"), retired, task["updated_seq"],
-        sha256(raw.encode()).hexdigest(), raw))
+    conn.execute("INSERT OR REPLACE INTO search_snapshots VALUES(?,?,?,?,?,?,?)", snapshot)
     conn.executemany("INSERT OR REPLACE INTO search_terms VALUES(?,?,?,?)", (
         (workspace, key, task_id, key in title) for key in sorted(keys) if before.get(key) != (key in title)))
     conn.execute("DELETE FROM search_dirty WHERE workspace=? AND task_id=?", (workspace, task_id))
     # Полное покрытие известно только при первом событии пространства или
     # после атомарной перестройки. Остальные события не восстанавливают маркер.
-    if task["revision"] == 1 and not conn.execute(
+    if packet["task"]["revision"] == 1 and not conn.execute(
             "SELECT 1 FROM events WHERE workspace=? LIMIT 1 OFFSET 1", (workspace,)).fetchone():
         _seal(conn, workspace)
     return len(keys)
@@ -219,8 +225,9 @@ def _snapshot(conn: sqlite3.Connection, workspace: str, task_id: str) -> dict:
 
 
 def _ranked(conn: sqlite3.Connection, workspace: str, query: Query, focus: dict | None,
-            version: str | None, limit: int, read: Read, after: str | None) -> tuple[list[str], int]:
-    """Ранжируем только совпавшие токены, JSON загружаем лишь для первых limit задач."""
+            version: str | None, limit: int, read: Read, after: str | None,
+            refresh: set[str]) -> tuple[list[str], int]:
+    """Снимки читаем для первых limit задач; изменчивые проекции сопоставляем напрямую."""
     links = set()
     if focus:
         links.update(("task:" + focus["id"], "link:" + focus["id"]))
@@ -236,13 +243,28 @@ def _ranked(conn: sqlite3.Connection, workspace: str, query: Query, focus: dict 
             FROM search_terms t JOIN search_snapshots s USING(workspace, task_id)
             WHERE t.workspace=? AND t.token IN ({placeholders})""", (workspace, *batch))
         for key, token, title, actual, seq, retired in rows:
-            if retired and not (focus and key == focus["id"]):
+            if key in refresh or (retired and not (focus and key == focus["id"])):
                 continue
             if key not in hits:
                 hits[key] = (set(), set(), version is not None and version == actual, seq)
             hits[key][0].add(token)
             if title:
                 hits[key][1].add(token)
+
+    # При пересмотре из другой рабочей копии слова самой сверки
+    # могут отличаться. Уточнить надо и отсутствующие в индексе совпадения.
+    for key in refresh:
+        packet = read(key)
+        task = packet["task"]
+        if task.get("rule", {}).get("retired") and not (focus and key == focus["id"]):
+            continue
+        keys, titles, _ = document(packet)
+        keys.add("task:" + key)
+        keys.update("link:" + other for other in task.get("related", []))
+        found = keys.intersection(terms)
+        if found:
+            same = version is not None and version == task.get("version")
+            hits[key] = (found, found & titles, same, task["updated_seq"])
 
     def rank(key: str):
         found, title, same, seq = hits[key]
@@ -315,7 +337,7 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
                     # громоздких пакетов в памяти для вычисления общего порога.
                     terms.vectors.from_packets(packets(ids))
                 return packets(ids), 0, load(after) if after is not None else None
-            ids, omitted = _ranked(conn, workspace, terms, focus, effective_version, limit, load, after)
+            ids, omitted = _ranked(conn, workspace, terms, focus, effective_version, limit, load, after, refresh or set())
             return packets(ids), omitted, None
 
         return assemble((), workspace=workspace,

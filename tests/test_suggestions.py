@@ -183,11 +183,87 @@ class Suggestions(unittest.TestCase):
         ])
         self.assertEqual([x["reason"] for x in results["skipped"]],
                          ["ambiguous_target", "withdrawn_target", "different_check",
-                          "changed_criterion", "changed_criterion"])
+                          "ambiguous_criterion", "ambiguous_criterion"])
         self.assertEqual(len(results["candidates"]), 1)
+        self.assertEqual(results["candidates"][0]["conditions"], "stage")
+        self.assertEqual(results["candidates"][0]["signal"], 5)
         self.assertNotIn("cache", results["candidates"][0]["claims"])
         self.assertIn("переименовали", results["candidates"][0]["warning"])
         self.assertIn("несколько выводов", results["skipped"][0]["warning"].lower())
+
+    def test_unittest_subtests_do_not_invent_pass_counts(self):
+        from io import StringIO
+
+        class Suite(unittest.TestCase):
+            def test_many(self):
+                for i in range(3):
+                    with self.subTest(i=i):
+                        self.fail("diagnostic only")
+
+            def test_other(self):
+                pass
+
+        stream = StringIO()
+        run = unittest.TextTestRunner(stream=stream).run(unittest.defaultTestLoader.loadTestsFromTestCase(Suite))
+        self.assertEqual((run.testsRun, len(run.failures)), (2, 3))
+        result = self.preview([signal(check="x", output=stream.getvalue())])
+        self.assertEqual(result["candidates"][0]["type"], "counterexample")
+        self.assertEqual(result["candidates"][0]["entries"][-1]["text"], "x: 2 tests run, 3 failures")
+        self.assertNotIn("diagnostic only", canonical(result))
+
+    def test_only_summary_boundaries_count_not_a_log_prefix(self):
+        final = "1 passed in 1.25s"
+        for prefix in ("1 failed download", "2 warnings emitted", "1 passedThrough"):
+            result = self.preview([signal(check="x", output=prefix + "\n" + final)])
+            self.assertEqual(result["candidates"][0]["type"], "test")
+            self.assertNotIn(prefix, canonical(result))
+        for output in ("1 failed\n" + final, "0 passed\n" + final, "1 failed, 2 unknown\n" + final,
+                       "Ran 1 test in ...s\nOK", "1 passed in 1..25s"):
+            self.assertEqual(self.preview([signal(check="x", output=output)])["candidates"], [])
+
+    def test_node_partial_failures_require_manual_review_even_with_a_verified_report(self):
+        tap = ("# tests 3\n# suites 1\n# pass 1\n# fail 1\n# cancelled 0\n"
+               "# skipped 1\n# todo 0\n# duration_ms 110.2")
+        raw = self.receipt([signal(check="test_rows", output=tap)])
+        preview = self.save(raw, auto_types=["counterexample"])
+        self.assertFalse(preview["recorded"])
+        item, = preview["candidates"]
+        self.assertEqual((item["type"], item["auto_blocked"]), ("counterexample", "partial_run"))
+        self.assertIn("1 skipped", item["entries"][-1]["text"])
+        self.assertEqual(self.preview([signal(check="z", output=tap.replace("tests 3", "tests 2"))])["candidates"], [])
+        for field in ("cancelled", "todo"):
+            spec = tap.replace("#", "ℹ").replace("skipped 1", "skipped 0").replace(field + " 0", field + " 1")
+            item, = self.preview([signal(check="test_rows", output=spec)])["candidates"]
+            self.assertIn("1 " + field, item["entries"][-1]["text"])
+        self.save(raw, accept=preview["digest"])
+        self.assertEqual(self.store.handoff(self.key)["claims"][1]["state"], "contested")
+
+    def test_hook_diagnostics_do_not_turn_failed_setup_into_counterevidence(self):
+        tap = ("# tests 2\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n"
+               "# skipped 1\n# todo 0\n# duration_ms 110.2")
+        spec = tap.replace("#", "ℹ") + "\n✖ failing tests:\n  at TestHook.run (node:internal/test_runner/test:1:2)"
+        output = "not ok 1 - setup\n  failureType: 'hookFailed'\n" + tap
+        rows = [signal(check=f"case{i}", output=text, seconds=2, cost=0) for i, text in enumerate((output, spec))]
+        preview = self.preview(rows)
+        self.assertEqual([x["type"] for x in preview["candidates"]], ["attempt", "attempt"])
+        self.save(rows, accept=preview["digest"])
+        self.assertEqual(self.store.handoff(self.key)["evidence"], [])
+
+    def test_node_hook_failure_is_not_positive_evidence(self):
+        tap = ("# tests 1\n# suites 1\n# pass 1\n# fail 0\n# cancelled 0\n"
+               "# skipped 0\n# todo 0\n# duration_ms 110.2")
+        spec = tap.replace("#", "ℹ")
+        diagnostic = "\n✖ failing tests:\nprivate stack"
+        rows = [signal(check=f"case{i}", seconds=1, cost=0, output=output)
+                for i, output in enumerate(["not ok 1 - suite\n" + tap, spec + diagnostic,
+                                            spec.replace("pass 1", "pass 0").replace("todo 0", "todo 1") + diagnostic,
+                                            spec + "\nunrelated", tap + "\n" + tap])]
+        preview = self.preview(rows)
+        self.assertEqual([c["type"] for c in preview["candidates"]], ["attempt"] * 3)
+        self.assertEqual([s["signal"] for s in preview["skipped"]], [3, 4])
+        self.assertNotIn("private stack", canonical(preview))
+        self.save(rows, accept=preview["digest"])
+        self.assertFalse(self.store.handoff(self.key)["evidence"])
 
     def test_first_blocked_run_creates_only_a_proposal_with_attempt(self):
         signals = [signal(check="client_test", seconds=1, cost=0, output=(
@@ -269,15 +345,48 @@ class Suggestions(unittest.TestCase):
         self.assertEqual(result["candidates"][0]["auto_blocked"], "sensitive_report")
         self.assertNotIn("demo", canonical(result))
 
+    def test_skipped_criterion_still_blocks_auto_for_that_target(self):
+        rows = [signal(check="test_schema", actual="XML", expected="XML"),
+                signal(check="test_schema", actual="CSV", expected="JSON"),
+                signal(check="test_schema", output="1 failed"),
+                signal(check="test_rows", output="1 passed")]
+        raw = self.receipt(rows)
+        result = self.save(raw, auto_types=["observation"])
+        self.assertFalse(result["recorded"])
+        self.assertEqual([s["reason"] for s in result["skipped"]], ["changed_criterion"] * 2)
+        suspect, safe = result["candidates"]
+        self.assertEqual(suspect["auto_blocked"], "mixed_outcomes")
+        self.assertTrue(safe["auto_eligible"])
+        self.assertEqual(self.store.handoff(self.key)["claims"][2]["state"], "proposed")
+        self.assertTrue(self.save(raw, auto_types=["test"])["recorded"])
+        self.assertEqual(self.store.handoff(self.key)["claims"][2]["state"], "proposed")
+
+    def test_machine_criterion_cannot_be_substituted_even_by_manual_accept(self):
+        raw = self.receipt([signal(check="test_schema", actual="CSV", expected="CSV"),
+                            signal(check="renamed", claim="schema", actual="CSV", expected="CSV"),
+                            signal(check="test_schema", output="1 passed")])
+        preview = self.preview(raw)
+        saved = self.save(raw, accept=preview["digest"])
+        self.assertFalse(saved["recorded"])
+        self.assertEqual([s["reason"] for s in saved["skipped"]], ["changed_criterion"] * 3)
+        self.assertEqual(self.store.handoff(self.key)["claims"][2]["state"], "proposed")
+        human = self.preview([signal(check="test_rows", actual=2, expected=2)])
+        self.assertEqual(human["candidates"][0]["auto_blocked"], "review_threshold")
+        self.assertIn("порог", human["candidates"][0]["warning"])
+        valid = self.preview([signal(check="test_schema", actual="CSV", expected="XML")])
+        self.assertEqual(valid["candidates"][0]["type"], "counterexample")
+
     def test_auto_does_not_change_threshold_or_rebind_with_an_unrelated_id(self):
         raw = self.receipt([signal(check="test_schema", actual="CSV", expected="CSV"),
                             signal(check="test_rows", claim="schema", output="1 passed"),
                             signal(check="new_rows", claim="rows", output="1 passed")])
         result = self.save(raw, auto_types=["test", "observation"])
         self.assertFalse(result["recorded"])
-        self.assertEqual([c["auto_blocked"] for c in result["candidates"]], ["review_threshold", "manual_binding"])
-        self.assertEqual([(x["signal"], x["reason"]) for x in result["skipped"]], [(1, "different_check")])
-        self.assertIn("имя проверки", result["skipped"][0]["warning"])
+        self.assertEqual([c["auto_blocked"] for c in result["candidates"]], ["manual_binding"])
+        self.assertEqual([(x["signal"], x["reason"]) for x in result["skipped"]],
+                         [(0, "changed_criterion"), (1, "different_check")])
+        self.assertIn("порог", result["skipped"][0]["warning"])
+        self.assertIn("имя проверки", result["skipped"][1]["warning"])
 
     def test_dependencies_inferred_only_from_one_active_basis_per_input(self):
         self.publish({"kind": "claim", "id": "rows", "text": "Верно"},
@@ -294,6 +403,66 @@ class Suggestions(unittest.TestCase):
         draft = self.preview(signals)["candidates"][0]
         self.assertEqual(draft["entries"][0]["requires"], ["rows"])
         self.assertFalse(draft["auto_eligible"])
+
+    def test_new_targets_do_not_pick_the_first_of_two_different_contracts(self):
+        measure = signal(check="time", actual=10, op="<=", expected=9)
+        other = signal(check="healthy", output="1 passed")
+        for changed in ({**measure, "expected": 11}, signal(check="time", output="1 passed")):
+            for rows in ([measure, changed, other], [changed, measure, other]):
+                preview = self.preview(rows)
+                self.assertEqual([x["signal"] for x in preview["candidates"]], [2])
+                self.assertEqual([s["reason"] for s in preview["skipped"]], ["ambiguous_criterion"] * 2)
+        incomplete = signal(check="time", output="1 skipped", seconds=1, cost=0)
+        preview = self.preview([incomplete, measure])
+        self.assertEqual([c["type"] for c in preview["candidates"]], ["counterexample", "attempt"])
+        self.assertEqual(preview["groups"], [{"id": 0, "signals": [0, 1]}])
+        stale = {**measure, "project_version": "v0", "expected": 11}
+        preview = self.preview([measure, stale])
+        self.assertEqual([c["type"] for c in preview["candidates"]], ["counterexample"])
+        self.assertEqual(preview["skipped"][0]["reason"], "project_version_mismatch")
+
+    def test_early_block_does_not_replace_a_measurement_criterion(self):
+        block = signal(check="latency", blocked="no bench", seconds=3, cost=0)
+        measurement = signal(check="latency", actual=10, expected=9, op="<=")
+        for rows in ([block, measurement], [measurement, block]):
+            result = self.preview(rows)
+            self.assertFalse(result["skipped"])
+            self.assertEqual(result["groups"], [{"id": 0, "signals": [0, 1]}])
+            problem, attempt = result["candidates"]
+            self.assertEqual((problem["type"], attempt["type"]), ("counterexample", "attempt"))
+            self.assertEqual(problem["claims"], attempt["entries"][0]["hypotheses"])
+        rows = [block, measurement, {**measurement, "expected": 11}]
+        self.assertIn("ambiguous_criterion", [s["reason"] for s in self.preview(rows)["skipped"]])
+        rows = [block, measurement]
+        self.save(rows, accept=self.preview(rows)["digest"])
+        result = self.store.handoff(self.key)
+        claim, = result["claims"]
+        self.assertEqual((claim["text"], claim["state"]), ("latency <= 9", "contested"))
+        self.assertEqual(result["attempts"][0]["hypotheses"], [claim["id"]])
+
+    def test_named_dependencies_follow_the_matching_environment_in_all_permutations(self):
+        from itertools import permutations
+
+        linux = signal(check="unit", output="1 passed")
+        mac = {**linux, "conditions": "mac"}
+        link = signal(hypothesis="Клиент", depends_on=["unit"])
+        for signals in permutations([linux, mac, link]):
+            rows = list(signals)
+            preview = self.preview(rows)
+            self.assertFalse(preview["skipped"])
+            by_index = {c["signal"]: c for c in preview["candidates"]}
+            linked = by_index[rows.index(link)]["entries"][0]
+            self.assertEqual(linked["requires"], by_index[rows.index(linux)]["claims"])
+            group = next(group for group in preview["groups"] if rows.index(link) in group["signals"])
+            self.assertEqual(group["signals"], sorted([rows.index(linux), rows.index(link)]))
+        preview = self.preview([mac, link])
+        self.assertEqual(preview["skipped"][0]["reason"], "scope_mismatch")
+        rows = [mac, link, linux]
+        self.save(rows, accept=self.preview(rows)["digest"], groups=[1])
+        parent, dependent = self.store.handoff(self.key)["claims"]
+        self.assertEqual((parent["scope"], dependent["requires"]), ("linux", [parent["id"]]))
+        explicit = self.preview([signal(conditions="mac", hypothesis="Сравнить среды", depends_on=[parent["id"]])])
+        self.assertEqual(explicit["candidates"][0]["entries"][0]["requires"], [parent["id"]])
 
     def test_inferred_links_see_the_whole_report_regardless_of_line_order(self):
         self.publish({"kind": "claim", "id": "rows", "text": "Счётчик", "test": "test_rows"},

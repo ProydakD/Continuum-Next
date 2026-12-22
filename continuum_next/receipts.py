@@ -11,13 +11,14 @@ from tempfile import NamedTemporaryFile
 from xml.etree import ElementTree
 
 from .ledger import canonical, identifier, require_text, unique_fields
+from .node_junit import node_counts
 from .privacy import contains_secret
 
 JOBS = ("test", "ci", "build", "deploy")
 COMMIT = re.compile(r"(?:[a-f0-9]{40}|[a-f0-9]{64})")
 STATUSES = ("passed", "failed", "pending", "skipped", "cancelled", "unavailable")
 _SCHEMA = "continuum.receipt/1"
-PYTEST_COUNT = re.compile(r"([0-9]{1,9}) (passed|failed|skipped|errors?|xfailed|xpassed|deselected|warnings?|subtests? passed)")
+PYTEST_COUNT = re.compile(r"([0-9]{1,9}) (passed|failed|skipped|errors?|xfailed|xpassed|deselected|warnings?|subtests? passed)(?=$|,| in )")
 
 
 def add_parser(sub) -> None:
@@ -29,6 +30,8 @@ def add_parser(sub) -> None:
     result = p.add_mutually_exclusive_group(required=True)
     result.add_argument("--status", choices=STATUSES)
     result.add_argument("--junit", type=Path, help="исходный UTF-8 JUnit XML (до 16 МиБ)")
+    p.add_argument("--exit-code", type=int, help="код процесса, создавшего JUnit; не запускает проверку")
+    p.add_argument("--node-junit", action="store_true", help="проверить сводку Node JUnit (нужен --exit-code)")
     p.add_argument("--pytest-summary", help="сверить JUnit с последней строкой pytest при наличии подтестов")
     p.add_argument("--suite-digest", action="store_true", help="добавить отпечаток состава именованных тестов JUnit")
     p.add_argument("--artifact", type=Path, help="учесть SHA-256 артефакта вместо отпечатка XML")
@@ -42,7 +45,7 @@ def _name(node: ElementTree.Element) -> str:
 
 def pytest_counts(line: str) -> dict[str, int] | None:
     """Одна итоговая строка, без имён тестов и диагностик."""
-    last = re.sub(r" in [0-9.]+s(?: \([0-9:]+\))?$", "", line.strip("= "))
+    last = re.sub(r" in [0-9]+(?:\.[0-9]+)?s(?: \([0-9:]+\))?$", "", line.strip("= "))
     counts = {}
     for token in last.split(", "):
         count = PYTEST_COUNT.fullmatch(token)
@@ -142,7 +145,7 @@ def _suite_digest(root: ElementTree.Element) -> str:
     return digest.hexdigest()
 
 
-def _junit(path: Path, summary: str | None = None, *, suite_digest: bool = False) -> dict:
+def _junit(path: Path, summary: str | None = None, *, suite_digest: bool = False, node: bool = False) -> dict:
     if not path.is_file():
         raise ValueError("ожидается файл JUnit")
     with path.open("rb") as stream:
@@ -153,8 +156,13 @@ def _junit(path: Path, summary: str | None = None, *, suite_digest: bool = False
     if "\x00" in xml or "<!DOCTYPE" in xml or "<!ENTITY" in xml:
         raise ValueError("JUnit: допустим только UTF-8 без DTD")
     try:
-        root = ElementTree.fromstring(xml)
-        counts = _pytest_suite(root, summary) if summary is not None else _counts(root)
+        if node:
+            parser = ElementTree.XMLParser(target=ElementTree.TreeBuilder(insert_comments=True))
+            root = ElementTree.fromstring(xml, parser)
+            counts = node_counts(root)
+        else:
+            root = ElementTree.fromstring(xml)
+            counts = _pytest_suite(root, summary) if summary is not None else _counts(root)
     except ElementTree.ParseError as exc:
         raise ValueError("неполный или некорректный JUnit XML") from exc
     # Пропуски и сбои окружения не отменяют уже полученный отрицательный результат.
@@ -163,7 +171,9 @@ def _junit(path: Path, summary: str | None = None, *, suite_digest: bool = False
         status = "failed"
     elif not counts["tests"] or counts["errors"]:
         status = "unavailable"
-    elif counts["skipped"]:
+    elif counts["cancelled"]:
+        status = "cancelled"
+    elif counts["skipped"] or counts["todo"]:
         status = "skipped"
     else:
         status = "passed"
@@ -209,12 +219,20 @@ def execute(args) -> dict:
     if not COMMIT.fullmatch(args.commit) or any(contains_secret(s) for s in (job, environment)):
         raise ValueError("нужны полный Git ID и несекретные параметры проверки")
     row = {"schema": _SCHEMA, "kind": args.kind, "job": job, "environment": environment, "commit": args.commit}
+    if args.node_junit and (not args.junit or args.exit_code is None or args.pytest_summary is not None):
+        raise ValueError("--node-junit требует --junit и --exit-code без --pytest-summary")
+    if args.exit_code is not None and not args.junit:
+        raise ValueError("--exit-code требует --junit")
     if args.pytest_summary is not None and not args.junit:
         raise ValueError("--pytest-summary требует --junit")
     if args.suite_digest and not args.junit:
         raise ValueError("--suite-digest требует --junit")
     if args.junit:
-        row.update(_junit(args.junit, args.pytest_summary, suite_digest=args.suite_digest))
+        row.update(_junit(args.junit, args.pytest_summary, suite_digest=args.suite_digest, node=args.node_junit))
+        if args.exit_code is not None:
+            row["exit_code"] = args.exit_code
+            if args.exit_code and row["status"] not in ("failed", "cancelled"):
+                row["status"] = "unavailable"
     else:
         row["status"] = args.status
     if args.artifact:

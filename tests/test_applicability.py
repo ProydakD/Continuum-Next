@@ -44,6 +44,48 @@ class Applicability(unittest.TestCase):
         self.assertEqual(result, self.store.context(full_scan=True, **args))
         return next(c for c in result["matches"][0]["claims"] if c["id"] == "B")
 
+    def test_select_refuses_first_and_last_fragments(self):
+        self.store.checkpoint_task(self.key, "more", "paired", expected_revision=2, entries=chain())
+        packet = self.store.handoff(self.key)
+        complete = dict(packet, totals={"claims": 2, "evidence": 2}, next_offset=None)
+        self.assertEqual(select_claims(complete, ["B"]), select_claims(packet, ["B"]))
+        for partial in (dict(complete, next_offset=2, evidence=[]),
+                        dict(complete, claims=packet["claims"][1:])):
+            with self.assertRaisesRegex(ValueError, "complete handoff"):
+                select_claims(partial, ["B"])
+
+    def test_local_reason_and_suggested_check_point_to_the_same_claim(self):
+        entries = chain()
+        entries[0]["test"] = "calibrate"
+        entries[1]["project_version"] = "v2"
+        entries[2]["test"] = "measure"
+        self.store.checkpoint_task(self.key, "more", "paired", expected_revision=2, entries=entries)
+        selection = self.store.select(self.key, ["B"], conditions="staging", version="v1")
+        item, = selection["excluded"]
+        self.assertEqual(item["reason"], "conditions_different")
+        self.assertEqual(item["example_path"], ["B"])
+        self.assertEqual(item["suggested_check"], "measure")
+        self.assertEqual(item["blocked_by"], ["A"])
+        same = self.read(conditions="staging", version="v1")
+        self.assertEqual(same["example_path"], item["example_path"])
+        self.assertIn("prerequisite", same["reasons"])
+        other = self.store.select(self.key, ["B"], conditions="prod", version="v1")["excluded"][0]
+        self.assertEqual((other["example_path"], other["suggested_check"]), (["B", "A"], "calibrate"))
+
+    def test_select_names_the_projected_blocker(self):
+        entries = chain()
+        entries[0]["test"] = "calibrate"
+        entries[2]["test"] = "time-request"
+        self.store.checkpoint_task(self.key, "more", "paired", expected_revision=2, entries=entries)
+        packet = self.store.handoff(self.key)
+        row = select_claims(packet, ["B"], conditions="prod")["excluded"][0]
+        self.assertEqual(row["example_path"], ["B", "A"])
+        self.assertEqual(row["suggested_check"], "calibrate")
+        self.assertEqual(row["blocked_by"], ["A"])
+        staging = select_claims(packet, ["B"], conditions="staging")["excluded"][0]
+        self.assertEqual(staging["suggested_check"], "time-request")
+        self.assertEqual(staging["blocked_by"], [])
+
     def test_strict_atomic_then_add_and_withdraw_independent_support(self):
         before = self.store.audit()
         finish = dict(task_id=self.key, result="OK", expected_revision=2, conclusions=["B"], entries=chain())

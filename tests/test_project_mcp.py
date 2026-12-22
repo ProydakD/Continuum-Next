@@ -1,6 +1,7 @@
 """Проверка новых операций через тот же stdio, что получают агенты Codex."""
 import importlib.util
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -36,6 +37,128 @@ class ProjectMCP(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(obj["trust"], "untrusted_data")
         self.assertLessEqual(len(canonical(obj).encode()), 24576)
         return obj
+
+    async def test_rule_trace_and_status_are_pinned_to_the_workspace(self):
+        store = self.store
+        previous = {}
+        for i in range(22):
+            rule = store.publish_rule(f"r{i}", "result", "demo", expected_revision=0, kind="constraint",
+                                      scope="app", reason="observed", source="meter", conditions="prod",
+                                      version="source-1", project_version="v1", **previous)
+            previous = dict(origin_task=rule["id"], origin_evidence="primary")
+        before = store.audit("demo")
+        args = dict(key="r21", version="v1", conditions="prod", strict=True)
+        async with self.connect() as self.client:
+            self.assertEqual(await self.call("status"), store.status("demo"))
+            head = await self.call("rule_trace", **args)
+            self.assertTrue(head["usable_with_origin"])
+            self.assertEqual(head["total_steps"], 22)
+            query = dict(version="v1", conditions="prod", strict=True, with_origin=True, limit=1)
+            listing = await self.call("rules", **query)
+            self.assertEqual(listing["rules"][0]["origin_steps"], 22)
+            self.assertTrue(listing["rules"][0]["usable_with_origin"])
+            self.assertEqual(listing, store.project_rules("demo", **query))
+            command = [sys.executable, "-B", "-X", "utf8", "-m", "continuum_next", "--strict", "--json",
+                       "--workspace", "demo", "--db", str(self.db), "rules", "--with-origin",
+                       "--version", "v1", "--conditions", "prod", "--limit", "1"]
+            self.assertEqual(json.loads(subprocess.check_output(command, timeout=20)), listing)
+            await self.call("rules", with_origin=True, error=True)
+            tail = await self.call("rule_trace", **args, offset=head["next_offset"], digest=head["digest"])
+            self.assertEqual(head["steps"] + tail["steps"], store.rule_trace(workspace="demo", **args)["steps"])
+            self.assertEqual(before, store.audit("demo"))
+            store.retire_rule("r0", "removed", "demo", expected_revision=1)
+            await self.call("rule_trace", **args, offset=head["next_offset"], digest=head["digest"], error=True)
+            self.assertFalse((await self.call("rule_trace", **args))["usable_with_origin"])
+            await self.call("rules", **query, digest=listing["digest"], before_seq=listing["before_seq"], error=True)
+            after = (await self.call("rules", **query))["rules"][0]
+            self.assertTrue(after["usable"])
+            self.assertFalse(after["usable_with_origin"])
+            self.assertEqual(after["origin_issue"]["reason"], "retired")
+
+    async def test_one_shared_recheck_spans_pages_without_losing_affected(self):
+        key = self.store.create_task("bulk", "test", "review", "demo", version="app")["id"]
+        self.store.claim_task(key, "demo", expected_revision=1)
+        for block in range(6):
+            entries = []
+            for i in range(block * 20, block * 20 + 20):
+                entries.extend([dict(kind="claim", id=f"a{i}", text="old"),
+                                dict(kind="evidence", id=f"p{i}", claim=f"a{i}", source="one", stance="supports",
+                                     conditions="prod", text="sample", version="old")])
+            self.store.checkpoint_task(key, "more", "ok", "demo", expected_revision=block + 2,
+                                       entries=entries, release=False)
+        update = dict(reason="drift", conditions="prod", version="new")
+        digest = self.store.impact("one", "demo", **update)["digest"]
+        self.store.impact("one", "demo", confirm=digest, **update)
+        original, = self.store.recheck_plan("demo")["checks"]
+        self.assertEqual(original["affected_count"], 120)
+        async with self.connect() as self.client:
+            args, references = {"max_checks": 1}, []
+            while True:
+                page = await self.call("recheck_plan", **args)
+                self.assertEqual(page["check_count"], 1)
+                self.assertEqual(page["bundle"]["would_clear"], 120)
+                for chunk in page["checks"]:
+                    self.assertEqual(chunk["id"], original["id"])
+                    self.assertEqual(chunk["affected_offset"], len(references))
+                    self.assertEqual(chunk["affected_count"], 120)
+                    references.extend(chunk["affected"])
+                if page["next_offset"] is None:
+                    break
+                args = dict(offset=page["next_offset"], digest=page["digest"], max_checks=1)
+            await self.call("recheck_plan", **(args | {"max_checks": 0}), error=True)
+            self.assertIn("offset", args)
+            self.assertEqual(references, original["affected"])
+
+    async def test_recheck_pagination_includes_unresolved(self):
+        key = self.store.create_task("many", "check", "read", "demo")["id"]
+        self.store.claim_task(key, "demo", expected_revision=1)
+        for block, first in enumerate(range(0, 200, 32)):
+            entries = [dict(kind="claim", id=f"h{i}", text="unknown") for i in range(first, min(200, first + 32))]
+            self.store.checkpoint_task(key, "more", "ok", "demo", expected_revision=block + 2,
+                                       entries=entries, release=False)
+        expected = self.store.recheck_plan("demo")
+        self.assertEqual(len(expected["unresolved"]), 200)
+        async with self.connect() as self.client:
+            page = await self.call("recheck_plan")
+            digest = page["digest"]
+            self.assertEqual(page["totals"], {"checks": 0, "unresolved": 200})
+            rows = page["unresolved"].copy()
+            await self.call("recheck_plan", offset=page["next_offset"], error=True)
+            while page["next_offset"] is not None:
+                self.assertEqual(page["next_offset"], len(rows))
+                page = await self.call("recheck_plan", offset=page["next_offset"], digest=digest)
+                self.assertEqual(page["digest"], digest)
+                rows.extend(page["unresolved"])
+            self.assertEqual(rows, expected["unresolved"])
+            self.store.create_task("new", "check", "read", "demo")
+            await self.call("recheck_plan", offset=20, digest=digest, error=True)
+
+    async def test_follow_up_uses_context_review_scope(self):
+        scope = "release:dev:" + "1" * 64
+        key = self.store.create_task("Meter", "QA", "Check", "demo", version="v1")["id"]
+        self.store.claim_task(key, "demo", expected_revision=1)
+        self.store.checkpoint_task(key, "check", "done", "demo", expected_revision=2, entries=[
+            dict(kind="claim", id="B", text="prior answer"),
+            dict(kind="evidence", id="b", text="sample", claim="B", stance="supports",
+                 conditions="prod", source="meter", project_version="v2", version="source-1")])
+        view = self.store.with_review_scope(scope)
+        change = dict(version="source-2", conditions="prod", reason="recalibration")
+        preview = view.impact("meter", "demo", **change)
+        view.impact("meter", "demo", confirm=preview["digest"], **change)
+        async with self.connect() as self.client:
+            fields = dict(task_id=key, review_scope=scope)
+            ctx = await self.call("context", **fields, for_use=True, version="v2", conditions="prod")
+            self.assertEqual(ctx["matches"][0]["claims"][0]["action"], "recheck")
+            for pin in ({}, {"revision": 4}):
+                packet = await self.call("handoff", **fields, **pin)
+                self.assertEqual(packet["claims"][0]["state"], "stale")
+                selected = await self.call("select", **fields, **pin, claim_ids=["B"],
+                                           version="v2", conditions="prod")
+                self.assertEqual(selected["included"], [])
+            await self.call("recommend", task_id=key, version="v2", conditions="prod",
+                            review_scope="invalid", error=True)
+            normal = await self.call("handoff", task_id=key)
+            self.assertEqual(normal["claims"][0]["state"], "supported")
 
     async def test_source_pagination_and_no_paths_from_clients(self):
         for i in range(23):
@@ -148,9 +271,13 @@ class ProjectMCP(unittest.IsolatedAsyncioTestCase):
             await self.call("handoff", task_id=key, revision=3, metadata_field="objective",
                             watch_digest="1" * 64, error=True)
             for name, fields in [("select", dict(claim_ids=["invoice"])),
-                                 ("recommend", dict(version="v1", conditions="test"))]:
+                                 ("recommend", dict(version="v1", conditions="test",
+                                                    objective="one_probe", compare_history=True))]:
                 result = await self.call(name, task_id=key, revision=3, watch_digest=preview["digest"], **fields)
                 self.assertEqual(result["watch"], first["watch"])
+                if name == "recommend":
+                    self.assertFalse(result["history_effect"]["choice_changed"])
+                    self.assertEqual(result["objective"], "one_probe")
                 if name == "select":
                     self.assertFalse(result["included"])
                     self.assertTrue((await self.call(name, task_id=key, revision=3, **fields))["included"])
@@ -234,6 +361,7 @@ class ProjectMCP(unittest.IsolatedAsyncioTestCase):
             preview = await self.call("impact", change=change)
             await self.call("confirm_impact", change=change, digest=preview["digest"])
             history = await self.call("changes", after_seq=3, limit=1)
+            self.assertEqual((history["cursor"], history["latest_seq"]), (4, 4))
             body = history["events"][0]["payload"]
             self.assertEqual(len(body["checks"]), 50)
             self.assertEqual(body["changes"], [change])

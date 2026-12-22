@@ -6,7 +6,7 @@ from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 
-from .ledger import ID, require_text
+from .ledger import require_text
 
 _WORD = re.compile(r"[^\W_]+", re.UNICODE)
 _NAME = re.compile(r"(?<![\w-])[a-zA-Z][a-zA-Z0-9_-]*(?![\w-])")
@@ -51,11 +51,33 @@ def _root(word: str) -> str:
     return "root:" + stem
 
 
-def _keys(*parts: str) -> set[str]:
-    text = " ".join(parts).casefold()
+_SPLIT_NAME = re.compile(r"[ _-]|(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
+
+
+def _name_parts(token: str) -> list[str]:
+    parts = _SPLIT_NAME.split(token)
+    if not 2 <= len(parts) <= 5 or any(len(p) < 2 or p.casefold() in _STOP for p in parts):
+        return []
+    return [p.casefold() for p in parts]
+
+
+def _keys(*parts: str, query: bool = False) -> set[str]:
+    raw = " ".join(parts)
+    text = raw.casefold()
     words = set(_WORD.findall(text)) - _STOP
+    codes = set(_CODE.findall(text))
+    # client.refresh_token и refresh_token.json содержат целое имя;
+    # внутри самого refresh_token_extra подстроки не выделяем.
+    qualified = {part for code in codes if "." in code or ":" in code
+                 for part in re.split(r"[.:]+", code) if _CODE.fullmatch(part)}
+    camel = set()
+    if not query:
+        for name in _NAME.findall(raw):
+            if (len(name) <= 128 and name.isalnum() and name != name.lower()
+                    and (pieces := _name_parts(name))):
+                camel.add("camel:" + "_".join(pieces))
     return ({"word:" + w for w in words} | {_root(w) for w in words}
-            | {"code:" + code for code in _CODE.findall(text)})
+            | {"code:" + code for code in codes | qualified} | camel)
 
 
 def _identifiers(*parts: str) -> set[str]:
@@ -84,6 +106,10 @@ def document(packet: dict) -> tuple[set[str], set[str], dict[str, set[str]]]:
     for row in packet["evidence"]:
         claims[row["claim"]].update(_keys(row["id"], row["source"], row["text"]),
                                     _identifiers(row["id"], row["source"]))
+        # Массовый пересмотр описывает замену, а не содержимое каждой старой записи.
+        check = row.get("verification")
+        if check and not check.get("pending") and check["verdict"] != "changed":
+            claims[row["claim"]].update(_keys(check.get("reason", ""), check.get("version", "")))
     for row in packet["attempts"] + packet["experiments"]:
         terms = attempt_keys(row)
         for key in row["hypotheses"]:
@@ -119,21 +145,20 @@ def _alias(word: str) -> str:
 
 
 def _identifier_forms(query: str) -> dict[str, int]:
-    """Расширяем лишь целое имя, используя уже проиндексированные слова и коды."""
+    """Расширяем лишь целое имя с явными границами частей."""
     if len(query) > 128 or not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9]*(?:[ _-][a-zA-Z0-9]+)*", query):
         return {}
-    parts = re.split(r"[ _-]|(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", query)
-    if not 2 <= len(parts) <= 5 or any(len(p) < 2 or p.casefold() in _STOP for p in parts):
+    words = _name_parts(query)
+    if not words:
         return {}
-    words = [p.casefold() for p in parts]
     forms = {"code:" + sep.join(words): 3 for sep in ("_", "-")}
     if " " in query:
-        # У слова из текста индекс уже потерял регистр: car pet не должно находить carpet.
+        # Точное имя вывода может быть сильнее упоминания в тексте.
         suffix = "".join(word.capitalize() for word in words[1:])
         for first in (words[0], words[0].capitalize()):
             forms["id:" + first + suffix] = 5
-    elif "_" in query or "-" in query:
-        forms["word:" + "".join(words)] = 5
+    if " " in query or "_" in query or "-" in query:
+        forms["camel:" + "_".join(words)] = 5
     return forms
 
 
@@ -144,7 +169,7 @@ class Query:
                  encoder_dir: str | Path | None = None, full_scan: bool = False):
         text = query if query else (focus["title"] + " " + focus["objective"] if focus else "")
         self.terms: dict[str, tuple[str, int]] = {}
-        for key in sorted(_keys(text)):
+        for key in sorted(_keys(text, query=True)):
             if key.startswith("word:"):
                 root = _root(key[5:])
                 self.terms[key] = (root, 4)
@@ -156,11 +181,13 @@ class Query:
                 self.terms[key] = (key, 6)
             else:
                 self.terms[key] = (key, 3)
-        if query and (self.terms or _WORD.fullmatch(query) or ID.fullmatch(query)):
+        # Метки источников шире синтаксиса ID (например, of/in).
+        if query and (self.terms or (_WORD.search(query) and not re.search(r"\s", query))):
             self.terms["fold:" + query.casefold()] = ("id", 1)
             self.terms["id:" + query.casefold()] = ("id", 1)
             self.terms["id:" + query] = ("id", 2)
         originals = set(self.terms)
+        active_groups = []
         for group in _concepts(semantic):
             aliases = [_alias(x) for x in group]
             slots = {self.terms[alias][0] for alias in aliases if alias in originals}
@@ -172,14 +199,24 @@ class Query:
                 for term, (slot, weight) in self.terms.items():
                     if slot in slots:
                         self.terms[term] = (key, weight)
+            active_groups.append(aliases)
+        # Не даём общему синониму случайно усиливать первый прочитанный
+        # слот. Слоты явных слов уже объединены, новых цепочек не строим.
+        expansions = defaultdict(set)
+        for aliases in active_groups:
+            slot = next(self.terms[a][0] for a in aliases if a in originals)
             for alias in aliases:
-                self.terms.setdefault(alias, (key, 2))
+                if alias not in originals:
+                    expansions[alias].add(slot)
+        for alias, slots in expansions.items():
+            if len(slots) == 1:
+                self.terms[alias] = (next(iter(slots)), 2)
         self.explicit_names: set[str] = set()
         if query and semantic is not False:
-            self._expand_name(query, embedded=False)
+            self._expand_name(query)
             for token in _NAME.findall(query):
                 if token != query:
-                    self._expand_name(token, embedded=True)
+                    self._expand_name(token)
         if not focus and not self.terms:
             raise ValueError("context needs search terms or a task_id")
         self.vectors = None
@@ -188,13 +225,13 @@ class Query:
 
             self.vectors = Similarities(encoder_dir, text, full_scan)
 
-    def _expand_name(self, token: str, *, embedded: bool) -> None:
+    def _expand_name(self, token: str) -> None:
         forms = _identifier_forms(token)
         if not forms:
             return
         name = _alias(token)
         slot = self.terms[name][0] if name in self.terms else name
-        if embedded:
+        if " " not in token:
             # Только целое составное имя, не его отдельные части или синонимы.
             self.explicit_names.add(name)
             self.explicit_names.update(forms)

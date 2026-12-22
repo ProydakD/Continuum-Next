@@ -37,6 +37,20 @@ class ActiveMemory(unittest.TestCase):
             attempt(),
         ])
 
+    def test_text_separates_query_task_project_and_source_versions(self):
+        from continuum_next.display import render_context
+
+        self.store.checkpoint_task(self.old, "Далее", "Результат", expected_revision=3, entries=[
+            {"kind": "claim", "id": "second", "text": "Новое правило"},
+            report("second", source="new", conditions="prod", project_version="v2", version="build-7")])
+        packet = self.store.context(task_id=self.old, conditions="prod", version="v2", for_use=True)
+        text = render_context(packet)
+        for label in ("Цель: проект v2 · условия prod", "версия задачи v1 (different)",
+                      "проект замера v2", "версия источника build-7", "условия prod", "second [доступно]"):
+            self.assertIn(label, text)
+        self.assertNotIn("16 строк", text)
+        self.assertNotIn("Ошибка кэша", text)
+
     def test_scoped_context_prefers_links_and_matches_both_directions(self):
         target = self.store.create_task("Проверить выгрузку", "новая версия", "найти случаи",
                                         version="v2", related=[self.old])["id"]

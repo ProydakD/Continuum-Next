@@ -132,8 +132,8 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
             async with asyncio.timeout(90):
                 async with session("worker-a") as a:
                     tools = {t.name: t for t in (await a.list_tools()).tools}
-                    self.assertEqual(len(tools), 24)
-                    for name in ("brief", "recheck_plan"):
+                    self.assertEqual(len(tools), 26)
+                    for name in ("brief", "recheck_plan", "status", "rule_trace"):
                         self.assertTrue(tools["continuum_" + name].annotations.read_only_hint)
                     for name in ("suggest", "impact", "scan", "rules"):
                         self.assertTrue(tools["continuum_" + name].annotations.read_only_hint)
@@ -163,7 +163,16 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                     page1 = await call(b, "handoff", task_id=key, limit=1)
                     self.assertEqual(page1["next_offset"], 1)
                     await refused(b, "handoff", task_id=key, offset=1)
+                    free = await call(b, "bootstrap", lease="available")
+                    self.assertEqual([t["id"] for t in free["tasks"]], [key])
+                    await refused(b, "bootstrap", lease="available", at_seq=free["cursor"])
                     await call(b, "claim_task", task_id=key, expected_revision=3)
+                    self.assertFalse((await call(b, "bootstrap", lease="available"))["tasks"])
+                    mine = await call(b, "bootstrap", lease="mine")
+                    self.assertEqual([t["id"] for t in mine["tasks"]], [key])
+                    earlier = await call(b, "bootstrap", lease="available", at_seq=free["cursor"],
+                                         lease_at=free["lease_at"])
+                    self.assertIsNone(earlier["tasks"][0]["lease_active"])
                     await call(b, "renew_lease", task_id=key, expected_revision=4)
                     prior = await call(b, "bootstrap", at_seq=tasks[0]["updated_seq"])
                     self.assertEqual(prior["tasks"][0]["revision"], 3)
@@ -188,4 +197,4 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                                reason="Новые данные", next_step="Проверить")
                     tail = await call(c, "changes", task_id=key, after_seq=7)
                     self.assertEqual([r["action"] for r in tail["events"]], ["completed", "reopened"])
-                    print("stdio: A -> B -> C, 24 tools, 9 events, blocked contested conclusion")
+                    print(f"stdio: A -> B -> C, {len(tools)} tools, 9 events, blocked contested conclusion")

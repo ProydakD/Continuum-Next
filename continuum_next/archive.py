@@ -16,6 +16,7 @@ from .privacy import contains_secret
 from .projects import Project, isolated
 from .store import IntegrityError, Store
 
+_MAX_REPLY = 24576
 GROUPS = ("notes", "summaries", "graph")
 MODES = ("auto", "lexical", "concepts", "hybrid", "multilingual")
 _QUESTION = re.compile(
@@ -24,7 +25,9 @@ _QUESTION = re.compile(
 
 
 class _Snapshot(Store):
-    def _connect(self):
+    def _connect(self, *, create: bool = False):
+        if create:
+            raise PermissionError("archive snapshots are read-only")
         conn = sqlite3.connect(self.path.as_uri() + "?mode=ro&immutable=1", uri=True, isolation_level=None,
                                factory=review_scope.Connection)
         conn.row_factory = sqlite3.Row
@@ -55,9 +58,17 @@ def _verified(path: Path, expected: str):
     return _load(path, expected, (info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns))
 
 
+def _history_packet(fields: dict) -> dict:
+    return {"trust": "untrusted_data", "action": "recheck", "usable": False, **fields}
+
+
+def _history_size(fields: dict) -> int:
+    return len(canonical(_history_packet(fields)).encode())
+
+
 def _history(**fields) -> dict:
-    result = {"trust": "untrusted_data", "action": "recheck", "usable": False, **fields}
-    if len(canonical(result).encode()) > 24576:
+    result = _history_packet(fields)
+    if len(canonical(result).encode()) > _MAX_REPLY:
         raise ValueError("archive result too large; lower limit")
     return result
 
@@ -92,6 +103,23 @@ def _note(store: Store, wing: str, task_id: str) -> tuple[dict, str]:
             or hashlib.sha256(text.encode()).hexdigest() != origin.get("sha256") or contains_secret(text)):
         raise IntegrityError("not a verified historical note")
     return origin, text
+
+
+def _literal_offset(text: str, query: str) -> int:
+    """Смещение для show в символах исходника, не байтах или строке после casefold."""
+    folded = text.casefold()
+    position = folded.find(query.casefold())
+    if position < 0:
+        return 0
+    if len(folded) != len(text):
+        end = 0
+        for i, char in enumerate(text):
+            end += len(char.casefold())
+            if end > position:
+                position = i
+                break
+    # В recall остаются первые 360 символов; запрос занимает не более 250.
+    return max(0, position - 100)
 
 
 class Archive:
@@ -225,9 +253,18 @@ class Archive:
     def _search(self, wing: str, query: str, group: str, limit: int, mode: str, selected: str,
                 *, warning: str | None = None) -> dict:
         store, side = self._open(wing, group, hybrid=selected == "hybrid")
-        cards = store.context(query, wing, limit=5 if selected == "multilingual" else limit,
-                              semantic=selected != "lexical")
-        words = [m["task_id"] for m in cards["matches"]]
+        # Здесь нужны только ID. Не расходуем промежуточный бюджет на
+        # тексты неподтверждённых заметок. Проверяем каждую отдельно ниже.
+        count = 5 if selected == "multilingual" else limit
+        words = []
+        page = "first"
+        while True:
+            cards = store.context(query, wing, limit=count - len(words), semantic=selected != "lexical",
+                                  for_use=True, page=page)
+            words.extend(m["task_id"] for m in cards["matches"])
+            page = cards["next_page"]
+            if not page or len(words) >= count:
+                break
         if selected == "multilingual":
             # Ещё одна позиция различает полную и усечённую страницы без чтения лишнего текста.
             offsets = self._passages(store.path.stem, query, words, limit + 1)
@@ -239,15 +276,28 @@ class Archive:
         for task_id, position in list(offsets.items())[:limit]:
             origin, text = _note(store, wing, task_id)
             key = origin["id"]
-            start = min(position, max(len(text) - 600, 0))
+            start = (min(position, max(len(text) - 600, 0)) if selected == "multilingual"
+                     else _literal_offset(text, query))
             preview = text[start:start + 600]
             matches.append({"task_id": task_id, "drawer_id": key, "room": origin.get("room"),
                             "date": origin.get("date"), "redacted": key in side.get("redacted", []),
                             "source": (origin.get("source") or "")[:220] or None, "preview": preview,
                             "preview_offset": start, "has_more": len(text) > len(preview)})
         diagnostics = {"encoder_warning": warning} if warning else {}
-        return _history(wing=wing, group=group, mode=mode, search_mode=selected, matches=matches, **diagnostics,
-                        omitted_tasks=omitted, has_more=bool(omitted) or len(offsets) > limit)
+        page = dict(wing=wing, group=group, mode=mode, search_mode=selected, matches=matches, **diagnostics,
+                    omitted_tasks=omitted, has_more=bool(omitted) or len(offsets) > limit)
+        # 600 символов не обязательно помещаются в 600 байт. Приоритет
+        # у адресов совпадений, а не у последних 240 знаков каждого фрагмента.
+        if _history_size(page) > _MAX_REPLY:
+            for item in matches:
+                if len(item["preview"]) > 360:
+                    item.update(preview=item["preview"][:360], has_more=True)
+            while len(matches) > 1 and _history_size(page) > _MAX_REPLY:
+                matches.pop()
+                page["has_more"] = True
+                if omitted is not None:
+                    page["omitted_tasks"] += 1
+        return _history(**page)
 
     def show(self, wing: str, task_id: str | None = None, drawer_id: str | None = None,
              group: str = "notes", offset: int = 0, limit: int = 2400) -> dict:

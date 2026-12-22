@@ -250,11 +250,11 @@ def restrict(packet: dict, signals: list[dict]) -> None:
 
     available, blocked, causes = set(), set(), {}
     for row in packet["evidence"]:
-        if row["withdrawal"] or row.get("applicability") in UNUSABLE or row["stance"] != "supports":
+        if row["withdrawal"] or row.get("applicability") in UNUSABLE:
             continue
         if reason := issue(row):
             row["watch_issue"] = causes[row["id"]] = reason
-        else:
+        elif row["stance"] == "supports":
             available.add(row["claim"])
     for claim in packet["claims"]:
         if claim["state"] == "supported" and (claim["id"] not in available or blocked.intersection(claim["requires"])):

@@ -1,11 +1,12 @@
 """Выбор следующей проверки по явно объявленным исходам. Никаких запусков."""
 from __future__ import annotations
 
+from fractions import Fraction
 from itertools import combinations
-from math import fsum
 
+from . import applicability
 from .freshness import UNUSABLE
-from .ledger import check_fields, identifier, references, require_text
+from .ledger import check_fields, identifier, references, require_complete_handoff, require_text
 
 _COMMON = {"kind", "id", "text", "version", "conditions", "hypotheses", "seconds", "cost"}
 _LIMIT = 1_000_000_000
@@ -110,9 +111,13 @@ def _method(row: dict) -> tuple:
     return row["text"], frozenset(row["hypotheses"])
 
 
-def attempt_history(rows: list, plans: dict, version: str | None, conditions: str | None, *,
-                    retry_failed: list[str] | None = None) -> tuple[list, set, list]:
+def attempt_history(packet: dict, plans: dict, version: str | None, conditions: str | None, *,
+                    retry_failed: list[str] | None = None, strict: bool = False, signals=None) -> tuple[list, set, list]:
     """Единый разбор до ограничения размера справки. Не смешивать опыты в разных условиях."""
+    evidence = {obs["id"]: obs for obs in packet.get("evidence", [])}
+    claims = {c["id"]: c for c in packet["claims"]}
+    strict = applicability.flag(strict) or packet.get("strict", False)
+    decisions = None
     attempts, warnings = [], []
     attempted = set()
     observed = {}
@@ -123,13 +128,36 @@ def attempt_history(rows: list, plans: dict, version: str | None, conditions: st
         pending = {identifier(key) for key in retry_failed}
         if len(pending) != len(retry_failed):
             raise ValueError("retry_failed requires distinct attempt IDs")
-    for row in rows:
+    for row in packet.get("attempts", []):
         if row.get("withdrawal"):
             continue
         reasons = _differences(row, version, conditions)
         if "experiment" in row and row["experiment"] not in plans:
             reasons.append("experiment_withdrawn")
-        if row.get("source_state") in UNUSABLE or row.get("source_state") == "withdrawn" or row.get("watch_issue"):
+        if key := row.get("evidence_id"):
+            obs = evidence.get(key)
+            if obs is None:
+                raise ValueError("the handoff is missing referenced attempt evidence")
+            claim = claims[obs["claim"]]
+            observed_version = applicability.project_version(packet["task"], obs)
+            # complete_basis может переносить вывод, но не версию проведённого опыта.
+            issue = "version_different" if observed_version and observed_version != row["version"] else None
+            if strict and not reasons and not issue:
+                if decisions is None:
+                    if signals is None:
+                        signals = applicability.handoff_signals(packet)
+                    measured = applicability.measured_sources(signals)
+                    decisions = applicability.evaluate(packet, version=version, conditions=conditions,
+                                                       strict=True, signals=signals)
+                _, issue = applicability.observation_target(packet["task"], claim, obs, measured,
+                                                             version=row["version"], conditions=row["conditions"],
+                                                             strict=True)
+                if not issue and any(not decisions[p]["usable"] for p in claim["requires"]):
+                    issue = "prerequisite"
+            if issue or obs.get("binding_conflict"):
+                row = dict(row, source_issue=issue or "binding_conflict")
+        if (row.get("source_state") in UNUSABLE or row.get("source_state") == "withdrawn"
+                or row.get("watch_issue") or row.get("source_issue")):
             if not reasons:
                 warnings.append({"reason": "review_attempt_source", "attempt": row["id"], "source": row["source"]})
             reasons.append("needs_revalidation")
@@ -179,7 +207,7 @@ def _rank(plan: dict, remaining: set[str]) -> dict | None:
     # насколько различаются множества совместимых с гипотезами разбиений.
     patterns = {frozenset(o["excludes"]) for o in outcomes}
     profiles = [{pattern for pattern in patterns if h not in pattern} for h in tested]
-    gain = fsum(len(a ^ b) / len(a | b) for a, b in combinations(profiles, 2))
+    gain = sum(Fraction(len(a ^ b), len(a | b)) for a, b in combinations(profiles, 2))
     if not gain:
         return None
     separated = sum(a.isdisjoint(b) for a, b in combinations(profiles, 2))
@@ -192,8 +220,12 @@ def _rank(plan: dict, remaining: set[str]) -> dict | None:
 
 def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int | None = None,
               max_cost: int | None = None, max_risk: int | None = None,
-              retry_failed: list[str] | None = None) -> dict:
+              retry_failed: list[str] | None = None, strict: bool = False,
+              objective: str = "score", compare_history: bool = False) -> dict:
     """Чистая проекция полного снимка задачи. Сопоставление условий точное, без догадок о тексте."""
+    applicability.flag(compare_history, "compare_history")
+    if objective not in ("score", "one_probe"):
+        raise ValueError("objective must be score or one_probe")
     version = require_text(version, "version", 128)
     conditions = require_text(conditions, "conditions", 500)
     limits = {"seconds": max_seconds, "cost": max_cost, "risk": max_risk}
@@ -205,15 +237,12 @@ def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int |
     task = packet["task"]
     if not {"id", "revision", "head"} <= task.keys() or not isinstance(packet.get("claims"), list):
         raise ValueError("recommend requires a task handoff")
-    if packet.get("next_offset") is not None or any(
-        len(packet.get(k, [])) != n for k, n in packet.get("totals", {}).items()
-    ):
-        raise ValueError("recommend requires the complete handoff, not one page")
+    require_complete_handoff(packet, "recommend")
 
     plans = {p["id"]: p for p in packet.get("experiments", []) if not p.get("withdrawal")}
     relevant = {h for p in plans.values() if not _differences(p, version, conditions) for h in p["hypotheses"]}
-    attempts, attempted, warnings = attempt_history(packet.get("attempts", []), plans, version, conditions,
-                                                    retry_failed=retry_failed)
+    attempts, attempted, warnings = attempt_history(packet, plans, version, conditions,
+                                                    retry_failed=retry_failed, strict=strict)
     relevant.update(h for a in attempts if not a["reasons"] for h in a["hypotheses"])
     claims = [c for c in packet["claims"] if c["id"] in relevant]
     states = {c["id"]: c["state"] for c in claims}
@@ -222,8 +251,8 @@ def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int |
     review = [c["id"] for c in claims if c.get("applicability", c["state"]) in UNUSABLE or c.get("watch_blocked")]
     if review:
         warnings.append({"reason": "review_sources", "hypotheses": review})
-    excluded = {h for h, state in states.items() if state == "withdrawn"}
-    excluded.update(h for a in attempts for h in a["excludes"])
+    withdrawn = {h for h, state in states.items() if state == "withdrawn"}
+    excluded = withdrawn | {h for a in attempts for h in a["excludes"]}
     remaining = relevant - excluded
     if relevant and not remaining:
         warnings.append({"reason": "no_remaining_hypotheses"})
@@ -242,14 +271,37 @@ def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int |
         if not reasons:
             row = _rank(plan, remaining)
             if row is not None:
+                if objective == "one_probe":
+                    sizes = {o["id"]: len(remaining) - len(o["excludes"]) for o in row["outcomes"]}
+                    # Нулевой остаток требует пересмотреть модель, это не однозначный ответ.
+                    row["empty_outcomes"] = [name for name, size in sizes.items() if not size]
+                    row["worst_remaining"] = max(size or len(remaining) for size in sizes.values())
                 ranked.append(row)
                 continue
             reasons.append("no_distinction")
         skipped.append({"id": key, "reasons": reasons})
-    ranked.sort(key=lambda r: (-r["score"], r["risk"], r["seconds"], r["cost"], r["id"]))
+    # Даже 1/33 и (2/3)/22 не равны после двух округлений float.
+    ranked.sort(key=lambda r: (r.get("worst_remaining", 0), -r["score"],
+                               r["risk"], r["seconds"], r["cost"], r["id"]))
+    for row in ranked:
+        row["gain"], row["score"] = float(row["gain"]), float(row["score"])
+    choice = ranked[0]["id"] if ranked else None
+    comparison = {}
+    if compare_history:
+        # Полнота исходного снимка проверена выше. Исключаем только попытки, не отзывы тезисов.
+        baseline = dict(packet, attempts=[])
+        baseline.pop("totals", None)
+        without = recommend(baseline, version=version, conditions=conditions, max_seconds=max_seconds,
+                            max_cost=max_cost, max_risk=max_risk, strict=strict, objective=objective)
+        comparison["history_effect"] = {
+            "without_attempts": without["recommended"], "choice_changed": choice != without["recommended"],
+            "excluded_by_attempts": sorted(excluded - withdrawn),
+            "skipped_as_repeat": [s["id"] for s in skipped if "already_attempted" in s["reasons"]],
+        }
     return {"trust": "untrusted_data", "task_id": task["id"], "revision": task["revision"], "head": task["head"],
             "version": version, "conditions": conditions, "limits": limits, "hypothesis_states": states,
             "excluded_hypotheses": sorted(excluded), "remaining_hypotheses": sorted(remaining),
-            "recommended": ranked[0]["id"] if ranked else None, "ranked": ranked, "skipped": skipped,
+            "recommended": choice, "ranked": ranked, "skipped": skipped, **comparison,
             "attempts": attempts, "warnings": warnings,
+            **({"objective": objective} if objective != "score" else {}),
             **({"watch": packet["watch"]} if "watch" in packet else {})}

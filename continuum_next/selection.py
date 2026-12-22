@@ -1,9 +1,9 @@
 """Узкий срез по запросу, а не второй источник истины."""
 from collections import defaultdict
 
-from .applicability import evaluate, flag
+from .applicability import evaluate, flag, handoff_signals
 from .freshness import UNUSABLE
-from .ledger import references
+from .ledger import references, require_complete_handoff
 
 
 def _observation(entry: dict, *, with_stance: bool) -> dict:
@@ -19,14 +19,13 @@ def _observation(entry: dict, *, with_stance: bool) -> dict:
 def select_claims(packet: dict, ids: list[str], *, strict: bool = False,
                   conditions: str | None = None, version: str | None = None) -> dict:
     """Явно показываем отклонённые варианты. Из их чисел нельзя молча делать расчёт."""
+    require_complete_handoff(packet, "select")
     claims = {r["id"]: r for r in packet["claims"]}
     if not references(ids, claims):
         raise ValueError("specify at least one claim")
-    signals = [{"source": e["source"], "conditions": e.get("conditions") or e["verification"]["conditions"],
-                "observed": e["measured"], "state": "measured"} for e in packet["evidence"] if "measured" in e]
     decisions = evaluate(packet, strict=flag(strict) or packet.get("strict", False), legacy_selection=True,
                          conditions=conditions, version=version if version is not None else packet["task"].get("version"),
-                         signals=signals)
+                         signals=handoff_signals(packet))
     evidence, inactive = defaultdict(list), defaultdict(list)
     for row in packet["evidence"]:
         if row["withdrawal"] is None:
@@ -53,12 +52,16 @@ def select_claims(packet: dict, ids: list[str], *, strict: bool = False,
             while claims[path[-1]]["state"] in ("needs_review", "needs_revalidation"):
                 parents = claims[path[-1]]["blocked_by"]
                 path.append(next((p for p in parents if claims[p].get("applicability") in UNUSABLE), parents[0]))
+            if claim["state"] == "supported":
+                path = decisions[key]["example_path"]
+                item["blocked_by"] = [p for p in claim["requires"]
+                                      if not decisions[p]["usable"] or p in path[1:2]]
+                item["reason"] = decisions[key]["reasons"][0]
+            else:
+                cause = claims[path[-1]]
+                item["reason"] = "watch_unconfirmed" if cause.get("watch_blocked") else cause["state"]
             reason = claims[path[-1]]
             item["example_path"] = path
-            item["reason"] = "watch_unconfirmed" if reason.get("watch_blocked") else reason["state"]
-            if claim["state"] == "supported":
-                item["example_path"] = decisions[key]["example_path"]
-                item["reason"] = decisions[key]["reasons"][0]
             if reason["conflicts_with"]:
                 item["conflicts_with"] = reason["conflicts_with"]
             if reason["withdrawal"]:

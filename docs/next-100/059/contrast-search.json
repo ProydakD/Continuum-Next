@@ -1,0 +1,615 @@
+{
+  "documents": [
+    {
+      "id": "d01",
+      "title": "Lock chamber level during emptying",
+      "objective": "The simulator uses the upper reach instead of the lower one to calculate the remaining drop.",
+      "next_step": "Inspect the final sample in canal/lock/level.py for a downstream passage."
+    },
+    {
+      "id": "d02",
+      "title": "Flour inventory for the starter feed",
+      "objective": "The stock ledger subtracts rye flour twice when a feeding is moved to the next shift.",
+      "next_step": "Trace one postponed feeding across the shift boundary."
+    },
+    {
+      "id": "d03",
+      "title": "Cooling fan in the sample roaster",
+      "objective": "The fan stops as soon as the bean tray is lifted for weighing and does not restart when it is replaced.",
+      "next_step": "Measure the tray temperature on return."
+    },
+    {
+      "id": "d04",
+      "title": "Расчёт влажности закваски",
+      "objective": "В bakery/formula/hydration.py вода из стартера учитывается, а мука нет.",
+      "next_step": "Сравнить расчёт с рецептом на густой ржаной закваске."
+    },
+    {
+      "id": "d05",
+      "title": "Разворот температурной кривой зерна",
+      "objective": "После загрузки холодных зёрен алгоритм findTurningPoint выбирает локальный минимум шума.",
+      "next_step": "Прогнать журнал обжарки с дрожанием датчика в первую минуту."
+    },
+    {
+      "id": "d06",
+      "title": "Ручная отметка второго крэка",
+      "objective": "Второе нажатие на кнопку исправления стирает отметку первого крэка на кривой обжарки.",
+      "next_step": "Проверить отмену правки без перезагрузки профиля зерна."
+    },
+    {
+      "id": "d07",
+      "title": "Restore the clock after a takeback",
+      "objective": "GameClock.undoMove refunds the thinking time but leaves the increment on the board.",
+      "next_step": "Trace the two clock readings across a retracted black move."
+    },
+    {
+      "id": "d08",
+      "title": "Chess study loses an underpromotion",
+      "objective": "The PGN reader rewrites a promotion to a knight as a queen inside a variation.",
+      "next_step": "Add a nested sideline to the round trip in chess/pgn/readMove.ts."
+    },
+    {
+      "id": "d09",
+      "title": "Уровень воды при заполнении шлюза",
+      "objective": "Диспетчерский экран округляет перепад между верхним бьефом и камерой до целых метров.",
+      "next_step": "Сверить последние сантиметры подъёма с рейкой на стенке камеры."
+    },
+    {
+      "id": "d10",
+      "title": "Выход теста на одну буханку",
+      "objective": "Делитель округляет массу каждой заготовки вверх и не оставляет теста на последнюю.",
+      "next_step": "Сверить остаток на весах при делении партии на одиннадцать частей."
+    },
+    {
+      "id": "d11",
+      "title": "Карта температур по ярусам",
+      "objective": "После замены верхней термопары легенда всё ещё указывает старый диапазон датчика.",
+      "next_step": "Снять снимок экрана перед калибровкой и после неё."
+    },
+    {
+      "id": "d12",
+      "title": "Пропуск этажа при групповом вызове",
+      "objective": "В LiftGroup.assignCar дальняя кабина получает заявку, хотя соседняя уже идёт вниз.",
+      "next_step": "Сверить назначения по журналу вечернего спуска из столовой."
+    },
+    {
+      "id": "d13",
+      "title": "Индикация подземных этажей в кабине",
+      "objective": "В ui/cabin/FloorBadge.vue пропадает знак минуса на двухзначных номерах.",
+      "next_step": "Открыть макет с двенадцатью уровнями парковки."
+    },
+    {
+      "id": "d14",
+      "title": "Warp tension history on the loom console",
+      "objective": "The trend plot resets at each shuttle change even when no warp thread has snapped.",
+      "next_step": "Leave the plot open for two full repeats of the pattern."
+    },
+    {
+      "id": "d15",
+      "title": "Двойной укол при совпадении сигналов",
+      "objective": "В replay/bout/apply_touch.py при замедленном просмотре боя шпажистов загорается только одна лампа.",
+      "next_step": "Сопоставить покадровую индикацию с исходным сигналом аппарата."
+    },
+    {
+      "id": "d16",
+      "title": "Wrong stripe after a shuttle change",
+      "objective": "The loom repeats the previous yarn color although the pick index advances correctly.",
+      "next_step": "Compare the color wheel with the weave draft for a two-shuttle pattern."
+    },
+    {
+      "id": "d17",
+      "title": "Обрыв основы на краю полотна",
+      "objective": "Сигнал натяжения игнорируется во время смены челнока, поэтому остановка станка запаздывает.",
+      "next_step": "Повторить смену с отключённым крайним датчиком основы."
+    },
+    {
+      "id": "d18",
+      "title": "Vessel queue on the west approach",
+      "objective": "The queue_vessel handler creates two entries if the skipper corrects the draft before entering the lock.",
+      "next_step": "Compare the original and revised entries for the same barge."
+    },
+    {
+      "id": "d19",
+      "title": "Сброс счёта перед новой схваткой",
+      "objective": "Табло рапиры сохраняет штрафной укол предыдущего боя после вызова resetBout.",
+      "next_step": "Проверить смену пары после красной карточки."
+    },
+    {
+      "id": "d20",
+      "title": "Режим предварительного прогрева печи",
+      "objective": "Для сырой глины нужна отдельная выдержка перед началом подъёма температуры.",
+      "next_step": "Уточнить допустимые скорости нагрева у технолога."
+    },
+    {
+      "id": "d21",
+      "title": "Часы при отмене хода в блице",
+      "objective": "После возврата фигуры на исходное поле таймер включается у соперника.",
+      "next_step": "Воспроизвести партию без добавления времени за ход на двух планшетах."
+    },
+    {
+      "id": "d22",
+      "title": "Чистая масса партии кофе",
+      "objective": "В отчёте о потерях при обжарке тара охлаждающего лотка вычитается второй раз.",
+      "next_step": "Взвесить пустой лоток и сопоставить показания с итогом смены."
+    },
+    {
+      "id": "d23",
+      "title": "Продолжение обжига после пропадания питания",
+      "objective": "В kiln/recovery/hold.py восстановление выдержки прибавляет к ней время простоя печи.",
+      "next_step": "Отключить питание во время прогрева фарфора и проверить журнал контроллера."
+    },
+    {
+      "id": "d24",
+      "title": "Журнал прохода через шлюз",
+      "objective": "Запись о выходе судна попадает в соседнюю камеру при одновременном открытии нижних ворот.",
+      "next_step": "Сопоставить последовательность событий для параллельного пропуска."
+    },
+    {
+      "id": "d25",
+      "title": "Kiln profile editor rounds ramp rates",
+      "objective": "The firing curve loses the fractional heating rate on the first save in ProfileEditor.commitRamp.",
+      "next_step": "Compare the original and reopened curves for a porcelain program."
+    },
+    {
+      "id": "d26",
+      "title": "PGN annotations after a takeback",
+      "objective": "An undo removes the evaluation comment on the preceding move as well as the abandoned variation.",
+      "next_step": "Diff the saved study before and after retracting a move."
+    },
+    {
+      "id": "d27",
+      "title": "Перемотка узора после обрыва нити",
+      "objective": "Контроллер станка повторяет последнюю уточную прокидку вместо перехода к следующей.",
+      "next_step": "Проверить счётчик pickIndex при ручном возврате челнока."
+    },
+    {
+      "id": "d28",
+      "title": "Sabre break starts twice",
+      "objective": "The bout timer restarts the one minute break when a disputed eighth touch is confirmed by video.",
+      "next_step": "Capture both referee commands and the timer state."
+    },
+    {
+      "id": "d29",
+      "title": "Остановка таймера расстойки",
+      "objective": "Смена тележки в шкафу ошибочно обнуляет остаток времени при открытии дверцы.",
+      "next_step": "Повторить загрузку двух партий и снять значения proofTimer по полкам."
+    },
+    {
+      "id": "d30",
+      "title": "Cab assignment after maintenance",
+      "objective": "A lift just released from service mode is skipped by lift_group.assign_car until another car changes direction.",
+      "next_step": "Record the first hall call after a service reset."
+    },
+    {
+      "id": "d31",
+      "title": "Extend the door dwell on freight trips",
+      "objective": "The loading crew needs a longer opening interval only on trips to the basement.",
+      "next_step": "Check whether DoorTimer.holdStep runs before the cart clears the sill."
+    },
+    {
+      "id": "d32",
+      "title": "Depth scale on the borehole log",
+      "objective": "In logs/plot/DepthScale.ts the ticks for negative elevations are drawn above the datum.",
+      "next_step": "Plot a collar below sea level and compare the zero line."
+    },
+    {
+      "id": "d33",
+      "title": "Пауза на верхней полке обжига",
+      "objective": "В kiln/cycle/hold.py отсчёт выдержки начинается раньше, чем прогрелся нижний ярус печи.",
+      "next_step": "Сверить момент запуска hold_step с показаниями обеих термопар."
+    },
+    {
+      "id": "d34",
+      "title": "Сдвиг кромки в симуляторе ткачества",
+      "objective": "В simulate/draft/grid.ts предпросмотр теряет крайнюю нить при нечётной ширине раппорта.",
+      "next_step": "Посмотреть сетку полотняного переплетения с шириной в семь клеток."
+    },
+    {
+      "id": "d35",
+      "title": "Reset bout timer between pool matches",
+      "objective": "The countdown on the referee tablet retains the last second of the prior match despite a clean scoreboard.",
+      "next_step": "Reproduce at the end of a full three minute bout."
+    },
+    {
+      "id": "d36",
+      "title": "Разбиение керна между ящиками",
+      "objective": "Импортёр split_core забывает номер скважины при переходе к следующему ящику на том же рейсе.",
+      "next_step": "Сопоставить маркировку двух соседних секций на стыке."
+    },
+    {
+      "id": "d37",
+      "title": "Hall display drops the floor prefix",
+      "objective": "In ui/lobby/FloorBadge.vue the mezzanine prefix is clipped while the arrow points down.",
+      "next_step": "Compare the hall and cabin displays for the same trip."
+    },
+    {
+      "id": "d38",
+      "title": "Depth correction in splitCore",
+      "objective": "The interval on the lower half of a drill core inherits the top depth of the entire run.",
+      "next_step": "Check the depth labels after sawing a sample in two."
+    },
+    {
+      "id": "d39",
+      "title": "Ошибочная пауза в командной сабле",
+      "objective": "Судейский терминал включает перерыв на восьмом уколе даже в эстафете.",
+      "next_step": "Пройти первый переход между участниками сборной без видеоповтора."
+    },
+    {
+      "id": "d40",
+      "title": "Water use per lock cycle",
+      "objective": "A cancelled passage counts as a full chamber of water even when the filling gates remain shut.",
+      "next_step": "Compare the daily tally with gate events for aborted passages."
+    },
+    {
+      "id": "d41",
+      "title": "Core box photos in the borehole log",
+      "objective": "The second tray appears first when the camera rolls over its file counter during a run.",
+      "next_step": "Compare the contact sheet with the physical tray order."
+    },
+    {
+      "id": "d42",
+      "title": "Варианты в шахматной задаче",
+      "objective": "При экспорте в PGN короткая рокировка в ответвлении попадает в основную линию.",
+      "next_step": "Разобрать полученный файл в независимом редакторе и сравнить дерево."
+    },
+    {
+      "id": "d43",
+      "title": "Roaster ramp editor rejects negative slopes",
+      "objective": "ProfileEditor.commitRamp silently discards a declining inlet air setpoint near the end of a roast.",
+      "next_step": "Try a decreasing air curve without changing the bean temperature target."
+    },
+    {
+      "id": "d44",
+      "title": "Draft preview mirrors the threading chart",
+      "objective": "In design/draft/grid.ts the heddle numbers run from right to left when opening an old pattern.",
+      "next_step": "Compare the first warp column with the original notebook."
+    },
+    {
+      "id": "d45",
+      "title": "First crack marker in the roast log",
+      "objective": "RoastProfile.markCrack records the time of the second click when the operator double taps.",
+      "next_step": "Compare the event list with a single tap on the same batch."
+    },
+    {
+      "id": "d46",
+      "title": "Глубина на фотографии керна",
+      "objective": "В core/photo/DepthScale.ts нижняя риска линейки срезается при вертикальном кадрировании.",
+      "next_step": "Проверить портретный снимок заполненного ящика с линейкой справа."
+    },
+    {
+      "id": "d47",
+      "title": "Выход керна в сводке бурения",
+      "objective": "Повторно пройденный интервал попадает в знаменатель дважды, занижая процент извлечения.",
+      "next_step": "Сверить итог с полевым журналом по рейсу с перекрытием."
+    },
+    {
+      "id": "d48",
+      "title": "Dough hydration on the mixing screen",
+      "objective": "The mixer shows the target hydration before the reserved water is added to the dough.",
+      "next_step": "Follow the second pour in bakery/mixer/hydration.py for a split addition."
+    },
+    {
+      "id": "d49",
+      "title": "Импорт основной линии партии",
+      "objective": "Функция read_move в chess/uci/parser.py не распознаёт превращение пешки в коня, если буква записана в верхнем регистре.",
+      "next_step": "Проверить нотацию движка при отключённых подсказках."
+    },
+    {
+      "id": "d50",
+      "title": "Épée priority minute on a tied score",
+      "objective": "A double touch incorrectly ends sudden death when the two fencers are level.",
+      "next_step": "Review score.Bout.applyTouch with the referee on a recorded tie."
+    },
+    {
+      "id": "d51",
+      "title": "Cold proof timer crosses midnight",
+      "objective": "The overnight loaf schedule starts the final rise one day late when proof_timer rolls over.",
+      "next_step": "Check a refrigerator batch started just before midnight."
+    },
+    {
+      "id": "d52",
+      "title": "Порядок подхода к шлюзу",
+      "objective": "После отмены рейса функция queueVessel снова ставит баржу перед пассажирским судном.",
+      "next_step": "Повторить перестановку на утреннем караване и проверить время входа."
+    },
+    {
+      "id": "d53",
+      "title": "Не гаснет подсветка кнопки холла",
+      "objective": "После отмены вызова лампа на этаже продолжает гореть, хотя у диспетчера заявка снята.",
+      "next_step": "Сравнить индикацию в холле и в кабине после двойного нажатия."
+    },
+    {
+      "id": "d54",
+      "title": "Kiln cooling plateau ends too early",
+      "objective": "The controller calls holdStep again on the way down but reuses the elapsed time from the peak.",
+      "next_step": "Capture a cycle with a ten minute cooling plateau."
+    }
+  ],
+  "queries": [
+    {
+      "text": "canal.lock.level wrong reach emptying",
+      "target": "d01",
+      "family": "canal/path-dotted"
+    },
+    {
+      "text": "roast_profile mark_crack double tap timestamp",
+      "target": "d45",
+      "family": "coffee/qualified-alias"
+    },
+    {
+      "text": "readMove UCI заглавная буква",
+      "target": "d49",
+      "family": "chess/case-context"
+    },
+    {
+      "text": "сабля зачем перерыв на восьмом в эстафете",
+      "target": "d39",
+      "family": "fencing/paraphrase"
+    },
+    {
+      "text": "barge toll invoice based on tonnage",
+      "target": null,
+      "family": "canal/absent-topic"
+    },
+    {
+      "text": "пропал первый крэк при исправлении второго",
+      "target": "d06",
+      "family": "coffee/paraphrase"
+    },
+    {
+      "text": "loom/cards/punchJacquard.ts",
+      "target": null,
+      "family": "weave/absent-path"
+    },
+    {
+      "text": "bakery/allergens/trace_nuts.py",
+      "target": null,
+      "family": "bread/absent-path"
+    },
+    {
+      "text": "reset_bout рапира красная карточка",
+      "target": "d19",
+      "family": "fencing/alias-context"
+    },
+    {
+      "text": "lift_group assign_car ближняя кабина вниз",
+      "target": "d12",
+      "family": "lift/qualified-alias"
+    },
+    {
+      "text": "find_turning_point шум холодное зерно",
+      "target": "d05",
+      "family": "coffee/alias-context"
+    },
+    {
+      "text": "kiln recovery hold py простой",
+      "target": "d23",
+      "family": "kiln/path-words"
+    },
+    {
+      "text": "магнитная восприимчивость образцов керна",
+      "target": null,
+      "family": "geology/absent-metric"
+    },
+    {
+      "text": "game clock undo move increment",
+      "target": "d07",
+      "family": "chess/qualified-words"
+    },
+    {
+      "text": "commitRamp declining air setpiont",
+      "target": "d43",
+      "family": "coffee/typo"
+    },
+    {
+      "text": "pick_index обрыв утка челнок",
+      "target": "d27",
+      "family": "weave/alias-context"
+    },
+    {
+      "text": "apply_touch epee double hit overtime",
+      "target": "d50",
+      "family": "fencing/qualified-alias"
+    },
+    {
+      "text": "split_core lower half wrong top depth",
+      "target": "d38",
+      "family": "geology/alias-context"
+    },
+    {
+      "text": "перепад в сантиметрах верхний бьеф округление",
+      "target": "d09",
+      "family": "canal/cross-field"
+    },
+    {
+      "text": "рокировка из варианта уезжает в главную ветку PGN",
+      "target": "d42",
+      "family": "chess/paraphrase"
+    },
+    {
+      "text": "splitCore номер скважины второй ящик",
+      "target": "d36",
+      "family": "geology/alias-context"
+    },
+    {
+      "text": "draft/grid.ts нечётный рапорт симуляция",
+      "target": "d34",
+      "family": "weave/path-typo"
+    },
+    {
+      "text": "commit_ramp porcelain decimals",
+      "target": "d25",
+      "family": "kiln/method-split"
+    },
+    {
+      "text": "синхронизация очков в турнире по бадминтону",
+      "target": null,
+      "family": "sport/absent-topic"
+    },
+    {
+      "text": "Garnet Halide spectrometer calibration",
+      "target": null,
+      "family": "instrument/absent-name"
+    },
+    {
+      "text": "queueVessel duplicate after draught edit",
+      "target": "d18",
+      "family": "canal/spelling"
+    },
+    {
+      "text": "жеребьёвка групп перед турниром по фехтованию",
+      "target": null,
+      "family": "fencing/absent-topic"
+    },
+    {
+      "text": "hydration.py reserved water before second pour",
+      "target": "d48",
+      "family": "bread/cross-field"
+    },
+    {
+      "text": "помол кофе под эспрессо настройка жерновов",
+      "target": null,
+      "family": "coffee/absent-topic"
+    },
+    {
+      "text": "replay.bout.applyTouch шпага одна лампа",
+      "target": "d15",
+      "family": "fencing/path-dotted"
+    },
+    {
+      "text": "depth_scale.ts обрезана риска портрет",
+      "target": "d46",
+      "family": "geology/path-alias"
+    },
+    {
+      "text": "floor_badge.vue минус парковка",
+      "target": "d13",
+      "family": "lift/path-alias"
+    },
+    {
+      "text": "LiftGroup.evacuateOnFire",
+      "target": null,
+      "family": "lift/absent-method"
+    },
+    {
+      "text": "отмена заявки лифта а лампочка в холле горит",
+      "target": "d53",
+      "family": "lift/paraphrase"
+    },
+    {
+      "text": "легенда после замены термпоары",
+      "target": "d11",
+      "family": "kiln/typo"
+    },
+    {
+      "text": "pickIndex ok but previous colour repeats",
+      "target": "d16",
+      "family": "weave/split-context"
+    },
+    {
+      "text": "saber 8th touch replays break on video review",
+      "target": "d28",
+      "family": "fencing/spelling"
+    },
+    {
+      "text": "DepthScale negative elevaton datum",
+      "target": "d32",
+      "family": "geology/typo"
+    },
+    {
+      "text": "hold_step cart basement",
+      "target": "d31",
+      "family": "lift/alias-context"
+    },
+    {
+      "text": "stitchPanorama drone photogrammetry",
+      "target": null,
+      "family": "optics/absent-method"
+    },
+    {
+      "text": "LiftGroup.assignCar after service mode",
+      "target": "d30",
+      "family": "lift/qualified-alias"
+    },
+    {
+      "text": "не хватает на последнюю буханку округление",
+      "target": "d10",
+      "family": "bread/paraphrase"
+    },
+    {
+      "text": "pgn read_move knight instead of queen in a side line",
+      "target": "d08",
+      "family": "chess/path-alias"
+    },
+    {
+      "text": "kiln.glaze.predictCrazing",
+      "target": null,
+      "family": "kiln/absent-method"
+    },
+    {
+      "text": "шахматный движок троекратное повторение позиции",
+      "target": null,
+      "family": "chess/absent-rule"
+    },
+    {
+      "text": "proof_timer остаток после смены тележки",
+      "target": "d29",
+      "family": "bread/alias-context"
+    },
+    {
+      "text": "holdStep нижняя термопара керамической печи",
+      "target": "d33",
+      "family": "kiln/alias-context"
+    },
+    {
+      "text": "почему удвоилась тара в потерях массы",
+      "target": "d22",
+      "family": "coffee/cross-field"
+    },
+    {
+      "text": "hold_step elapsed time on descent",
+      "target": "d54",
+      "family": "kiln/alias-context"
+    },
+    {
+      "text": "нижние ворота судно вышло не из той камреы",
+      "target": "d24",
+      "family": "canal/typo"
+    },
+    {
+      "text": "design.draft.grid backwards heddles",
+      "target": "d44",
+      "family": "weave/path-dotted"
+    },
+    {
+      "text": "formula hydration py забыли муку стартера",
+      "target": "d04",
+      "family": "bread/path-words"
+    },
+    {
+      "text": "proofTimer overnight fridge day late",
+      "target": "d51",
+      "family": "bread/alias-context"
+    },
+    {
+      "text": "запаздывает остановка при обрыве основы",
+      "target": "d17",
+      "family": "weave/short"
+    },
+    {
+      "text": "перекрытие рейсов занижает процент выхода",
+      "target": "d47",
+      "family": "geology/cross-field"
+    },
+    {
+      "text": "queue_vessel приоритет баржи после отмены",
+      "target": "d52",
+      "family": "canal/alias-context"
+    },
+    {
+      "text": "после отмены в блице тикают не те часы",
+      "target": "d21",
+      "family": "chess/paraphrase"
+    }
+  ]
+}

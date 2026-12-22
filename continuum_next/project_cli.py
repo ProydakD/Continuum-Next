@@ -19,10 +19,16 @@ def add_parsers(sub) -> None:
     scan = sub.add_parser("scan", help="сверить разрешённые источники из --watch")
     for item in (p, scan):
         item.add_argument("--confirm", metavar="DIGEST", help="применить в точности просмотренный пересмотр")
-    sub.add_parser("reindex", help="восстановить поисковый индекс пространства из проверенного журнала")
+    index = sub.add_parser("reindex", help="восстановить поисковый индекс пространства из проверенного журнала")
+    index.add_argument("--staged", action="store_true", help="подготовить индекс в TEMP до блокировки записи")
 
+    trace = sub.add_parser("rule-trace", help="сравнить закреплённое основание правила с текущими записями")
+    trace.add_argument("key")
+    trace.add_argument("--version", required=True)
+    trace.add_argument("--conditions", required=True)
     ls = sub.add_parser("rules", help="показать правила проекта или историю одного ключа")
     plan = sub.add_parser("recheck-plan", help="объединить эквивалентные проверки задач и правил без запуска")
+    plan.add_argument("--max-checks", type=int, help="оптимальный набор до K проверок, от 0 до 8")
     brief = sub.add_parser("brief", help="экспериментальная сводка для новой сессии")
     brief.add_argument("task")
     brief.add_argument("--max-bytes", type=int, default=8192)
@@ -31,9 +37,11 @@ def add_parsers(sub) -> None:
         parser.add_argument("--conditions")
     ls.add_argument("key", nargs="?")
     ls.add_argument("--scope", help="точная область правила")
+    ls.add_argument("--with-origin", action="store_true", help="сверить цепочки для --version и --conditions")
     ls.add_argument("--history", action="store_true", help="включая прежние редакции и отзыв")
     ls.add_argument("--limit", type=int, default=20)
     ls.add_argument("--before", type=int)
+    ls.add_argument("--digest", help="закрепить снимок первой страницы правил")
     publish = sub.add_parser("publish-rule", help="принять или заменить правило проекта")
     retire = sub.add_parser("retire-rule", help="отменить правило с сохранением истории")
     for item in (publish, retire):
@@ -75,12 +83,15 @@ def execute(store, args) -> dict:
     if args.cmd == "brief":
         return store.brief(args.task, ws, conditions=args.conditions, version=args.version, max_bytes=args.max_bytes)
     if args.cmd == "recheck-plan":
-        return store.recheck_plan(ws, conditions=args.conditions, version=args.version)
+        return store.recheck_plan(ws, conditions=args.conditions, version=args.version, max_checks=args.max_checks)
     if args.cmd == "reindex":
-        return store.rebuild_index(ws)
+        return store.rebuild_index(ws, staged=args.staged)
+    if args.cmd == "rule-trace":
+        return store.rule_trace(args.key, ws, version=args.version, conditions=args.conditions)
     if args.cmd == "rules":
         return store.project_rules(ws, key=args.key, scope=args.scope, history=args.history,
-                                   limit=args.limit, before_seq=args.before, version=args.version, conditions=args.conditions)
+                                   limit=args.limit, before_seq=args.before, digest=args.digest, with_origin=args.with_origin,
+                                   version=args.version, conditions=args.conditions)
     if args.cmd == "publish-rule":
         return store.publish_rule(args.key, args.text, ws, kind=args.kind, scope=args.scope,
                                   reason=args.reason, source=args.source, conditions=args.conditions,

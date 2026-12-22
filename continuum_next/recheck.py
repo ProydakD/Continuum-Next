@@ -1,10 +1,12 @@
 """Предпросмотр общих проверок. Не подтверждает изменения и не выполняет опыты."""
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from hashlib import sha256
+from itertools import combinations
+from math import comb
 
-from .applicability import evaluate
+from .applicability import evaluate, project_version
 from .freshness import IDENTITY
 from .ledger import canonical, identifier, require_text
 
@@ -60,7 +62,9 @@ def _obstacles(packet, rows, meta, signals, checks):
     """И по предпосылкам, ИЛИ по независимым свидетельствам одной предпосылки."""
     task = packet["task"]
     inherited = {}
-    environments = {}
+    # При дрейфе одного из конкурентов ссылку на него хранит ещё активная сторона.
+    opposed = {key for claim in packet["claims"] for key in claim["conflicts_with"]}
+    environments, versions = {}, {}
     evidence = defaultdict(list)
     for obs in packet["evidence"]:
         if not obs.get("withdrawal") and obs.get("applicability") != "invalidated":
@@ -70,16 +74,54 @@ def _obstacles(packet, rows, meta, signals, checks):
         row = rows[key]
         groups = inherited[key] = {}
         benches = environments[key] = set()
-        for parent in claim["requires"]:
-            benches.update(environments[parent])
+        revisions = versions[key] = set()
         supports = [obs for obs in evidence[key] if obs["stance"] == "supports"]
-        benches.update(obs.get("conditions") or obs.get("verification", {}).get("conditions")
-                       for obs in supports if not row["active"] or obs["id"] in row["active"])
+        conflict = key in opposed or claim["conflicts_with"] or len(supports) != len(evidence[key])
+        target_version = meta["version"] or task.get("version")
+        # Дрейф артефакта не устраняет известное несовпадение версии проекта.
+        # Если есть подходящая альтернатива, чужие версии не нужны для этой цели.
+        version_block = None
+        if target_version == "git:unresolved":
+            version_block = "version_unknown"
+        elif not row["complete_basis"] and supports:
+            if target_version:
+                compatible = [obs for obs in supports if project_version(task, obs) == target_version]
+            elif meta["strict"]:
+                compatible = [obs for obs in supports if project_version(task, obs)]
+            else:
+                compatible = supports
+            if compatible:
+                supports = compatible
+            else:
+                unknown = any(not project_version(task, obs) for obs in supports)
+                version_block = "version_unknown" if unknown else "version_different"
+        watch_missing = False
+        if row["complete_basis"] and not row["active"] and supports:
+            # Временная недоступность объявленного источника допускает повтор,
+            # но новый verify_source сам по себе не добавляет разрешение watch.
+            supports = [obs for obs in supports
+                        if (obs["source"], meta["conditions"] or obs.get("conditions")
+                            or obs.get("verification", {}).get("conditions")) in signals]
+            watch_missing = not supports
+        points = set()
+        for obs in supports:
+            if row["active"] and obs["id"] not in row["active"]:
+                continue
+            env = obs.get("conditions") or obs.get("verification", {}).get("conditions")
+            revision = target_version if row["complete_basis"] else project_version(task, obs)
+            benches.add(env)
+            revisions.add(revision)
+            points.add((meta["conditions"] or env, revision))
         if row["usable"]:
             continue
         for parent in claim["requires"]:
             groups.update(inherited[parent])
-        conflict = claim["conflicts_with"] or len(supports) != len(evidence[key])
+            # Дополнительное подтверждение на другом стенде не мешает, если
+            # всякая предлагаемая пара уже покрыта активной предпосылкой.
+            if points and points <= rows[parent]["targets"]:
+                continue
+            benches.update(environments[parent])
+            revisions.update(versions[parent])
         if conflict or claim["state"] == "contested":
             groups[key, "conflict"] = []
         if claim["withdrawal"]:
@@ -90,10 +132,19 @@ def _obstacles(packet, rows, meta, signals, checks):
             groups[key, "review_conditions"] = []
         # Смена версии проекта сама по себе не доказывает актуальность результата
         # даже при повторной сверке одного из источников.
-        for reason in row["reasons"]:
-            if reason.startswith("version_"):
-                groups[key, reason] = []
-        if not row["active"]:
+        if not target_version and claim["requires"] and len(revisions) > 1:
+            # При дрейфе родителя evaluate видит только prerequisite.
+            # Сверка файла не согласует разные версии в зависимой цепочке.
+            groups[key, "review_versions"] = []
+        if version_block:
+            groups[key, version_block] = []
+        elif not supports:
+            for reason in row["reasons"]:
+                if reason.startswith("version_"):
+                    groups[key, reason] = []
+        if watch_missing:
+            groups[key, "watch_required"] = []
+        elif not row["active"]:
             options = groups[key, "support"] = []
             for obs in supports:
                 prior = obs.get("verification", {})
@@ -101,7 +152,9 @@ def _obstacles(packet, rows, meta, signals, checks):
                 bench = obs.get("conditions") or prior.get("conditions")
                 target = meta["conditions"] or bench
                 signal = signals.get((source, target), {})
-                current = signal.get("observed") or (_identity(prior) if target == bench else {})
+                current = signal.get("observed", {})
+                if not signal and target == prior.get("conditions"):
+                    current = _identity(prior)
                 check = dict(operation="repeat_test" if claim.get("test") else "verify_source",
                              source=source, previous=_identity(obs), artifact=current,
                              project_version=meta["version"] or task.get("version") or obs.get("project_version"),
@@ -118,10 +171,36 @@ def _obstacles(packet, rows, meta, signals, checks):
     return inherited
 
 
-def recheck_plan(store, workspace, *, version=None, conditions=None, strict=None):
+def _bundle(cases: list, budget: int) -> dict:
+    """Точный поиск по непустым группам; один случай соответствует одному выводу."""
+    # Общие зависимости разных выводов вычисляем один раз, но учитываем каждый вывод.
+    eligible = Counter(frozenset(groups) for groups in cases if all(groups))
+    attainable = sum(eligible.values())
+    ids = sorted({uid for groups in eligible for group in groups for uid in group})
+    sizes = range(1, min(len(ids), budget) + 1)
+    count = sum(comb(len(ids), k) for k in sizes)
+    if count > 50_000 or count * sum(map(len, eligible)) > 2_000_000:
+        raise ValueError("too many combinations for exact planning; reduce max_checks or omit the option")
+    best, covered = (), 0
+    for size in sizes:
+        for selected in combinations(ids, size):
+            hits = sum(weight for groups, weight in eligible.items()
+                       if all(not group.isdisjoint(selected) for group in groups))
+            # Размеры возрастают, внутри размера порядок по ID; ничья не меняет победителя.
+            if hits > covered:
+                best, covered = selected, hits
+        if covered == attainable:
+            break
+    return dict(max_checks=budget, check_ids=list(best), would_clear=covered, total=len(cases),
+                manual=len(cases) - attainable, method="exact")
+
+
+def recheck_plan(store, workspace, *, version=None, conditions=None, strict=None, max_checks=None):
+    if max_checks is not None and (type(max_checks) is not int or not 0 <= max_checks <= 8):
+        raise ValueError("max_checks must be 0..8")
     meta, packets, observed = snapshot(store, workspace, version, conditions, strict)
     signals = {(s["source"], s["conditions"]): s for s in observed}
-    checks, unresolved = {}, []
+    checks, unresolved, cases = {}, [], []
     for packet, rows in packets:
         task = packet["task"]
         if task.get("rule", {}).get("retired"):
@@ -135,6 +214,8 @@ def recheck_plan(store, workspace, *, version=None, conditions=None, strict=None
                 ref["rule"] = task["rule"]["key"]
             groups = [dict(claim=k, reason=r, any_of=options)
                       for (k, r), options in blockers[key].items()]
+            if max_checks is not None:
+                cases.append([frozenset(group["any_of"]) for group in groups])
             needed = sorted({uid for group in groups for uid in group["any_of"]})
             if not needed:
                 unresolved.append(dict(**ref, remaining=groups))
@@ -147,4 +228,7 @@ def recheck_plan(store, workspace, *, version=None, conditions=None, strict=None
         check.update(affected_count=len(check["affected"]),
                      last_count=sum(not r["remaining"] for r in check["affected"]))
     chosen.sort(key=lambda c: (-c["last_count"], -c["affected_count"], c["id"]))
+    if max_checks is not None:
+        meta["bundle"] = _bundle(cases, max_checks)
+        meta["snapshot"] = _digest([meta["snapshot"], "bundle/1", meta["bundle"]])
     return dict(**meta, checks=chosen, unresolved=unresolved)

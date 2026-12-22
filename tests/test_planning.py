@@ -73,6 +73,34 @@ class PlanningRules(unittest.TestCase):
         self.assertEqual([r["gain"] for r in ranked], [1, 2 / 3, 2 / 3])
         self.assertEqual(result["skipped"], [{"id": "identical", "reasons": ["no_distinction"]}])
 
+    def test_one_probe_counts_outside_options_and_inconsistent_outcomes(self):
+        plan = self.plans["compare"]
+        self.assertEqual(choose(self.packet), choose(self.packet, objective="score"))
+        result = choose(self.packet, objective="one_probe")
+        compare = next(p for p in result["ranked"] if p["id"] == "compare")
+        self.assertEqual(compare["worst_remaining"], 4)
+        impossible = dict(plan, outcomes=plan["outcomes"] + [{"id": "bad", "excludes": plan["hypotheses"]}])
+        self.packet["experiments"] = [impossible]
+        single = choose(self.packet, objective="one_probe")["ranked"][0]
+        self.assertEqual(single["worst_remaining"], 2)
+        self.assertEqual(single["empty_outcomes"], ["bad"])
+        self.assertIsNone(choose(self.packet, objective="one_probe", max_seconds=1)["recommended"])
+        with self.assertRaisesRegex(ValueError, "objective"):
+            choose(self.packet, objective="unlimited")
+
+    def test_equal_ratios_prefer_the_faster_experiment_before_rounding(self):
+        plan = dict(self.plans["compare"], id="a", seconds=33)
+        fast = dict(plan, id="b", seconds=22, outcomes=plan["outcomes"] + [{"id": "other", "excludes": []}])
+        for pair in ([plan, fast], [fast, plan]):
+            self.packet["experiments"] = pair
+            result = choose(self.packet)
+            self.assertEqual(result["recommended"], "b")
+            self.assertEqual([r["score"] for r in result["ranked"]], [1 / 33, 1 / 33])
+            json.dumps(result)
+        self.packet["experiments"] = [dict(plan, seconds=999999999),
+                                      dict(fast, seconds=666666667)]
+        self.assertEqual(choose(self.packet)["recommended"], "a")
+
     def test_cost_risk_and_limits(self):
         compare = self.plans["compare"]
         self.packet["experiments"] = [dict(compare, id="cost", cost=1), dict(compare, id="risk", risk=2), compare]
@@ -133,6 +161,154 @@ class PlanningHistory(unittest.TestCase):
     def save(self, revision, entries):
         self.store.checkpoint_task(self.key, "Следующий опыт", "Отчёт", expected_revision=revision,
                                    entries=entries, release=False)
+
+    def test_history_effect_distinguishes_withdrawn_unplanned_hypotheses(self):
+        def field_attempt(key, status):
+            return dict(kind="attempt", id="try-" + key, version="v1", conditions="export-16", seconds=5,
+                        cost=0, text="probe " + key, hypotheses=[key], status=status, result="checked",
+                        source="manual:" + key, retry_when="changed")
+
+        self.save(3, [dict(kind="claim", id="standalone", text="extra"),
+                      dict(kind="claim", id="independent", text="independent"),
+                      field_attempt("standalone", "inconclusive"), field_attempt("independent", "refuted")])
+        before = choose(self.store.handoff(self.key), compare_history=True)
+        self.assertEqual(before["history_effect"]["excluded_by_attempts"], ["independent"])
+        self.save(4, [dict(kind="withdraw", target="standalone", reason="revised")])
+        decision = choose(self.store.handoff(self.key), compare_history=True)
+        self.assertIn("standalone", decision["excluded_hypotheses"])
+        self.assertEqual(decision["attempts"][0]["excludes"], [])
+        self.assertEqual(decision["history_effect"]["excluded_by_attempts"], ["independent"])
+
+    def test_history_effect_tracks_drift_without_mutation(self):
+        seen, = example("plan-observation")
+        proof = dict(kind="evidence", id="reading", claim="input", source=seen["source"],
+                     text="15", stance="supports", version="trace:1", conditions=seen["conditions"])
+        self.save(3, [proof, dict(seen, evidence_id="reading")])
+        packet = self.store.handoff(self.key)
+        packet["totals"] = {"attempts": 1}
+        self.assertNotIn("history_effect", choose(packet))
+        effect = choose(packet, compare_history=True)["history_effect"]
+        self.assertEqual(effect["without_attempts"], "trace")
+        self.assertEqual(effect["excluded_by_attempts"], ["cache", "dedup", "writer"])
+        self.assertTrue(effect["choice_changed"])
+        self.assertEqual(len(packet["attempts"]), 1)
+        self.store.verify_source(self.key, "reading", version="trace:2", conditions=seen["conditions"],
+                                 reason="new measurement", expected_revision=4)
+        after = choose(self.store.handoff(self.key), compare_history=True)["history_effect"]
+        self.assertEqual(after["excluded_by_attempts"], [])
+        self.assertFalse(after["choice_changed"])
+
+    def test_brief_keeps_attempt_id_without_stale_source_text(self):
+        seen, = example("plan-observation")
+        seen.update(source="stale free text", evidence_id="reading")
+        proof = dict(kind="evidence", id="reading", claim="input", source=seen["source"],
+                     text="15", stance="supports", version="trace:1", conditions=seen["conditions"])
+        self.save(3, [proof, seen])
+        self.store.verify_source(self.key, "reading", version="trace:2", conditions=seen["conditions"],
+                                 reason="new measurement", expected_revision=4)
+        brief = self.store.brief(self.key, version="v1", conditions=seen["conditions"])
+        self.assertNotIn(seen["source"], str(brief))
+        self.assertIn({"reason": "review_attempt_source", "attempt": seen["id"]}, brief["warnings"])
+        self.assertIn(seen["source"], str(choose(self.store.handoff(self.key))["warnings"]))
+
+    def test_strict_attempt_requires_compatible_basis_but_not_its_own_claim(self):
+        seen, = example("plan-observation")
+        bench = seen["conditions"]
+        proof = dict(kind="evidence", id="reading", claim="reading-claim", source=seen["source"],
+                     text="15", stance="contradicts", project_version="v1", version="trace:1",
+                     conditions=bench)
+        prior = dict(proof, id="pre", claim="clock", source="timer", stance="supports")
+        for fields, complete, expected in (
+            ({}, False, "compare"),
+            ({"project_version": "v0"}, False, "trace"),
+            ({"conditions": "other"}, False, "trace"),
+            ({}, True, "trace"),
+        ):
+            with self.subTest(fields=fields, complete=complete):
+                store = Store(self.store.path, actor="reader", strict=True)
+                key = store.create_task("Check", "trace", "inspect", version="v1")["id"]
+                store.claim_task(key, expected_revision=1)
+                entries = example("plan") + [
+                    dict(kind="claim", id="clock", text="calibrated", complete_basis=complete),
+                    prior | fields,
+                    dict(kind="claim", id="reading-claim", text="16", requires=["clock"]),
+                    proof, dict(seen, evidence_id="reading")]
+                store.checkpoint_task(key, "read", "review", entries=entries, expected_revision=2)
+                packet = store.handoff(key)
+                decision = choose(packet)
+                self.assertEqual(decision["recommended"], expected)
+                historical = store.pinned_handoff(key, revision=3)
+                self.assertEqual(choose(historical), decision)
+                self.assertTrue(historical["strict"])
+                self.assertNotIn("watch", historical)
+                self.assertNotIn("strict", self.store.handoff(key, revision=3))
+                query = dict(task_id=key, version="v1", conditions=bench)
+                attempts = store.context(**query)["matches"][0]["attempts"]
+                self.assertCountEqual(attempts[0]["excludes"], decision["excluded_hypotheses"])
+                self.assertEqual("review_attempt_source" in str(store.brief(**query)), expected == "trace")
+                self.assertEqual(store.handoff(key), packet)
+
+    def test_complete_basis_does_not_redate_an_observed_experiment(self):
+        from hashlib import sha256
+
+        seen, = example("plan-observation")
+        config = self.store.path.with_name("review.json")
+        config.write_text(json.dumps({"workspace": "lab", "sources": [
+            dict(kind="file", path="result", source=seen["source"], conditions=seen["conditions"])]}),
+            encoding="utf-8")
+        config.with_name("result").write_bytes(b"observed")
+        proof = dict(kind="evidence", id="reading", claim="counter", source=seen["source"],
+                     text="15", stance="contradicts", project_version="v2",
+                     sha256=sha256(b"observed").hexdigest(), conditions=seen["conditions"])
+        self.save(3, [dict(kind="claim", id="counter", text="16", complete_basis=True),
+                      proof, dict(seen, evidence_id="reading")])
+        for strict in (False, True):
+            store = Store(self.store.path, watch=config, strict=strict)
+            result = choose(store.handoff(self.key))
+            self.assertEqual(result["recommended"], "trace")
+            self.assertEqual(result["attempts"][0]["source_issue"], "version_different")
+            self.assertFalse(result["excluded_hypotheses"])
+            args = dict(task_id=self.key, version="v1", conditions=seen["conditions"])
+            self.assertEqual(store.context(**args)["matches"][0]["attempts"][0]["guidance"], "needs_revalidation")
+            self.assertIn("review_attempt_source", str(store.brief(**args)))
+
+    def test_proof_from_different_project_version_is_not_a_refutation(self):
+        seen, = example("plan-observation")
+        proof = dict(kind="evidence", id="reading", claim="input", source=seen["source"],
+                     text="15", stance="supports", project_version="v2", version="trace:1",
+                     conditions=seen["conditions"])
+        self.save(3, [proof, dict(seen, evidence_id="reading")])
+        query = dict(task_id=self.key, version="v1", conditions=seen["conditions"])
+        result = choose(self.store.handoff(self.key))
+        self.assertEqual(result["excluded_hypotheses"], [])
+        self.assertEqual(result["recommended"], "trace")
+        self.assertEqual(result["attempts"][0]["source_issue"], "version_different")
+        self.assertEqual(result["warnings"][0]["reason"], "review_attempt_source")
+        ctx = self.store.context(**query)
+        self.assertEqual(ctx, self.store.context(**query, full_scan=True))
+        self.assertEqual(ctx["matches"][0]["attempts"][0]["guidance"], "needs_revalidation")
+        self.assertIn("review_attempt_source", str(self.store.brief(**query)))
+        self.save(4, [dict(proof, id="right", project_version="v1"),
+                      dict(seen, id="again", evidence_id="right")])
+        self.assertEqual(choose(self.store.handoff(self.key))["recommended"], "compare")
+
+    def test_missing_counterexample_cannot_eliminate_hypotheses(self):
+        seen, = example("plan-observation")
+        proof = dict(kind="evidence", id="counter", claim="input", source=seen["source"],
+                     text="15", stance="contradicts", sha256="1" * 64, conditions=seen["conditions"])
+        self.save(3, [proof, dict(seen, evidence_id="counter")])
+        config = self.store.path.with_name("watch.json")
+        config.write_text(json.dumps({"workspace": "lab", "sources": [
+            dict(kind="file", path="absent.txt", source=seen["source"], conditions=seen["conditions"])]}),
+            encoding="utf-8")
+        reader = Store(self.store.path, watch=config)
+        packet = reader.handoff(self.key)
+        self.assertEqual(packet["watch"]["states"], {"unavailable": 1})
+        result = choose(packet)
+        self.assertEqual(result["excluded_hypotheses"], [])
+        self.assertEqual(result["recommended"], "trace")
+        self.assertEqual(result["attempts"][0]["watch_issue"], "unavailable")
+        self.assertEqual(choose(reader.handoff(self.key, revision=4))["recommended"], "compare")
 
     def test_replaced_trace_restores_hypotheses_until_bound_to_new_evidence(self):
         seen, = example("plan-observation")

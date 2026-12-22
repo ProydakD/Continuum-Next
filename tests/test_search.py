@@ -57,6 +57,18 @@ class ProjectSearch(unittest.TestCase):
         self.assertEqual(self.find("core.api", semantic=True), [])
         self.assertEqual(self.find("login", workspace="foreign", semantic=True), [foreign])
 
+    def test_ambiguous_expansion_does_not_depend_on_group_order(self):
+        left = self.store.create_task("alpha beta", "UI", "Next")["id"]
+        right = self.store.create_task("gamma beta", "UI", "Next")["id"]
+        common = self.store.create_task("beta", "UI", "Next")["id"]
+        groups = [["alpha", "beta"], ["gamma", "beta"]]
+        for aliases in (groups, groups[::-1], [g[::-1] for g in groups]):
+            self.assertEqual(self.find("alpha gamma", semantic=aliases), [right, left])
+            self.assertIn(common, self.find("alpha", semantic=aliases))
+            self.assertIn(common, self.find("alpha beta gamma", semantic=aliases))
+        only_gamma = self.store.create_task("gamma", "UI", "Next")["id"]
+        self.assertNotIn(only_gamma, self.find("alpha", semantic=groups))
+
     def test_explicit_aliases_do_not_outvote_an_independent_concept(self):
         complete = self.store.create_task("login timeout", "Wait", "Check")["id"]
         repeat = self.store.create_task("login auth", "Wait", "Check")["id"]
@@ -88,6 +100,31 @@ class ProjectSearch(unittest.TestCase):
         self.store.create_task("carpet", "UI", "Review")
         self.assertEqual(self.find("car pet", semantic=True), [])
 
+    def test_split_code_needs_real_camel_boundaries_not_just_folded_letters(self):
+        carpet = self.store.create_task("carpet", "app", "Next")["id"]
+        wrong = self.store.create_task("caRpet", "app", "Next")["id"]
+        proper = self.store.create_task("client.carPet", "app", "Next")["id"]
+        for query in ("car_pet", "car-pet", "где car_pet"):
+            with self.subTest(query=query):
+                found = self.find(query, semantic=True)
+                self.assertIn(proper, found)
+                self.assertNotIn(carpet, found)
+                self.assertNotIn(wrong, found)
+        upper = self.store.create_task("HTTPServerDelay", "app", "Next")["id"]
+        self.assertEqual(self.find("http_server_delay", semantic=True), [upper])
+        self.assertEqual(self.find("http_server_delay"), [])
+        self.assertEqual(self.find("car_pet"), [])
+
+    def test_compound_segments_survive_namespaces_and_extensions(self):
+        names = ("client.refresh_token", "refresh_token.json", "cfg::refresh-token:field")
+        targets = [self.store.create_task(name, "UI", "Next")["id"] for name in names]
+        self.store.create_task("client.prefix_refresh_token", "UI", "Next")
+        self.store.create_task("client.refresh_token_extra", "UI", "Next")
+        self.assertCountEqual(self.find("refreshToken", semantic=True), targets)
+        self.assertEqual(self.find("refreshToken"), [])
+        self.store.rebuild_index()
+        self.assertCountEqual(self.find("refreshToken", semantic=True), targets)
+
     def test_code_variant_and_its_alias_do_not_outvote_exact_title(self):
         for code, variant in (("refresh_token", "refresh-token"), ("error-code", "error_code"),
                               ("HTTP_server_error", "http-server-error"), ("syncQueue", "sync-queue")):
@@ -99,6 +136,19 @@ class ProjectSearch(unittest.TestCase):
                     self.assertEqual(self.find(code, semantic=[group], limit=1), [exact])
                     self.assertIn(alternative, self.find(code, semantic=[group]))
                 self.assertEqual(self.find(code, limit=1), [exact])
+
+    def test_exact_source_with_stop_words_and_path_separators(self):
+        names = ["of/in", "AND#to", "где/и", "in@the", "of\\in"]
+        self.store.checkpoint_task(self.target, "Шаг", "Итог", expected_revision=3, entries=[
+            {"kind": "evidence", "id": f"ref{i}", "text": "Ручной замер", "source": name,
+             "claim": "test.mode:v2_03", "stance": "supports"} for i, name in enumerate(names)])
+        self.store.create_task("of in the", "для и", "Next")
+        for name in names:
+            self.assertEqual(self.find(name.casefold()), [self.target])
+        self.assertEqual(self.find("the/in"), [])
+        for noise in ("...", "//", "the and in", "где и"):
+            with self.assertRaises(ValueError):
+                self.store.context(noise)
 
     def test_literal_ids_even_when_words_are_stopwords(self):
         examples = ["a-", "AND::", "of_", "a."]
@@ -125,6 +175,32 @@ class ProjectSearch(unittest.TestCase):
         card = self.store.context(task_id=current["id"])["matches"][0]
         self.assertTrue(card["rule"]["retired"])
         self.assertFalse(card["rule"]["usable"])
+
+    def test_bulk_review_does_not_copy_replacement_text_into_search(self):
+        args = dict(source="client/spec#57", conditions="dev", version="bulkRelease", reason="bulkMarker")
+        preview = self.store.impact(**args)
+        self.store.impact(**args, confirm=preview["digest"])
+        self.assertEqual(self.store.handoff(self.target)["claims"][0]["state"], "stale")
+        for query in ("bulkRelease", "bulkMarker"):
+            self.assertEqual(self.find(query), [])
+        self.assertEqual(self.find("client/spec#57"), [self.target])
+        self.store.rebuild_index()
+        self.assertEqual(self.find("bulkMarker"), [])
+
+    def test_verification_hits_follow_the_current_check_not_the_history(self):
+        self.store.verify_source(self.target, "probe", expected_revision=3, conditions="dev", version="newTag",
+                                 reason="tracerTag")
+        for query in ("newTag", "tracerTag"):
+            self.assertEqual(self.find(query), [self.target])
+        limited = self.store.context("tracerTag", for_use=True)
+        self.assertNotIn("tracerTag", canonical(limited))
+        self.assertEqual(limited["matches"][0]["claims"][0]["action"], "recheck")
+        self.store.verify_source(self.target, "probe", expected_revision=4, conditions="dev", version="old",
+                                 reason="replacementTag")
+        self.assertEqual(self.find("tracerTag"), [])
+        self.assertEqual(self.find("replacementTag"), [self.target])
+        self.store.rebuild_index()
+        self.assertEqual(self.find("replacementTag"), [self.target])
 
     def test_matching_does_not_make_stale_evidence_usable(self):
         self.store.verify_source(self.target, "probe", expected_revision=3, conditions="dev", version="new",

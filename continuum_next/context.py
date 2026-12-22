@@ -123,7 +123,9 @@ def _claim_rows(packet: dict, version: str | None, conditions: str | None, for_u
 
 def _attempts(packet: dict, version: str | None, conditions: str | None, terms: Query) -> list:
     plans = {p["id"]: p for p in packet["experiments"] if not p.get("withdrawal")}
-    reports = {r["id"]: r for r in attempt_history(packet["attempts"], plans, version, conditions)[0]}
+    rows, _, _ = attempt_history(packet, plans, version, conditions, strict=packet.get("_strict", False),
+                                  signals=packet.get("_signals", ()))
+    reports = {r["id"]: r for r in rows}
     results = []
     for attempt in reversed(packet["attempts"]):
         report = reports.get(attempt["id"])
@@ -263,6 +265,17 @@ def _included(context: dict) -> set[tuple]:
     for card in context["matches"]:
         key = card["task_id"]
         records.add((key,))
+        # При тех же ID дополнительное место может вернуть следующий шаг,
+        # список итогов, развёрнутую историю или происхождение правила.
+        for field in ("next_step", "result", "next_step_preview", "result_preview", "conclusions"):
+            if field in card:
+                records.add((key, field))
+        for field in ("origin", "rule"):
+            records.update((key, field, name) for name in card.get(field, {}))
+        if "changes" in card and not card["changes"].get("read_history"):
+            records.add((key, "changes"))
+        if not card["truncated"]:
+            records.add((key, "complete"))
         for group in ("claims", "attempts"):
             records.update((key, group, row["id"]) for row in card[group])
     return records

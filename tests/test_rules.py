@@ -14,6 +14,26 @@ class RulesTests(unittest.TestCase):
                          scope="orders", reason="Старый формат выгрузки", source="api:orders",
                          version="1", conditions="local")
 
+    def test_rules_digest_prevents_skipping_updated_and_retired_records(self):
+        for key in "abc":
+            self.store.publish_rule(**(self.rule | {"key": key}), expected_revision=0)
+        first = self.store.project_rules(scope="orders", limit=1)
+        self.assertEqual([r["key"] for r in first["rules"]], ["c"])
+        pin = dict(scope="orders", before_seq=first["before_seq"], digest=first["digest"])
+        self.assertEqual([r["key"] for r in self.store.project_rules(**pin)["rules"]], ["b", "a"])
+        for changed in ({"scope": "other"}, {"conditions": "prod"}, {"strict": True}):
+            with self.assertRaises(ConflictError):
+                self.store.project_rules(**(pin | changed))
+        other = Store(self.store.path, actor="another")
+        other.publish_rule(**(self.rule | dict(key="b", text="updated")), expected_revision=1)
+        with self.assertRaises(ConflictError):
+            self.store.project_rules(**pin)
+        second = self.store.project_rules(limit=1)
+        self.assertEqual(second["rules"][0]["key"], "b")
+        other.retire_rule("a", "removed", expected_revision=1)
+        with self.assertRaises(ConflictError):
+            self.store.project_rules(before_seq=second["before_seq"], digest=second["digest"])
+
     def test_completed_origin_new_session_replacement_and_retirement(self):
         s = self.store
         key = s.create_task("Сверка", "Проверка API", "Далее")["id"]

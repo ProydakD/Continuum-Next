@@ -5,7 +5,9 @@ import json
 import operator
 import re
 from collections import defaultdict
+from collections.abc import Callable, Iterator
 from hashlib import sha256
+from typing import NamedTuple
 
 from . import impact
 from .freshness import IDENTITY, UNUSABLE
@@ -27,11 +29,14 @@ _COMPARISONS = {"==": operator.eq, "<": operator.lt, "<=": operator.le, ">": ope
 _COMMON = ("source", "conditions", "project_version", "version", "sha256")
 _COST = ("seconds", "cost", "retry_when")
 _NUMBER = r"[0-9]{1,9}"
-_RAN = re.compile(rf"Ran ({_NUMBER}) tests? in [0-9.]+s")
+_RAN = re.compile(rf"Ran ({_NUMBER}) tests? in [0-9]+(?:\.[0-9]+)?s")
 _NODE = re.compile(rf"[#ℹ] tests {_NUMBER}")
 _WARNINGS = {
+    "changed_criterion": "Условия или критерий проверки изменились. Сверьте исходную цель и порог.",
+    "review_threshold": "У вывода нет точного машинного критерия. Вручную сверьте порог и смысл замера.",
     "new_check": "Нет привязки к прежнему выводу в этих условиях. Если проверку переименовали, сверьте ID для claim.",
     "scope_mismatch": "Условия не совпадают с областью вывода. Проверьте явную привязку перед записью.",
+    "ambiguous_criterion": "Для проверки в этой среде есть разные критерии. Уточните цель и порог.",
     "ambiguous_target": "Несколько выводов совпадают. Проверьте контракт и укажите один ID в claim.",
     "different_check": "Указанный вывод связан с другой проверкой. Сверьте ID и имя проверки.",
     "ambiguous_input": "У источника несколько оснований или редакций. Уточните зависимость через depends_on.",
@@ -55,9 +60,15 @@ def _report(signals: list[dict] | bytes) -> tuple[list[dict], str]:
     return rows, sha256(raw).hexdigest()
 
 
-def _node_summary(lines: list[str]) -> tuple[bool | None, str] | None:
+class _Summary(NamedTuple):
+    passed: bool | None
+    text: str
+    partial: bool = False
+
+
+def _node_summary(lines: list[str], prefix: list[str]) -> _Summary | None:
     """Полная сводка node --test (tap/spec). Не сохранять стеки и имена тестов."""
-    if len(lines) < 8 or not re.fullmatch(r"[#ℹ] duration_ms [0-9.]+", lines[7]):
+    if len(lines) < 8 or not re.fullmatch(r"[#ℹ] duration_ms [0-9]+(?:\.[0-9]+)?", lines[7]):
         return None
     fields = ("tests", "suites", "pass", "fail", "cancelled", "skipped", "todo")
     numbers = []
@@ -69,14 +80,25 @@ def _node_summary(lines: list[str]) -> tuple[bool | None, str] | None:
     total, _, passed, failed, cancelled, skipped, todo = numbers
     if not total or total != passed + failed + cancelled + skipped + todo:
         return None
-    if len(lines) > 8 and not (failed and lines[8] == "✖ failing tests:"):
+    diagnostic = len(lines) > 8
+    if diagnostic and lines[8] != "✖ failing tests:":
         return None
-    if skipped or cancelled or todo:
-        return None, "Неполная проверка node --test"
-    return not failed, (f"{failed} failed, " if failed else "") + f"{passed} passed"
+    # after может обрушить весь suite, не добавив ни одного упавшего testcase.
+    failed_suite = diagnostic or any(re.match(r"^(?:not ok(?:\s|$)|✖ )", line) for line in prefix)
+    missing = [f"{n} {name}" for n, name in ((cancelled, "cancelled"), (skipped, "skipped"), (todo, "todo")) if n]
+    if failed:
+        hook_failed = any(re.fullmatch(r"""failureType: ['"]hookFailed['"]""", line) for line in prefix)
+        hook_trace = any(line.startswith(("at TestHook.run ", "at TestHook.runInAsyncScope "))
+                         for line in lines[8:])
+        if hook_failed or hook_trace:
+            return _Summary(None, "Сбой окружения node --test")
+    if not failed and (missing or failed_suite):
+        return _Summary(None, "Неполная проверка node --test")
+    result = (f"{failed} failed, " if failed else "") + f"{passed} passed"
+    return _Summary(not failed, ", ".join([result, *missing]), partial=bool(missing))
 
 
-def _summary(output: str) -> tuple[bool | None, str] | None:
+def _summary(output: str) -> _Summary | None:
     """Только завершающая сводка. Ошибка стенда не опровергает проверку."""
     lines = [line.strip() for line in output.splitlines() if line.strip()]
     if not lines:
@@ -85,20 +107,25 @@ def _summary(output: str) -> tuple[bool | None, str] | None:
               if _NODE.fullmatch(line) or _RAN.fullmatch(line) or PYTEST_COUNT.match(line.strip("= "))]
     if len(starts) != 1:
         return None  # Не принимать последнюю из склеенных сводок за полный результат.
-    lines = lines[starts[0]:]
-    if _NODE.fullmatch(lines[0]):
-        return _node_summary(lines)
+    first, = starts
+    if _NODE.fullmatch(lines[first]):
+        return _node_summary(lines[first:], lines[:first])
+    lines = lines[first:]
     if len(lines) == 2 and (ran := _RAN.fullmatch(lines[0])):
         total = int(ran[1])
         if not total:
             return None
         if lines[-1] == "OK":
-            return True, f"{total} passed"
+            return _Summary(True, f"{total} passed")
         match = re.fullmatch(r"FAILED \(failures=([0-9]{1,9})\)", lines[-1])
-        if match and 0 < int(match[1]) <= total:
-            return False, f"{int(match[1])} failed, {total - int(match[1])} passed"
+        if match and (failures := int(match[1])):
+            if failures == 1:
+                return _Summary(False, f"1 failed, {total - 1} passed")
+            # Несколько subTest могут упасть в одном методе unittest.
+            unit = "test" if total == 1 else "tests"
+            return _Summary(False, f"{total} {unit} run, {failures} failures")
         if lines[-1].startswith(("FAILED (", "OK (")):
-            return None, "Неполная проверка unittest"
+            return _Summary(None, "Неполная проверка unittest")
         return None
     if len(lines) != 1:
         return None
@@ -106,13 +133,13 @@ def _summary(output: str) -> tuple[bool | None, str] | None:
     if not counts:
         return None
     if any(counts.get(k) for k in ("error", "errors", "xfailed", "skipped", "xpassed", "deselected")):
-        return None, "Неполная проверка pytest"
+        return _Summary(None, "Неполная проверка pytest")
     # pytest сообщает успешные subtests отдельно. Они не заменяют итог
     # верхнего уровня и не прибавляются к числу прошедших тестов.
     if not counts.get("failed") and not counts.get("passed"):
         return None
     fields = ("failed", "passed", "subtest passed", "subtests passed")
-    return not counts.get("failed"), ", ".join(f"{counts[k]} {k}" for k in fields if counts.get(k))
+    return _Summary(not counts.get("failed"), ", ".join(f"{counts[k]} {k}" for k in fields if counts.get(k)))
 
 
 def _measurement(row: dict) -> tuple[bool, str, str]:
@@ -128,6 +155,23 @@ def _measurement(row: dict) -> tuple[bool, str, str]:
             require_text(value, "measurement", 400)
     target = f"{op} {canonical(expected)}"
     return _COMPARISONS[op](actual, expected), f"{canonical(actual)} (ожидалось {target})", target
+
+
+def _declared_criterion(claim: dict) -> str | None:
+    """Только явный «имя оператор JSON-значение», без интерпретации произвольной прозы."""
+    label = claim.get("test", claim["id"])
+    if not claim["text"].startswith(label + " "):
+        return None
+    op, _, literal = claim["text"][len(label):].strip().partition(" ")
+    if op not in _COMPARISONS:
+        return None
+    try:
+        value = json.loads(literal)
+        if type(value) in (int, float) or (op == "==" and type(value) in (str, bool)):
+            return f"{op} {canonical(value)}"
+    except (ValueError, RecursionError):
+        return None
+    return None
 
 
 def _entry(kind: str, **fields) -> dict:
@@ -165,6 +209,11 @@ def _target(label: str, ledger: Ledger, binding: str | None = None, *,
     return (matches[0] if matches else None), None
 
 
+def _dependency_target(name: str, ledger: Ledger, conditions: str) -> tuple[str | None, str | None]:
+    # Явный ID можно указать и для другой среды. Метка обязана совпасть по условиям.
+    return _target(name, ledger, conditions=None if name in ledger.claims else conditions)
+
+
 def _hypothesis(row: dict, ledger: Ledger, source: str, conditions: str) -> dict | str:
     check_fields(row, {"hypothesis"}, (*_COMMON, "depends_on", "inputs"))
     dependencies, inputs = row.get("depends_on", []), row.get("inputs", [])
@@ -172,7 +221,8 @@ def _hypothesis(row: dict, ledger: Ledger, source: str, conditions: str) -> dict
         raise ValueError("depends_on and inputs must be arrays of at most 16 labels in total")
     parents = []
     for label in dependencies:
-        target, error = _target(require_text(label, "depends_on", 500), ledger)
+        name = require_text(label, "depends_on", 500)
+        target, error = _dependency_target(name, ledger, conditions)
         if target is None:
             return error or "unknown_dependency"
         if target not in parents:
@@ -232,6 +282,7 @@ def _check(row: dict, ledger: Ledger, project: str | None, source: str, conditio
         return error
     if target and "claim" not in row and ledger.claims[target].get("test", check) != check:
         return "different_check"
+    partial = False
     if "blocked" in row:
         check_fields(row, {"check", "blocked"}, (*_COMMON, *_COST, "claim"))
         return _attempt(row, target, check, require_text(row["blocked"], "blocked", 1500),
@@ -247,7 +298,7 @@ def _check(row: dict, ledger: Ledger, project: str | None, source: str, conditio
         summary = _summary(row["output"])
         if summary is None:
             return "no_final_summary"
-        passed, result = summary
+        passed, result, partial = summary
         if passed is None:
             return _attempt(row, target, check, result, project, source, conditions, receipt)
         kind, criterion = "test", "завершается успешно"
@@ -263,13 +314,17 @@ def _check(row: dict, ledger: Ledger, project: str | None, source: str, conditio
         ledger.claims[target]["text"] != f"{check} {criterion}" or ledger.claims[target].get("scope") != conditions
     ):
         return "changed_criterion"
+    elif (declared := _declared_criterion(ledger.claims[target])) is not None and declared != criterion:
+        return "changed_criterion"
     entries.append(_entry("evidence", claim=target, source=source, conditions=conditions, **identity,
                           stance="supports" if passed else "contradicts", text=f"{check}: {result}"))
     draft = {"type": kind if passed else "counterexample", "claims": [target], "entries": entries,
              "reason": "check_succeeded" if passed else "check_failed"}
+    if partial:
+        draft["auto_blocked"] = "partial_run"
     # Совпадения имени измерителя недостаточно: нельзя подменить порог в отчёте.
     if kind == "observation" and target in ledger.claims and ledger.claims[target]["text"] != f"{check} {criterion}":
-        draft["auto_blocked"] = "review_threshold"
+        draft.update(auto_blocked="review_threshold", warning=_WARNINGS["review_threshold"])
     return draft
 
 
@@ -408,6 +463,60 @@ def _review_groups(candidates: list[dict], claims: dict) -> list[dict]:
     return sorted(groups, key=lambda group: group["id"])
 
 
+def _check_key(row: dict) -> tuple[str, str] | None:
+    name, conditions = row.get("check"), row.get("conditions")
+    if isinstance(name, str) and isinstance(conditions, str):
+        return name.strip(), conditions.strip()
+    return None
+
+
+def _measurement_conflicts(rows: list[dict],
+                           candidate: Callable[[int, dict], dict | str]) -> tuple[set[int], set[int]]:
+    """У новой цели два разных критерия не могут получить приоритет по номеру строки."""
+    keys = [_check_key(row) for row in rows]
+    measured = {key for key, row in zip(keys, rows) if key and "actual" in row}
+    definitions = defaultdict(set)
+    proposed = {}
+    attempts = set()
+    for i, key in enumerate(keys):
+        if key not in measured or keys.count(key) < 2 or "claim" in rows[i] or "hypothesis" in rows[i]:
+            continue
+        draft = candidate(i, rows[i])
+        if isinstance(draft, str) or draft["entries"][0]["kind"] != "claim":
+            continue
+        proposed[i] = key
+        if draft["type"] == "attempt":
+            attempts.add(i)
+        else:
+            definitions[key].add(draft["claims"][0])
+    conflicts = {i for i, key in proposed.items() if len(definitions[key]) > 1}
+    return conflicts, attempts
+
+
+def _ordered_signals(rows: list[dict], ledger: Ledger, attempts: set[int]) -> Iterator[tuple[int, dict]]:
+    # Между шагами генератора вызывающий код пополняет проекцию журнала.
+    # Не переставляем уже разрешимые ссылки из-за поздних дублей или сбоев.
+    blocked = []
+    deferred = []
+    by_source = []
+    for i, row in enumerate(rows):
+        labels = row.get("depends_on")
+        conditions = row.get("conditions")
+        if row.get("inputs"):
+            by_source.append((i, row))
+        elif i in attempts:
+            blocked.append((i, row))
+        elif ("hypothesis" in row and isinstance(labels, list) and isinstance(conditions, str)
+              and any(_dependency_target(s.strip(), ledger, conditions.strip())[0] is None
+                      for s in labels if isinstance(s, str))):
+            deferred.append((i, row))
+        else:
+            yield i, row
+    yield from blocked
+    yield from deferred
+    yield from by_source
+
+
 def suggest(store: Store, task_id: str, signals: list[dict] | bytes | None = None, workspace: str = "lab") -> dict:
     """Подготовить кандидатов из массива сигналов или точных байтов JSON. Ничего не публикует."""
     workspace = store._validate_workspace(workspace)
@@ -439,13 +548,10 @@ def suggest(store: Store, task_id: str, signals: list[dict] | bytes | None = Non
     watched = {(s["source"], s["conditions"]): s for s in observations}
     candidates, skipped, entries = [], [], []
     outcomes: dict[str, set[str]] = {}
-    # Иначе из пакета «проверка A, гипотеза, проверка B» по одному источнику
-    # получалась бы ложная связь с A, хотя итоговое соответствие неоднозначно.
-    ordered = sorted(enumerate(rows), key=lambda item: bool(item[1].get("inputs")))
-    for index, row in ordered:
+
+    def candidate(index: int, row: dict) -> dict | str:
         if "job_state" in row and row["job_state"] not in ("passed", "failed"):
-            skipped.append({"signal": index, "reason": "watch_" + row["job_state"]})
-            continue
+            return "watch_" + row["job_state"]
         draft = "stale_source" if index in stale else _candidate(row, task, ledger, receipts)
         if isinstance(draft, dict) and draft.get("receipt") in stale:
             draft = "stale_source"
@@ -458,7 +564,19 @@ def suggest(store: Store, task_id: str, signals: list[dict] | bytes | None = Non
                 draft = issue
             elif obs["state"] == "failed":
                 draft.update(auto_eligible=False, auto_blocked="watch_failed")
+        return draft
+
+    conflicts, attempts = _measurement_conflicts(rows, candidate)
+    for index, row in _ordered_signals(rows, ledger, attempts):
+        draft = "ambiguous_criterion" if index in conflicts else candidate(index, row)
         if isinstance(draft, str):
+            if draft == "changed_criterion" and (key := _check_key(row)) is not None:
+                # Строку нельзя принять, но её отбрасывание не должно
+                # превращать весь несовместимый отчёт в автоматическое «за».
+                name, env = key
+                target, _ = _target(name, ledger, row.get("claim"), conditions=env)
+                if target:
+                    outcomes.setdefault(target, set()).add("criterion_conflict")
             skipped.append({"signal": index, "reason": draft,
                             **({"warning": _WARNINGS[draft]} if draft in _WARNINGS else {})})
             continue

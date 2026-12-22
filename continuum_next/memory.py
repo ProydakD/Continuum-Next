@@ -47,16 +47,23 @@ class ProjectStore(Store):
             self.watch = Watch(project.watch, root=project.location.root)
         self._validate_workspace(project.workspace)
 
+    def _check_workspace(self, db: sqlite3.Connection) -> None:
+        if db.execute("SELECT 1 FROM events WHERE workspace<? OR workspace>? LIMIT 1",
+                      (self.scope, self.scope)).fetchone():
+            raise IntegrityError("project database belongs to another workspace; check the binding")
+
     @contextmanager
-    def _tx(self, *, write: bool = False):
+    def _tx(self, *, write: bool = False, defer_lock: bool = False):
         self.project.check()
         if not self._deferred and not self.path.is_file():
             raise IntegrityError("project database disappeared; reopen the session")
-        with super()._tx(write=write) as db:
-            if db.execute("SELECT 1 FROM events WHERE workspace<? OR workspace>? LIMIT 1",
-                          (self.scope, self.scope)).fetchone():
-                raise IntegrityError("project database belongs to another workspace; check the binding")
+        with super()._tx(write=write, defer_lock=defer_lock) as db:
+            self._check_workspace(db)
             yield db
+            if defer_lock:
+                # После подготовки сменился снимок. Повторяем проверку до COMMIT публикации.
+                self.project.check()
+                self._check_workspace(db)
 
     def _append(self, conn, task, ledger, workspace, action, payload, request_key=None):
         _check_private([self.actor, request_key, payload])

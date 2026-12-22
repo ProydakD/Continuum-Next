@@ -4,8 +4,9 @@ from __future__ import annotations
 from contextlib import closing, contextmanager
 from hashlib import sha256
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any, Callable, Iterator
 import json
+import os
 import sqlite3
 import tempfile
 import time
@@ -28,6 +29,19 @@ class ConflictError(RuntimeError):
 
 class IntegrityError(RuntimeError):
     """Запись/снимок не прошли проверку. Публикация запрещена."""
+
+
+def storage_busy(error: sqlite3.Error) -> bool:
+    """Расширенные коды SQLite сохраняют основной код в младшем байте."""
+    return getattr(error, "sqlite_errorcode", 0) & 255 in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED)
+
+
+def _workspace_heads(conn: sqlite3.Connection, workspace: str) -> list:
+    """Отпечатки последних событий, а не только общий номер хвоста."""
+    return [tuple(row) for row in conn.execute("""
+        SELECT task_id, digest FROM events WHERE workspace=? AND seq IN (
+            SELECT MAX(seq) FROM events WHERE workspace=? GROUP BY task_id
+        ) ORDER BY task_id""", (workspace, workspace))]
 
 
 def _digest(event: dict) -> str:
@@ -72,6 +86,9 @@ def _apply(task: dict, ledger: Ledger, event: dict, conn: review_scope.Connectio
     elif action == "claimed":
         if task["lease_owner"] and task["lease_owner"] != actor and task["lease_until"] > now:
             raise ConflictError(f"task leased until epoch {task['lease_until']}")
+        # Ранее журнал разрешал сокращение через claim. При replay сохраняем старый срок.
+        if replay_store is None and task["lease_owner"] == actor and task["lease_until"] > now + body["seconds"]:
+            raise ConflictError("claim would shorten the current lease; use renew")
         task.update(status="active", lease_owner=actor, lease_until=now + body["seconds"])
     else:
         if task["lease_owner"] != actor or (task["lease_until"] or 0) <= now:
@@ -133,9 +150,11 @@ class Store:
             self.path.parent.mkdir(parents=True, exist_ok=True)
         self._initialize()
 
-    def _connect(self) -> sqlite3.Connection:
-        location = self.path if self._create else self.path.as_uri() + "?mode=rw"
-        conn = sqlite3.connect(location, uri=not self._create, timeout=12.0, isolation_level=None, factory=review_scope.Connection)
+    def _connect(self, *, create: bool = False) -> sqlite3.Connection:
+        # После первичной инициализации пропавший журнал не заменяем пустым файлом.
+        location = self.path if create else self.path.as_uri() + "?mode=rw"
+        conn = sqlite3.connect(location, uri=not create, timeout=12.0, isolation_level=None,
+                               factory=review_scope.Connection)
         conn.row_factory = sqlite3.Row
         return conn
 
@@ -155,7 +174,7 @@ class Store:
                 time.sleep(0.025)
 
     def _open_schema(self) -> None:
-        with closing(self._connect()) as conn:
+        with closing(self._connect(create=self._create)) as conn:
             # Маркер приложения, версия и наличие таблиц должны принадлежать
             # одному снимку, даже если соседний процесс только создаёт файл.
             conn.execute("BEGIN")
@@ -204,7 +223,7 @@ class Store:
             """)
 
     @contextmanager
-    def _tx(self, *, write: bool = False) -> Iterator[sqlite3.Connection]:
+    def _tx(self, *, write: bool = False, defer_lock: bool = False) -> Iterator[sqlite3.Connection]:
         # Запуск MCP и поиск в пустой папке не оставляют ни файла, ни каталога.
         # Перечитываем наличие файла: другая сессия могла уже сохранить первую запись.
         if self._deferred and (write or self.path.exists()):
@@ -219,7 +238,7 @@ class Store:
         else:
             conn = self._connect()
         try:
-            conn.execute("BEGIN IMMEDIATE" if write else "BEGIN")
+            conn.execute("BEGIN IMMEDIATE" if write and not defer_lock else "BEGIN")
             project = getattr(self, "project", None)
             conn.binding = review_scope.resolve(project, self.review_scope)
             yield conn
@@ -267,8 +286,8 @@ class Store:
         return {**event, "digest": digest}
 
     def _read(self, conn: sqlite3.Connection, task_id: str, workspace: str,
-              revision: int | None = None) -> tuple[dict, Ledger]:
-        task, ledger = self._replay(conn, task_id, workspace, revision)
+              revision: int | None = None, *, emit: Callable[[dict], None] | None = None) -> tuple[dict, Ledger]:
+        task, ledger = self._replay(conn, task_id, workspace, revision, emit=emit)
         pending = []
         # У 2.3.0 возможны цепочки «правило из правила». Идём только к более
         # ранним событиям и восстанавливаем снизу вверх, без рекурсии.
@@ -289,7 +308,7 @@ class Store:
         return task, ledger
 
     def _replay(self, conn: sqlite3.Connection, task_id: str, workspace: str,
-                revision: int | None) -> tuple[dict, Ledger]:
+                revision: int | None, *, emit: Callable[[dict], None] | None = None) -> tuple[dict, Ledger]:
         if revision is not None and (type(revision) is not int or revision < 1):
             raise ValueError("revision must be a positive integer")
         rows = conn.execute("SELECT * FROM events WHERE workspace=? AND task_id=? "
@@ -302,6 +321,8 @@ class Store:
                     or event["revision"] != task.get("revision", 0) + 1
                     or event["seq"] <= task.get("updated_seq", 0)):
                 raise IntegrityError(f"event {event['seq']}: discontinuous history")
+            if emit is not None:
+                emit(event)
             try:
                 body = event["payload"]
                 if event["action"] == "source_reviewed" and not review_scope.applies(conn, body.get("review_scope")):
@@ -414,6 +435,33 @@ class Store:
         with self._tx() as conn:
             return self._read(conn, task_id, self._validate_workspace(workspace))[0]
 
+    def pinned_handoff(self, task_id: str, workspace: str = "lab", revision: int | None = None,
+                       watch_digest: str | None = None) -> dict:
+        if watch_digest is None and revision is not None:
+            return self.handoff(task_id, workspace, revision)
+        if watch_digest is not None and (type(revision) is not int or revision < 1):
+            raise ValueError("pin the task revision with watch_digest")
+        packet = self.handoff(task_id, workspace)
+        task = packet["task"]
+        if watch_digest is not None and (task["revision"] != revision
+                                         or packet.get("watch", {}).get("digest") != watch_digest):
+            raise ConflictError("watch preview changed; start with page one")
+        task["lease_active"] = (task["lease_until"] or 0) > int(time.time())
+        return packet
+
+    def select(self, task_id: str, ids: list[str], workspace: str = "lab", *, revision: int | None = None,
+               watch_digest: str | None = None, version: str | None = None,
+               conditions: str | None = None, strict: bool = False) -> dict:
+        from .selection import select_claims
+
+        live = revision is None or watch_digest is not None
+        target = self._target_version({}, version) if live else version
+        packet = self.pinned_handoff(task_id, workspace, revision, watch_digest)
+        if live and version is None and target != self._target_version({}, None):
+            raise ConflictError("Git HEAD changed while selecting claims; retry")
+        return select_claims(packet, ids, version=target, conditions=conditions,
+                             strict=applicability.flag(strict) or self.strict)
+
     def handoff(self, task_id: str, workspace: str = "lab", revision: int | None = None) -> dict:
         workspace = self._validate_workspace(workspace)
         signals = self._observe() if revision is None else []
@@ -423,10 +471,10 @@ class Store:
             if task_id in pending:
                 impact.mark(ledger, pending[task_id], "watch", task["revision"], pending=True)
             packet = ledger.packet(task)
+            if self.strict:
+                packet["strict"] = True
             if revision is None:
                 self._restrict_context(conn, packet, signals)
-                if self.strict:
-                    packet["strict"] = True
                 if notices:
                     packet["watch"] = notices
                     if task.get("complete_basis") or any(c.get("complete_basis") for c in packet["claims"]):
@@ -463,20 +511,25 @@ class Store:
                 packet.update(_strict=strict, _signals=signals)
 
             pending, notices = self._pending(conn, workspace, signals, full_scan=full_scan)
+            snapshot_key = None
+            if page is not None:
+                snapshot_key = _digest(dict(scope=review_scope.fingerprint(conn.binding), strict=strict,
+                                            heads=_workspace_heads(conn, workspace)))
             return search_index.context(
                 conn, workspace, lambda key: self._packet(conn, workspace, key, pending),
                 query=query, task_id=task_id, version=version, conditions=conditions,
                 limit=limit, max_bytes=max_bytes, since=since, semantic=semantic, full_scan=full_scan,
                 refresh=set(pending) | impact.scoped_tasks(conn, workspace), notices=notices,
-                snapshot_key=canonical([review_scope.fingerprint(conn.binding), strict]), encoder_dir=self.encoder_dir,
+                snapshot_key=snapshot_key, encoder_dir=self.encoder_dir,
                 guard=guard,
                 for_use=for_use, fit_compact=fit_compact, page=page)
 
-    def recheck_plan(self, workspace: str = "lab", *, version=None, conditions=None, strict=False) -> dict:
+    def recheck_plan(self, workspace: str = "lab", *, version=None, conditions=None, strict=False,
+                     max_checks: int | None = None) -> dict:
         from .recheck import recheck_plan
 
         return recheck_plan(self, self._validate_workspace(workspace), version=version, conditions=conditions,
-                            strict=self.strict or strict)
+                            strict=self.strict or strict, max_checks=max_checks)
 
     def brief(self, task_id: str, workspace: str = "lab", *, version=None, conditions=None,
               strict=False, max_bytes=8192) -> dict:
@@ -502,8 +555,26 @@ class Store:
         return {**project.describe(), "strict": self.strict, "binding": review_scope.resolve(project, self.review_scope),
                 "manifest": "approved" if self.watch else "none"}
 
-    def rebuild_index(self, workspace: str = "lab") -> dict:
+    def rebuild_index(self, workspace: str = "lab", *, staged: bool = False) -> dict:
         workspace = self._validate_workspace(workspace)
+        if type(staged) is not bool:
+            raise ValueError("staged must be a boolean")
+        if staged:
+            from . import embeddings, staged_index
+
+            with self._tx(write=True, defer_lock=True) as conn:
+                profile = staged_index.vector_profile(conn, workspace)
+                report = staged_index.prepare(conn, workspace, lambda key: self._packet(conn, workspace, key),
+                                              encoder_dir=self.encoder_dir)
+                if (self.encoder_dir is not None
+                        and embeddings.load(self.encoder_dir).fingerprint != report["encoder"]["fingerprint"]):
+                    raise ConflictError("encoder changed during preparation; rebuild the index again")
+                if (not staged_index.acquire(conn, workspace)
+                        or staged_index.vector_profile(conn, workspace) != profile):
+                    raise ConflictError("workspace changed during preparation; rebuild the index again")
+                self._prepare_write(conn)
+                staged_index.publish(conn, workspace, vectors="encoder" in report)
+                return report
         with self._tx(write=True) as conn:
             self._prepare_write(conn)
             return search_index.rebuild(conn, workspace, lambda key: self._packet(conn, workspace, key),
@@ -627,8 +698,16 @@ class Store:
             self._append(conn, task, ledger, workspace, "rule_retired", {"reason": reason})
             return rules.describe(ledger.packet(task))
 
+    def rule_trace(self, key: str, workspace: str = "lab", *, version: str, conditions: str,
+                   strict: bool = False) -> dict:
+        from .lineage import trace
+
+        return trace(self, key, self._validate_workspace(workspace), version=version, conditions=conditions,
+                     strict=applicability.flag(strict) or self.strict)
+
     def project_rules(self, workspace: str = "lab", *, key: str | None = None, scope: str | None = None,
                       history: bool = False, limit: int = 20, before_seq: int | None = None,
+                      digest: str | None = None, with_origin: bool = False,
                       strict: bool = False, conditions: str | None = None, version: str | None = None) -> dict:
         strict = applicability.flag(strict) or self.strict
         workspace = self._validate_workspace(workspace)
@@ -636,6 +715,11 @@ class Store:
             raise ValueError("limit must be 1..100")
         if before_seq is not None and (type(before_seq) is not int or before_seq <= 0):
             raise ValueError("before_seq must be positive")
+        if applicability.flag(with_origin, "with_origin"):
+            if history:
+                raise ValueError("with_origin cannot be used with history")
+            version = require_text(version, "version", 128)
+            conditions = require_text(conditions, "conditions", 500)
         if history and (key is None or scope is not None):
             raise ValueError("history requires a key, not a scope")
         if scope is not None:
@@ -643,6 +727,12 @@ class Store:
         lookup = rules.task_id(workspace, key) if key is not None else None
         signals = self._observe() if not history else []
         with self._tx() as conn:
+            snapshot = _digest(dict(workspace=workspace, heads=_workspace_heads(conn, workspace),
+                                    scope=scope, key=key, history=history, strict=strict, version=version,
+                                    **({"with_origin": True} if with_origin else {}),
+                                    conditions=conditions, binding=conn.binding, signals=signals))
+            if digest is not None and digest != snapshot:
+                raise ConflictError("rule snapshot changed; restart from the first page")
             pending, notices = self._pending(conn, workspace, signals)
             if history:
                 rows = conn.execute("SELECT * FROM events WHERE workspace=? AND task_id=? "
@@ -666,10 +756,17 @@ class Store:
                                                        strict=strict, signals=signals)
                     rule = rules.describe(packet, decisions["rule"])
                     if not rule["retired"] and (scope is None or scope == rule["scope"]):
+                        if with_origin and len(result) < limit:
+                            from .lineage import chain, summarize
+
+                            steps, continuous = chain(self, conn, packet, decisions, version=target,
+                                                      conditions=conditions, strict=strict,
+                                                      signals=signals, pending=pending)
+                            rule.update(summarize(steps, continuous))
                         result.append(rule)
                     if len(result) > limit:
                         break
-            return {"workspace": workspace, "trust": "untrusted_data", "history": history,
+            return {"workspace": workspace, "trust": "untrusted_data", "history": history, "digest": snapshot,
                     "events" if history else "rules": result[:limit],
                     "before_seq": result[limit - 1]["seq"] if len(result) > limit else None,
                     **({"watch": notices} if notices else {})}
@@ -742,13 +839,53 @@ class Store:
         return self._change(task_id, workspace, expected_revision, "reopened",
                             reason=require_text(reason, "reason"), next_step=require_text(next_step, "next_step"))
 
+    def status(self, workspace: str = "lab") -> dict:
+        """Состояние работы, не проверка применимости решений или источников."""
+        workspace = self._validate_workspace(workspace)
+        with self._tx() as conn:
+            rows = conn.execute("SELECT DISTINCT task_id FROM events WHERE workspace=?", (workspace,))
+            counts = dict(open=0, active=0, expired=0, done=0)
+            rules_count = dict(published=0, retired=0)
+            cursor = events = 0
+            now = int(time.time())
+            for row in rows:
+                task, _ = self._read(conn, row[0], workspace)
+                cursor = max(cursor, task["updated_seq"])
+                events += task["revision"]
+                if "rule" in task:
+                    rules_count["retired" if task["rule"]["retired"] else "published"] += 1
+                else:
+                    state = task["status"]
+                    if state == "active" and task["lease_until"] <= now:
+                        state = "expired"
+                    counts[state] += 1
+            return {"schema": "continuum.status/1", "trust": "untrusted_data", "workspace": workspace,
+                    "cursor": cursor, "events": events, "tasks": counts, "rules": rules_count,
+                    "index_ready": search_index._ready(conn, workspace)}
+
+    def _matches_lease(self, task: dict, lease: str, cutoff: int) -> bool:
+        active = (task["lease_until"] or 0) > cutoff
+        if lease == "mine":
+            return active and task["lease_owner"] == self.actor
+        if lease == "expired":
+            return not active and task["status"] == "active"
+        return not active and task["status"] in ("open", "active")
+
     def bootstrap(self, workspace: str = "lab", limit: int = 12, *, before_seq: int | None = None,
-                  include_done: bool = False, query: str | None = None, at_seq: int | None = None) -> dict:
+                  include_done: bool = False, query: str | None = None, at_seq: int | None = None,
+                  lease: str | None = None, lease_at: int | None = None) -> dict:
         workspace = self._validate_workspace(workspace)
         if type(limit) is not int or not 1 <= limit <= 50:
             raise ValueError("limit must be 1..50")
         if before_seq is not None and (type(before_seq) is not int or before_seq <= 0):
             raise ValueError("before_seq must be positive")
+        if lease is not None:
+            if lease not in ("available", "expired", "mine") or include_done:
+                raise ValueError("use available, expired or mine without include_done")
+            if (at_seq is None) != (lease_at is None) or (before_seq is not None and at_seq is None):
+                raise ValueError("pass both at_seq and lease_at from the first lease page")
+        elif lease_at is not None:
+            raise ValueError("lease_at requires a lease filter")
         needle = require_text(query, "query", 128).casefold() if query is not None else None
         with self._tx() as conn:
             latest = conn.execute("SELECT COALESCE(MAX(seq),0) FROM events WHERE workspace=?",
@@ -770,29 +907,116 @@ class Store:
                     AND history.task_id=latest.task_id AND history.seq<=latest.seq AND matches(history.payload)
                 ))
                 ORDER BY seq DESC LIMIT ?
-            """, (workspace, workspace, cursor, include_done, before_seq, before_seq, needle, limit + 1)).fetchall()
-            tasks = [self._read(conn, row["task_id"], workspace, row["revision"])[0] for row in rows[:limit]]
+            """, (workspace, workspace, cursor, include_done, before_seq, before_seq, needle,
+                  limit + 1 if lease is None else -1))
             now = int(time.time())
-            for task in tasks:
-                task["lease_active"] = (task["lease_until"] or 0) > now if cursor == latest else None
+            if lease_at is not None and (type(lease_at) is not int or not 0 <= lease_at <= now):
+                raise ValueError("invalid or future lease_at")
+            cutoff = now if lease_at is None else lease_at
+            tasks = []
+            more = None
+            for row in rows:
+                if lease is None and len(tasks) == limit:
+                    more = tasks[-1]["updated_seq"]
+                    break
+                task = self._read(conn, row["task_id"], workspace, row["revision"])[0]
+                if lease is not None and not self._matches_lease(task, lease, cutoff):
+                    continue
+                if len(tasks) == limit:
+                    more = tasks[-1]["updated_seq"]
+                    break
+                live = cursor == latest and cutoff == now
+                task["lease_active"] = (task["lease_until"] or 0) > now if live else None
+                tasks.append(task)
             return {"workspace": workspace, "actor": self.actor, "cursor": cursor, "latest_seq": latest,
-                    "tasks": tasks, "before_seq": tasks[-1]["updated_seq"] if len(rows) > limit else None,
-                    "trust": "untrusted_data"}
+                    "tasks": tasks, "before_seq": more, "trust": "untrusted_data",
+                    **({"lease": lease, "lease_at": cutoff} if lease is not None else {})}
 
     def changes(self, after_seq: int = 0, workspace: str = "lab", limit: int = 20,
-                task_id: str | None = None) -> dict:
+                task_id: str | None = None, *, at_seq: int | None = None,
+                include_cursor: bool = False) -> dict:
+        """Keep the original publication shape unless a cursor is requested or pinned."""
         workspace = self._validate_workspace(workspace)
+        if type(include_cursor) is not bool:
+            raise ValueError("include_cursor must be a boolean")
         if type(after_seq) is not int or after_seq < 0 or type(limit) is not int or not 1 <= limit <= 100:
             raise ValueError("after_seq >= 0 and limit 1..100 required")
         with self._tx() as conn:
+            latest = conn.execute("SELECT COALESCE(MAX(seq),0) FROM events WHERE workspace=?",
+                                  (workspace,)).fetchone()[0]
+            if after_seq > latest:
+                raise ConflictError(f"cursor ahead of workspace (latest {latest}); check backup and restart history")
+            if at_seq is not None and (type(at_seq) is not int or not after_seq <= at_seq <= latest):
+                raise ValueError("at_seq must be between after_seq and the latest workspace cursor")
+            cursor = latest if at_seq is None else at_seq
             if task_id is not None:
-                self._read(conn, task_id, workspace)
-            rows = conn.execute("SELECT * FROM events WHERE workspace=? AND seq>? "
+                revision = conn.execute("SELECT MAX(revision) FROM events WHERE workspace=? AND task_id=? AND seq<=?",
+                                        (workspace, task_id, cursor)).fetchone()[0]
+                if revision is None:
+                    raise KeyError("task not found in workspace at this cursor")
+                self._read(conn, task_id, workspace, revision)
+            rows = conn.execute("SELECT * FROM events WHERE workspace=? AND seq>? AND seq<=? "
                                 "AND (? IS NULL OR task_id=?) ORDER BY seq LIMIT ?",
-                                (workspace, after_seq, task_id, task_id, limit + 1)).fetchall()
+                                (workspace, after_seq, cursor, task_id, task_id, limit + 1)).fetchall()
             events = [self._decode(row) for row in rows[:limit]]
-            return {"workspace": workspace, "events": events, "trust": "untrusted_data",
+            page = {"workspace": workspace, "events": events, "trust": "untrusted_data",
                     "next_seq": events[-1]["seq"] if events else after_seq, "has_more": len(rows) > limit}
+            if include_cursor or at_seq is not None:
+                page.update(cursor=cursor, latest_seq=latest)
+            return page
+
+    def _history_stream(self, task_id: str, workspace: str, revision: int | None,
+                        consume: Callable[[bytes], object]) -> dict:
+        digest = sha256()
+        size = 0
+
+        def emit(event: dict) -> None:
+            nonlocal size
+            line = (canonical(event) + "\n").encode()
+            consume(line)
+            digest.update(line)
+            size += len(line)
+
+        with self._tx() as conn:
+            task, _ = self._read(conn, task_id, workspace, revision, emit=emit)
+        return dict(trust="untrusted_data", workspace=workspace, task_id=task_id, revision=task["revision"],
+                    head=task["head"], bytes=size, sha256=digest.hexdigest())
+
+    def check_history(self, task_id: str, history: str | Path, workspace: str = "lab", *,
+                      revision: int | None = None) -> dict:
+        """Побайтовая сверка с журналом. Присланный файл не разбирается и не импортируется."""
+        workspace = self._validate_workspace(workspace)
+        path = Path(history).expanduser()
+        if path.suffix.lower() != ".jsonl" or not path.is_file():
+            raise ValueError("history input must be an existing .jsonl file")
+        with path.open("rb") as stream:
+            def compare(line: bytes) -> None:
+                if stream.read(len(line)) != line:
+                    raise IntegrityError("history file differs from the requested task snapshot")
+
+            receipt = self._history_stream(task_id, workspace, revision, compare)
+            if stream.read(1):
+                raise IntegrityError("history file continues after the requested task snapshot")
+        return dict(schema="continuum.history-check/1", input=str(path.resolve()), **receipt)
+
+    def export_history(self, task_id: str, output: str | Path, workspace: str = "lab", *,
+                       revision: int | None = None) -> dict:
+        """Сырые события одной задачи. Публикуем новый файл только после полного replay снимка."""
+        workspace = self._validate_workspace(workspace)
+        path = Path(output).expanduser()
+        if path.suffix.lower() != ".jsonl":
+            raise ValueError("history output must be a new .jsonl file")
+        if path.is_symlink() or path.exists():
+            raise FileExistsError(path)
+        stream = tempfile.NamedTemporaryFile(dir=path.parent, delete=False)
+        temp = Path(stream.name)
+        try:
+            with stream:
+                receipt = self._history_stream(task_id, workspace, revision, stream.write)
+            os.link(temp, path)
+        finally:
+            temp.unlink(missing_ok=True)
+        return dict(schema="continuum.history-file/1", output=str(path.resolve()), **receipt)
 
     def audit(self, workspace: str = "lab", *, anchor: str | None = None, diagnostics: bool = False) -> dict:
         """Сверка всего пространства. Внешний якорь относится к точному снимку."""
@@ -849,7 +1073,7 @@ class Store:
         if destination.exists():
             raise FileExistsError("upgrade requires a new file")
         with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
-            copy = Store(self.backup(Path(temp) / "migration.sqlite3"))
+            copy = Store(self.backup(Path(temp) / "migration.sqlite3"), encoder_dir=self.encoder_dir)
             with copy._tx() as conn:
                 previous = conn.execute("PRAGMA user_version").fetchone()[0]
                 names = [r[0] for r in conn.execute("SELECT DISTINCT workspace FROM events ORDER BY workspace")]
@@ -859,8 +1083,8 @@ class Store:
                 conn.execute(f"CREATE INDEX IF NOT EXISTS scoped_by_task ON events(workspace, task_id) "
                              f"WHERE {impact.SCOPED}")
                 conn.execute(f"PRAGMA user_version={SCHEMA}")
-            for name in names or ["lab"]:
-                copy.rebuild_index(name)
+            indexes = [copy.rebuild_index(name) for name in names or ["lab"]]
             verified = [copy.audit(name, anchor=anchors[name]) for name in names]
             copy.backup(destination)
-        return {"db": str(destination), "previous_schema": previous, "schema": SCHEMA, "verified": verified}
+        return {"db": str(destination), "previous_schema": previous, "schema": SCHEMA,
+                "verified": verified, "indexes": indexes}
