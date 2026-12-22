@@ -134,6 +134,19 @@ class PlanningHistory(unittest.TestCase):
         self.store.checkpoint_task(self.key, "Следующий опыт", "Отчёт", expected_revision=revision,
                                    entries=entries, release=False)
 
+    def test_brief_keeps_attempt_id_without_stale_source_text(self):
+        seen, = example("plan-observation")
+        seen.update(source="stale free text", evidence_id="reading")
+        proof = dict(kind="evidence", id="reading", claim="input", source=seen["source"],
+                     text="15", stance="supports", version="trace:1", conditions=seen["conditions"])
+        self.save(3, [proof, seen])
+        self.store.verify_source(self.key, "reading", version="trace:2", conditions=seen["conditions"],
+                                 reason="new measurement", expected_revision=4)
+        brief = self.store.brief(self.key, version="v1", conditions=seen["conditions"])
+        self.assertNotIn(seen["source"], str(brief))
+        self.assertIn({"reason": "review_attempt_source", "attempt": seen["id"]}, brief["warnings"])
+        self.assertIn(seen["source"], str(choose(self.store.handoff(self.key))["warnings"]))
+
     def test_strict_attempt_requires_compatible_basis_but_not_its_own_claim(self):
         seen, = example("plan-observation")
         bench = seen["conditions"]

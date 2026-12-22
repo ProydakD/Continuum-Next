@@ -41,7 +41,8 @@ def brief(store, workspace, task_id, *, version=None, conditions=None, strict=No
         nearest = dict(operation="inspect_proposal")
     else:
         nearest = None
-    warnings.extend(alerts)
+    for alert in alerts:
+        warnings.append({k: alert[k] for k in ("reason", "attempt", "experiment", "attempts") if k in alert})
     result = dict(**meta, task=dict(**ref, status=task["status"], recorded_version=task.get("version")),
                   proposed=proposal, next_check=nearest, warnings=[], decisions=[], failures=[],
                   read_more="context --for-use (same task, version and conditions); handoff at revision for history",
