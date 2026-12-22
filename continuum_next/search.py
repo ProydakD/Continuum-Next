@@ -9,6 +9,7 @@ from pathlib import Path
 from .ledger import ID, require_text
 
 _WORD = re.compile(r"[^\W_]+", re.UNICODE)
+_NAME = re.compile(r"(?<![\w-])[a-zA-Z][a-zA-Z0-9_-]*(?![\w-])")
 # Начинать только с границы. Иначе поиск кода в одном длинном слове квадратичен.
 _CODE = re.compile(r"(?<![^\W_])[^\W_]+(?:[.:_-]+[^\W_]+)+", re.UNICODE)
 _STOP = frozenset("и на по для как что это при или где почему проверь the a for of is and or to in".split())
@@ -173,14 +174,12 @@ class Query:
                         self.terms[term] = (key, weight)
             for alias in aliases:
                 self.terms.setdefault(alias, (key, 2))
-        if query and semantic is not False and (forms := _identifier_forms(query)):
-            # Варианты разделителя и синонимы голосуют за один исходный код.
-            name = _alias(query)
-            slot = self.terms[name][0] if name in self.terms else name
-            for term, weight in forms.items():
-                previous = self.terms.get(term)
-                if previous is None or (previous[0] == slot and previous[1] < weight):
-                    self.terms[term] = (slot, weight)
+        self.explicit_names: set[str] = set()
+        if query and semantic is not False:
+            self._expand_name(query, embedded=False)
+            for token in _NAME.findall(query):
+                if token != query:
+                    self._expand_name(token, embedded=True)
         if not focus and not self.terms:
             raise ValueError("context needs search terms or a task_id")
         self.vectors = None
@@ -189,19 +188,34 @@ class Query:
 
             self.vectors = Similarities(encoder_dir, text, full_scan)
 
-    def score(self, keys: set[str]) -> tuple[int, int, int]:
+    def _expand_name(self, token: str, *, embedded: bool) -> None:
+        forms = _identifier_forms(token)
+        if not forms:
+            return
+        name = _alias(token)
+        slot = self.terms[name][0] if name in self.terms else name
+        if embedded:
+            # Только целое составное имя, не его отдельные части или синонимы.
+            self.explicit_names.add(name)
+            self.explicit_names.update(forms)
+        for term, weight in forms.items():
+            previous = self.terms.get(term)
+            if previous is None or (previous[0] == slot and previous[1] < weight):
+                self.terms[term] = (slot, weight)
+
+    def score(self, keys: set[str]) -> tuple[int, bool, int, int]:
         scores = {}
         for term in self.terms.keys() & keys:
             slot, weight = self.terms[term]
             scores[slot] = max(weight, scores.get(slot, 0))
-        return scores.get("id", 0), len(scores), sum(scores.values())
+        return scores.get("id", 0), not self.explicit_names.isdisjoint(keys), len(scores), sum(scores.values())
 
     def rank(self, relation: str, same_version: bool, hits: set[str], title: set[str],
              seq: int, similarity: float | None) -> tuple:
         priority = {"focus": 3, "linked": 2, "search": 1}[relation]
         lexical = self.score(hits)
         if self.vectors is not None:
-            exact, coverage, strength = lexical
+            exact, explicit, coverage, strength = lexical
             relevance = 3 * coverage + strength + 12 * (similarity or 0)
-            return priority, exact, same_version, relevance, self.score(title), seq
+            return priority, exact, same_version, explicit, relevance, self.score(title), seq
         return priority, same_version, lexical, self.score(title), seq

@@ -1,0 +1,147 @@
+"""Предпросмотр общих проверок. Не подтверждает изменения и не выполняет опыты."""
+from __future__ import annotations
+
+from collections import defaultdict
+from hashlib import sha256
+
+from .applicability import evaluate
+from .freshness import IDENTITY
+from .ledger import canonical, identifier, require_text
+
+
+def _digest(obj):
+    return sha256(canonical(obj).encode()).hexdigest()
+
+
+def snapshot(store, workspace, version, conditions, strict, *, focus=None):
+    """Один набор измерений, привязка и ревизии для всех выводов."""
+    workspace = store._validate_workspace(workspace)
+    if conditions is not None:
+        conditions = require_text(conditions, "conditions", 500)
+    if version is not None:
+        version = require_text(version, "version", 128)
+    if strict is not None and type(strict) is not bool:
+        raise ValueError("strict must be boolean")
+    strict = store.strict or bool(strict)
+    signals = store._observe()
+    specs = store.watch.sources if store.watch else []
+    packets = []
+    with store._tx() as conn:
+        scope = conn.binding or {"target": {"kind": "workspace"}, "origin": {}}
+        origin = dict(scope["origin"])
+        if project := getattr(store, "project", None):
+            origin.update(project_id=project.identity, checkout_id=project.location.checkout)
+        if version is None and "head" in origin:
+            version = origin["head"] or "git:unresolved"
+        pending, _ = store._pending(conn, workspace, signals)
+        keys = [identifier(focus)] if focus is not None else (
+            row[0] for row in conn.execute(
+                "SELECT DISTINCT task_id FROM events WHERE workspace=? ORDER BY task_id", (workspace,)))
+        for key in keys:
+            packet = store._packet(conn, workspace, key, pending)
+            store._restrict_context(conn, packet, signals)
+            rows = evaluate(packet, version=version, conditions=conditions, strict=strict, signals=signals)
+            packets.append((packet, rows))
+    meta = dict(workspace=workspace, origin=origin, scope=scope["target"], version=version,
+                conditions=conditions, strict=strict, trust="untrusted_data")
+    heads = [(p["task"]["id"], p["task"]["head"]) for p, _ in packets]
+    meta["snapshot"] = _digest([meta, heads, specs, signals])
+    return meta, packets, signals
+
+
+def _identity(row):
+    return {k: row[k] for k in IDENTITY if k in row}
+
+
+def _obstacles(packet, rows, meta, signals, checks):
+    """И по предпосылкам, ИЛИ по независимым свидетельствам одной предпосылки."""
+    task = packet["task"]
+    inherited = {}
+    environments = {}
+    evidence = defaultdict(list)
+    for obs in packet["evidence"]:
+        if not obs.get("withdrawal") and obs.get("applicability") != "invalidated":
+            evidence[obs["claim"]].append(obs)
+    for claim in packet["claims"]:
+        key = claim["id"]
+        row = rows[key]
+        groups = inherited[key] = {}
+        benches = environments[key] = set()
+        for parent in claim["requires"]:
+            benches.update(environments[parent])
+        supports = [obs for obs in evidence[key] if obs["stance"] == "supports"]
+        benches.update(obs.get("conditions") or obs.get("verification", {}).get("conditions")
+                       for obs in supports if not row["active"] or obs["id"] in row["active"])
+        if row["usable"]:
+            continue
+        for parent in claim["requires"]:
+            groups.update(inherited[parent])
+        conflict = claim["conflicts_with"] or len(supports) != len(evidence[key])
+        if conflict or claim["state"] == "contested":
+            groups[key, "conflict"] = []
+        if claim["withdrawal"]:
+            groups[key, "withdrawn"] = []
+            continue
+        if (not meta["conditions"] and (None in benches or len(benches) > 1)
+                or "incompatible_conditions_or_version" in row["reasons"]):
+            groups[key, "review_conditions"] = []
+        # Смена версии проекта сама по себе не доказывает актуальность результата
+        # даже при повторной сверке одного из источников.
+        for reason in row["reasons"]:
+            if reason.startswith("version_"):
+                groups[key, reason] = []
+        if not row["active"]:
+            options = groups[key, "support"] = []
+            for obs in supports:
+                prior = obs.get("verification", {})
+                source = obs["source"]
+                bench = obs.get("conditions") or prior.get("conditions")
+                target = meta["conditions"] or bench
+                signal = signals.get((source, target), {})
+                current = signal.get("observed") or (_identity(prior) if target == bench else {})
+                check = dict(operation="repeat_test" if claim.get("test") else "verify_source",
+                             source=source, previous=_identity(obs), artifact=current,
+                             project_version=meta["version"] or obs.get("project_version") or task.get("version"),
+                             scope=meta["scope"], conditions=target, observed_conditions=bench,
+                             parameters=_digest([claim.get("test"), claim.get("scope"), signal]))
+                if not bench or not check["previous"]:
+                    check["unbound"] = [task["id"], obs["id"]]
+                uid = _digest(check)
+                existing = checks.setdefault(uid, dict(id=uid, **check, cost=None, affected=[]))
+                if existing["id"] not in options:
+                    options.append(uid)
+        if not groups:
+            groups[key, "review_conditions"] = []
+    return inherited
+
+
+def recheck_plan(store, workspace, *, version=None, conditions=None, strict=None):
+    meta, packets, observed = snapshot(store, workspace, version, conditions, strict)
+    signals = {(s["source"], s["conditions"]): s for s in observed}
+    checks, unresolved = {}, []
+    for packet, rows in packets:
+        task = packet["task"]
+        if task.get("rule", {}).get("retired"):
+            continue
+        blockers = _obstacles(packet, rows, meta, signals, checks)
+        for key in task["conclusions"] or rows:
+            if not blockers[key] or (key, "withdrawn") in blockers[key]:
+                continue
+            ref = dict(task_id=task["id"], revision=task["revision"], claim=key)
+            if "rule" in task:
+                ref["rule"] = task["rule"]["key"]
+            groups = [dict(claim=k, reason=r, any_of=options)
+                      for (k, r), options in blockers[key].items()]
+            needed = sorted({uid for group in groups for uid in group["any_of"]})
+            if not needed:
+                unresolved.append(dict(**ref, remaining=groups))
+            for uid in needed:
+                clears = [g for g in groups if uid in g["any_of"]]
+                remains = [g for g in groups if uid not in g["any_of"]]
+                checks[uid]["affected"].append(dict(**ref, clears=clears, remaining=remains))
+    chosen = [check for check in checks.values() if check["affected"]]
+    for check in chosen:
+        check.update(affected_count=len(check["affected"]),
+                     last_count=sum(not r["remaining"] for r in check["affected"]))
+    chosen.sort(key=lambda c: (-c["last_count"], -c["affected_count"], c["id"]))
+    return dict(**meta, checks=chosen, unresolved=unresolved)

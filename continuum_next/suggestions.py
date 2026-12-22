@@ -325,6 +325,8 @@ def _candidate(row: dict, task: dict, ledger: Ledger, receipts: dict) -> dict | 
             identity["sha256"] = ledger.evidence[receipt]["sha256"]
         if _unusable(ledger, source, conditions, identity):
             return "stale_source"
+        if project and not task.get("version"):
+            identity["project_version"] = project
         draft = _check(row, ledger, project, source, conditions, receipt, identity)
         if isinstance(draft, dict):
             target = draft["claims"][0]
@@ -496,7 +498,8 @@ def suggest(store: Store, task_id: str, signals: list[dict] | bytes | None = Non
 def save_suggestions(store: Store, task_id: str, signals: list[dict] | bytes | None, workspace: str = "lab", *,
                      expected_revision: int, result: str, next_step: str, release: bool = True,
                      accept: str | None = None, auto_types: list[str] | None = None,
-                     groups: list[int] | None = None) -> dict:
+                     groups: list[int] | None = None, strict: bool = False,
+                     conditions: str | None = None, version: str | None = None) -> dict:
     """Пересчитать предложения и атомарно опубликовать выбранное. Без явного согласия только просмотр."""
     if auto_types is not None and (not isinstance(auto_types, list) or not auto_types
                                    or any(t not in AUTO_TYPES for t in auto_types)):
@@ -530,5 +533,8 @@ def save_suggestions(store: Store, task_id: str, signals: list[dict] | bytes | N
     if not entries:
         return {**preview, "published": [], "reason": "no_eligible_candidates"}
     task = store.checkpoint_task(task_id, next_step, result, workspace, expected_revision=expected_revision,
-                                 entries=entries, release=release)
+                                 entries=entries, release=release, strict=strict, conditions=conditions,
+                                 version=version, selected=list(dict.fromkeys(
+                                     e["claim"] for e in entries
+                                     if e["kind"] == "evidence" and e["stance"] == "supports")))
     return {**preview, "task": task, "recorded": True, "published": [e["id"] for e in entries]}

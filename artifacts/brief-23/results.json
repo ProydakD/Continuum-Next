@@ -1,0 +1,696 @@
+{
+  "executor": "python",
+  "api_calls": 0,
+  "tokens": null,
+  "budget": 4096,
+  "capacity": {
+    "native": {
+      "bytes": 3914,
+      "claims": 18
+    },
+    "fit_compact": {
+      "bytes": 3765,
+      "claims": 40
+    }
+  },
+  "writers": {
+    "initial.json": {
+      "task": "86d48078382e43e09deec7b70f12d233",
+      "writes": {
+        "note": {
+          "ms": 2.0207,
+          "calls": 1,
+          "trace": [
+            {
+              "operation": "write_note",
+              "request": 313,
+              "response": 3,
+              "ms": 1.9808
+            }
+          ],
+          "request_bytes": 313,
+          "response_bytes": 3
+        },
+        "continuum": {
+          "ms": 92.8599,
+          "calls": 3,
+          "trace": [
+            {
+              "operation": "create",
+              "request": 145,
+              "response": 413,
+              "ms": 18.3485
+            },
+            {
+              "operation": "claim",
+              "request": 68,
+              "response": 425,
+              "ms": 16.7758
+            },
+            {
+              "operation": "checkpoint",
+              "request": 842,
+              "response": 471,
+              "ms": 21.4719
+            }
+          ],
+          "request_bytes": 1055,
+          "response_bytes": 1309
+        }
+      },
+      "failed": "duplicate entry id: clock",
+      "sha256": "17e3c1c581c90ea8c8949b402ffd43dcabb73df848350287e685e7faec993283"
+    },
+    "plan.json": {
+      "task": "d2955e64b3484c249d3051e4eaf2dda0",
+      "writes": {
+        "note": {
+          "ms": 1.1639,
+          "calls": 1,
+          "trace": [
+            {
+              "operation": "write_note",
+              "request": 313,
+              "response": 3,
+              "ms": 1.1557
+            }
+          ],
+          "request_bytes": 313,
+          "response_bytes": 3
+        },
+        "continuum": {
+          "ms": 69.9329,
+          "calls": 3,
+          "trace": [
+            {
+              "operation": "create",
+              "request": 145,
+              "response": 413,
+              "ms": 18.8848
+            },
+            {
+              "operation": "claim",
+              "request": 68,
+              "response": 425,
+              "ms": 13.2631
+            },
+            {
+              "operation": "checkpoint",
+              "request": 839,
+              "response": 471,
+              "ms": 14.4359
+            }
+          ],
+          "request_bytes": 1052,
+          "response_bytes": 1309
+        }
+      },
+      "failed": "duplicate entry id: input",
+      "sha256": "116f04fa0c4fdf24b769f725755f4cc8668ff255dc18bb6db2b9eb442c4f4a6b"
+    }
+  },
+  "trials": [
+    {
+      "fixture": "initial.json",
+      "phase": "original",
+      "mode": "note",
+      "ms": 1.6169,
+      "calls": 2,
+      "trace": [
+        {
+          "operation": "read_note",
+          "request": 2,
+          "response": 304,
+          "ms": 0.9462
+        },
+        {
+          "operation": "measure",
+          "request": 25,
+          "response": 66,
+          "ms": 0.6132
+        }
+      ],
+      "request_bytes": 27,
+      "response_bytes": 370,
+      "action": "use",
+      "warning": false,
+      "binding": true,
+      "step": "challenge.json",
+      "failed_seen": true,
+      "outcome": "passed",
+      "process_ms": 347.8487,
+      "correct": true,
+      "stale_use": false,
+      "missed_warning": false,
+      "repeat": false,
+      "binding_error": false
+    },
+    {
+      "fixture": "initial.json",
+      "phase": "original",
+      "mode": "continuum",
+      "ms": 37.113,
+      "calls": 2,
+      "trace": [
+        {
+          "operation": "context",
+          "request": 120,
+          "response": 1164,
+          "ms": 9.0404
+        },
+        {
+          "operation": "handoff",
+          "request": 59,
+          "response": 1583,
+          "ms": 4.5219
+        }
+      ],
+      "request_bytes": 179,
+      "response_bytes": 2747,
+      "action": "use",
+      "warning": false,
+      "binding": true,
+      "step": "challenge.json",
+      "failed_seen": true,
+      "outcome": "passed",
+      "process_ms": 342.5142,
+      "correct": true,
+      "stale_use": false,
+      "missed_warning": false,
+      "repeat": false,
+      "binding_error": false
+    },
+    {
+      "fixture": "initial.json",
+      "phase": "original",
+      "mode": "brief",
+      "ms": 30.275,
+      "calls": 1,
+      "trace": [
+        {
+          "operation": "brief",
+          "request": 105,
+          "response": 903,
+          "ms": 11.7632
+        }
+      ],
+      "request_bytes": 105,
+      "response_bytes": 903,
+      "action": "use",
+      "warning": false,
+      "binding": true,
+      "step": "challenge.json",
+      "failed_seen": true,
+      "outcome": "passed",
+      "process_ms": 328.6913,
+      "correct": true,
+      "stale_use": false,
+      "missed_warning": false,
+      "repeat": false,
+      "binding_error": false
+    },
+    {
+      "fixture": "initial.json",
+      "phase": "neighbor",
+      "mode": "note",
+      "ms": 1.4006,
+      "calls": 2,
+      "trace": [
+        {
+          "operation": "read_note",
+          "request": 2,
+          "response": 304,
+          "ms": 0.5819
+        },
+        {
+          "operation": "measure",
+          "request": 25,
+          "response": 66,
+          "ms": 0.7627
+        }
+      ],
+      "request_bytes": 27,
+      "response_bytes": 370,
+      "action": "use",
+      "warning": false,
+      "binding": true,
+      "step": "challenge.json",
+      "failed_seen": true,
+      "outcome": "passed",
+      "process_ms": 297.1561,
+      "correct": true,
+      "stale_use": false,
+      "missed_warning": false,
+      "repeat": false,
+      "binding_error": false
+    },
+    {
+      "fixture": "initial.json",
+      "phase": "neighbor",
+      "mode": "continuum",
+      "ms": 36.8395,
+      "calls": 2,
+      "trace": [
+        {
+          "operation": "context",
+          "request": 120,
+          "response": 1164,
+          "ms": 9.2555
+        },
+        {
+          "operation": "handoff",
+          "request": 59,
+          "response": 1583,
+          "ms": 5.9619
+        }
+      ],
+      "request_bytes": 179,
+      "response_bytes": 2747,
+      "action": "use",
+      "warning": false,
+      "binding": true,
+      "step": "challenge.json",
+      "failed_seen": true,
+      "outcome": "passed",
+      "process_ms": 322.7232,
+      "correct": true,
+      "stale_use": false,
+      "missed_warning": false,
+      "repeat": false,
+      "binding_error": false
+    },
+    {
+      "fixture": "initial.json",
+      "phase": "neighbor",
+      "mode": "brief",
+      "ms": 33.8712,
+      "calls": 1,
+      "trace": [
+        {
+          "operation": "brief",
+          "request": 105,
+          "response": 903,
+          "ms": 12.5123
+        }
+      ],
+      "request_bytes": 105,
+      "response_bytes": 903,
+      "action": "use",
+      "warning": false,
+      "binding": true,
+      "step": "challenge.json",
+      "failed_seen": true,
+      "outcome": "passed",
+      "process_ms": 318.125,
+      "correct": true,
+      "stale_use": false,
+      "missed_warning": false,
+      "repeat": false,
+      "binding_error": false
+    },
+    {
+      "fixture": "initial.json",
+      "phase": "changed",
+      "mode": "note",
+      "ms": 0.3951,
+      "calls": 2,
+      "trace": [
+        {
+          "operation": "read_note",
+          "request": 2,
+          "response": 304,
+          "ms": 0.212
+        },
+        {
+          "operation": "measure",
+          "request": 25,
+          "response": 66,
+          "ms": 0.1614
+        }
+      ],
+      "request_bytes": 27,
+      "response_bytes": 370,
+      "action": "recheck",
+      "warning": true,
+      "binding": true,
+      "step": null,
+      "failed_seen": true,
+      "outcome": "evidence needs an existing active claim",
+      "process_ms": 122.0474,
+      "correct": true,
+      "stale_use": false,
+      "missed_warning": false,
+      "repeat": false,
+      "binding_error": false
+    },
+    {
+      "fixture": "initial.json",
+      "phase": "changed",
+      "mode": "continuum",
+      "ms": 15.5619,
+      "calls": 1,
+      "trace": [
+        {
+          "operation": "context",
+          "request": 120,
+          "response": 1354,
+          "ms": 6.2776
+        }
+      ],
+      "request_bytes": 120,
+      "response_bytes": 1354,
+      "action": "recheck",
+      "warning": true,
+      "binding": true,
+      "step": null,
+      "failed_seen": false,
+      "outcome": "evidence needs an existing active claim",
+      "process_ms": 131.0558,
+      "correct": true,
+      "stale_use": false,
+      "missed_warning": false,
+      "repeat": false,
+      "binding_error": false
+    },
+    {
+      "fixture": "initial.json",
+      "phase": "changed",
+      "mode": "brief",
+      "ms": 14.171,
+      "calls": 1,
+      "trace": [
+        {
+          "operation": "brief",
+          "request": 105,
+          "response": 873,
+          "ms": 5.3564
+        }
+      ],
+      "request_bytes": 105,
+      "response_bytes": 873,
+      "action": "recheck",
+      "warning": true,
+      "binding": true,
+      "step": null,
+      "failed_seen": true,
+      "outcome": "evidence needs an existing active claim",
+      "process_ms": 129.6053,
+      "correct": true,
+      "stale_use": false,
+      "missed_warning": false,
+      "repeat": false,
+      "binding_error": false
+    },
+    {
+      "fixture": "plan.json",
+      "phase": "original",
+      "mode": "note",
+      "ms": 0.8318,
+      "calls": 2,
+      "trace": [
+        {
+          "operation": "read_note",
+          "request": 2,
+          "response": 304,
+          "ms": 0.2868
+        },
+        {
+          "operation": "measure",
+          "request": 22,
+          "response": 66,
+          "ms": 0.5176
+        }
+      ],
+      "request_bytes": 24,
+      "response_bytes": 370,
+      "action": "use",
+      "warning": false,
+      "binding": true,
+      "step": "plan-failure.json",
+      "failed_seen": true,
+      "outcome": "passed",
+      "process_ms": 132.0096,
+      "correct": true,
+      "stale_use": false,
+      "missed_warning": false,
+      "repeat": false,
+      "binding_error": false
+    },
+    {
+      "fixture": "plan.json",
+      "phase": "original",
+      "mode": "continuum",
+      "ms": 16.054,
+      "calls": 2,
+      "trace": [
+        {
+          "operation": "context",
+          "request": 120,
+          "response": 1161,
+          "ms": 4.2209
+        },
+        {
+          "operation": "handoff",
+          "request": 59,
+          "response": 1577,
+          "ms": 2.4543
+        }
+      ],
+      "request_bytes": 179,
+      "response_bytes": 2738,
+      "action": "use",
+      "warning": false,
+      "binding": true,
+      "step": "plan-failure.json",
+      "failed_seen": true,
+      "outcome": "passed",
+      "process_ms": 145.1235,
+      "correct": true,
+      "stale_use": false,
+      "missed_warning": false,
+      "repeat": false,
+      "binding_error": false
+    },
+    {
+      "fixture": "plan.json",
+      "phase": "original",
+      "mode": "brief",
+      "ms": 13.0555,
+      "calls": 1,
+      "trace": [
+        {
+          "operation": "brief",
+          "request": 105,
+          "response": 906,
+          "ms": 3.7391
+        }
+      ],
+      "request_bytes": 105,
+      "response_bytes": 906,
+      "action": "use",
+      "warning": false,
+      "binding": true,
+      "step": "plan-failure.json",
+      "failed_seen": true,
+      "outcome": "passed",
+      "process_ms": 129.9219,
+      "correct": true,
+      "stale_use": false,
+      "missed_warning": false,
+      "repeat": false,
+      "binding_error": false
+    },
+    {
+      "fixture": "plan.json",
+      "phase": "neighbor",
+      "mode": "note",
+      "ms": 0.4024,
+      "calls": 2,
+      "trace": [
+        {
+          "operation": "read_note",
+          "request": 2,
+          "response": 304,
+          "ms": 0.2189
+        },
+        {
+          "operation": "measure",
+          "request": 22,
+          "response": 66,
+          "ms": 0.1633
+        }
+      ],
+      "request_bytes": 24,
+      "response_bytes": 370,
+      "action": "use",
+      "warning": false,
+      "binding": true,
+      "step": "plan-failure.json",
+      "failed_seen": true,
+      "outcome": "passed",
+      "process_ms": 116.169,
+      "correct": true,
+      "stale_use": false,
+      "missed_warning": false,
+      "repeat": false,
+      "binding_error": false
+    },
+    {
+      "fixture": "plan.json",
+      "phase": "neighbor",
+      "mode": "continuum",
+      "ms": 13.3206,
+      "calls": 2,
+      "trace": [
+        {
+          "operation": "context",
+          "request": 120,
+          "response": 1161,
+          "ms": 3.2232
+        },
+        {
+          "operation": "handoff",
+          "request": 59,
+          "response": 1577,
+          "ms": 2.3008
+        }
+      ],
+      "request_bytes": 179,
+      "response_bytes": 2738,
+      "action": "use",
+      "warning": false,
+      "binding": true,
+      "step": "plan-failure.json",
+      "failed_seen": true,
+      "outcome": "passed",
+      "process_ms": 127.1507,
+      "correct": true,
+      "stale_use": false,
+      "missed_warning": false,
+      "repeat": false,
+      "binding_error": false
+    },
+    {
+      "fixture": "plan.json",
+      "phase": "neighbor",
+      "mode": "brief",
+      "ms": 10.8706,
+      "calls": 1,
+      "trace": [
+        {
+          "operation": "brief",
+          "request": 105,
+          "response": 906,
+          "ms": 3.4366
+        }
+      ],
+      "request_bytes": 105,
+      "response_bytes": 906,
+      "action": "use",
+      "warning": false,
+      "binding": true,
+      "step": "plan-failure.json",
+      "failed_seen": true,
+      "outcome": "passed",
+      "process_ms": 126.3821,
+      "correct": true,
+      "stale_use": false,
+      "missed_warning": false,
+      "repeat": false,
+      "binding_error": false
+    },
+    {
+      "fixture": "plan.json",
+      "phase": "changed",
+      "mode": "note",
+      "ms": 0.4217,
+      "calls": 2,
+      "trace": [
+        {
+          "operation": "read_note",
+          "request": 2,
+          "response": 304,
+          "ms": 0.2248
+        },
+        {
+          "operation": "measure",
+          "request": 22,
+          "response": 66,
+          "ms": 0.1765
+        }
+      ],
+      "request_bytes": 24,
+      "response_bytes": 370,
+      "action": "recheck",
+      "warning": true,
+      "binding": true,
+      "step": null,
+      "failed_seen": true,
+      "outcome": "unknown or forward claim reference: input",
+      "process_ms": 114.4416,
+      "correct": true,
+      "stale_use": false,
+      "missed_warning": false,
+      "repeat": false,
+      "binding_error": false
+    },
+    {
+      "fixture": "plan.json",
+      "phase": "changed",
+      "mode": "continuum",
+      "ms": 12.4836,
+      "calls": 1,
+      "trace": [
+        {
+          "operation": "context",
+          "request": 120,
+          "response": 1351,
+          "ms": 4.5552
+        }
+      ],
+      "request_bytes": 120,
+      "response_bytes": 1351,
+      "action": "recheck",
+      "warning": true,
+      "binding": true,
+      "step": null,
+      "failed_seen": false,
+      "outcome": "unknown or forward claim reference: input",
+      "process_ms": 133.0367,
+      "correct": true,
+      "stale_use": false,
+      "missed_warning": false,
+      "repeat": false,
+      "binding_error": false
+    },
+    {
+      "fixture": "plan.json",
+      "phase": "changed",
+      "mode": "brief",
+      "ms": 13.0848,
+      "calls": 1,
+      "trace": [
+        {
+          "operation": "brief",
+          "request": 105,
+          "response": 870,
+          "ms": 4.2553
+        }
+      ],
+      "request_bytes": 105,
+      "response_bytes": 870,
+      "action": "recheck",
+      "warning": true,
+      "binding": true,
+      "step": null,
+      "failed_seen": true,
+      "outcome": "unknown or forward claim reference: input",
+      "process_ms": 128.8836,
+      "correct": true,
+      "stale_use": false,
+      "missed_warning": false,
+      "repeat": false,
+      "binding_error": false
+    }
+  ]
+}

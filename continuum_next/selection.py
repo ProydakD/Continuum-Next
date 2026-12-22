@@ -1,13 +1,14 @@
 """Узкий срез по запросу, а не второй источник истины."""
 from collections import defaultdict
 
+from .applicability import evaluate, flag
 from .freshness import UNUSABLE
 from .ledger import references
 
 
 def _observation(entry: dict, *, with_stance: bool) -> dict:
     fields = ("id", "source", "text", "sha256", "version", "conditions", "applicability", "verification",
-              "watch_issue")
+              "watch_issue", "project_version", "measured")
     if with_stance:
         fields += ("stance",)
     if "applicability" in entry:
@@ -15,15 +16,23 @@ def _observation(entry: dict, *, with_stance: bool) -> dict:
     return {k: entry[k] for k in fields if k in entry}
 
 
-def select_claims(packet: dict, ids: list[str]) -> dict:
+def select_claims(packet: dict, ids: list[str], *, strict: bool = False,
+                  conditions: str | None = None, version: str | None = None) -> dict:
     """Явно показываем отклонённые варианты. Из их чисел нельзя молча делать расчёт."""
     claims = {r["id"]: r for r in packet["claims"]}
     if not references(ids, claims):
         raise ValueError("specify at least one claim")
+    signals = [{"source": e["source"], "conditions": e.get("conditions") or e["verification"]["conditions"],
+                "observed": e["measured"], "state": "measured"} for e in packet["evidence"] if "measured" in e]
+    decisions = evaluate(packet, strict=flag(strict) or packet.get("strict", False), legacy_selection=True,
+                         conditions=conditions, version=version if version is not None else packet["task"].get("version"),
+                         signals=signals)
     evidence, inactive = defaultdict(list), defaultdict(list)
     for row in packet["evidence"]:
         if row["withdrawal"] is None:
-            table = inactive if row.get("applicability") in UNUSABLE or row.get("watch_issue") else evidence
+            decision = decisions[row["claim"]]
+            rejected = decision["usable"] and row["stance"] == "supports" and row["id"] not in decision["active"]
+            table = inactive if rejected or row.get("applicability") in UNUSABLE or row.get("watch_issue") else evidence
             table[row["claim"]].append(row)
 
     included, excluded = [], []
@@ -33,7 +42,7 @@ def select_claims(packet: dict, ids: list[str]) -> dict:
         item = {f: claim[f] for f in fields if claim.get(f)}
         if inactive[key]:
             item["inapplicable"] = [_observation(entry, with_stance=True) for entry in inactive[key]]
-        if claim["state"] == "supported" and not claim.get("watch_blocked"):
+        if decisions[key]["usable"]:
             item["evidence"] = [_observation(entry, with_stance=False) for entry in evidence[key]]
             included.append(item)
         else:
@@ -47,6 +56,9 @@ def select_claims(packet: dict, ids: list[str]) -> dict:
             reason = claims[path[-1]]
             item["example_path"] = path
             item["reason"] = "watch_unconfirmed" if reason.get("watch_blocked") else reason["state"]
+            if claim["state"] == "supported":
+                item["example_path"] = decisions[key]["example_path"]
+                item["reason"] = decisions[key]["reasons"][0]
             if reason["conflicts_with"]:
                 item["conflicts_with"] = reason["conflicts_with"]
             if reason["withdrawal"]:

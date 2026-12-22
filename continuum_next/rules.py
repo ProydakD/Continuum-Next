@@ -33,15 +33,25 @@ def definition(key: str, text: str, *, kind: str, scope: str, reason: str, sourc
 
 def attach_origin(rule: dict, origin: dict, evidence_id: str) -> dict:
     obs = next((o for o in origin["evidence"] if o["id"] == identifier(evidence_id)), None)
-    if (not obs or obs["withdrawal"] or obs.get("watch_issue") or obs["stance"] != "supports"
+    if (not obs or obs.get("binding_conflict") or obs["withdrawal"] or obs.get("watch_issue")
+            or obs["stance"] != "supports"
             or obs.get("applicability") in UNUSABLE
             or any(obs.get(k) != rule.get(k) for k in ("source", "conditions", *IDENTITY))
             or not any(c["id"] == obs["claim"] and c["state"] == "supported" for c in origin["claims"])):
         raise ValueError("origin requires an applicable supporting observation with the same identity and conditions")
     task = origin["task"]
+    claims = {c["id"]: c for c in origin["claims"]}
+    measured = obs.get("project_version", task.get("version"))
+    if claims[obs["claim"]].get("complete_basis", task.get("complete_basis")):
+        rule["complete_basis"] = True
+    if not rule.get("complete_basis") and rule.get("project_version") and not measured:
+        raise ValueError("origin has no project version")
+    if measured and not rule.get("complete_basis"):
+        if rule.get("project_version", measured) != measured:
+            raise ValueError("rule and origin have different project versions")
+        rule["project_version"] = measured
     rule["origin"] = {"task_id": task["id"], "revision": task["revision"], "head": task["head"],
                       "claim": obs["claim"], "evidence": evidence_id}
-    claims = {c["id"]: c for c in origin["claims"]}
     parents = claims[obs["claim"]]["requires"]
     if not parents:
         return {}
@@ -62,16 +72,21 @@ def attach_origin(rule: dict, origin: dict, evidence_id: str) -> dict:
         references[key] = name
         entries.append({"kind": "claim", "id": key, "text": claim["text"],
                         "requires": [ids[k] for k in claim["requires"]],
+                        **({"complete_basis": True} if claim.get("complete_basis", task.get("complete_basis")) else {}),
                         **{k: claim[k] for k in ("scope", "test") if k in claim}})
         supports = [e for e in origin["evidence"] if e["claim"] == name and not e["withdrawal"]
                     and e["stance"] == "supports" and e.get("applicability") not in UNUSABLE and not e.get("watch_issue")
-                    and any(k in e for k in IDENTITY)]
+                    and not e.get("binding_conflict") and any(k in e for k in IDENTITY)]
         if not supports:
             raise ValueError("rule prerequisites need a source version or sha256")
         for i, support in enumerate(supports, 1):
             obs_id = f"{key}.{i}"
             references[obs_id] = support["id"]
+            project_version = support.get("project_version", task.get("version"))
+            if not project_version and rule.get("project_version") and not rule.get("complete_basis"):
+                raise ValueError("origin prerequisite has no project version")
             entries.append({"kind": "evidence", "id": obs_id, "claim": key, "stance": "supports",
+                            **({"project_version": project_version} if project_version else {}),
                             **{k: support[k] for k in ("text", "source", "conditions", *IDENTITY) if k in support}})
     rule["origin"]["basis"] = references
     return {"basis": entries, "requires": [ids[k] for k in parents]}
@@ -108,16 +123,24 @@ def apply(task: dict, ledger: Ledger, event: dict) -> None:
                 title=f"{rule['key']} · {rule['scope']}"[:250], objective=rule["text"], result=rule["reason"],
                 status="done", next_step="", lease_owner=None, lease_until=None, conclusions=["rule"],
                 rule={**rule, "retired": False})
+    for src, dst in (("project_version", "version"), ("complete_basis", "complete_basis")):
+        if src in rule:
+            task[dst] = rule[src]
+        else:
+            task.pop(dst, None)
     if "origin" in rule:
         task["related"] = [rule["origin"]["task_id"]]
     else:
         task.pop("related", None)
 
 
-def describe(packet: dict) -> dict:
+def describe(packet: dict, decision: dict | None = None) -> dict:
     task = packet["task"]
     claim = next(c for c in packet["claims"] if c["id"] == "rule")
     current = not task["rule"]["retired"] and claim["state"] == "supported" and not claim.get("watch_blocked")
     return {**task["rule"], "id": task["id"], "revision": task["revision"], "head": task["head"],
             "seq": task["updated_seq"], "state": claim["state"], "current": current,
+            **({"usable": decision["usable"], "reasons": decision["reasons"],
+                **({"example_path": decision["example_path"]} if not decision["usable"] else {})}
+               if decision else {}),
             **({"watch_blocked": True} if claim.get("watch_blocked") else {})}

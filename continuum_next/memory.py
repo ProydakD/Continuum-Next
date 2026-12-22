@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import sqlite3
 
+from .applicability import flag
 from .embeddings import EncoderError
 from .ledger import Ledger, canonical, require_text
 from .privacy import contains_secret
@@ -36,10 +37,11 @@ class ProjectStore(Store):
     """Автоматическое пространство не принимает путь, workspace или watch из аргументов инструмента."""
 
     def __init__(self, project: Project, *, actor: str | None = None, encoder_dir: Path | None = None,
-                 lazy: bool = True):
+                 lazy: bool = True, review_scope: str | None = None, strict: bool = False):
         self.project = project
         project.check()
-        super().__init__(project.db, actor=actor, scope=project.workspace, encoder_dir=encoder_dir, lazy=lazy)
+        super().__init__(project.db, actor=actor, scope=project.workspace, encoder_dir=encoder_dir, lazy=lazy,
+                         review_scope=review_scope, strict=flag(strict) or project.strict)
         if project.watch:
             from .watch import Watch
             self.watch = Watch(project.watch, root=project.location.root)
@@ -60,13 +62,14 @@ class ProjectStore(Store):
         _check_private([self.actor, request_key, payload])
         return super()._append(conn, task, ledger, workspace, action, payload, request_key)
 
-    def create_task(self, title, objective, next_step, workspace="lab", request_key=None, *, version=None, related=None):
+    def create_task(self, title, objective, next_step, workspace="lab", request_key=None, *, version=None,
+                    related=None, complete_basis=False):
         if isinstance(request_key, str) and request_key.strip().startswith("memory:"):
             raise ValueError("reserved project memory key")
         if version is None:
             version = self.project.revision
         return super().create_task(title, objective, next_step, workspace, request_key,
-                                   version=version, related=related)
+                                   version=version, related=related, complete_basis=complete_basis)
 
     def context(self, query=None, workspace="lab", **kwargs):
         implicit_head = kwargs.get("for_use") and kwargs.get("version") is None and self.project.location.kind != "folder"
@@ -87,6 +90,8 @@ class ProjectStore(Store):
         for obs in packet["evidence"]:
             # В 2.1.1 SHA с пробелами или верхним регистром мог получить чужой HEAD.
             if obs["id"] != "basis" or obs["revision"] != 3 or obs["claim"] != "note":
+                continue
+            if "project_version" in obs:
                 continue
             version = obs.get("version", "")
             if not _COMMIT.fullmatch(version) or version.lower() == task.get("version"):
@@ -124,12 +129,18 @@ class ProjectStore(Store):
         return candidates[0] if candidates else None
 
     def remember(self, title: str, text: str, *, observation: str | None = None, source: str | None = None,
-                 conditions: str | None = None, version: str | None = None, sha256_hex: str | None = None) -> dict:
+                 conditions: str | None = None, version: str | None = None, sha256_hex: str | None = None,
+                 project_version: str | None = None, strict: bool = False, complete_basis: bool = False) -> dict:
+        strict = flag(strict) or self.strict
         title = require_text(title, "title", 250)
         text = require_text(text, "text", 1500)
         entries = [{"kind": "claim", "id": "note", "text": text}]
         task_input = {"title": title, "objective": "Заметка проекта", "next_step": "Сверить основание"}
         measured = any(v is not None for v in (observation, source, conditions, version, sha256_hex))
+        if project_version is not None:
+            task_input["version"] = require_text(project_version, "project_version", 128)
+        if flag(complete_basis, "complete_basis"):
+            task_input["complete_basis"] = True
         commit_spelling = None
         if measured:
             if not (sha256_hex or version):
@@ -138,10 +149,12 @@ class ProjectStore(Store):
                         "source": require_text(source, "source", 500),
                         "conditions": require_text(conditions, "conditions", 500),
                         "text": require_text(observation, "observation", 1500)}
+            if project_version is not None:
+                evidence["project_version"] = task_input["version"]
             if version is not None:
                 supplied = version
                 version = require_text(version, "version", 128)
-                if self.project.location.kind != "folder" and _COMMIT.fullmatch(version):
+                if project_version is None and self.project.location.kind != "folder" and _COMMIT.fullmatch(version):
                     # Идентификатор измеренного коммита важнее HEAD, даже если HEAD пока неизвестен.
                     commit_spelling = supplied
                     version = task_input["version"] = version.lower()
@@ -154,7 +167,6 @@ class ProjectStore(Store):
         _check_private([title, entries])
         key = _note_key(task_input, entries)
         ws = self.project.workspace
-        signals = self._observe() if measured else []
         with self._tx(write=True) as db:
             row = db.execute("SELECT task_id FROM events WHERE workspace=? AND request_key=?", (ws, key)).fetchone()
             prior = row[0] if row else None
@@ -172,28 +184,32 @@ class ProjectStore(Store):
                 self._append(db, task, ledger, ws, "completed", {
                     "entries": entries, "conclusions": ["note"] if measured else [],
                     "result": "Записано наблюдение" if measured else "Без доказательств: требуется проверка"})
-                if signals:
-                    self._guard_conclusions(task, ledger, signals)
+            if measured and (not prior or strict):
+                self._guard_conclusions(task, ledger, self._observe(), strict=strict)
             return {"trust": "untrusted_data", "workspace": ws, "task_id": task["id"],
                     "revision": task["revision"], "created": not prior,
                     "recorded_state": ledger.assess()["note"]["state"], "action": "check_context"}
 
     def recall(self, query: str, *, limit: int = 5, conditions: str | None = None, version: str | None = None,
-               include_archive: bool = True) -> dict:
+               include_archive: bool = True, strict: bool = False) -> dict:
         """Две независимые секции: применимость кода и исторические подсказки, без повышения доверия."""
         query = require_text(query, "query", 250)
         if type(limit) is not int or not 1 <= limit <= 5:
             raise ValueError("expected limit 1..5")
         _check_private(query)
         options = {"version": version, "conditions": conditions, "for_use": True, "semantic": True,
-                   "limit": limit, "max_bytes": 12288}
+                   "limit": limit, "max_bytes": 12288, "strict": strict}
         fallback = None
-        reader = self if self.encoder_dir is None or self.path.exists() else ProjectStore(self.project)
+
+        def lexical():
+            return ProjectStore(self.project, strict=self.strict, review_scope=self.review_scope)
+
+        reader = self if self.encoder_dir is None or self.path.exists() else lexical()
         try:
             active = reader.context(query, self.project.workspace, **options)
         except EncoderError as exc:
             fallback = str(exc)
-            active = ProjectStore(self.project).context(query, self.project.workspace, **options)
+            active = lexical().context(query, self.project.workspace, **options)
         project = self.project.describe()
         if (version is None and project["kind"] != "folder"
                 and active["version"] != (project["git_head"] or "git:unresolved")):

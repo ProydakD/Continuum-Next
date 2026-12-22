@@ -274,7 +274,7 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
             semantic: bool | list[list[str]] = False, full_scan: bool = False, refresh: set[str] | None = None,
             notices: dict | None = None, encoder_dir: str | Path | None = None,
             guard: Callable[[dict], None] | None = None, for_use: bool = False, fit_compact: bool = False,
-            page: str | None = None) -> dict:
+            page: str | None = None, snapshot_key: str | None = None) -> dict:
     if type(full_scan) is not bool:
         raise ValueError("full_scan must be boolean")
     if type(for_use) is not bool:
@@ -319,7 +319,7 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
                         cursor=cursor, query=query, focus=focus, version=version, conditions=conditions,
                         limit=limit, max_bytes=max_bytes, since=since, semantic=semantic, notices=notices,
                         encoder_dir=encoder_dir, full_scan=full_scan, for_use=for_use,
-                        shortlist=shortlist, fit_compact=fit_compact, page=page)
+                        shortlist=shortlist, fit_compact=fit_compact, page=page, snapshot_key=snapshot_key)
 
     if not full_scan and _ready(conn, workspace):
         try:

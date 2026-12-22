@@ -164,7 +164,7 @@ class ProjectSearch(unittest.TestCase):
             name, source = f"n{i}" + "x" * 60, f"s{i}" + "y" * 60
             records.extend([
                 dict(kind="claim", id=name, text="x", requires=parent),
-                dict(kind="evidence", id=source, source=f"s{i}", version="a", claim=name,
+                dict(kind="evidence", id=source, source=f"s{i}", version="a", claim=name, conditions="dev",
                      text="y", stance="supports"),
             ])
             parent = [name]

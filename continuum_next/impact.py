@@ -5,6 +5,7 @@ import sqlite3
 from collections import defaultdict, deque
 from hashlib import sha256
 
+from . import review_scope
 from .freshness import IDENTITY, UNUSABLE
 from .ledger import DIGEST, Ledger, canonical, require_text
 
@@ -134,11 +135,24 @@ def preview_task(task: dict, ledger: Ledger, checks: dict[str, dict]) -> dict:
             "revision": task["revision"], "head": task["head"], "observations": observations, "claims": claims}
 
 
-def _reviews(store, conn: sqlite3.Connection, workspace: str):
+SCOPED = """instr(payload, '"review_scope":')>0 OR instr(payload, '"scoped_prior":')>0"""
+
+
+def scoped_tasks(conn, workspace):
+    # Общий индекс хранит термы, но статус снимка мог быть рассчитан в другой копии.
+    return {r[0] for r in conn.execute(
+        f"SELECT DISTINCT task_id FROM events WHERE workspace=? AND ({SCOPED})", (workspace,))}
+
+
+def _reviews(store, conn: sqlite3.Connection, workspace: str, *, all_scopes: bool = False):
     rows = conn.execute("SELECT * FROM events WHERE workspace=? AND action='source_reviewed' "
                         "AND request_key IS NOT NULL ORDER BY seq DESC", (workspace,))
     for row in rows:
-        yield store._decode(row)["payload"]
+        body = store._decode(row)["payload"]
+        scope = body.get("review_scope", {"kind": "project"})
+        if all_scopes or (scope == (conn.binding or {}).get("target", {"kind": "project"})
+                          if conn.planning else review_scope.applies(conn, scope)):
+            yield body
 
 
 def _replacements(store, conn: sqlite3.Connection, workspace: str, changes: list[dict], returns: dict) -> dict:
@@ -171,10 +185,18 @@ def _replacements(store, conn: sqlite3.Connection, workspace: str, changes: list
     return result
 
 
-def plan(store, conn: sqlite3.Connection, workspace: str, changes: list[dict], *, full_scan: bool = False) -> dict:
+def measurements(store, signals) -> str:
+    return sha256(canonical([store.watch.sources, signals]).encode()).hexdigest()
+
+
+def plan(store, conn: sqlite3.Connection, workspace: str, changes: list[dict], *, full_scan: bool = False,
+         observed: str | None = None) -> dict:
     from .search_index import review_candidates, source_candidates
 
+    conn.planning = True
     ids = review_candidates(conn, workspace, changes, full_scan=full_scan)
+    if changes:
+        ids.update(scoped_tasks(conn, workspace))
     rows = []
     for key in sorted(ids):
         task, ledger = store._read(conn, key, workspace)
@@ -223,6 +245,11 @@ def plan(store, conn: sqlite3.Connection, workspace: str, changes: list[dict], *
             receipts.append({"task_id": key, "revision": task["revision"], "head": task["head"]})
         if receipts:
             body["receipt_tasks"] = receipts
+    conn.planning = False
+    if observed:
+        body["measurements"] = observed
+    if conn.binding:
+        body["binding"] = conn.binding
     return {**body, "schema": "continuum.impact/1", "trust": "untrusted_data", "status": "preview",
             "affected_tasks": len(rows), "digest": sha256(canonical(body).encode()).hexdigest()}
 
@@ -240,7 +267,7 @@ def _retired(report: dict) -> list[dict]:
     return [{"index": i, "field": name, "values": sorted(values)} for (i, name), values in sorted(old.items())]
 
 
-def inherited(store, conn: sqlite3.Connection, workspace: str, entries: list) -> dict:
+def inherited(store, conn: sqlite3.Connection, workspace: str, entries: list, *, history=None) -> dict:
     """Новая копия известной старой версии не становится свежей от переноса в другую задачу."""
     observations = []
     for entry in entries:
@@ -253,12 +280,13 @@ def inherited(store, conn: sqlite3.Connection, workspace: str, entries: list) ->
         return {}
     result = {}
     restored = set()
-    for body in _reviews(store, conn, workspace):
+    for body in (_reviews(store, conn, workspace) if history is None else history):
+        scope_key = canonical(body.get("review_scope", {"kind": "project"}))
         for retired in body["retired"]:
             item = body["changes"][retired["index"]]
             for obs in observations:
                 field = retired["field"]
-                if (obs["id"], field) in restored or obs.get(field) not in retired["values"]:
+                if (scope_key, obs["id"], field) in restored or obs.get(field) not in retired["values"]:
                     continue
                 if field in differences(obs, item):
                     result.setdefault(obs["id"], {**item, "review_id": body["review_id"]})
@@ -267,15 +295,39 @@ def inherited(store, conn: sqlite3.Connection, workspace: str, entries: list) ->
             item = body["changes"][index]
             for obs in observations:
                 if obs["source"] == item["source"] and obs.get("conditions", item["conditions"]) == item["conditions"]:
-                    restored.update((obs["id"], k) for k in IDENTITY if k in item and obs.get(k) == item[k])
-        observations = [obs for obs in observations if obs["id"] not in result and any(
-            k in obs and (obs["id"], k) not in restored for k in IDENTITY)]
+                    restored.update((scope_key, obs["id"], k) for k in IDENTITY if k in item and obs.get(k) == item[k])
+        observations = [obs for obs in observations if obs["id"] not in result]
         if not observations:
             break
     return result
 
 
-def publication_checks(store, conn: sqlite3.Connection, workspace: str, ledger: Ledger, entries: list) -> dict:
+def publication_history(store, conn, workspace: str, ledger: Ledger, entries: list) -> dict:
+    """Снимок долгов в каждой области: поздняя публикация из чистой копии не обходит отзыв."""
+    if not any(isinstance(row, dict) and row.get("kind") == "evidence" for row in entries):
+        publication_checks(store, conn, workspace, ledger, entries)
+        return {}
+    histories = defaultdict(list)
+    for event in _reviews(store, conn, workspace, all_scopes=True):
+        target = event.get("review_scope", {"kind": "project"})
+        histories[canonical(target)].append(event)
+    result, scoped = {}, []
+    for history in histories.values():
+        scope = history[0].get("review_scope", {"kind": "project"})
+        prior = publication_checks(store, conn, workspace, ledger, entries, history=history,
+                                   validate=review_scope.applies(conn, scope))
+        if prior:
+            if scope["kind"] == "project":
+                result["prior"] = prior
+            else:
+                scoped.append({"scope": scope, "prior": prior})
+    if scoped:
+        result["scoped_prior"] = scoped
+    return result
+
+
+def publication_checks(store, conn: sqlite3.Connection, workspace: str, ledger: Ledger, entries: list,
+                       *, history=None, validate: bool = True) -> dict:
     """Сверка старой копии не отменяет подтверждённое изменение в пространстве."""
     from .store import ConflictError
 
@@ -290,12 +342,12 @@ def publication_checks(store, conn: sqlite3.Connection, workspace: str, ledger: 
               and isinstance(entry.get("target"), str)):
             checked.setdefault(entry["target"], []).append(entry)
     if not checked:
-        return inherited(store, conn, workspace, observations)
+        return inherited(store, conn, workspace, observations, history=history)
     observations.extend(ledger.evidence[key] for key in checked if key in ledger.evidence)
-    prior = inherited(store, conn, workspace, observations)
+    prior = inherited(store, conn, workspace, observations, history=history)
     for obs in observations:
         key = obs.get("id")
-        if not isinstance(key, str) or key not in prior:
+        if not validate or not isinstance(key, str) or key not in prior:
             continue
         for check in checked.get(key, []):
             if all(str(check.get(k, "")).strip() == str(obs.get(k, "")).strip() for k in IDENTITY):
@@ -303,24 +355,33 @@ def publication_checks(store, conn: sqlite3.Connection, workspace: str, ledger: 
     return {key: item for key, item in prior.items() if key not in ledger.evidence}
 
 
-def review(store, workspace: str, changes: list[dict], confirm: str | None) -> dict:
+def review(store, workspace: str, changes: list[dict], confirm: str | None, *, signals=None) -> dict:
     from .store import ConflictError
 
     if confirm is not None and (not isinstance(confirm, str) or not DIGEST.fullmatch(confirm)):
         raise ValueError("confirmation requires the preview digest")
     with store._tx(write=confirm is not None) as conn:
+        observed = measurements(store, signals) if signals is not None else None
+        if observed and confirm is not None and observed != measurements(store, store._observe()):
+            raise ConflictError("watch measurements changed; preview again")
+        if conn.binding and conn.binding["origin"].get("head", True) is None:
+            raise ValueError("unresolved Git HEAD; cannot bind a review")
         if confirm is not None:
+            if conn.binding and conn.execute("PRAGMA user_version").fetchone()[0] < 3:
+                raise ConflictError("scoped reviews require upgrade on a copy")
             request_key = "impact:" + confirm
             first = conn.execute("SELECT * FROM events WHERE workspace=? AND request_key=?",
                                  (workspace, request_key)).fetchone()
             if first:
                 event = store._decode(first)
-                if event["action"] != "source_reviewed" or event["payload"]["changes"] != changes:
+                if event["action"] != "source_reviewed" or event["payload"]["changes"] != changes or (
+                        event["payload"].get("binding") != conn.binding
+                        or event["payload"].get("measurements") != observed):
                     raise ConflictError("confirmation does not match the observed changes")
                 return {"schema": "continuum.impact/1", "workspace": workspace, "trust": "untrusted_data",
                         "status": "repeated", "digest": confirm, "affected_tasks": event["payload"]["count"],
                         "changes": changes, "tasks": []}
-        report = plan(store, conn, workspace, changes)
+        report = plan(store, conn, workspace, changes, observed=observed)
         if confirm is None:
             return report
         if report["digest"] != confirm:
@@ -336,9 +397,13 @@ def review(store, workspace: str, changes: list[dict], confirm: str | None) -> d
             offsets = {index: n for n, index in enumerate(selected)}
             body = {"checks": {key: offsets[j] for key, j in refs.items()}, "review_id": confirm,
                     "changes": [changes[j] for j in selected]}
+            if conn.binding:
+                body.update(review_scope=conn.binding["target"], binding=conn.binding)
             if returned:
                 body["returns"] = [changes[j] for j in returned]
             if not i:
+                if observed:
+                    body["measurements"] = observed
                 body.update(count=report["affected_tasks"], retired=_retired(report), restored=returned)
             saved = store._append(conn, task, ledger, workspace, "source_reviewed", body,
                                   None if i else request_key)

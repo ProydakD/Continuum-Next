@@ -133,6 +133,22 @@ class ReceiptTests(unittest.TestCase):
                                '<testcase name="parent"/></testsuite>', encoding="utf-8")
         self.invoke(*cmd, "--pytest-summary", "1 passed, 1 subtest passed", exit_code=2)
 
+    def test_explicit_stable_id_survives_rename_and_ambiguity_is_not_accepted(self):
+        def receipt(name, stable, *, ambiguous=False, exit_code=0):
+            case = f'<testcase name="{name}" {stable}/>'
+            self.report.write_text(f'<testsuite>{case * (2 if ambiguous else 1)}</testsuite>', encoding="utf-8")
+            return self.invoke(*self.args, "--junit", self.report, "--suite-digest", exit_code=exit_code)
+
+        explicit = 'continuum-id="checkout.qty"'
+        before = receipt("quantity", explicit)
+        after = receipt("cart_quantity", explicit)
+        self.assertEqual(before["suite_sha256"], after["suite_sha256"])
+        self.assertNotEqual(before["artifact_sha256"], after["artifact_sha256"])
+        self.assertNotEqual(before["suite_sha256"], receipt("quantity", "")["suite_sha256"])
+        self.assertNotEqual(receipt("old", "")["suite_sha256"], receipt("new", "")["suite_sha256"])
+        receipt("duplicate", explicit, ambiguous=True, exit_code=2)
+        receipt("blank", 'continuum-id=" "', exit_code=2)
+
     def test_suite_artifact_must_not_be_the_report_or_its_copy(self):
         body = b'<testsuite time="1"><testcase name="alpha"/></testsuite>'
         self.report.write_bytes(body)

@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import sqlite3
 
-from . import embeddings
+from . import embeddings, review_scope
 from .ledger import DIGEST, canonical, require_text, unique_fields
 from .mempalace_import import _key
 from .mempalace_snapshot import has_journal
@@ -25,7 +25,8 @@ _QUESTION = re.compile(
 
 class _Snapshot(Store):
     def _connect(self):
-        conn = sqlite3.connect(self.path.as_uri() + "?mode=ro&immutable=1", uri=True, isolation_level=None)
+        conn = sqlite3.connect(self.path.as_uri() + "?mode=ro&immutable=1", uri=True, isolation_level=None,
+                               factory=review_scope.Connection)
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA trusted_schema=OFF")
         conn.execute("PRAGMA query_only=ON")

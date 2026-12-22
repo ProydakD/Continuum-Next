@@ -110,7 +110,9 @@ class Ledger:
                 raise ValueError("kind must be claim, evidence, verification, experiment, attempt, withdraw or batch")
 
     def _claim(self, item: dict, origin: dict) -> None:
-        check_fields(item, {"kind", "id", "text"}, ("requires", "alternatives", "scope", "test"))
+        check_fields(item, {"kind", "id", "text"}, ("requires", "alternatives", "scope", "test", "complete_basis"))
+        if type(item.get("complete_basis", False)) is not bool:
+            raise ValueError("complete_basis must be boolean")
         for field in ("scope", "test"):
             if field in item:
                 require_text(item[field], field, 500)
@@ -122,13 +124,15 @@ class Ledger:
         self.claims[item["id"]] = {**item, **origin, "requires": parents, "alternatives": others}
 
     def _observation(self, item: dict, origin: dict) -> None:
-        check_fields(item, {"kind", "id", "claim", "stance", "text", "source"}, (*IDENTITY, "conditions"))
+        check_fields(item, {"kind", "id", "claim", "stance", "text", "source"}, (*IDENTITY, "conditions", "project_version"))
         if identifier(item["claim"]) not in self.claims or item["claim"] in self.withdrawn:
             raise ValueError("evidence needs an existing active claim")
         if item["stance"] not in ("supports", "contradicts"):
             raise ValueError("stance must be supports or contradicts")
         source = require_text(item["source"], "source", 500)
         row = {**item, "source": source, **origin}
+        if "project_version" in row:
+            row["project_version"] = require_text(row["project_version"], "project_version", 128)
         self._identity(row)
         self.evidence[item["id"]] = row
         self.checks.register(row)
