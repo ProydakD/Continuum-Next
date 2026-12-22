@@ -10,7 +10,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from xml.etree import ElementTree
 
-from .ledger import canonical, require_text, unique_fields
+from .ledger import canonical, identifier, require_text, unique_fields
 from .privacy import contains_secret
 
 JOBS = ("test", "ci", "build", "deploy")
@@ -114,6 +114,7 @@ def _pytest_suite(root: ElementTree.Element, summary: str) -> Counter:
 def _suite_digest(root: ElementTree.Element) -> str:
     """Мультимножество имён. Большое имя набора хешируем один раз, не повторяем для каждого теста."""
     cases = []
+    stable_ids = set()
 
     def visit(node: ElementTree.Element, parent: str) -> None:
         if _name(node) == "testsuite":
@@ -126,6 +127,12 @@ def _suite_digest(root: ElementTree.Element) -> str:
                 if not name.strip():
                     raise ValueError("--suite-digest требует name у каждого testcase")
                 identity = [parent, child.get("classname", ""), name]
+                if "continuum-id" in child.attrib:
+                    key = identifier(child.attrib["continuum-id"])
+                    if key in stable_ids:
+                        raise ValueError("неоднозначный continuum-id в JUnit; проверьте набор")
+                    stable_ids.add(key)
+                    identity = ["continuum-id", key]
                 cases.append(sha256(canonical(identity).encode()).digest())
 
     visit(root, "")
