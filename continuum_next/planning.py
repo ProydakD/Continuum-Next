@@ -4,7 +4,7 @@ from __future__ import annotations
 from itertools import combinations
 from math import fsum
 
-from .applicability import project_version
+from . import applicability
 from .freshness import UNUSABLE
 from .ledger import check_fields, identifier, references, require_complete_handoff, require_text
 
@@ -112,9 +112,12 @@ def _method(row: dict) -> tuple:
 
 
 def attempt_history(packet: dict, plans: dict, version: str | None, conditions: str | None, *,
-                    retry_failed: list[str] | None = None) -> tuple[list, set, list]:
+                    retry_failed: list[str] | None = None, strict: bool = False, signals=None) -> tuple[list, set, list]:
     """Единый разбор до ограничения размера справки. Не смешивать опыты в разных условиях."""
     evidence = {obs["id"]: obs for obs in packet.get("evidence", [])}
+    claims = {c["id"]: c for c in packet["claims"]}
+    strict = applicability.flag(strict) or packet.get("strict", False)
+    decisions = None
     attempts, warnings = [], []
     attempted = set()
     observed = {}
@@ -135,9 +138,25 @@ def attempt_history(packet: dict, plans: dict, version: str | None, conditions: 
             obs = evidence.get(key)
             if obs is None:
                 raise ValueError("the handoff is missing referenced attempt evidence")
-            observed_version = project_version(packet["task"], obs)
-            if observed_version and observed_version != row["version"]:
-                row = dict(row, source_issue="version_different")
+            claim = claims[obs["claim"]]
+            observed_version = applicability.project_version(packet["task"], obs)
+            issue = None
+            if strict and not reasons:
+                if decisions is None:
+                    if signals is None:
+                        signals = applicability.handoff_signals(packet)
+                    measured = applicability.measured_sources(signals)
+                    decisions = applicability.evaluate(packet, version=version, conditions=conditions,
+                                                       strict=True, signals=signals)
+                _, issue = applicability.observation_target(packet["task"], claim, obs, measured,
+                                                             version=row["version"], conditions=row["conditions"],
+                                                             strict=True)
+                if not issue and any(not decisions[p]["usable"] for p in claim["requires"]):
+                    issue = "prerequisite"
+            elif observed_version and observed_version != row["version"]:
+                issue = "version_different"
+            if issue or obs.get("binding_conflict"):
+                row = dict(row, source_issue=issue or "binding_conflict")
         if (row.get("source_state") in UNUSABLE or row.get("source_state") == "withdrawn"
                 or row.get("watch_issue") or row.get("source_issue")):
             if not reasons:
@@ -202,7 +221,7 @@ def _rank(plan: dict, remaining: set[str]) -> dict | None:
 
 def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int | None = None,
               max_cost: int | None = None, max_risk: int | None = None,
-              retry_failed: list[str] | None = None) -> dict:
+              retry_failed: list[str] | None = None, strict: bool = False) -> dict:
     """Чистая проекция полного снимка задачи. Сопоставление условий точное, без догадок о тексте."""
     version = require_text(version, "version", 128)
     conditions = require_text(conditions, "conditions", 500)
@@ -220,7 +239,7 @@ def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int |
     plans = {p["id"]: p for p in packet.get("experiments", []) if not p.get("withdrawal")}
     relevant = {h for p in plans.values() if not _differences(p, version, conditions) for h in p["hypotheses"]}
     attempts, attempted, warnings = attempt_history(packet, plans, version, conditions,
-                                                    retry_failed=retry_failed)
+                                                    retry_failed=retry_failed, strict=strict)
     relevant.update(h for a in attempts if not a["reasons"] for h in a["hypotheses"])
     claims = [c for c in packet["claims"] if c["id"] in relevant]
     states = {c["id"]: c["state"] for c in claims}

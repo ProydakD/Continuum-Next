@@ -30,6 +30,35 @@ def project_version(task: dict, obs: dict) -> str | None:
     return obs.get("project_version", task.get("version"))
 
 
+def handoff_signals(packet: dict) -> list:
+    return [{"source": e["source"], "conditions": e.get("conditions") or e["verification"]["conditions"],
+             "observed": e["measured"], "state": "measured"} for e in packet["evidence"] if "measured" in e]
+
+
+def observation_target(task, claim, obs, measured, *, version, conditions, strict, legacy_selection=False):
+    """Проверка самого измерения, независимо от знака свидетельства и итоговой поддержки тезиса."""
+    check = obs.get("verification", {})
+    env = obs.get("conditions") or check.get("conditions")
+    revision = project_version(task, obs)
+    complete = complete_basis(task, claim)
+    identity = {k: obs.get(k, check.get(k)) for k in IDENTITY if k in obs or k in check}
+    if claim.get("origin_unresolved"):
+        return None, "origin_unresolved"
+    if not env and (strict or conditions or not legacy_selection):
+        return None, "conditions_unknown"
+    if conditions and env != conditions:
+        return None, "conditions_different"
+    if complete and (not identity or measured.get((obs["source"], env)) != identity):
+        return None, "basis_unconfirmed"
+    if strict and not identity:
+        return None, "source_identity_unknown"
+    if version == "git:unresolved" or (not complete and not revision and (version or strict)):
+        return None, "version_unknown"
+    if not complete and version and revision != version:
+        return None, "version_different"
+    return (env, version if complete else revision), None
+
+
 def evaluate(packet: dict, *, version: str | None = None, conditions: str | None = None,
              strict: bool = False, signals=(), legacy_selection: bool = False) -> dict:
     """Объединение подтверждений, пересечение обязательных предпосылок в порядке DAG.
@@ -61,26 +90,12 @@ def evaluate(packet: dict, *, version: str | None = None, conditions: str | None
             if (obs["withdrawal"] or obs.get("watch_issue") or obs.get("binding_conflict")
                     or obs.get("applicability") in UNUSABLE or obs["stance"] != "supports"):
                 continue
-            check = obs.get("verification", {})
-            env = obs.get("conditions") or check.get("conditions")
-            revision = project_version(task, obs)
-            identity = {k: obs.get(k, check.get(k)) for k in IDENTITY if k in obs or k in check}
-            if claim.get("origin_unresolved"):
-                issues[obs["id"]] = "origin_unresolved"
-            elif not env and (strict or conditions or not legacy_selection):
-                issues[obs["id"]] = "conditions_unknown"
-            elif conditions and env != conditions:
-                issues[obs["id"]] = "conditions_different"
-            elif complete and (not identity or measured.get((obs["source"], env)) != identity):
-                issues[obs["id"]] = "basis_unconfirmed"
-            elif strict and not identity:
-                issues[obs["id"]] = "source_identity_unknown"
-            elif version == "git:unresolved" or (not complete and not revision and (version or strict)):
-                issues[obs["id"]] = "version_unknown"
-            elif not complete and version and revision != version:
-                issues[obs["id"]] = "version_different"
+            target, issue = observation_target(task, claim, obs, measured, version=version, conditions=conditions,
+                                               strict=strict, legacy_selection=legacy_selection)
+            if issue:
+                issues[obs["id"]] = issue
             else:
-                candidates[obs["id"]] = (env, version if complete else revision)
+                candidates[obs["id"]] = target
         targets = set(candidates.values())
         if not targets and version and not complete and not evidence[key] and task.get("version") != version:
             reasons.append("version_different" if task.get("version") else "version_unknown")

@@ -134,6 +134,38 @@ class PlanningHistory(unittest.TestCase):
         self.store.checkpoint_task(self.key, "Следующий опыт", "Отчёт", expected_revision=revision,
                                    entries=entries, release=False)
 
+    def test_strict_attempt_requires_compatible_basis_but_not_its_own_claim(self):
+        seen, = example("plan-observation")
+        bench = seen["conditions"]
+        proof = dict(kind="evidence", id="reading", claim="reading-claim", source=seen["source"],
+                     text="15", stance="contradicts", project_version="v1", version="trace:1",
+                     conditions=bench)
+        prior = dict(proof, id="pre", claim="clock", source="timer", stance="supports")
+        for fields, complete, expected in (
+            ({}, False, "compare"),
+            ({"project_version": "v0"}, False, "trace"),
+            ({"conditions": "other"}, False, "trace"),
+            ({}, True, "trace"),
+        ):
+            with self.subTest(fields=fields, complete=complete):
+                store = Store(self.store.path, actor="reader", strict=True)
+                key = store.create_task("Check", "trace", "inspect", version="v1")["id"]
+                store.claim_task(key, expected_revision=1)
+                entries = example("plan") + [
+                    dict(kind="claim", id="clock", text="calibrated", complete_basis=complete),
+                    prior | fields,
+                    dict(kind="claim", id="reading-claim", text="16", requires=["clock"]),
+                    proof, dict(seen, evidence_id="reading")]
+                store.checkpoint_task(key, "read", "review", entries=entries, expected_revision=2)
+                packet = store.handoff(key)
+                decision = choose(packet)
+                self.assertEqual(decision["recommended"], expected)
+                query = dict(task_id=key, version="v1", conditions=bench)
+                attempts = store.context(**query)["matches"][0]["attempts"]
+                self.assertCountEqual(attempts[0]["excludes"], decision["excluded_hypotheses"])
+                self.assertEqual("review_attempt_source" in str(store.brief(**query)), expected == "trace")
+                self.assertEqual(store.handoff(key), packet)
+
     def test_proof_from_different_project_version_is_not_a_refutation(self):
         seen, = example("plan-observation")
         proof = dict(kind="evidence", id="reading", claim="input", source=seen["source"],

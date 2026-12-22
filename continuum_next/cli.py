@@ -334,7 +334,7 @@ def execute(args: argparse.Namespace) -> dict | None:
     if cmd == "recommend":
         return recommend(store.handoff(args.task, ws, args.at), version=args.version, conditions=args.conditions,
                          max_cost=args.max_cost, max_risk=args.max_risk, max_seconds=args.max_seconds,
-                         retry_failed=args.retry_failed)
+                         retry_failed=args.retry_failed, strict=store.strict)
     if cmd == "history":
         return store.changes(args.after, ws, args.limit, args.task)
     if cmd == "audit":

@@ -403,13 +403,15 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                             revision: Revision | None = None, max_seconds: Amount | None = None,
                             max_cost: Amount | None = None, max_risk: Risk | None = None,
                             watch_digest: Digest | None = None, retry_failed: Ids | None = None,
+                            strict: StrictBool = False,
                             review_scope: Short | None = None) -> dict[str, Any]:
         """Rank tests, not permission to run. Pin revision + watch_digest for live, revision alone for history.
         For a what-if ranking after reviewing retry_when, list the resolved failed attempt IDs in retry_failed."""
         view = store.with_review_scope(review_scope)
         packet = view.pinned_handoff(task_id, workspace, revision, watch_digest)
         result = recommend(packet, version=version, conditions=conditions,
-                           max_seconds=max_seconds, max_cost=max_cost, max_risk=max_risk, retry_failed=retry_failed)
+                           max_seconds=max_seconds, max_cost=max_cost, max_risk=max_risk,
+                           retry_failed=retry_failed, strict=strict or view.strict)
         if len(canonical(result).encode()) > 24576:
             raise ValueError("recommendation too large; use local recommend or page through continuum_handoff")
         return result

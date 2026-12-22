@@ -1,7 +1,7 @@
 """Узкий срез по запросу, а не второй источник истины."""
 from collections import defaultdict
 
-from .applicability import evaluate, flag
+from .applicability import evaluate, flag, handoff_signals
 from .freshness import UNUSABLE
 from .ledger import references, require_complete_handoff
 
@@ -23,11 +23,9 @@ def select_claims(packet: dict, ids: list[str], *, strict: bool = False,
     claims = {r["id"]: r for r in packet["claims"]}
     if not references(ids, claims):
         raise ValueError("specify at least one claim")
-    signals = [{"source": e["source"], "conditions": e.get("conditions") or e["verification"]["conditions"],
-                "observed": e["measured"], "state": "measured"} for e in packet["evidence"] if "measured" in e]
     decisions = evaluate(packet, strict=flag(strict) or packet.get("strict", False), legacy_selection=True,
                          conditions=conditions, version=version if version is not None else packet["task"].get("version"),
-                         signals=signals)
+                         signals=handoff_signals(packet))
     evidence, inactive = defaultdict(list), defaultdict(list)
     for row in packet["evidence"]:
         if row["withdrawal"] is None:
