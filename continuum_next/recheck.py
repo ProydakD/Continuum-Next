@@ -62,7 +62,7 @@ def _obstacles(packet, rows, meta, signals, checks):
     """И по предпосылкам, ИЛИ по независимым свидетельствам одной предпосылки."""
     task = packet["task"]
     inherited = {}
-    environments = {}
+    environments, versions = {}, {}
     evidence = defaultdict(list)
     for obs in packet["evidence"]:
         if not obs.get("withdrawal") and obs.get("applicability") != "invalidated":
@@ -72,8 +72,10 @@ def _obstacles(packet, rows, meta, signals, checks):
         row = rows[key]
         groups = inherited[key] = {}
         benches = environments[key] = set()
+        revisions = versions[key] = set()
         for parent in claim["requires"]:
             benches.update(environments[parent])
+            revisions.update(versions[parent])
         supports = [obs for obs in evidence[key] if obs["stance"] == "supports"]
         conflict = claim["conflicts_with"] or len(supports) != len(evidence[key])
         target_version = meta["version"] or task.get("version")
@@ -94,8 +96,11 @@ def _obstacles(packet, rows, meta, signals, checks):
             else:
                 unknown = any(not project_version(task, obs) for obs in supports)
                 version_block = "version_unknown" if unknown else "version_different"
-        benches.update(obs.get("conditions") or obs.get("verification", {}).get("conditions")
-                       for obs in supports if not row["active"] or obs["id"] in row["active"])
+        for obs in supports:
+            if row["active"] and obs["id"] not in row["active"]:
+                continue
+            benches.add(obs.get("conditions") or obs.get("verification", {}).get("conditions"))
+            revisions.add(target_version if row["complete_basis"] else project_version(task, obs))
         if row["usable"]:
             continue
         for parent in claim["requires"]:
@@ -110,6 +115,10 @@ def _obstacles(packet, rows, meta, signals, checks):
             groups[key, "review_conditions"] = []
         # Смена версии проекта сама по себе не доказывает актуальность результата
         # даже при повторной сверке одного из источников.
+        if not target_version and claim["requires"] and len(revisions) > 1:
+            # При дрейфе родителя evaluate видит только prerequisite.
+            # Сверка файла не согласует разные версии в зависимой цепочке.
+            groups[key, "review_versions"] = []
         if version_block:
             groups[key, version_block] = []
         elif not supports:

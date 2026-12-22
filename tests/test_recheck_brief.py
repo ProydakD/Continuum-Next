@@ -51,6 +51,27 @@ class Projections(unittest.TestCase):
         return dict(kind="evidence", id="obs." + source, claim=claim, stance="supports",
                     conditions=env, text="hidden-value", source=source, sha256=self.original)
 
+    def test_drift_without_task_version_does_not_erase_dependency_version_conflict(self):
+        for version, count in (("v1", 1), ("v2", 2)):
+            with self.subTest(version=version):
+                store = Store(self.root / (version + ".db"), strict=True)
+                key = store.create_task("test", "check", "read")["id"]
+                store.claim_task(key, expected_revision=1)
+                store.checkpoint_task(key, "read", "old", expected_revision=2, release=False, entries=[
+                    dict(kind="claim", id="a", text="meter"), dict(self.obs("x", "a"), project_version="v2"),
+                    dict(kind="claim", id="b", text="summary", requires=["a"]),
+                    dict(self.obs("y", "b"), project_version=version)])
+                store.verify_source(key, "obs.x", conditions="prod", sha256="1" * 64,
+                                    expected_revision=3, reason="changed")
+                plan = store.recheck_plan(max_checks=1, conditions="prod")
+                self.assertEqual((plan["bundle"]["would_clear"], plan["bundle"]["manual"]), (count, 2 - count))
+                self.assertEqual(plan["checks"][0]["last_count"], count)
+                store.verify_source(key, "obs.x", conditions="prod", sha256=self.original,
+                                    expected_revision=4, reason="restored")
+                result = store.context(task_id=key, conditions="prod", for_use=True)
+                self.assertEqual(sum(r["action"] == "use" for r in result["matches"][0]["claims"]), count)
+                self.assertEqual(store.recheck_plan(max_checks=1)["bundle"]["manual"], 2 - count)
+
     def test_drift_does_not_remove_project_version_blocker(self):
         self.task(closed=False)
         for payload in (b"old", b"changed", b"old"):
