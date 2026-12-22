@@ -220,6 +220,11 @@ class PlanningHistory(unittest.TestCase):
                 packet = store.handoff(key)
                 decision = choose(packet)
                 self.assertEqual(decision["recommended"], expected)
+                historical = store.pinned_handoff(key, revision=3)
+                self.assertEqual(choose(historical), decision)
+                self.assertTrue(historical["strict"])
+                self.assertNotIn("watch", historical)
+                self.assertNotIn("strict", self.store.handoff(key, revision=3))
                 query = dict(task_id=key, version="v1", conditions=bench)
                 attempts = store.context(**query)["matches"][0]["attempts"]
                 self.assertCountEqual(attempts[0]["excludes"], decision["excluded_hypotheses"])

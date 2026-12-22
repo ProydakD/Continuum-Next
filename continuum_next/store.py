@@ -463,10 +463,10 @@ class Store:
             if task_id in pending:
                 impact.mark(ledger, pending[task_id], "watch", task["revision"], pending=True)
             packet = ledger.packet(task)
+            if self.strict:
+                packet["strict"] = True
             if revision is None:
                 self._restrict_context(conn, packet, signals)
-                if self.strict:
-                    packet["strict"] = True
                 if notices:
                     packet["watch"] = notices
                     if task.get("complete_basis") or any(c.get("complete_basis") for c in packet["claims"]):
