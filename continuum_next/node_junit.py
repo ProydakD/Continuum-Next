@@ -23,7 +23,7 @@ def _footer(root: ElementTree.Element) -> dict[str, int]:
 
 def _case(node: ElementTree.Element) -> str:
     if (node.tag != "testcase" or not node.get("name")
-            or node.attrib.keys() - {"name", "classname", "time", "failure"}):
+            or node.attrib.keys() - {"name", "classname", "time", "failure", "file"}):
         raise ValueError("неизвестный формат теста Node JUnit")
     tags = [child.tag for child in node]
     failure = node.find("failure")
@@ -45,25 +45,32 @@ def _case(node: ElementTree.Element) -> str:
 def node_counts(root: ElementTree.Element) -> Counter:
     expected = _footer(root)
     observed = Counter()
-    for child in root:
-        if child.tag != "testsuite":
-            result = _case(child)
-            # У пустого describe в отчёте тоже стоит testcase, но в tests его нет.
+
+    def visit(node: ElementTree.Element, depth: int) -> tuple[bool, bool]:
+        if node.tag != "testsuite":
+            result = _case(node)
+            # У пустого describe тоже стоит testcase, но в tests его нет.
             if not expected["tests"] and result in ("pass", "skipped"):
                 observed["suites"] += 1
             else:
                 observed[result] += 1
                 observed["tests"] += 1
-            continue
+            return node.find("failure") is not None, node.find("skipped") is not None
+        if depth > 32:
+            raise ValueError("слишком много уровней Node JUnit")
         observed["suites"] += 1
-        counts = Counter(tests=len(child), errors=0, disabled=0, failures=0, skipped=0)
-        for case in child:
-            observed[_case(case)] += 1
-            observed["tests"] += 1
-            counts["failures"] += case.find("failure") is not None
-            counts["skipped"] += case.find("skipped") is not None
-        if any(child.get(key) != str(value) for key, value in counts.items()):
+        counts = Counter(tests=len(node), errors=0, disabled=0, failures=0, skipped=0)
+        for child in node:
+            failed, skipped = visit(child, depth + 1)
+            counts["failures"] += failed
+            counts["skipped"] += skipped
+        if any(node.get(key) != str(value) for key, value in counts.items()):
             raise ValueError("счётчики набора Node не совпадают с testcases")
+        # Два сбоя внутри describe — один проблемный ребёнок у родителя.
+        return bool(counts["failures"]), bool(counts["skipped"])
+
+    for child in root:
+        visit(child, 1)
     if any(observed[key] != value for key, value in expected.items()):
         raise ValueError("сводка Node не совпадает с testcases")
     return Counter(tests=observed["tests"], errors=0, failures=observed["fail"],

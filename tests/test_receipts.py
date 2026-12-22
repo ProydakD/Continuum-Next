@@ -56,6 +56,27 @@ class ReceiptTests(unittest.TestCase):
                                 todo=1, failed=1)
         self.assertEqual(self.invoke(*args, "--exit-code", 1)["status"], "failed")
 
+    def test_node_junit_counts_nested_suites_locally_and_checks_the_footer(self):
+        def suite(content, cases, failed, skipped):
+            return (f'<testsuite name="s" tests="{cases}" failures="{failed}" errors="0" '
+                    f'skipped="{skipped}" disabled="0">{content}</testsuite>')
+
+        fail = '<testcase name="a" file="invisible"><failure type="testCodeFailure"/></testcase>'
+        skip = '<testcase name="b" file="invisible"><skipped type="skipped"/></testcase>'
+        inner = suite(fail * 2 + skip * 2, 4, 2, 2)
+        args = self.node_report(suite(inner, 1, 1, 1), suites=2, failed=2, skipped=2)
+        row = self.invoke(*args, "--exit-code", 1, "--suite-digest")
+        self.assertNotIn("invisible", str(row))
+        self.assertEqual((row["status"], row["counts"]["tests"], row["counts"]["failures"]), ("failed", 4, 2))
+        for outer in (suite(inner, 4, 2, 2), suite(inner, 1, 1, 0), suite(inner, 1, 0, 1)):
+            args = self.node_report(outer, suites=2, failed=2, skipped=2)
+            self.invoke(*args, "--exit-code", 1, exit_code=2)
+        deep = '<testcase name="alpha" file="sample.cjs"/>'
+        for _ in range(33):
+            deep = suite(deep, 1, 0, 0)
+        args = self.node_report(deep, suites=33, passed=1)
+        self.invoke(*args, "--exit-code", 0, exit_code=2)
+
     def test_node_junit_rejects_mismatched_counters_unknown_cases_and_missing_exit(self):
         case = '<testcase name="alpha"/>'
         args = self.node_report(case, passed=1)
