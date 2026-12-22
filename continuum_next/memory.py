@@ -5,6 +5,7 @@ from contextlib import contextmanager
 from hashlib import sha256
 from itertools import zip_longest
 from pathlib import Path
+import re
 import sqlite3
 
 from .embeddings import EncoderError
@@ -82,14 +83,16 @@ class ProjectStore(Store):
                         "conditions": require_text(conditions, "conditions", 500),
                         "text": require_text(observation, "observation", 1500)}
             if version is not None:
-                evidence["version"] = require_text(version, "version", 128)
+                version = require_text(version, "version", 128)
+                if self.project.location.kind != "folder" and re.fullmatch(r"[a-fA-F0-9]{40}(?:[a-fA-F0-9]{24})?", version):
+                    # Идентификатор измеренного коммита важнее HEAD, даже если HEAD пока неизвестен.
+                    version = task_input["version"] = version.lower()
+                evidence["version"] = version
             if sha256_hex is not None:
                 evidence["sha256"] = sha256_hex
             entries.append(evidence)
-            if revision := self.project.revision:
-                # Переданная версия полного коммита — замер именно на нём, не на более новом HEAD.
-                is_commit = version and len(version) in (40, 64) and all(ch in "0123456789abcdef" for ch in version)
-                task_input["version"] = version if is_commit else revision
+            if "version" not in task_input and (revision := self.project.revision):
+                task_input["version"] = revision
         _check_private([title, entries])
         key = "memory:" + sha256(canonical([task_input, entries]).encode()).hexdigest()
         ws = self.project.workspace

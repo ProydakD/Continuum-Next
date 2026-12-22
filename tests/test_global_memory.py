@@ -70,6 +70,25 @@ class GlobalMemory(unittest.TestCase):
                          "recheck")
         self.assertFalse((self.path / ".continuum-next").exists())
 
+    def test_commit_versions_are_normalized_before_binding_and_deduplication(self):
+        git_dir = self.path / ".git"
+        git_dir.mkdir()
+        (git_dir / "HEAD").write_text("b" * 40, encoding="ascii")
+        store = ProjectStore(resolve_project(self.path, self.home))
+        for size in (40, 64):
+            with self.subTest(size=size):
+                saved = store.remember(**(FACT | {"version": " " + "A" * size + " "}))
+                retry = store.remember(**(FACT | {"version": "a" * size}))
+                self.assertFalse(retry["created"])
+                self.assertEqual(saved["task_id"], retry["task_id"])
+                result = store.context(task_id=saved["task_id"], workspace=store.scope, for_use=True)
+                self.assertEqual(result["matches"][0]["version"], "a" * size)
+                self.assertEqual(result["matches"][0]["claims"][0]["action"], "recheck")
+        api = store.remember(**(FACT | {"version": "API-V1"}))
+        packet = store.handoff(api["task_id"], store.scope)
+        self.assertEqual(packet["task"]["version"], "b" * 40)
+        self.assertEqual(packet["evidence"][0]["version"], "API-V1")
+
     def test_folder_without_marker_is_its_own_workspace(self):
         left = self.root / "plain"
         left.mkdir()
