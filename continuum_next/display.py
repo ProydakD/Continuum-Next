@@ -130,6 +130,10 @@ def render_recommendation(result: dict) -> str:
     for item in result["ranked"]:
         lines.append(f"\n{item['id']} · {item['text']} · {item['seconds']} с · "
                      f"цена {item['cost']} · риск {item['risk']}/5")
+        if "worst_remaining" in item:
+            lines.append(f"  Одна проверка: в худшем случае останется {item['worst_remaining']}.")
+            if item["empty_outcomes"]:
+                lines.append("  Требуют пересмотра всех гипотез: " + ", ".join(item["empty_outcomes"]))
         for outcome in item["outcomes"]:
             lines.append(f"  {outcome['id']} исключает: " + (", ".join(outcome["excludes"]) or "ничего"))
     for item in result["skipped"]:

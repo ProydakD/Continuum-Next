@@ -39,7 +39,10 @@ def evaluate(store):
         truths = result["remaining_hypotheses"]
         assert len(truths) == n and len(plans) == 2
         oracle = min(plans, key=lambda p: max(residual(p, h) for h in truths))
-        for mode, choice in (("score", plans[0]), ("minimax", oracle)):
+        single = recommend(packet, version="v1", conditions="lab", max_seconds=3, objective="one_probe")
+        assert single["recommended"] == oracle["id"]
+        assert single["ranked"][0]["worst_remaining"] == max(residual(oracle, h) for h in truths)
+        for mode, choice in (("score", plans[0]), ("minimax", single["ranked"][0])):
             sizes = [residual(choice, h) for h in truths]
             rows.append(dict(size=n, mode=mode, chosen=choice["id"], worst=max(sizes),
                              seconds=choice["seconds"] * n, solved=sizes.count(1)))

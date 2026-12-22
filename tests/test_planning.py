@@ -73,6 +73,21 @@ class PlanningRules(unittest.TestCase):
         self.assertEqual([r["gain"] for r in ranked], [1, 2 / 3, 2 / 3])
         self.assertEqual(result["skipped"], [{"id": "identical", "reasons": ["no_distinction"]}])
 
+    def test_one_probe_counts_outside_options_and_inconsistent_outcomes(self):
+        plan = self.plans["compare"]
+        self.assertEqual(choose(self.packet), choose(self.packet, objective="score"))
+        result = choose(self.packet, objective="one_probe")
+        compare = next(p for p in result["ranked"] if p["id"] == "compare")
+        self.assertEqual(compare["worst_remaining"], 4)
+        impossible = dict(plan, outcomes=plan["outcomes"] + [{"id": "bad", "excludes": plan["hypotheses"]}])
+        self.packet["experiments"] = [impossible]
+        single = choose(self.packet, objective="one_probe")["ranked"][0]
+        self.assertEqual(single["worst_remaining"], 2)
+        self.assertEqual(single["empty_outcomes"], ["bad"])
+        self.assertIsNone(choose(self.packet, objective="one_probe", max_seconds=1)["recommended"])
+        with self.assertRaisesRegex(ValueError, "objective"):
+            choose(self.packet, objective="unlimited")
+
     def test_equal_ratios_prefer_the_faster_experiment_before_rounding(self):
         plan = dict(self.plans["compare"], id="a", seconds=33)
         fast = dict(plan, id="b", seconds=22, outcomes=plan["outcomes"] + [{"id": "other", "excludes": []}])

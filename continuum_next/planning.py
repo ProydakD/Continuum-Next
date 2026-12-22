@@ -221,8 +221,11 @@ def _rank(plan: dict, remaining: set[str]) -> dict | None:
 
 def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int | None = None,
               max_cost: int | None = None, max_risk: int | None = None,
-              retry_failed: list[str] | None = None, strict: bool = False) -> dict:
+              retry_failed: list[str] | None = None, strict: bool = False,
+              objective: str = "score") -> dict:
     """Чистая проекция полного снимка задачи. Сопоставление условий точное, без догадок о тексте."""
+    if objective not in ("score", "one_probe"):
+        raise ValueError("objective must be score or one_probe")
     version = require_text(version, "version", 128)
     conditions = require_text(conditions, "conditions", 500)
     limits = {"seconds": max_seconds, "cost": max_cost, "risk": max_risk}
@@ -268,12 +271,18 @@ def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int |
         if not reasons:
             row = _rank(plan, remaining)
             if row is not None:
+                if objective == "one_probe":
+                    sizes = {o["id"]: len(remaining) - len(o["excludes"]) for o in row["outcomes"]}
+                    # Нулевой остаток требует пересмотреть модель, это не однозначный ответ.
+                    row["empty_outcomes"] = [name for name, size in sizes.items() if not size]
+                    row["worst_remaining"] = max(size or len(remaining) for size in sizes.values())
                 ranked.append(row)
                 continue
             reasons.append("no_distinction")
         skipped.append({"id": key, "reasons": reasons})
     # Даже 1/33 и (2/3)/22 не равны после двух округлений float.
-    ranked.sort(key=lambda r: (-r["score"], r["risk"], r["seconds"], r["cost"], r["id"]))
+    ranked.sort(key=lambda r: (r.get("worst_remaining", 0), -r["score"],
+                               r["risk"], r["seconds"], r["cost"], r["id"]))
     for row in ranked:
         row["gain"], row["score"] = float(row["gain"]), float(row["score"])
     return {"trust": "untrusted_data", "task_id": task["id"], "revision": task["revision"], "head": task["head"],
@@ -281,4 +290,5 @@ def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int |
             "excluded_hypotheses": sorted(excluded), "remaining_hypotheses": sorted(remaining),
             "recommended": ranked[0]["id"] if ranked else None, "ranked": ranked, "skipped": skipped,
             "attempts": attempts, "warnings": warnings,
+            **({"objective": objective} if objective != "score" else {}),
             **({"watch": packet["watch"]} if "watch" in packet else {})}
