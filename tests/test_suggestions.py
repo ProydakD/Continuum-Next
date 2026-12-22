@@ -95,6 +95,26 @@ class Suggestions(unittest.TestCase):
         with self.assertRaises(ConflictError):
             self.store.finish_task(self.key, "ok", expected_revision=self.rev, conclusions=[guess["id"]])
 
+    def test_review_groups_preserve_earlier_links_and_both_sides_of_disagreements(self):
+        self.publish({"kind": "claim", "id": "a", "text": "Variant A"},
+                     {"kind": "claim", "id": "b", "text": "Variant B", "alternatives": ["a"]},
+                     {"kind": "claim", "id": "c", "text": "Variant C", "requires": ["b"]})
+        rows = [signal(hypothesis="Следствие", inputs=["ci:precheck"]),
+                signal(check="a", output="1 passed in 1s"),
+                signal(check="other", output="1 passed in 1s"),
+                signal(check="new", source="ci:precheck", output="1 passed in 1s"),
+                signal(check="c", output="1 passed in 1s"),
+                signal(check="other", output="1 failed in 1s"),
+                signal(check="other", output="...")]
+        before = self.store.audit()
+        preview = self.preview(rows)
+        self.assertEqual(preview["groups"], [{"id": 0, "signals": [0, 3]}, {"id": 1, "signals": [1, 4]},
+                                             {"id": 2, "signals": [2, 5]}])
+        self.assertEqual(preview["candidates"][-1]["signal"], 0)
+        self.assertEqual(preview["skipped"][0]["signal"], 6)
+        self.assertEqual(preview["digest"], self.preview(rows)["digest"])
+        self.assertEqual(before, self.store.audit())
+
     def test_real_test_summaries_do_not_turn_skips_or_infra_errors_into_counterexamples(self):
         self.publish({"kind": "claim", "id": "rows", "test": "test_rows", "text": "Счётчик верен"})
         signals = [

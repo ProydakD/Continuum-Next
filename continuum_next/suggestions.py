@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import operator
 import re
+from collections import defaultdict
 from hashlib import sha256
 
 from . import impact
@@ -378,6 +379,33 @@ def _watch_issue(observed: dict, row: dict, draft: dict, ledger: Ledger) -> str 
     return None
 
 
+def _review_groups(candidates: list[dict], claims: dict) -> list[dict]:
+    """Компоненты связности включают прежние предпосылки и обе стороны альтернатив."""
+    links = defaultdict(set)
+    signals = defaultdict(list)
+    for candidate in candidates:
+        signals[candidate["claims"][0]].append(candidate["signal"])
+    for key, claim in claims.items():
+        for parent in claim["requires"] + claim.get("alternatives", []):
+            links[key].add(parent)
+            links[parent].add(key)
+    visited = set()
+    groups = []
+    for target in signals:
+        if target in visited:
+            continue
+        pending, members = [target], []
+        while pending:
+            key = pending.pop()
+            if key in visited:
+                continue
+            visited.add(key)
+            members.extend(signals.get(key, ()))
+            pending.extend(links[key] - visited)
+        groups.append({"id": min(members), "signals": sorted(members)})
+    return sorted(groups, key=lambda group: group["id"])
+
+
 def suggest(store: Store, task_id: str, signals: list[dict] | bytes | None = None, workspace: str = "lab") -> dict:
     """Подготовить кандидатов из массива сигналов или точных байтов JSON. Ничего не публикует."""
     workspace = store._validate_workspace(workspace)
@@ -460,7 +488,8 @@ def suggest(store: Store, task_id: str, signals: list[dict] | bytes | None = Non
     skipped.sort(key=lambda item: item["signal"])
     preview = {"schema": "continuum.suggestions/1", "trust": "untrusted_data", "task_id": task["id"],
                "revision": task["revision"], "head": task["head"], "report_sha256": report,
-               "candidates": candidates, "skipped": skipped, "recorded": False}
+               "candidates": candidates, "groups": _review_groups(candidates, after),
+               "skipped": skipped, "recorded": False}
     return {**preview, "digest": sha256(canonical(preview).encode()).hexdigest()}
 
 
