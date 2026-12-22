@@ -5,7 +5,7 @@ import json
 import operator
 import re
 from collections import defaultdict
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from hashlib import sha256
 from typing import NamedTuple
 
@@ -36,7 +36,7 @@ _WARNINGS = {
     "review_threshold": "У вывода нет точного машинного критерия. Вручную сверьте порог и смысл замера.",
     "new_check": "Нет привязки к прежнему выводу в этих условиях. Если проверку переименовали, сверьте ID для claim.",
     "scope_mismatch": "Условия не совпадают с областью вывода. Проверьте явную привязку перед записью.",
-    "ambiguous_criterion": "Для проверки в этой среде есть разные критерии. Уточните цель попытки.",
+    "ambiguous_criterion": "Для проверки в этой среде есть разные критерии. Уточните цель и порог.",
     "ambiguous_target": "Несколько выводов совпадают. Проверьте контракт и укажите один ID в claim.",
     "different_check": "Указанный вывод связан с другой проверкой. Сверьте ID и имя проверки.",
     "ambiguous_input": "У источника несколько оснований или редакций. Уточните зависимость через depends_on.",
@@ -464,10 +464,32 @@ def _check_key(row: dict) -> tuple[str, str] | None:
     return None
 
 
-def _ordered_signals(rows: list[dict], ledger: Ledger) -> Iterator[tuple[int, dict]]:
+def _measurement_conflicts(rows: list[dict],
+                           candidate: Callable[[int, dict], dict | str]) -> tuple[set[int], set[int]]:
+    """У новой цели два разных критерия не могут получить приоритет по номеру строки."""
+    keys = [_check_key(row) for row in rows]
+    measured = {key for key, row in zip(keys, rows) if key and "actual" in row}
+    definitions = defaultdict(set)
+    proposed = {}
+    attempts = set()
+    for i, key in enumerate(keys):
+        if key not in measured or keys.count(key) < 2 or "claim" in rows[i] or "hypothesis" in rows[i]:
+            continue
+        draft = candidate(i, rows[i])
+        if isinstance(draft, str) or draft["entries"][0]["kind"] != "claim":
+            continue
+        proposed[i] = key
+        if draft["type"] == "attempt":
+            attempts.add(i)
+        else:
+            definitions[key].add(draft["claims"][0])
+    conflicts = {i for i, key in proposed.items() if len(definitions[key]) > 1}
+    return conflicts, attempts
+
+
+def _ordered_signals(rows: list[dict], ledger: Ledger, attempts: set[int]) -> Iterator[tuple[int, dict]]:
     # Между шагами генератора вызывающий код пополняет проекцию журнала.
     # Не переставляем уже разрешимые ссылки из-за поздних дублей или сбоев.
-    measured = {_check_key(row) for row in rows if "actual" in row}
     blocked = []
     deferred = []
     by_source = []
@@ -476,7 +498,7 @@ def _ordered_signals(rows: list[dict], ledger: Ledger) -> Iterator[tuple[int, di
         conditions = row.get("conditions")
         if row.get("inputs"):
             by_source.append((i, row))
-        elif "blocked" in row and "claim" not in row and _check_key(row) in measured:
+        elif i in attempts:
             blocked.append((i, row))
         elif ("hypothesis" in row and isinstance(labels, list) and isinstance(conditions, str)
               and any(_dependency_target(s.strip(), ledger, conditions.strip())[0] is None
@@ -520,19 +542,11 @@ def suggest(store: Store, task_id: str, signals: list[dict] | bytes | None = Non
     watched = {(s["source"], s["conditions"]): s for s in observations}
     candidates, skipped, entries = [], [], []
     outcomes: dict[str, set[str]] = {}
-    # Иначе из пакета «проверка A, гипотеза, проверка B» по одному источнику
-    # получалась бы ложная связь с A, хотя итоговое соответствие неоднозначно.
-    conflicting = set()
-    for index, row in _ordered_signals(rows, ledger):
+
+    def candidate(index: int, row: dict) -> dict | str:
         if "job_state" in row and row["job_state"] not in ("passed", "failed"):
-            skipped.append({"signal": index, "reason": "watch_" + row["job_state"]})
-            continue
+            return "watch_" + row["job_state"]
         draft = "stale_source" if index in stale else _candidate(row, task, ledger, receipts)
-        if draft == "changed_criterion":
-            conflicting.add(_check_key(row))
-        if (isinstance(draft, dict) and "blocked" in row and "claim" not in row
-                and _check_key(row) in conflicting):
-            draft = "ambiguous_criterion"
         if isinstance(draft, dict) and draft.get("receipt") in stale:
             draft = "stale_source"
         if isinstance(draft, dict) and (obs := watched.get((draft["source"], draft["conditions"]))):
@@ -544,6 +558,11 @@ def suggest(store: Store, task_id: str, signals: list[dict] | bytes | None = Non
                 draft = issue
             elif obs["state"] == "failed":
                 draft.update(auto_eligible=False, auto_blocked="watch_failed")
+        return draft
+
+    conflicts, attempts = _measurement_conflicts(rows, candidate)
+    for index, row in _ordered_signals(rows, ledger, attempts):
+        draft = "ambiguous_criterion" if index in conflicts else candidate(index, row)
         if isinstance(draft, str):
             skipped.append({"signal": index, "reason": draft,
                             **({"warning": _WARNINGS[draft]} if draft in _WARNINGS else {})})

@@ -183,8 +183,10 @@ class Suggestions(unittest.TestCase):
         ])
         self.assertEqual([x["reason"] for x in results["skipped"]],
                          ["ambiguous_target", "withdrawn_target", "different_check",
-                          "changed_criterion", "changed_criterion"])
+                          "ambiguous_criterion", "ambiguous_criterion"])
         self.assertEqual(len(results["candidates"]), 1)
+        self.assertEqual(results["candidates"][0]["conditions"], "stage")
+        self.assertEqual(results["candidates"][0]["signal"], 5)
         self.assertNotIn("cache", results["candidates"][0]["claims"])
         self.assertIn("переименовали", results["candidates"][0]["warning"])
         self.assertIn("несколько выводов", results["skipped"][0]["warning"].lower())
@@ -374,6 +376,23 @@ class Suggestions(unittest.TestCase):
         draft = self.preview(signals)["candidates"][0]
         self.assertEqual(draft["entries"][0]["requires"], ["rows"])
         self.assertFalse(draft["auto_eligible"])
+
+    def test_new_targets_do_not_pick_the_first_of_two_different_contracts(self):
+        measure = signal(check="time", actual=10, op="<=", expected=9)
+        other = signal(check="healthy", output="1 passed")
+        for changed in ({**measure, "expected": 11}, signal(check="time", output="1 passed")):
+            for rows in ([measure, changed, other], [changed, measure, other]):
+                preview = self.preview(rows)
+                self.assertEqual([x["signal"] for x in preview["candidates"]], [2])
+                self.assertEqual([s["reason"] for s in preview["skipped"]], ["ambiguous_criterion"] * 2)
+        incomplete = signal(check="time", output="1 skipped", seconds=1, cost=0)
+        preview = self.preview([incomplete, measure])
+        self.assertEqual([c["type"] for c in preview["candidates"]], ["counterexample", "attempt"])
+        self.assertEqual(preview["groups"], [{"id": 0, "signals": [0, 1]}])
+        stale = {**measure, "project_version": "v0", "expected": 11}
+        preview = self.preview([measure, stale])
+        self.assertEqual([c["type"] for c in preview["candidates"]], ["counterexample"])
+        self.assertEqual(preview["skipped"][0]["reason"], "project_version_mismatch")
 
     def test_early_block_does_not_replace_a_measurement_criterion(self):
         block = signal(check="latency", blocked="no bench", seconds=3, cost=0)
