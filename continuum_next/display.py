@@ -78,6 +78,8 @@ def render_context(result: dict) -> str:
             changes = card["changes"]
             state = "есть новые события" if changes.get("changed", True) else "нет изменений"
             lines.append(f"После ревизии {changes['after_revision']}: {state}")
+            if changes.get("read_history") and "after_seq" in changes:
+                lines.append(f"  История: history --task {card['task_id']} --after {changes['after_seq']}")
             for name in ("claims", "evidence", "verifications", "withdrawn", "experiments", "attempts"):
                 if name in changes:
                     lines.append(f"  {name} ({changes[name + '_count']}): " + ", ".join(changes[name]))

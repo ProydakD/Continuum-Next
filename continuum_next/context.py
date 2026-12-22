@@ -47,7 +47,7 @@ def _match(packet: dict, focus: dict | None, terms: Query, version: str | None):
 def _changes(packet: dict) -> dict:
     """Показываем, с какой ревизии запросить историю, даже если изменилось только описание."""
     at = packet["since_revision"]
-    changes = {"after_revision": at, "changed": packet["task"]["revision"] > at}
+    changes = {"after_revision": at, "after_seq": packet["since_seq"], "changed": packet["task"]["revision"] > at}
     for name in ("claims", "evidence", "experiments", "attempts", "verifications"):
         ids = [row.get("id", row.get("target")) for row in packet[name] if row["revision"] > at]
         if ids:
@@ -193,7 +193,8 @@ def _card(match: tuple, version: str | None, conditions: str | None, budget: int
     if "since_revision" in packet:
         card["changes"] = _changes(packet)
         if _size(card) > budget:
-            card["changes"] = {"after_revision": packet["since_revision"], "read_history": True}
+            card["changes"] = {"after_revision": packet["since_revision"], "after_seq": packet["since_seq"],
+                               "read_history": True}
             if _size(card) > budget:
                 return None
         if card["changes"].get("read_history"):

@@ -130,7 +130,7 @@ def parser() -> argparse.ArgumentParser:
             cmd.add_argument("--reason", required=True)
     hist = sub.add_parser("history", help="публичный журнал в JSON")
     hist.add_argument("--task")
-    hist.add_argument("--after", type=int, default=0)
+    hist.add_argument("--after", type=int, default=0, help="курсор событий (after_seq), не ревизия задачи")
     hist.add_argument("--limit", type=int, default=20)
     audit = sub.add_parser("audit", help="проверить цепочки выбранного пространства")
     audit.add_argument("--anchor", help="сравнить с сохранённым отпечатком точно той же версии")

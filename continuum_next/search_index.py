@@ -283,7 +283,7 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
                     prior = conn.execute("SELECT COALESCE(MAX(revision),0) FROM events "
                                          "WHERE workspace=? AND task_id=? AND seq<=?",
                                          (workspace, key, since)).fetchone()[0]
-                    packet = {**packet, "since_revision": prior}
+                    packet = {**packet, "since_revision": prior, "since_seq": since}
                 yield packet
 
         def shortlist(terms: Query, effective_version: str | None):

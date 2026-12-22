@@ -23,7 +23,7 @@
 | `recommend` | `continuum_recommend` | Оценка различимости исходов с учётом времени, цены, риска и известных попыток. Нет исполнения. |
 | `finish` | `continuum_finish_task` | Названные `conclusions` должны быть поддержаны после применения новых записей. Пустой список — закрытие **без принятого вывода**. Не трактуйте текст результата как проверенный. |
 | `reopen` | `continuum_reopen_task` | Явная причина, новый следующий шаг, старый итог остаётся в истории. Повторно запросите аренду. |
-| `history` | `continuum_changes` | Идти с `after_seq=0`, затем по `next_seq`, пока `has_more`. Курсор не равен ревизии. |
+| `history` | `continuum_changes` | Начать с `after_seq=0` или `changes.after_seq` из карточки контекста (`history --task ID --after N`). Затем идти по `next_seq`, пока `has_more`. Не подставлять `after_revision`: это ревизия одной задачи. |
 | `impact`, `impact --confirm` | `continuum_impact`, `continuum_confirm_impact` | [Пересмотр по источнику](impact.md). Для подтверждения передать то же измерение и `digest`. |
 | `scan`, `scan --confirm` | `continuum_scan`, `continuum_confirm_scan` | Нужен операторский `--watch`. Страницы пересмотра: `digest` и `offset=next_offset`. Подтверждение после просмотра всех страниц. |
 | `rules`, `publish-rule`, `retire-rule` | `continuum_rules`, `continuum_publish_rule`, `continuum_retire_rule` | [Редакции правил](impact.md#правила-проекта) по ключу. Создание с ревизией 0. История по одному ключу, продолжение по `before_seq`. |

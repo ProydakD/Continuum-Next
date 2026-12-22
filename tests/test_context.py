@@ -85,6 +85,22 @@ class ActiveMemory(unittest.TestCase):
         self.assertEqual(final["changes"]["withdrawn"], ["cache-check"])
         self.assertEqual(first["matches"][0]["claims"][0]["state"], "supported")
 
+    def test_delta_links_to_event_cursor_across_interleaved_tasks(self):
+        task = self.store.create_task("Other", "Read", "Check")["id"]
+        self.store.claim_task(task, expected_revision=1)
+        cursor = self.store.context(task_id=task)["cursor"]
+        self.store.checkpoint_task(task, "Continue", "Batch", expected_revision=2, entries=[
+            {"kind": "claim", "id": f"part{i}", "text": "Draft"} for i in range(10)])
+        for scan in (False, True):
+            context = self.store.context(task_id=task, since=cursor, full_scan=scan)
+            changes = context["matches"][0]["changes"]
+            self.assertTrue(changes["read_history"])
+            self.assertEqual(changes["after_revision"], 2)
+            self.assertEqual(changes["after_seq"], cursor)
+            self.assertNotEqual(cursor, 2)
+            page = self.store.changes(changes["after_seq"], task_id=task)
+            self.assertEqual([event["revision"] for event in page["events"]], [3])
+
     def test_no_unknown_version_or_conditions_silently_admitted(self):
         result = self.store.context("пересчитаны", conditions="other", version="v1")
         self.assertFalse(any(c["usable"] for c in result["matches"][0]["claims"]))
