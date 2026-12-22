@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -429,6 +430,89 @@ class GlobalMemory(unittest.TestCase):
                 self.assertEqual(result["current"]["matches"][0]["claims"][0]["action"], "use")
                 with self.assertRaises(ValueError):
                     Archive(store.project).projects()
+
+    def test_archive_groups_fail_independently_but_do_not_resolve_ambiguity(self):
+        catalog, db, before = self.sample_archive()
+        pin = self.home / "dist/catalog.sha256"
+        row, = json.loads(catalog.read_bytes())["projects"]
+        bind(self.home, self.project.identity, wings=["orders"])
+        store = ProjectStore(resolve_project(self.path, self.home))
+        store.remember(**FACT)
+        archive = Archive(store.project)
+
+        def publish(*items):
+            catalog.write_bytes(json.dumps({"schema": 1, "projects": list(items)}).encode())
+            pin.write_text(sha256(catalog.read_bytes()).hexdigest(), encoding="ascii")
+
+        for group in ("summaries", "graph"):
+            publish(dict(row, group=group, verified=True), row)
+            page = archive.search("orders", "quantity")
+            hit, = page["matches"]
+            self.assertEqual(archive.show("orders", hit["task_id"])["text"], hit["preview"])
+            self.assertEqual(store.recall("quantity")["history"][0]["task_id"], hit["task_id"])
+            with self.assertRaises(ValueError):
+                archive.search("orders", "quantity", group=group)
+            with self.assertRaises(ValueError):
+                archive.projects()
+        for other in (row, dict(row, group=None), dict(row, verified=False)):
+            publish(row, other)
+            self.assertEqual(store.recall("quantity")["archive_errors"], ["orders"])
+        side = db.with_suffix(".json")
+        for ids in (None, "decision-01", [None], ["decision-01"], {"decision-01": True}):
+            side.write_bytes(json.dumps({"redacted": ids}).encode())
+            publish(dict(row, side_sha256=sha256(side.read_bytes()).hexdigest()))
+            result = store.recall("quantity")
+            self.assertEqual(result["current"]["matches"][0]["claims"][0]["action"], "use")
+            if not isinstance(ids, (list, dict)) or None in ids:
+                self.assertEqual(result["archive_errors"], ["orders"])
+            else:
+                self.assertTrue(result["history"][0]["redacted"])
+        self.assertEqual(sha256(db.read_bytes()).hexdigest(), before)
+
+    def test_invalid_multilingual_group_does_not_hide_active_recall(self):
+        try:
+            import numpy as np
+        except ImportError:
+            self.skipTest("optional numpy not installed")
+        catalog, _, _ = self.sample_archive()
+        bind(self.home, self.project.identity, wings=["orders"])
+        store = ProjectStore(resolve_project(self.path, self.home))
+        store.remember(**FACT)
+        archive = Archive(store.project)
+        task = archive.search("orders", "quantity")["matches"][0]["task_id"]
+        folder = catalog.parent / "passages"
+        folder.mkdir()
+        vector = np.zeros(384, dtype="<f4")
+        vector[0] = 1
+        model = SimpleNamespace(np=np, fingerprint="fixture", encode=lambda _: vector.tobytes())
+        raw = vector.tobytes() * 2
+        (folder / "export.f32").write_bytes(raw)
+        manifest = catalog.parent / "passages.json"
+        pin = self.home / "dist/passages.sha256"
+        valid = {"ids": [task], "starts": [0], "spans": [[0, 60]]}
+
+        def publish(parts, *, missing=False):
+            payload = json.dumps(parts).encode()
+            (folder / "export.json").write_bytes(payload)
+            entry = {"file": sha256(payload).hexdigest(), "vectors": sha256(raw).hexdigest(), "count": 1}
+            doc = {"source": sha256(catalog.read_bytes()).hexdigest(), "model": model.fingerprint,
+                   "groups": {} if missing else {"export": entry}}
+            manifest.write_bytes(json.dumps(doc).encode())
+            pin.write_text(sha256(manifest.read_bytes()).hexdigest(), encoding="ascii")
+
+        with patch("continuum_next.archive.embeddings.load", return_value=model):
+            publish(valid)
+            self.assertEqual(store.recall("quantity?")["history"][0]["task_id"], task)
+            for change in (None, {"ids": None}, {"ids": [[]]}, {"starts": [-1]}, {"starts": [True]},
+                           {"spans": [[]]}, {"spans": []}, {"spans": [["0"]]}):
+                with self.subTest(change=change):
+                    publish(valid | (change or {}), missing=change is None)
+                    result = store.recall("quantity?")
+                    self.assertEqual(result["archive_errors"], ["orders"])
+                    self.assertEqual(result["current"]["matches"][0]["claims"][0]["action"], "use")
+                    self.assertFalse(result["history"])
+                    with self.assertRaises(IntegrityError):
+                        archive.search("orders", "quantity?", mode="multilingual")
 
     def test_only_explicitly_bound_archive_is_searchable_and_never_accepted(self):
         catalog, db, before = self.sample_archive()

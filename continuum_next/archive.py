@@ -111,7 +111,7 @@ class Archive:
             raise ValueError("invalid archive pin")
         return pin
 
-    def _catalog(self, wing: str | None = None) -> list:
+    def _catalog(self, wing: str | None = None, group: str | None = None) -> list:
         if not self.project.wings:
             return []
         catalog = _verified(self.root / "catalog.json", self._pin("catalog"))
@@ -123,6 +123,9 @@ class Archive:
             if not isinstance(row, dict) or not isinstance(row.get("wing"), str):
                 raise ValueError("invalid archive wing")
             if row["wing"] not in self.project.wings or (wing is not None and row["wing"] != wing):
+                continue
+            # Не игнорируем строки без распознаваемой группы: их нельзя безопасно отделить.
+            if group is not None and row.get("group") in GROUPS and row["group"] != group:
                 continue
             _check_archive_row(row)
             rows.append(row)
@@ -140,13 +143,16 @@ class Archive:
     def _open(self, wing: str, group: str, *, hybrid: bool = False) -> tuple[Store, dict]:
         if wing not in self.project.wings or group not in GROUPS:
             raise ValueError("archive outside the active project binding")
-        matches = [r for r in self._catalog(wing) if r["group"] == group]
+        matches = self._catalog(wing, group)
         if len(matches) != 1:
             raise ValueError("missing or ambiguous project archive")
         item = matches[0]
         path = self.root / (item["key"] + ".sqlite3")
         _verified(path, item["dbsha"])
         side = _verified(path.with_suffix(".json"), item["side_sha256"]) if "side_sha256" in item else {}
+        redacted = side.get("redacted", [])
+        if not isinstance(redacted, (dict, list)) or not all(isinstance(key, str) for key in redacted):
+            raise IntegrityError("invalid archive redaction map")
         encoder = self.project.home / "model" if hybrid else None
         return _Snapshot(path, scope=wing, create=False, encoder_dir=encoder), side
 
@@ -154,23 +160,34 @@ class Archive:
         """Многоязычный профиль переноса: по одному голосу на запись, не на каждый её фрагмент."""
         index = _verified(self.root / "passages.json", self._pin("passages"))
         model = embeddings.load(self.project.home / "model-multilingual")
-        if index["source"] != self._pin("catalog") or index["model"] != model.fingerprint:
+        if index.get("source") != self._pin("catalog") or index.get("model") != model.fingerprint:
             raise IntegrityError("incompatible archive passage index")
-        entry = index["groups"][key]
+        groups = index.get("groups")
+        entry = groups.get(key) if isinstance(groups, dict) else None
+        if (not isinstance(entry, dict) or type(entry.get("count")) is not int or entry["count"] < 1
+                or not all(isinstance(entry.get(k), str) and DIGEST.fullmatch(entry[k]) for k in ("file", "vectors"))):
+            raise IntegrityError("invalid archive passage group")
         spans = _verified(self.root / "passages" / (key + ".json"), entry["file"])
         path = self.root / "passages" / (key + ".f32")
         _verified(path, entry["vectors"])
         np = model.np
         matrix = np.fromfile(path, dtype="<f4").reshape(-1, 384)
-        n = len(spans["ids"])
-        if not n or len(matrix) != n + entry["count"] or n != len(spans["starts"]):
+        ids, starts, parts = spans.get("ids"), spans.get("starts"), spans.get("spans")
+        if not all(isinstance(value, list) for value in (ids, starts, parts)):
+            raise IntegrityError("invalid archive passage lists")
+        n = len(ids)
+        if not n or len(matrix) != n + entry["count"] or n != len(starts) or len(parts) != entry["count"]:
             raise IntegrityError("invalid archive passage count")
+        if (not all(isinstance(task, str) for task in ids) or len(set(ids)) != n
+                or not all(type(pos) is int and 0 <= pos < len(parts) for pos in starts)
+                or any(left >= right for left, right in zip(starts, starts[1:]))):
+            raise IntegrityError("invalid archive passage offsets")
         vector = np.frombuffer(model.encode(query), dtype="<f4")
         whole = np.sum(matrix[:n] * vector, axis=1)
         similarities = np.sum(matrix[n:] * vector, axis=1)
-        relevance = (whole + np.maximum.reduceat(similarities, spans["starts"])) / 2
+        relevance = (whole + np.maximum.reduceat(similarities, starts)) / 2
         ranks = {task: 0.09 / pos for pos, task in enumerate(words[:5], 1)}
-        scores = relevance + np.asarray([ranks.get(task, 0.0) for task in spans["ids"]])
+        scores = relevance + np.asarray([ranks.get(task, 0.0) for task in ids])
         if float(scores.max()) < (0.40 if words else 0.50):
             return {}
         floor = max(0.30, float(np.median(relevance)) + 0.05)
@@ -178,10 +195,13 @@ class Archive:
         for i in np.argsort(-scores, kind="stable")[:limit]:
             if scores[i] < floor:
                 break
-            start = spans["starts"][i]
-            end = spans["starts"][i + 1] if i + 1 < n else len(similarities)
+            start = starts[i]
+            end = starts[i + 1] if i + 1 < n else len(similarities)
             at = start + int(np.argmax(similarities[start:end]))
-            selected[spans["ids"][i]] = spans["spans"][at][0]
+            part = parts[at]
+            if not isinstance(part, list) or not part or type(part[0]) is not int or part[0] < 0:
+                raise IntegrityError("invalid archive passage position")
+            selected[ids[i]] = part[0]
         return selected
 
     def search(self, wing: str, query: str, group: str = "notes", limit: int = 5, mode: str = "auto") -> dict:
