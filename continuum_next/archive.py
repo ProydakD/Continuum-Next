@@ -172,10 +172,15 @@ class Archive:
         cards = store.context(query, wing, limit=5 if selected == "multilingual" else limit,
                               semantic=selected != "lexical")
         words = [m["task_id"] for m in cards["matches"]]
-        offsets = (self._passages(store.path.stem, query, words, limit) if selected == "multilingual"
-                   else dict.fromkeys(words, 0))
+        if selected == "multilingual":
+            # Ещё одна позиция различает полную и усечённую страницы без чтения лишнего текста.
+            offsets = self._passages(store.path.stem, query, words, limit + 1)
+            omitted = None
+        else:
+            offsets = dict.fromkeys(words, 0)
+            omitted = cards["omitted_tasks"]
         matches = []
-        for task_id, position in offsets.items():
+        for task_id, position in list(offsets.items())[:limit]:
             origin, text = _note(store, wing, task_id)
             key = origin["id"]
             start = min(position, max(len(text) - 600, 0))
@@ -185,7 +190,7 @@ class Archive:
                             "source": (origin.get("source") or "")[:220] or None, "preview": preview,
                             "preview_offset": start, "has_more": len(text) > len(preview)})
         return _history(wing=wing, group=group, mode=mode, search_mode=selected, matches=matches,
-                        omitted_tasks=cards["omitted_tasks"] if selected != "multilingual" else None)
+                        omitted_tasks=omitted, has_more=bool(omitted) or len(offsets) > limit)
 
     def show(self, wing: str, task_id: str | None = None, drawer_id: str | None = None,
              group: str = "notes", offset: int = 0, limit: int = 2400) -> dict:

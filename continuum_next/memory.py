@@ -156,6 +156,8 @@ class ProjectStore(Store):
                 except (OSError, sqlite3.Error, ValueError, IntegrityError):
                     result["archive_errors"].append(wing)
                     continue
+                if page["has_more"]:
+                    result["history_omitted"] = True
                 pages.append([{"wing": wing, "action": "recheck", "usable": False,
                                "task_id": item["task_id"], "redacted": item["redacted"],
                                "preview": item["preview"][:360], "preview_offset": item["preview_offset"]}

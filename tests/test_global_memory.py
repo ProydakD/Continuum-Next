@@ -314,7 +314,8 @@ class GlobalMemory(unittest.TestCase):
 
         def page(wing, query, *, limit):
             size = {"orders": 3, "empty": 0, "delivery": 1}[wing]
-            return {"matches": [{"task_id": f"{wing}-{i}", "redacted": False, "preview": query,
+            return {"has_more": size > limit,
+                    "matches": [{"task_id": f"{wing}-{i}", "redacted": False, "preview": query,
                                  "preview_offset": 800 + i} for i in range(min(limit, size))]}
 
         with patch.object(Archive, "search", side_effect=page):
@@ -352,6 +353,15 @@ class GlobalMemory(unittest.TestCase):
         archive = Archive(approved)
         self.assertEqual(archive.projects()["total_archives"], 1)
         store = ProjectStore(approved)
+        limited = store.recall("quantity корзину", limit=1)
+        self.assertEqual(len(limited["history"]), 1)
+        self.assertTrue(limited["history_omitted"])
+        self.assertFalse(store.recall("quantity корзину", limit=2)["history_omitted"])
+        with patch.object(Archive, "_passages", return_value={limited["history"][0]["task_id"]: 0, "next": 0}):
+            page = archive.search("orders", "quantity", mode="multilingual", limit=1)
+            self.assertTrue(page["has_more"])
+            self.assertIsNone(page["omitted_tasks"])
+            self.assertEqual(len(page["matches"]), 1)
         result = store.recall("quantity")
         self.assertTrue(result["history"])
         self.assertFalse(result["history"][0]["usable"])
