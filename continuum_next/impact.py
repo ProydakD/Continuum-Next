@@ -144,17 +144,26 @@ def _reviews(store, conn: sqlite3.Connection, workspace: str):
 def _replacements(store, conn: sqlite3.Connection, workspace: str, changes: list[dict], returns: dict) -> dict:
     # При A → B → C → A заменяется C, а не значение B из первой квитанции.
     # Явное ограничение по предыдущей версии приоритетнее истории наблюдений.
+    fields = {i: differences(changes[i], previous) for i, previous in returns.items()}
+    needed = {(changes[i]["source"], changes[i]["conditions"], name)
+              for i, names in fields.items() for name in names if "previous_" + name not in changes[i]}
     latest = {}
-    for body in _reviews(store, conn, workspace):
-        for item in body["changes"]:
-            for name in IDENTITY:
-                if name in item:
-                    latest.setdefault((item["source"], item["conditions"], name), item[name])
+    if needed:
+        # _reviews идёт с конца. После первого совпадения более старые значения уже не влияют.
+        for body in _reviews(store, conn, workspace):
+            for item in body["changes"]:
+                for name in IDENTITY:
+                    key = item["source"], item["conditions"], name
+                    if name in item and key in needed:
+                        latest[key] = item[name]
+                        needed.remove(key)
+            if not needed:
+                break
     result = {}
     for i, previous in returns.items():
         observed = changes[i]
         result[i] = {}
-        for field in differences(observed, previous):
+        for field in fields[i]:
             key = observed["source"], observed["conditions"], field
             replaced = observed.get("previous_" + field, latest.get(key, previous[field]))
             if replaced != observed[field]:
