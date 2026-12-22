@@ -44,6 +44,20 @@ class Applicability(unittest.TestCase):
         self.assertEqual(result, self.store.context(full_scan=True, **args))
         return next(c for c in result["matches"][0]["claims"] if c["id"] == "B")
 
+    def test_select_names_the_projected_blocker(self):
+        entries = chain()
+        entries[0]["test"] = "calibrate"
+        entries[2]["test"] = "time-request"
+        self.store.checkpoint_task(self.key, "more", "paired", expected_revision=2, entries=entries)
+        packet = self.store.handoff(self.key)
+        row = select_claims(packet, ["B"], conditions="prod")["excluded"][0]
+        self.assertEqual(row["example_path"], ["B", "A"])
+        self.assertEqual(row["suggested_check"], "calibrate")
+        self.assertEqual(row["blocked_by"], ["A"])
+        staging = select_claims(packet, ["B"], conditions="staging")["excluded"][0]
+        self.assertEqual(staging["suggested_check"], "time-request")
+        self.assertEqual(staging["blocked_by"], [])
+
     def test_strict_atomic_then_add_and_withdraw_independent_support(self):
         before = self.store.audit()
         finish = dict(task_id=self.key, result="OK", expected_revision=2, conclusions=["B"], entries=chain())

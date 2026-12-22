@@ -53,12 +53,16 @@ def select_claims(packet: dict, ids: list[str], *, strict: bool = False,
             while claims[path[-1]]["state"] in ("needs_review", "needs_revalidation"):
                 parents = claims[path[-1]]["blocked_by"]
                 path.append(next((p for p in parents if claims[p].get("applicability") in UNUSABLE), parents[0]))
+            if claim["state"] == "supported":
+                path = decisions[key]["example_path"]
+                item["blocked_by"] = [p for p in claim["requires"]
+                                      if not decisions[p]["usable"] or p in path[1:2]]
+                item["reason"] = decisions[key]["reasons"][0]
+            else:
+                cause = claims[path[-1]]
+                item["reason"] = "watch_unconfirmed" if cause.get("watch_blocked") else cause["state"]
             reason = claims[path[-1]]
             item["example_path"] = path
-            item["reason"] = "watch_unconfirmed" if reason.get("watch_blocked") else reason["state"]
-            if claim["state"] == "supported":
-                item["example_path"] = decisions[key]["example_path"]
-                item["reason"] = decisions[key]["reasons"][0]
             if reason["conflicts_with"]:
                 item["conflicts_with"] = reason["conflicts_with"]
             if reason["withdrawal"]:
