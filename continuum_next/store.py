@@ -562,14 +562,13 @@ class Store:
         if staged:
             from . import staged_index
 
-            if self.encoder_dir is not None:
-                raise ValueError("staged rebuild currently requires a lexical index")
             with self._tx(write=True, defer_lock=True) as conn:
-                report = staged_index.prepare(conn, workspace, lambda key: self._packet(conn, workspace, key))
+                report = staged_index.prepare(conn, workspace, lambda key: self._packet(conn, workspace, key),
+                                              encoder_dir=self.encoder_dir)
                 if not staged_index.acquire(conn, workspace):
                     raise ConflictError("workspace changed during preparation; rebuild the index again")
                 self._prepare_write(conn)
-                staged_index.publish(conn, workspace)
+                staged_index.publish(conn, workspace, vectors="encoder" in report)
                 return report
         with self._tx(write=True) as conn:
             self._prepare_write(conn)

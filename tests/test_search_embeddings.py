@@ -63,6 +63,37 @@ class LocalEncoder(unittest.TestCase):
         self.assertEqual(upgraded.audit(), before)
         self.assertEqual(self.store.audit(), before)
 
+    def test_staged_vectors_match_and_allow_writes_during_encoding(self):
+        def vectors():
+            with self.store._tx() as conn:
+                return list(map(tuple, conn.execute("SELECT * FROM search_vectors ORDER BY task_id")))
+
+        peer = Store(self.store.path, actor="another")
+        encode = self.model.encode
+
+        def write_during_inference(text):
+            peer.create_task("During", "Encode", "Check", workspace="foreign", request_key="one")
+            return encode(text)
+
+        with patch.object(embeddings, "load", return_value=self.model):
+            self.store.rebuild_index("foreign")
+            report = self.store.rebuild_index()
+            old = vectors()
+            with patch.object(self.model, "encode", side_effect=write_during_inference):
+                self.assertEqual(self.store.rebuild_index(staged=True), report)
+            self.assertEqual(vectors(), old)
+            self.assertEqual(peer.audit("foreign")["events"], 2)
+            self.model.calls.clear()
+            result = self.store.context("ocean", semantic=True)
+            self.assertEqual(self.model.calls, ["ocean"])
+            self.assertEqual(result, self.store.context("ocean", semantic=True, full_scan=True))
+            with (patch.object(self.model, "encode", side_effect=ValueError("inference failed")),
+                  self.assertRaisesRegex(ValueError, "inference failed")):
+                self.store.rebuild_index(staged=True)
+            self.assertEqual(vectors(), old)
+            peer.rebuild_index(staged=True)
+            self.assertEqual([r[1] for r in vectors()], [self.outside])
+
     def test_explicit_opt_in_and_clear_errors_when_model_or_dependencies_are_missing(self):
         self.assertNotIn("encoder", self.store.context("clinic"))
         with self.assertRaisesRegex(ValueError, "model.onnx"):

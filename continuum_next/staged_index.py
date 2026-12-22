@@ -1,22 +1,31 @@
 """Временные строки живут только до закрытия одного соединения SQLite."""
+from pathlib import Path
 import sqlite3
 
 from . import embeddings, search_index
 
 
-def prepare(conn: sqlite3.Connection, workspace: str, read: search_index.Read) -> dict:
+def prepare(conn: sqlite3.Connection, workspace: str, read: search_index.Read, *,
+            encoder_dir: Path | None) -> dict:
+    writer = embeddings.Writer(conn, encoder_dir, staged=True) if encoder_dir is not None else None
     conn.execute("CREATE TEMP TABLE staged_events AS SELECT * FROM events WHERE workspace=?", (workspace,))
     conn.execute("CREATE TEMP TABLE staged_snapshots(workspace, task_id, version, retired, seq, checksum, packet)")
     conn.execute("CREATE TEMP TABLE staged_terms(workspace, token, task_id, in_title)")
     tasks = search_index._task_ids(conn, workspace)
     terms = 0
     for key in tasks:
-        snapshot, keys, title = search_index._projection(read(key))
+        packet = read(key)
+        snapshot, keys, title = search_index._projection(packet)
         conn.execute("INSERT INTO staged_snapshots VALUES(?,?,?,?,?,?,?)", snapshot)
         conn.executemany("INSERT INTO staged_terms VALUES(?,?,?,?)",
                          ((workspace, term, key, term in title) for term in sorted(keys)))
         terms += len(keys)
-    return dict(workspace=workspace, cursor=search_index._cursor(conn, workspace), tasks=len(tasks), terms=terms)
+        if writer:
+            writer.add(packet)
+    result = dict(workspace=workspace, cursor=search_index._cursor(conn, workspace), tasks=len(tasks), terms=terms)
+    if writer:
+        result["encoder"] = {"fingerprint": writer.encoder.fingerprint, "vectors": writer.count}
+    return result
 
 
 def acquire(conn: sqlite3.Connection, workspace: str) -> bool:
@@ -31,9 +40,12 @@ def acquire(conn: sqlite3.Connection, workspace: str) -> bool:
     """, (workspace, workspace)).fetchone()[0])
 
 
-def publish(conn: sqlite3.Connection, workspace: str) -> None:
+def publish(conn: sqlite3.Connection, workspace: str, *, vectors: bool) -> None:
     search_index.ensure_schema(conn)
     embeddings.clear(conn, workspace)
+    if vectors:
+        embeddings.ensure_cache(conn)
+        conn.execute("INSERT INTO search_vectors SELECT * FROM staged_vectors")
     for table in ("snapshots", "terms"):
         conn.execute(f"DELETE FROM search_{table} WHERE workspace=?", (workspace,))
         conn.execute(f"INSERT INTO search_{table} SELECT * FROM staged_{table}")

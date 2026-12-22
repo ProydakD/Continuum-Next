@@ -138,17 +138,26 @@ def clear(conn: sqlite3.Connection, workspace: str) -> None:
         conn.execute("DELETE FROM search_vectors WHERE workspace=?", (workspace,))
 
 
+def ensure_cache(conn: sqlite3.Connection) -> None:
+    conn.execute("""CREATE TABLE IF NOT EXISTS search_vectors (
+        workspace TEXT NOT NULL, task_id TEXT NOT NULL, head TEXT NOT NULL,
+        model TEXT NOT NULL, vector BLOB NOT NULL, checksum TEXT NOT NULL,
+        PRIMARY KEY(workspace, task_id))""")
+
+
 class Writer:
     """Запись кэша только в явном reindex, вместе с лексическим индексом."""
 
-    def __init__(self, conn: sqlite3.Connection, directory: str | Path):
+    def __init__(self, conn: sqlite3.Connection, directory: str | Path, *, staged: bool = False):
         self.conn = conn
         self.encoder = load(directory)
         self.count = 0
-        conn.execute("""CREATE TABLE IF NOT EXISTS search_vectors (
-            workspace TEXT NOT NULL, task_id TEXT NOT NULL, head TEXT NOT NULL,
-            model TEXT NOT NULL, vector BLOB NOT NULL, checksum TEXT NOT NULL,
-            PRIMARY KEY(workspace, task_id))""")
+        if staged:
+            conn.execute("CREATE TEMP TABLE staged_vectors(workspace, task_id, head, model, vector, checksum)")
+            self.insert = "INSERT INTO staged_vectors VALUES(?,?,?,?,?,?)"
+        else:
+            ensure_cache(conn)
+            self.insert = "INSERT INTO search_vectors VALUES(?,?,?,?,?,?)"
 
     def add(self, packet: dict) -> None:
         task = packet["task"]
@@ -156,7 +165,7 @@ class Writer:
             return
         row = (task["workspace"], task["id"], task["head"], self.encoder.fingerprint,
                self.encoder.encode(_document(packet)))
-        self.conn.execute("INSERT INTO search_vectors VALUES(?,?,?,?,?,?)", (*row, _checksum(*row)))
+        self.conn.execute(self.insert, (*row, _checksum(*row)))
         self.count += 1
 
 
