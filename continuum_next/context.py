@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from hashlib import sha256
 from heapq import nlargest
 from pathlib import Path
+import re
 from typing import Callable, Iterable
 
 from .compact import fit_context
@@ -11,6 +13,8 @@ from .freshness import UNUSABLE
 from .ledger import canonical, require_text
 from .planning import attempt_history
 from .search import Query, attempt_keys, document
+
+Shortlist = Callable[[Query, str | None, str | None], tuple[Iterable[dict], int, dict | None]]
 
 
 def _size(obj: object) -> int:
@@ -261,8 +265,8 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
              version: str | None, conditions: str | None, limit: int, max_bytes: int, since: int | None,
              semantic: bool | list[list[str]] = False, notices: dict | None = None,
              encoder_dir: str | Path | None = None, full_scan: bool = False,
-             for_use: bool = False, fit_compact: bool = False,
-             shortlist: Callable[[Query, str | None], tuple[Iterable[dict], int]] | None = None) -> dict:
+             for_use: bool = False, fit_compact: bool = False, page: str | None = None,
+             shortlist: Shortlist | None = None) -> dict:
     if type(limit) is not int or not 1 <= limit <= 20:
         raise ValueError("limit must be 1..20")
     if type(max_bytes) is not int or not 2048 <= max_bytes <= 262144:
@@ -287,15 +291,36 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
         result["watch"] = notices
     if terms.vectors:
         result["encoder"] = terms.vectors.info
+    after = None
+    if page is not None:
+        # Привязка к срезу, а не авторизация. Бюджет и размер следующей страницы можно менять.
+        criteria = sha256(canonical(["search-page/1", result, query, semantic, terms.terms]).encode()).hexdigest()
+
+        def continuation(task_id: str) -> str:
+            return task_id + "." + sha256((criteria + task_id).encode()).hexdigest()
+
+        if page != "first":
+            if not isinstance(page, str) or not re.fullmatch(r"[a-f0-9]{32}\.[a-f0-9]{64}", page):
+                raise ValueError("expected first or next_page from a previous search")
+            after = page[:32]
+            if page != continuation(after):
+                raise ValueError("search or snapshot changed; restart from the first page")
+        result["next_page"] = None
     if _size(result) > max_bytes:
         raise ValueError("max_bytes too small for version and conditions")
+    boundary = None
     if shortlist:
-        packets, result["omitted_tasks"] = shortlist(terms, version)
+        packets, result["omitted_tasks"], previous = shortlist(terms, version, after)
+        if previous is not None:
+            match = _match(previous, focus, terms, version)
+            if not match:
+                raise ValueError("previous match missing; restart from the first page")
+            boundary = match[0]
 
     def candidates():
         for packet in packets:
             match = _match(packet, focus, terms, version)
-            if match:
+            if match and (boundary is None or match[0] < boundary):
                 result["omitted_tasks"] += 1
                 yield match
 
@@ -303,6 +328,9 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
 
     def render(capacity: int) -> dict:
         page = {**result, "matches": []}
+        if "next_page" in result and result["omitted_tasks"] > 1:
+            # Резервируем место под маркер ровно той же длины до отбора карточек.
+            page["next_page"] = continuation("0" * 32)
         for match in ranked:
             card = _card(match, version, conditions, capacity - _size(page) - 1, for_use)
             if card is None:
@@ -313,6 +341,10 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
                 page["truncated"] = True
         if page["omitted_tasks"]:
             page["truncated"] = True
+        if "next_page" in result:
+            if not page["matches"] and page["omitted_tasks"]:
+                raise ValueError("max_bytes too small for a search page; increase the budget")
+            page["next_page"] = continuation(page["matches"][-1]["task_id"]) if page["omitted_tasks"] else None
         # Даже без карточек число пропусков может занять больше байтов, чем начальный ноль.
         if _size(page) > capacity:
             raise ValueError("max_bytes too small for version, conditions and omission counts")

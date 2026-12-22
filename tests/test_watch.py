@@ -63,7 +63,11 @@ class WatchTests(unittest.TestCase):
         self.assertEqual(baseline, s.audit())
         digest = s.scan()["digest"]
         self.assertEqual(preview["watch"]["digest"], digest)
+        first = s.context("Контракт", limit=1, page="first")
+        self.assertTrue(first["next_page"])
         self.contract.write_bytes(b"third")
+        with self.assertRaisesRegex(ValueError, "restart"):
+            s.context("Контракт", page=first["next_page"])
         with self.assertRaises(ConflictError):
             s.scan(confirm=digest)
         applied = s.scan(confirm=s.scan()["digest"])
