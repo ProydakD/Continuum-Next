@@ -1,6 +1,6 @@
 """Одна целевая версия для сводки, контекста и приёмки."""
 import asyncio
-from contextlib import redirect_stdout
+from contextlib import chdir, redirect_stdout
 import importlib.util
 from io import StringIO
 import json
@@ -96,6 +96,28 @@ class FocusVersion(unittest.TestCase):
         unknown = self.compare(store, key, "git:unresolved", "recheck")
         self.assertIn("version_unknown", unknown["warnings"][0]["reasons"])
         self.compare(store, key, revision, "use", version=revision)
+
+    def test_cli_select_with_unresolved_git_does_not_fall_back_to_task_version(self):
+        git = self.root / ".git"
+        git.mkdir()
+        (git / "HEAD").write_text("ref: refs/heads/missing", encoding="ascii")
+        home = self.root / "home"
+        store = ProjectStore(resolve_project(self.root, home))
+        key = self.task(store=store, measured="v1")
+
+        def select(*args):
+            output = StringIO()
+            with chdir(self.root), redirect_stdout(output):
+                code = cli.main(["--auto", "--home", str(home), "--strict", "--json",
+                                 "select", key, "B", "--conditions", "prod", *args])
+            self.assertEqual(code, 0)
+            return json.loads(output.getvalue())
+
+        live = select()
+        self.assertEqual(live["included"], [])
+        self.assertEqual(live["excluded"][0]["reason"], "version_unknown")
+        self.assertTrue(select("--version", "v1")["included"])
+        self.assertTrue(select("--at", "3")["included"])
 
     def test_plan_groups_by_each_tasks_target_unless_a_common_target_is_given(self):
         self.compare(self.store, self.task(None), None, "use")

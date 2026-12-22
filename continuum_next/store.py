@@ -414,6 +414,30 @@ class Store:
         with self._tx() as conn:
             return self._read(conn, task_id, self._validate_workspace(workspace))[0]
 
+    def pinned_handoff(self, task_id: str, workspace: str = "lab", revision: int | None = None,
+                       watch_digest: str | None = None) -> dict:
+        if watch_digest is None:
+            return self.handoff(task_id, workspace, revision)
+        if type(revision) is not int or revision < 1:
+            raise ValueError("pin the task revision with watch_digest")
+        packet = self.handoff(task_id, workspace)
+        if packet["task"]["revision"] != revision or packet.get("watch", {}).get("digest") != watch_digest:
+            raise ConflictError("watch preview changed; start with page one")
+        return packet
+
+    def select(self, task_id: str, ids: list[str], workspace: str = "lab", *, revision: int | None = None,
+               watch_digest: str | None = None, version: str | None = None,
+               conditions: str | None = None, strict: bool = False) -> dict:
+        from .selection import select_claims
+
+        live = revision is None or watch_digest is not None
+        target = self._target_version({}, version) if live else version
+        packet = self.pinned_handoff(task_id, workspace, revision, watch_digest)
+        if live and version is None and target != self._target_version({}, None):
+            raise ConflictError("Git HEAD changed while selecting claims; retry")
+        return select_claims(packet, ids, version=target, conditions=conditions,
+                             strict=applicability.flag(strict) or self.strict)
+
     def handoff(self, task_id: str, workspace: str = "lab", revision: int | None = None) -> dict:
         workspace = self._validate_workspace(workspace)
         signals = self._observe() if revision is None else []

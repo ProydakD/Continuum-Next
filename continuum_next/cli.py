@@ -15,7 +15,6 @@ from .ledger import unique_fields
 from .memory import ProjectStore
 from .planning import recommend
 from .projects import bind_archive, resolve_project
-from .selection import select_claims
 from .store import DEFAULT_DB, ConflictError, IntegrityError, Store
 
 
@@ -354,9 +353,8 @@ def execute(args: argparse.Namespace) -> dict | None:
     if cmd == "show":
         return store.handoff(args.task, ws, args.at)
     if cmd == "select":
-        version = args.version or (project.revision if project and not args.at else None)
-        return select_claims(store.handoff(args.task, ws, args.at), args.ids, version=version,
-                             conditions=args.conditions, strict=store.strict)
+        return store.select(args.task, args.ids, ws, revision=args.at, version=args.version,
+                            conditions=args.conditions)
     kw = dict(task_id=args.task, workspace=ws, expected_revision=args.rev)
     if cmd == "claim":
         return store.claim_task(**kw, lease_seconds=args.seconds)

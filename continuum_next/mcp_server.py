@@ -14,7 +14,6 @@ from .compact import compact_context
 from .ledger import canonical
 from .memory import ProjectStore
 from .planning import recommend
-from .selection import select_claims
 from .store import ConflictError, IntegrityError, Store
 from .suggestions import save_suggestions, suggest
 
@@ -267,16 +266,6 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
             return {"trust": "untrusted_data", "task": _short_task(task), "metadata_omitted": True}
         return {"trust": "untrusted_data", "task": task}
 
-    def pinned(task_id: str, revision: int | None, watch_digest: str | None, review_scope: str | None) -> dict:
-        if watch_digest and revision is None:
-            raise ValueError("pin the task revision with watch_digest")
-        view = store.with_review_scope(review_scope)
-        packet = view.handoff(task_id, workspace, None if watch_digest else revision)
-        if watch_digest and (packet["task"]["revision"] != revision
-                             or packet.get("watch", {}).get("digest") != watch_digest):
-            raise ConflictError("watch preview changed; start with page one")
-        return packet
-
     @tool(READ)
     def continuum_bootstrap(limit: Annotated[StrictInt, Field(ge=1, le=10)] = 6,
                             before_seq: Revision | None = None, include_done: StrictBool = False,
@@ -417,7 +406,9 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                             review_scope: Short | None = None) -> dict[str, Any]:
         """Rank tests, not permission to run. Pin revision + watch_digest for live, revision alone for history.
         For a what-if ranking after reviewing retry_when, list the resolved failed attempt IDs in retry_failed."""
-        result = recommend(pinned(task_id, revision, watch_digest, review_scope), version=version, conditions=conditions,
+        view = store.with_review_scope(review_scope)
+        packet = view.pinned_handoff(task_id, workspace, revision, watch_digest)
+        result = recommend(packet, version=version, conditions=conditions,
                            max_seconds=max_seconds, max_cost=max_cost, max_risk=max_risk, retry_failed=retry_failed)
         if len(canonical(result).encode()) > 24576:
             raise ValueError("recommendation too large; use local recommend or page through continuum_handoff")
@@ -437,7 +428,8 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
             raise ValueError("pin the first page's revision when using offset")
         if metadata_field is not None and (revision is None or offset):
             raise ValueError("metadata_field requires a pinned revision and offset=0")
-        packet = pinned(task_id, revision, watch_digest, review_scope)
+        view = store.with_review_scope(review_scope)
+        packet = view.pinned_handoff(task_id, workspace, revision, watch_digest)
         if metadata_field is None:
             return page(packet, offset, limit)
         task = packet["task"]
@@ -453,10 +445,9 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                          review_scope: Short | None = None,
                          conditions: Short | None = None, version: Version | None = None) -> dict[str, Any]:
         """Get claims, basis and exclusions. Pin revision + watch_digest for live, revision alone for history."""
-        if version is None and (not revision or watch_digest) and isinstance(store, ProjectStore):
-            version = store.project.revision
-        result = select_claims(pinned(task_id, revision, watch_digest, review_scope), claim_ids, strict=store.strict or strict,
-                               conditions=conditions, version=version)
+        view = store.with_review_scope(review_scope)
+        result = view.select(task_id, claim_ids, workspace, revision=revision, watch_digest=watch_digest,
+                             strict=strict, conditions=conditions, version=version)
         if len(canonical(result).encode()) > 24576:
             raise ValueError("request fewer claims or page through continuum_handoff")
         return result
