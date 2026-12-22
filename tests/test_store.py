@@ -103,6 +103,28 @@ class LeaseCases(StoreCase):
         with self.assertRaises(ValueError):
             self.b.checkpoint_task(second, "x", "y", expected_revision=2, entries=[observation("o", "unique")])
 
+    def test_pinned_bootstrap_keeps_order_state_and_filter_during_other_writes(self):
+        middle = self.a.create_task("B", "Work", "Step")["id"]
+        newest = self.a.create_task("C", "Work", "Step")["id"]
+        page = self.a.bootstrap(limit=1)
+        self.assertEqual(page["tasks"][0]["id"], newest)
+        self.b.claim_task(middle, expected_revision=1)
+        self.b.finish_task(middle, "LaterOnly", expected_revision=2)
+        self.b.create_task("D", "Work", "Step")
+        tail = self.a.bootstrap(before_seq=page["before_seq"], at_seq=page["cursor"])
+        self.assertEqual([t["id"] for t in tail["tasks"]], [middle, self.key])
+        self.assertEqual(tail["tasks"][0]["revision"], 1)
+        self.assertIsNone(tail["tasks"][0]["lease_active"])
+        self.assertEqual((tail["cursor"], tail["latest_seq"]), (3, 6))
+        self.assertIsNone(tail["before_seq"])
+        self.assertFalse(self.a.bootstrap(at_seq=3, include_done=True, query="LaterOnly")["tasks"])
+        self.assertEqual(self.a.bootstrap(include_done=True, query="LaterOnly")["tasks"][0]["id"], middle)
+        self.assertEqual(len(self.a.changes(tail["cursor"])["events"]), 3)
+        self.assertFalse(self.a.bootstrap(at_seq=0)["tasks"])
+        for invalid in (-1, True, 7):
+            with self.assertRaises(ValueError):
+                self.a.bootstrap(at_seq=invalid)
+
     def test_cursor_skips_others_and_pages_completed_work(self):
         other = self.a.create_task("Другое", "Цель", "Шаг")["id"]
         self.b.create_task("О", "П", "А", "elsewhere")

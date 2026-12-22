@@ -90,6 +90,7 @@ def parser() -> argparse.ArgumentParser:
     ls.add_argument("--all", action="store_true", help="включить завершённые")
     ls.add_argument("--query", help="подстрока в истории, включая отозванные записи")
     ls.add_argument("--before", type=int)
+    ls.add_argument("--at-seq", type=int, help="зафиксировать список по cursor первой страницы")
     ls.add_argument("--limit", type=int, default=12)
     for name, info in (("show", "восстановить задачу и основания выводов"),
                        ("select", "разделить допустимые и спорные варианты"),
@@ -285,7 +286,8 @@ def execute(args: argparse.Namespace) -> dict | None:
     if cmd == "init":
         return {"db": str(store.path), **store.audit(ws)}
     if cmd == "list":
-        return store.bootstrap(ws, args.limit, before_seq=args.before, include_done=args.all, query=args.query)
+        return store.bootstrap(ws, args.limit, before_seq=args.before, include_done=args.all, query=args.query,
+                               at_seq=args.at_seq)
     if cmd == "new":
         return store.create_task(args.title, args.objective, args.next, ws, args.key,
                                  version=args.version, related=args.related)
@@ -431,8 +433,10 @@ def render(result: dict) -> str:
         return render_task(result)
     if isinstance(result.get("tasks"), list):
         text = "\n\n".join(render_task(t) for t in result["tasks"]) or "Нет задач по этому фильтру."
+        if result["cursor"] != result["latest_seq"]:
+            text = f"Срез {result['cursor']}, сейчас {result['latest_seq']}. Перед записью перечитайте задачу.\n" + text
         if result["before_seq"]:
-            text += f"\nПродолжение: --before {result['before_seq']}"
+            text += f"\nПродолжение: --before {result['before_seq']} --at-seq {result['cursor']}"
         return text
     return json.dumps(result, indent=2, ensure_ascii=False)
 

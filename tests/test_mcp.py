@@ -147,6 +147,9 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                     await refused(b, "handoff", task_id=key, offset=1)
                     await call(b, "claim_task", task_id=key, expected_revision=3)
                     await call(b, "renew_lease", task_id=key, expected_revision=4)
+                    prior = await call(b, "bootstrap", at_seq=tasks[0]["updated_seq"])
+                    self.assertEqual(prior["tasks"][0]["revision"], 3)
+                    self.assertGreater(prior["latest_seq"], prior["cursor"])
                     await call(b, "checkpoint_task", task_id=key, expected_revision=5,
                                result="Сбой", next_step="Разобраться", entries=challenge)
                     page2 = await call(b, "handoff", task_id=key, revision=3, offset=1)
