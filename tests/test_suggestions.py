@@ -358,6 +358,30 @@ class Suggestions(unittest.TestCase):
         self.assertEqual(draft["entries"][0]["requires"], ["rows"])
         self.assertFalse(draft["auto_eligible"])
 
+    def test_named_dependencies_follow_the_matching_environment_in_all_permutations(self):
+        from itertools import permutations
+
+        linux = signal(check="unit", output="1 passed")
+        mac = {**linux, "conditions": "mac"}
+        link = signal(hypothesis="Клиент", depends_on=["unit"])
+        for signals in permutations([linux, mac, link]):
+            rows = list(signals)
+            preview = self.preview(rows)
+            self.assertFalse(preview["skipped"])
+            by_index = {c["signal"]: c for c in preview["candidates"]}
+            linked = by_index[rows.index(link)]["entries"][0]
+            self.assertEqual(linked["requires"], by_index[rows.index(linux)]["claims"])
+            group = next(group for group in preview["groups"] if rows.index(link) in group["signals"])
+            self.assertEqual(group["signals"], sorted([rows.index(linux), rows.index(link)]))
+        preview = self.preview([mac, link])
+        self.assertEqual(preview["skipped"][0]["reason"], "scope_mismatch")
+        rows = [mac, link, linux]
+        self.save(rows, accept=self.preview(rows)["digest"], groups=[1])
+        parent, dependent = self.store.handoff(self.key)["claims"]
+        self.assertEqual((parent["scope"], dependent["requires"]), ("linux", [parent["id"]]))
+        explicit = self.preview([signal(conditions="mac", hypothesis="Сравнить среды", depends_on=[parent["id"]])])
+        self.assertEqual(explicit["candidates"][0]["entries"][0]["requires"], [parent["id"]])
+
     def test_inferred_links_see_the_whole_report_regardless_of_line_order(self):
         self.publish({"kind": "claim", "id": "rows", "text": "Счётчик", "test": "test_rows"},
                      {"kind": "claim", "id": "format", "text": "Формат", "test": "test_format"})

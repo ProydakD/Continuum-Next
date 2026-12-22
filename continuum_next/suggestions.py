@@ -5,6 +5,7 @@ import json
 import operator
 import re
 from collections import defaultdict
+from collections.abc import Iterator
 from hashlib import sha256
 from typing import NamedTuple
 
@@ -182,6 +183,11 @@ def _target(label: str, ledger: Ledger, binding: str | None = None, *,
     return (matches[0] if matches else None), None
 
 
+def _dependency_target(name: str, ledger: Ledger, conditions: str) -> tuple[str | None, str | None]:
+    # Явный ID можно указать и для другой среды. Метка обязана совпасть по условиям.
+    return _target(name, ledger, conditions=None if name in ledger.claims else conditions)
+
+
 def _hypothesis(row: dict, ledger: Ledger, source: str, conditions: str) -> dict | str:
     check_fields(row, {"hypothesis"}, (*_COMMON, "depends_on", "inputs"))
     dependencies, inputs = row.get("depends_on", []), row.get("inputs", [])
@@ -189,7 +195,8 @@ def _hypothesis(row: dict, ledger: Ledger, source: str, conditions: str) -> dict
         raise ValueError("depends_on and inputs must be arrays of at most 16 labels in total")
     parents = []
     for label in dependencies:
-        target, error = _target(require_text(label, "depends_on", 500), ledger)
+        name = require_text(label, "depends_on", 500)
+        target, error = _dependency_target(name, ledger, conditions)
         if target is None:
             return error or "unknown_dependency"
         if target not in parents:
@@ -428,6 +435,26 @@ def _review_groups(candidates: list[dict], claims: dict) -> list[dict]:
     return sorted(groups, key=lambda group: group["id"])
 
 
+def _ordered_signals(rows: list[dict], ledger: Ledger) -> Iterator[tuple[int, dict]]:
+    # Между шагами генератора вызывающий код пополняет проекцию журнала.
+    # Не переставляем уже разрешимые ссылки из-за поздних дублей или сбоев.
+    deferred = []
+    by_source = []
+    for i, row in enumerate(rows):
+        labels = row.get("depends_on")
+        conditions = row.get("conditions")
+        if row.get("inputs"):
+            by_source.append((i, row))
+        elif ("hypothesis" in row and isinstance(labels, list) and isinstance(conditions, str)
+              and any(_dependency_target(s.strip(), ledger, conditions.strip())[0] is None
+                      for s in labels if isinstance(s, str))):
+            deferred.append((i, row))
+        else:
+            yield i, row
+    yield from deferred
+    yield from by_source
+
+
 def suggest(store: Store, task_id: str, signals: list[dict] | bytes | None = None, workspace: str = "lab") -> dict:
     """Подготовить кандидатов из массива сигналов или точных байтов JSON. Ничего не публикует."""
     workspace = store._validate_workspace(workspace)
@@ -461,8 +488,7 @@ def suggest(store: Store, task_id: str, signals: list[dict] | bytes | None = Non
     outcomes: dict[str, set[str]] = {}
     # Иначе из пакета «проверка A, гипотеза, проверка B» по одному источнику
     # получалась бы ложная связь с A, хотя итоговое соответствие неоднозначно.
-    ordered = sorted(enumerate(rows), key=lambda item: bool(item[1].get("inputs")))
-    for index, row in ordered:
+    for index, row in _ordered_signals(rows, ledger):
         if "job_state" in row and row["job_state"] not in ("passed", "failed"):
             skipped.append({"signal": index, "reason": "watch_" + row["job_state"]})
             continue
