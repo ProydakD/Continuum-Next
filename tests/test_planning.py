@@ -73,6 +73,19 @@ class PlanningRules(unittest.TestCase):
         self.assertEqual([r["gain"] for r in ranked], [1, 2 / 3, 2 / 3])
         self.assertEqual(result["skipped"], [{"id": "identical", "reasons": ["no_distinction"]}])
 
+    def test_equal_ratios_prefer_the_faster_experiment_before_rounding(self):
+        plan = dict(self.plans["compare"], id="a", seconds=33)
+        fast = dict(plan, id="b", seconds=22, outcomes=plan["outcomes"] + [{"id": "other", "excludes": []}])
+        for pair in ([plan, fast], [fast, plan]):
+            self.packet["experiments"] = pair
+            result = choose(self.packet)
+            self.assertEqual(result["recommended"], "b")
+            self.assertEqual([r["score"] for r in result["ranked"]], [1 / 33, 1 / 33])
+            json.dumps(result)
+        self.packet["experiments"] = [dict(plan, seconds=999999999),
+                                      dict(fast, seconds=666666667)]
+        self.assertEqual(choose(self.packet)["recommended"], "a")
+
     def test_cost_risk_and_limits(self):
         compare = self.plans["compare"]
         self.packet["experiments"] = [dict(compare, id="cost", cost=1), dict(compare, id="risk", risk=2), compare]

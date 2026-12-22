@@ -1,8 +1,8 @@
 """Выбор следующей проверки по явно объявленным исходам. Никаких запусков."""
 from __future__ import annotations
 
+from fractions import Fraction
 from itertools import combinations
-from math import fsum
 
 from . import applicability
 from .freshness import UNUSABLE
@@ -208,7 +208,7 @@ def _rank(plan: dict, remaining: set[str]) -> dict | None:
     # насколько различаются множества совместимых с гипотезами разбиений.
     patterns = {frozenset(o["excludes"]) for o in outcomes}
     profiles = [{pattern for pattern in patterns if h not in pattern} for h in tested]
-    gain = fsum(len(a ^ b) / len(a | b) for a, b in combinations(profiles, 2))
+    gain = sum(Fraction(len(a ^ b), len(a | b)) for a, b in combinations(profiles, 2))
     if not gain:
         return None
     separated = sum(a.isdisjoint(b) for a, b in combinations(profiles, 2))
@@ -272,7 +272,10 @@ def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int |
                 continue
             reasons.append("no_distinction")
         skipped.append({"id": key, "reasons": reasons})
+    # Даже 1/33 и (2/3)/22 не равны после двух округлений float.
     ranked.sort(key=lambda r: (-r["score"], r["risk"], r["seconds"], r["cost"], r["id"]))
+    for row in ranked:
+        row["gain"], row["score"] = float(row["gain"]), float(row["score"])
     return {"trust": "untrusted_data", "task_id": task["id"], "revision": task["revision"], "head": task["head"],
             "version": version, "conditions": conditions, "limits": limits, "hypothesis_states": states,
             "excluded_hypotheses": sorted(excluded), "remaining_hypotheses": sorted(remaining),
