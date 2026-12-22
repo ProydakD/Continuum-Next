@@ -1,10 +1,12 @@
 """Стоимость постраничного чтения одной цепочки в декодированиях, не в миллисекундах."""
+from hashlib import sha256
 import json
 from pathlib import Path
 import tempfile
 from unittest.mock import patch
 
 from continuum_next import Store
+from continuum_next.ledger import canonical
 
 
 def seed(store, size=120):
@@ -42,6 +44,15 @@ def measure():
             events, counts[f"task_{size}"] = pages(store, key, size)
             if reference != events:
                 raise ValueError("different results")
+        destination = Path(work) / "history.jsonl"
+        with patch.object(store, "_decode", wraps=store._decode) as decode:
+            receipt = store.export_history(key, destination)
+            counts["export"] = dict(calls=1, events=receipt["revision"], decodes=decode.call_count)
+        expected = b"".join((canonical(row) + "\n").encode() for row in reference)
+        if (destination.read_bytes() != expected or receipt["sha256"] != sha256(expected).hexdigest()
+                or receipt["bytes"] != len(expected) or receipt["revision"] != len(reference)
+                or receipt["head"] != reference[-1]["digest"]):
+            raise ValueError("history file differs from reference")
         if before != store.audit():
             raise ValueError("audit changed")
         return counts
