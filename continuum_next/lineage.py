@@ -68,41 +68,60 @@ def _common_basis(recorded, claim, decisions, incoming):
     return outgoing, None
 
 
+def chain(store, conn, current, decisions, *, version, conditions, strict, signals, pending):
+    workspace = current["task"]["workspace"]
+    recorded = current
+    claim, evidence = "rule", "primary"
+    steps = []
+    incoming = None
+    continuous = True
+    while True:
+        step = _step(recorded, current, claim, evidence, decisions)
+        continuous = continuous and step["usable"]
+        if continuous:
+            incoming, lost = _common_basis(recorded, claim, decisions, incoming)
+            if lost:
+                step["basis_break"] = lost
+                continuous = False
+        steps.append(step)
+        task = recorded["task"]
+        ref = _next_reference(task, claim, evidence)
+        if not ref:
+            break
+        prior, ledger = store._read(conn, ref["task_id"], workspace, ref["revision"])
+        if prior["head"] != ref["head"] or prior["updated_seq"] >= task["updated_seq"]:
+            raise IntegrityError("origin does not refer to an earlier matching revision")
+        recorded = ledger.packet(prior)
+        current = store._packet(conn, workspace, prior["id"], pending)
+        claim, evidence = ref["claim"], ref["evidence"]
+        store._restrict_context(conn, current, signals)
+        decisions = applicability.evaluate(current, version=version, conditions=conditions,
+                                            strict=strict, signals=signals)
+    return steps, continuous
+
+
+def summarize(steps, continuous):
+    result = dict(usable_with_origin=continuous, origin_steps=len(steps))
+    if not continuous:
+        step = next(s for s in steps if not s["usable"] or "basis_break" in s)
+        result["origin_issue"] = dict(task_id=step["task_id"], claim=step.get("basis_break", step["claim"]),
+                                      reason="basis_break" if "basis_break" in step else step["reasons"][0])
+    return result
+
+
 def trace(store, key, workspace, *, version, conditions, strict):
     version = require_text(version, "version", 128)
     conditions = require_text(conditions, "conditions", 500)
     task_id = rules.task_id(workspace, key)
     signals = store._observe()
-    steps = []
-    incoming = None
-    continuous = True
     with store._tx() as conn:
         pending, watch = store._pending(conn, workspace, signals)
         current = store._packet(conn, workspace, task_id, pending)
-        recorded = current
-        claim, evidence = "rule", "primary"
-        while True:
-            store._restrict_context(conn, current, signals)
-            decisions = applicability.evaluate(current, version=version, conditions=conditions,
-                                                strict=strict, signals=signals)
-            step = _step(recorded, current, claim, evidence, decisions)
-            continuous = continuous and step["usable"]
-            if continuous:
-                incoming, lost = _common_basis(recorded, claim, decisions, incoming)
-                if lost:
-                    step["basis_break"] = lost
-                    continuous = False
-            steps.append(step)
-            task = recorded["task"]
-            ref = _next_reference(task, claim, evidence)
-            if not ref:
-                break
-            prior, ledger = store._read(conn, ref["task_id"], workspace, ref["revision"])
-            if prior["head"] != ref["head"] or prior["updated_seq"] >= task["updated_seq"]:
-                raise IntegrityError("origin does not refer to an earlier matching revision")
-            recorded = ledger.packet(prior)
-            current = store._packet(conn, workspace, prior["id"], pending)
-            claim, evidence = ref["claim"], ref["evidence"]
+        store._restrict_context(conn, current, signals)
+        decisions = applicability.evaluate(current, version=version, conditions=conditions,
+                                            strict=strict, signals=signals)
+        steps, continuous = chain(store, conn, current, decisions, version=version, conditions=conditions,
+                                  strict=strict, signals=signals, pending=pending)
         return dict(schema="continuum.rule-trace/1", trust="untrusted_data", workspace=workspace,
                     key=key, version=version, conditions=conditions, strict=strict,
                     steps=steps, usable=steps[0]["usable"], usable_with_origin=continuous,

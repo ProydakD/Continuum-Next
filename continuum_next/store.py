@@ -702,7 +702,7 @@ class Store:
 
     def project_rules(self, workspace: str = "lab", *, key: str | None = None, scope: str | None = None,
                       history: bool = False, limit: int = 20, before_seq: int | None = None,
-                      digest: str | None = None,
+                      digest: str | None = None, with_origin: bool = False,
                       strict: bool = False, conditions: str | None = None, version: str | None = None) -> dict:
         strict = applicability.flag(strict) or self.strict
         workspace = self._validate_workspace(workspace)
@@ -710,6 +710,11 @@ class Store:
             raise ValueError("limit must be 1..100")
         if before_seq is not None and (type(before_seq) is not int or before_seq <= 0):
             raise ValueError("before_seq must be positive")
+        if applicability.flag(with_origin, "with_origin"):
+            if history:
+                raise ValueError("with_origin cannot be used with history")
+            version = require_text(version, "version", 128)
+            conditions = require_text(conditions, "conditions", 500)
         if history and (key is None or scope is not None):
             raise ValueError("history requires a key, not a scope")
         if scope is not None:
@@ -719,6 +724,7 @@ class Store:
         with self._tx() as conn:
             snapshot = _digest(dict(workspace=workspace, heads=_workspace_heads(conn, workspace),
                                     scope=scope, key=key, history=history, strict=strict, version=version,
+                                    **({"with_origin": True} if with_origin else {}),
                                     conditions=conditions, binding=conn.binding, signals=signals))
             if digest is not None and digest != snapshot:
                 raise ConflictError("rule snapshot changed; restart from the first page")
@@ -745,6 +751,13 @@ class Store:
                                                        strict=strict, signals=signals)
                     rule = rules.describe(packet, decisions["rule"])
                     if not rule["retired"] and (scope is None or scope == rule["scope"]):
+                        if with_origin and len(result) < limit:
+                            from .lineage import chain, summarize
+
+                            steps, continuous = chain(self, conn, packet, decisions, version=target,
+                                                      conditions=conditions, strict=strict,
+                                                      signals=signals, pending=pending)
+                            rule.update(summarize(steps, continuous))
                         result.append(rule)
                     if len(result) > limit:
                         break
