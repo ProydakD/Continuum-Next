@@ -296,6 +296,13 @@ def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int |
     for row in ranked:
         row["gain"], row["score"] = float(row["gain"]), float(row["score"])
     choice = ranked[0]["id"] if ranked else None
+    if objective == "one_probe" and ranked and ranked[0]["worst_remaining"] == len(remaining):
+        leader = ranked[0]
+        warnings.append({
+            "reason": "no_guaranteed_reduction", "experiment": choice,
+            "outcomes": [o["id"] for o in leader["outcomes"]
+                         if not o["excludes"] or o["id"] in leader["empty_outcomes"]],
+        })
     comparison = {}
     if compare_history:
         # Полнота исходного снимка проверена выше. Исключаем только попытки, не отзывы тезисов.

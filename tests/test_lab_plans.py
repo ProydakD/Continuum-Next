@@ -6,6 +6,7 @@ import unittest
 
 from continuum_next import Store
 
+from continuum_next.planning import recommend
 from continuum_next.recheck import _bundle
 
 
@@ -70,3 +71,23 @@ class AttemptScope(unittest.TestCase):
                     card = store.brief(task, conditions=target)
                     alert = dict(reason="review_attempt_source", attempt="a")
                     self.assertEqual(alert in card["warnings"], bench != "prod")
+
+
+class ProbeGuarantees(unittest.TestCase):
+    def test_only_warn_about_the_selected_probe(self):
+        plan = dict(id="trace", text="read", seconds=10, cost=0, risk=0, version="v1", conditions="prod",
+                    hypotheses=["input", "filter"], outcomes=[
+                        dict(id="first", excludes=["input"]), dict(id="second", excludes=["filter"])])
+        uncertain = dict(plan, id="quick", seconds=5, outcomes=plan["outcomes"] + [
+            dict(id="missing", excludes=[]), dict(id="bad_model", excludes=["input", "filter"])])
+        packet = dict(task=dict(id="task", revision=3, head="a" * 64),
+                      claims=[dict(id=k, state="proposed") for k in plan["hypotheses"]],
+                      experiments=[plan, uncertain])
+        options = dict(version="v1", conditions="prod")
+        self.assertFalse(recommend(packet, **options)["warnings"])
+        for limit in (4, 5, 10):
+            result = recommend(packet, **options, objective="one_probe", max_seconds=limit)
+            self.assertEqual(result["recommended"], {4: None, 5: "quick", 10: "trace"}[limit])
+            self.assertEqual(result["warnings"], [
+                dict(reason="no_guaranteed_reduction", experiment="quick", outcomes=["missing", "bad_model"])
+            ] if limit == 5 else [])
