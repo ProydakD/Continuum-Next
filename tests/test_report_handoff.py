@@ -1,0 +1,38 @@
+import json
+import tempfile
+import unittest
+from hashlib import sha256
+from pathlib import Path
+
+from continuum_next import Store
+from continuum_next.report import render_report
+
+
+class HandoffReportTests(unittest.TestCase):
+    def setUp(self):
+        folder = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.source = folder / "source.txt"
+        self.source.write_bytes(b"one")
+        watch = folder / "watch.json"
+        watch.write_text(json.dumps({"workspace": "lab", "sources": [
+            dict(kind="file", source="fixture", path=self.source.name, conditions="local")
+        ]}), encoding="utf-8")
+        self.store = Store(folder / "test.db", watch=watch, actor="pilot")
+        self.key = self.store.create_task("Замер", "Сравнить", "Проверить")["id"]
+        self.store.claim_task(self.key, expected_revision=1)
+        self.store.finish_task(self.key, "Готово", expected_revision=2, conclusions=["size"], entries=[
+            dict(kind="claim", id="size", text="Размер подходит"),
+            dict(kind="evidence", id="proof", text="3", source="fixture", claim="size",
+                 stance="supports", conditions="local", sha256=sha256(b"one").hexdigest()),
+        ])
+
+    def test_summary_distinguishes_acceptance_from_current_support(self):
+        original = self.store.handoff(self.key)
+        self.assertNotIn("Не применять", render_report(original))
+        self.source.write_bytes(b"two")
+        current = self.store.handoff(self.key)
+        self.assertEqual(original["task"]["head"], current["task"]["head"])
+        summary = render_report(current).split("<nav", 1)[0].split("<body>", 1)[1]
+        self.assertIn("Принятые выводы", summary)
+        self.assertIn("Не применять", summary)
+        self.assertIn("Размер подходит", summary)

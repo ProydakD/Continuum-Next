@@ -114,6 +114,15 @@ def _article(row: dict, body: str, state: str = "") -> str:
             f'<div>{body}{_details(row)}</div></article>')
 
 
+def _conclusion(row: dict) -> str:
+    warning = ""
+    if row["state"] != "supported":
+        warning = f'<b class="attention">Не применять: {_STATES[row["state"]].lower()}.</b> '
+    elif row.get("watch_blocked"):
+        warning = '<b class="attention">Не применять: нет подтверждения источника.</b> '
+    return f'<li>{_link(row["id"])} — {warning}{_text(row["text"])}</li>'
+
+
 def _claim(row: dict, observations: list, claims: dict) -> str:
     body = f'<p><b>{_text(row["text"])}</b></p>'
     if row.get("watch_blocked"):
@@ -237,7 +246,7 @@ def render_report(packet: dict) -> str:
         summary += f'<p><b>Следующий шаг</b><br>{_text(task["next_step"])}</p>'
     if task["conclusions"]:
         summary += '<p><b>Принятые выводы</b></p><ul>' + "".join(
-            f'<li>{_link(k)} — {_text(claims[k]["text"])}</li>' for k in task["conclusions"]) + "</ul>"
+            _conclusion(claims[k]) for k in task["conclusions"]) + "</ul>"
     elif task["status"] == "done":
         summary += "<p>Принятых выводов нет.</p>"
 
