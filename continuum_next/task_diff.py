@@ -11,6 +11,21 @@ def _claims(ledger: Ledger) -> dict[str, dict]:
             for key, c in ledger.assess().items()}
 
 
+def _evidence(ledger: Ledger) -> dict[str, dict]:
+    records = {}
+    for key, obs in ledger.evidence.items():
+        check = ledger.checks.describe(key).get("verification")
+        records[key] = {"claim": obs["claim"], "stance": obs["stance"], "published": obs["revision"],
+                        "state": "withdrawn" if key in ledger.withdrawn else ledger.checks.state(key),
+                        "last_check": check["number"] if check else None}
+    return records
+
+
+def _changes(old: dict, new: dict) -> list[dict]:
+    return [{"id": key, "before": old.get(key), "after": new.get(key)}
+            for key in old | new if old.get(key) != new.get(key)]
+
+
 def _header(task: dict) -> dict:
     return {key: task[key] for key in ("revision", "head", "status")}
 
@@ -19,8 +34,7 @@ def compare(left: tuple[dict, Ledger], right: tuple[dict, Ledger], binding: str 
     before, after = left[0], right[0]
     old = _claims(left[1])
     new = old if left is right else _claims(right[1])
-    changes = [{"id": key, "before": old.get(key), "after": new.get(key)}
-               for key in dict.fromkeys((*old, *new)) if old.get(key) != new.get(key)]
+    changes = _changes(old, new)
     fields = (before.keys() | after.keys()) - {"revision", "head", "updated_seq"}
     return {
         "schema": "continuum.task-diff/1", "trust": "untrusted_data", "view": "historical",
@@ -28,6 +42,7 @@ def compare(left: tuple[dict, Ledger], right: tuple[dict, Ledger], binding: str 
         "before": _header(before), "after": _header(after),
         "changed_fields": sorted(k for k in fields if before.get(k) != after.get(k)),
         "claims": changes, "unchanged_claims": len(old.keys() | new.keys()) - len(changes),
+        "evidence": [] if left is right else _changes(_evidence(left[1]), _evidence(right[1])),
     }
 
 
@@ -43,5 +58,19 @@ def render_diff(result: dict) -> str:
         line = f"{row['id']}: {old.get('state', '—')} → {new.get('state', '—')}"
         if new.get("blocked_by"):
             line += " · зависит от: " + ", ".join(new["blocked_by"])
+        if old.get("state") == new.get("state"):
+            line += (f" · редакция {old['published']} → {new['published']}"
+                     f" · за {old['support_sources']} → {new['support_sources']}"
+                     f" · против {old['counter_sources']} → {new['counter_sources']}")
+        lines.append(line)
+    if result["evidence"]:
+        lines.append("Свидетельства:")
+    for row in result["evidence"]:
+        old, new = row["before"] or {}, row["after"] or {}
+        line = f"{row['id']} ({(new or old)['claim']}): {old.get('state', '—')} → {new.get('state', '—')}"
+        if old and new and old["published"] != new["published"]:
+            line += f" · редакция {old['published']} → {new['published']}"
+        if new.get("last_check"):
+            line += f" · сверка №{new['last_check']}"
         lines.append(line)
     return "\n".join(lines)

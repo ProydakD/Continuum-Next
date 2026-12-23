@@ -34,6 +34,8 @@ class TaskDiff(unittest.TestCase):
             for row in report["claims"]:
                 self.assertEqual(row[side]["state"], states[row["id"]])
         self.assertIn("match: supported → needs_revalidation · зависит от: count", render(report))
+        self.assertIn("sample (count): verified → stale · сверка №2", render(report))
+        self.assertEqual([row["id"] for row in report["evidence"]], ["sample"])
         for text in ("В экспорте", "export.csv", "Пересчитать", "Bob"):
             self.assertNotIn(text, json.dumps(report, ensure_ascii=False))
         self.assertEqual(self.store.audit(), anchor)
@@ -53,3 +55,20 @@ class TaskDiff(unittest.TestCase):
             self.store.task_diff(self.key, "other", from_revision=1, to_revision=3)
         with self.assertRaises(PermissionError):
             Store(self.db, scope="other").task_diff(self.key, from_revision=1, to_revision=3)
+
+    def test_replacing_one_source_does_not_inflate_claim_counts(self):
+        store = self.store
+        key = store.create_task("test", "prove", "go")["id"]
+        store.claim_task(key, expected_revision=1)
+        proof = dict(kind="evidence", id="first", claim="price", source="internal", text="one", stance="supports")
+        store.checkpoint_task(key, "more", "test", expected_revision=2, release=False, entries=[
+            dict(kind="claim", id="price", text="fixed"), proof])
+        store.checkpoint_task(key, "more", "test", expected_revision=3, release=False, entries=[
+            dict(kind="withdraw", target="first", reason="old"), dict(proof, id="second", source="recount")])
+        report = store.task_diff(key, from_revision=3, to_revision=4)
+        self.assertEqual(report["claims"], [])
+        self.assertEqual(report["unchanged_claims"], 1)
+        first, second = report["evidence"]
+        self.assertEqual((first["id"], first["after"]["state"]), ("first", "withdrawn"))
+        self.assertEqual((second["id"], second["before"], second["after"]["state"]), ("second", None, "reported"))
+        self.assertNotIn("recount", json.dumps(report))
