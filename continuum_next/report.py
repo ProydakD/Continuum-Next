@@ -226,6 +226,7 @@ def _research(row: dict, attempts: list | None = None) -> str:
             body += _refs("Свидетельство", [row["evidence_id"]])
         if "source_state" in row:
             body += _status(row["source_state"])
+        body += _refs("Блокируют основание", row.get("blocked_by", []))
         if "source_check" in row:
             number = _text(row["source_check"])
             body += f'<p><a href="#check-{number}">Сверка основания № {number}</a></p>'

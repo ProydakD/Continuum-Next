@@ -8,6 +8,11 @@ from continuum_next import Store
 from continuum_next.report import render_report
 
 
+def example(name):
+    path = Path(__file__).resolve().parents[1] / "examples" / f"{name}.json"
+    return json.loads(path.read_bytes())
+
+
 class HandoffReportTests(unittest.TestCase):
     def setUp(self):
         folder = Path(self.enterContext(tempfile.TemporaryDirectory()))
@@ -87,10 +92,6 @@ class HandoffReportTests(unittest.TestCase):
         self.assertNotIn("#entry-size", index)
 
     def test_plan_links_only_its_own_attempts(self):
-        def example(name):
-            path = Path(__file__).resolve().parents[1] / "examples" / f"{name}.json"
-            return json.loads(path.read_bytes())
-
         task = self.store.create_task("План", "Сравнить", "Начать")["id"]
         self.store.claim_task(task, expected_revision=1)
         entries = example("plan") + example("plan-failure") + example("plan-observation")
@@ -100,3 +101,19 @@ class HandoffReportTests(unittest.TestCase):
         self.assertIn("История попыток", plan)
         self.assertIn('href="#entry-compare-1"', plan)
         self.assertNotIn('href="#entry-trace-1"', plan)
+
+    def test_attempt_points_to_missing_prerequisite_of_its_evidence(self):
+        task = self.store.create_task("Опыт", "Исследовать", "Начать")["id"]
+        self.store.claim_task(task, expected_revision=1)
+        plan = example("plan")
+        plan[0]["requires"] = ["timer"]
+        attempt, = example("plan-observation")
+        evidence = dict(kind="evidence", id="log", claim="input", text="15", stance="supports",
+                        source=attempt["source"], conditions=attempt["conditions"], version="log:1")
+        entries = [dict(kind="claim", id="timer", text="Таймер исправен"), *plan, evidence,
+                   dict(attempt, evidence_id="log")]
+        self.store.checkpoint_task(task, "Далее", "Готово", entries=entries, expected_revision=2)
+        packet = self.store.handoff(task)
+        self.assertEqual(packet["attempts"][0]["blocked_by"], ["timer"])
+        card = render_report(packet).split('id="entry-trace-1"', 1)[1].split("</article>", 1)[0]
+        self.assertIn('href="#entry-timer"', card)
