@@ -9,9 +9,9 @@
 Из корня репозитория в PowerShell на Python 3.11+. Пилот проверяет оба архива сравнения без платных вызовов, повторяет отбор оснований и проверку применимости, создаёт **новый** журнал. Если файл уже есть, пропустите строку с `--save-as`. Проверка без сохранения: `python -B tools/development_pilot.py`.
 
 ```powershell
-$db = ".continuum-next/development-pilot-24.sqlite3"
+$db = ".continuum-next/development-pilot-25.sqlite3"
 if (-not (Test-Path -LiteralPath $db)) { python -B tools/development_pilot.py --save-as $db }
-$cn = @("-B", "-m", "continuum_next", "--db", $db, "--workspace", "continuum-next", "--watch", "continuum.pilot-24.watch.json")
+$cn = @("-B", "-m", "continuum_next", "--db", $db, "--workspace", "continuum-next", "--watch", "continuum.pilot-25.watch.json")
 python @cn list
 python @cn context "MemPalace"
 python @cn context "MemPalace" --for-use
@@ -20,7 +20,9 @@ python @cn scan
 python @cn mcp-config
 ```
 
-В [пилоте](../tools/development_pilot.py) семь цепочек: три завершённых исследования, связанное с исходными измерениями правило и три открытые задачи. Один участник записывает результаты, другой находит основания без истории чата. [Манифест нового пилота](../continuum.pilot-24.watch.json) включает [снимок 24](../artifacts/suggestions-24/summary.json). В нём те же связи, что и в 05 и 23, но четыре новых предупреждения о ручной проверке порога. Существующие базы пилота 2.3 открывайте с их прежним `continuum.watch.json`. `mcp-config` только печатает настройки. Для запуска сервера нужно окружение с дополнением `mcp`. Личную базу MemPalace импортировать не нужно.
+В [пилоте](../tools/development_pilot.py) семь цепочек: три завершённых исследования, связанное с исходными измерениями правило и три открытые задачи. Один участник записывает результаты, другой находит основания без истории чата. [Манифест нового пилота](../continuum.pilot-25.watch.json) включает [снимок 25](../artifacts/suggestions-25/summary.json) и [контроль 24](../artifacts/suggestions-24/summary.json). На восьми передачах совпали все привязки и предупреждения, включая четыре подсказки о ручной проверке порога, добавленные после серии 23. Переименование теста по-прежнему требует проверки человеком.
+
+Существующие базы пилотов 2.3 и 2.4 открывайте со своими прежними манифестами: `continuum.watch.json` и `continuum.pilot-24.watch.json` соответственно. `mcp-config` только печатает настройки. Для запуска сервера нужно окружение с дополнением `mcp`. Личную базу MemPalace импортировать не нужно.
 
 **Если вы уже ведёте задачи в 1.0**, не указывайте старый файл в `--save-as`. Остановите пишущие клиенты, сделайте проверенную копию через `python -B -m continuum_next --db OLD.sqlite3 upgrade NEW.sqlite3` и работайте с ней. Для нового проекта используйте другие `--db` и `--workspace`, без нашего манифеста или со своим. Первая запись 2.0 в базу 1.0 меняет номер схемы; исходник — точка возврата.
 

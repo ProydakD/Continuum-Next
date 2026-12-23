@@ -1,0 +1,288 @@
+{
+  "schema": "continuum.handoff-comparison/1",
+  "fixture_sha256": "84996cae11c638b332ef19cac13a171463cd18cbc82d76c66640929e13d4cd44",
+  "suggestions_sha256": "932bf4aaf1c9285c4d6749bd45f6074dcee4bcf1c9c3429831c5b4c018a66b5f",
+  "receipts_sha256": "a8a08d154b00d8ca32491dcebcada672c6fc1ed6d26f8151cd38c59c68b0cda5",
+  "node_junit_sha256": "f7c3021ed8e96897373dead15c35ed29362dff95c04a93788a528ec9f3f39ccb",
+  "cases": 8,
+  "signals": 30,
+  "manual": 17,
+  "proposed": 17,
+  "published": 0,
+  "exact": 7,
+  "errors": {
+    "missed_bases": 0,
+    "wrong_types": 0,
+    "false_links": 2,
+    "missing_links": 2,
+    "duplicates": 0,
+    "extra": 0
+  },
+  "generation_ms": 59.611,
+  "reviewer": null,
+  "review_seconds": null,
+  "correction_seconds": null,
+  "corrected_exact": null,
+  "trials": [
+    {
+      "topic": "Передача проверки выгрузки",
+      "labels": [
+        [
+          1,
+          "test",
+          [
+            "rows"
+          ]
+        ],
+        [
+          3,
+          "counterexample",
+          [
+            "format"
+          ]
+        ]
+      ],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 0,
+        "missing_links": 0,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 8.271,
+      "warnings": []
+    },
+    {
+      "topic": "Предельная задержка и другой стенд",
+      "labels": [
+        [
+          0,
+          "observation",
+          [
+            "latency"
+          ]
+        ],
+        [
+          2,
+          "counterexample",
+          [
+            "latency"
+          ]
+        ],
+        [
+          3,
+          "observation",
+          [
+            "format"
+          ]
+        ]
+      ],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 0,
+        "missing_links": 0,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 7.353,
+      "warnings": [
+        [
+          0,
+          "У вывода нет точного машинного критерия. Вручную сверьте порог и смысл замера."
+        ],
+        [
+          2,
+          "У вывода нет точного машинного критерия. Вручную сверьте порог и смысл замера."
+        ],
+        [
+          3,
+          "У вывода нет точного машинного критерия. Вручную сверьте порог и смысл замера."
+        ]
+      ]
+    },
+    {
+      "topic": "Зависимости и неподтверждённое предположение",
+      "labels": [
+        [
+          0,
+          "dependency",
+          [
+            "format"
+          ]
+        ],
+        [
+          1,
+          "dependency",
+          [
+            "format",
+            "rows"
+          ]
+        ],
+        [
+          2,
+          "hypothesis",
+          []
+        ]
+      ],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 0,
+        "missing_links": 0,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 7.845,
+      "warnings": []
+    },
+    {
+      "topic": "Сбой инфраструктуры не опровергает контракт",
+      "labels": [
+        [
+          0,
+          "attempt",
+          [
+            "rows"
+          ]
+        ],
+        [
+          1,
+          "attempt",
+          [
+            "format"
+          ]
+        ],
+        [
+          3,
+          "counterexample",
+          [
+            "client"
+          ]
+        ]
+      ],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 0,
+        "missing_links": 0,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 8.014,
+      "warnings": []
+    },
+    {
+      "topic": "Две версии контракта",
+      "labels": [
+        [
+          1,
+          "counterexample",
+          [
+            "rows"
+          ]
+        ]
+      ],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 0,
+        "missing_links": 0,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 7.298,
+      "warnings": [
+        [
+          1,
+          "У вывода нет точного машинного критерия. Вручную сверьте порог и смысл замера."
+        ]
+      ]
+    },
+    {
+      "topic": "Node.js: один успех и один незавершённый запуск",
+      "labels": [
+        [
+          0,
+          "test",
+          [
+            "client"
+          ]
+        ],
+        [
+          1,
+          "attempt",
+          [
+            "client"
+          ]
+        ],
+        [
+          2,
+          "counterexample",
+          [
+            "client"
+          ]
+        ]
+      ],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 0,
+        "missing_links": 0,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 8.01,
+      "warnings": []
+    },
+    {
+      "topic": "Мусор и неподписанные заметки",
+      "labels": [],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 0,
+        "missing_links": 0,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 5.667,
+      "warnings": []
+    },
+    {
+      "topic": "Смена имени проверки: владелец связывает export_row_count с rows",
+      "labels": [
+        [
+          0,
+          "test",
+          [
+            "new:export_row_count"
+          ]
+        ],
+        [
+          1,
+          "dependency",
+          [
+            "new:export_row_count"
+          ]
+        ]
+      ],
+      "errors": {
+        "missed_bases": 0,
+        "wrong_types": 0,
+        "false_links": 2,
+        "missing_links": 2,
+        "duplicates": 0,
+        "extra": 0
+      },
+      "generation_ms": 7.153,
+      "warnings": [
+        [
+          0,
+          "Нет привязки к прежнему выводу в этих условиях. Если проверку переименовали, сверьте ID для claim."
+        ]
+      ]
+    }
+  ]
+}

@@ -16,7 +16,7 @@ from experiments import comparison
 from tools import benchmark_suggestions
 
 ROOT = Path(__file__).resolve().parents[1]
-WATCH = ROOT / "continuum.pilot-24.watch.json"
+WATCH = ROOT / "continuum.pilot-25.watch.json"
 WS = "continuum-next"
 
 
@@ -49,21 +49,22 @@ def _verify() -> tuple[str, str, str]:
     observed = benchmark_suggestions.run()
     original = json.loads((ROOT / "artifacts/suggestions-05/summary.json").read_bytes())
     previous = json.loads((ROOT / "artifacts/suggestions-23/summary.json").read_bytes())
-    current = json.loads((ROOT / "artifacts/suggestions-24/summary.json").read_bytes())
+    with_warnings = json.loads((ROOT / "artifacts/suggestions-24/summary.json").read_bytes())
+    current = json.loads((ROOT / "artifacts/suggestions-25/summary.json").read_bytes())
     for field in ("suggestions_sha256", "receipts_sha256", "node_junit_sha256"):
         if observed[field] != current[field]:
-            raise ValueError(f"изменился код пилота 2.4: {field}")
+            raise ValueError(f"изменился код пилота 2.5: {field}")
     # Единственное изменение разметки: четыре явные подсказки для ручного контроля порога.
     warning = "У вывода нет точного машинного критерия. Вручную сверьте порог и смысл замера."
     added = {1: [0, 2, 3], 4: [1]}
-    for reference in (original, previous, current):
+    for reference in (original, previous, with_warnings, current):
         for field in ("fixture_sha256", "cases", "signals", "manual", "proposed", "published", "exact", "errors"):
             if observed[field] != reference[field]:
                 raise ValueError(f"разошлись результаты подбора оснований: {field}")
         pairs = zip(observed["trials"], reference["trials"], strict=True)
         for i, (actual, expected) in enumerate(pairs):
             warnings = expected["warnings"]
-            if reference is not current:
+            if reference is original or reference is previous:
                 warnings = warnings + [[index, warning] for index in added.get(i, [])]
             if (actual["warnings"] != warnings
                     or any(actual[field] != expected[field] for field in ("topic", "labels", "errors"))):
@@ -120,6 +121,7 @@ def start(destination: Path | None = None) -> dict:
             "parser": "Проверена версия разбора результатов тестов.",
             "engine": "Отбор выполнен заново, без публикации.",
             "node": "Сверен отпечаток разбора Node JUnit.",
+            "warnings": "Привязки и предупреждения сопоставлены со снимком 2.4.",
             "previous": "Отдельно проверена разница четырёх предупреждений с серией 2.3.",
             "baseline": "Проверены исторические привязки, ошибки и предупреждения."})
         guarded = _record(store, digests, "reuse", "Применение решений после изменения API", actions, {
