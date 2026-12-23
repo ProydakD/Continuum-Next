@@ -74,6 +74,24 @@ class TaskDiff(unittest.TestCase):
         self.assertEqual((second["id"], second["before"], second["after"]["state"]), ("second", None, "reported"))
         self.assertNotIn("recount", json.dumps(report))
 
+    def test_contested_claim_can_change_its_opponent_without_changing_votes(self):
+        def pair(name):
+            return [dict(kind="claim", id=name, text="claim", alternatives=[] if name == "a" else ["a"]),
+                    dict(kind="evidence", id=name + "1", source=name, claim=name, text="sample", stance="supports")]
+
+        s = self.store
+        key = s.create_task("test", "choose", "go")["id"]
+        s.claim_task(key, expected_revision=1)
+        s.checkpoint_task(key, "next", "obs", entries=pair("a") + pair("b"), expected_revision=2, release=False)
+        removed = dict(kind="withdraw", target="b", reason="wrong")
+        s.checkpoint_task(key, "next", "obs", entries=[removed] + pair("c"), expected_revision=3)
+        result = s.task_diff(key, from_revision=3, to_revision=4)
+        self.assertEqual([row["id"] for row in result["claims"]], ["a", "b", "c"])
+        self.assertEqual(result["unchanged_claims"], 0)
+        self.assertEqual([(edge["other"], edge["change"]) for edge in result["conflicts"] if edge["claim"] == "a"],
+                         [("b", "removed"), ("c", "added")])
+        self.assertIn("a: − b\na: + c", render(result))
+
     def test_round_trip_has_activity_and_task_scoped_cursor_bounds(self):
         store = self.store
         key = store.create_task("test", "prove", "go")["id"]

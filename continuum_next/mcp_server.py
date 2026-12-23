@@ -535,7 +535,7 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
         view = store.with_review_scope(review_scope)
         report = view.task_diff(task_id, workspace, from_revision=from_revision, to_revision=to_revision)
         report["digest"] = sha256(canonical(report).encode()).hexdigest()
-        return _impact_page(report, offset, digest, ("claims", "evidence"))
+        return _impact_page(report, offset, digest, ("claims", "evidence", "conflicts"))
 
     @tool(READ)
     def continuum_changes(after_seq: Offset = 0, task_id: TaskId | None = None, at_seq: Offset | None = None,

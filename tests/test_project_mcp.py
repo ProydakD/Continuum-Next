@@ -44,7 +44,7 @@ class ProjectMCP(unittest.IsolatedAsyncioTestCase):
         store.claim_task(key, "demo", expected_revision=1)
         entries = []
         for i in range(23):
-            entries.extend([dict(kind="claim", id=f"a{i}", text="old"),
+            entries.extend([dict(kind="claim", id=f"a{i}", text="old", alternatives=["a0"] if i else []),
                             dict(kind="evidence", id=f"p{i}", claim=f"a{i}", source="one",
                                  stance="supports", text="sample")])
         store.checkpoint_task(key, "review", "ok", "demo", expected_revision=2, entries=entries)
@@ -52,21 +52,22 @@ class ProjectMCP(unittest.IsolatedAsyncioTestCase):
         expected = store.task_diff(workspace="demo", **args)
         async with self.connect() as self.client:
             page = await self.call("task_diff", **args)
-            self.assertEqual(page["totals"], {"claims": 23, "evidence": 23})
+            self.assertEqual(page["totals"], {"claims": 23, "evidence": 23, "conflicts": 44})
             self.assertEqual(page["digest"], sha256(canonical(expected).encode()).hexdigest())
             self.assertEqual(page["next_offset"], 20)
             await self.call("task_diff", **args, offset=20, error=True)
             pinned = dict(args, offset=20, digest=page["digest"])
-            for other in ({"from_revision": 2}, {"review_scope": "project"}, {"offset": 50}):
+            for other in ({"from_revision": 2}, {"review_scope": "project"}, {"offset": 91}):
                 await self.call("task_diff", **(pinned | other), error=True)
             store.claim_task(key, "demo", expected_revision=3)
             anchor = store.audit("demo")
-            second = await self.call("task_diff", **pinned)
-            self.assertEqual(second["next_offset"], 40)
-            last = await self.call("task_diff", **dict(pinned, offset=second["next_offset"]))
-            self.assertIsNone(last["next_offset"])
-            for group in ("claims", "evidence"):
-                self.assertEqual(page[group] + second[group] + last[group], expected[group])
+            pages = [page]
+            for offset in (20, 40, 60, 80):
+                self.assertEqual(pages[-1]["next_offset"], offset)
+                pages.append(await self.call("task_diff", **dict(pinned, offset=offset)))
+            self.assertIsNone(pages[-1]["next_offset"])
+            for group in ("claims", "evidence", "conflicts"):
+                self.assertEqual([row for part in pages for row in part[group]], expected[group])
             self.assertEqual(anchor, store.audit("demo"))
 
     async def test_rule_trace_and_status_are_pinned_to_the_workspace(self):
