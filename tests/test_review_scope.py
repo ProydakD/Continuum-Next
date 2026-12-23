@@ -221,6 +221,23 @@ class WorktreeReview(unittest.TestCase):
         self.assertEqual(self.action(b, self.note), "use")
         self.assertEqual(self.action(self.open(self.main), self.note), "use")
 
+    def test_diff_separates_historical_checkout_from_pending_watch(self):
+        main, exp = self.open(self.main), self.open(self.exp)
+        task, ws = self.task, self.ws
+        self.assertEqual(exp.handoff(task, ws)["claims"][0]["state"], "stale")
+        self.assertEqual(exp.task_diff(task, ws, from_revision=1, to_revision=3)["claims"][0]["after"]["state"],
+                         "supported")
+        exp.scan(ws, confirm=exp.scan(ws)["digest"])
+        historical = main.task_diff(task, ws, from_revision=3, to_revision=4)
+        local = exp.task_diff(task, ws, from_revision=3, to_revision=4)
+        self.assertEqual(historical["after"], local["after"])
+        self.assertNotEqual(historical["review_fingerprint"], local["review_fingerprint"])
+        self.assertEqual(historical["journal_actions"], {"source_reviewed": 1})
+        self.assertEqual(historical["claims"], [])
+        self.assertEqual(historical["evidence"], [])
+        self.assertEqual([row["after"]["state"] for row in local["claims"]], ["stale", "needs_revalidation"])
+        self.assertEqual([row["id"] for row in local["evidence"]], ["x"])
+
     def test_isolate(self):
         store = self.open(self.exp)
         preview = store.scan(self.ws)
