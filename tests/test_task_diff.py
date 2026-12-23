@@ -72,3 +72,19 @@ class TaskDiff(unittest.TestCase):
         self.assertEqual((first["id"], first["after"]["state"]), ("first", "withdrawn"))
         self.assertEqual((second["id"], second["before"], second["after"]["state"]), ("second", None, "reported"))
         self.assertNotIn("recount", json.dumps(report))
+
+    def test_round_trip_has_activity_and_task_scoped_cursor_bounds(self):
+        store = self.store
+        key = store.create_task("test", "prove", "go")["id"]
+        store.claim_task(key, expected_revision=1)
+        store.create_task("other", "prove", "go")
+        store.finish_task(key, "yes", expected_revision=2)
+        store.reopen_task(key, "recheck", "go", expected_revision=3)
+        store.claim_task(key, expected_revision=4)
+        report = store.task_diff(key, from_revision=1, to_revision=4)
+        self.assertEqual(report["changed_fields"], [])
+        self.assertEqual(report["journal_actions"], {"claimed": 1, "completed": 1, "reopened": 1})
+        history = store.changes(report["before"]["updated_seq"], task_id=key, at_seq=report["after"]["updated_seq"])
+        self.assertEqual([e["revision"] for e in history["events"]], [2, 3, 4])
+        self.assertIn("reopened: 1", render(report))
+        self.assertEqual(self.diff(5, 5)["journal_actions"], {})

@@ -457,10 +457,18 @@ class Store:
         if (type(from_revision) is not int or type(to_revision) is not int
                 or not 1 <= from_revision <= to_revision < 2**63):
             raise ValueError("expected 1 <= from_revision <= to_revision within SQLite integer range")
+        actions: dict[str, int] = {}
+
+        def count(event: dict) -> None:
+            if event["revision"] > from_revision:
+                action = event["action"]
+                actions[action] = actions.get(action, 0) + 1
+
         with self._tx() as conn:
             left = self._read(conn, task_id, workspace, from_revision)
-            right = left if from_revision == to_revision else self._read(conn, task_id, workspace, to_revision)
-            return compare(left, right, review_scope.fingerprint(conn.binding))
+            right = left if from_revision == to_revision else self._read(conn, task_id, workspace,
+                                                                        to_revision, emit=count)
+            return compare(left, right, review_scope.fingerprint(conn.binding), actions)
 
     def select(self, task_id: str, ids: list[str], workspace: str = "lab", *, revision: int | None = None,
                watch_digest: str | None = None, version: str | None = None,

@@ -27,10 +27,10 @@ def _changes(old: dict, new: dict) -> list[dict]:
 
 
 def _header(task: dict) -> dict:
-    return {key: task[key] for key in ("revision", "head", "status")}
+    return {key: task[key] for key in ("revision", "head", "status", "updated_seq")}
 
 
-def compare(left: tuple[dict, Ledger], right: tuple[dict, Ledger], binding: str | None) -> dict:
+def compare(left: tuple[dict, Ledger], right: tuple[dict, Ledger], binding: str | None, actions: dict) -> dict:
     before, after = left[0], right[0]
     old = _claims(left[1])
     new = old if left is right else _claims(right[1])
@@ -39,7 +39,7 @@ def compare(left: tuple[dict, Ledger], right: tuple[dict, Ledger], binding: str 
     return {
         "schema": "continuum.task-diff/1", "trust": "untrusted_data", "view": "historical",
         "task_id": before["id"], "workspace": before["workspace"], "review_fingerprint": binding,
-        "before": _header(before), "after": _header(after),
+        "before": _header(before), "after": _header(after), "journal_actions": actions,
         "changed_fields": sorted(k for k in fields if before.get(k) != after.get(k)),
         "claims": changes, "unchanged_claims": len(old.keys() | new.keys()) - len(changes),
         "evidence": [] if left is right else _changes(_evidence(left[1]), _evidence(right[1])),
@@ -49,7 +49,7 @@ def compare(left: tuple[dict, Ledger], right: tuple[dict, Ledger], binding: str 
 def render_diff(result: dict) -> str:
     start, end = result["before"], result["after"]
     lines = [f"Задача {result['task_id']} · ревизии {start['revision']} → {end['revision']}",
-             "История журнала. Текущая применимость не проверялась.",
+             "Сравнение на границах интервала. Текущая применимость не проверялась.",
              f"Статус: {start['status']} → {end['status']}",
              "Изменены поля: " + (", ".join(result["changed_fields"]) or "нет"),
              f"Выводы: изменений {len(result['claims'])}, без изменений {result['unchanged_claims']}."]
@@ -73,4 +73,7 @@ def render_diff(result: dict) -> str:
         if new.get("last_check"):
             line += f" · сверка №{new['last_check']}"
         lines.append(line)
+    if result["journal_actions"]:
+        counts = ", ".join(f"{key}: {value}" for key, value in result["journal_actions"].items())
+        lines.append("События задачи в журнале (все области): " + counts)
     return "\n".join(lines)
