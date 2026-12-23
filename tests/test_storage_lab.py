@@ -47,3 +47,14 @@ class StorageLab(unittest.TestCase):
         if os.name == "nt":
             with patch("os.link", side_effect=OSError("unsupported")):
                 self.store.backup(self.root / "second.db")
+
+    def test_sidecar_appearing_during_audit(self):
+        for suffix in ("-wal", "-shm", "-journal"):
+            with self.subTest(suffix=suffix):
+                sidecar = Path(str(self.target) + suffix)
+                with patch.object(Store, "audit", side_effect=lambda name: sidecar.write_bytes(b"busy")):
+                    with self.assertRaisesRegex(FileExistsError, "sidecars"):
+                        self.store.backup(self.target)
+                self.assertFalse(self.target.exists())
+                self.assertEqual(sidecar.read_bytes(), b"busy")
+                sidecar.unlink()
