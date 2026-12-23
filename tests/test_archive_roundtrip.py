@@ -52,3 +52,19 @@ class ArchiveRoundtrip(unittest.TestCase):
             hit, = self.archive.search("demo", query, mode="lexical")["matches"]
             self.assertIn("walnut, quartz", hit["preview"][:360])
             self.assertEqual(hit["preview"], text[hit["preview_offset"]:][:600])
+
+    def test_large_origin_does_not_block_pagination(self):
+        text = "📦" * 3000
+        source = "📄" * 3900
+        self.publish(dict(content=text, source=source))
+        offset = 0
+        pieces = []
+        while offset is not None:
+            page = self.archive.show("demo", drawer_id="0", offset=offset)
+            self.assertEqual(page["origin"]["source"], source)
+            self.assertTrue(page["text"])
+            pieces.append(page["text"])
+            if page["next_offset"] is not None:
+                self.assertEqual(page["next_offset"], offset + len(page["text"]))
+            offset = page["next_offset"]
+        self.assertEqual("".join(pieces), text)

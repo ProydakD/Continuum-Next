@@ -342,6 +342,12 @@ class Archive:
         if offset > len(text):
             raise ValueError("offset exceeds note length")
         key = origin["id"]
-        return _history(wing=wing, group=group, task_id=task_id, origin=origin,
-                        redacted=key in side.get("redacted", []), text=text[offset:offset + limit],
-                        offset=offset, next_offset=offset + limit if offset + limit < len(text) else None)
+        page = dict(wing=wing, group=group, task_id=task_id, origin=origin,
+                    redacted=key in side.get("redacted", []), offset=offset)
+        # Не обрезаем происхождение. limit — верхняя граница в символах, бюджет — в байтах.
+        end = min(offset + limit, len(text))
+        while True:
+            page.update(text=text[offset:end], next_offset=end if end < len(text) else None)
+            if end - offset <= 1 or _history_size(page) <= _MAX_REPLY:
+                return _history(**page)
+            end = (offset + end) // 2
