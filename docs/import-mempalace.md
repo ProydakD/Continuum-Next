@@ -12,10 +12,12 @@ $cn = @("-B", "-m", "continuum_next", "--workspace", "shop", "--json")
 $transfer = @("import-mempalace", "examples/mempalace.jsonl", "--wing", "orders", "--target", $archive)
 $preview = python @cn @transfer | ConvertFrom-Json
 $preview | Select-Object total, planned, skipped, rejected, rooms, missing
-$preview.rows | Format-Table row, status, reason, missing
+$preview.rows | Format-Table row, status, reason, detail, missing
 ```
 
 По умолчанию это только отчёт. Первый запуск: 5 строк → 2 к переносу, 2 пропуска (дубль и другой проект), 1 отказ (вместо полного текста пришло превью). У второй заметки нет ссылки на первоисточник. `rooms` и `missing` считают входные строки с разобранными метаданными, включая повторы. Проверьте проект, путь назначения, даты и пропуски в `rows`. Отчёт не печатает текст, но содержит исходные идентификаторы и пути: не публикуйте его без проверки.
+
+Для JSONL номер `row` — физическая строка с учётом пропущенных пустых строк. При `reason=invalid_record` смотрите `detail`: `invalid_utf8` означает ошибку декодирования, `invalid_json` — отказ парсера JSON. У разобранной, но неподходящей записи поля `detail` может не быть. Если в JSON задано `collection` или `metadata.collection`, каждое значение должно точно совпадать с выбранной коллекцией, иначе строка получит `conflicting_collection`.
 
 После просмотра:
 
@@ -40,7 +42,7 @@ python @cn --db $archive show $applied.rows[0].task_id
 $transfer = @("import-mempalace", ".work/chroma.sqlite3", "--wing", "orders", "--target", ".work/copied.sqlite3")
 $preview = python @cn @transfer | ConvertFrom-Json
 $preview.source
-$preview.rows | Format-Table row, status, reason, missing
+$preview.rows | Format-Table row, status, reason, detail, missing
 # Только после сверки количества и проекта:
 python @cn @transfer --apply --expect-sha256 $preview.sha256
 ```
@@ -53,7 +55,15 @@ python -B tools/export_mempalace.py .work/chroma.sqlite3 --wing orders --output 
 
 До применения сверьте число логических заметок `drawers` с источником. Оно может быть меньше `physical_rows`: части с одним `parent_drawer_id` собираются по `chunk_index` с нуля. Если хотя бы на одной части указаны `chunks` или `chunk_ids`, сверяются число частей и порядок их идентификаторов с указанными значениями. Пропуск, повтор номера, пустая часть или расхождение метаданных прерывают чтение снимка до записи. Если ни размер, ни состав группы не сохранены, потеря последней части не всегда обнаружима.
 
+Для SQLite проверьте `$preview.source.groups_without_manifest` (в отчёте экспортёра — `groups_without_manifest`). Это число групп с `parent_drawer_id`, для которых ни одна часть не объявила количество или список частей. Оно относится к исходному снимку до отбраковки заметок, не к повторному импорту JSONL. Если число ненулевое, сверьте окончания с первоисточником **до применения**. Если уже перенесли неполную запись, исправленный текст под тем же ID даст `id_conflict`: проверьте полную копию с новым `--target`, сохранив прежний архив.
+
 В JSON передавайте логическую заметку целиком. При указанном `chunks` номер `chunk_index` должен быть меньше числа частей; в полном ответе с `chunk_ids` допустимы только метаданные первой части. Без `parent_drawer_id`, `chunks` и `chunk_ids` ненулевой `chunk_index` может быть позицией отдельной заметки в исходном файле: он сохраняется, такие записи не склеиваются. Текст и метаданные отбракованных записей в промежуточный файл не попадают, остаются строки-заместители для точного счёта.
+
+## Как перечитать результат поиска
+
+В уже привязанном архиве `continuum_archive_search` возвращает `preview_offset` в символах исходного текста. Вне режима `multilingual` предпочтение отдаётся буквальной фразе без учёта регистра. Если её нет, фрагмент выбирается по числу разных слов запроса длиннее одного знака в окне из 360 символов. Это подсказка, а не объяснение ранга.
+
+Передайте в `continuum_archive_show` те же `wing` и `group`, найденный `task_id` и `offset=preview_offset` (для чтения с начала — 0). Продолжайте по `next_offset` до `null`: при объёмных метаданных даже непоследняя страница может быть короче `limit`. Сам импорт не создаёт привязку.
 
 ## Правила переноса
 
