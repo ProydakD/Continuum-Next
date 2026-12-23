@@ -60,3 +60,21 @@ class Dependency(unittest.TestCase):
             with self.subTest(other=other):
                 (self.root / "requirements.txt").write_text("demo-lib==1\n" + other, encoding="utf-8")
                 self.assertEqual(self.watch.observe()[0]["state"], expected)
+
+    def test_ambiguous_pin_rechecks_without_retirement(self):
+        path = self.root / "requirements.txt"
+        path.write_text("demo-lib==1", encoding="utf-8")
+        store = Store(self.root / "state.db", watch=self.root / "watch.json", actor="tester")
+        store.publish_rule("client", "use client", kind="business", scope="demo", reason="tested",
+                           source="client", conditions="local", version="1", project_version="v1",
+                           expected_revision=0)
+        baseline = store.audit()
+        for content, current, affected in (("1", True, 0), ("1\ndemo-lib>=2", False, 0),
+                                           ("1", True, 0), ("2", False, 1)):
+            with self.subTest(content=content):
+                path.write_text("demo-lib==" + content, encoding="utf-8")
+                preview = store.scan()
+                self.assertEqual(preview["affected_tasks"], affected)
+                rule, = store.project_rules(conditions="local", version="v1")["rules"]
+                self.assertEqual((rule["current"], rule["usable"]), (current, current))
+                self.assertEqual(store.audit(), baseline)
