@@ -31,6 +31,14 @@ class IntegrityError(RuntimeError):
     """Запись/снимок не прошли проверку. Публикация запрещена."""
 
 
+def _publish_backup(staged: Path, destination: Path) -> None:
+    # В Windows rename не заменяет существующий файл. POSIX rename заменяет.
+    if os.name == "nt":
+        os.rename(staged, destination)
+    else:
+        os.link(staged, destination)
+
+
 def storage_busy(error: sqlite3.Error) -> bool:
     """Расширенные коды SQLite сохраняют основной код в младшем байте."""
     return getattr(error, "sqlite_errorcode", 0) & 255 in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED)
@@ -1049,6 +1057,7 @@ class Store:
         if self.scope is not None:
             raise PermissionError("backup is not available in a scoped store")
         destination = Path(target).expanduser().resolve()
+
         def check_destination() -> None:
             if destination.exists():
                 raise FileExistsError(destination)
@@ -1065,7 +1074,7 @@ class Store:
             for name in workspaces:
                 saved.audit(name)
             check_destination()
-            os.link(snapshot, destination)
+            _publish_backup(snapshot, destination)
         return destination
 
     def upgrade_copy(self, target: str | Path) -> dict:

@@ -33,3 +33,17 @@ class StorageLab(unittest.TestCase):
         with patch.object(Store, "audit", publish), self.assertRaises(FileExistsError):
             self.store.backup(self.target)
         self.assertEqual(self.target.read_bytes(), b"other")
+
+    def test_collision_at_publication(self):
+        import os
+        from continuum_next.store import _publish_backup
+
+        staged = self.root / "staged"
+        staged.write_bytes(b"new")
+        self.target.write_bytes(b"old")
+        with self.assertRaises(FileExistsError):
+            _publish_backup(staged, self.target)
+        self.assertEqual(self.target.read_bytes(), b"old")
+        if os.name == "nt":
+            with patch("os.link", side_effect=OSError("unsupported")):
+                self.store.backup(self.root / "second.db")
