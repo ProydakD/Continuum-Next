@@ -44,3 +44,11 @@ class ArchiveRoundtrip(unittest.TestCase):
             self.assertEqual(by_id, self.archive.show("demo", task_id=hit["task_id"]))
             self.assertEqual((by_id["action"], by_id["usable"], by_id["text"]), ("recheck", False, text))
         self.assertEqual(self.target.read_bytes(), before)
+
+    def test_preview_prefers_distinct_words_and_keeps_source_offset(self):
+        text = "quartz " * 160 + "ß " * 630 + "walnut, quartz"
+        self.publish(dict(content=text))
+        for query in ("quartz walnut", "walnut quartz", "quartz, walnut"):
+            hit, = self.archive.search("demo", query, mode="lexical")["matches"]
+            self.assertIn("walnut, quartz", hit["preview"][:360])
+            self.assertEqual(hit["preview"], text[hit["preview_offset"]:][:600])
