@@ -110,3 +110,39 @@ class Dependency(unittest.TestCase):
         self.assertNotIn("measurements", store.impact(**change))
         for status in ("applied", "repeated"):
             self.assertEqual(store.scan(confirm=preview["digest"])["status"], status)
+
+    def test_batch_return_tracks_even_unavailable_manifest_entries(self):
+        manifest = self.root / "watch.json"
+        selected = ("alpha", "beta")
+        sources = [dict(kind="dependency", source=name, path="requirements.txt",
+                        conditions="local", package=name) for name in selected]
+        sources.append(dict(kind="file", source="other", path="absent", conditions="local"))
+        manifest.write_text(json.dumps(dict(workspace="lab", sources=sources)), encoding="utf-8")
+        path = self.root / "requirements.txt"
+        path.write_text("alpha==1\nbeta==1", encoding="utf-8")
+        db = self.root / "state.db"
+        store = Store(db, watch=manifest, actor="tester")
+        for name in selected:
+            store.publish_rule(name, "use package", kind="business", scope="demo", reason="tested",
+                               source=name, conditions="local", version="1", project_version="v1",
+                               expected_revision=0)
+        path.write_text("alpha==2\nbeta==2", encoding="utf-8")
+        store.scan(confirm=store.scan()["digest"])
+        path.write_text("alpha==1\nbeta==1", encoding="utf-8")
+        preview = store.scan()
+        self.assertEqual(preview["watch"]["restorations"], 2)
+        context = store.context("package", for_use=True)
+        self.assertEqual(len(context["matches"]), 2)
+        self.assertEqual(context, store.context("package", full_scan=True, for_use=True))
+        before = store.audit()
+        sources[-1]["path"] = "also-absent"
+        manifest.write_text(json.dumps(dict(workspace="lab", sources=sources)), encoding="utf-8")
+        other = Store(db, watch=manifest, actor="tester")
+        self.assertEqual(preview["signals"], other.scan()["signals"])
+        with self.assertRaises(ConflictError):
+            other.scan(confirm=preview["digest"])
+        self.assertEqual(store.audit(), before)
+        self.assertEqual(store.scan(confirm=preview["digest"])["status"], "applied")
+        self.assertFalse(store.scan()["watch"]["pending"])
+        rules = store.project_rules(version="v1", conditions="local")["rules"]
+        self.assertEqual([r["usable"] for r in rules], [False, False])
