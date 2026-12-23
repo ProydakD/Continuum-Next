@@ -100,3 +100,24 @@ class StorageLab(unittest.TestCase):
             self.assertFalse(acquire(conn, "lab"))
             conn.execute("ALTER TABLE events ADD COLUMN later TEXT")
             self.assertFalse(acquire(conn, "lab"))
+
+    def test_pinned_history_matches_newer_backup(self):
+        path = self.root / "task.jsonl"
+        decode = self.store._decode
+        peer = Store(self.store.path, actor="writer")
+
+        def advance(row):
+            event = decode(row)
+            peer.claim_task(self.key, expected_revision=1)
+            peer.backup(self.target)
+            return event
+
+        with patch.object(self.store, "_decode", side_effect=advance):
+            receipt = self.store.export_history(self.key, path)
+        restored = Store(self.target, create=False)
+        self.assertEqual(receipt["revision"], 1)
+        self.assertEqual(restored.get_task(self.key)["revision"], 2)
+        with self.assertRaises(IntegrityError):
+            restored.check_history(self.key, path)
+        verified = restored.check_history(self.key, path, revision=receipt["revision"])
+        self.assertEqual(verified["sha256"], receipt["sha256"])
