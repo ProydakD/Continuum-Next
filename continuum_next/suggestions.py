@@ -6,6 +6,7 @@ import operator
 import re
 from collections import defaultdict
 from collections.abc import Callable, Iterator
+from decimal import Decimal, InvalidOperation
 from hashlib import sha256
 from typing import NamedTuple
 
@@ -46,12 +47,23 @@ _WARNINGS = {
 }
 
 
+def _signal_float(literal: str) -> float:
+    """Не публиковать число, если JSON → float → JSON меняет его десятичное значение."""
+    value = float(literal)
+    try:
+        if Decimal(literal) == Decimal(str(value)):
+            return value
+    except InvalidOperation:
+        pass  # Экспонента выходит за диапазон Decimal.
+    raise ValueError("signals: потеря точности числа, используйте целые единицы измерения")
+
+
 def _report(signals: list[dict] | bytes) -> tuple[list[dict], str]:
     try:
         raw = signals if isinstance(signals, bytes) else canonical(signals).encode()
         if len(raw) > MAX_BYTES:
             raise ValueError("signals exceed 64 KiB")
-        rows = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_fields)
+        rows = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_fields, parse_float=_signal_float)
         canonical(rows).encode()  # Отсеять NaN, бесконечности и непарные суррогаты.
     except RecursionError as exc:
         raise ValueError("слишком глубокая вложенность JSON") from exc

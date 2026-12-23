@@ -44,3 +44,12 @@ FAILED (failures=1)"""
             summary = _summary(output)
             self.assertIs(summary.passed, False if frame == "test_body" else None)
             self.assertNotIn("detail", summary.text)
+
+    def test_signal_json_rejects_lossy_conversion_before_comparison(self):
+        from continuum_next.suggestions import _report
+
+        for value in (b"1.0000000000000001", b"1e-400", b"1e9999999999999999999999"):
+            with self.assertRaisesRegex(ValueError, "потеря точности"):
+                _report(b'[{"actual":' + value + b'}]')
+        rows, _ = _report(b'[{"actual":0.1,"expected":1.00,"cost":2e-3}]')
+        self.assertEqual(rows, [{"actual": 0.1, "expected": 1.0, "cost": 0.002}])
