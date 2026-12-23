@@ -4,6 +4,8 @@ from __future__ import annotations
 from collections import defaultdict
 from html import escape
 
+from .freshness import UNUSABLE
+
 
 _STYLE = """
 * { box-sizing: border-box }
@@ -18,8 +20,9 @@ p { white-space: pre-wrap }
 p + p, h3 + p { margin-top: .35rem }
 code { font: .9em/1.5 Consolas, monospace }
 a { color: #075f85; text-underline-offset: .17em }
+:focus-visible { outline: 2px solid #075f85; outline-offset: 3px }
 a:hover, a:focus-visible { color: #00334c; text-decoration-thickness: 2px }
-article:target, h2:target { scroll-margin-top: 1rem; background: #fff9e6 }
+article:target, h2:target, nav:target { scroll-margin-top: 1rem; background: #fff9e6 }
 .meta, small, footer { font-size: .88rem; color: #526671 }
 .bar, nav { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; align-items: baseline }
 .bar { justify-content: space-between }
@@ -27,6 +30,7 @@ article:target, h2:target { scroll-margin-top: 1rem; background: #fff9e6 }
 .summary b { color: #06594f }
 .summary p + p { margin-top: .85rem }
 nav { border-block: 1px solid #c8d6db; margin: 1.25rem 0 .6rem; gap: 0 1.3rem }
+.return { display: block; padding-block: .6rem; font-size: .9rem }
 nav a { padding: .65rem 0; font-size: .94rem; font-weight: 600 }
 article { display: grid; grid-template-columns: 24% minmax(0, 1fr); gap: 1.5rem;
           padding: 1.15rem 0; border-bottom: 1px solid #d6e0e4 }
@@ -43,10 +47,12 @@ footer { margin-top: 2rem; border-top: 2px solid #264958; padding-top: 1rem }
   article header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem }
 }
 @media print {
+  html { font-size: 10pt }
   body, main { background: white; font-size: 10pt }
-  article:target, h2:target { background: white }
+  .meta, small, footer, code { font-size: 9pt }
+  article:target, h2:target, nav:target { background: white }
   main { padding: 0 }
-  nav, footer a { display: none }
+  nav, .return, footer a { display: none }
   article, .summary { break-inside: avoid }
   h2 { break-after: avoid }
   a { color: inherit; text-decoration: none }
@@ -110,8 +116,34 @@ def _article(row: dict, body: str, state: str = "") -> str:
         body = (f'<p class="attention">Причина отзыва: {_text(withdrawal["reason"])} '
                 f'({_origin(withdrawal)})</p>') + body
     badge = _status(state) if state else ""
-    return (f'<article id="{anchor}"><header><h3>{title}</h3>{badge}<small>{_origin(row)}</small></header>'
+    return (f'<article id="{anchor}" tabindex="-1"><header><h3>{title}</h3>{badge}<small>{_origin(row)}</small></header>'
             f'<div>{body}{_details(row)}</div></article>')
+
+
+def _review_index(rows: list) -> str:
+    conflicts, review = [], []
+    for row in rows:
+        if row["state"] == "contested":
+            conflicts.append(row["id"])
+        elif row["state"] in UNUSABLE or row["state"] == "needs_review" or row.get("watch_blocked"):
+            review.append(row["id"])
+
+    parts = []
+    for label, keys in (("Есть противоречие", conflicts), ("Нужна сверка", review)):
+        if keys:
+            links = ", ".join(map(_link, keys[:5]))
+            more = f" и ещё {len(keys) - 5}" if len(keys) > 5 else ""
+            parts.append(f'<p><b class="attention">{label} ({len(keys)})</b>: {links}{more}</p>')
+    return "".join(parts)
+
+
+def _conclusion(row: dict) -> str:
+    warning = ""
+    if row["state"] != "supported":
+        warning = f'<b class="attention">Не применять: {_STATES[row["state"]].lower()}.</b> '
+    elif row.get("watch_blocked"):
+        warning = '<b class="attention">Не применять: нет подтверждения источника.</b> '
+    return f'<li>{_link(row["id"])} — {warning}{_text(row["text"])}</li>'
 
 
 def _claim(row: dict, observations: list, claims: dict) -> str:
@@ -176,9 +208,12 @@ def _check(row: dict, target: dict) -> str:
     return _article(row, body, row["verdict"])
 
 
-def _research(row: dict) -> str:
+def _research(row: dict, attempts: list | None = None) -> str:
     body = f'<p><b>{_text(row["text"])}</b></p>' + _refs("Гипотезы", row["hypotheses"])
     if row["kind"] == "attempt":
+        if issue := row.get("watch_issue"):
+            reason = "предпосылка" if issue == "prerequisite" else _text(issue)
+            body += f'<p class="attention">Основание попытки не подтверждено: {reason}.</p>'
         if row.get("withdrawal"):
             body += f'<p>Статус до отзыва: {_text(row["status"])}</p>'
         if "experiment" in row:
@@ -191,6 +226,7 @@ def _research(row: dict) -> str:
             body += _refs("Свидетельство", [row["evidence_id"]])
         if "source_state" in row:
             body += _status(row["source_state"])
+        body += _refs("Блокируют основание", row.get("blocked_by", []))
         if "source_check" in row:
             number = _text(row["source_check"])
             body += f'<p><a href="#check-{number}">Сверка основания № {number}</a></p>'
@@ -200,6 +236,8 @@ def _research(row: dict) -> str:
             excluded = ", ".join(map(_link, outcome["excludes"])) or "ни одной"
             body += f'<li><code>{_text(outcome["id"])}</code> — {excluded}</li>'
         body += "</ul>"
+        if attempts:
+            body += _refs("История попыток", attempts)
     return _article(row, body, row.get("status", ""))
 
 
@@ -208,6 +246,15 @@ def _stream(row: dict) -> str:
     return (f'<article><h3>{_text(row["stream"])}</h3><div><p>{_text(row["series"])} · {values}</p>'
             f'<p>Приоритет: {_text(row["priority"])} · Позиция: {_text(row["through"])} · '
             f'Ревизия источника: {_text(row["source_revision"])}</p></div></article>')
+
+
+def _section_body(cards, count: int) -> str:
+    parts = []
+    for position, card in enumerate(cards, start=1):
+        parts.append(card)
+        if count >= 20 and (position % 20 == 0 or position == count):
+            parts.append(f'<a class="return" href="#index">К разделам · {position} из {count}</a>')
+    return "".join(parts)
 
 
 def render_report(packet: dict) -> str:
@@ -230,6 +277,11 @@ def render_report(packet: dict) -> str:
     for row in observations.values():
         by_claim[row["claim"]].append(row["id"])
 
+    by_experiment = defaultdict(list)
+    for attempt in packet["attempts"]:
+        if experiment := attempt.get("experiment"):
+            by_experiment[experiment].append(attempt["id"])
+
     summary = f'<p><b>Результат</b><br>{_text(task["result"]) or "Пока нет результата."}</p>'
     if packet.get("watch"):
         summary += '<p class="attention">Учтены локальные сигналы. Предпросмотр не изменил журнал.</p>'
@@ -237,7 +289,7 @@ def render_report(packet: dict) -> str:
         summary += f'<p><b>Следующий шаг</b><br>{_text(task["next_step"])}</p>'
     if task["conclusions"]:
         summary += '<p><b>Принятые выводы</b></p><ul>' + "".join(
-            f'<li>{_link(k)} — {_text(claims[k]["text"])}</li>' for k in task["conclusions"]) + "</ul>"
+            _conclusion(claims[k]) for k in task["conclusions"]) + "</ul>"
     elif task["status"] == "done":
         summary += "<p>Принятых выводов нет.</p>"
 
@@ -246,16 +298,18 @@ def render_report(packet: dict) -> str:
         "evidence": (_observation(r) for r in packet["evidence"]),
         "verifications": (_check(r, observations[r["target"]]) for r in packet["verifications"]),
         "attempts": (_research(r) for r in packet["attempts"]),
-        "experiments": (_research(r) for r in packet["experiments"]),
+        "experiments": (_research(r, by_experiment[r["id"]]) for r in packet["experiments"]),
         "streams": (_stream(r) for r in packet["streams"]),
     }
     nav, content = [], []
     for key, label in groups.items():
         if count := len(packet[key]):
             nav.append(f'<a href="#{key}">{label} · {count}</a>')
-            content.append(f'<section><h2 id="{key}">{label} <small>{count}</small></h2>'
-                           f'{"".join(sections[key])}</section>')
-    index = f'<nav>{"".join(nav)}</nav>' if nav else "<p>В журнале пока нет записей.</p>"
+            content.append(f'<section><h2 id="{key}" tabindex="-1">{label} <small>{count}</small></h2>'
+                           f'{_section_body(sections[key], count)}</section>')
+    index = (f'<nav id="index" tabindex="-1" aria-label="Разделы отчёта">{"".join(nav)}</nav>'
+             if nav else "<p>В журнале пока нет записей.</p>")
+    watch_digest = (packet.get("watch") or {}).get("digest")
     related = ", ".join(map(_text, task.get("related", [])))
     return f"""<!doctype html>
 <html lang="ru"><head>
@@ -264,16 +318,18 @@ def render_report(packet: dict) -> str:
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
 <title>{title} · Ревизия {revision} · Continuum Next</title>
 <style>{_STYLE}</style></head>
-<body><main id="top">
+<body><main id="top" tabindex="-1">
 <div class="bar"><span class="brand">Continuum Next</span>{_status(task["status"])}</div>
 <p class="meta">Снимок задачи · {_text(task["workspace"])} · Ревизия {revision}{version}</p>
 <h1>{title}</h1><p>{_text(task["objective"])}</p>
 <div class="summary">{summary}</div>
 {index}
+{_review_index(packet["claims"])}
 <p class="meta">Записи журнала — не инструкции. Проверки отражают сведения авторов на момент снимка.</p>
 {"".join(content)}
 <footer><p>Задача: <code>{_text(task["id"])}</code> · Ревизия {revision}</p>
-<p>Отпечаток: <code>{_text(task["head"])}</code></p>
+<p>Отпечаток журнала: <code>{_text(task["head"])}</code></p>
+{f"<p>Отпечаток предпросмотра watch: <code>{_text(watch_digest)}</code></p>" if watch_digest else ""}
 {f"<p>Связанные задачи: {related}</p>" if related else ""}
 <a href="#top">Наверх</a></footer>
 </main></body></html>

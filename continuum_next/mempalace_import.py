@@ -9,6 +9,7 @@ import sqlite3
 from collections import Counter, defaultdict
 from contextlib import closing
 from datetime import datetime
+from enum import Enum
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
@@ -54,6 +55,11 @@ def _decode(raw: str):
     return json.loads(raw, object_pairs_hook=unique_fields, parse_constant=invalid_number)
 
 
+class _LineError(Enum):
+    UTF8 = "invalid_utf8"
+    JSON = "invalid_json"
+
+
 def _records(raw: bytes, suffix: str):
     if suffix == ".json":
         try:
@@ -66,8 +72,10 @@ def _records(raw: bytes, suffix: str):
             if line.strip():
                 try:
                     yield i, _decode(line.decode("utf-8-sig"))
+                except UnicodeDecodeError:
+                    yield i, _LineError.UTF8
                 except (ValueError, RecursionError):
-                    yield i, None
+                    yield i, _LineError.JSON
 
 
 def _text(value, label: str, limit: int = 500) -> str:
@@ -98,7 +106,7 @@ def _note(record: dict, wing: str, collection: str) -> tuple[dict, str] | None:
         return None
     if record.get("rejected") in ("sensitive_data", "invalid_record"):
         raise ValueError(record["rejected"])
-    if record.get("collection", collection) != collection:
+    if any(obj.get("collection", collection) != collection for obj in (record, meta)):
         raise ValueError("conflicting_collection")
     key = _text(field("drawer_id", "id", metadata=False), "drawer_id")
     content = field("content", "text", metadata=False)
@@ -171,6 +179,9 @@ def _plan(records, wing: str, collection: str, known: dict) -> tuple[list, list]
             raise ValueError("слишком много строк снимка")
         row = {"row": number}
         rows.append(row)
+        if isinstance(record, _LineError):
+            row.update(status="rejected", reason="invalid_record", detail=record.value)
+            continue
         try:
             note = _note(record, wing, collection)
         except (ValueError, RecursionError) as exc:

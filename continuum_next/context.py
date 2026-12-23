@@ -142,7 +142,8 @@ def _attempts(packet: dict, version: str | None, conditions: str | None, terms: 
     return sorted(results, key=lambda a: terms.score(attempt_keys(a)), reverse=True)
 
 
-def _closure(key: str, rows: dict, alternatives: dict, seen: set[str]) -> set[str]:
+def _closure(key: str, rows: dict, alternatives: dict, seen: set[str],
+             sizes: dict[str, int], available: int) -> tuple[set[str], int] | None:
     """Включаем обе стороны альтернативы и все её предпосылки, либо не выдаём срез."""
     pending = [key]
     required = set()
@@ -150,10 +151,13 @@ def _closure(key: str, rows: dict, alternatives: dict, seen: set[str]) -> set[st
         item = pending.pop()
         if item in required or item in seen:
             continue
+        available -= sizes[item]
+        if available < 0:
+            return None
         required.add(item)
         pending.extend(rows[item]["requires"])
         pending.extend(alternatives[item])
-    return required
+    return required, available
 
 
 def _card(match: tuple, version: str | None, conditions: str | None, budget: int, for_use: bool) -> dict | None:
@@ -231,11 +235,10 @@ def _card(match: tuple, version: str | None, conditions: str | None, budget: int
         for key in order:
             if key in seen or sizes[key] > available:
                 continue
-            required = _closure(key, rows, alternatives, seen)
-            cost = sum(sizes[k] for k in required)
-            if cost <= available:
+            selection = _closure(key, rows, alternatives, seen, sizes, available)
+            if selection is not None:
+                required, available = selection
                 seen.update(required)
-                available -= cost
         return available
 
     remaining = admit_claims(remaining - reserve) + reserve

@@ -31,6 +31,14 @@ class IntegrityError(RuntimeError):
     """Запись/снимок не прошли проверку. Публикация запрещена."""
 
 
+def _publish_backup(staged: Path, destination: Path) -> None:
+    # В Windows rename не заменяет существующий файл. POSIX rename заменяет.
+    if os.name == "nt":
+        os.rename(staged, destination)
+    else:
+        os.link(staged, destination)
+
+
 def storage_busy(error: sqlite3.Error) -> bool:
     """Расширенные коды SQLite сохраняют основной код в младшем байте."""
     return getattr(error, "sqlite_errorcode", 0) & 255 in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED)
@@ -1060,14 +1068,17 @@ class Store:
             if conn.execute("PRAGMA quick_check").fetchone()[0] != "ok":
                 raise IntegrityError("SQLite quick_check failed")
             rows = conn.execute("SELECT DISTINCT task_id FROM events WHERE workspace=? ORDER BY task_id",
-                                (workspace,)).fetchall()
-            tasks = [self._read(conn, row[0], workspace)[0] for row in rows]
-            heads = {task["id"]: task["head"] for task in tasks}
+                                (workspace,))
+            heads = {}
+            events = 0
+            for row in rows:
+                task = self._read(conn, row[0], workspace)[0]
+                heads[task["id"]] = task["head"]
+                events += task["revision"]
             fingerprint = _digest({"workspace": workspace, "heads": heads})
             if anchor is not None and anchor != fingerprint:
                 raise IntegrityError("workspace differs from the external anchor")
-            result = {"workspace": workspace, "tasks": len(tasks), "events": sum(t["revision"] for t in tasks),
-                      "anchor": fingerprint}
+            result = {"workspace": workspace, "tasks": len(heads), "events": events, "anchor": fingerprint}
             if diagnostics:
                 result.update(binding=conn.binding, strict=self.strict,
                               schema_version=conn.execute("PRAGMA user_version").fetchone()[0],
@@ -1084,21 +1095,25 @@ class Store:
         if self.scope is not None:
             raise PermissionError("backup is not available in a scoped store")
         destination = Path(target).expanduser().resolve()
-        if any(Path(str(destination) + suffix).exists() for suffix in ("-wal", "-shm", "-journal")):
-            raise FileExistsError("backup destination has existing database sidecars")
-        with destination.open("xb"):
-            pass
-        try:
-            with closing(self._connect()) as source, closing(sqlite3.connect(destination)) as copy:
+
+        def check_destination() -> None:
+            if destination.exists():
+                raise FileExistsError(destination)
+            if any(Path(str(destination) + suffix).exists() for suffix in ("-wal", "-shm", "-journal")):
+                raise FileExistsError("backup destination has existing database sidecars")
+
+        check_destination()
+        with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
+            snapshot = Path(temp) / "snapshot.db"
+            with closing(self._connect()) as source, closing(sqlite3.connect(snapshot)) as copy:
                 source.backup(copy)
                 workspaces = [r[0] for r in copy.execute("SELECT DISTINCT workspace FROM events")]
-            saved = Store(destination)
+            saved = Store(snapshot, create=False)
             for name in workspaces:
                 saved.audit(name)
-            return destination
-        except BaseException:
-            destination.unlink(missing_ok=True)
-            raise
+            check_destination()
+            _publish_backup(snapshot, destination)
+        return destination
 
     def upgrade_copy(self, target: str | Path) -> dict:
         """Перестроить все пространства на отдельном снимке. Исходная БД остаётся точкой возврата."""
