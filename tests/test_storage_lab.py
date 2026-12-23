@@ -58,3 +58,19 @@ class StorageLab(unittest.TestCase):
                 self.assertFalse(self.target.exists())
                 self.assertEqual(sidecar.read_bytes(), b"busy")
                 sidecar.unlink()
+
+    def test_backup_copies_only_committed_wal(self):
+        with self.store._tx() as writer:
+            self.assertEqual(writer.execute("PRAGMA journal_mode").fetchone()[0], "wal")
+            writer.commit()
+            self.store.create_task("committed", "B", "C")
+            self.assertGreater(Path(str(self.store.path) + "-wal").stat().st_size, 0)
+            expected = self.store.audit()
+            writer.execute("BEGIN IMMEDIATE")
+            writer.execute("PRAGMA user_version=999")
+            self.assertEqual(writer.execute("PRAGMA user_version").fetchone()[0], 999)
+            self.store.backup(self.target)
+            writer.rollback()
+        self.assertEqual(expected["tasks"], 2)
+        self.assertEqual(Store(self.target, create=False).audit(), expected)
+        self.assertEqual(self.store.audit(), expected)
