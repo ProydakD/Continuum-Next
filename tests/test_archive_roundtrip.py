@@ -68,3 +68,13 @@ class ArchiveRoundtrip(unittest.TestCase):
                 self.assertEqual(page["next_offset"], offset + len(page["text"]))
             offset = page["next_offset"]
         self.assertEqual("".join(pieces), text)
+
+    def test_bad_lines_keep_numbers_and_safe_diagnostics(self):
+        src = self.source.with_suffix(".jsonl")
+        src.write_bytes(b'\nnull\n{"some":"PRIVATE"\n\xff\n{"wing":"demo","content":"fine","id":"a"}\n')
+        report = import_drawers(src, apply=True, **self.options)
+        self.assertNotIn("PRIVATE", str(report))
+        self.assertEqual([(r["row"], r.get("reason"), r.get("detail")) for r in report["rows"]], [
+            (2, "invalid_record", None), (3, "invalid_record", "invalid_json"),
+            (4, "invalid_record", "invalid_utf8"), (5, None, None)])
+        self.assertEqual(report["imported"], 1)
