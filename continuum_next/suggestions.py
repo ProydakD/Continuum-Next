@@ -90,7 +90,11 @@ def _node_summary(lines: list[str], prefix: list[str]) -> _Summary | None:
         hook_failed = any(re.fullmatch(r"""failureType: ['"]hookFailed['"]""", line) for line in prefix)
         hook_trace = any(line.startswith(("at TestHook.run ", "at TestHook.runInAsyncScope "))
                          for line in lines[8:])
-        if hook_failed or hook_trace:
+        # При завершении дочернего процесса файл сам становится упавшим
+        # тестом. Проверка могла даже не зарегистрироваться.
+        process_failed = (any(re.fullmatch(r"exitCode: [0-9]+", line) for line in prefix)
+                          or "'test failed'" in lines[8:])
+        if hook_failed or hook_trace or process_failed:
             return _Summary(None, "Сбой окружения node --test")
     if not failed and (missing or failed_suite):
         return _Summary(None, "Неполная проверка node --test")
