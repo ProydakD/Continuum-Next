@@ -526,6 +526,18 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
         return result
 
     @tool(READ)
+    def continuum_task_diff(task_id: TaskId, from_revision: Revision, to_revision: Revision,
+                            review_scope: Short | None = None, offset: Offset = 0,
+                            digest: Digest | None = None) -> dict[str, Any]:
+        """Compare claim and evidence states at two historical revisions, not live applicability.
+        Continue with next_offset, digest and the same bounds and review_scope. For intervening events
+        use continuum_changes with task_id, after_seq=before.updated_seq and at_seq=after.updated_seq."""
+        view = store.with_review_scope(review_scope)
+        report = view.task_diff(task_id, workspace, from_revision=from_revision, to_revision=to_revision)
+        report["digest"] = sha256(canonical(report).encode()).hexdigest()
+        return _impact_page(report, offset, digest, ("claims", "evidence"))
+
+    @tool(READ)
     def continuum_changes(after_seq: Offset = 0, task_id: TaskId | None = None, at_seq: Offset | None = None,
                           limit: Annotated[StrictInt, Field(ge=1, le=8)] = 4) -> dict[str, Any]:
         """Read original events. Continue with next_seq and at_seq=first cursor while has_more.
