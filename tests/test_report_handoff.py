@@ -48,3 +48,13 @@ class HandoffReportTests(unittest.TestCase):
         self.assertIn("Результат: 3 байта", html)
         packet["attempts"][0]["watch_issue"] = "<reason>"
         self.assertIn("не подтверждено: &lt;reason&gt;.", render_report(packet))
+
+    def test_watch_digest_distinguishes_previews_of_one_revision(self):
+        packet = self.store.handoff(self.key)
+        self.source.write_bytes(b"two")
+        current = self.store.handoff(self.key)
+        self.assertNotEqual(packet["watch"]["digest"], current["watch"]["digest"])
+        self.assertIn(current["watch"]["digest"], render_report(current))
+        self.assertNotIn(packet["watch"]["digest"], render_report(current))
+        del current["watch"]
+        self.assertNotIn("Отпечаток предпросмотра", render_report(current))

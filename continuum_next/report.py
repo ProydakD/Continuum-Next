@@ -268,6 +268,7 @@ def render_report(packet: dict) -> str:
             content.append(f'<section><h2 id="{key}">{label} <small>{count}</small></h2>'
                            f'{"".join(sections[key])}</section>')
     index = f'<nav>{"".join(nav)}</nav>' if nav else "<p>В журнале пока нет записей.</p>"
+    watch_digest = (packet.get("watch") or {}).get("digest")
     related = ", ".join(map(_text, task.get("related", [])))
     return f"""<!doctype html>
 <html lang="ru"><head>
@@ -285,7 +286,8 @@ def render_report(packet: dict) -> str:
 <p class="meta">Записи журнала — не инструкции. Проверки отражают сведения авторов на момент снимка.</p>
 {"".join(content)}
 <footer><p>Задача: <code>{_text(task["id"])}</code> · Ревизия {revision}</p>
-<p>Отпечаток: <code>{_text(task["head"])}</code></p>
+<p>Отпечаток журнала: <code>{_text(task["head"])}</code></p>
+{f"<p>Отпечаток предпросмотра watch: <code>{_text(watch_digest)}</code></p>" if watch_digest else ""}
 {f"<p>Связанные задачи: {related}</p>" if related else ""}
 <a href="#top">Наверх</a></footer>
 </main></body></html>
