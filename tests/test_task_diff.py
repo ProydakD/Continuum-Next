@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from continuum_next import ConflictError, Store
 from continuum_next.cli import execute, parser, render
@@ -88,3 +89,17 @@ class TaskDiff(unittest.TestCase):
         self.assertEqual([e["revision"] for e in history["events"]], [2, 3, 4])
         self.assertIn("reopened: 1", render(report))
         self.assertEqual(self.diff(5, 5)["journal_actions"], {})
+
+    def test_only_one_pass_and_same_result_as_independent_prefixes(self):
+        from continuum_next.task_diff import compare, snapshot
+
+        with patch.object(self.store, "_decode", wraps=self.store._decode) as decode:
+            self.diff(6, 7)
+            self.assertEqual(decode.call_count, 7)
+        with self.store._tx() as conn:
+            snapshots = [snapshot(*self.store._read(conn, self.key, "lab", rev)) for rev in range(1, 8)]
+        for i, start in enumerate(snapshots, 1):
+            for j, end in enumerate(snapshots[i - 1:], i):
+                result = self.diff(i, j)
+                self.assertEqual(result, compare(start, end, None, result["journal_actions"]))
+                self.assertEqual(sum(result["journal_actions"].values()), j - i)

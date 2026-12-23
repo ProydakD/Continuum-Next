@@ -308,13 +308,21 @@ class Store:
         return task, ledger
 
     def _replay(self, conn: sqlite3.Connection, task_id: str, workspace: str,
-                revision: int | None, *, emit: Callable[[dict], None] | None = None) -> tuple[dict, Ledger]:
+                revision: int | None, *, emit: Callable[[dict], None] | None = None,
+                resume: tuple[dict, Ledger] | None = None) -> tuple[dict, Ledger]:
         if revision is not None and (type(revision) is not int or revision < 1):
             raise ValueError("revision must be a positive integer")
-        rows = conn.execute("SELECT * FROM events WHERE workspace=? AND task_id=? "
-                            "AND (? IS NULL OR revision<=?) ORDER BY revision",
-                            (workspace, task_id, revision, revision))
-        task, ledger = {}, Ledger()
+        if resume is None:
+            task, ledger = {}, Ledger()
+            rows = conn.execute("SELECT * FROM events WHERE workspace=? AND task_id=? "
+                                "AND (? IS NULL OR revision<=?) ORDER BY revision",
+                                (workspace, task_id, revision, revision))
+        else:
+            # Только продолжение проверенного префикса той же транзакции.
+            task, ledger = resume
+            rows = conn.execute("SELECT * FROM events WHERE workspace=? AND task_id=? "
+                                "AND revision>? AND revision<=? ORDER BY revision",
+                                (workspace, task_id, task["revision"], revision))
         for row in rows:
             event = self._decode(row)
             if (event["previous"] != task.get("head", EMPTY_HEAD)
@@ -451,7 +459,7 @@ class Store:
 
     def task_diff(self, task_id: str, workspace: str = "lab", *, from_revision: int, to_revision: int) -> dict:
         """Две явные ревизии в одной проекции журнала. Не проверяет текущие источники."""
-        from .task_diff import compare
+        from .task_diff import compare, snapshot
 
         workspace = self._validate_workspace(workspace)
         if (type(from_revision) is not int or type(to_revision) is not int
@@ -465,9 +473,15 @@ class Store:
                 actions[action] = actions.get(action, 0) + 1
 
         with self._tx() as conn:
-            left = self._read(conn, task_id, workspace, from_revision)
-            right = left if from_revision == to_revision else self._read(conn, task_id, workspace,
-                                                                        to_revision, emit=count)
+            prefix = self._read(conn, task_id, workspace, from_revision)
+            left = snapshot(*prefix)
+            if from_revision == to_revision:
+                right = left
+            elif "rule" in prefix[0]:
+                # Для прежних правил _read восстанавливает основания отдельно для каждой редакции.
+                right = snapshot(*self._read(conn, task_id, workspace, to_revision, emit=count))
+            else:
+                right = snapshot(*self._replay(conn, task_id, workspace, to_revision, emit=count, resume=prefix))
             return compare(left, right, review_scope.fingerprint(conn.binding), actions)
 
     def select(self, task_id: str, ids: list[str], workspace: str = "lab", *, revision: int | None = None,

@@ -1,7 +1,19 @@
 """Разница исторических срезов без пересказа старых текстов."""
 from __future__ import annotations
 
+from typing import NamedTuple
+
 from .ledger import Ledger
+
+
+class Snapshot(NamedTuple):
+    task: dict
+    claims: dict
+    evidence: dict
+
+
+def snapshot(task: dict, ledger: Ledger) -> Snapshot:
+    return Snapshot(task.copy(), _claims(ledger), _evidence(ledger))
 
 
 def _claims(ledger: Ledger) -> dict[str, dict]:
@@ -30,10 +42,9 @@ def _header(task: dict) -> dict:
     return {key: task[key] for key in ("revision", "head", "status", "updated_seq")}
 
 
-def compare(left: tuple[dict, Ledger], right: tuple[dict, Ledger], binding: str | None, actions: dict) -> dict:
-    before, after = left[0], right[0]
-    old = _claims(left[1])
-    new = old if left is right else _claims(right[1])
+def compare(left: Snapshot, right: Snapshot, binding: str | None, actions: dict) -> dict:
+    before, after = left.task, right.task
+    old, new = left.claims, right.claims
     changes = _changes(old, new)
     fields = (before.keys() | after.keys()) - {"revision", "head", "updated_seq"}
     return {
@@ -42,7 +53,7 @@ def compare(left: tuple[dict, Ledger], right: tuple[dict, Ledger], binding: str 
         "before": _header(before), "after": _header(after), "journal_actions": actions,
         "changed_fields": sorted(k for k in fields if before.get(k) != after.get(k)),
         "claims": changes, "unchanged_claims": len(old.keys() | new.keys()) - len(changes),
-        "evidence": [] if left is right else _changes(_evidence(left[1]), _evidence(right[1])),
+        "evidence": _changes(left.evidence, right.evidence),
     }
 
 
