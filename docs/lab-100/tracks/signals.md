@@ -5,3 +5,4 @@
 | [040](../040/README.md) | Идентичность сбоев в Node JUnit | Опровергнуто | Одного failure type=testCodeFailure недостаточно: оба XML дали failed. |
 | [041](../041/README.md) | Сбой файла в квитанции | Исправлено | При exit 1 процесс дал unavailable, настоящий Error с тем же message дал failed. |
 | [042](../042/README.md) | Смешанная проверка Node | Ограничение | В смешанном запуске JUnit сохранил errors=1, failures=1; TAP и spec дали попытку. |
+| [043](../043/README.md) | Утверждения unittest в фикстурах | Подтверждено | setUp и tearDown, как и тело, дали failed, хотя тест в первом случае не запускался. |
