@@ -1,9 +1,11 @@
 """Применение оснований в выборках и пересмотрах."""
+import json
 from pathlib import Path
 import tempfile
 import unittest
 
 from continuum_next import Store
+from continuum_next.watch import Watch
 
 
 def observation(key, claim, env, **kwargs):
@@ -37,3 +39,24 @@ class Selection(unittest.TestCase):
             self.assertEqual([e["id"] for e in b["inapplicable"]], ["b2"])
         diagnostic = self.store.select(self.key, ["C"], conditions="dev")
         self.assertEqual(diagnostic["basis"][0]["evidence"][0]["id"], "a2")
+
+
+class Dependency(unittest.TestCase):
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.root = Path(scratch.name)
+        manifest = self.root / "watch.json"
+        spec = dict(kind="dependency", source="client", path="requirements.txt",
+                    conditions="local", package="demo-lib")
+        manifest.write_text(json.dumps(dict(workspace="lab", sources=[spec])), encoding="utf-8")
+        self.watch = Watch(manifest)
+
+    def test_conflicting_requirement_is_not_a_pin(self):
+        for other, expected in (("demo_lib>=2", "unavailable"), ("Demo.Lib[extra]==2", "unavailable"),
+                                ("demo-lib==2 ; python_version>'3'", "unavailable"),
+                                ("demo-lib==1 # duplicate", "measured"), ("demo-lib-core>=2", "measured"),
+                                ("# demo.lib==2", "measured")):
+            with self.subTest(other=other):
+                (self.root / "requirements.txt").write_text("demo-lib==1\n" + other, encoding="utf-8")
+                self.assertEqual(self.watch.observe()[0]["state"], expected)
