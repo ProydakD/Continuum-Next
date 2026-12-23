@@ -85,3 +85,18 @@ class HandoffReportTests(unittest.TestCase):
         self.assertIn("#entry-pending", index)
         self.assertNotIn("#entry-removed", index)
         self.assertNotIn("#entry-size", index)
+
+    def test_plan_links_only_its_own_attempts(self):
+        def example(name):
+            path = Path(__file__).resolve().parents[1] / "examples" / f"{name}.json"
+            return json.loads(path.read_bytes())
+
+        task = self.store.create_task("План", "Сравнить", "Начать")["id"]
+        self.store.claim_task(task, expected_revision=1)
+        entries = example("plan") + example("plan-failure") + example("plan-observation")
+        self.store.checkpoint_task(task, "Далее", "Готово", entries=entries, expected_revision=2)
+        html = render_report(self.store.handoff(task))
+        plan = html.split('id="entry-compare"', 1)[1].split("</article>", 1)[0]
+        self.assertIn("История попыток", plan)
+        self.assertIn('href="#entry-compare-1"', plan)
+        self.assertNotIn('href="#entry-trace-1"', plan)

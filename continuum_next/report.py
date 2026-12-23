@@ -208,7 +208,7 @@ def _check(row: dict, target: dict) -> str:
     return _article(row, body, row["verdict"])
 
 
-def _research(row: dict) -> str:
+def _research(row: dict, attempts: list | None = None) -> str:
     body = f'<p><b>{_text(row["text"])}</b></p>' + _refs("Гипотезы", row["hypotheses"])
     if row["kind"] == "attempt":
         if issue := row.get("watch_issue"):
@@ -235,6 +235,8 @@ def _research(row: dict) -> str:
             excluded = ", ".join(map(_link, outcome["excludes"])) or "ни одной"
             body += f'<li><code>{_text(outcome["id"])}</code> — {excluded}</li>'
         body += "</ul>"
+        if attempts:
+            body += _refs("История попыток", attempts)
     return _article(row, body, row.get("status", ""))
 
 
@@ -274,6 +276,11 @@ def render_report(packet: dict) -> str:
     for row in observations.values():
         by_claim[row["claim"]].append(row["id"])
 
+    by_experiment = defaultdict(list)
+    for attempt in packet["attempts"]:
+        if experiment := attempt.get("experiment"):
+            by_experiment[experiment].append(attempt["id"])
+
     summary = f'<p><b>Результат</b><br>{_text(task["result"]) or "Пока нет результата."}</p>'
     if packet.get("watch"):
         summary += '<p class="attention">Учтены локальные сигналы. Предпросмотр не изменил журнал.</p>'
@@ -290,7 +297,7 @@ def render_report(packet: dict) -> str:
         "evidence": (_observation(r) for r in packet["evidence"]),
         "verifications": (_check(r, observations[r["target"]]) for r in packet["verifications"]),
         "attempts": (_research(r) for r in packet["attempts"]),
-        "experiments": (_research(r) for r in packet["experiments"]),
+        "experiments": (_research(r, by_experiment[r["id"]]) for r in packet["experiments"]),
         "streams": (_stream(r) for r in packet["streams"]),
     }
     nav, content = [], []
