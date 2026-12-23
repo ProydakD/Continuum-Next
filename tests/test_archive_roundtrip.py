@@ -1,0 +1,46 @@
+import json
+import tempfile
+import unittest
+from hashlib import sha256
+from pathlib import Path
+from types import SimpleNamespace
+
+from continuum_next.archive import Archive
+from continuum_next.mempalace_import import import_drawers
+
+
+class ArchiveRoundtrip(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        home = Path(tmp.name).resolve()
+        self.archive = Archive(SimpleNamespace(home=home, workspace="test", wings=("demo",)))
+        self.source = home / "input.json"
+        self.target = home / "archives" / "notes.sqlite3"
+        self.options = dict(wing="demo", workspace="demo", target=self.target, working_db=home / "live.db")
+
+    def publish(self, *notes):
+        self.source.write_text(json.dumps([{"wing": "demo", "id": str(i), **note}
+                                           for i, note in enumerate(notes)]), encoding="utf8")
+        preview = import_drawers(self.source, **self.options)
+        report = import_drawers(self.source, apply=True, expected_sha256=preview["sha256"], **self.options)
+        self.assertEqual(report["imported"], len(notes), report["rows"])
+        self.assertFalse(self.options["working_db"].exists())
+        row = dict(wing="demo", group="notes", key="notes", verified=len(notes),
+                   dbsha=sha256(self.target.read_bytes()).hexdigest())
+        catalog = self.target.parent / "catalog.json"
+        catalog.write_text(json.dumps({"schema": 1, "projects": [row]}), encoding="utf8")
+        self.archive.pins.mkdir()
+        (self.archive.pins / "catalog.sha256").write_text(sha256(catalog.read_bytes()).hexdigest(), encoding="ascii")
+
+    def test_roundtrip_repeated_text_distinct_ids(self):
+        text = "поставка quartz"
+        self.publish(dict(content=text, room="a"), dict(content=text, room="b"))
+        before = self.target.read_bytes()
+        result = self.archive.search("demo", "quartz")
+        self.assertEqual({m["drawer_id"] for m in result["matches"]}, {"0", "1"})
+        for hit in result["matches"]:
+            by_id = self.archive.show("demo", drawer_id=hit["drawer_id"])
+            self.assertEqual(by_id, self.archive.show("demo", task_id=hit["task_id"]))
+            self.assertEqual((by_id["action"], by_id["usable"], by_id["text"]), ("recheck", False, text))
+        self.assertEqual(self.target.read_bytes(), before)
