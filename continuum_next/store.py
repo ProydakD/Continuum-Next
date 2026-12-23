@@ -1049,21 +1049,24 @@ class Store:
         if self.scope is not None:
             raise PermissionError("backup is not available in a scoped store")
         destination = Path(target).expanduser().resolve()
-        if any(Path(str(destination) + suffix).exists() for suffix in ("-wal", "-shm", "-journal")):
-            raise FileExistsError("backup destination has existing database sidecars")
-        with destination.open("xb"):
-            pass
-        try:
-            with closing(self._connect()) as source, closing(sqlite3.connect(destination)) as copy:
+        def check_destination() -> None:
+            if destination.exists():
+                raise FileExistsError(destination)
+            if any(Path(str(destination) + suffix).exists() for suffix in ("-wal", "-shm", "-journal")):
+                raise FileExistsError("backup destination has existing database sidecars")
+
+        check_destination()
+        with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
+            snapshot = Path(temp) / "snapshot.db"
+            with closing(self._connect()) as source, closing(sqlite3.connect(snapshot)) as copy:
                 source.backup(copy)
                 workspaces = [r[0] for r in copy.execute("SELECT DISTINCT workspace FROM events")]
-            saved = Store(destination)
+            saved = Store(snapshot, create=False)
             for name in workspaces:
                 saved.audit(name)
-            return destination
-        except BaseException:
-            destination.unlink(missing_ok=True)
-            raise
+            check_destination()
+            os.link(snapshot, destination)
+        return destination
 
     def upgrade_copy(self, target: str | Path) -> dict:
         """Перестроить все пространства на отдельном снимке. Исходная БД остаётся точкой возврата."""
