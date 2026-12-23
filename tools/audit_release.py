@@ -33,7 +33,11 @@ def delivery() -> dict:
         check(task["status"] == "done" and task["conclusions"] == ["report"], "not accepted")
         check(store.handoff(task["id"], "inventory", 10)["task"]["head"] ==
               read(field.STUDY / "next.txt")["matches"][0]["head"], "not the same task")
-        check(render_report(packet).encode() == (ROOT / "stock-audit.html").read_bytes(), "report drift")
+        # Архив 1.0 остаётся побайтно неизменным. Текущий рендерер отвечает
+        # за отдельное издание того же снимка, а не за старую HTML-разметку.
+        check(digest(ROOT / "stock-audit.html") ==
+              "3666a7886fa718fd97ff85e5dccf66b05424b9b746b5612568f5e39083bfecd4", "archived report drift")
+        check(render_report(packet).encode() == (ROOT / "stock-audit-25.html").read_bytes(), "report drift")
     evidence = {r["id"]: r for r in packet["evidence"]}
     paths = {"policy": project / "policy.py", "suite": field.STUDY / "next/acceptance.json",
              "sample-v2": project / "samples/events.csv", "counts-v2": project / "samples/counts.csv"}
@@ -51,7 +55,8 @@ def delivery() -> dict:
         check({c["id"] for c in read(field.STUDY / arm / "acceptance.json")["cases"]} == ids,
               "inconsistent acceptance tests")
     return {"audit": audit, "legacy_passed": sum(c["passed"] for c in legacy["cases"]),
-            "task": task["id"], "head": task["head"], "sources": len(paths), "report": "stock-audit.html"}
+            "task": task["id"], "head": task["head"], "sources": len(paths), "report": "stock-audit.html",
+            "current_report": "stock-audit-25.html"}
 
 
 def audit() -> dict:
