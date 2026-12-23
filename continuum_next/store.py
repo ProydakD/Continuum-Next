@@ -1033,14 +1033,17 @@ class Store:
             if conn.execute("PRAGMA quick_check").fetchone()[0] != "ok":
                 raise IntegrityError("SQLite quick_check failed")
             rows = conn.execute("SELECT DISTINCT task_id FROM events WHERE workspace=? ORDER BY task_id",
-                                (workspace,)).fetchall()
-            tasks = [self._read(conn, row[0], workspace)[0] for row in rows]
-            heads = {task["id"]: task["head"] for task in tasks}
+                                (workspace,))
+            heads = {}
+            events = 0
+            for row in rows:
+                task = self._read(conn, row[0], workspace)[0]
+                heads[task["id"]] = task["head"]
+                events += task["revision"]
             fingerprint = _digest({"workspace": workspace, "heads": heads})
             if anchor is not None and anchor != fingerprint:
                 raise IntegrityError("workspace differs from the external anchor")
-            result = {"workspace": workspace, "tasks": len(tasks), "events": sum(t["revision"] for t in tasks),
-                      "anchor": fingerprint}
+            result = {"workspace": workspace, "tasks": len(heads), "events": events, "anchor": fingerprint}
             if diagnostics:
                 result.update(binding=conn.binding, strict=self.strict,
                               schema_version=conn.execute("PRAGMA user_version").fetchone()[0],

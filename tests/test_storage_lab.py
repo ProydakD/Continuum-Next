@@ -74,3 +74,15 @@ class StorageLab(unittest.TestCase):
         self.assertEqual(expected["tasks"], 2)
         self.assertEqual(Store(self.target, create=False).audit(), expected)
         self.assertEqual(self.store.audit(), expected)
+
+    def test_audit_counts_all_revisions_in_workspace(self):
+        from continuum_next.store import _digest
+
+        self.assertEqual(self.store.audit("empty")["events"], 0)
+        self.store.create_task("Outside", "B", "C", workspace="other")
+        other = self.store.create_task("Second", "B", "C")
+        current = self.store.claim_task(self.key, expected_revision=1)
+        heads = {self.key: current["head"], other["id"]: other["head"]}
+        anchor = _digest({"workspace": "lab", "heads": heads})
+        self.assertEqual(self.store.audit(anchor=anchor),
+                         {"tasks": 2, "events": 3, "workspace": "lab", "anchor": anchor})
