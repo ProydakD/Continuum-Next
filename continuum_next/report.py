@@ -18,8 +18,9 @@ p { white-space: pre-wrap }
 p + p, h3 + p { margin-top: .35rem }
 code { font: .9em/1.5 Consolas, monospace }
 a { color: #075f85; text-underline-offset: .17em }
+:focus-visible { outline: 2px solid #075f85; outline-offset: 3px }
 a:hover, a:focus-visible { color: #00334c; text-decoration-thickness: 2px }
-article:target, h2:target { scroll-margin-top: 1rem; background: #fff9e6 }
+article:target, h2:target, nav:target { scroll-margin-top: 1rem; background: #fff9e6 }
 .meta, small, footer { font-size: .88rem; color: #526671 }
 .bar, nav { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; align-items: baseline }
 .bar { justify-content: space-between }
@@ -45,7 +46,7 @@ footer { margin-top: 2rem; border-top: 2px solid #264958; padding-top: 1rem }
 }
 @media print {
   body, main { background: white; font-size: 10pt }
-  article:target, h2:target { background: white }
+  article:target, h2:target, nav:target { background: white }
   main { padding: 0 }
   nav, .return, footer a { display: none }
   article, .summary { break-inside: avoid }
@@ -111,7 +112,7 @@ def _article(row: dict, body: str, state: str = "") -> str:
         body = (f'<p class="attention">Причина отзыва: {_text(withdrawal["reason"])} '
                 f'({_origin(withdrawal)})</p>') + body
     badge = _status(state) if state else ""
-    return (f'<article id="{anchor}"><header><h3>{title}</h3>{badge}<small>{_origin(row)}</small></header>'
+    return (f'<article id="{anchor}" tabindex="-1"><header><h3>{title}</h3>{badge}<small>{_origin(row)}</small></header>'
             f'<div>{body}{_details(row)}</div></article>')
 
 
@@ -275,9 +276,10 @@ def render_report(packet: dict) -> str:
     for key, label in groups.items():
         if count := len(packet[key]):
             nav.append(f'<a href="#{key}">{label} · {count}</a>')
-            content.append(f'<section><h2 id="{key}">{label} <small>{count}</small></h2>'
+            content.append(f'<section><h2 id="{key}" tabindex="-1">{label} <small>{count}</small></h2>'
                            f'{_section_body(sections[key], count)}</section>')
-    index = f'<nav id="index" aria-label="Разделы отчёта">{"".join(nav)}</nav>' if nav else "<p>В журнале пока нет записей.</p>"
+    index = (f'<nav id="index" tabindex="-1" aria-label="Разделы отчёта">{"".join(nav)}</nav>'
+             if nav else "<p>В журнале пока нет записей.</p>")
     watch_digest = (packet.get("watch") or {}).get("digest")
     related = ", ".join(map(_text, task.get("related", [])))
     return f"""<!doctype html>
@@ -287,7 +289,7 @@ def render_report(packet: dict) -> str:
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
 <title>{title} · Ревизия {revision} · Continuum Next</title>
 <style>{_STYLE}</style></head>
-<body><main id="top">
+<body><main id="top" tabindex="-1">
 <div class="bar"><span class="brand">Continuum Next</span>{_status(task["status"])}</div>
 <p class="meta">Снимок задачи · {_text(task["workspace"])} · Ревизия {revision}{version}</p>
 <h1>{title}</h1><p>{_text(task["objective"])}</p>
