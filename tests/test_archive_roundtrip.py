@@ -1,6 +1,8 @@
 import json
+import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 from hashlib import sha256
 from pathlib import Path
 from types import SimpleNamespace
@@ -89,3 +91,27 @@ class ArchiveRoundtrip(unittest.TestCase):
         self.assertEqual(report["imported"], 2)
         self.assertEqual([r["row"] for r in report["rows"] if r.get("reason") == "conflicting_collection"],
                          [2, 3, 4, 6])
+
+    def test_group_manifest_warning_counts_groups_not_fragments(self):
+        src = self.source.with_suffix(".db")
+        with closing(sqlite3.connect(src)) as db:
+            db.executescript("""
+                CREATE TABLE collections(id, name);
+                INSERT INTO collections VALUES(1, 'mempalace_drawers');
+                CREATE TABLE documents(id, collection_id, document, metadata_json);
+            """)
+            for key, declaration in [("a", {}), ("b", {"chunks": 2}), ("c", {"chunk_ids": ["c0", "c1"]})]:
+                for index in range(2):
+                    meta = dict(wing="demo", parent_drawer_id=key, chunk_index=index)
+                    if index == 1:
+                        meta.update(declaration)
+                    db.execute("INSERT INTO documents VALUES (?,1,?,?)",
+                               (key + str(index), "part", json.dumps(meta)))
+            db.execute("INSERT INTO documents VALUES ('solo',1,'plain',?)", (json.dumps({"wing": "demo"}),))
+            db.commit()
+        before = src.read_bytes()
+        for apply in (False, True):
+            report = import_drawers(src, apply=apply, **self.options)
+            self.assertEqual(report["source"]["groups_without_manifest"], 1)
+            self.assertEqual(report["total"], 4)
+        self.assertEqual(src.read_bytes(), before)

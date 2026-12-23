@@ -152,6 +152,12 @@ def read_snapshot(snapshot: Path, wing: str, collection: str) -> tuple[dict, lis
         raise ValueError("не удалось прочитать формат MemPalace Chroma или sqlite_exact") from exc
     except RecursionError as exc:
         raise ValueError("слишком глубокая вложенность метаданных снимка") from exc
+    # До _combine: он проверяет и удаляет исходные декларации при сборке.
+    groups_without_manifest = sum(
+        1 for parts in groups.values()
+        if parts[0][0] is not None
+        and not any("chunks" in meta or "chunk_ids" in meta for _, _, _, meta in parts)
+    )
     records = [_combine(key, groups[key]) for key in sorted(groups)]
     if collection != DEFAULT_COLLECTION:
         for record in records:
@@ -159,4 +165,5 @@ def read_snapshot(snapshot: Path, wing: str, collection: str) -> tuple[dict, lis
     if fingerprint(snapshot) != before:
         raise ValueError("исходный файл изменился во время выгрузки")
     return {"backend": backend, "collection": collection, "wing": wing, "physical_rows": physical,
-            "drawers": len(groups), "input_sha256": before}, records
+            "drawers": len(groups), "groups_without_manifest": groups_without_manifest,
+            "input_sha256": before}, records
