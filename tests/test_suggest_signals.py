@@ -32,3 +32,15 @@ class SignalDiagnostics(unittest.TestCase):
             parser = ElementTree.XMLParser(target=ElementTree.TreeBuilder(insert_comments=True))
             counts = node_counts(ElementTree.fromstring(xml, parser))
             self.assertEqual((counts["errors"], counts["failures"]), (errors, 1 - errors))
+
+    def test_unittest_fixture_failure_is_not_counterevidence(self):
+        for frame in ("setUp", "tearDown", "asyncSetUp", "asyncTearDown", "test_body"):
+            output = f"""FAIL: test_body
+Traceback (most recent call last):
+  File "test_export.py", line 14, in {frame}
+AssertionError: detail
+Ran 1 test in 0.001s
+FAILED (failures=1)"""
+            summary = _summary(output)
+            self.assertIs(summary.passed, False if frame == "test_body" else None)
+            self.assertNotIn("detail", summary.text)

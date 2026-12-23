@@ -114,6 +114,7 @@ def _summary(output: str) -> _Summary | None:
     first, = starts
     if _NODE.fullmatch(lines[first]):
         return _node_summary(lines[first:], lines[:first])
+    prefix = lines[:first]
     lines = lines[first:]
     if len(lines) == 2 and (ran := _RAN.fullmatch(lines[0])):
         total = int(ran[1])
@@ -123,6 +124,10 @@ def _summary(output: str) -> _Summary | None:
             return _Summary(True, f"{total} passed")
         match = re.fullmatch(r"FAILED \(failures=([0-9]{1,9})\)", lines[-1])
         if match and (failures := int(match[1])):
+            # AssertionError из фикстуры тоже попадает в failures.
+            if any(re.fullmatch(r'File ".+", line [0-9]+, in (?:setUp|tearDown|asyncSetUp|asyncTearDown)', line)
+                   for line in prefix):
+                return _Summary(None, "Сбой фикстуры unittest")
             if failures == 1:
                 return _Summary(False, f"1 failed, {total - 1} passed")
             # Несколько subTest могут упасть в одном методе unittest.
