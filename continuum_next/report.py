@@ -188,6 +188,9 @@ def _check(row: dict, target: dict) -> str:
 def _research(row: dict) -> str:
     body = f'<p><b>{_text(row["text"])}</b></p>' + _refs("Гипотезы", row["hypotheses"])
     if row["kind"] == "attempt":
+        if issue := row.get("watch_issue"):
+            reason = "предпосылка" if issue == "prerequisite" else _text(issue)
+            body += f'<p class="attention">Основание попытки не подтверждено: {reason}.</p>'
         if row.get("withdrawal"):
             body += f'<p>Статус до отзыва: {_text(row["status"])}</p>'
         if "experiment" in row:

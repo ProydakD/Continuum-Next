@@ -36,3 +36,15 @@ class HandoffReportTests(unittest.TestCase):
         self.assertIn("Принятые выводы", summary)
         self.assertIn("Не применять", summary)
         self.assertIn("Размер подходит", summary)
+
+    def test_watch_warning_preserves_attempt_result(self):
+        packet = self.store.handoff(self.key)
+        packet["attempts"] = [dict(kind="attempt", id="measure", actor="pilot", revision=3,
+                                   hypotheses=["size"], text="Замер", status="observed", result="3 байта",
+                                   source="fixture", retry_when="После изменения", watch_issue="prerequisite")]
+        html = render_report(packet)
+        self.assertIn("Основание попытки не подтверждено: предпосылка.", html)
+        self.assertIn("Исход зафиксирован", html)
+        self.assertIn("Результат: 3 байта", html)
+        packet["attempts"][0]["watch_issue"] = "<reason>"
+        self.assertIn("не подтверждено: &lt;reason&gt;.", render_report(packet))
