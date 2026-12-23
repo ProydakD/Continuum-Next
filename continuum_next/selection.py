@@ -26,11 +26,23 @@ def select_claims(packet: dict, ids: list[str], *, strict: bool = False,
     decisions = evaluate(packet, strict=flag(strict) or packet.get("strict", False), legacy_selection=True,
                          conditions=conditions, version=version if version is not None else packet["task"].get("version"),
                          signals=handoff_signals(packet))
+    # В обратном порядке DAG передаём основаниям только пары, нужные
+    # выбранным выводам. У нескольких целей может не быть общей среды.
+    needed = defaultdict(set)
+    for key in ids:
+        needed[key].update(decisions[key]["targets"])
+    for key in reversed(claims):
+        if needed.get(key):
+            for parent in claims[key]["requires"]:
+                needed[parent].update(needed[key])
+
     evidence, inactive = defaultdict(list), defaultdict(list)
     for row in packet["evidence"]:
         if row["withdrawal"] is None:
             decision = decisions[row["claim"]]
-            rejected = decision["usable"] and row["stance"] == "supports" and row["id"] not in decision["active"]
+            targets = needed.get(row["claim"], decision["targets"])
+            rejected = (decision["usable"] and row["stance"] == "supports"
+                        and decision["candidate_targets"].get(row["id"]) not in targets)
             table = inactive if rejected or row.get("applicability") in UNUSABLE or row.get("watch_issue") else evidence
             table[row["claim"]].append(row)
 
