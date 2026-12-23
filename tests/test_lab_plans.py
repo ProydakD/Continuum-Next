@@ -46,3 +46,27 @@ class BundleCases(unittest.TestCase):
             self.assertEqual(planned["checks"], plain["checks"])
             self.assertEqual(planned["bundle"]["would_clear"], 3)
             self.assertEqual(len(planned["bundle"]["check_ids"]), 3)
+
+
+class AttemptScope(unittest.TestCase):
+    def test_strict_brief_checks_the_attempt_bench_even_without_filter(self):
+        for bench in ("prod", "stage"):
+            with self.subTest(bench=bench), tempfile.TemporaryDirectory() as directory:
+                store = Store(Path(directory) / "journal.db", strict=True)
+                task = store.create_task("export", "review", "run", version="app")["id"]
+                store.claim_task(task, expected_revision=1)
+                proof = dict(kind="evidence", id="reading", claim="device", source="trace", text="15",
+                             stance="contradicts", version="trace:1", conditions="prod")
+                entries = [
+                    dict(kind="claim", id="clock", text="calibrated"),
+                    dict(proof, id="pre", claim="clock", source="timer", stance="supports", conditions=bench),
+                    dict(kind="claim", id="device", text="16", requires=["clock"]), proof,
+                    dict(kind="attempt", id="a", text="inspect", hypotheses=["device"],
+                         version="app", conditions="prod", status="refuted", source="trace",
+                         result="15", retry_when="changed", seconds=1, cost=0, evidence_id="reading"),
+                ]
+                store.checkpoint_task(task, "read", "review", entries=entries, expected_revision=2)
+                for target in ("prod", None):
+                    card = store.brief(task, conditions=target)
+                    alert = dict(reason="review_attempt_source", attempt="a")
+                    self.assertEqual(alert in card["warnings"], bench != "prod")

@@ -117,7 +117,8 @@ def attempt_history(packet: dict, plans: dict, version: str | None, conditions: 
     evidence = {obs["id"]: obs for obs in packet.get("evidence", [])}
     claims = {c["id"]: c for c in packet["claims"]}
     strict = applicability.flag(strict) or packet.get("strict", False)
-    decisions = None
+    measured = None
+    evaluated_version = None
     attempts, warnings = [], []
     attempted = set()
     observed = {}
@@ -143,17 +144,22 @@ def attempt_history(packet: dict, plans: dict, version: str | None, conditions: 
             # complete_basis может переносить вывод, но не версию проведённого опыта.
             issue = "version_different" if observed_version and observed_version != row["version"] else None
             if strict and not reasons and not issue:
-                if decisions is None:
+                if measured is None:
                     if signals is None:
                         signals = applicability.handoff_signals(packet)
                     measured = applicability.measured_sources(signals)
-                    decisions = applicability.evaluate(packet, version=version, conditions=conditions,
-                                                       strict=True, signals=signals)
-                _, issue = applicability.observation_target(packet["task"], claim, obs, measured,
-                                                             version=row["version"], conditions=row["conditions"],
-                                                             strict=True)
-                if not issue and any(not decisions[p]["usable"] for p in claim["requires"]):
-                    issue = "prerequisite"
+                target, issue = applicability.observation_target(
+                    packet["task"], claim, obs, measured, version=row["version"],
+                    conditions=row["conditions"], strict=True)
+                if not issue and claim["requires"]:
+                    # Без фильтров версия и стенд всё равно заданы самой попыткой.
+                    # Для полного основания оценка зависит от целевой версии.
+                    if evaluated_version != row["version"]:
+                        decisions = applicability.evaluate(packet, version=row["version"], conditions=conditions,
+                                                           strict=True, signals=signals)
+                        evaluated_version = row["version"]
+                    if any(target not in decisions[p]["targets"] for p in claim["requires"]):
+                        issue = "prerequisite"
             if issue or obs.get("binding_conflict"):
                 row = dict(row, source_issue=issue or "binding_conflict")
         if (row.get("source_state") in UNUSABLE or row.get("source_state") == "withdrawn"
