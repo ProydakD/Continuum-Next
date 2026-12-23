@@ -14,6 +14,22 @@ class RulesTests(unittest.TestCase):
                          scope="orders", reason="Старый формат выгрузки", source="api:orders",
                          version="1", conditions="local")
 
+    def test_diff_distinguishes_republication_from_continuing_support(self):
+        store = self.store
+        key = store.publish_rule(**self.rule, expected_revision=0)["id"]
+        store.publish_rule(**dict(self.rule, version="2", text="Используем строки"), expected_revision=1)
+        store.retire_rule(self.rule["key"], "не применять", expected_revision=2)
+        revised = store.task_diff(key, from_revision=1, to_revision=2)
+        claim, = revised["claims"]
+        proof, = revised["evidence"]
+        self.assertEqual((claim["id"], proof["id"]), ("rule", "primary"))
+        for row in (claim, proof):
+            self.assertEqual(row["before"]["state"], row["after"]["state"])
+            self.assertEqual((row["before"]["published"], row["after"]["published"]), (1, 2))
+        removed = store.task_diff(key, from_revision=2, to_revision=3)
+        for group in ("claims", "evidence"):
+            self.assertEqual(removed[group][0]["after"]["state"], "withdrawn")
+
     def test_rules_digest_prevents_skipping_updated_and_retired_records(self):
         for key in "abc":
             self.store.publish_rule(**(self.rule | {"key": key}), expected_revision=0)

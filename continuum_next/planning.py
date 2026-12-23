@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from fractions import Fraction
+from functools import lru_cache
 from itertools import combinations
 
 from . import applicability
@@ -117,7 +118,14 @@ def attempt_history(packet: dict, plans: dict, version: str | None, conditions: 
     evidence = {obs["id"]: obs for obs in packet.get("evidence", [])}
     claims = {c["id"]: c for c in packet["claims"]}
     strict = applicability.flag(strict) or packet.get("strict", False)
-    decisions = None
+    measured = None
+
+    @lru_cache(maxsize=2)
+    def decisions_for(target_version):
+        # Частое чередование двух версий не должно каждый раз обходить граф.
+        return applicability.evaluate(packet, version=target_version, conditions=conditions,
+                                      strict=True, signals=signals)
+
     attempts, warnings = [], []
     attempted = set()
     observed = {}
@@ -143,17 +151,19 @@ def attempt_history(packet: dict, plans: dict, version: str | None, conditions: 
             # complete_basis может переносить вывод, но не версию проведённого опыта.
             issue = "version_different" if observed_version and observed_version != row["version"] else None
             if strict and not reasons and not issue:
-                if decisions is None:
+                if measured is None:
                     if signals is None:
                         signals = applicability.handoff_signals(packet)
                     measured = applicability.measured_sources(signals)
-                    decisions = applicability.evaluate(packet, version=version, conditions=conditions,
-                                                       strict=True, signals=signals)
-                _, issue = applicability.observation_target(packet["task"], claim, obs, measured,
-                                                             version=row["version"], conditions=row["conditions"],
-                                                             strict=True)
-                if not issue and any(not decisions[p]["usable"] for p in claim["requires"]):
-                    issue = "prerequisite"
+                target, issue = applicability.observation_target(
+                    packet["task"], claim, obs, measured, version=row["version"],
+                    conditions=row["conditions"], strict=True)
+                if not issue and claim["requires"]:
+                    # Без фильтров версия и стенд всё равно заданы самой попыткой.
+                    # Для полного основания оценка зависит от целевой версии.
+                    decisions = decisions_for(row["version"])
+                    if any(target not in decisions[p]["targets"] for p in claim["requires"]):
+                        issue = "prerequisite"
             if issue or obs.get("binding_conflict"):
                 row = dict(row, source_issue=issue or "binding_conflict")
         if (row.get("source_state") in UNUSABLE or row.get("source_state") == "withdrawn"
@@ -286,6 +296,13 @@ def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int |
     for row in ranked:
         row["gain"], row["score"] = float(row["gain"]), float(row["score"])
     choice = ranked[0]["id"] if ranked else None
+    if objective == "one_probe" and ranked and ranked[0]["worst_remaining"] == len(remaining):
+        leader = ranked[0]
+        warnings.append({
+            "reason": "no_guaranteed_reduction", "experiment": choice,
+            "outcomes": [o["id"] for o in leader["outcomes"]
+                         if not o["excludes"] or o["id"] in leader["empty_outcomes"]],
+        })
     comparison = {}
     if compare_history:
         # Полнота исходного снимка проверена выше. Исключаем только попытки, не отзывы тезисов.

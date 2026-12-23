@@ -221,11 +221,11 @@ def plan(store, conn: sqlite3.Connection, workspace: str, changes: list[dict], *
         holders = defaultdict(set)
         replacements = _replacements(store, conn, workspace, changes, returns)
         for i, item in returns.items():
-            observed = changes[i]
+            restored = changes[i]
             replaced = replacements[i]
             body["restorations"].append({"change": i, "prior_review": item["review_id"], "replaces": replaced})
-            for field in differences(observed, item):
-                for key in source_candidates(conn, workspace, observed["source"], field, observed[field],
+            for field in differences(restored, item):
+                for key in source_candidates(conn, workspace, restored["source"], field, restored[field],
                                              full_scan=full_scan):
                     holders[key].add((i, field))
         receipts = []

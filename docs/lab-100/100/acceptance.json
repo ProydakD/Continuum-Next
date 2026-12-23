@@ -1,0 +1,140 @@
+{
+  "version": "2.5.0",
+  "platform": "Windows",
+  "baseline": "f1850a7b6f89eb8c21f8a6df639e2b5f94620585",
+  "tests_at": "3eff9766a3bd295fff430e31b96b39815c9fa847",
+  "trees": {
+    "continuum_next": "78cfe931b5e52a871e022451c95e7d26eefddc3b",
+    "tests": "031f95f1c081804e0f32ca6fb126743676cd2f82",
+    "stock_audit": "5cc2cad762a296a8c28e2a0ec4838758374306ee"
+  },
+  "baseline_tests": {
+    "discovered": 381,
+    "passed": 380,
+    "skipped": 1
+  },
+  "suite": "python -m unittest discover -s tests -v",
+  "runs": [
+    {
+      "python": "Python 3.11.15",
+      "mcp": "2.3.0",
+      "discovered": 427,
+      "passed": 426,
+      "skipped": 1,
+      "exit": 0
+    },
+    {
+      "python": "Python 3.12.7",
+      "mcp": "2.3.0",
+      "discovered": 427,
+      "passed": 426,
+      "skipped": 1,
+      "exit": 0
+    },
+    {
+      "python": "Python 3.13.9",
+      "mcp": "2.3.0",
+      "discovered": 427,
+      "passed": 426,
+      "skipped": 1,
+      "exit": 0
+    }
+  ],
+  "new_ids": 46,
+  "dropped_ids": 0,
+  "skipped_id": "test_isolated_palace_matches_full_mcp_records (test_mempalace_interop.InteropTests.test_isolated_palace_matches_full_mcp_records)",
+  "test_ids_sha256": "f3ad7109ebdb2b9ed8163592dc4f3d3d69166ef7cd01728d44ac17e13bd36118",
+  "pilot_before_correction": {
+    "cycle": 91,
+    "failed": 2,
+    "errors": 1,
+    "reason": "suggestions_sha256",
+    "resolved_in": 92
+  },
+  "report_before_correction": {
+    "error": "field: report drift",
+    "resolved_in": 98
+  },
+  "additional_checks": [
+    {
+      "command": "python -B -m unittest discover -s stock_audit -v",
+      "exit": 0
+    },
+    {
+      "command": "python -B tools/audit_release.py",
+      "exit": 0
+    },
+    {
+      "command": "python -B tools/audit_pilots.py",
+      "exit": 0
+    },
+    {
+      "command": "python -B -m experiments.comparison artifacts/comparison-01 --audit",
+      "exit": 0
+    },
+    {
+      "command": "python -B -m experiments.comparison artifacts/comparison-02 --audit",
+      "exit": 0
+    },
+    {
+      "command": "python -B -m experiments.comparison artifacts/comparison-02 --check-use",
+      "exit": 0
+    },
+    {
+      "command": "python -B tools/development_pilot.py",
+      "exit": 0
+    },
+    {
+      "command": "python -B tools/cold_start.py",
+      "exit": 0
+    }
+  ],
+  "stock_audit_passed": 39,
+  "cold_start": 80,
+  "wheel": {
+    "name": "continuum_next-2.5.0-py3-none-any.whl",
+    "sha256": "2e8e34ef61ee93b7b04dfa2cc57dfd2de5dd74e94ba01f789a56dc635ba1b0c9",
+    "matching_modules": 39,
+    "source_date_epoch": 1798051840
+  },
+  "client_orders": [
+    [
+      "3.11.15",
+      "3.12.7",
+      "3.13.9"
+    ],
+    [
+      "3.11.15",
+      "3.13.9",
+      "3.12.7"
+    ],
+    [
+      "3.12.7",
+      "3.11.15",
+      "3.13.9"
+    ],
+    [
+      "3.12.7",
+      "3.13.9",
+      "3.11.15"
+    ],
+    [
+      "3.13.9",
+      "3.11.15",
+      "3.12.7"
+    ],
+    [
+      "3.13.9",
+      "3.12.7",
+      "3.11.15"
+    ]
+  ],
+  "handoff_events": 7,
+  "stdio_versions": [
+    311,
+    312,
+    313
+  ],
+  "real_onnx_weights": false,
+  "paid_model_calls": 0
+}

@@ -105,12 +105,37 @@ def _note(store: Store, wing: str, task_id: str) -> tuple[dict, str]:
     return origin, text
 
 
+def _word_offset(text: str, query: str) -> int:
+    """Если нет фразы, ищем максимум разных слов в 360 знаках исходника."""
+    tokens = re.compile(r"[^\W_]+")
+    words = {m[0].casefold() for m in tokens.finditer(query) if len(m[0]) > 1}
+    if not words:
+        return 0
+    latest = {}
+    best = offset = 0
+    for match in tokens.finditer(text):
+        word = match[0].casefold()
+        if word not in words:
+            continue
+        latest.pop(word, None)
+        latest[word] = match.start()
+        # В порядке последних вхождений; повторы не повышают оценку.
+        while latest and next(iter(latest.values())) < match.end() - 360:
+            del latest[next(iter(latest))]
+        if len(latest) > best:
+            best = len(latest)
+            offset = max(0, next(iter(latest.values())) - 100, match.end() - 360)
+            if best == len(words):
+                break
+    return offset
+
+
 def _literal_offset(text: str, query: str) -> int:
     """Смещение для show в символах исходника, не байтах или строке после casefold."""
     folded = text.casefold()
     position = folded.find(query.casefold())
     if position < 0:
-        return 0
+        return _word_offset(text, query)
     if len(folded) != len(text):
         end = 0
         for i, char in enumerate(text):
@@ -317,6 +342,12 @@ class Archive:
         if offset > len(text):
             raise ValueError("offset exceeds note length")
         key = origin["id"]
-        return _history(wing=wing, group=group, task_id=task_id, origin=origin,
-                        redacted=key in side.get("redacted", []), text=text[offset:offset + limit],
-                        offset=offset, next_offset=offset + limit if offset + limit < len(text) else None)
+        page = dict(wing=wing, group=group, task_id=task_id, origin=origin,
+                    redacted=key in side.get("redacted", []), offset=offset)
+        # Не обрезаем происхождение. limit — верхняя граница в символах, бюджет — в байтах.
+        end = min(offset + limit, len(text))
+        while True:
+            page.update(text=text[offset:end], next_offset=end if end < len(text) else None)
+            if end - offset <= 1 or _history_size(page) <= _MAX_REPLY:
+                return _history(**page)
+            end = (offset + end) // 2

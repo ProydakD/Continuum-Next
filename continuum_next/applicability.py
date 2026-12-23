@@ -120,5 +120,6 @@ def evaluate(packet: dict, *, version: str | None = None, conditions: str | None
         requires_check = complete or any(rows[parent]["requires_check"] for parent in claim["requires"])
         rows[key] = dict(requires_check=requires_check, usable=not reasons, reasons=reasons, example_path=path,
                          active={obs for obs, target in candidates.items() if target in targets},
-                         issues=issues, complete_basis=complete, targets=targets if not reasons else set())
+                         candidate_targets=candidates, issues=issues, complete_basis=complete,
+                         targets=targets if not reasons else set())
     return rows

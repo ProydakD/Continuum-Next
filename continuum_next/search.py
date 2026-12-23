@@ -213,7 +213,9 @@ class Query:
                 self.terms[alias] = (next(iter(slots)), 2)
         self.explicit_names: set[str] = set()
         if query and semantic is not False:
-            self._expand_name(query)
+            # Нормализуем только вариант имени, не исходный адрес источника или границы строк.
+            if len(query) <= 128:
+                self._expand_name(re.sub(r"[ \t\u00a0]+", " ", query))
             for token in _NAME.findall(query):
                 if token != query:
                     self._expand_name(token)

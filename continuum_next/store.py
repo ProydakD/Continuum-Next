@@ -31,6 +31,14 @@ class IntegrityError(RuntimeError):
     """Запись/снимок не прошли проверку. Публикация запрещена."""
 
 
+def _publish_backup(staged: Path, destination: Path) -> None:
+    # В Windows rename не заменяет существующий файл. POSIX rename заменяет.
+    if os.name == "nt":
+        os.rename(staged, destination)
+    else:
+        os.link(staged, destination)
+
+
 def storage_busy(error: sqlite3.Error) -> bool:
     """Расширенные коды SQLite сохраняют основной код в младшем байте."""
     return getattr(error, "sqlite_errorcode", 0) & 255 in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED)
@@ -308,13 +316,21 @@ class Store:
         return task, ledger
 
     def _replay(self, conn: sqlite3.Connection, task_id: str, workspace: str,
-                revision: int | None, *, emit: Callable[[dict], None] | None = None) -> tuple[dict, Ledger]:
+                revision: int | None, *, emit: Callable[[dict], None] | None = None,
+                resume: tuple[dict, Ledger] | None = None) -> tuple[dict, Ledger]:
         if revision is not None and (type(revision) is not int or revision < 1):
             raise ValueError("revision must be a positive integer")
-        rows = conn.execute("SELECT * FROM events WHERE workspace=? AND task_id=? "
-                            "AND (? IS NULL OR revision<=?) ORDER BY revision",
-                            (workspace, task_id, revision, revision))
-        task, ledger = {}, Ledger()
+        if resume is None:
+            task, ledger = {}, Ledger()
+            rows = conn.execute("SELECT * FROM events WHERE workspace=? AND task_id=? "
+                                "AND (? IS NULL OR revision<=?) ORDER BY revision",
+                                (workspace, task_id, revision, revision))
+        else:
+            # Только продолжение проверенного префикса той же транзакции.
+            task, ledger = resume
+            rows = conn.execute("SELECT * FROM events WHERE workspace=? AND task_id=? "
+                                "AND revision>? AND revision<=? ORDER BY revision",
+                                (workspace, task_id, task["revision"], revision))
         for row in rows:
             event = self._decode(row)
             if (event["previous"] != task.get("head", EMPTY_HEAD)
@@ -448,6 +464,33 @@ class Store:
             raise ConflictError("watch preview changed; start with page one")
         task["lease_active"] = (task["lease_until"] or 0) > int(time.time())
         return packet
+
+    def task_diff(self, task_id: str, workspace: str = "lab", *, from_revision: int, to_revision: int) -> dict:
+        """Две явные ревизии в одной проекции журнала. Не проверяет текущие источники."""
+        from .task_diff import compare, snapshot
+
+        workspace = self._validate_workspace(workspace)
+        if (type(from_revision) is not int or type(to_revision) is not int
+                or not 1 <= from_revision <= to_revision < 2**63):
+            raise ValueError("expected 1 <= from_revision <= to_revision within SQLite integer range")
+        actions: dict[str, int] = {}
+
+        def count(event: dict) -> None:
+            if event["revision"] > from_revision:
+                action = event["action"]
+                actions[action] = actions.get(action, 0) + 1
+
+        with self._tx() as conn:
+            prefix = self._read(conn, task_id, workspace, from_revision)
+            left = snapshot(*prefix)
+            if from_revision == to_revision:
+                right = left
+            elif "rule" in prefix[0]:
+                # Для прежних правил _read восстанавливает основания отдельно для каждой редакции.
+                right = snapshot(*self._read(conn, task_id, workspace, to_revision, emit=count))
+            else:
+                right = snapshot(*self._replay(conn, task_id, workspace, to_revision, emit=count, resume=prefix))
+            return compare(left, right, review_scope.fingerprint(conn.binding), actions)
 
     def select(self, task_id: str, ids: list[str], workspace: str = "lab", *, revision: int | None = None,
                watch_digest: str | None = None, version: str | None = None,
@@ -1025,14 +1068,17 @@ class Store:
             if conn.execute("PRAGMA quick_check").fetchone()[0] != "ok":
                 raise IntegrityError("SQLite quick_check failed")
             rows = conn.execute("SELECT DISTINCT task_id FROM events WHERE workspace=? ORDER BY task_id",
-                                (workspace,)).fetchall()
-            tasks = [self._read(conn, row[0], workspace)[0] for row in rows]
-            heads = {task["id"]: task["head"] for task in tasks}
+                                (workspace,))
+            heads = {}
+            events = 0
+            for row in rows:
+                task = self._read(conn, row[0], workspace)[0]
+                heads[task["id"]] = task["head"]
+                events += task["revision"]
             fingerprint = _digest({"workspace": workspace, "heads": heads})
             if anchor is not None and anchor != fingerprint:
                 raise IntegrityError("workspace differs from the external anchor")
-            result = {"workspace": workspace, "tasks": len(tasks), "events": sum(t["revision"] for t in tasks),
-                      "anchor": fingerprint}
+            result = {"workspace": workspace, "tasks": len(heads), "events": events, "anchor": fingerprint}
             if diagnostics:
                 result.update(binding=conn.binding, strict=self.strict,
                               schema_version=conn.execute("PRAGMA user_version").fetchone()[0],
@@ -1049,21 +1095,25 @@ class Store:
         if self.scope is not None:
             raise PermissionError("backup is not available in a scoped store")
         destination = Path(target).expanduser().resolve()
-        if any(Path(str(destination) + suffix).exists() for suffix in ("-wal", "-shm", "-journal")):
-            raise FileExistsError("backup destination has existing database sidecars")
-        with destination.open("xb"):
-            pass
-        try:
-            with closing(self._connect()) as source, closing(sqlite3.connect(destination)) as copy:
+
+        def check_destination() -> None:
+            if destination.exists():
+                raise FileExistsError(destination)
+            if any(Path(str(destination) + suffix).exists() for suffix in ("-wal", "-shm", "-journal")):
+                raise FileExistsError("backup destination has existing database sidecars")
+
+        check_destination()
+        with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
+            snapshot = Path(temp) / "snapshot.db"
+            with closing(self._connect()) as source, closing(sqlite3.connect(snapshot)) as copy:
                 source.backup(copy)
                 workspaces = [r[0] for r in copy.execute("SELECT DISTINCT workspace FROM events")]
-            saved = Store(destination)
+            saved = Store(snapshot, create=False)
             for name in workspaces:
                 saved.audit(name)
-            return destination
-        except BaseException:
-            destination.unlink(missing_ok=True)
-            raise
+            check_destination()
+            _publish_backup(snapshot, destination)
+        return destination
 
     def upgrade_copy(self, target: str | Path) -> dict:
         """Перестроить все пространства на отдельном снимке. Исходная БД остаётся точкой возврата."""

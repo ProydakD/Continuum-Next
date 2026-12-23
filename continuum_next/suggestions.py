@@ -6,6 +6,7 @@ import operator
 import re
 from collections import defaultdict
 from collections.abc import Callable, Iterator
+from decimal import Decimal, InvalidOperation
 from hashlib import sha256
 from typing import NamedTuple
 
@@ -46,12 +47,23 @@ _WARNINGS = {
 }
 
 
+def _signal_float(literal: str) -> float:
+    """Не публиковать число, если JSON → float → JSON меняет его десятичное значение."""
+    value = float(literal)
+    try:
+        if Decimal(literal) == Decimal(str(value)):
+            return value
+    except InvalidOperation:
+        pass  # Экспонента выходит за диапазон Decimal.
+    raise ValueError("signals: потеря точности числа, используйте целые единицы измерения")
+
+
 def _report(signals: list[dict] | bytes) -> tuple[list[dict], str]:
     try:
         raw = signals if isinstance(signals, bytes) else canonical(signals).encode()
         if len(raw) > MAX_BYTES:
             raise ValueError("signals exceed 64 KiB")
-        rows = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_fields)
+        rows = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_fields, parse_float=_signal_float)
         canonical(rows).encode()  # Отсеять NaN, бесконечности и непарные суррогаты.
     except RecursionError as exc:
         raise ValueError("слишком глубокая вложенность JSON") from exc
@@ -90,7 +102,11 @@ def _node_summary(lines: list[str], prefix: list[str]) -> _Summary | None:
         hook_failed = any(re.fullmatch(r"""failureType: ['"]hookFailed['"]""", line) for line in prefix)
         hook_trace = any(line.startswith(("at TestHook.run ", "at TestHook.runInAsyncScope "))
                          for line in lines[8:])
-        if hook_failed or hook_trace:
+        # При завершении дочернего процесса файл сам становится упавшим
+        # тестом. Проверка могла даже не зарегистрироваться.
+        process_failed = (any(re.fullmatch(r"exitCode: [0-9]+", line) for line in prefix)
+                          or "'test failed'" in lines[8:])
+        if hook_failed or hook_trace or process_failed:
             return _Summary(None, "Сбой окружения node --test")
     if not failed and (missing or failed_suite):
         return _Summary(None, "Неполная проверка node --test")
@@ -110,6 +126,7 @@ def _summary(output: str) -> _Summary | None:
     first, = starts
     if _NODE.fullmatch(lines[first]):
         return _node_summary(lines[first:], lines[:first])
+    prefix = lines[:first]
     lines = lines[first:]
     if len(lines) == 2 and (ran := _RAN.fullmatch(lines[0])):
         total = int(ran[1])
@@ -119,6 +136,10 @@ def _summary(output: str) -> _Summary | None:
             return _Summary(True, f"{total} passed")
         match = re.fullmatch(r"FAILED \(failures=([0-9]{1,9})\)", lines[-1])
         if match and (failures := int(match[1])):
+            # AssertionError из фикстуры тоже попадает в failures.
+            if any(re.fullmatch(r'File ".+", line [0-9]+, in (?:setUp|tearDown|asyncSetUp|asyncTearDown)', line)
+                   for line in prefix):
+                return _Summary(None, "Сбой фикстуры unittest")
             if failures == 1:
                 return _Summary(False, f"1 failed, {total - 1} passed")
             # Несколько subTest могут упасть в одном методе unittest.

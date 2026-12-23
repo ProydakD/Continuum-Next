@@ -74,9 +74,16 @@ def _dependency(path: Path, package: str) -> str:
     elif path.suffix.casefold() == ".txt":
         def normalized(name):
             return re.sub("[-_.]+", "-", name).lower()
-        values = {m[2] for line in _read(path).splitlines()
-                  if (m := re.fullmatch(r"\s*([\w.-]+)\s*==\s*([\w.+!-]+)\s*(?:#.*)?", line))
-                  and normalized(m[1]) == normalized(package)}
+        wanted = normalized(package)
+        values = set()
+        for line in _read(path).splitlines():
+            name = re.match(r"\s*([\w.-]+)", line)
+            if not name or normalized(name[1]) != wanted:
+                continue
+            pin = re.fullmatch(r"\s*==\s*([\w.+!-]+)\s*(?:#.*)?", line[name.end():])
+            if not pin:
+                raise ValueError("expected an unambiguous dependency pin")
+            values.add(pin[1])
     else:
         lock = tomllib.loads(_read(path))
         values = {p["version"] for p in lock["package"] if p["name"] == package}

@@ -81,6 +81,10 @@ def parser() -> argparse.ArgumentParser:
     ctx.add_argument("--full-scan", action="store_true", help="обойти индекс и прочитать журнал")
     ctx.add_argument("--for-use", action="store_true",
                      help="для применения: скрыть тексты неприменимых выводов и непроверенные заметки")
+    diff = sub.add_parser("task-diff", help="сравнить два исторических состояния одной задачи")
+    diff.add_argument("task")
+    diff.add_argument("--from", dest="from_revision", type=int, required=True, metavar="REV")
+    diff.add_argument("--to", dest="to_revision", type=int, required=True, metavar="REV")
     report = sub.add_parser("report", help="сохранить автономную HTML-сводку одной задачи")
     report.add_argument("task")
     report.add_argument("output", type=Path, help="новый файл .html")
@@ -337,6 +341,8 @@ def execute(args: argparse.Namespace) -> dict | None:
                                 semantic=project_cli.semantic(args), full_scan=args.full_scan, for_use=args.for_use,
                                 fit_compact=args.fit_compact, page=args.page)
         return compact_context(context) if args.compact and not args.fit_compact else context
+    if cmd == "task-diff":
+        return store.task_diff(args.task, ws, from_revision=args.from_revision, to_revision=args.to_revision)
     if cmd == "report":
         from .report import render_report
 
@@ -413,6 +419,9 @@ def render_task(task: dict) -> str:
 
 
 def render(result: dict) -> str:
+    if result.get("schema") == "continuum.task-diff/1":
+        from .task_diff import render_diff
+        return render_diff(result)
     if result.get("schema") == "continuum.status/1":
         tasks, rules = result["tasks"], result["rules"]
         index = "готов" if result["index_ready"] else "полное чтение"
