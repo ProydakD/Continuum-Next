@@ -24,13 +24,13 @@ def require(condition, reason):
 
 
 class Client:
-    def __init__(self, path, actor, folder):
+    def __init__(self, path, actor, folder, package="2.4.0"):
         self.command = [str(path.absolute()), "-I", "-B", "-X", "utf8"]
         self.folder = folder
         self.actor = actor
         self.versions = json.loads(subprocess.check_output(
             [*self.command, "-c", ENVIRONMENT], cwd=folder, timeout=30))
-        require(self.versions["package"] == "2.4.0", "expected the 2.4.0 package")
+        require(self.versions["package"] == package, f"expected the {package} package")
 
     def __call__(self, *args, error=None):
         cmd = [*self.command, "-m", "continuum_next", "--json", "--actor", self.actor,
@@ -89,20 +89,33 @@ def transfer(a, b, c):
     summary = a("status")
     require(summary["index_ready"] and summary["tasks"]["open"] == 1, "index or release")
     audit = a("audit")
+    extra = {}
+    if a.versions["package"] == "2.5.0":
+        args = ("task-diff", task, "--from", 3, "--to", 7)
+        delta = a(*args)
+        require(delta == b(*args) == c(*args), "inconsistent historical views")
+        require(delta["before"]["head"] == receipt["head"] and delta["after"]["head"] == final["task"]["head"],
+                "comparison outside pinned history")
+        require({r["id"]: r["after"]["state"] for r in delta["claims"]} == states, "wrong diff")
+        require(delta["journal_actions"] == {"claimed": 2, "checkpointed": 2}, "unexpected event")
+        require(a("audit") == audit, "comparison changed the journal")
+        extra["compared"] = [3, 7]
     require(audit == b("audit") == c("audit") and audit["events"] == summary["events"] == 7, "different journals")
     return dict(clients=[client.versions for client in (a, b, c)], events=audit["events"], states=states,
                 pinned=receipt["revision"], stale_claim=stale, unpinned_history=mismatch, blocked=blocked,
-                same_anchor=True, staged=True, returned_to_queue=True)
+                same_anchor=True, staged=True, returned_to_queue=True, **extra)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("python", type=Path, nargs=3, help="интерпретаторы трёх venv с установленным пакетом")
     parser.add_argument("--all-orders", action="store_true", help="сделать по одному прогону на каждую перестановку")
+    parser.add_argument("--package", choices=("2.4.0", "2.5.0"), default="2.4.0",
+                        help="версия всех трёх клиентов; с 2.5.0 проверяется также task-diff")
     args = parser.parse_args()
     runs = []
     for order in permutations(args.python) if args.all_orders else [args.python]:
         with tempfile.TemporaryDirectory() as work:
-            clients = [Client(path, actor, Path(work)) for path, actor in zip(order, "ABC", strict=True)]
+            clients = [Client(path, actor, Path(work), args.package) for path, actor in zip(order, "ABC", strict=True)]
             runs.append(transfer(*clients))
     print(json.dumps(dict(runs=runs), ensure_ascii=False))
