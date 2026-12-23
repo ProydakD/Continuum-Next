@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from continuum_next import Store
+from continuum_next import ConflictError, Store
 from continuum_next.watch import Watch
 
 
@@ -78,3 +78,35 @@ class Dependency(unittest.TestCase):
                 rule, = store.project_rules(conditions="local", version="v1")["rules"]
                 self.assertEqual((rule["current"], rule["usable"]), (current, current))
                 self.assertEqual(store.audit(), baseline)
+
+    def test_return_preserves_measurement_binding(self):
+        manifest = self.root / "watch.json"
+        path = self.root / "requirements.txt"
+        path.write_text("demo-lib==1", encoding="utf-8")
+        db = self.root / "state.db"
+        store = Store(db, watch=manifest, actor="tester")
+        store.publish_rule("client", "use client", kind="business", scope="demo", reason="tested",
+                           source="client", conditions="local", version="1", project_version="v1",
+                           expected_revision=0)
+        path.write_text("demo-lib==2", encoding="utf-8")
+        store.scan(confirm=store.scan()["digest"])
+        path.write_text("demo-lib==1", encoding="utf-8")
+        preview = store.scan()
+        self.assertEqual(preview["watch"]["restorations"], 1)
+
+        # Второй файл даёт те же значения, но оператор изменил источник измерения.
+        (self.root / "alternate.txt").write_bytes(path.read_bytes())
+        spec = json.loads(manifest.read_text(encoding="utf-8"))
+        spec["sources"][0]["path"] = "alternate.txt"
+        manifest.write_text(json.dumps(spec), encoding="utf-8")
+        other = Store(db, watch=manifest, actor="tester")
+        self.assertEqual(other.scan()["changes"], preview["changes"])
+        before = store.audit()
+        with self.assertRaises(ConflictError):
+            other.scan(confirm=preview["digest"])
+        self.assertEqual(before, store.audit())
+        self.assertRegex(preview["measurements"], r"^[a-f0-9]{64}$")
+        change = dict(source="client", conditions="local", version="1", reason="returned")
+        self.assertNotIn("measurements", store.impact(**change))
+        for status in ("applied", "repeated"):
+            self.assertEqual(store.scan(confirm=preview["digest"])["status"], status)
