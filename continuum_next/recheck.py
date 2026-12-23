@@ -176,7 +176,18 @@ def _bundle(cases: list, budget: int) -> dict:
     # Общие зависимости разных выводов вычисляем один раз, но учитываем каждый вывод.
     eligible = Counter(frozenset(groups) for groups in cases if all(groups))
     attainable = sum(eligible.values())
-    ids = sorted({uid for groups in eligible for group in groups for uid in group})
+    # Одинаковый набор групп означает одинаковое покрытие при любых соседях.
+    # Два таких ID в минимальном ответе не нужны, при ничьей берём меньший.
+    effects = defaultdict(list)
+    if budget:
+        groups = {group for case in eligible for group in case}
+        for index, group in enumerate(groups):
+            for uid in group:
+                effects[uid].append(index)
+    representatives = {}
+    for uid in sorted(effects):
+        representatives.setdefault(tuple(effects[uid]), uid)
+    ids = list(representatives.values())
     sizes = range(1, min(len(ids), budget) + 1)
     count = sum(comb(len(ids), k) for k in sizes)
     if count > 50_000 or count * sum(map(len, eligible)) > 2_000_000:
