@@ -18,3 +18,17 @@ class SignalDiagnostics(unittest.TestCase):
         self.assertIsNone(_summary(tap + footer).passed)
         self.assertIsNone(_summary(spec + "'test failed'").passed)
         self.assertFalse(_summary(spec + "Error: check").passed)
+
+    def test_junit_process_failure_requires_more_than_a_matching_message(self):
+        from xml.etree import ElementTree
+        from continuum_next.node_junit import node_counts
+
+        for body, errors in [("exitCode: 1, signal: null", 1), ("Error: test failed", 0)]:
+            xml = f"""<testsuites><testcase name="case">
+                <failure type="testCodeFailure" message="test failed">{body}</failure>
+                </testcase><!-- tests 1 --><!-- suites 0 --><!-- pass 0 --><!-- fail 1 -->
+                <!-- cancelled 0 --><!-- skipped 0 --><!-- todo 0 --><!-- duration_ms 2 -->
+                </testsuites>"""
+            parser = ElementTree.XMLParser(target=ElementTree.TreeBuilder(insert_comments=True))
+            counts = node_counts(ElementTree.fromstring(xml, parser))
+            self.assertEqual((counts["errors"], counts["failures"]), (errors, 1 - errors))

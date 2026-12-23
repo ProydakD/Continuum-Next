@@ -32,8 +32,11 @@ def _case(node: ElementTree.Element) -> str:
     if not tags:
         return "pass"
     if tags == ["failure"]:
-        if failure.get("type") == "hookFailed":
-            return "hook"
+        process_failed = (failure.get("type") == "testCodeFailure"
+                          and failure.get("message") == "test failed"
+                          and re.search(r"\bexitCode: [0-9]+, signal:", failure.text or ""))
+        if failure.get("type") == "hookFailed" or process_failed:
+            return "error"
         return "cancelled" if failure.get("type") in ("cancelledByParent", "testTimeoutFailure") else "fail"
     if tags in (["skipped"], ["skipped", "failure"]):
         kind = node[0].get("type")
@@ -73,10 +76,10 @@ def node_counts(root: ElementTree.Element) -> Counter:
 
     for child in root:
         visit(child, 1)
-    # Node включает в fail сбой beforeEach/afterEach, даже когда
+    # Node включает в fail сбой процесса или beforeEach/afterEach, даже когда
     # основное условие не проверялось. В квитанции это ошибка окружения.
-    expected["fail"] -= observed["hook"]
+    expected["fail"] -= observed["error"]
     if any(observed[key] != value for key, value in expected.items()):
         raise ValueError("сводка Node не совпадает с testcases")
-    return Counter(tests=observed["tests"], errors=observed["hook"], failures=observed["fail"],
+    return Counter(tests=observed["tests"], errors=observed["error"], failures=observed["fail"],
                    skipped=observed["skipped"], cancelled=observed["cancelled"], todo=observed["todo"])
