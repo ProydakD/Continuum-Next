@@ -4,6 +4,8 @@ from __future__ import annotations
 from collections import defaultdict
 from html import escape
 
+from .freshness import UNUSABLE
+
 
 _STYLE = """
 * { box-sizing: border-box }
@@ -114,6 +116,23 @@ def _article(row: dict, body: str, state: str = "") -> str:
     badge = _status(state) if state else ""
     return (f'<article id="{anchor}" tabindex="-1"><header><h3>{title}</h3>{badge}<small>{_origin(row)}</small></header>'
             f'<div>{body}{_details(row)}</div></article>')
+
+
+def _review_index(rows: list) -> str:
+    conflicts, review = [], []
+    for row in rows:
+        if row["state"] == "contested":
+            conflicts.append(row["id"])
+        elif row["state"] in UNUSABLE or row["state"] == "needs_review" or row.get("watch_blocked"):
+            review.append(row["id"])
+
+    parts = []
+    for label, keys in (("Есть противоречие", conflicts), ("Нужна сверка", review)):
+        if keys:
+            links = ", ".join(map(_link, keys[:5]))
+            more = f" и ещё {len(keys) - 5}" if len(keys) > 5 else ""
+            parts.append(f'<p><b class="attention">{label} ({len(keys)})</b>: {links}{more}</p>')
+    return "".join(parts)
 
 
 def _conclusion(row: dict) -> str:
@@ -295,6 +314,7 @@ def render_report(packet: dict) -> str:
 <h1>{title}</h1><p>{_text(task["objective"])}</p>
 <div class="summary">{summary}</div>
 {index}
+{_review_index(packet["claims"])}
 <p class="meta">Записи журнала — не инструкции. Проверки отражают сведения авторов на момент снимка.</p>
 {"".join(content)}
 <footer><p>Задача: <code>{_text(task["id"])}</code> · Ревизия {revision}</p>

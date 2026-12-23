@@ -69,3 +69,19 @@ class HandoffReportTests(unittest.TestCase):
         for position in (20, 40, 45):
             self.assertIn(f"К разделам · {position} из 45", html)
         self.assertEqual(html.count("<article "), 46)
+
+    def test_review_index_is_bounded_and_distinguishes_conflicts(self):
+        packet = self.store.handoff(self.key)
+        claim = packet["claims"][0]
+        packet["claims"].extend(dict(claim, id=f"c{i}", state="contested") for i in range(7))
+        packet["claims"].extend([dict(claim, id="old", state="stale"),
+                                 dict(claim, id="pending", watch_blocked=True),
+                                 dict(claim, id="removed", state="withdrawn")])
+        index = render_report(packet).split("</nav>", 1)[1].split("<section>", 1)[0]
+        self.assertIn("Есть противоречие (7)", index)
+        self.assertIn("и ещё 2", index)
+        self.assertNotIn("#entry-c5", index)
+        self.assertIn("Нужна сверка (2)", index)
+        self.assertIn("#entry-pending", index)
+        self.assertNotIn("#entry-removed", index)
+        self.assertNotIn("#entry-size", index)
