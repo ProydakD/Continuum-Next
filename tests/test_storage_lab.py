@@ -86,3 +86,17 @@ class StorageLab(unittest.TestCase):
         anchor = _digest({"workspace": "lab", "heads": heads})
         self.assertEqual(self.store.audit(anchor=anchor),
                          {"tasks": 2, "events": 3, "workspace": "lab", "anchor": anchor})
+
+    def test_acquire_compares_nulls_and_extra_columns(self):
+        from continuum_next.staged_index import acquire
+
+        with self.store._tx(write=True) as conn:
+            conn.execute('ALTER TABLE events ADD COLUMN "extra""column" TEXT')
+            conn.execute("CREATE TEMP TABLE staged_events AS SELECT * FROM events")
+            self.assertTrue(acquire(conn, "lab"))
+            conn.execute("UPDATE staged_events SET request_key=''")
+            self.assertFalse(acquire(conn, "lab"))
+            conn.execute('UPDATE staged_events SET request_key=NULL, "extra""column"=1')
+            self.assertFalse(acquire(conn, "lab"))
+            conn.execute("ALTER TABLE events ADD COLUMN later TEXT")
+            self.assertFalse(acquire(conn, "lab"))

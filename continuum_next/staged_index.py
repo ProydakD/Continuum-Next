@@ -40,11 +40,19 @@ def acquire(conn: sqlite3.Connection, workspace: str) -> bool:
     # изменялась только TEMP. После смены снимка всё проверяем под блокировкой.
     conn.commit()
     conn.execute("BEGIN IMMEDIATE")
-    # seq уникален. Одинаковое число строк плюс включение дают равенство обоих журналов.
-    return bool(conn.execute("""
+    # Сравниваем и дополнительные поля; при изменении схемы нужен новый снимок.
+    columns = conn.execute("SELECT * FROM staged_events LIMIT 0").description
+    if columns != conn.execute("SELECT * FROM events LIMIT 0").description:
+        return False
+    names = [column[0].replace('"', '""') for column in columns]
+    changed = " OR ".join(f's."{name}" IS NOT e."{name}"' for name in names)
+    # seq уникален. LEFT JOIN по ключу находит также исчезнувшие события
+    # (e.seq IS NULL), не строя временное дерево EXCEPT из всех payload.
+    return bool(conn.execute(f"""
         SELECT (SELECT COUNT(*) FROM staged_events) = (SELECT COUNT(*) FROM events WHERE workspace=?)
-           AND NOT EXISTS (SELECT * FROM staged_events EXCEPT SELECT * FROM events WHERE workspace=?)
-    """, (workspace, workspace)).fetchone()[0])
+           AND NOT EXISTS (SELECT 1 FROM staged_events s LEFT JOIN events e ON e.seq=s.seq
+                           WHERE {changed})
+    """, (workspace,)).fetchone()[0])
 
 
 def publish(conn: sqlite3.Connection, workspace: str, *, vectors: bool) -> None:
