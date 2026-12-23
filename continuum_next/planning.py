@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from fractions import Fraction
+from functools import lru_cache
 from itertools import combinations
 
 from . import applicability
@@ -118,7 +119,13 @@ def attempt_history(packet: dict, plans: dict, version: str | None, conditions: 
     claims = {c["id"]: c for c in packet["claims"]}
     strict = applicability.flag(strict) or packet.get("strict", False)
     measured = None
-    evaluated_version = None
+
+    @lru_cache(maxsize=2)
+    def decisions_for(target_version):
+        # Частое чередование двух версий не должно каждый раз обходить граф.
+        return applicability.evaluate(packet, version=target_version, conditions=conditions,
+                                      strict=True, signals=signals)
+
     attempts, warnings = [], []
     attempted = set()
     observed = {}
@@ -154,10 +161,7 @@ def attempt_history(packet: dict, plans: dict, version: str | None, conditions: 
                 if not issue and claim["requires"]:
                     # Без фильтров версия и стенд всё равно заданы самой попыткой.
                     # Для полного основания оценка зависит от целевой версии.
-                    if evaluated_version != row["version"]:
-                        decisions = applicability.evaluate(packet, version=row["version"], conditions=conditions,
-                                                           strict=True, signals=signals)
-                        evaluated_version = row["version"]
+                    decisions = decisions_for(row["version"])
                     if any(target not in decisions[p]["targets"] for p in claim["requires"]):
                         issue = "prerequisite"
             if issue or obs.get("binding_conflict"):
