@@ -47,7 +47,9 @@ footer { margin-top: 2rem; border-top: 2px solid #264958; padding-top: 1rem }
   article header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem }
 }
 @media print {
+  html { font-size: 10pt }
   body, main { background: white; font-size: 10pt }
+  .meta, small, footer, code { font-size: 9pt }
   article:target, h2:target, nav:target { background: white }
   main { padding: 0 }
   nav, .return, footer a { display: none }
