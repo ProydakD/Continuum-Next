@@ -106,7 +106,7 @@ def _note(record: dict, wing: str, collection: str) -> tuple[dict, str] | None:
         return None
     if record.get("rejected") in ("sensitive_data", "invalid_record"):
         raise ValueError(record["rejected"])
-    if record.get("collection", collection) != collection:
+    if any(obj.get("collection", collection) != collection for obj in (record, meta)):
         raise ValueError("conflicting_collection")
     key = _text(field("drawer_id", "id", metadata=False), "drawer_id")
     content = field("content", "text", metadata=False)

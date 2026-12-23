@@ -78,3 +78,14 @@ class ArchiveRoundtrip(unittest.TestCase):
             (2, "invalid_record", None), (3, "invalid_record", "invalid_json"),
             (4, "invalid_record", "invalid_utf8"), (5, None, None)])
         self.assertEqual(report["imported"], 1)
+
+    def test_collection_constraints_apply_at_both_levels(self):
+        variants = [{}, {"collection": "other"}, {"metadata": {"collection": "other"}},
+                    {"collection": "local", "metadata": {"collection": "other"}},
+                    {"metadata": {"collection": "local"}}, {"collection": None}]
+        rows = [dict(id=str(i), wing="demo", content="ok", **v) for i, v in enumerate(variants)]
+        self.source.write_text(json.dumps(rows), encoding="utf8")
+        report = import_drawers(self.source, collection="local", apply=True, **self.options)
+        self.assertEqual(report["imported"], 2)
+        self.assertEqual([r["row"] for r in report["rows"] if r.get("reason") == "conflicting_collection"],
+                         [2, 3, 4, 6])
