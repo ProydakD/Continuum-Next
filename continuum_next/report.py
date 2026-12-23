@@ -27,6 +27,7 @@ article:target, h2:target { scroll-margin-top: 1rem; background: #fff9e6 }
 .summary b { color: #06594f }
 .summary p + p { margin-top: .85rem }
 nav { border-block: 1px solid #c8d6db; margin: 1.25rem 0 .6rem; gap: 0 1.3rem }
+.return { display: block; padding-block: .6rem; font-size: .9rem }
 nav a { padding: .65rem 0; font-size: .94rem; font-weight: 600 }
 article { display: grid; grid-template-columns: 24% minmax(0, 1fr); gap: 1.5rem;
           padding: 1.15rem 0; border-bottom: 1px solid #d6e0e4 }
@@ -46,7 +47,7 @@ footer { margin-top: 2rem; border-top: 2px solid #264958; padding-top: 1rem }
   body, main { background: white; font-size: 10pt }
   article:target, h2:target { background: white }
   main { padding: 0 }
-  nav, footer a { display: none }
+  nav, .return, footer a { display: none }
   article, .summary { break-inside: avoid }
   h2 { break-after: avoid }
   a { color: inherit; text-decoration: none }
@@ -222,6 +223,15 @@ def _stream(row: dict) -> str:
             f'Ревизия источника: {_text(row["source_revision"])}</p></div></article>')
 
 
+def _section_body(cards, count: int) -> str:
+    parts = []
+    for position, card in enumerate(cards, start=1):
+        parts.append(card)
+        if count >= 20 and (position % 20 == 0 or position == count):
+            parts.append(f'<a class="return" href="#index">К разделам · {position} из {count}</a>')
+    return "".join(parts)
+
+
 def render_report(packet: dict) -> str:
     """Вернуть самостоятельную HTML-страницу по полному Store.handoff, без чтения БД."""
     groups = {"claims": "Гипотезы и связи", "evidence": "Свидетельства",
@@ -266,8 +276,8 @@ def render_report(packet: dict) -> str:
         if count := len(packet[key]):
             nav.append(f'<a href="#{key}">{label} · {count}</a>')
             content.append(f'<section><h2 id="{key}">{label} <small>{count}</small></h2>'
-                           f'{"".join(sections[key])}</section>')
-    index = f'<nav>{"".join(nav)}</nav>' if nav else "<p>В журнале пока нет записей.</p>"
+                           f'{_section_body(sections[key], count)}</section>')
+    index = f'<nav id="index" aria-label="Разделы отчёта">{"".join(nav)}</nav>' if nav else "<p>В журнале пока нет записей.</p>"
     watch_digest = (packet.get("watch") or {}).get("digest")
     related = ", ".join(map(_text, task.get("related", [])))
     return f"""<!doctype html>

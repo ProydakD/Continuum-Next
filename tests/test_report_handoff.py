@@ -58,3 +58,14 @@ class HandoffReportTests(unittest.TestCase):
         self.assertNotIn(packet["watch"]["digest"], render_report(current))
         del current["watch"]
         self.assertNotIn("Отпечаток предпросмотра", render_report(current))
+
+    def test_long_section_has_periodic_returns_without_dropping_records(self):
+        packet = self.store.handoff(self.key)
+        self.assertNotIn('href="#index"', render_report(packet))
+        packet["claims"].extend(dict(packet["claims"][0], id=f"sample:{i}") for i in range(44))
+        html = render_report(packet)
+        self.assertEqual(html.count('id="index"'), 1)
+        self.assertEqual(html.count('href="#index"'), 3)
+        for position in (20, 40, 45):
+            self.assertIn(f"К разделам · {position} из 45", html)
+        self.assertEqual(html.count("<article "), 46)
