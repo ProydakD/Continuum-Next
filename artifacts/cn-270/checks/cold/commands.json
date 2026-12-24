@@ -1,0 +1,271 @@
+{
+  "command": [
+    "powershell.exe",
+    "-NoProfile",
+    "-NonInteractive",
+    "-File",
+    "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\instructions\\verify-repeat.ps1"
+  ],
+  "code": 0,
+  "sec": 1608.609263420105,
+  "guide_sha256": "a45578e66d7897809b6b11e60257d9a2e5e028ce3e81cd4faccd1c98d4424687",
+  "environment": {
+    "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+    "PIP_QUIET": "1",
+    "PYTHONIOENCODING": "utf-8",
+    "PYTHONUTF8": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "script_sha256": "740bbebdf29f29d8babc518b2868c42e9498a08e8387c4c42e0e00b2257c68bf",
+  "stdout": {
+    "sha256": "b44146f9156bacfad9d844a801c4875391929caba47a145c9e0ae1e62fdf33b6",
+    "bytes": 80625
+  },
+  "ordered_checks": [
+    {
+      "line": 8,
+      "exit": 0
+    },
+    {
+      "line": 19,
+      "exit": 0
+    },
+    {
+      "line": 20,
+      "exit": 0
+    },
+    {
+      "line": 21,
+      "exit": 0
+    },
+    {
+      "line": 19,
+      "exit": 0
+    },
+    {
+      "line": 20,
+      "exit": 0
+    },
+    {
+      "line": 21,
+      "exit": 0
+    },
+    {
+      "line": 19,
+      "exit": 0
+    },
+    {
+      "line": 20,
+      "exit": 0
+    },
+    {
+      "line": 21,
+      "exit": 0
+    },
+    {
+      "line": 19,
+      "exit": 0
+    },
+    {
+      "line": 20,
+      "exit": 0
+    },
+    {
+      "line": 21,
+      "exit": 0
+    },
+    {
+      "line": 24,
+      "exit": 0
+    },
+    {
+      "line": 25,
+      "exit": 0
+    },
+    {
+      "line": 35,
+      "exit": 0
+    },
+    {
+      "line": 36,
+      "exit": 0
+    },
+    {
+      "line": 38,
+      "exit": 0
+    },
+    {
+      "line": 38,
+      "exit": 0
+    },
+    {
+      "line": 38,
+      "exit": 0
+    },
+    {
+      "line": 35,
+      "exit": 0
+    },
+    {
+      "line": 36,
+      "exit": 0
+    },
+    {
+      "line": 38,
+      "exit": 0
+    },
+    {
+      "line": 38,
+      "exit": 0
+    },
+    {
+      "line": 38,
+      "exit": 0
+    },
+    {
+      "line": 35,
+      "exit": 0
+    },
+    {
+      "line": 36,
+      "exit": 0
+    },
+    {
+      "line": 38,
+      "exit": 0
+    },
+    {
+      "line": 38,
+      "exit": 0
+    },
+    {
+      "line": 38,
+      "exit": 0
+    },
+    {
+      "line": 42,
+      "exit": 0
+    },
+    {
+      "line": 48,
+      "exit": 0
+    },
+    {
+      "line": 52,
+      "exit": 0
+    },
+    {
+      "line": 57,
+      "exit": 0
+    },
+    {
+      "line": 58,
+      "exit": 0
+    },
+    {
+      "line": 59,
+      "exit": 0
+    },
+    {
+      "line": 57,
+      "exit": 0
+    },
+    {
+      "line": 58,
+      "exit": 0
+    },
+    {
+      "line": 59,
+      "exit": 0
+    },
+    {
+      "line": 68,
+      "exit": 0
+    },
+    {
+      "line": 69,
+      "exit": 0
+    },
+    {
+      "line": 70,
+      "exit": 0
+    },
+    {
+      "line": 71,
+      "exit": 0
+    },
+    {
+      "line": 75,
+      "exit": 0
+    },
+    {
+      "line": 84,
+      "exit": 0
+    },
+    {
+      "line": 85,
+      "exit": 0
+    },
+    {
+      "line": 86,
+      "exit": 0
+    },
+    {
+      "line": 87,
+      "exit": 0
+    },
+    {
+      "line": 88,
+      "exit": 0
+    },
+    {
+      "line": 89,
+      "exit": 0
+    },
+    {
+      "line": 84,
+      "exit": 0
+    },
+    {
+      "line": 85,
+      "exit": 0
+    },
+    {
+      "line": 86,
+      "exit": 0
+    },
+    {
+      "line": 87,
+      "exit": 0
+    },
+    {
+      "line": 88,
+      "exit": 0
+    },
+    {
+      "line": 89,
+      "exit": 0
+    }
+  ],
+  "stderr": {
+    "sha256": "ed8540bcfb608e8ece8948e699cd6df9ef96d78d11def878816b5bb467a28f36",
+    "bytes": 313266
+  },
+  "runs": [
+    {
+      "total": 613,
+      "seconds": 210.751,
+      "skipped": 4
+    },
+    {
+      "total": 651,
+      "seconds": 411.821,
+      "skipped": 5
+    },
+    {
+      "total": 716,
+      "seconds": 496.128,
+      "skipped": 2
+    }
+  ]
+}

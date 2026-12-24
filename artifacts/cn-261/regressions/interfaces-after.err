@@ -1,0 +1,45 @@
+python.exe : test_source_environment_and_causal_basis_across_transports (test_261_interfaces.RetrievalInterfaces.test_s
+ource_environment_and_causal_basis_across_transports) ... Executing <Task pending name='Task-2' coro=<RetrievalInterfac
+es.test_source_environment_and_causal_basis_across_transports() running at C:\Users\User\Documents\ChatGPT\Continuum-Ne
+xt\tests\test_261_interfaces.py:52> cb=[_run_until_complete_cb() at C:\Users\User\AppData\Local\Programs\Python\Python3
+12\Lib\asyncio\base_events.py:182] created at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners
+.py:100> took 2.984 seconds
+строка:2 знак:159
++ ... ython.exe"; & $basepy -B -X utf8 -m unittest discover -s tests -p tes ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_source_env...k 2.984 seconds:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Executing <Task pending name='Task-2' coro=<RetrievalInterfaces.test_source_environment_and_causal_basis_across_transpo
+rts() running at C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_interfaces.py:63> cb=[_run_until_complet
+e_cb() at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182, <1 more>, WorkerThread.
+stop()] created at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.672 seconds
+Executing <Task pending name='Task-2' coro=<RetrievalInterfaces.test_source_environment_and_causal_basis_across_transpo
+rts() running at C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_interfaces.py:63> cb=[_run_until_complet
+e_cb() at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182, <1 more>, WorkerThread.
+stop()] created at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.797 seconds
+Executing <Task pending name='Task-2' coro=<RetrievalInterfaces.test_source_environment_and_causal_basis_across_transpo
+rts() running at C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_interfaces.py:63> cb=[_run_until_complet
+e_cb() at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182, <1 more>, WorkerThread.
+stop()] created at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.718 seconds
+
+  test_source_environment_and_causal_basis_across_transports (test_261_interfaces.RetrievalInterfaces.test_source_envir
+onment_and_causal_basis_across_transports) (query='StockLedger.readCount') ... FAIL
+
+======================================================================
+FAIL: test_source_environment_and_causal_basis_across_transports (test_261_interfaces.RetrievalInterfaces.test_source_e
+nvironment_and_causal_basis_across_transports) (query='StockLedger.readCount')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_interfaces.py", line 72, in test_source_environme
+nt_and_causal_basis_across_transports
+    self.assertEqual(answer["task"]["task_id"], wanted)
+AssertionError: '192b1a3801a943c79449633d321097c2' != '02bc89f86a524970a2719b5be0a327c2'
+- 192b1a3801a943c79449633d321097c2
++ 02bc89f86a524970a2719b5be0a327c2
+
+
+----------------------------------------------------------------------
+Ran 1 test in 9.442s
+
+FAILED (failures=1)

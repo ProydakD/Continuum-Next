@@ -1,0 +1,19 @@
+test_both_environments_in_both_orders_without_index_fallback (test_261_search.AddressSearch.test_both_environments_in_both_orders_without_index_fallback) ... ok
+test_complete_basis_requires_measurement_not_source_version (test_261_search.AddressSearch.test_complete_basis_requires_measurement_not_source_version) ... ok
+test_exact_name_in_evidence_does_not_borrow_adjacent_environment (test_261_search.AddressSearch.test_exact_name_in_evidence_does_not_borrow_adjacent_environment) ... ok
+test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) ... ok
+test_exact_path_precedes_normalized_then_pair_then_recency (test_261_search.AddressSearch.test_exact_path_precedes_normalized_then_pair_then_recency) ... ok
+test_normalized_alias_does_not_authorize_an_incompatible_literal_path (test_261_search.AddressSearch.test_normalized_alias_does_not_authorize_an_incompatible_literal_path) ... ok
+test_only_match_cannot_authorize_another_source_or_a_dependent_claim (test_261_search.AddressSearch.test_only_match_cannot_authorize_another_source_or_a_dependent_claim) ... ok
+test_page_boundary_after_filter_and_invalidation (test_261_search.AddressSearch.test_page_boundary_after_filter_and_invalidation) ... ok
+test_recent_warning_for_the_same_pair_is_not_hidden_by_older_use (test_261_search.AddressSearch.test_recent_warning_for_the_same_pair_is_not_hidden_by_older_use) ... ok
+test_single_method_keeps_priority_over_individual_words (test_261_search.AddressSearch.test_single_method_keeps_priority_over_individual_words) ... ok
+test_target_belongs_to_one_observation_of_the_requested_source (test_261_search.AddressSearch.test_target_belongs_to_one_observation_of_the_requested_source) ... ok
+test_variant_stays_inside_one_mention_and_does_not_replace_free_text (test_261_search.AddressSearch.test_variant_stays_inside_one_mention_and_does_not_replace_free_text) ... ok
+test_vector_alone_never_matches_explicit_code (test_261_search.AddressSearch.test_vector_alone_never_matches_explicit_code) ... ok
+test_withdrawn_path_cannot_return_use_from_an_adjacent_source (test_261_search.AddressSearch.test_withdrawn_path_cannot_return_use_from_an_adjacent_source) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 4.313s
+
+OK

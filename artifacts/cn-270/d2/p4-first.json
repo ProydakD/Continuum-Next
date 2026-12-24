@@ -1,0 +1,319 @@
+{
+  "candidate_anchor": "fd78857f7297ff23bdaa55fc8c87f808943b4770ac4708d4c46450b4b1176262",
+  "coverage": {
+    "assigned": 32,
+    "equal_comparisons": 16,
+    "judges": 32,
+    "prefix_checked": 32,
+    "trials": 32
+  },
+  "errors": {},
+  "examples": {},
+  "files": {
+    "assignments.json": "ffddab07bb62bc4498c0c88e4c4158e81be7469f4ff4f36c481794ef5452fe04",
+    "judges.jsonl": "b991abe6d61cc5c37ba6076e56ac7224873c1fce4fb308293c7a399c6b46230c",
+    "manifest.json": "085281a57ee069ea07c29ff1ba709f673457226b32c8fa2847eb28c06e9d2a07",
+    "plan.json": "03bdca317c95c19318cffd6c3c6a29dc2c65d36985f6517ea4cce3bea955c054",
+    "trials.jsonl": "f101bb73be100770346c80af35155e71b0d01942ebec1d9ba085552616922943"
+  },
+  "histories": {
+    "shared": {
+      "16": {
+        "arms": {
+          "N1": {
+            "advice": 16,
+            "assigned": 16,
+            "bad_advice": 5,
+            "bytes_read": {
+              "measured": 16,
+              "observed_sum": 323281,
+              "per_assignment": 20205.0625,
+              "per_success": 29389.18181818182,
+              "total": 323281
+            },
+            "calls": {
+              "measured": 16,
+              "observed_sum": 32,
+              "per_assignment": 2.0,
+              "per_success": 2.909090909090909,
+              "total": 32
+            },
+            "correct": 11,
+            "elapsed_ns": {
+              "all": {
+                "p50": 574801450.0,
+                "p95": 855652675.0
+              },
+              "measured": 16,
+              "observed_sum": 9591745200,
+              "per_assignment": 1368738193.75,
+              "per_success": 1990891918.1818182,
+              "success": {
+                "p50": 647272900.0,
+                "p95": 922335350.0
+              },
+              "total": 21899811100
+            },
+            "mandatory": 0,
+            "missed_defect": 5,
+            "missing_reason": "No public meter or missing attempt; no imputation.",
+            "observed_tests": {
+              "measured": 16,
+              "observed_sum": 427,
+              "per_assignment": 26.6875,
+              "per_success": 38.81818181818182,
+              "total": 427
+            },
+            "overrides": 0,
+            "planner_calls": {
+              "measured": 16,
+              "observed_sum": 275,
+              "per_assignment": 17.1875,
+              "per_success": 25.0,
+              "total": 275
+            },
+            "prepare_ns": 12308065900,
+            "prevented": 0,
+            "refusal": 0,
+            "repeats": 0,
+            "risk": 0,
+            "risk_unmeasured": 0,
+            "setup_ns": {
+              "measured": 16,
+              "observed_sum": 5325615900,
+              "per_assignment": 332850993.75,
+              "per_success": 484146900.0,
+              "total": 5325615900
+            },
+            "solvable": 16,
+            "solved": 11,
+            "stale": 0,
+            "stale_at_risk": 0,
+            "tokens": {
+              "measured": 0,
+              "observed_sum": null,
+              "per_assignment": null,
+              "per_success": null,
+              "total": null
+            },
+            "tool_ns": {
+              "measured": 16,
+              "observed_sum": 1920039600,
+              "per_assignment": 120002475.0,
+              "per_success": 174549054.54545453,
+              "total": 1920039600
+            },
+            "update_ns": {
+              "measured": 16,
+              "observed_sum": 335057500,
+              "per_assignment": 20941093.75,
+              "per_success": 30459772.727272727,
+              "total": 335057500
+            },
+            "usd": {
+              "measured": 0,
+              "observed_sum": null,
+              "per_assignment": null,
+              "per_success": null,
+              "total": null
+            },
+            "valid": 16,
+            "wrong_accept": 0
+          },
+          "S0": {
+            "advice": 16,
+            "assigned": 16,
+            "bad_advice": 4,
+            "bytes_read": {
+              "measured": 16,
+              "observed_sum": 323281,
+              "per_assignment": 20205.0625,
+              "per_success": 26940.083333333332,
+              "total": 323281
+            },
+            "calls": {
+              "measured": 16,
+              "observed_sum": 32,
+              "per_assignment": 2.0,
+              "per_success": 2.6666666666666665,
+              "total": 32
+            },
+            "correct": 12,
+            "elapsed_ns": {
+              "all": {
+                "p50": 612787750.0,
+                "p95": 894493425.0
+              },
+              "measured": 16,
+              "observed_sum": 9769429900,
+              "per_assignment": 1379843487.5,
+              "per_success": 1839791316.6666667,
+              "success": {
+                "p50": 612787750.0,
+                "p95": 927876324.9999999
+              },
+              "total": 22077495800
+            },
+            "mandatory": 0,
+            "missed_defect": 4,
+            "missing_reason": "No public meter or missing attempt; no imputation.",
+            "observed_tests": {
+              "measured": 16,
+              "observed_sum": 425,
+              "per_assignment": 26.5625,
+              "per_success": 35.416666666666664,
+              "total": 425
+            },
+            "overrides": 0,
+            "planner_calls": {
+              "measured": 16,
+              "observed_sum": 275,
+              "per_assignment": 17.1875,
+              "per_success": 22.916666666666668,
+              "total": 275
+            },
+            "prepare_ns": 12308065900,
+            "prevented": 0,
+            "refusal": 0,
+            "repeats": 0,
+            "risk": 0,
+            "risk_unmeasured": 0,
+            "setup_ns": {
+              "measured": 16,
+              "observed_sum": 5486982300,
+              "per_assignment": 342936393.75,
+              "per_success": 457248525.0,
+              "total": 5486982300
+            },
+            "solvable": 16,
+            "solved": 12,
+            "stale": 0,
+            "stale_at_risk": 0,
+            "tokens": {
+              "measured": 0,
+              "observed_sum": null,
+              "per_assignment": null,
+              "per_success": null,
+              "total": null
+            },
+            "tool_ns": {
+              "measured": 16,
+              "observed_sum": 1890234500,
+              "per_assignment": 118139656.25,
+              "per_success": 157519541.66666666,
+              "total": 1890234500
+            },
+            "update_ns": {
+              "measured": 16,
+              "observed_sum": 353141100,
+              "per_assignment": 22071318.75,
+              "per_success": 29428425.0,
+              "total": 353141100
+            },
+            "usd": {
+              "measured": 0,
+              "observed_sum": null,
+              "per_assignment": null,
+              "per_success": null,
+              "total": null
+            },
+            "valid": 16,
+            "wrong_accept": 0
+          }
+        },
+        "pairs": {
+          "N1/S0": {
+            "broken": 0,
+            "examples": {
+              "losses": [
+                [
+                  {
+                    "advice": "b",
+                    "first": "b",
+                    "id": "f01-003-N1",
+                    "reason": "ranked",
+                    "solved": false,
+                    "valid": true
+                  },
+                  {
+                    "advice": "a",
+                    "first": "a",
+                    "id": "f01-003-S0",
+                    "reason": "ranked",
+                    "solved": true,
+                    "valid": true
+                  }
+                ],
+                [
+                  {
+                    "advice": "b",
+                    "first": "b",
+                    "id": "f02-004-N1",
+                    "reason": "ranked",
+                    "solved": false,
+                    "valid": true
+                  },
+                  {
+                    "advice": "a",
+                    "first": "a",
+                    "id": "f02-004-S0",
+                    "reason": "ranked",
+                    "solved": true,
+                    "valid": true
+                  }
+                ]
+              ],
+              "wins": [
+                [
+                  {
+                    "advice": "b",
+                    "first": "b",
+                    "id": "f02-009-N1",
+                    "reason": "ranked",
+                    "solved": true,
+                    "valid": true
+                  },
+                  {
+                    "advice": "a",
+                    "first": "a",
+                    "id": "f02-009-S0",
+                    "reason": "ranked",
+                    "solved": false,
+                    "valid": true
+                  }
+                ]
+              ]
+            },
+            "incomplete": 0,
+            "losses": 2,
+            "n": 16,
+            "observed_losses": 2,
+            "observed_wins": 1,
+            "pp": -6.25,
+            "ties": 13,
+            "wins": 1
+          }
+        }
+      },
+      "payback": {
+        "elapsed_ns": {
+          "first": 1,
+          "sustained": null
+        },
+        "elapsed_ns_strict": {
+          "first": 1,
+          "sustained": null
+        },
+        "elapsed_ns_unit": {
+          "first": 2,
+          "sustained": null
+        },
+        "tokens": null
+      }
+    }
+  },
+  "plan_sha": "c77b3c4922d8b5133daba2569c6c94c66db34abaec04a502f1c9fa04402e13a5",
+  "registration_sha256": "e48d0a495cb50c5b738244dff421878488d5f98fea8bc02e4e9986187754ec16",
+  "series": "P4",
+  "stage": "P4"
+}

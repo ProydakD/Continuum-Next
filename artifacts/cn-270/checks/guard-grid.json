@@ -1,0 +1,100 @@
+{
+  "cases": {
+    "absent": {
+      "advised": 0,
+      "expected": 0,
+      "tested": 1200
+    },
+    "confirmed": {
+      "advised": 0,
+      "expected": 0,
+      "tested": 1200
+    },
+    "counter": {
+      "advised": 0,
+      "expected": 0,
+      "tested": 1200
+    },
+    "duplicate": {
+      "advised": 0,
+      "expected": 0,
+      "tested": 1200
+    },
+    "no_evidence": {
+      "advised": 0,
+      "expected": 0,
+      "tested": 1200
+    },
+    "no_plan": {
+      "advised": 0,
+      "expected": 0,
+      "tested": 1200
+    },
+    "other_scope": {
+      "advised": 0,
+      "expected": 0,
+      "tested": 1200
+    },
+    "profile": {
+      "advised": 0,
+      "expected": 0,
+      "tested": 1200
+    },
+    "ready": {
+      "advised": 162,
+      "expected": 162,
+      "tested": 1200
+    },
+    "retry": {
+      "advised": 162,
+      "expected": 162,
+      "tested": 1200
+    },
+    "second_failure": {
+      "advised": 0,
+      "expected": 0,
+      "tested": 1200
+    },
+    "unknown": {
+      "advised": 0,
+      "expected": 0,
+      "tested": 1200
+    },
+    "unrequested_retry": {
+      "advised": 0,
+      "expected": 0,
+      "tested": 1200
+    },
+    "withdrawn": {
+      "advised": 0,
+      "expected": 0,
+      "tested": 1200
+    },
+    "wrong_outcome": {
+      "advised": 0,
+      "expected": 0,
+      "tested": 1200
+    }
+  },
+  "differences": 0,
+  "examples": [],
+  "reasons": {
+    "already_attempted": 1800,
+    "already_confirmed": 600,
+    "ambiguous_confirmation": 600,
+    "conflicting_observations": 1200,
+    "direct_observation_required": 324,
+    "experiment_withdrawn": 600,
+    "invalid_confirmation": 600,
+    "max_cost": 288,
+    "max_risk": 108,
+    "max_seconds": 480,
+    "missing_confirmation": 600,
+    "no_eligible_probe": 6600,
+    "no_remaining_hypotheses": 600,
+    "profile_issue": 1200,
+    "review_attempt_source": 2400
+  },
+  "snapshot": "fd78857f7297ff23bdaa55fc8c87f808943b4770ac4708d4c46450b4b1176262",
+  "total": 18000
+}

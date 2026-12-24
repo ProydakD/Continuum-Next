@@ -1,0 +1,149 @@
+{
+  "windows": {
+    "version": "2.7.0",
+    "python": "3.12.7",
+    "differences": [],
+    "skipped": [],
+    "tests": {
+      "tests": {
+        "total": 716,
+        "duration": 278.296,
+        "skips": [
+          "test_same_reflog_bytes_and_inode_do_not_merge_two_lifetimes (test_261_scope.BranchLifetime.test_same_reflog_bytes_and_inode_do_not_merge_two_lifetimes) ... skipped 'Linux stat birth time'",
+          "test_missing_receipt_blocks_even_another_assignment (test_cn_reader.ReaderTests.test_missing_receipt_blocks_even_another_assignment) ... skipped 'pilot extra'",
+          "test_resume_never_reissues_and_rejects_configuration_drift (test_cn_reader.ReaderTests.test_resume_never_reissues_and_rejects_configuration_drift) ... skipped 'pilot extra'",
+          "test_invalid_multilingual_group_does_not_hide_active_recall (test_global_memory.GlobalMemory.test_invalid_multilingual_group_does_not_hide_active_recall) ... skipped 'optional numpy not installed'",
+          "test_isolated_palace_matches_full_mcp_records (test_mempalace_interop.InteropTests.test_isolated_palace_matches_full_mcp_records) ... skipped 'для проверки реального формата нужен Python с MemPalace и ChromaDB'"
+        ],
+        "verdict": "OK (skipped=5)"
+      },
+      "installed-tests": {
+        "total": 38,
+        "duration": 12.164,
+        "skips": [
+          "test_same_reflog_bytes_and_inode_do_not_merge_two_lifetimes (test_261_scope.BranchLifetime.test_same_reflog_bytes_and_inode_do_not_merge_two_lifetimes) ... skipped 'Linux stat birth time'"
+        ],
+        "verdict": "OK (skipped=1)"
+      },
+      "outside-270": {
+        "total": 65,
+        "duration": 28.119,
+        "skips": [],
+        "verdict": "OK"
+      },
+      "extra-test_cn_reader": {
+        "total": 3,
+        "duration": 0.096,
+        "skips": [],
+        "verdict": "OK"
+      },
+      "extra-test_global_memory": {
+        "total": 28,
+        "duration": 10.234,
+        "skips": [],
+        "verdict": "OK"
+      }
+    },
+    "intervals": {
+      "intervals": 588,
+      "empty_intervals": 405,
+      "observations": 2352,
+      "proofs_expected": 376,
+      "mismatches": [],
+      "physical_reads": 12
+    },
+    "hard": {
+      "positive": 25,
+      "negative": 3,
+      "unnecessary_refusals": 8,
+      "false_permissions": 0
+    },
+    "panel": {
+      "openapi": {
+        "pairs": 140,
+        "correct": 140,
+        "verified": 110,
+        "blocked": 30,
+        "extra_rechecks": 0,
+        "missed_blocks": 0
+      },
+      "whole_file_control": {
+        "pairs": 140,
+        "correct": 40,
+        "verified": 10,
+        "blocked": 130,
+        "extra_rechecks": 100,
+        "missed_blocks": 0
+      }
+    }
+  },
+  "ubuntu": {
+    "version": "2.7.0",
+    "python": "3.12.3",
+    "differences": [],
+    "skipped": [],
+    "tests": {
+      "tests": {
+        "total": 716,
+        "duration": 144.353,
+        "skips": [
+          "test_product_reader_isolated_recount_and_corruption (test_270_local_pilot.PilotRegistration.test_product_reader_isolated_recount_and_corruption) ... skipped 'local replay requires Node 24'",
+          "test_missing_receipt_blocks_even_another_assignment (test_cn_reader.ReaderTests.test_missing_receipt_blocks_even_another_assignment) ... skipped 'pilot extra'",
+          "test_resume_never_reissues_and_rejects_configuration_drift (test_cn_reader.ReaderTests.test_resume_never_reissues_and_rejects_configuration_drift) ... skipped 'pilot extra'",
+          "test_invalid_multilingual_group_does_not_hide_active_recall (test_global_memory.GlobalMemory.test_invalid_multilingual_group_does_not_hide_active_recall) ... skipped 'optional numpy not installed'",
+          "test_transient_extended_path_during_first_directory_creation (test_global_memory.GlobalMemory.test_transient_extended_path_during_first_directory_creation) ... skipped 'Windows extended paths'",
+          "test_isolated_palace_matches_full_mcp_records (test_mempalace_interop.InteropTests.test_isolated_palace_matches_full_mcp_records) ... skipped 'для проверки реального формата нужен Python с MemPalace и ChromaDB'"
+        ],
+        "verdict": "OK (skipped=6)"
+      },
+      "full": {
+        "total": 716,
+        "duration": 144.827,
+        "skips": [
+          "test_product_reader_isolated_recount_and_corruption (test_270_local_pilot.PilotRegistration.test_product_reader_isolated_recount_and_corruption) ... skipped 'local replay requires Node 24'",
+          "test_transient_extended_path_during_first_directory_creation (test_global_memory.GlobalMemory.test_transient_extended_path_during_first_directory_creation) ... skipped 'Windows extended paths'",
+          "test_isolated_palace_matches_full_mcp_records (test_mempalace_interop.InteropTests.test_isolated_palace_matches_full_mcp_records) ... skipped 'для проверки реального формата нужен Python с MemPalace и ChromaDB'"
+        ],
+        "verdict": "OK (skipped=3)"
+      },
+      "interop": {
+        "total": 1,
+        "duration": 3.922,
+        "skips": [],
+        "verdict": "OK"
+      }
+    },
+    "intervals": {
+      "intervals": 588,
+      "empty_intervals": 405,
+      "observations": 2352,
+      "proofs_expected": 376,
+      "mismatches": [],
+      "physical_reads": 12
+    },
+    "hard": {
+      "positive": 25,
+      "negative": 3,
+      "unnecessary_refusals": 8,
+      "false_permissions": 0
+    },
+    "panel": {
+      "openapi": {
+        "pairs": 140,
+        "correct": 140,
+        "verified": 110,
+        "blocked": 30,
+        "extra_rechecks": 0,
+        "missed_blocks": 0
+      },
+      "whole_file_control": {
+        "pairs": 140,
+        "correct": 40,
+        "verified": 10,
+        "blocked": 130,
+        "extra_rechecks": 100,
+        "missed_blocks": 0
+      }
+    }
+  }
+}

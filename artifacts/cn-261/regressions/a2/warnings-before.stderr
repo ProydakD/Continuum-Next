@@ -1,0 +1,181 @@
+test_ambiguous_stale_evidence_omits_basis (test_261_warnings.WarningBasis.test_ambiguous_stale_evidence_omits_basis) ... FAIL
+test_ambiguous_version_mismatch_has_no_arbitrary_reference (test_261_warnings.WarningBasis.test_ambiguous_version_mismatch_has_no_arbitrary_reference) ... FAIL
+test_cli_and_mcp_share_the_same_stale_warning (test_261_warnings.WarningBasis.test_cli_and_mcp_share_the_same_stale_warning) ... FAIL
+test_counterexample_is_the_cause_of_a_direct_conflict (test_261_warnings.WarningBasis.test_counterexample_is_the_cause_of_a_direct_conflict) ... FAIL
+test_disagreeing_alternatives_have_no_single_responsible_observation (test_261_warnings.WarningBasis.test_disagreeing_alternatives_have_no_single_responsible_observation) ... FAIL
+test_exclusion_by_invalidation_references_the_invalidated_observation (test_261_warnings.WarningBasis.test_exclusion_by_invalidation_references_the_invalidated_observation) ... FAIL
+test_origin_issue_precedes_local_basis (test_261_warnings.WarningBasis.test_origin_issue_precedes_local_basis) ... ok
+test_stale_counterexample_not_current_support (test_261_warnings.WarningBasis.test_stale_counterexample_not_current_support) ... FAIL
+test_three_levels_use_the_terminal_revision_not_a_later_unrelated_source (test_261_warnings.WarningBasis.test_three_levels_use_the_terminal_revision_not_a_later_unrelated_source) ... FAIL
+test_unique_version_mismatch_before_a_different_issue (test_261_warnings.WarningBasis.test_unique_version_mismatch_before_a_different_issue) ... FAIL
+test_watch_change_after_withdrawal_survives_reindex_and_delta_without_writes (test_261_warnings.WarningBasis.test_watch_change_after_withdrawal_survives_reindex_and_delta_without_writes) ... FAIL
+test_watch_unavailable_skips_withdrawn_source (test_261_warnings.WarningBasis.test_watch_unavailable_skips_withdrawn_source) ... FAIL
+test_withdrawals_are_not_linked_to_unrelated_evidence_or_disclosed (test_261_warnings.WarningBasis.test_withdrawals_are_not_linked_to_unrelated_evidence_or_disclosed) ... FAIL
+test_withdrawn_path_alone_cannot_authorize_another_source (test_261_warnings.WarningBasis.test_withdrawn_path_alone_cannot_authorize_another_source) ... FAIL
+
+======================================================================
+FAIL: test_ambiguous_stale_evidence_omits_basis (test_261_warnings.WarningBasis.test_ambiguous_stale_evidence_omits_basis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_warnings.py", line 113, in test_ambiguous_stale_evidence_omits_basis
+    self.assertNotIn("basis", warning)
+AssertionError: 'basis' unexpectedly found in {'claim': 'result', 'action': 'recheck', 'reasons': ['stale'], 'path': ['result'], 'basis': {'id': 'second', 'source': 'src/bids/prod.ts', 'revision': 4}}
+
+======================================================================
+FAIL: test_ambiguous_version_mismatch_has_no_arbitrary_reference (test_261_warnings.WarningBasis.test_ambiguous_version_mismatch_has_no_arbitrary_reference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_warnings.py", line 163, in test_ambiguous_version_mismatch_has_no_arbitrary_reference
+    self.assertNotIn("basis", warning)
+AssertionError: 'basis' unexpectedly found in {'claim': 'result', 'action': 'recheck', 'reasons': ['version_different', 'no_matching_observation'], 'path': ['result'], 'basis': {'id': 'other', 'source': 'src/bids/obsolete.ts', 'revision': 3}}
+
+======================================================================
+FAIL: test_cli_and_mcp_share_the_same_stale_warning (test_261_warnings.WarningBasis.test_cli_and_mcp_share_the_same_stale_warning)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_warnings.py", line 197, in test_cli_and_mcp_share_the_same_stale_warning
+    self.assertEqual(reply["warnings"][0]["basis"]["id"], "active1")
+AssertionError: 'old2' != 'active1'
+- old2
++ active1
+
+
+======================================================================
+FAIL: test_counterexample_is_the_cause_of_a_direct_conflict (test_261_warnings.WarningBasis.test_counterexample_is_the_cause_of_a_direct_conflict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_warnings.py", line 143, in test_counterexample_is_the_cause_of_a_direct_conflict
+    self.assertEqual(warning["basis"], dict(id="counter", source="src/other.ts", revision=3))
+AssertionError: {'id': 'retired', 'source': 'src/bids/obsolete.ts', 'revision': 4} != {'id': 'counter', 'source': 'src/other.ts', 'revision': 3}
+- {'id': 'retired', 'revision': 4, 'source': 'src/bids/obsolete.ts'}
+?          ------               ^                 ----- ^^^^ ^^
+
++ {'id': 'counter', 'revision': 3, 'source': 'src/other.ts'}
+?         ++++++                ^                  ^^ ^
+
+
+======================================================================
+FAIL: test_disagreeing_alternatives_have_no_single_responsible_observation (test_261_warnings.WarningBasis.test_disagreeing_alternatives_have_no_single_responsible_observation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_warnings.py", line 151, in test_disagreeing_alternatives_have_no_single_responsible_observation
+    self.assertNotIn("basis", warning)
+AssertionError: 'basis' unexpectedly found in {'claim': 'result', 'action': 'recheck', 'reasons': ['contested'], 'path': ['result'], 'basis': {'id': 'active1', 'source': 'src/bids/prod.ts', 'revision': 3}}
+
+======================================================================
+FAIL: test_exclusion_by_invalidation_references_the_invalidated_observation (test_261_warnings.WarningBasis.test_exclusion_by_invalidation_references_the_invalidated_observation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_warnings.py", line 126, in test_exclusion_by_invalidation_references_the_invalidated_observation
+    self.assertEqual(warning["basis"]["id"], "active1")
+AssertionError: 'old2' != 'active1'
+- old2
++ active1
+
+
+======================================================================
+FAIL: test_stale_counterexample_not_current_support (test_261_warnings.WarningBasis.test_stale_counterexample_not_current_support)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_warnings.py", line 106, in test_stale_counterexample_not_current_support
+    self.assertEqual(warning["basis"]["id"], "counter")
+AssertionError: 'current' != 'counter'
+- current
++ counter
+
+
+======================================================================
+FAIL: test_three_levels_use_the_terminal_revision_not_a_later_unrelated_source (test_261_warnings.WarningBasis.test_three_levels_use_the_terminal_revision_not_a_later_unrelated_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_warnings.py", line 99, in test_three_levels_use_the_terminal_revision_not_a_later_unrelated_source
+    self.assertEqual(warning["basis"], dict(id="snapshot", source=SOURCE, revision=4))
+AssertionError: {'id': 'other', 'source': 'src/archive.ts', 'revision': 5} != {'id': 'snapshot', 'source': 'src/bids/prod.ts', 'revision': 4}
+- {'id': 'other', 'revision': 5, 'source': 'src/archive.ts'}
+?           ---               ^                 ^ ^^^^^
+
++ {'id': 'snapshot', 'revision': 4, 'source': 'src/bids/prod.ts'}
+?         ++++++                 ^                 ^^^^^^ ^^
+
+
+======================================================================
+FAIL: test_unique_version_mismatch_before_a_different_issue (test_261_warnings.WarningBasis.test_unique_version_mismatch_before_a_different_issue)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_warnings.py", line 157, in test_unique_version_mismatch_before_a_different_issue
+    self.assertEqual(warning["basis"]["id"], "active1")
+AssertionError: 'test' != 'active1'
+- test
++ active1
+
+
+======================================================================
+FAIL: test_watch_change_after_withdrawal_survives_reindex_and_delta_without_writes (test_261_warnings.WarningBasis.test_watch_change_after_withdrawal_survives_reindex_and_delta_without_writes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_warnings.py", line 79, in test_watch_change_after_withdrawal_survives_reindex_and_delta_without_writes
+    self.assertEqual(reply["warnings"], [
+AssertionError: Lists differ: [{'claim': 'result', 'action': 'recheck', 'reasons': ['stale'],[90 chars] 3}}] != [{'claim': 'result', 'path': ['result'], 'reasons': ['stale'], [89 chars] 3}}]
+
+First differing element 0:
+{'claim': 'result', 'action': 'recheck', 'reasons': ['stale'],[89 chars]: 3}}
+{'claim': 'result', 'path': ['result'], 'reasons': ['stale'], [88 chars]: 3}}
+
+  [{'action': 'recheck',
+-   'basis': {'id': 'old2', 'revision': 3, 'source': 'src/bids/obsolete.ts'},
+?                    ^^^^                                       ^^^^^^^
+
++   'basis': {'id': 'active1', 'revision': 3, 'source': 'src/bids/prod.ts'},
+?                    ^^^^^^^                                      ++ ^
+
+    'claim': 'result',
+    'path': ['result'],
+    'reasons': ['stale']}]
+
+======================================================================
+FAIL: test_watch_unavailable_skips_withdrawn_source (test_261_warnings.WarningBasis.test_watch_unavailable_skips_withdrawn_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_warnings.py", line 120, in test_watch_unavailable_skips_withdrawn_source
+    self.assertEqual(warning["basis"], dict(id="active1", source=SOURCE, revision=3))
+AssertionError: {'id': 'old2', 'source': 'src/bids/obsolete.ts', 'revision': 4} != {'id': 'active1', 'source': 'src/bids/prod.ts', 'revision': 3}
+- {'id': 'old2', 'revision': 4, 'source': 'src/bids/obsolete.ts'}
+?         ^^^^               ^                       ^^^^^^^
+
++ {'id': 'active1', 'revision': 3, 'source': 'src/bids/prod.ts'}
+?         ^^^^^^^               ^                      ++ ^
+
+
+======================================================================
+FAIL: test_withdrawals_are_not_linked_to_unrelated_evidence_or_disclosed (test_261_warnings.WarningBasis.test_withdrawals_are_not_linked_to_unrelated_evidence_or_disclosed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_warnings.py", line 136, in test_withdrawals_are_not_linked_to_unrelated_evidence_or_disclosed
+    self.assertNotIn("basis", warning)
+AssertionError: 'basis' unexpectedly found in {'claim': 'result', 'action': 'exclude', 'reasons': ['withdrawn'], 'path': ['result'], 'basis': {'id': 'active1', 'source': 'src/bids/prod.ts', 'revision': 3}}
+
+======================================================================
+FAIL: test_withdrawn_path_alone_cannot_authorize_another_source (test_261_warnings.WarningBasis.test_withdrawn_path_alone_cannot_authorize_another_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_warnings.py", line 67, in test_withdrawn_path_alone_cannot_authorize_another_source
+    self.assertEqual(self.both(OLD)["decisions"], [])
+AssertionError: Lists differ: [{'claim': 'result', 'action': 'use', 'tex[162 chars]3}]}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'claim': 'result', 'action': 'use', 'text': 'hidden conclusion', 'reason': 'supported', 'accepted_at_close': False, 'requires': [], 'basis': [{'id': 'active1', 'source': 'src/bids/prod.ts', 'revision': 3}]}
+
++ []
+- [{'accepted_at_close': False,
+-   'action': 'use',
+-   'basis': [{'id': 'active1', 'revision': 3, 'source': 'src/bids/prod.ts'}],
+-   'claim': 'result',
+-   'reason': 'supported',
+-   'requires': [],
+-   'text': 'hidden conclusion'}]
+
+----------------------------------------------------------------------
+Ran 14 tests in 10.321s
+
+FAILED (failures=13)

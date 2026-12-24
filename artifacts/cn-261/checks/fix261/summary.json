@@ -1,0 +1,141 @@
+{
+  "windows": {
+    "version": "2.6.1",
+    "python": "3.12.7",
+    "differences": [],
+    "skipped": [],
+    "tests": {
+      "tests": {
+        "total": 651,
+        "duration": 275.25,
+        "skips": [
+          "test_same_reflog_bytes_and_inode_do_not_merge_two_lifetimes (test_261_scope.BranchLifetime.test_same_reflog_bytes_and_inode_do_not_merge_two_lifetimes) ... skipped 'Linux stat birth time'",
+          "test_missing_receipt_blocks_even_another_assignment (test_cn_reader.ReaderTests.test_missing_receipt_blocks_even_another_assignment) ... skipped 'pilot extra'",
+          "test_resume_never_reissues_and_rejects_configuration_drift (test_cn_reader.ReaderTests.test_resume_never_reissues_and_rejects_configuration_drift) ... skipped 'pilot extra'",
+          "test_invalid_multilingual_group_does_not_hide_active_recall (test_global_memory.GlobalMemory.test_invalid_multilingual_group_does_not_hide_active_recall) ... skipped 'optional numpy not installed'",
+          "test_isolated_palace_matches_full_mcp_records (test_mempalace_interop.InteropTests.test_isolated_palace_matches_full_mcp_records) ... skipped 'для проверки реального формата нужен Python с MemPalace и ChromaDB'"
+        ],
+        "verdict": "OK (skipped=5)"
+      },
+      "installed-tests": {
+        "total": 38,
+        "duration": 10.134,
+        "skips": [
+          "test_same_reflog_bytes_and_inode_do_not_merge_two_lifetimes (test_261_scope.BranchLifetime.test_same_reflog_bytes_and_inode_do_not_merge_two_lifetimes) ... skipped 'Linux stat birth time'"
+        ],
+        "verdict": "OK (skipped=1)"
+      },
+      "extra-test_cn_reader": {
+        "total": 3,
+        "duration": 0.085,
+        "skips": [],
+        "verdict": "OK"
+      },
+      "extra-test_global_memory": {
+        "total": 28,
+        "duration": 8.709,
+        "skips": [],
+        "verdict": "OK"
+      }
+    },
+    "intervals": {
+      "intervals": 588,
+      "empty_intervals": 405,
+      "observations": 2352,
+      "proofs_expected": 376,
+      "mismatches": [],
+      "physical_reads": 12
+    },
+    "hard": {
+      "positive": 25,
+      "negative": 3,
+      "unnecessary_refusals": 8,
+      "false_permissions": 0
+    },
+    "panel": {
+      "openapi": {
+        "pairs": 140,
+        "correct": 140,
+        "verified": 110,
+        "blocked": 30,
+        "extra_rechecks": 0,
+        "missed_blocks": 0
+      },
+      "whole_file_control": {
+        "pairs": 140,
+        "correct": 40,
+        "verified": 10,
+        "blocked": 130,
+        "extra_rechecks": 100,
+        "missed_blocks": 0
+      }
+    }
+  },
+  "ubuntu": {
+    "version": "2.6.1",
+    "python": "3.12.3",
+    "differences": [],
+    "skipped": [],
+    "tests": {
+      "tests": {
+        "total": 651,
+        "duration": 150.802,
+        "skips": [
+          "test_missing_receipt_blocks_even_another_assignment (test_cn_reader.ReaderTests.test_missing_receipt_blocks_even_another_assignment) ... skipped 'pilot extra'",
+          "test_resume_never_reissues_and_rejects_configuration_drift (test_cn_reader.ReaderTests.test_resume_never_reissues_and_rejects_configuration_drift) ... skipped 'pilot extra'",
+          "test_invalid_multilingual_group_does_not_hide_active_recall (test_global_memory.GlobalMemory.test_invalid_multilingual_group_does_not_hide_active_recall) ... skipped 'optional numpy not installed'",
+          "test_transient_extended_path_during_first_directory_creation (test_global_memory.GlobalMemory.test_transient_extended_path_during_first_directory_creation) ... skipped 'Windows extended paths'",
+          "test_isolated_palace_matches_full_mcp_records (test_mempalace_interop.InteropTests.test_isolated_palace_matches_full_mcp_records) ... skipped 'для проверки реального формата нужен Python с MemPalace и ChromaDB'"
+        ],
+        "verdict": "OK (skipped=5)"
+      },
+      "full": {
+        "total": 651,
+        "duration": 145.555,
+        "skips": [
+          "test_transient_extended_path_during_first_directory_creation (test_global_memory.GlobalMemory.test_transient_extended_path_during_first_directory_creation) ... skipped 'Windows extended paths'",
+          "test_isolated_palace_matches_full_mcp_records (test_mempalace_interop.InteropTests.test_isolated_palace_matches_full_mcp_records) ... skipped 'для проверки реального формата нужен Python с MemPalace и ChromaDB'"
+        ],
+        "verdict": "OK (skipped=2)"
+      },
+      "interop": {
+        "total": 1,
+        "duration": 4.511,
+        "skips": [],
+        "verdict": "OK"
+      }
+    },
+    "intervals": {
+      "intervals": 588,
+      "empty_intervals": 405,
+      "observations": 2352,
+      "proofs_expected": 376,
+      "mismatches": [],
+      "physical_reads": 12
+    },
+    "hard": {
+      "positive": 25,
+      "negative": 3,
+      "unnecessary_refusals": 8,
+      "false_permissions": 0
+    },
+    "panel": {
+      "openapi": {
+        "pairs": 140,
+        "correct": 140,
+        "verified": 110,
+        "blocked": 30,
+        "extra_rechecks": 0,
+        "missed_blocks": 0
+      },
+      "whole_file_control": {
+        "pairs": 140,
+        "correct": 40,
+        "verified": 10,
+        "blocked": 130,
+        "extra_rechecks": 100,
+        "missed_blocks": 0
+      }
+    }
+  }
+}

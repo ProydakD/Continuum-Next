@@ -1,0 +1,26 @@
+wsl : test_legacy_branch_invalidation_still_applies_but_later_branch_does_not (test_261_scope.BranchLifetime.test_legac
+y_branch_invalidation_still_applies_but_later_branch_does_not) ... ok
+строка:2 знак:488
++ ... TEXITCODE}; wsl -d Ubuntu --cd "$w/branch" -- "$w/env-base260/bin/pyt ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_legacy_bra...oes_not) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_same_reflog_bytes_and_inode_do_not_merge_two_lifetimes (test_261_scope.BranchLifetime.test_same_reflog_bytes_and_i
+node_do_not_merge_two_lifetimes) ... ok
+test_boundaries (test_review_scope.WorktreeReview.test_boundaries) ... ok
+test_diff_separates_historical_checkout_from_pending_watch (test_review_scope.WorktreeReview.test_diff_separates_histor
+ical_checkout_from_pending_watch) ... ok
+test_global_confirmation_is_independent_and_idempotent (test_review_scope.WorktreeReview.test_global_confirmation_is_in
+dependent_and_idempotent) ... ok
+test_isolate (test_review_scope.WorktreeReview.test_isolate) ... ok
+test_late_publication_and_rebuild (test_review_scope.WorktreeReview.test_late_publication_and_rebuild) ... ok
+test_project_check_does_not_clear_a_checkout_retirement (test_review_scope.WorktreeReview.test_project_check_does_not_c
+lear_a_checkout_retirement) ... ok
+test_verification_search_uses_local_projection_after_another_worktree_rebuild (test_review_scope.WorktreeReview.test_ve
+rification_search_uses_local_projection_after_another_worktree_rebuild) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.682s
+
+OK

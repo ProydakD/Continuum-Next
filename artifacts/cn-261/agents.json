@@ -1,0 +1,62 @@
+[
+  {
+    "role": "A1",
+    "run_id": "/root/a1_search",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": "49c286b59b4a3f83e5d5ecf0a1175af0bd4e6d7d",
+    "result": "14/14 after, 32 failing subcases before. E4: 22/22 index=scan. Found and fixed adjacent-source transfer."
+  },
+  {
+    "role": "A2",
+    "run_id": "/root/a2_warnings",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": "49c286b59b4a3f83e5d5ecf0a1175af0bd4e6d7d",
+    "result": "12/12 after vs 1/12 before. Same-snapshot causal basis and origin priority."
+  },
+  {
+    "role": "A3",
+    "run_id": "/root/a3_contracts",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": "49c286b59b4a3f83e5d5ecf0a1175af0bd4e6d7d",
+    "result": "9/9 after, 11 failures and 2 subcase errors before. Old db + 15–18 module limits."
+  },
+  {
+    "role": "B1",
+    "run_id": "/root/b1_fresh",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": "9f779f8bceb933788b81108cdcda947ddd51d20b61ac74ab0f52fb95c452f01f",
+    "result": "572/572 vs 453/572 own predeclared assertions; supplemental wheel/upgrade 65/65. Pilot run #1 failed before testing due to local path."
+  }
+]

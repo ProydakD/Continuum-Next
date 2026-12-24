@@ -1,0 +1,16 @@
+python3 -m zipfile -e /mnt/c/Users/User/AppData/Local/Temp/cn27-e28478a4/fix261.zip . exit=0
+python3 -VV exit=0
+python3 -m venv --without-pip /var/tmp/.cn27.WvzyTShR/env-fix261 exit=0
+env PYTHONPATH=/mnt/c/Users/User/AppData/Local/Temp/cn27-e28478a4/pip.whl /var/tmp/.cn27.WvzyTShR/env-fix261/bin/python -m pip install --force-reinstall --no-index /mnt/c/Users/User/AppData/Local/Temp/cn27-e28478a4/pip-24.2-py3-none-any.whl exit=0
+/var/tmp/.cn27.WvzyTShR/env-fix261/bin/python -m pip install .\[ast\,mcp\] exit=0
+/var/tmp/.cn27.WvzyTShR/env-fix261/bin/python -m pip list --format=json exit=0
+/var/tmp/.cn27.WvzyTShR/env-fix261/bin/python -B -X utf8 /mnt/c/Users/User/Documents/ChatGPT/Continuum-Next/.work/Continuum-Next-2.6.1-2.7.0/verify.py exit=0
+/var/tmp/.cn27.WvzyTShR/env-fix261/bin/python -B -X utf8 /mnt/c/Users/User/Documents/ChatGPT/Continuum-Next/.work/Continuum-Next-2.6.1-2.7.0/verify.py --repo . --stage after --out /mnt/c/Users/User/AppData/Local/Temp/cn27-e28478a4/linux-fix261/fix261.json exit=0
+/var/tmp/.cn27.WvzyTShR/env-fix261/bin/python -B -X utf8 -m unittest discover -s tests -v exit=0
+/var/tmp/.cn27.WvzyTShR/env-fix261/bin/python -B -X utf8 -m experiments.cn_openapi exit=0
+/var/tmp/.cn27.WvzyTShR/env-fix261/bin/python -B -X utf8 -m experiments.cn_panel exit=0
+/var/tmp/.cn27.WvzyTShR/env-fix261/bin/python -B -X utf8 -m experiments.cn_delivery exit=0
+/var/tmp/.cn27.WvzyTShR/interop/bin/python -B -X utf8 -m unittest discover -s tests -p test_mempalace_interop.py -v exit=0
+/var/tmp/.cn27.WvzyTShR/env-fix261/bin/python -m pip install numpy httpx\>=0.27\,\<1 python-dotenv\>=1\,\<2 exit=0
+/var/tmp/.cn27.WvzyTShR/env-fix261/bin/python -m pip list --format=json exit=0
+/var/tmp/.cn27.WvzyTShR/env-fix261/bin/python -B -X utf8 -m unittest discover -s tests -v exit=0

@@ -1,0 +1,15 @@
+test_all_or_none_when_file_changes_inside_accept (test_cn_contracts.Contracts.test_all_or_none_when_file_changes_inside_accept) ... ok
+test_cli_and_python_match (test_cn_contracts.Contracts.test_cli_and_python_match) ... ok
+test_hash_of_a_different_projection_is_not_a_new_analysis (test_cn_contracts.Contracts.test_hash_of_a_different_projection_is_not_a_new_analysis) ... ok
+test_incomplete_or_ambiguous_code_is_not_a_fact (test_cn_contracts.Contracts.test_incomplete_or_ambiguous_code_is_not_a_fact) ... ok
+test_old_analyzer_output_cannot_be_applied_after_algorithm_change (test_cn_contracts.Contracts.test_old_analyzer_output_cannot_be_applied_after_algorithm_change) ... ok
+test_preview_stale_source_or_checkout_no_events_no_profile (test_cn_contracts.Contracts.test_preview_stale_source_or_checkout_no_events_no_profile) ... ok
+test_repeat_and_profile_preservation (test_cn_contracts.Contracts.test_repeat_and_profile_preservation) ... ok
+test_session_after_change_and_incomplete_document (test_cn_contracts.Contracts.test_session_after_change_and_incomplete_document) ... ok
+test_cli_delivery_policy (test_cn_contracts.DeliveryProcesses.test_cli_delivery_policy) ... ok
+test_return_needs_new_evidence (test_cn_contracts.DeliveryProcesses.test_return_needs_new_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 10.947s
+
+OK

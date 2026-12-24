@@ -1,0 +1,219 @@
+python.exe : test_cli_malformed_policy_and_readable_explanation (test_270_interfaces.PlanningStore.test_cli_malformed_p
+olicy_and_readable_explanation) ... ok
+строка:2 знак:282
++ ... \gate_app'; & "$lab\installed-fix261\Scripts\python.exe" -B -X utf8 - ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_cli_malfor...anation) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_legacy_and_explicitly_disabled_are_unchanged (test_270_interfaces.PlanningStore.test_legacy_and_explicitly_disable
+d_are_unchanged) ... ok
+test_scoped_live_snapshot_and_profile_identity (test_270_interfaces.PlanningStore.test_scoped_live_snapshot_and_profile
+_identity) ... ok
+test_explicit_direct_and_legacy_no_run (test_270_interfaces.PlanningTransports.test_explicit_direct_and_legacy_no_run) 
+... Executing <Task pending name='Task-1' coro=<PlanningTransports.asyncSetUp() running at C:\Users\User\Documents\Chat
+GPT\Continuum-Next\tests\test_270_interfaces.py:117> cb=[_run_until_complete_cb() at C:\Users\User\AppData\Local\Progra
+ms\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\User\AppData\Local\Programs\Python\Python312\Li
+b\asyncio\runners.py:100> took 1.829 seconds
+Executing <Task pending name='Task-3' coro=<PlanningTransports.test_explicit_direct_and_legacy_no_run() running at C:\U
+sers\User\Documents\ChatGPT\Continuum-Next\tests\test_270_interfaces.py:179> cb=[_run_until_complete_cb() at C:\Users\U
+ser\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\User\AppData\Local\Prog
+rams\Python\Python312\Lib\asyncio\runners.py:100> took 0.422 seconds
+Executing <Task pending name='Task-3' coro=<PlanningTransports.test_explicit_direct_and_legacy_no_run() running at C:\U
+sers\User\Documents\ChatGPT\Continuum-Next\tests\test_270_interfaces.py:181> cb=[_run_until_complete_cb() at C:\Users\U
+ser\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\User\AppData\Local\Prog
+rams\Python\Python312\Lib\asyncio\runners.py:100> took 0.453 seconds
+Executing <Task pending name='Task-3' coro=<PlanningTransports.test_explicit_direct_and_legacy_no_run() running at C:\U
+sers\User\Documents\ChatGPT\Continuum-Next\tests\test_270_interfaces.py:184> cb=[_run_until_complete_cb() at C:\Users\U
+ser\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\User\AppData\Local\Prog
+rams\Python\Python312\Lib\asyncio\runners.py:100> took 0.359 seconds
+Executing <Task pending name='Task-3' coro=<PlanningTransports.test_explicit_direct_and_legacy_no_run() running at C:\U
+sers\User\Documents\ChatGPT\Continuum-Next\tests\test_270_interfaces.py:187> cb=[_run_until_complete_cb() at C:\Users\U
+ser\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\User\AppData\Local\Prog
+rams\Python\Python312\Lib\asyncio\runners.py:100> took 0.390 seconds
+Executing <Task pending name='Task-3' coro=<PlanningTransports.test_explicit_direct_and_legacy_no_run() running at C:\U
+sers\User\Documents\ChatGPT\Continuum-Next\tests\test_270_interfaces.py:189> cb=[_run_until_complete_cb() at C:\Users\U
+ser\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\User\AppData\Local\Prog
+rams\Python\Python312\Lib\asyncio\runners.py:100> took 0.344 seconds
+Executing <Task pending name='Task-3' coro=<PlanningTransports.test_explicit_direct_and_legacy_no_run() running at C:\U
+sers\User\Documents\ChatGPT\Continuum-Next\tests\test_270_interfaces.py:190> cb=[_run_until_complete_cb() at C:\Users\U
+ser\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\User\AppData\Local\Prog
+rams\Python\Python312\Lib\asyncio\runners.py:100> took 0.328 seconds
+ERROR
+test_history_only_switch_pagination_and_staleness (test_270_interfaces.PlanningTransports.test_history_only_switch_pagi
+nation_and_staleness) ... Executing <Task pending name='Task-11' coro=<PlanningTransports.test_history_only_switch_pagi
+nation_and_staleness() running at C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_270_interfaces.py:140> cb=[
+_run_until_complete_cb() at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] creat
+ed at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.328 seconds
+Executing <Task pending name='Task-11' coro=<PlanningTransports.test_history_only_switch_pagination_and_staleness() run
+ning at C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_270_interfaces.py:143> cb=[_run_until_complete_cb() a
+t C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\User\AppDat
+a\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.469 seconds
+Executing <Task pending name='Task-11' coro=<PlanningTransports.test_history_only_switch_pagination_and_staleness() run
+ning at C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_270_interfaces.py:144> cb=[_run_until_complete_cb() a
+t C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\User\AppDat
+a\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.359 seconds
+Executing <Task pending name='Task-11' coro=<PlanningTransports.test_history_only_switch_pagination_and_staleness() run
+ning at C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_270_interfaces.py:162> cb=[_run_until_complete_cb() a
+t C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\User\AppDat
+a\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.375 seconds
+Executing <Task pending name='Task-11' coro=<PlanningTransports.test_history_only_switch_pagination_and_staleness() run
+ning at C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_270_interfaces.py:169> cb=[_run_until_complete_cb() a
+t C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\User\AppDat
+a\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.375 seconds
+Executing <Task pending name='Task-11' coro=<PlanningTransports.test_history_only_switch_pagination_and_staleness() run
+ning at C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_270_interfaces.py:170> cb=[_run_until_complete_cb() a
+t C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\User\AppDat
+a\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.375 seconds
+Executing <Task pending name='Task-11' coro=<PlanningTransports.test_history_only_switch_pagination_and_staleness() run
+ning at C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_270_interfaces.py:174> cb=[_run_until_complete_cb() a
+t C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\User\AppDat
+a\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.406 seconds
+Executing <Task pending name='Task-11' coro=<PlanningTransports.test_history_only_switch_pagination_and_staleness() run
+ning at C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_270_interfaces.py:175> cb=[_run_until_complete_cb() a
+t C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\User\AppDat
+a\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.375 seconds
+ERROR
+
+======================================================================
+ERROR: test_explicit_direct_and_legacy_no_run (test_270_interfaces.PlanningTransports.test_explicit_direct_and_legacy_n
+o_run)
+----------------------------------------------------------------------
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\User\AppData\Local\Temp\cn27-e28478a4\installed-fix261\Lib\site-packages\anyio\_backends\_asyncio.
+py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\User\AppData\Local\Temp\cn27-e28478a4\installed-fix261\Lib\site-packages\mcp\client\stdio.py", l
+ine 205, in stdio_client
+    |     yield read_stream, write_stream
+    |   File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 737, in __aexit__
+    |     cb_suppress = await cb(*exc_details)
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\User\AppData\Local\Temp\cn27-e28478a4\installed-fix261\Lib\site-packages\mcp\client\session.py",
+ line 514, in __aexit__
+    |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\User\AppData\Local\Temp\cn27-e28478a4\installed-fix261\Lib\site-packages\anyio\_backends\_asynci
+o.py", line 882, in __aexit__
+    |     return self.cancel_scope.__exit__(exc_type, exc_val, exc_tb)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\User\AppData\Local\Temp\cn27-e28478a4\installed-fix261\Lib\site-packages\anyio\_backends\_asynci
+o.py", line 472, in __exit__
+    |     raise RuntimeError(
+    | RuntimeError: Attempted to exit cancel scope in a different task than it was entered in
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\unittest\async_case.py", line 99, in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\unittest\async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 687, in run_until_compl
+ete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Temp\cn27-e28478a4\installed-fix261\Lib\site-packages\mcp\client\client.py", line 4
+80, in __aexit__
+    await self._exit_stack.__aexit__(exc_type, exc_val, exc_tb)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 754, in __aexit__
+    raise exc_details[1]
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 737, in __aexit__
+    cb_suppress = await cb(*exc_details)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 231, in __aexit__
+    await self.gen.athrow(value)
+  File "C:\Users\User\AppData\Local\Temp\cn27-e28478a4\installed-fix261\Lib\site-packages\mcp\client\stdio.py", line 20
+1, in stdio_client
+    async with anyio.create_task_group() as tg:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Temp\cn27-e28478a4\installed-fix261\Lib\site-packages\anyio\_backends\_asyncio.py",
+ line 877, in __aexit__
+    if self.cancel_scope.__exit__(type(exc), exc, exc.__traceback__):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Temp\cn27-e28478a4\installed-fix261\Lib\site-packages\anyio\_backends\_asyncio.py",
+ line 472, in __exit__
+    raise RuntimeError(
+RuntimeError: Attempted to exit cancel scope in a different task than it was entered in
+
+======================================================================
+ERROR: test_history_only_switch_pagination_and_staleness (test_270_interfaces.PlanningTransports.test_history_only_swit
+ch_pagination_and_staleness)
+----------------------------------------------------------------------
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\User\AppData\Local\Temp\cn27-e28478a4\installed-fix261\Lib\site-packages\anyio\_backends\_asyncio.
+py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\User\AppData\Local\Temp\cn27-e28478a4\installed-fix261\Lib\site-packages\mcp\client\stdio.py", l
+ine 205, in stdio_client
+    |     yield read_stream, write_stream
+    |   File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 737, in __aexit__
+    |     cb_suppress = await cb(*exc_details)
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\User\AppData\Local\Temp\cn27-e28478a4\installed-fix261\Lib\site-packages\mcp\client\session.py",
+ line 514, in __aexit__
+    |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\User\AppData\Local\Temp\cn27-e28478a4\installed-fix261\Lib\site-packages\anyio\_backends\_asynci
+o.py", line 882, in __aexit__
+    |     return self.cancel_scope.__exit__(exc_type, exc_val, exc_tb)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\User\AppData\Local\Temp\cn27-e28478a4\installed-fix261\Lib\site-packages\anyio\_backends\_asynci
+o.py", line 472, in __exit__
+    |     raise RuntimeError(
+    | RuntimeError: Attempted to exit cancel scope in a different task than it was entered in
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\unittest\async_case.py", line 99, in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\unittest\async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 687, in run_until_compl
+ete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Temp\cn27-e28478a4\installed-fix261\Lib\site-packages\mcp\client\client.py", line 4
+80, in __aexit__
+    await self._exit_stack.__aexit__(exc_type, exc_val, exc_tb)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 754, in __aexit__
+    raise exc_details[1]
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 737, in __aexit__
+    cb_suppress = await cb(*exc_details)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 231, in __aexit__
+    await self.gen.athrow(value)
+  File "C:\Users\User\AppData\Local\Temp\cn27-e28478a4\installed-fix261\Lib\site-packages\mcp\client\stdio.py", line 20
+1, in stdio_client
+    async with anyio.create_task_group() as tg:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Temp\cn27-e28478a4\installed-fix261\Lib\site-packages\anyio\_backends\_asyncio.py",
+ line 877, in __aexit__
+    if self.cancel_scope.__exit__(type(exc), exc, exc.__traceback__):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Temp\cn27-e28478a4\installed-fix261\Lib\site-packages\anyio\_backends\_asyncio.py",
+ line 472, in __exit__
+    raise RuntimeError(
+RuntimeError: Attempted to exit cancel scope in a different task than it was entered in
+
+----------------------------------------------------------------------
+Ran 5 tests in 14.594s
+
+FAILED (errors=2)

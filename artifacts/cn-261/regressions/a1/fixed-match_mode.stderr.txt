@@ -1,0 +1,13 @@
+test_directory_and_extension_do_not_replace_the_filename (test_match_mode.MatchMode.test_directory_and_extension_do_not_replace_the_filename) ... ok
+test_encoder_keeps_vector_hits_and_filters_weak_lexical_hits (test_match_mode.MatchMode.test_encoder_keeps_vector_hits_and_filters_weak_lexical_hits) ... ok
+test_filter_precedes_limit_pages_and_snapshot_loads (test_match_mode.MatchMode.test_filter_precedes_limit_pages_and_snapshot_loads) ... ok
+test_focus_and_links_without_text_bypass_filter_only_for_addressed_tasks (test_match_mode.MatchMode.test_focus_and_links_without_text_bypass_filter_only_for_addressed_tasks) ... ok
+test_invalid_limit_rejected_before_it_affects_snapshot_cache (test_match_mode.MatchMode.test_invalid_limit_rejected_before_it_affects_snapshot_cache) ... ok
+test_only_meaningful_concepts_count_and_aliases_do_not_vote_twice (test_match_mode.MatchMode.test_only_meaningful_concepts_count_and_aliases_do_not_vote_twice) ... ok
+test_spaces_do_not_truncate_a_path_and_a_suffix_alone_is_not_content (test_match_mode.MatchMode.test_spaces_do_not_truncate_a_path_and_a_suffix_alone_is_not_content) ... ok
+test_whole_name_can_be_the_only_hit_but_a_qualifier_is_not_enough (test_match_mode.MatchMode.test_whole_name_can_be_the_only_hit_but_a_qualifier_is_not_enough) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.584s
+
+OK

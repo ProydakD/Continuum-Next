@@ -1,0 +1,14 @@
+test_dialect_and_malformed_bounds (test_261_contracts.ContractDomain.test_dialect_and_malformed_bounds) ... ok
+test_domain_and_guarantees (test_261_contracts.ContractDomain.test_domain_and_guarantees) ... ok
+test_exact_bounds_and_effective_guarantee_fingerprints (test_261_contracts.ContractDomain.test_exact_bounds_and_effective_guarantee_fingerprints) ... ok
+test_return_of_same_guarantee_does_not_restore_reviewed_observation (test_261_contracts.ContractDomain.test_return_of_same_guarantee_does_not_restore_reviewed_observation) ... ok
+test_accept_even_if_not_ready_creates_nothing (test_261_contracts.RegistrationLimits.test_accept_even_if_not_ready_creates_nothing) ... ok
+test_admissible_groups_can_share_modules_and_repeat (test_261_contracts.RegistrationLimits.test_admissible_groups_can_share_modules_and_repeat) ... ok
+test_cli_reports_limit_and_refuses_confirmation_before_writing (test_261_contracts.RegistrationLimits.test_cli_reports_limit_and_refuses_confirmation_before_writing) ... ok
+test_invalid_batch_and_changed_input_preserve_profile_database_and_index (test_261_contracts.RegistrationLimits.test_invalid_batch_and_changed_input_preserve_profile_database_and_index) ... ok
+test_preview_identifies_each_oversized_group_below_ast_limit (test_261_contracts.RegistrationLimits.test_preview_identifies_each_oversized_group_below_ast_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 4.025s
+
+OK

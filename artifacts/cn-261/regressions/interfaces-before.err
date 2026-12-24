@@ -1,0 +1,71 @@
+python.exe : test_source_environment_and_causal_basis_across_transports (test_261_interfaces.RetrievalInterfaces.test_s
+ource_environment_and_causal_basis_across_transports) ... Executing <Task pending name='Task-2' coro=<RetrievalInterfac
+es.test_source_environment_and_causal_basis_across_transports() running at C:\Users\User\Documents\ChatGPT\Continuum-Ne
+xt\tests\test_261_interfaces.py:52> cb=[_run_until_complete_cb() at C:\Users\User\AppData\Local\Programs\Python\Python3
+12\Lib\asyncio\base_events.py:182] created at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners
+.py:100> took 3.375 seconds
+строка:2 знак:225
++ ... b\base260"; & $basepy -B -X utf8 -m unittest discover -s "$tests" -p  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_source_env...k 3.375 seconds:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Executing <Task pending name='Task-2' coro=<RetrievalInterfaces.test_source_environment_and_causal_basis_across_transpo
+rts() running at C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_interfaces.py:63> cb=[_run_until_complet
+e_cb() at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182, <1 more>, WorkerThread.
+stop()] created at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.703 seconds
+
+  test_source_environment_and_causal_basis_across_transports (test_261_interfaces.RetrievalInterfaces.test_source_envir
+onment_and_causal_basis_across_transports) (query='BillingCache.saveCount') ... FAIL
+Executing <Task pending name='Task-2' coro=<RetrievalInterfaces.test_source_environment_and_causal_basis_across_transpo
+rts() running at C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_interfaces.py:63> cb=[_run_until_complet
+e_cb() at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182, <1 more>, WorkerThread.
+stop()] created at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.797 seconds
+  test_source_environment_and_causal_basis_across_transports (test_261_interfaces.RetrievalInterfaces.test_source_envir
+onment_and_causal_basis_across_transports) (query='store/stock.py') ... FAIL
+Executing <Task pending name='Task-2' coro=<RetrievalInterfaces.test_source_environment_and_causal_basis_across_transpo
+rts() running at C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_interfaces.py:63> cb=[_run_until_complet
+e_cb() at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182, <1 more>, WorkerThread.
+stop()] created at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.735 seconds
+  test_source_environment_and_causal_basis_across_transports (test_261_interfaces.RetrievalInterfaces.test_source_envir
+onment_and_causal_basis_across_transports) (query='StockLedger.readCount') ... FAIL
+
+======================================================================
+FAIL: test_source_environment_and_causal_basis_across_transports (test_261_interfaces.RetrievalInterfaces.test_source_e
+nvironment_and_causal_basis_across_transports) (query='BillingCache.saveCount')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_interfaces.py", line 66, in test_source_environme
+nt_and_causal_basis_across_transports
+    self.assertFalse(answer["decisions"])
+AssertionError: [{'claim': 'units', 'action': 'use', 'text': 'private conclusion', 'reason': 'supported', 'accepted_at_
+close': False, 'requires': [], 'basis': [{'id': 'current', 'source': 'store/other.py', 'revision': 3}]}] is not false
+
+======================================================================
+FAIL: test_source_environment_and_causal_basis_across_transports (test_261_interfaces.RetrievalInterfaces.test_source_e
+nvironment_and_causal_basis_across_transports) (query='store/stock.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_interfaces.py", line 72, in test_source_environme
+nt_and_causal_basis_across_transports
+    self.assertEqual(answer["task"]["task_id"], wanted)
+AssertionError: 'e2c9940a28974600aac7e18af2d82e0b' != 'd1ea6272aecb4b81998048b6b93927ac'
+- e2c9940a28974600aac7e18af2d82e0b
++ d1ea6272aecb4b81998048b6b93927ac
+
+
+======================================================================
+FAIL: test_source_environment_and_causal_basis_across_transports (test_261_interfaces.RetrievalInterfaces.test_source_e
+nvironment_and_causal_basis_across_transports) (query='StockLedger.readCount')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_interfaces.py", line 66, in test_source_environme
+nt_and_causal_basis_across_transports
+    self.assertFalse(answer["decisions"])
+AssertionError: [{'claim': 'units', 'action': 'use', 'text': 'private conclusion', 'reason': 'supported', 'accepted_at_
+close': False, 'requires': [], 'basis': [{'id': 'current', 'source': 'store/other.py', 'revision': 3}]}] is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 9.870s
+
+FAILED (failures=3)

@@ -1,0 +1,141 @@
+{
+  "d1": 321,
+  "d1_receipt": "529c302e5c0d459ad9dce6378923a409045660902e3413d63cd9fb582ced9dce",
+  "development": {
+    "identical": 1200,
+    "normalized_sha": "cfec58e89c149c001540f3ced38d5906174dadeefecc1bcf25a765af7a87e5e9",
+    "plan": "c7517d4a0e8c20f9b2ef9e9d59d31e3f9fd55ebd0f54ad52ac51d649bf60a947",
+    "repeated_own_ms": {
+      "B2": 210.8199,
+      "E0": 507.8114,
+      "E1": 522.4892,
+      "FIX": 360.0458,
+      "LIST": 204.3432,
+      "N0": 497.96,
+      "N1": 518.8408,
+      "RESET": 267.029,
+      "S0": 498.9463,
+      "S1": 506.7817
+    },
+    "repeated_own_payback": {
+      "candidate": 518840800,
+      "control": 498946300,
+      "first": 1,
+      "saved": -19894500,
+      "sustained": null
+    },
+    "repeated_own_saving": {
+      "ci95": [
+        -7.981753197318014,
+        -0.12419027448219062
+      ],
+      "ci_family95": [
+        -7.981753197318014,
+        -0.12419027448219062
+      ],
+      "draws": 10000,
+      "estimate": -3.9873028420092504,
+      "undefined_draws": 0
+    },
+    "second_receipt": {
+      "judge_hash": "bc390e42388450da888436d547c9359578609cf8337127c34edaf88529c42a5a",
+      "trials_hash": "33e27378e67a9c34489a02ea8f9b6edf6a32b8ca4b9909498f5bd6d457c2de37"
+    }
+  },
+  "holdout": {
+    "identical": 72000,
+    "normalized_sha": "f9ccc70dd5b3b1a3abf07359263edfa9ce20dfdd54d56679d3ffaeba3ae487fa",
+    "plan": "08a82f8ed09a16f8ab92b89161072eae6daf4eec26980ab3743aafc53d1b3abb",
+    "repeated_own_ms": {
+      "B2": 6604.3253,
+      "E0": 24221.5184,
+      "E1": 24679.6504,
+      "FIX": 15975.4682,
+      "LIST": 6366.292,
+      "N0": 23752.1242,
+      "N1": 24268.6072,
+      "RESET": 9591.3088,
+      "S0": 26080.5393,
+      "S1": 26644.5524
+    },
+    "repeated_own_payback": {
+      "candidate": 24268607200,
+      "control": 26080539300,
+      "first": 1,
+      "saved": 1811932100,
+      "sustained": 1
+    },
+    "repeated_own_saving": {
+      "ci95": [
+        5.059435583045697,
+        8.973978946372203
+      ],
+      "ci_family95": [
+        3.889618361379911,
+        10.644722502010142
+      ],
+      "draws": 10000,
+      "estimate": 6.947448743899249,
+      "undefined_draws": 0
+    },
+    "second_receipt": {
+      "judge_hash": "6b83e22fa17298aadedba5f92b637b0e0decda3d101f68b7fc2c39a0e34a8b15",
+      "trials_hash": "4850666c048ce710d60477effbce2fa7da3357697289c83e2fa69e58c41d1879"
+    }
+  },
+  "no_new_reader_sessions": true,
+  "p4": {
+    "identical": 32,
+    "pairs": {
+      "incomplete": 0,
+      "losses": 2,
+      "ties": 13,
+      "wins": 1
+    },
+    "repeated_counts": {
+      "N1": {
+        "agreed": 11,
+        "assigned": 16,
+        "missed_defects": 5
+      },
+      "S0": {
+        "agreed": 12,
+        "assigned": 16,
+        "missed_defects": 4
+      }
+    },
+    "repeated_ms_per_match": {
+      "N1": 2371.0070454545453,
+      "S0": 2259.4359083333334
+    }
+  },
+  "p5": "identical metrics and report",
+  "versions": {
+    "base260": {
+      "differences": [
+        "names_case",
+        "env_case",
+        "basis_case",
+        "mixed_types",
+        "chain"
+      ],
+      "skipped": [],
+      "version": "2.6.0"
+    },
+    "candidate270": {
+      "differences": [],
+      "skipped": [],
+      "version": "2.7.0"
+    },
+    "fix261": {
+      "differences": [],
+      "skipped": [],
+      "version": "2.6.1"
+    },
+    "from-wheel": {
+      "differences": [],
+      "skipped": [],
+      "version": "2.7.0"
+    }
+  }
+}

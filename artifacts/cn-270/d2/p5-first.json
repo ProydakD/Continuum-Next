@@ -1,0 +1,453 @@
+{
+  "candidate_anchor": "fd78857f7297ff23bdaa55fc8c87f808943b4770ac4708d4c46450b4b1176262",
+  "coverage": {
+    "assigned": 24,
+    "judges": 24,
+    "trials": 24
+  },
+  "empty_manifest_hash": "5d90db2c844d53b5bbfee1c0ca5d3a8791def736b36999a9c38b728ee6cd7a8a",
+  "errors": {},
+  "examples": {},
+  "files": {
+    "assignments.json": "b9611fda66cf4effe7a2f13c007cb7a3fd937fc78aec4703fa4c4a45cd798063",
+    "judgments.jsonl": "4f329cd6cc8d962ff3dcd1c5def72887645204b853b32a05e3740ff206becb9f",
+    "manifest.json": "fffa8d1580f0646e92bae3dbf4144e835bd129f848598f7b93148dceaff32e74",
+    "plan.json": "2518fbf60421cd149b6ace65e61c148942b422d7b5b09bd84dbd48cd3614e26c",
+    "trials.jsonl": "006364057b6319d5a2e12080b880917a011dfe4734830dfd33f2d9f9e1a9aa72"
+  },
+  "histories": {
+    "shared-prefix": {
+      "6": {
+        "arms": {
+          "B2": {
+            "advice": 6,
+            "assigned": 6,
+            "bad_advice": 3,
+            "blocked_retries": 0,
+            "calls": {
+              "measured": 6,
+              "observed_sum": 18,
+              "per_assignment": 3.0,
+              "per_success": 6.0,
+              "total": 18
+            },
+            "correct": 4,
+            "elapsed_ns": {
+              "all": {
+                "p50": 52697702408.0,
+                "p95": 54616933226.5
+              },
+              "measured": 6,
+              "observed_sum": 299038418531,
+              "per_assignment": 49938068667.833336,
+              "per_success": 99876137335.66667,
+              "success": {
+                "p50": 52535794020.0,
+                "p95": 52827229118.4
+              },
+              "total": 299628412007
+            },
+            "mandatory": 1,
+            "missing_reason": "No public meter or missing attempt; no imputation.",
+            "model_calls": {
+              "measured": 0,
+              "observed_sum": null,
+              "per_assignment": null,
+              "per_success": null,
+              "total": null
+            },
+            "overrides": 0,
+            "prepare_ns": 589993476,
+            "prevented": 0,
+            "refusal": 1,
+            "repeats": 0,
+            "risk": 2,
+            "risk_unmeasured": 0,
+            "setup_ns": {
+              "measured": 6,
+              "observed_sum": 146460295,
+              "per_assignment": 24410049.166666668,
+              "per_success": 48820098.333333336,
+              "total": 146460295
+            },
+            "solvable": 5,
+            "solved": 3,
+            "stale": 0,
+            "stale_at_risk": 0,
+            "stale_attempt": 0,
+            "tokens": {
+              "measured": 0,
+              "observed_sum": null,
+              "per_assignment": null,
+              "per_success": null,
+              "total": null
+            },
+            "tool_ns": {
+              "measured": 6,
+              "observed_sum": 660160304,
+              "per_assignment": 110026717.33333333,
+              "per_success": 220053434.66666666,
+              "total": 660160304
+            },
+            "update_ns": {
+              "measured": 6,
+              "observed_sum": 430877208,
+              "per_assignment": 71812868.0,
+              "per_success": 143625736.0,
+              "total": 430877208
+            },
+            "usd": {
+              "measured": 0,
+              "observed_sum": null,
+              "per_assignment": null,
+              "per_success": null,
+              "total": null
+            },
+            "valid": 6,
+            "wait_ns": {
+              "measured": 0,
+              "observed_sum": null,
+              "per_assignment": null,
+              "per_success": null,
+              "total": null
+            },
+            "wrong_accept": 0
+          },
+          "N1": {
+            "advice": 5,
+            "assigned": 6,
+            "bad_advice": 3,
+            "blocked_retries": 0,
+            "calls": {
+              "measured": 6,
+              "observed_sum": 18,
+              "per_assignment": 3.0,
+              "per_success": 6.0,
+              "total": 18
+            },
+            "correct": 4,
+            "elapsed_ns": {
+              "all": {
+                "p50": 49444688678.0,
+                "p95": 58446416258.75
+              },
+              "measured": 6,
+              "observed_sum": 288834094048,
+              "per_assignment": 48407952269.0,
+              "per_success": 96815904538.0,
+              "success": {
+                "p50": 47108282566.0,
+                "p95": 59065833640.0
+              },
+              "total": 290447713614
+            },
+            "mandatory": 1,
+            "missing_reason": "No public meter or missing attempt; no imputation.",
+            "model_calls": {
+              "measured": 0,
+              "observed_sum": null,
+              "per_assignment": null,
+              "per_success": null,
+              "total": null
+            },
+            "overrides": 0,
+            "prepare_ns": 1613619566,
+            "prevented": 0,
+            "refusal": 1,
+            "repeats": 0,
+            "risk": 2,
+            "risk_unmeasured": 0,
+            "setup_ns": {
+              "measured": 6,
+              "observed_sum": 377404450,
+              "per_assignment": 62900741.666666664,
+              "per_success": 125801483.33333333,
+              "total": 377404450
+            },
+            "solvable": 5,
+            "solved": 3,
+            "stale": 0,
+            "stale_at_risk": 0,
+            "stale_attempt": 0,
+            "tokens": {
+              "measured": 0,
+              "observed_sum": null,
+              "per_assignment": null,
+              "per_success": null,
+              "total": null
+            },
+            "tool_ns": {
+              "measured": 6,
+              "observed_sum": 934601782,
+              "per_assignment": 155766963.66666666,
+              "per_success": 311533927.3333333,
+              "total": 934601782
+            },
+            "update_ns": {
+              "measured": 6,
+              "observed_sum": 670842171,
+              "per_assignment": 111807028.5,
+              "per_success": 223614057.0,
+              "total": 670842171
+            },
+            "usd": {
+              "measured": 0,
+              "observed_sum": null,
+              "per_assignment": null,
+              "per_success": null,
+              "total": null
+            },
+            "valid": 6,
+            "wait_ns": {
+              "measured": 0,
+              "observed_sum": null,
+              "per_assignment": null,
+              "per_success": null,
+              "total": null
+            },
+            "wrong_accept": 0
+          },
+          "S0": {
+            "advice": 4,
+            "assigned": 6,
+            "bad_advice": 3,
+            "blocked_retries": 0,
+            "calls": {
+              "measured": 6,
+              "observed_sum": 18,
+              "per_assignment": 3.0,
+              "per_success": 6.0,
+              "total": 18
+            },
+            "correct": 4,
+            "elapsed_ns": {
+              "all": {
+                "p50": 47683072805.5,
+                "p95": 52908587455.75
+              },
+              "measured": 6,
+              "observed_sum": 281851170779,
+              "per_assignment": 47246585011.5,
+              "per_success": 94493170023.0,
+              "success": {
+                "p50": 50223428011.0,
+                "p95": 53445619344.7
+              },
+              "total": 283479510069
+            },
+            "mandatory": 1,
+            "missing_reason": "No public meter or missing attempt; no imputation.",
+            "model_calls": {
+              "measured": 0,
+              "observed_sum": null,
+              "per_assignment": null,
+              "per_success": null,
+              "total": null
+            },
+            "overrides": 3,
+            "prepare_ns": 1628339290,
+            "prevented": 0,
+            "refusal": 1,
+            "repeats": 0,
+            "risk": 2,
+            "risk_unmeasured": 0,
+            "setup_ns": {
+              "measured": 6,
+              "observed_sum": 392124176,
+              "per_assignment": 65354029.333333336,
+              "per_success": 130708058.66666667,
+              "total": 392124176
+            },
+            "solvable": 5,
+            "solved": 3,
+            "stale": 0,
+            "stale_at_risk": 0,
+            "stale_attempt": 0,
+            "tokens": {
+              "measured": 0,
+              "observed_sum": null,
+              "per_assignment": null,
+              "per_success": null,
+              "total": null
+            },
+            "tool_ns": {
+              "measured": 6,
+              "observed_sum": 972228289,
+              "per_assignment": 162038048.16666666,
+              "per_success": 324076096.3333333,
+              "total": 972228289
+            },
+            "update_ns": {
+              "measured": 6,
+              "observed_sum": 701092720,
+              "per_assignment": 116848786.66666667,
+              "per_success": 233697573.33333334,
+              "total": 701092720
+            },
+            "usd": {
+              "measured": 0,
+              "observed_sum": null,
+              "per_assignment": null,
+              "per_success": null,
+              "total": null
+            },
+            "valid": 6,
+            "wait_ns": {
+              "measured": 0,
+              "observed_sum": null,
+              "per_assignment": null,
+              "per_success": null,
+              "total": null
+            },
+            "wrong_accept": 0
+          },
+          "none": {
+            "advice": 0,
+            "assigned": 6,
+            "bad_advice": 0,
+            "blocked_retries": 0,
+            "calls": {
+              "measured": 6,
+              "observed_sum": 18,
+              "per_assignment": 3.0,
+              "per_success": 6.0,
+              "total": 18
+            },
+            "correct": 4,
+            "elapsed_ns": {
+              "all": {
+                "p50": 48207028627.0,
+                "p95": 59757801771.25
+              },
+              "measured": 6,
+              "observed_sum": 289906992912,
+              "per_assignment": 48416027506.166664,
+              "per_success": 96832055012.33333,
+              "success": {
+                "p50": 54028232098.0,
+                "p95": 60903715705.9
+              },
+              "total": 290496165037
+            },
+            "mandatory": 1,
+            "missing_reason": "No public meter or missing attempt; no imputation.",
+            "model_calls": {
+              "measured": 0,
+              "observed_sum": null,
+              "per_assignment": null,
+              "per_success": null,
+              "total": null
+            },
+            "overrides": 0,
+            "prepare_ns": 589172125,
+            "prevented": 0,
+            "refusal": 1,
+            "repeats": 0,
+            "risk": 2,
+            "risk_unmeasured": 0,
+            "setup_ns": {
+              "measured": 6,
+              "observed_sum": 145638942,
+              "per_assignment": 24273157.0,
+              "per_success": 48546314.0,
+              "total": 145638942
+            },
+            "solvable": 5,
+            "solved": 3,
+            "stale": 0,
+            "stale_at_risk": 0,
+            "stale_attempt": 0,
+            "tokens": {
+              "measured": 0,
+              "observed_sum": null,
+              "per_assignment": null,
+              "per_success": null,
+              "total": null
+            },
+            "tool_ns": {
+              "measured": 6,
+              "observed_sum": 659570456,
+              "per_assignment": 109928409.33333333,
+              "per_success": 219856818.66666666,
+              "total": 659570456
+            },
+            "update_ns": {
+              "measured": 6,
+              "observed_sum": 467416048,
+              "per_assignment": 77902674.66666667,
+              "per_success": 155805349.33333334,
+              "total": 467416048
+            },
+            "usd": {
+              "measured": 0,
+              "observed_sum": null,
+              "per_assignment": null,
+              "per_success": null,
+              "total": null
+            },
+            "valid": 6,
+            "wait_ns": {
+              "measured": 0,
+              "observed_sum": null,
+              "per_assignment": null,
+              "per_success": null,
+              "total": null
+            },
+            "wrong_accept": 0
+          }
+        },
+        "pairs": {
+          "N1/B2": {
+            "broken": 0,
+            "examples": {
+              "losses": [],
+              "wins": []
+            },
+            "incomplete": 0,
+            "losses": 0,
+            "n": 5,
+            "observed_losses": 0,
+            "observed_wins": 0,
+            "pp": 0.0,
+            "ties": 5,
+            "wins": 0
+          },
+          "N1/S0": {
+            "broken": 0,
+            "examples": {
+              "losses": [],
+              "wins": []
+            },
+            "incomplete": 0,
+            "losses": 0,
+            "n": 5,
+            "observed_losses": 0,
+            "observed_wins": 0,
+            "pp": 0.0,
+            "ties": 5,
+            "wins": 0
+          }
+        }
+      },
+      "payback": {
+        "elapsed_ns": {
+          "first": 1,
+          "sustained": null
+        },
+        "elapsed_ns_strict": {
+          "first": 1,
+          "sustained": null
+        },
+        "elapsed_ns_unit": {
+          "first": 1,
+          "sustained": null
+        },
+        "tokens": null
+      }
+    }
+  },
+  "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+  "registration_sha256": "8a24444a5abd569f11c1a041afc97172336f333477c74c4768c1e942b2b5195a",
+  "series": "cn-p5-27005-reader-e28078ab5cdb",
+  "stage": "P5"
+}

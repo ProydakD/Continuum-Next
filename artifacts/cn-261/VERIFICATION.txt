@@ -1,0 +1,135 @@
+{
+  "before": "base260",
+  "after": "fix261",
+  "checks": [
+    {
+      "cmd": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "diff",
+        "--no-index",
+        "--binary",
+        "--full-index",
+        "--",
+        "one/client.zip",
+        "two/client.zip"
+      ],
+      "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\tmp3xfufpev",
+      "code": 1,
+      "stdout": "see DIFF_FILE.patch 57b8cdd28695547036a8c4ab9590649c2191860f5febae4f2372a8e0eccb3c29",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\cn-261\\probe.py",
+        "client.zip"
+      ],
+      "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\tmp3xfufpev",
+      "code": 0,
+      "stdout": "{\"Audit.saveCount\": [\"composite\", \"matched\", [\"use\"]], \"Inventory.readCount\": [\"composite\", \"matched\", [\"use\"]], \"nullable\": \"empty_domain\", \"store/Inventory.ts\": [\"test\", \"matched\", [\"recheck\"]], \"version\": \"2.6.0\"}\r\n",
+      "stderr": "",
+      "role": "BASELINE",
+      "sha256": "57220c01b04b49b2d5f3bb86d0d1d430af182a800c082c017ebd0b60834e8fae"
+    },
+    {
+      "cmd": [
+        "git",
+        "apply",
+        "-p2",
+        "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\cn-261\\DIFF_FILE.patch"
+      ],
+      "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\tmp3xfufpev",
+      "code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\cn-261\\probe.py",
+        "client.zip"
+      ],
+      "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\tmp3xfufpev",
+      "code": 0,
+      "stdout": "{\"Audit.saveCount\": [null, \"insufficient\", []], \"Inventory.readCount\": [\"real\", \"matched\", [\"recheck\"]], \"nullable\": \"verified\", \"store/Inventory.ts\": [\"live\", \"matched\", [\"use\"]], \"version\": \"2.6.1\"}\r\n",
+      "stderr": "",
+      "role": "MODIFIED",
+      "sha256": "371e96d58635c40f4820b1b45e91b1fcb005ef7302613fb34a4beaf9b5a960c8"
+    },
+    {
+      "cmd": [
+        "C:\\Program Files\\Git\\bin\\bash.exe",
+        "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\cn-261\\ROLLBACK.sh",
+        "client.zip"
+      ],
+      "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\tmp3xfufpev",
+      "code": 0,
+      "stdout": "57220c01b04b49b2d5f3bb86d0d1d430af182a800c082c017ebd0b60834e8fae\r\n",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\cn-261\\probe.py",
+        "client.zip"
+      ],
+      "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\tmp3xfufpev",
+      "code": 0,
+      "stdout": "{\"Audit.saveCount\": [\"composite\", \"matched\", [\"use\"]], \"Inventory.readCount\": [\"composite\", \"matched\", [\"use\"]], \"nullable\": \"empty_domain\", \"store/Inventory.ts\": [\"test\", \"matched\", [\"recheck\"]], \"version\": \"2.6.0\"}\r\n",
+      "stderr": "",
+      "role": "ROLLBACK",
+      "sha256": "57220c01b04b49b2d5f3bb86d0d1d430af182a800c082c017ebd0b60834e8fae"
+    },
+    {
+      "cmd": [
+        "git",
+        "apply",
+        "-p2",
+        "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\cn-261\\DIFF_FILE.patch"
+      ],
+      "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\tmp3xfufpev",
+      "code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\cn-261\\probe.py",
+        "client.zip"
+      ],
+      "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\tmp3xfufpev",
+      "code": 0,
+      "stdout": "{\"Audit.saveCount\": [null, \"insufficient\", []], \"Inventory.readCount\": [\"real\", \"matched\", [\"recheck\"]], \"nullable\": \"verified\", \"store/Inventory.ts\": [\"live\", \"matched\", [\"use\"]], \"version\": \"2.6.1\"}\r\n",
+      "stderr": "",
+      "role": "REAPPLIED",
+      "sha256": "371e96d58635c40f4820b1b45e91b1fcb005ef7302613fb34a4beaf9b5a960c8"
+    }
+  ],
+  "inputs": {
+    "ROLLBACK.sh": "c7638b0449165164d581dd7aa32f4f5e3cbde73a985bd556afa88cba69c83632",
+    "MODIFIED_FILE.zip": "371e96d58635c40f4820b1b45e91b1fcb005ef7302613fb34a4beaf9b5a960c8",
+    "BASELINE.zip": "57220c01b04b49b2d5f3bb86d0d1d430af182a800c082c017ebd0b60834e8fae",
+    "DIFF_FILE.patch": "57b8cdd28695547036a8c4ab9590649c2191860f5febae4f2372a8e0eccb3c29",
+    "source.patch": "989efbf9eaed21b3d347422b09ae9609d0a100419d17cf0da1077f6d1ca3d9f5",
+    "probe.py": "f127ab0c02497e5afc2e5394fa97b9ac9a598b6ea55dae20a2ff3e8d17780467"
+  }
+}

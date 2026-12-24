@@ -1,0 +1,14 @@
+{
+  "cwd": "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next",
+  "command": [
+    "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\env260\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-c",
+    "\nfrom tempfile import TemporaryDirectory\nfrom pathlib import Path\nfrom continuum_next import Store\nfrom experiments.cn_next_step_reader import write, search\nfrom experiments.cn_next_step import corpus\nwith TemporaryDirectory() as work:\n    db=Store(Path(work)/'records.sqlite',actor='writer')\n    docs,cases=corpus()\n    write(db,docs,False)\n    for case in cases:\n        query=case[\"input\"]\n        assert search(db,'step',query,False) == search(db,'step',query,True)\n    print(f'E4 reader: {len(cases)} queries; top-1 identical to internal shortlist; index == full scan.')\n"
+  ],
+  "exit": 0,
+  "stdout": "fixed-e4.stdout.txt",
+  "stderr": "fixed-e4.stderr.txt"
+}

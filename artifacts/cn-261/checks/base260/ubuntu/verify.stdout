@@ -1,0 +1,5 @@
+Continuum Next 2.6.0 | Python 3.12.3 | review exit 2
+differences = ['names_case', 'env_case', 'basis_case', 'mixed_types', 'chain'] skipped = []
+openapi | correct 140/140 | verified 110 | blocked 30
+whole_file_control | correct 40/140 | verified 10 | blocked 130
+OK before | Проверены сценарии комплекта. Штатные и новые тесты выполняются отдельно.

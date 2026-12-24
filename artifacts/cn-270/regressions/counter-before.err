@@ -1,0 +1,28 @@
+python.exe : test_one_counterexample_cannot_prove_a_positive_outcome_or_remove_two_alternatives (test_270_delivery.Dire
+ctDelivery.test_one_counterexample_cannot_prove_a_positive_outcome_or_remove_two_alternatives) ... FAIL
+строка:2 знак:282
++ ... \gate_app'; & "$lab\installed-fix261\Scripts\python.exe" -B -X utf8 - ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_one_counte...tives) ... FAIL:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+======================================================================
+FAIL: test_one_counterexample_cannot_prove_a_positive_outcome_or_remove_two_alternatives (test_270_delivery.DirectDeliv
+ery.test_one_counterexample_cannot_prove_a_positive_outcome_or_remove_two_alternatives)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_270_delivery.py", line 155, in test_one_counterexampl
+e_cannot_prove_a_positive_outcome_or_remove_two_alternatives
+    self.assertEqual(report["recommended"], "test.north")
+AssertionError: 'test.south' != 'test.north'
+- test.south
+?      ^ ^
++ test.north
+?      ^ ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.145s
+
+FAILED (failures=1)

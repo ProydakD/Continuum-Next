@@ -1,0 +1,14 @@
+{
+  "cwd": "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next",
+  "command": [
+    "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\env260\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-c",
+    "\nimport sys, json\nsys.path.insert(0,'tests')\nfrom test_261_search import AddressSearch, SOURCE, NAME, observation\nsuite = AddressSearch()\nsuite.setUp()\ntry:\n    suite.record(observation(env='test', text=NAME), observation('other/file.ts', key='other'), title='Pricing')\n    for query in (SOURCE, NAME):\n        result = suite.ask(query)\n        print(json.dumps(dict(query=query,conditions=result['conditions'],warnings=result['warnings'],decisions=result['decisions'])))\nfinally:\n    suite.doCleanups()\n"
+  ],
+  "exit": 0,
+  "stdout": "fixed-adjacent.stdout.txt",
+  "stderr": "fixed-adjacent.stderr.txt"
+}

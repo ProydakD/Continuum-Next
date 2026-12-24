@@ -1,0 +1,166 @@
+{
+  "development": {
+    "counts": {
+      "assignments": 1200,
+      "clean_witnesses": 16,
+      "designed_conflict": 2,
+      "shared": 38,
+      "shared_measured": 30,
+      "shared_no_authority": 2,
+      "shared_not_selected": 6,
+      "tasks": 40,
+      "withdrawals": 2
+    },
+    "inputs_match": true,
+    "own_solvable_by_N1_prefix": {
+      "conflict": {
+        "B2": 1,
+        "N1": 0,
+        "RESET": 2,
+        "S0": 0,
+        "solvable": 2
+      },
+      "gauge": {
+        "B2": 31,
+        "N1": 30,
+        "RESET": 33,
+        "S0": 28,
+        "solvable": 36
+      },
+      "no_conflict": {
+        "B2": 30,
+        "N1": 30,
+        "RESET": 31,
+        "S0": 28,
+        "solvable": 34
+      },
+      "no_prior_failure": {
+        "B2": 24,
+        "N1": 23,
+        "RESET": 26,
+        "S0": 23,
+        "solvable": 29
+      },
+      "prior_failure": {
+        "B2": 7,
+        "N1": 7,
+        "RESET": 7,
+        "S0": 5,
+        "solvable": 7
+      },
+      "steps_01_40": {
+        "B2": 31,
+        "N1": 30,
+        "RESET": 33,
+        "S0": 28,
+        "solvable": 36
+      }
+    },
+    "plan_sha": "c7517d4a0e8c20f9b2ef9e9d59d31e3f9fd55ebd0f54ad52ac51d649bf60a947",
+    "probes": {
+      "hit": 951,
+      "miss": 988,
+      "timeout": 52
+    },
+    "shared_first_rank": {
+      "compared": 36,
+      "conflict_abstentions": 2,
+      "matched": 34
+    },
+    "specimens_match": true
+  },
+  "holdout": {
+    "counts": {
+      "assignments": 72000,
+      "clean_witnesses": 960,
+      "designed_conflict": 120,
+      "shared": 2376,
+      "shared_measured": 1817,
+      "shared_no_authority": 120,
+      "shared_not_selected": 439,
+      "tasks": 2400,
+      "withdrawals": 120
+    },
+    "inputs_match": true,
+    "own_solvable_by_N1_prefix": {
+      "conflict": {
+        "B2": 89,
+        "N1": 0,
+        "RESET": 79,
+        "S0": 0,
+        "solvable": 120
+      },
+      "no_conflict": {
+        "B2": 1853,
+        "N1": 1843,
+        "RESET": 1733,
+        "S0": 1458,
+        "solvable": 2040
+      },
+      "no_prior_failure": {
+        "B2": 1563,
+        "N1": 1490,
+        "RESET": 1452,
+        "S0": 1176,
+        "solvable": 1746
+      },
+      "prior_failure": {
+        "B2": 379,
+        "N1": 353,
+        "RESET": 360,
+        "S0": 282,
+        "solvable": 414
+      },
+      "routing": {
+        "B2": 640,
+        "N1": 612,
+        "RESET": 612,
+        "S0": 479,
+        "solvable": 720
+      },
+      "settlement": {
+        "B2": 649,
+        "N1": 610,
+        "RESET": 601,
+        "S0": 490,
+        "solvable": 720
+      },
+      "steps_01_40": {
+        "B2": 758,
+        "N1": 718,
+        "RESET": 635,
+        "S0": 598,
+        "solvable": 864
+      },
+      "steps_41_100": {
+        "B2": 1184,
+        "N1": 1125,
+        "RESET": 1177,
+        "S0": 860,
+        "solvable": 1296
+      },
+      "timeline": {
+        "B2": 653,
+        "N1": 621,
+        "RESET": 599,
+        "S0": 489,
+        "solvable": 720
+      }
+    },
+    "plan_sha": "08a82f8ed09a16f8ab92b89161072eae6daf4eec26980ab3743aafc53d1b3abb",
+    "probes": {
+      "hit": 55309,
+      "miss": 51152,
+      "timeout": 2904
+    },
+    "shared_first_rank": {
+      "B2_first_hits_when_changed": 20,
+      "N1_first_hits_when_changed": 16,
+      "compared": 2160,
+      "conflict_abstentions": 120,
+      "matched": 2001,
+      "timeout_changes": 39
+    },
+    "specimens_match": true
+  }
+}

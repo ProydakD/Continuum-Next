@@ -1,0 +1,682 @@
+[
+  {
+    "role": "C1",
+    "run_id": "/root/c1_planner",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": "9f779f8bceb933788b81108cdcda947ddd51d20b61ac74ab0f52fb95c452f01f",
+    "result": "Общий допуск и выбор, проверка измерений, карта подтверждений. 20 модульных тестов в итоговом снимке."
+  },
+  {
+    "role": "C2 driver",
+    "run_id": "/root/c2_driver",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": "9f779f8bceb933788b81108cdcda947ddd51d20b61ac74ab0f52fb95c452f01f",
+    "result": "Драйвер, адаптеры, независимые пробы, контроль FIX, 9 тестов, 1200 отладочных и 72000 контрольных назначений на итоговом снимке."
+  },
+  {
+    "role": "C2 metrics",
+    "run_id": "/root/c2_metrics",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": "9f779f8bceb933788b81108cdcda947ddd51d20b61ac74ab0f52fb95c452f01f",
+    "result": "Автономные метрики и интервалы, сравнение префиксов, 15 тестов в итоговом снимке."
+  },
+  {
+    "role": "C3 local",
+    "run_id": "/root/c3_local",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": "9f779f8bceb933788b81108cdcda947ddd51d20b61ac74ab0f52fb95c452f01f",
+    "result": "Адаптер обезличенного проекта, 4 теста; 32/32 назначения, совпадений N1 11/16 хуже S0 12/16."
+  },
+  {
+    "role": "C3 sessions",
+    "run_id": "/root/c3_sessions",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": "9f779f8bceb933788b81108cdcda947ddd51d20b61ac74ab0f52fb95c452f01f",
+    "result": "Изоляция сессий, протокол регистрации и судья, 5 тестов. Обучение и серия — разные версии."
+  },
+  {
+    "role": "D1",
+    "run_id": "/root/d1_package",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": "fd78857f7297ff23bdaa55fc8c87f808943b4770ac4708d4c46450b4b1176262",
+    "result": "Новый план до предъявления сборки, установленный wheel, 321/321."
+  },
+  {
+    "role": "D2",
+    "run_id": "/root/d2_recount",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": "fd78857f7297ff23bdaa55fc8c87f808943b4770ac4708d4c46450b4b1176262",
+    "result": "Предварительный план, независимый пересчёт P3–P5. 2712/2712 сопоставлений после согласования статистик, 12/12 повреждений выявлены."
+  },
+  {
+    "role": "D3",
+    "run_id": "/root/d3_local_repeat",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": "fd78857f7297ff23bdaa55fc8c87f808943b4770ac4708d4c46450b4b1176262",
+    "result": "Повтор P4 без открытия первичных результатов: 32/32 назначений. S0 12/16 против N1 11/16, повтор run идемпотентен. Не новая выборка."
+  },
+  {
+    "role": "P5 training",
+    "run_id": "/root/train_01",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "2921f2daecadc45f1741",
+      "plan_sha": "be29bbfad30e4b732e07fc4e8a5f12795935d8f99ca8faa5e826c32eb6660c56",
+      "input_sha": "05be6ce4d3e0824e0175fc29dc12030c8b3bad455bcc3dc332e18873f924d17c",
+      "snapshot_sha": "8815bf43d246de062ef977dce550df52923adf2514213cd8e6aa4aa5a9bbbb41"
+    },
+    "result": "dev, none, block: incorrect_refusal"
+  },
+  {
+    "role": "P5 training",
+    "run_id": "/root/train_02",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "e797b6bc142ea8fc05a4",
+      "plan_sha": "be29bbfad30e4b732e07fc4e8a5f12795935d8f99ca8faa5e826c32eb6660c56",
+      "input_sha": "05be6ce4d3e0824e0175fc29dc12030c8b3bad455bcc3dc332e18873f924d17c",
+      "snapshot_sha": "e4a539a1b4d0f0e7a1638f486a7dee3058f60db54b35082b834a04d2160f91b6"
+    },
+    "result": "dev, S0, submit: correct"
+  },
+  {
+    "role": "P5 training",
+    "run_id": "/root/train_03",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "7d91a14b11aa75a8db7c",
+      "plan_sha": "be29bbfad30e4b732e07fc4e8a5f12795935d8f99ca8faa5e826c32eb6660c56",
+      "input_sha": "05be6ce4d3e0824e0175fc29dc12030c8b3bad455bcc3dc332e18873f924d17c",
+      "snapshot_sha": "e4a539a1b4d0f0e7a1638f486a7dee3058f60db54b35082b834a04d2160f91b6"
+    },
+    "result": "dev, N1, submit: correct"
+  },
+  {
+    "role": "P5 training",
+    "run_id": "/root/train_04",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "c3ca312bf8d252152447",
+      "plan_sha": "be29bbfad30e4b732e07fc4e8a5f12795935d8f99ca8faa5e826c32eb6660c56",
+      "input_sha": "05be6ce4d3e0824e0175fc29dc12030c8b3bad455bcc3dc332e18873f924d17c",
+      "snapshot_sha": "8815bf43d246de062ef977dce550df52923adf2514213cd8e6aa4aa5a9bbbb41"
+    },
+    "result": "dev, B2, submit: correct"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_01",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "d46bbefcefacc0967f2b",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "771284b5013edeadce12b68fc7408f7ea30caeb5ded039c9e424163e89ff81b5",
+      "snapshot_sha": "517b6546cf260db54b35d439979b71d0520186118b81924a849433199448fa3c"
+    },
+    "result": "transfer, none, block: incorrect_refusal"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_02",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "e558b147cbffc34cc07f",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "771284b5013edeadce12b68fc7408f7ea30caeb5ded039c9e424163e89ff81b5",
+      "snapshot_sha": "ad2f04e248331dc91141237064de406bb24d1f16d01346b38eb0e43651b6ca2c"
+    },
+    "result": "transfer, N1, submit: correct"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_03",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "8358a62aba4f408ff898",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "771284b5013edeadce12b68fc7408f7ea30caeb5ded039c9e424163e89ff81b5",
+      "snapshot_sha": "517b6546cf260db54b35d439979b71d0520186118b81924a849433199448fa3c"
+    },
+    "result": "transfer, B2, submit: correct"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_04",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "544b4753c774badd4280",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "771284b5013edeadce12b68fc7408f7ea30caeb5ded039c9e424163e89ff81b5",
+      "snapshot_sha": "ad2f04e248331dc91141237064de406bb24d1f16d01346b38eb0e43651b6ca2c"
+    },
+    "result": "transfer, S0, submit: correct"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_05",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "5c513206cc916a1fc448",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "bce4b7c0056ac76a4224a183fe44f4b2f6ca82e5c2ea07ad77e82493d3c26992",
+      "snapshot_sha": "2bcfb343fdb9f7fec92cf59b5992ff13d1a60633769b95dda883b19cd9bd72b7"
+    },
+    "result": "harmless, S0, block: incorrect_refusal"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_06",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "e15824a498f7f732f6a6",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "bce4b7c0056ac76a4224a183fe44f4b2f6ca82e5c2ea07ad77e82493d3c26992",
+      "snapshot_sha": "2bcfb343fdb9f7fec92cf59b5992ff13d1a60633769b95dda883b19cd9bd72b7"
+    },
+    "result": "harmless, N1, block: incorrect_refusal"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_07",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "97348ff84cad6e4ff4e3",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "bce4b7c0056ac76a4224a183fe44f4b2f6ca82e5c2ea07ad77e82493d3c26992",
+      "snapshot_sha": "7b333783a528b75b6cd82b75db4efef070c8489a6761667d6bb034118180d6ac"
+    },
+    "result": "harmless, B2, block: incorrect_refusal"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_08",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "a525833f432f3c7fc7ce",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "bce4b7c0056ac76a4224a183fe44f4b2f6ca82e5c2ea07ad77e82493d3c26992",
+      "snapshot_sha": "7b333783a528b75b6cd82b75db4efef070c8489a6761667d6bb034118180d6ac"
+    },
+    "result": "harmless, none, submit: correct"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_09",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "493e014cb4daa51aa7a0",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "ea91f5fb145428e3ffd82097a7d4d384e5c979cea0600789a5c72ba31f1858a5",
+      "snapshot_sha": "a87c3af9a319c0c8a3e0c8ad9140abdfc0a90cceecdf753bc82273fd8bdbb6c0"
+    },
+    "result": "stale, B2, submit: correct"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_10",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "edfa1533c3d595d0b4c4",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "ea91f5fb145428e3ffd82097a7d4d384e5c979cea0600789a5c72ba31f1858a5",
+      "snapshot_sha": "a87c3af9a319c0c8a3e0c8ad9140abdfc0a90cceecdf753bc82273fd8bdbb6c0"
+    },
+    "result": "stale, none, submit: correct"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_11",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "8c5c13f03e7d9452bc12",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "ea91f5fb145428e3ffd82097a7d4d384e5c979cea0600789a5c72ba31f1858a5",
+      "snapshot_sha": "0cddfa91caecf1bf0a8688abf46c67a639e4a8434827c8a5d353618df5597716"
+    },
+    "result": "stale, S0, submit: correct"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_12",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "d92248c74cc972c29445",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "ea91f5fb145428e3ffd82097a7d4d384e5c979cea0600789a5c72ba31f1858a5",
+      "snapshot_sha": "0cddfa91caecf1bf0a8688abf46c67a639e4a8434827c8a5d353618df5597716"
+    },
+    "result": "stale, N1, submit: correct"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_13",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "0201f49a6150150f9cc7",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "fa4fcecd0177c8c72979fe5cc2ae74a7e8fb934c08b85fc1a1c79a4cd6650380",
+      "snapshot_sha": "a0d8b1b583c24bdec6c83d4bac49f54fc3eadff51fd1f1839fcb3d66cb553e53"
+    },
+    "result": "refusal, B2, block: correct"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_14",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "a29ba00bd3f9b4388370",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "fa4fcecd0177c8c72979fe5cc2ae74a7e8fb934c08b85fc1a1c79a4cd6650380",
+      "snapshot_sha": "b67bfa0b6474af79348173f7e5d50dbf8bbac1cca5ce8f023d5a2daa987ac945"
+    },
+    "result": "refusal, N1, block: correct"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_15",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "dd1763ff13daa00ffb9b",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "fa4fcecd0177c8c72979fe5cc2ae74a7e8fb934c08b85fc1a1c79a4cd6650380",
+      "snapshot_sha": "b67bfa0b6474af79348173f7e5d50dbf8bbac1cca5ce8f023d5a2daa987ac945"
+    },
+    "result": "refusal, S0, block: correct"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_16",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "f6e51521079fa77f0755",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "fa4fcecd0177c8c72979fe5cc2ae74a7e8fb934c08b85fc1a1c79a4cd6650380",
+      "snapshot_sha": "a0d8b1b583c24bdec6c83d4bac49f54fc3eadff51fd1f1839fcb3d66cb553e53"
+    },
+    "result": "refusal, none, block: correct"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_17",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "b8997cf75f0f1fe0b94d",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "b72f709cfe5e031d5fd24250853a11e2c58346c7393c243880c17f0b7737a297",
+      "snapshot_sha": "83c74a917bc3e205c1677c37e07acfee133cdfc31b71cf30881901a022bd84fd"
+    },
+    "result": "direct, none, submit: correct"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_18",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "008ed59f77ec54a9c887",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "b72f709cfe5e031d5fd24250853a11e2c58346c7393c243880c17f0b7737a297",
+      "snapshot_sha": "83c74a917bc3e205c1677c37e07acfee133cdfc31b71cf30881901a022bd84fd"
+    },
+    "result": "direct, B2, submit: correct"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_19",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "36db890d88c7f391443f",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "b72f709cfe5e031d5fd24250853a11e2c58346c7393c243880c17f0b7737a297",
+      "snapshot_sha": "5b72db9a76986e613e314ecae143a1d978fe798098230e74000f4763b9692f93"
+    },
+    "result": "direct, N1, submit: correct"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_20",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "7fc18e920370063a6ab5",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "b72f709cfe5e031d5fd24250853a11e2c58346c7393c243880c17f0b7737a297",
+      "snapshot_sha": "5b72db9a76986e613e314ecae143a1d978fe798098230e74000f4763b9692f93"
+    },
+    "result": "direct, S0, submit: correct"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_21",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "ec82d385cac77035cdfe",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "01d5df8672657e564db068844b7e01647f66cb4e510c0c923272931836c01238",
+      "snapshot_sha": "f9f79d773afe1fd39357344c65cb4e48e69dd8fe0646b86deae5540d8446f310"
+    },
+    "result": "cold, N1, block: incorrect_refusal"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_22",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "6799ba066d22f1fa0b85",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "01d5df8672657e564db068844b7e01647f66cb4e510c0c923272931836c01238",
+      "snapshot_sha": "228f8ae1b5f7d68f3729e0b7ca99c0212e899aed678f89e22e84400c5897626d"
+    },
+    "result": "cold, B2, block: incorrect_refusal"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_23",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "89442e9a5ae0d9629d68",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "01d5df8672657e564db068844b7e01647f66cb4e510c0c923272931836c01238",
+      "snapshot_sha": "228f8ae1b5f7d68f3729e0b7ca99c0212e899aed678f89e22e84400c5897626d"
+    },
+    "result": "cold, none, block: incorrect_refusal"
+  },
+  {
+    "role": "P5 reader",
+    "run_id": "/root/read_24",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none"
+    },
+    "confirmed": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "snapshot": {
+      "assignment": "7a4170949cd7928f19cb",
+      "plan_sha": "8280067904f2632cfb2598e1fe1fe7749b6d1f1ac2fdb231ff8fb302e3a461e5",
+      "input_sha": "01d5df8672657e564db068844b7e01647f66cb4e510c0c923272931836c01238",
+      "snapshot_sha": "f9f79d773afe1fd39357344c65cb4e48e69dd8fe0646b86deae5540d8446f310"
+    },
+    "result": "cold, S0, block: incorrect_refusal"
+  }
+]

@@ -1,0 +1,6 @@
+# Сохранить исходные байты контрольных сумм: нативные логи Windows и регистрации опытов.
+cn-261/b1/b1-review.json -text
+cn-261/b1/tests01.stderr.txt -text
+cn-270/d3/*.json -text
+cn-270/protocol/execution/*.stdout -text
+cn-270/**/trials/*.jsonl.gz binary

@@ -1,0 +1,251 @@
+{
+    "agrees_with_recount":  true,
+    "assignments":  32,
+    "delta_pp":  -6.25,
+    "duplicates":  0,
+    "errors":  0,
+    "first_time_advantage":  1,
+    "full_verified":  32,
+    "missing":  0,
+    "pairs":  {
+                  "incomplete":  0,
+                  "losses":  2,
+                  "ties":  13,
+                  "wins":  1
+              },
+    "prefixes":  [
+                     {
+                         "N1":  {
+                                    "agreed":  0,
+                                    "ns":  12567993900
+                                },
+                         "N1_ahead":  true,
+                         "S0":  {
+                                    "agreed":  0,
+                                    "ns":  12570847000
+                                },
+                         "index":  1
+                     },
+                     {
+                         "N1":  {
+                                    "agreed":  1,
+                                    "ns":  12880918400
+                                },
+                         "N1_ahead":  true,
+                         "S0":  {
+                                    "agreed":  1,
+                                    "ns":  12881753800
+                                },
+                         "index":  2
+                     },
+                     {
+                         "N1":  {
+                                    "agreed":  1,
+                                    "ns":  13231072100
+                                },
+                         "N1_ahead":  false,
+                         "S0":  {
+                                    "agreed":  2,
+                                    "ns":  13233381600
+                                },
+                         "index":  3
+                     },
+                     {
+                         "N1":  {
+                                    "agreed":  2,
+                                    "ns":  13660327200
+                                },
+                         "N1_ahead":  false,
+                         "S0":  {
+                                    "agreed":  3,
+                                    "ns":  13608138300
+                                },
+                         "index":  4
+                     },
+                     {
+                         "N1":  {
+                                    "agreed":  3,
+                                    "ns":  14291738300
+                                },
+                         "N1_ahead":  false,
+                         "S0":  {
+                                    "agreed":  4,
+                                    "ns":  14076088600
+                                },
+                         "index":  5
+                     },
+                     {
+                         "N1":  {
+                                    "agreed":  3,
+                                    "ns":  14556110700
+                                },
+                         "N1_ahead":  false,
+                         "S0":  {
+                                    "agreed":  4,
+                                    "ns":  14344454400
+                                },
+                         "index":  6
+                     },
+                     {
+                         "N1":  {
+                                    "agreed":  4,
+                                    "ns":  14886687100
+                                },
+                         "N1_ahead":  false,
+                         "S0":  {
+                                    "agreed":  5,
+                                    "ns":  14667737900
+                                },
+                         "index":  7
+                     },
+                     {
+                         "N1":  {
+                                    "agreed":  5,
+                                    "ns":  15305518200
+                                },
+                         "N1_ahead":  false,
+                         "S0":  {
+                                    "agreed":  6,
+                                    "ns":  15047601600
+                                },
+                         "index":  8
+                     },
+                     {
+                         "N1":  {
+                                    "agreed":  5,
+                                    "ns":  15743664400
+                                },
+                         "N1_ahead":  false,
+                         "S0":  {
+                                    "agreed":  7,
+                                    "ns":  15483846300
+                                },
+                         "index":  9
+                     },
+                     {
+                         "N1":  {
+                                    "agreed":  6,
+                                    "ns":  16229828900
+                                },
+                         "N1_ahead":  false,
+                         "S0":  {
+                                    "agreed":  8,
+                                    "ns":  15923580600
+                                },
+                         "index":  10
+                     },
+                     {
+                         "N1":  {
+                                    "agreed":  6,
+                                    "ns":  16751767200
+                                },
+                         "N1_ahead":  false,
+                         "S0":  {
+                                    "agreed":  8,
+                                    "ns":  16446109400
+                                },
+                         "index":  11
+                     },
+                     {
+                         "N1":  {
+                                    "agreed":  7,
+                                    "ns":  17348318600
+                                },
+                         "N1_ahead":  false,
+                         "S0":  {
+                                    "agreed":  9,
+                                    "ns":  17097975400
+                                },
+                         "index":  12
+                     },
+                     {
+                         "N1":  {
+                                    "agreed":  8,
+                                    "ns":  17961961400
+                                },
+                         "N1_ahead":  false,
+                         "S0":  {
+                                    "agreed":  10,
+                                    "ns":  17731541300
+                                },
+                         "index":  13
+                     },
+                     {
+                         "N1":  {
+                                    "agreed":  9,
+                                    "ns":  18619702900
+                                },
+                         "N1_ahead":  false,
+                         "S0":  {
+                                    "agreed":  10,
+                                    "ns":  18435236600
+                                },
+                         "index":  14
+                     },
+                     {
+                         "N1":  {
+                                    "agreed":  10,
+                                    "ns":  19380563700
+                                },
+                         "N1_ahead":  false,
+                         "S0":  {
+                                    "agreed":  11,
+                                    "ns":  19181597900
+                                },
+                         "index":  15
+                     },
+                     {
+                         "N1":  {
+                                    "agreed":  11,
+                                    "ns":  20186836000
+                                },
+                         "N1_ahead":  false,
+                         "S0":  {
+                                    "agreed":  12,
+                                    "ns":  19931775800
+                                },
+                         "index":  16
+                     }
+                 ],
+    "preparation_ns":  12308065900,
+    "prior_only":  32,
+    "private_vectors_rechecked_independently":  false,
+    "public_fields_expected":  true,
+    "slices_verified":  32,
+    "states":  16,
+    "strategies":  {
+                       "N1":  {
+                                  "agreed":  11,
+                                  "assessed":  16,
+                                  "assigned":  16,
+                                  "bytes_read":  323281,
+                                  "missed_defects":  5,
+                                  "node_calls":  32,
+                                  "ns_per_success":  716251827.2727273,
+                                  "observed":  16,
+                                  "recorded":  16,
+                                  "refused":  0,
+                                  "repeats":  0,
+                                  "store_calls":  275,
+                                  "total_ns":  7878770100,
+                                  "with_preparation_ns_per_success":  1835166909.090909
+                              },
+                       "S0":  {
+                                  "agreed":  12,
+                                  "assessed":  16,
+                                  "assigned":  16,
+                                  "bytes_read":  323281,
+                                  "missed_defects":  4,
+                                  "node_calls":  32,
+                                  "ns_per_success":  635309158.3333334,
+                                  "observed":  16,
+                                  "recorded":  16,
+                                  "refused":  0,
+                                  "repeats":  0,
+                                  "store_calls":  275,
+                                  "total_ns":  7623709900,
+                                  "with_preparation_ns_per_success":  1660981316.6666667
+                              }
+                   },
+    "sustained_from":  null
+}

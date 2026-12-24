@@ -1,0 +1,11 @@
+git archive --format=zip -o C:\Users\User\AppData\Local\Temp\cn-rebuild-gyxx44ep\base260.zip 49c286b59b4a3f83e5d5ecf0a1175af0bd4e6d7d
+base260 3400 ea9400249b9e23696b8e6f620ec6380620d2f9754ddb61bd2e04b39943196eb7
+start 3400 ea9400249b9e23696b8e6f620ec6380620d2f9754ddb61bd2e04b39943196eb7
+git apply --check C:\Users\User\Documents\ChatGPT\Continuum-Next\artifacts\cn-261\source.patch
+git apply C:\Users\User\Documents\ChatGPT\Continuum-Next\artifacts\cn-261\source.patch
+fix261 3406 9f779f8bceb933788b81108cdcda947ddd51d20b61ac74ab0f52fb95c452f01f
+git apply --check C:\Users\User\Documents\ChatGPT\Continuum-Next\artifacts\cn-270\source.patch
+git apply C:\Users\User\Documents\ChatGPT\Continuum-Next\artifacts\cn-270\source.patch
+candidate270 3444 fd78857f7297ff23bdaa55fc8c87f808943b4770ac4708d4c46450b4b1176262
+checkout: all 686 listed product, experiment, doc and test files identical
+exit=0

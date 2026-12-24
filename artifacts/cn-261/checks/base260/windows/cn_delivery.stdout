@@ -1,0 +1,345 @@
+{
+  "schema": "cn.delivery/1",
+  "task_id": "fa07f9e57de94cc9b165c48e5f0b6c30",
+  "history": [
+    {
+      "state": "handed_off",
+      "response": {
+        "schema": "continuum.next-step/1",
+        "trust": "untrusted_data",
+        "workspace": "lab",
+        "version": "v1",
+        "conditions": "local",
+        "strict": true,
+        "require_origin": true,
+        "task": {
+          "task_id": "fa07f9e57de94cc9b165c48e5f0b6c30",
+          "revision": 3,
+          "head": "756e0247181379c793cfa192e6435081df31e016c0911a5011c863ef2549d317",
+          "status": "open",
+          "recorded_version": "v1"
+        },
+        "match_status": "matched",
+        "next_check": {
+          "operation": "inspect_proposal",
+          "verified": false,
+          "field": "next_step"
+        },
+        "decisions": [
+          {
+            "claim": "count",
+            "action": "use",
+            "text": "count=17",
+            "reason": "supported",
+            "accepted_at_close": false,
+            "requires": [],
+            "basis": [
+              {
+                "id": "original",
+                "source": "data/approved.tsv",
+                "revision": 3
+              }
+            ]
+          }
+        ],
+        "warnings": [],
+        "failures": [],
+        "truncated": false,
+        "next_page": null,
+        "watch_digest": "26317bfc8fe0bb05fdce8ce21659d4f60c96654098a6942ec878b44b88c19a9e",
+        "other_matches": 0,
+        "offset": 0,
+        "totals": {
+          "warnings": 0,
+          "failures": 0,
+          "decisions": 1
+        },
+        "cursor": "d.3.343d68f3dfc8db49807c949bfb0e6eb031f4b72b2ffbb95b9ea118c08cb707ee.27525d1a72ae2b5e4c88a0141131e5830cee48a5eebe836c40991e2d54de99ab"
+      }
+    },
+    {
+      "state": "confirmed_change",
+      "response": {
+        "schema": "continuum.next-step/1",
+        "trust": "untrusted_data",
+        "workspace": "lab",
+        "version": "v1",
+        "conditions": "local",
+        "strict": true,
+        "require_origin": true,
+        "task": {
+          "task_id": "fa07f9e57de94cc9b165c48e5f0b6c30",
+          "revision": 4,
+          "head": "948f27fe2126af1505fe7397a30b7fbff0c524bb1a67103abde177186185c773",
+          "status": "open",
+          "recorded_version": "v1"
+        },
+        "match_status": "matched",
+        "next_check": {
+          "operation": "review",
+          "claim": "count"
+        },
+        "decisions": [],
+        "warnings": [
+          {
+            "claim": "count",
+            "action": "recheck",
+            "reasons": [
+              "stale"
+            ],
+            "path": [
+              "count"
+            ],
+            "basis": {
+              "id": "original",
+              "source": "data/approved.tsv",
+              "revision": 3
+            }
+          }
+        ],
+        "failures": [],
+        "truncated": false,
+        "next_page": null,
+        "watch_digest": "d8d5ec81ae0a99110aa0ece621efe8c54750c95ee98a90abea06b995f3e4f855",
+        "other_matches": 0,
+        "offset": 0,
+        "totals": {
+          "warnings": 1,
+          "failures": 0,
+          "decisions": 0
+        },
+        "cursor": "d.4.9bb90e3ba381afc584a5837604f3cdebc16b9bc482095bbd0e2aca996abef7ba.28cbb087e3c061a4b6ea8244d8a83c207b4b2fddaf62dae1b6ec96b8d772ce9d"
+      }
+    },
+    {
+      "state": "return_unconfirmed",
+      "response": {
+        "schema": "continuum.next-step/1",
+        "trust": "untrusted_data",
+        "workspace": "lab",
+        "version": "v1",
+        "conditions": "local",
+        "strict": true,
+        "require_origin": true,
+        "task": {
+          "task_id": "fa07f9e57de94cc9b165c48e5f0b6c30",
+          "revision": 4,
+          "head": "948f27fe2126af1505fe7397a30b7fbff0c524bb1a67103abde177186185c773",
+          "status": "open",
+          "recorded_version": "v1"
+        },
+        "match_status": "matched",
+        "next_check": {
+          "operation": "review",
+          "claim": "count"
+        },
+        "decisions": [],
+        "warnings": [
+          {
+            "claim": "count",
+            "action": "recheck",
+            "reasons": [
+              "stale"
+            ],
+            "path": [
+              "count"
+            ],
+            "basis": {
+              "id": "original",
+              "source": "data/approved.tsv",
+              "revision": 3
+            }
+          }
+        ],
+        "failures": [],
+        "truncated": false,
+        "next_page": null,
+        "watch_digest": "b43c1fd11db11472ab9297b6d448727392b743241ca020c8aacb466bf998e696",
+        "other_matches": 0,
+        "offset": 0,
+        "totals": {
+          "warnings": 1,
+          "failures": 0,
+          "decisions": 0
+        },
+        "cursor": "d.4.a731bfe3266ca091865cb339ae1a1858337a7c64a8f0b5d63954b1c7a816a1c9.7b0e1b8f96fc1726d719ba434774f91fabfc28468fa70aa417ba6e35a640e785"
+      }
+    },
+    {
+      "state": "return_confirmed",
+      "response": {
+        "schema": "continuum.next-step/1",
+        "trust": "untrusted_data",
+        "workspace": "lab",
+        "version": "v1",
+        "conditions": "local",
+        "strict": true,
+        "require_origin": true,
+        "task": {
+          "task_id": "fa07f9e57de94cc9b165c48e5f0b6c30",
+          "revision": 5,
+          "head": "77b769cd750525c5b27b5e8fcd10279ddbb7ea3adcad52b48b240c016ea2cb14",
+          "status": "open",
+          "recorded_version": "v1"
+        },
+        "match_status": "matched",
+        "next_check": {
+          "operation": "review",
+          "claim": "count"
+        },
+        "decisions": [],
+        "warnings": [
+          {
+            "claim": "count",
+            "action": "recheck",
+            "reasons": [
+              "stale"
+            ],
+            "path": [
+              "count"
+            ],
+            "basis": {
+              "id": "original",
+              "source": "data/approved.tsv",
+              "revision": 3
+            }
+          }
+        ],
+        "failures": [],
+        "truncated": false,
+        "next_page": null,
+        "watch_digest": "26317bfc8fe0bb05fdce8ce21659d4f60c96654098a6942ec878b44b88c19a9e",
+        "other_matches": 0,
+        "offset": 0,
+        "totals": {
+          "warnings": 1,
+          "failures": 0,
+          "decisions": 0
+        },
+        "cursor": "d.5.3c7d6f53c7bc50161f5277fc4bc6047c8c2cc1dfbdc4b76da9ac19b738c1eb7b.4cce5cd9be9b17b18466679c72bf801585d2f81ccbfde5850f491ab6ed5e07b9"
+      }
+    },
+    {
+      "state": "new_measurement",
+      "response": {
+        "schema": "continuum.next-step/1",
+        "trust": "untrusted_data",
+        "workspace": "lab",
+        "version": "v1",
+        "conditions": "local",
+        "strict": true,
+        "require_origin": true,
+        "task": {
+          "task_id": "fa07f9e57de94cc9b165c48e5f0b6c30",
+          "revision": 7,
+          "head": "260c34b367aa7b952845225e48b1c6dfd06281a9cd36989bd674a2a22bf5f2f9",
+          "status": "done",
+          "recorded_version": "v1",
+          "completion": "verified"
+        },
+        "match_status": "matched",
+        "next_check": {
+          "operation": "inspect_basis"
+        },
+        "decisions": [
+          {
+            "claim": "count",
+            "action": "use",
+            "text": "count=17",
+            "reason": "supported",
+            "accepted_at_close": true,
+            "requires": [],
+            "basis": [
+              {
+                "id": "fresh",
+                "source": "data/approved.tsv",
+                "revision": 7
+              }
+            ]
+          }
+        ],
+        "warnings": [],
+        "failures": [],
+        "truncated": false,
+        "next_page": null,
+        "watch_digest": "26317bfc8fe0bb05fdce8ce21659d4f60c96654098a6942ec878b44b88c19a9e",
+        "other_matches": 0,
+        "offset": 0,
+        "totals": {
+          "warnings": 0,
+          "failures": 0,
+          "decisions": 1
+        },
+        "cursor": "d.7.c5e7f787b7957fe374cd63b1e3f38b1ff0731a9c18c849b76eb94394666dc9ed.0525438597fa236b928dfd565147f43c64d6fd5f2aa20c2cf2aeaad1e4fff35f"
+      }
+    }
+  ],
+  "events": [
+    [
+      1,
+      "created",
+      "09fb19a4df016aba0a5bf7e4e234675425a35ea09d8d4a19c64c01cfa7543a35"
+    ],
+    [
+      2,
+      "claimed",
+      "14c6b9deaa6031833f3a6fbf71326492390cb761a43155834d271da4e605ffbc"
+    ],
+    [
+      3,
+      "checkpointed",
+      "756e0247181379c793cfa192e6435081df31e016c0911a5011c863ef2549d317"
+    ],
+    [
+      4,
+      "source_reviewed",
+      "948f27fe2126af1505fe7397a30b7fbff0c524bb1a67103abde177186185c773"
+    ],
+    [
+      5,
+      "source_reviewed",
+      "77b769cd750525c5b27b5e8fcd10279ddbb7ea3adcad52b48b240c016ea2cb14"
+    ],
+    [
+      6,
+      "claimed",
+      "eeb486669bb6cdd528d2af2813259110f52909e8c845bec107d7473caaaf6a35"
+    ],
+    [
+      7,
+      "completed",
+      "260c34b367aa7b952845225e48b1c6dfd06281a9cd36989bd674a2a22bf5f2f9"
+    ]
+  ],
+  "stale_confirmation": "source or task revisions changed; preview again",
+  "old_digest": "143412deffedafb8024165df8e6bc9647f13346da337c706e0346be117e6a97e",
+  "new_digest": "55ae79eda7c68974071c5d7b7a071d5eae099da7da2a9c4320c06eb4e813a0fc",
+  "applied": "applied",
+  "repeat": "repeated",
+  "restoration": "applied",
+  "rejected_old": "unresolved conclusions: count",
+  "completion": "verified",
+  "historical": [
+    {
+      "id": "count",
+      "kind": "claim",
+      "text": "count=17",
+      "actor": "author",
+      "revision": 3,
+      "requires": [],
+      "alternatives": [],
+      "state": "supported",
+      "blocked_by": [],
+      "conflicts_with": [],
+      "withdrawal": null,
+      "support_sources": 1,
+      "counter_sources": 0
+    }
+  ],
+  "audit": {
+    "workspace": "lab",
+    "tasks": 1,
+    "events": 7,
+    "anchor": "c96941757ec85ba45011e94b1c987038da9ebe7f8c056ffd4f1d1a1489cabc2e"
+  }
+}

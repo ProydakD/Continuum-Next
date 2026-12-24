@@ -1,0 +1,37 @@
+wsl : test_legacy_branch_invalidation_still_applies_but_later_branch_does_not (test_261_scope.BranchLifetime.test_legac
+y_branch_invalidation_still_applies_but_later_branch_does_not) ... FAIL
+строка:2 знак:282
++ ... \gate_app'; wsl -d Ubuntu --cd "$w/base260" -- "$w/env-base260/bin/py ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_legacy_bra...s_not) ... FAIL:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_same_reflog_bytes_and_inode_do_not_merge_two_lifetimes (test_261_scope.BranchLifetime.test_same_reflog_bytes_and_i
+node_do_not_merge_two_lifetimes) ... FAIL
+
+======================================================================
+FAIL: test_legacy_branch_invalidation_still_applies_but_later_branch_does_not (test_261_scope.BranchLifetime.test_legac
+y_branch_invalidation_still_applies_but_later_branch_does_not)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/Users/User/Documents/ChatGPT/Continuum-Next/tests/test_261_scope.py", line 43, in test_legacy_branch_inv
+alidation_still_applies_but_later_branch_does_not
+    self.assertTrue(review_scope.applies(conn, legacy))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_same_reflog_bytes_and_inode_do_not_merge_two_lifetimes (test_261_scope.BranchLifetime.test_same_reflog_bytes
+_and_inode_do_not_merge_two_lifetimes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/Users/User/Documents/ChatGPT/Continuum-Next/tests/test_261_scope.py", line 34, in test_same_reflog_bytes
+_and_inode_do_not_merge_two_lifetimes
+    self.assertNotEqual(before, after)
+AssertionError: {'kind': 'branch', 'name': 'work', 'commit': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'epoch': '5c3b
+7b71ff9226574bbef74ee3a165b814d935636638978a5949b7f55115c8b1'} == {'kind': 'branch', 'name': 'work', 'commit': 'aaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'epoch': '5c3b7b71ff9226574bbef74ee3a165b814d935636638978a5949b7f55115c8b1'}
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.019s
+
+FAILED (failures=2)

@@ -1,0 +1,1820 @@
+{
+  "version": "2.6.0",
+  "python": "3.12.3",
+  "differences": [
+    "names_case",
+    "env_case",
+    "basis_case",
+    "mixed_types",
+    "chain"
+  ],
+  "skipped": [],
+  "probes": {
+    "names_case": {
+      "ok": false,
+      "query": "AuctionApi.readBid",
+      "before": {
+        "match": "matched",
+        "selected": "AuctionApi.readBid",
+        "other_matches": 0,
+        "actions": [
+          "recheck"
+        ],
+        "warnings": [
+          {
+            "claim": "result",
+            "action": "recheck",
+            "reasons": [
+              "version_different",
+              "no_matching_observation"
+            ],
+            "path": [
+              "result"
+            ],
+            "basis": {
+              "id": "active1",
+              "source": "src/AuctionApi.ts",
+              "revision": 3
+            }
+          }
+        ]
+      },
+      "after": {
+        "match": "matched",
+        "selected": "AuctionApi.writeBid and HistoryApi.readBid",
+        "other_matches": 1,
+        "actions": [
+          "use"
+        ],
+        "warnings": []
+      },
+      "nonexistent_method": {
+        "match": "matched",
+        "selected": "AuctionApi.writeBid and HistoryApi.readBid",
+        "other_matches": 0,
+        "actions": [
+          "use"
+        ],
+        "warnings": []
+      },
+      "exact_path": {
+        "match": "matched",
+        "selected": "AuctionApi.readBid",
+        "other_matches": 0,
+        "actions": [
+          "recheck"
+        ],
+        "warnings": [
+          {
+            "claim": "result",
+            "action": "recheck",
+            "reasons": [
+              "version_different",
+              "no_matching_observation"
+            ],
+            "path": [
+              "result"
+            ],
+            "basis": {
+              "id": "active1",
+              "source": "src/AuctionApi.ts",
+              "revision": 3
+            }
+          }
+        ]
+      }
+    },
+    "env_case": {
+      "ok": false,
+      "query": "src/auction/lotNumber.ts",
+      "requested": "prod",
+      "before": {
+        "match": "matched",
+        "selected": "prod",
+        "other_matches": 0,
+        "actions": [
+          "use"
+        ],
+        "warnings": []
+      },
+      "after": {
+        "match": "matched",
+        "selected": "test",
+        "other_matches": 1,
+        "actions": [
+          "recheck"
+        ],
+        "warnings": [
+          {
+            "claim": "result",
+            "action": "recheck",
+            "reasons": [
+              "conditions_different",
+              "no_matching_observation"
+            ],
+            "path": [
+              "result"
+            ],
+            "basis": {
+              "id": "active1",
+              "source": "src/auction/lotNumber.ts",
+              "revision": 3
+            }
+          }
+        ]
+      }
+    },
+    "basis_case": {
+      "ok": false,
+      "changed": "src/bids/prod.ts",
+      "withdrawn": "src/bids/obsolete.ts",
+      "result": {
+        "match": "matched",
+        "selected": "bids",
+        "other_matches": 0,
+        "actions": [
+          "recheck"
+        ],
+        "warnings": [
+          {
+            "claim": "result",
+            "action": "recheck",
+            "reasons": [
+              "stale"
+            ],
+            "path": [
+              "result"
+            ],
+            "basis": {
+              "id": "old2",
+              "source": "src/bids/obsolete.ts",
+              "revision": 3
+            }
+          }
+        ]
+      }
+    },
+    "mixed_types": {
+      "ok": false,
+      "schema": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "exclusiveMinimum": 0,
+        "exclusiveMaximum": 1
+      },
+      "valid_instance": {
+        "quantity": null
+      },
+      "direct": {
+        "required": [
+          "unavailable",
+          "empty_domain"
+        ],
+        "nullable": [
+          "unavailable",
+          "empty_domain"
+        ]
+      },
+      "equivalent_with_enum": {
+        "required": [
+          "measured",
+          "verified"
+        ],
+        "nullable": [
+          "measured",
+          "verified"
+        ]
+      },
+      "integer_only": {
+        "required": [
+          "unavailable",
+          "empty_domain"
+        ],
+        "nullable": [
+          "unavailable",
+          "empty_domain"
+        ]
+      }
+    },
+    "chain": {
+      "ok": false,
+      "cases": [
+        {
+          "modules": 16,
+          "ready": true,
+          "issues": [],
+          "accepted": true,
+          "manifest_created": true
+        },
+        {
+          "modules": 17,
+          "ready": true,
+          "issues": [],
+          "accepted": false,
+          "error": "entry module missing or dependency chain too large",
+          "manifest_created": true
+        }
+      ]
+    },
+    "panel": {
+      "ok": true,
+      "openapi": {
+        "pairs": 140,
+        "correct": 140,
+        "verified": 110,
+        "blocked": 30,
+        "extra_rechecks": 0,
+        "missed_blocks": 0,
+        "cases": {
+          "stable": {
+            "expected_blocked": [],
+            "blocked": []
+          },
+          "pretty": {
+            "expected_blocked": [],
+            "blocked": []
+          },
+          "description": {
+            "expected_blocked": [],
+            "blocked": []
+          },
+          "min1": {
+            "expected_blocked": [],
+            "blocked": []
+          },
+          "enum": {
+            "expected_blocked": [],
+            "blocked": []
+          },
+          "type": {
+            "expected_blocked": [
+              "quantity"
+            ],
+            "blocked": [
+              "quantity"
+            ]
+          },
+          "optional": {
+            "expected_blocked": [
+              "year"
+            ],
+            "blocked": [
+              "year"
+            ]
+          },
+          "nullable": {
+            "expected_blocked": [
+              "weight"
+            ],
+            "blocked": [
+              "weight"
+            ]
+          },
+          "negative": {
+            "expected_blocked": [
+              "width"
+            ],
+            "blocked": [
+              "width"
+            ]
+          },
+          "shared_type": {
+            "expected_blocked": [
+              "fees",
+              "price"
+            ],
+            "blocked": [
+              "fees",
+              "price"
+            ]
+          },
+          "missing_ref": {
+            "expected_blocked": [
+              "fees",
+              "price"
+            ],
+            "blocked": [
+              "fees",
+              "price"
+            ]
+          },
+          "missing_parent": {
+            "expected_blocked": [
+              "bidders",
+              "fees",
+              "length",
+              "mileage",
+              "photos",
+              "price",
+              "quantity",
+              "weight",
+              "width",
+              "year"
+            ],
+            "blocked": [
+              "bidders",
+              "fees",
+              "length",
+              "mileage",
+              "photos",
+              "price",
+              "quantity",
+              "weight",
+              "width",
+              "year"
+            ]
+          },
+          "bad_json": {
+            "expected_blocked": [
+              "bidders",
+              "fees",
+              "length",
+              "mileage",
+              "photos",
+              "price",
+              "quantity",
+              "weight",
+              "width",
+              "year"
+            ],
+            "blocked": [
+              "bidders",
+              "fees",
+              "length",
+              "mileage",
+              "photos",
+              "price",
+              "quantity",
+              "weight",
+              "width",
+              "year"
+            ]
+          },
+          "two_fields": {
+            "expected_blocked": [
+              "bidders",
+              "photos"
+            ],
+            "blocked": [
+              "bidders",
+              "photos"
+            ]
+          }
+        },
+        "mismatches": []
+      },
+      "whole_file_control": {
+        "pairs": 140,
+        "correct": 40,
+        "verified": 10,
+        "blocked": 130,
+        "extra_rechecks": 100,
+        "missed_blocks": 0,
+        "cases": {
+          "stable": {
+            "expected_blocked": [],
+            "blocked": []
+          },
+          "pretty": {
+            "expected_blocked": [],
+            "blocked": [
+              "bidders",
+              "fees",
+              "length",
+              "mileage",
+              "photos",
+              "price",
+              "quantity",
+              "weight",
+              "width",
+              "year"
+            ]
+          },
+          "description": {
+            "expected_blocked": [],
+            "blocked": [
+              "bidders",
+              "fees",
+              "length",
+              "mileage",
+              "photos",
+              "price",
+              "quantity",
+              "weight",
+              "width",
+              "year"
+            ]
+          },
+          "min1": {
+            "expected_blocked": [],
+            "blocked": [
+              "bidders",
+              "fees",
+              "length",
+              "mileage",
+              "photos",
+              "price",
+              "quantity",
+              "weight",
+              "width",
+              "year"
+            ]
+          },
+          "enum": {
+            "expected_blocked": [],
+            "blocked": [
+              "bidders",
+              "fees",
+              "length",
+              "mileage",
+              "photos",
+              "price",
+              "quantity",
+              "weight",
+              "width",
+              "year"
+            ]
+          },
+          "type": {
+            "expected_blocked": [
+              "quantity"
+            ],
+            "blocked": [
+              "bidders",
+              "fees",
+              "length",
+              "mileage",
+              "photos",
+              "price",
+              "quantity",
+              "weight",
+              "width",
+              "year"
+            ]
+          },
+          "optional": {
+            "expected_blocked": [
+              "year"
+            ],
+            "blocked": [
+              "bidders",
+              "fees",
+              "length",
+              "mileage",
+              "photos",
+              "price",
+              "quantity",
+              "weight",
+              "width",
+              "year"
+            ]
+          },
+          "nullable": {
+            "expected_blocked": [
+              "weight"
+            ],
+            "blocked": [
+              "bidders",
+              "fees",
+              "length",
+              "mileage",
+              "photos",
+              "price",
+              "quantity",
+              "weight",
+              "width",
+              "year"
+            ]
+          },
+          "negative": {
+            "expected_blocked": [
+              "width"
+            ],
+            "blocked": [
+              "bidders",
+              "fees",
+              "length",
+              "mileage",
+              "photos",
+              "price",
+              "quantity",
+              "weight",
+              "width",
+              "year"
+            ]
+          },
+          "shared_type": {
+            "expected_blocked": [
+              "fees",
+              "price"
+            ],
+            "blocked": [
+              "bidders",
+              "fees",
+              "length",
+              "mileage",
+              "photos",
+              "price",
+              "quantity",
+              "weight",
+              "width",
+              "year"
+            ]
+          },
+          "missing_ref": {
+            "expected_blocked": [
+              "fees",
+              "price"
+            ],
+            "blocked": [
+              "bidders",
+              "fees",
+              "length",
+              "mileage",
+              "photos",
+              "price",
+              "quantity",
+              "weight",
+              "width",
+              "year"
+            ]
+          },
+          "missing_parent": {
+            "expected_blocked": [
+              "bidders",
+              "fees",
+              "length",
+              "mileage",
+              "photos",
+              "price",
+              "quantity",
+              "weight",
+              "width",
+              "year"
+            ],
+            "blocked": [
+              "bidders",
+              "fees",
+              "length",
+              "mileage",
+              "photos",
+              "price",
+              "quantity",
+              "weight",
+              "width",
+              "year"
+            ]
+          },
+          "bad_json": {
+            "expected_blocked": [
+              "bidders",
+              "fees",
+              "length",
+              "mileage",
+              "photos",
+              "price",
+              "quantity",
+              "weight",
+              "width",
+              "year"
+            ],
+            "blocked": [
+              "bidders",
+              "fees",
+              "length",
+              "mileage",
+              "photos",
+              "price",
+              "quantity",
+              "weight",
+              "width",
+              "year"
+            ]
+          },
+          "two_fields": {
+            "expected_blocked": [
+              "bidders",
+              "photos"
+            ],
+            "blocked": [
+              "bidders",
+              "fees",
+              "length",
+              "mileage",
+              "photos",
+              "price",
+              "quantity",
+              "weight",
+              "width",
+              "year"
+            ]
+          }
+        },
+        "mismatches": [
+          {
+            "case": "pretty",
+            "client": "quantity",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "pretty",
+            "client": "fees",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "pretty",
+            "client": "price",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "pretty",
+            "client": "year",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "pretty",
+            "client": "weight",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "pretty",
+            "client": "width",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "pretty",
+            "client": "length",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "pretty",
+            "client": "mileage",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "pretty",
+            "client": "bidders",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "pretty",
+            "client": "photos",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "description",
+            "client": "quantity",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "description",
+            "client": "fees",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "description",
+            "client": "price",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "description",
+            "client": "year",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "description",
+            "client": "weight",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "description",
+            "client": "width",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "description",
+            "client": "length",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "description",
+            "client": "mileage",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "description",
+            "client": "bidders",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "description",
+            "client": "photos",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "min1",
+            "client": "quantity",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "min1",
+            "client": "fees",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "min1",
+            "client": "price",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "min1",
+            "client": "year",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "min1",
+            "client": "weight",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "min1",
+            "client": "width",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "min1",
+            "client": "length",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "min1",
+            "client": "mileage",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "min1",
+            "client": "bidders",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "min1",
+            "client": "photos",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "enum",
+            "client": "quantity",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "enum",
+            "client": "fees",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "enum",
+            "client": "price",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "enum",
+            "client": "year",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "enum",
+            "client": "weight",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "enum",
+            "client": "width",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "enum",
+            "client": "length",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "enum",
+            "client": "mileage",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "enum",
+            "client": "bidders",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "enum",
+            "client": "photos",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "type",
+            "client": "fees",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "type",
+            "client": "price",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "type",
+            "client": "year",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "type",
+            "client": "weight",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "type",
+            "client": "width",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "type",
+            "client": "length",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "type",
+            "client": "mileage",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "type",
+            "client": "bidders",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "type",
+            "client": "photos",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "optional",
+            "client": "quantity",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "optional",
+            "client": "fees",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "optional",
+            "client": "price",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "optional",
+            "client": "weight",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "optional",
+            "client": "width",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "optional",
+            "client": "length",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "optional",
+            "client": "mileage",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "optional",
+            "client": "bidders",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "optional",
+            "client": "photos",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "nullable",
+            "client": "quantity",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "nullable",
+            "client": "fees",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "nullable",
+            "client": "price",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "nullable",
+            "client": "year",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "nullable",
+            "client": "width",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "nullable",
+            "client": "length",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "nullable",
+            "client": "mileage",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "nullable",
+            "client": "bidders",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "nullable",
+            "client": "photos",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "negative",
+            "client": "quantity",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "negative",
+            "client": "fees",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "negative",
+            "client": "price",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "negative",
+            "client": "year",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "negative",
+            "client": "weight",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "negative",
+            "client": "length",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "negative",
+            "client": "mileage",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "negative",
+            "client": "bidders",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "negative",
+            "client": "photos",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "shared_type",
+            "client": "quantity",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "shared_type",
+            "client": "year",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "shared_type",
+            "client": "weight",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "shared_type",
+            "client": "width",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "shared_type",
+            "client": "length",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "shared_type",
+            "client": "mileage",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "shared_type",
+            "client": "bidders",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "shared_type",
+            "client": "photos",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "missing_ref",
+            "client": "quantity",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "missing_ref",
+            "client": "year",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "missing_ref",
+            "client": "weight",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "missing_ref",
+            "client": "width",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "missing_ref",
+            "client": "length",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "missing_ref",
+            "client": "mileage",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "missing_ref",
+            "client": "bidders",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "missing_ref",
+            "client": "photos",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "two_fields",
+            "client": "quantity",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "two_fields",
+            "client": "fees",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "two_fields",
+            "client": "price",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "two_fields",
+            "client": "year",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "two_fields",
+            "client": "weight",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "two_fields",
+            "client": "width",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "two_fields",
+            "client": "length",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          },
+          {
+            "case": "two_fields",
+            "client": "mileage",
+            "expected": [
+              "use",
+              "verified"
+            ],
+            "observed": [
+              "recheck",
+              "blocked_basis"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

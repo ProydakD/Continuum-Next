@@ -1,0 +1,47 @@
+test_dialect_and_malformed_bounds (test_261_contracts.ContractDomain.test_dialect_and_malformed_bounds) ... ok
+test_domain_and_guarantees (test_261_contracts.ContractDomain.test_domain_and_guarantees) ... ok
+test_exact_bounds_and_effective_guarantee_fingerprints (test_261_contracts.ContractDomain.test_exact_bounds_and_effective_guarantee_fingerprints) ... ok
+test_return_of_same_guarantee_does_not_restore_reviewed_observation (test_261_contracts.ContractDomain.test_return_of_same_guarantee_does_not_restore_reviewed_observation) ... ok
+test_accept_even_if_not_ready_creates_nothing (test_261_contracts.RegistrationLimits.test_accept_even_if_not_ready_creates_nothing) ... ok
+test_admissible_groups_can_share_modules_and_repeat (test_261_contracts.RegistrationLimits.test_admissible_groups_can_share_modules_and_repeat) ... ok
+test_cli_reports_limit_and_refuses_confirmation_before_writing (test_261_contracts.RegistrationLimits.test_cli_reports_limit_and_refuses_confirmation_before_writing) ... ok
+test_invalid_batch_and_changed_input_preserve_profile_database_and_index (test_261_contracts.RegistrationLimits.test_invalid_batch_and_changed_input_preserve_profile_database_and_index) ... ok
+test_preview_identifies_each_oversized_group_below_ast_limit (test_261_contracts.RegistrationLimits.test_preview_identifies_each_oversized_group_below_ast_limit) ... ok
+test_source_environment_and_causal_basis_across_transports (test_261_interfaces.RetrievalInterfaces.test_source_environment_and_causal_basis_across_transports) ... Executing <Task pending name='Task-2' coro=<RetrievalInterfaces.test_source_environment_and_causal_basis_across_transports() running at C:\Users\User\AppData\Local\Temp\cn27-e28478a4\fix261\tests\test_261_interfaces.py:52> cb=[_run_until_complete_cb() at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 2.359 seconds
+Executing <Task pending name='Task-2' coro=<RetrievalInterfaces.test_source_environment_and_causal_basis_across_transports() running at C:\Users\User\AppData\Local\Temp\cn27-e28478a4\fix261\tests\test_261_interfaces.py:63> cb=[_run_until_complete_cb() at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182, <1 more>, WorkerThread.stop()] created at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.360 seconds
+Executing <Task pending name='Task-2' coro=<RetrievalInterfaces.test_source_environment_and_causal_basis_across_transports() running at C:\Users\User\AppData\Local\Temp\cn27-e28478a4\fix261\tests\test_261_interfaces.py:63> cb=[_run_until_complete_cb() at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182, <1 more>, WorkerThread.stop()] created at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.359 seconds
+Executing <Task pending name='Task-2' coro=<RetrievalInterfaces.test_source_environment_and_causal_basis_across_transports() running at C:\Users\User\AppData\Local\Temp\cn27-e28478a4\fix261\tests\test_261_interfaces.py:63> cb=[_run_until_complete_cb() at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182, <1 more>, WorkerThread.stop()] created at C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.312 seconds
+ok
+test_legacy_branch_invalidation_still_applies_but_later_branch_does_not (test_261_scope.BranchLifetime.test_legacy_branch_invalidation_still_applies_but_later_branch_does_not) ... ok
+test_same_reflog_bytes_and_inode_do_not_merge_two_lifetimes (test_261_scope.BranchLifetime.test_same_reflog_bytes_and_inode_do_not_merge_two_lifetimes) ... skipped 'Linux stat birth time'
+test_both_environments_in_both_orders_without_index_fallback (test_261_search.AddressSearch.test_both_environments_in_both_orders_without_index_fallback) ... ok
+test_complete_basis_requires_measurement_not_source_version (test_261_search.AddressSearch.test_complete_basis_requires_measurement_not_source_version) ... ok
+test_exact_name_in_evidence_does_not_borrow_adjacent_environment (test_261_search.AddressSearch.test_exact_name_in_evidence_does_not_borrow_adjacent_environment) ... ok
+test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) ... ok
+test_exact_path_precedes_normalized_then_pair_then_recency (test_261_search.AddressSearch.test_exact_path_precedes_normalized_then_pair_then_recency) ... ok
+test_normalized_alias_does_not_authorize_an_incompatible_literal_path (test_261_search.AddressSearch.test_normalized_alias_does_not_authorize_an_incompatible_literal_path) ... ok
+test_only_match_cannot_authorize_another_source_or_a_dependent_claim (test_261_search.AddressSearch.test_only_match_cannot_authorize_another_source_or_a_dependent_claim) ... ok
+test_page_boundary_after_filter_and_invalidation (test_261_search.AddressSearch.test_page_boundary_after_filter_and_invalidation) ... ok
+test_recent_warning_for_the_same_pair_is_not_hidden_by_older_use (test_261_search.AddressSearch.test_recent_warning_for_the_same_pair_is_not_hidden_by_older_use) ... ok
+test_single_method_keeps_priority_over_individual_words (test_261_search.AddressSearch.test_single_method_keeps_priority_over_individual_words) ... ok
+test_target_belongs_to_one_observation_of_the_requested_source (test_261_search.AddressSearch.test_target_belongs_to_one_observation_of_the_requested_source) ... ok
+test_variant_stays_inside_one_mention_and_does_not_replace_free_text (test_261_search.AddressSearch.test_variant_stays_inside_one_mention_and_does_not_replace_free_text) ... ok
+test_vector_alone_never_matches_explicit_code (test_261_search.AddressSearch.test_vector_alone_never_matches_explicit_code) ... ok
+test_withdrawn_path_cannot_return_use_from_an_adjacent_source (test_261_search.AddressSearch.test_withdrawn_path_cannot_return_use_from_an_adjacent_source) ... ok
+test_ambiguous_stale_evidence_omits_basis (test_261_warnings.WarningBasis.test_ambiguous_stale_evidence_omits_basis) ... ok
+test_ambiguous_version_mismatch_has_no_arbitrary_reference (test_261_warnings.WarningBasis.test_ambiguous_version_mismatch_has_no_arbitrary_reference) ... ok
+test_counterexample_is_the_cause_of_a_direct_conflict (test_261_warnings.WarningBasis.test_counterexample_is_the_cause_of_a_direct_conflict) ... ok
+test_disagreeing_alternatives_have_no_single_responsible_observation (test_261_warnings.WarningBasis.test_disagreeing_alternatives_have_no_single_responsible_observation) ... ok
+test_exclusion_by_invalidation_references_the_invalidated_observation (test_261_warnings.WarningBasis.test_exclusion_by_invalidation_references_the_invalidated_observation) ... ok
+test_origin_issue_precedes_local_basis (test_261_warnings.WarningBasis.test_origin_issue_precedes_local_basis) ... ok
+test_stale_counterexample_not_one_of_two_supports (test_261_warnings.WarningBasis.test_stale_counterexample_not_one_of_two_supports) ... ok
+test_three_levels_use_the_terminal_revision_not_a_later_unrelated_source (test_261_warnings.WarningBasis.test_three_levels_use_the_terminal_revision_not_a_later_unrelated_source) ... ok
+test_unique_version_mismatch_before_a_different_issue (test_261_warnings.WarningBasis.test_unique_version_mismatch_before_a_different_issue) ... ok
+test_watch_change_after_withdrawal_survives_reindex_and_delta_without_writes (test_261_warnings.WarningBasis.test_watch_change_after_withdrawal_survives_reindex_and_delta_without_writes) ... ok
+test_watch_unavailable_skips_withdrawn_source (test_261_warnings.WarningBasis.test_watch_unavailable_skips_withdrawn_source) ... ok
+test_withdrawals_are_not_linked_to_unrelated_evidence_or_disclosed (test_261_warnings.WarningBasis.test_withdrawals_are_not_linked_to_unrelated_evidence_or_disclosed) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 13.479s
+
+OK (skipped=1)

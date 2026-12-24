@@ -1,0 +1,19 @@
+test_ambiguous_stale_evidence_omits_basis (warnings_before.WarningBasis.test_ambiguous_stale_evidence_omits_basis) ... ok
+test_ambiguous_version_mismatch_has_no_arbitrary_reference (warnings_before.WarningBasis.test_ambiguous_version_mismatch_has_no_arbitrary_reference) ... ok
+test_cli_and_mcp_share_the_same_stale_warning (warnings_before.WarningBasis.test_cli_and_mcp_share_the_same_stale_warning) ... ok
+test_counterexample_is_the_cause_of_a_direct_conflict (warnings_before.WarningBasis.test_counterexample_is_the_cause_of_a_direct_conflict) ... ok
+test_disagreeing_alternatives_have_no_single_responsible_observation (warnings_before.WarningBasis.test_disagreeing_alternatives_have_no_single_responsible_observation) ... ok
+test_exclusion_by_invalidation_references_the_invalidated_observation (warnings_before.WarningBasis.test_exclusion_by_invalidation_references_the_invalidated_observation) ... ok
+test_origin_issue_precedes_local_basis (warnings_before.WarningBasis.test_origin_issue_precedes_local_basis) ... ok
+test_stale_counterexample_not_current_support (warnings_before.WarningBasis.test_stale_counterexample_not_current_support) ... ok
+test_three_levels_use_the_terminal_revision_not_a_later_unrelated_source (warnings_before.WarningBasis.test_three_levels_use_the_terminal_revision_not_a_later_unrelated_source) ... ok
+test_unique_version_mismatch_before_a_different_issue (warnings_before.WarningBasis.test_unique_version_mismatch_before_a_different_issue) ... ok
+test_watch_change_after_withdrawal_survives_reindex_and_delta_without_writes (warnings_before.WarningBasis.test_watch_change_after_withdrawal_survives_reindex_and_delta_without_writes) ... ok
+test_watch_unavailable_skips_withdrawn_source (warnings_before.WarningBasis.test_watch_unavailable_skips_withdrawn_source) ... ok
+test_withdrawals_are_not_linked_to_unrelated_evidence_or_disclosed (warnings_before.WarningBasis.test_withdrawals_are_not_linked_to_unrelated_evidence_or_disclosed) ... ok
+test_withdrawn_path_alone_cannot_authorize_another_source (warnings_before.WarningBasis.test_withdrawn_path_alone_cannot_authorize_another_source) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 9.494s
+
+OK

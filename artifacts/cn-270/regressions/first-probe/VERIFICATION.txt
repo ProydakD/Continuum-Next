@@ -1,0 +1,143 @@
+{
+  "before": "fix261",
+  "after": "candidate270",
+  "changed": [
+    "Store.recommend",
+    "planning.recommend.objective=note_rank",
+    "direct_confirmation",
+    "policy",
+    "snapshot",
+    "offset"
+  ],
+  "checks": [
+    {
+      "cmd": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "diff",
+        "--no-index",
+        "--binary",
+        "--full-index",
+        "--",
+        "one/client.zip",
+        "two/client.zip"
+      ],
+      "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\tmprmvhzgyu",
+      "code": 1,
+      "stdout": "see DIFF_FILE.patch c50b0360e41ba79dae3be0a82993254a17fcd2fef725986a2e62c93629713b53",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\cn-270\\probe.py",
+        "client.zip"
+      ],
+      "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\tmprmvhzgyu",
+      "code": 0,
+      "stdout": "{\"after_proof\": \"unsupported\", \"cold\": null, \"completion\": \"verified\", \"direct_confirmation\": [\"unsupported\", null, null], \"events\": 10, \"limited\": \"unsupported\", \"note_rank\": null, \"premature\": \"blocked\", \"score\": null, \"version\": \"2.6.1\"}\r\n",
+      "stderr": "",
+      "role": "BASELINE",
+      "sha256": "371e96d58635c40f4820b1b45e91b1fcb005ef7302613fb34a4beaf9b5a960c8"
+    },
+    {
+      "cmd": [
+        "git",
+        "apply",
+        "-p2",
+        "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\cn-270\\DIFF_FILE.patch"
+      ],
+      "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\tmprmvhzgyu",
+      "code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\cn-270\\probe.py",
+        "client.zip"
+      ],
+      "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\tmprmvhzgyu",
+      "code": 0,
+      "stdout": "{\"after_proof\": \"source_conflict\", \"cold\": \"read.a\", \"completion\": \"verified\", \"direct_confirmation\": [\"source_conflict\", null, false], \"events\": 10, \"limited\": \"source_conflict\", \"note_rank\": \"read.b\", \"premature\": \"blocked\", \"score\": null, \"version\": \"2.7.0\"}\r\n",
+      "stderr": "",
+      "role": "MODIFIED",
+      "sha256": "fb202af5bd68509454650b44d1de61228fb34e6b8f7327dd6b5e1848dc872b4e"
+    },
+    {
+      "cmd": [
+        "C:\\Program Files\\Git\\bin\\bash.exe",
+        "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\cn-270\\ROLLBACK.sh",
+        "client.zip"
+      ],
+      "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\tmprmvhzgyu",
+      "code": 0,
+      "stdout": "371e96d58635c40f4820b1b45e91b1fcb005ef7302613fb34a4beaf9b5a960c8\r\n",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\cn-270\\probe.py",
+        "client.zip"
+      ],
+      "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\tmprmvhzgyu",
+      "code": 0,
+      "stdout": "{\"after_proof\": \"unsupported\", \"cold\": null, \"completion\": \"verified\", \"direct_confirmation\": [\"unsupported\", null, null], \"events\": 10, \"limited\": \"unsupported\", \"note_rank\": null, \"premature\": \"blocked\", \"score\": null, \"version\": \"2.6.1\"}\r\n",
+      "stderr": "",
+      "role": "ROLLBACK",
+      "sha256": "371e96d58635c40f4820b1b45e91b1fcb005ef7302613fb34a4beaf9b5a960c8"
+    },
+    {
+      "cmd": [
+        "git",
+        "apply",
+        "-p2",
+        "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\cn-270\\DIFF_FILE.patch"
+      ],
+      "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\tmprmvhzgyu",
+      "code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\cn-270\\probe.py",
+        "client.zip"
+      ],
+      "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\tmprmvhzgyu",
+      "code": 0,
+      "stdout": "{\"after_proof\": \"source_conflict\", \"cold\": \"read.a\", \"completion\": \"verified\", \"direct_confirmation\": [\"source_conflict\", null, false], \"events\": 10, \"limited\": \"source_conflict\", \"note_rank\": \"read.b\", \"premature\": \"blocked\", \"score\": null, \"version\": \"2.7.0\"}\r\n",
+      "stderr": "",
+      "role": "REAPPLIED",
+      "sha256": "fb202af5bd68509454650b44d1de61228fb34e6b8f7327dd6b5e1848dc872b4e"
+    }
+  ],
+  "inputs": {
+    "ROLLBACK.sh": "66da5de3745d0c01819710d04846aa4acaee6d1e4989f99e9c6559c2ef0b73fa",
+    "MODIFIED_FILE.zip": "fb202af5bd68509454650b44d1de61228fb34e6b8f7327dd6b5e1848dc872b4e",
+    "BASELINE.zip": "371e96d58635c40f4820b1b45e91b1fcb005ef7302613fb34a4beaf9b5a960c8",
+    "DIFF_FILE.patch": "c50b0360e41ba79dae3be0a82993254a17fcd2fef725986a2e62c93629713b53",
+    "source.patch": "a2703a2146441062744aad9667de4b6c34579cdd51b189ec0987ac370ecdb80e",
+    "probe.py": "e600035fc50744cf10fe08c570f53d88ad5d8706d24418e07864902a7c30f6b7"
+  }
+}

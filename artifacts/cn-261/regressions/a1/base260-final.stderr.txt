@@ -1,0 +1,540 @@
+test_both_environments_in_both_orders_without_index_fallback (test_261_search.AddressSearch.test_both_environments_in_both_orders_without_index_fallback) ... 
+  test_both_environments_in_both_orders_without_index_fallback (test_261_search.AddressSearch.test_both_environments_in_both_orders_without_index_fallback) (query='lib/Price0.ts', env='prod') ... FAIL
+  test_both_environments_in_both_orders_without_index_fallback (test_261_search.AddressSearch.test_both_environments_in_both_orders_without_index_fallback) (query='Stock0.fetchPrice', env='prod') ... FAIL
+  test_both_environments_in_both_orders_without_index_fallback (test_261_search.AddressSearch.test_both_environments_in_both_orders_without_index_fallback) (query='lib/Price1.ts', env='test') ... FAIL
+  test_both_environments_in_both_orders_without_index_fallback (test_261_search.AddressSearch.test_both_environments_in_both_orders_without_index_fallback) (query='Stock1.fetchPrice', env='test') ... FAIL
+test_complete_basis_requires_measurement_not_source_version (test_261_search.AddressSearch.test_complete_basis_requires_measurement_not_source_version) ... 
+  test_complete_basis_requires_measurement_not_source_version (test_261_search.AddressSearch.test_complete_basis_requires_measurement_not_source_version) (query='src/inventory/Price.ts') ... FAIL
+  test_complete_basis_requires_measurement_not_source_version (test_261_search.AddressSearch.test_complete_basis_requires_measurement_not_source_version) (query='StockService.fetchPrice') ... FAIL
+test_exact_name_in_evidence_does_not_borrow_adjacent_environment (test_261_search.AddressSearch.test_exact_name_in_evidence_does_not_borrow_adjacent_environment) ... FAIL
+test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) ... 
+  test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) (query='StockService.fetchPrice') ... FAIL
+  test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) (query='STOCKSERVICE.FETCHPRICE') ... FAIL
+  test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) (query='StockService.fetch_price') ... FAIL
+  test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) (query='CostApi.resetPrice') ... FAIL
+  test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) (query='fetchPrice.StockService') ... FAIL
+  test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) (query='Inventory.fetchPrice') ... FAIL
+  test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) (strict=False, semantic=False) ... FAIL
+  test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) (strict=False, semantic=True) ... FAIL
+  test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) (strict=True, semantic=False) ... FAIL
+  test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) (strict=True, semantic=True) ... FAIL
+test_exact_path_precedes_normalized_then_pair_then_recency (test_261_search.AddressSearch.test_exact_path_precedes_normalized_then_pair_then_recency) ... ok
+test_normalized_alias_does_not_authorize_an_incompatible_literal_path (test_261_search.AddressSearch.test_normalized_alias_does_not_authorize_an_incompatible_literal_path) ... FAIL
+test_only_match_cannot_authorize_another_source_or_a_dependent_claim (test_261_search.AddressSearch.test_only_match_cannot_authorize_another_source_or_a_dependent_claim) ... 
+  test_only_match_cannot_authorize_another_source_or_a_dependent_claim (test_261_search.AddressSearch.test_only_match_cannot_authorize_another_source_or_a_dependent_claim) (query='src/inventory/Price.ts') ... FAIL
+  test_only_match_cannot_authorize_another_source_or_a_dependent_claim (test_261_search.AddressSearch.test_only_match_cannot_authorize_another_source_or_a_dependent_claim) (query='src\\inventory\\Price.ts') ... FAIL
+  test_only_match_cannot_authorize_another_source_or_a_dependent_claim (test_261_search.AddressSearch.test_only_match_cannot_authorize_another_source_or_a_dependent_claim) (query='StockService.fetchPrice') ... FAIL
+  test_only_match_cannot_authorize_another_source_or_a_dependent_claim (test_261_search.AddressSearch.test_only_match_cannot_authorize_another_source_or_a_dependent_claim) (query='StockService.fetch_price') ... FAIL
+test_page_boundary_after_filter_and_invalidation (test_261_search.AddressSearch.test_page_boundary_after_filter_and_invalidation) ... FAIL
+test_recent_warning_for_the_same_pair_is_not_hidden_by_older_use (test_261_search.AddressSearch.test_recent_warning_for_the_same_pair_is_not_hidden_by_older_use) ... ok
+test_single_method_keeps_priority_over_individual_words (test_261_search.AddressSearch.test_single_method_keeps_priority_over_individual_words) ... ok
+test_target_belongs_to_one_observation_of_the_requested_source (test_261_search.AddressSearch.test_target_belongs_to_one_observation_of_the_requested_source) ... FAIL
+test_variant_stays_inside_one_mention_and_does_not_replace_free_text (test_261_search.AddressSearch.test_variant_stays_inside_one_mention_and_does_not_replace_free_text) ... FAIL
+test_vector_alone_never_matches_explicit_code (test_261_search.AddressSearch.test_vector_alone_never_matches_explicit_code) ... 
+  test_vector_alone_never_matches_explicit_code (test_261_search.AddressSearch.test_vector_alone_never_matches_explicit_code) (name='doctor.findVisit', strict=False) ... FAIL
+  test_vector_alone_never_matches_explicit_code (test_261_search.AddressSearch.test_vector_alone_never_matches_explicit_code) (name='doctor.findVisit', strict=True) ... FAIL
+  test_vector_alone_never_matches_explicit_code (test_261_search.AddressSearch.test_vector_alone_never_matches_explicit_code) (name='doctorFind', strict=False) ... FAIL
+  test_vector_alone_never_matches_explicit_code (test_261_search.AddressSearch.test_vector_alone_never_matches_explicit_code) (name='doctorFind', strict=True) ... FAIL
+  test_vector_alone_never_matches_explicit_code (test_261_search.AddressSearch.test_vector_alone_never_matches_explicit_code) (name='doctor_find', strict=False) ... FAIL
+  test_vector_alone_never_matches_explicit_code (test_261_search.AddressSearch.test_vector_alone_never_matches_explicit_code) (name='doctor_find', strict=True) ... FAIL
+test_withdrawn_path_cannot_return_use_from_an_adjacent_source (test_261_search.AddressSearch.test_withdrawn_path_cannot_return_use_from_an_adjacent_source) ... FAIL
+
+======================================================================
+FAIL: test_both_environments_in_both_orders_without_index_fallback (test_261_search.AddressSearch.test_both_environments_in_both_orders_without_index_fallback) (query='lib/Price0.ts', env='prod')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 123, in test_both_environments_in_both_orders_without_index_fallback
+    self.assertEqual((result["task"]["task_id"], result["other_matches"]), (expected, 1))
+AssertionError: Tuples differ: ('527f35e59f414b19969aed8223d9ea9a', 1) != ('a515e548edb54639970c84c9c15cde8c', 1)
+
+First differing element 0:
+'527f35e59f414b19969aed8223d9ea9a'
+'a515e548edb54639970c84c9c15cde8c'
+
+- ('527f35e59f414b19969aed8223d9ea9a', 1)
++ ('a515e548edb54639970c84c9c15cde8c', 1)
+
+======================================================================
+FAIL: test_both_environments_in_both_orders_without_index_fallback (test_261_search.AddressSearch.test_both_environments_in_both_orders_without_index_fallback) (query='Stock0.fetchPrice', env='prod')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 123, in test_both_environments_in_both_orders_without_index_fallback
+    self.assertEqual((result["task"]["task_id"], result["other_matches"]), (expected, 1))
+AssertionError: Tuples differ: ('527f35e59f414b19969aed8223d9ea9a', 1) != ('a515e548edb54639970c84c9c15cde8c', 1)
+
+First differing element 0:
+'527f35e59f414b19969aed8223d9ea9a'
+'a515e548edb54639970c84c9c15cde8c'
+
+- ('527f35e59f414b19969aed8223d9ea9a', 1)
++ ('a515e548edb54639970c84c9c15cde8c', 1)
+
+======================================================================
+FAIL: test_both_environments_in_both_orders_without_index_fallback (test_261_search.AddressSearch.test_both_environments_in_both_orders_without_index_fallback) (query='lib/Price1.ts', env='test')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 123, in test_both_environments_in_both_orders_without_index_fallback
+    self.assertEqual((result["task"]["task_id"], result["other_matches"]), (expected, 1))
+AssertionError: Tuples differ: ('a4aec6a2a7074b3c9fb4436a95504209', 1) != ('d0e5fdb5daf947cfb8748a83f492a400', 1)
+
+First differing element 0:
+'a4aec6a2a7074b3c9fb4436a95504209'
+'d0e5fdb5daf947cfb8748a83f492a400'
+
+- ('a4aec6a2a7074b3c9fb4436a95504209', 1)
++ ('d0e5fdb5daf947cfb8748a83f492a400', 1)
+
+======================================================================
+FAIL: test_both_environments_in_both_orders_without_index_fallback (test_261_search.AddressSearch.test_both_environments_in_both_orders_without_index_fallback) (query='Stock1.fetchPrice', env='test')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 123, in test_both_environments_in_both_orders_without_index_fallback
+    self.assertEqual((result["task"]["task_id"], result["other_matches"]), (expected, 1))
+AssertionError: Tuples differ: ('a4aec6a2a7074b3c9fb4436a95504209', 1) != ('d0e5fdb5daf947cfb8748a83f492a400', 1)
+
+First differing element 0:
+'a4aec6a2a7074b3c9fb4436a95504209'
+'d0e5fdb5daf947cfb8748a83f492a400'
+
+- ('a4aec6a2a7074b3c9fb4436a95504209', 1)
++ ('d0e5fdb5daf947cfb8748a83f492a400', 1)
+
+======================================================================
+FAIL: test_complete_basis_requires_measurement_not_source_version (test_261_search.AddressSearch.test_complete_basis_requires_measurement_not_source_version) (query='src/inventory/Price.ts')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 210, in test_complete_basis_requires_measurement_not_source_version
+    self.assertEqual(result["task"]["task_id"], winner)
+AssertionError: '5a6d1be0401f44e8a174157660956c0e' != 'a518050b0595462cbd85cb7d68bcec7b'
+- 5a6d1be0401f44e8a174157660956c0e
++ a518050b0595462cbd85cb7d68bcec7b
+
+
+======================================================================
+FAIL: test_complete_basis_requires_measurement_not_source_version (test_261_search.AddressSearch.test_complete_basis_requires_measurement_not_source_version) (query='StockService.fetchPrice')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 210, in test_complete_basis_requires_measurement_not_source_version
+    self.assertEqual(result["task"]["task_id"], winner)
+AssertionError: '5a6d1be0401f44e8a174157660956c0e' != 'a518050b0595462cbd85cb7d68bcec7b'
+- 5a6d1be0401f44e8a174157660956c0e
++ a518050b0595462cbd85cb7d68bcec7b
+
+
+======================================================================
+FAIL: test_exact_name_in_evidence_does_not_borrow_adjacent_environment (test_261_search.AddressSearch.test_exact_name_in_evidence_does_not_borrow_adjacent_environment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 144, in test_exact_name_in_evidence_does_not_borrow_adjacent_environment
+    self.assertEqual((result["task"]["task_id"], result["other_matches"]), (winner, 1))
+AssertionError: Tuples differ: ('590eeea2b8e6476bb913a58bfe7c13c4', 1) != ('4d714992c0c44bc881efff1c5b916744', 1)
+
+First differing element 0:
+'590eeea2b8e6476bb913a58bfe7c13c4'
+'4d714992c0c44bc881efff1c5b916744'
+
+- ('590eeea2b8e6476bb913a58bfe7c13c4', 1)
++ ('4d714992c0c44bc881efff1c5b916744', 1)
+
+======================================================================
+FAIL: test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) (query='StockService.fetchPrice')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 64, in test_exact_owner_and_order_before_limit_and_count
+    self.assertEqual((result["task"]["task_id"], result["other_matches"]), (old, 0))
+AssertionError: Tuples differ: ('c60fdb550b8f496ba92577db3bb450e9', 2) != ('fd040818950e476193ca3500c6fee362', 0)
+
+First differing element 0:
+'c60fdb550b8f496ba92577db3bb450e9'
+'fd040818950e476193ca3500c6fee362'
+
+- ('c60fdb550b8f496ba92577db3bb450e9', 2)
++ ('fd040818950e476193ca3500c6fee362', 0)
+
+======================================================================
+FAIL: test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) (query='STOCKSERVICE.FETCHPRICE')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 64, in test_exact_owner_and_order_before_limit_and_count
+    self.assertEqual((result["task"]["task_id"], result["other_matches"]), (old, 0))
+AssertionError: Tuples differ: ('c60fdb550b8f496ba92577db3bb450e9', 2) != ('fd040818950e476193ca3500c6fee362', 0)
+
+First differing element 0:
+'c60fdb550b8f496ba92577db3bb450e9'
+'fd040818950e476193ca3500c6fee362'
+
+- ('c60fdb550b8f496ba92577db3bb450e9', 2)
++ ('fd040818950e476193ca3500c6fee362', 0)
+
+======================================================================
+FAIL: test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) (query='StockService.fetch_price')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 64, in test_exact_owner_and_order_before_limit_and_count
+    self.assertEqual((result["task"]["task_id"], result["other_matches"]), (old, 0))
+AssertionError: Tuples differ: ('c60fdb550b8f496ba92577db3bb450e9', 2) != ('fd040818950e476193ca3500c6fee362', 0)
+
+First differing element 0:
+'c60fdb550b8f496ba92577db3bb450e9'
+'fd040818950e476193ca3500c6fee362'
+
+- ('c60fdb550b8f496ba92577db3bb450e9', 2)
++ ('fd040818950e476193ca3500c6fee362', 0)
+
+======================================================================
+FAIL: test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) (query='CostApi.resetPrice')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 71, in test_exact_owner_and_order_before_limit_and_count
+    self.assertEqual((result["match_status"], result["task"], result["decisions"]),
+AssertionError: Tuples differ: ('matched', {'task_id': 'c60fdb550b8f496ba9[343 chars]}]}]) != ('insufficient', None, [])
+
+First differing element 0:
+'matched'
+'insufficient'
+
++ ('insufficient', None, [])
+- ('matched',
+-  {'head': '29458545986a9335baff8c885c56ddc20ac2a186a1366b556a15b696a6520b23',
+-   'recorded_version': 'v2',
+-   'revision': 3,
+-   'status': 'active',
+-   'task_id': 'c60fdb550b8f496ba92577db3bb450e9'},
+-  [{'accepted_at_close': False,
+-    'action': 'use',
+-    'basis': [{'id': 'main', 'revision': 3, 'source': 'lib/Else.ts'}],
+-    'claim': 'result',
+-    'reason': 'supported',
+-    'requires': [],
+-    'text': 'Decision'}])
+
+======================================================================
+FAIL: test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) (query='fetchPrice.StockService')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 71, in test_exact_owner_and_order_before_limit_and_count
+    self.assertEqual((result["match_status"], result["task"], result["decisions"]),
+AssertionError: Tuples differ: ('matched', {'task_id': 'c60fdb550b8f496ba9[343 chars]}]}]) != ('insufficient', None, [])
+
+First differing element 0:
+'matched'
+'insufficient'
+
++ ('insufficient', None, [])
+- ('matched',
+-  {'head': '29458545986a9335baff8c885c56ddc20ac2a186a1366b556a15b696a6520b23',
+-   'recorded_version': 'v2',
+-   'revision': 3,
+-   'status': 'active',
+-   'task_id': 'c60fdb550b8f496ba92577db3bb450e9'},
+-  [{'accepted_at_close': False,
+-    'action': 'use',
+-    'basis': [{'id': 'main', 'revision': 3, 'source': 'lib/Else.ts'}],
+-    'claim': 'result',
+-    'reason': 'supported',
+-    'requires': [],
+-    'text': 'Decision'}])
+
+======================================================================
+FAIL: test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) (query='Inventory.fetchPrice')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 71, in test_exact_owner_and_order_before_limit_and_count
+    self.assertEqual((result["match_status"], result["task"], result["decisions"]),
+AssertionError: Tuples differ: ('matched', {'task_id': 'fd040818950e476193[153 chars], []) != ('insufficient', None, [])
+
+First differing element 0:
+'matched'
+'insufficient'
+
++ ('insufficient', None, [])
+- ('matched',
+-  {'head': '417ca6dcf52b6918a04f493e6d109b47b114dbc2638ef0838aa88e78478338c3',
+-   'recorded_version': 'v1',
+-   'revision': 3,
+-   'status': 'active',
+-   'task_id': 'fd040818950e476193ca3500c6fee362'},
+-  [])
+
+======================================================================
+FAIL: test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) (strict=False, semantic=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 78, in test_exact_owner_and_order_before_limit_and_count
+    self.assertEqual([row["task_id"] for row in result["matches"]], [old])
+AssertionError: Lists differ: ['c60fdb550b8f496ba92577db3bb450e9'] != ['fd040818950e476193ca3500c6fee362']
+
+First differing element 0:
+'c60fdb550b8f496ba92577db3bb450e9'
+'fd040818950e476193ca3500c6fee362'
+
+- ['c60fdb550b8f496ba92577db3bb450e9']
++ ['fd040818950e476193ca3500c6fee362']
+
+======================================================================
+FAIL: test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) (strict=False, semantic=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 78, in test_exact_owner_and_order_before_limit_and_count
+    self.assertEqual([row["task_id"] for row in result["matches"]], [old])
+AssertionError: Lists differ: ['c60fdb550b8f496ba92577db3bb450e9'] != ['fd040818950e476193ca3500c6fee362']
+
+First differing element 0:
+'c60fdb550b8f496ba92577db3bb450e9'
+'fd040818950e476193ca3500c6fee362'
+
+- ['c60fdb550b8f496ba92577db3bb450e9']
++ ['fd040818950e476193ca3500c6fee362']
+
+======================================================================
+FAIL: test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) (strict=True, semantic=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 78, in test_exact_owner_and_order_before_limit_and_count
+    self.assertEqual([row["task_id"] for row in result["matches"]], [old])
+AssertionError: Lists differ: ['c60fdb550b8f496ba92577db3bb450e9'] != ['fd040818950e476193ca3500c6fee362']
+
+First differing element 0:
+'c60fdb550b8f496ba92577db3bb450e9'
+'fd040818950e476193ca3500c6fee362'
+
+- ['c60fdb550b8f496ba92577db3bb450e9']
++ ['fd040818950e476193ca3500c6fee362']
+
+======================================================================
+FAIL: test_exact_owner_and_order_before_limit_and_count (test_261_search.AddressSearch.test_exact_owner_and_order_before_limit_and_count) (strict=True, semantic=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 78, in test_exact_owner_and_order_before_limit_and_count
+    self.assertEqual([row["task_id"] for row in result["matches"]], [old])
+AssertionError: Lists differ: ['c60fdb550b8f496ba92577db3bb450e9'] != ['fd040818950e476193ca3500c6fee362']
+
+First differing element 0:
+'c60fdb550b8f496ba92577db3bb450e9'
+'fd040818950e476193ca3500c6fee362'
+
+- ['c60fdb550b8f496ba92577db3bb450e9']
++ ['fd040818950e476193ca3500c6fee362']
+
+======================================================================
+FAIL: test_normalized_alias_does_not_authorize_an_incompatible_literal_path (test_261_search.AddressSearch.test_normalized_alias_does_not_authorize_an_incompatible_literal_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 170, in test_normalized_alias_does_not_authorize_an_incompatible_literal_path
+    self.assertFalse(result["decisions"])
+AssertionError: [{'claim': 'result', 'action': 'use', 'text': 'Decision', 'reason': 'supported', 'accepted_at_close': False, 'requires': [], 'basis': [{'id': 'other', 'source': 'src/inventory/price.ts', 'revision': 3}]}] is not false
+
+======================================================================
+FAIL: test_only_match_cannot_authorize_another_source_or_a_dependent_claim (test_261_search.AddressSearch.test_only_match_cannot_authorize_another_source_or_a_dependent_claim) (query='src/inventory/Price.ts')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 155, in test_only_match_cannot_authorize_another_source_or_a_dependent_claim
+    self.assertEqual(result["decisions"], [])
+AssertionError: Lists differ: [{'claim': 'result', 'action': 'use', 'tex[346 chars]3}]}] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+{'claim': 'result', 'action': 'use', 'text': 'Decision', 'reason': 'supported', 'accepted_at_close': False, 'requires': [], 'basis': [{'id': 'other', 'source': 'lib/Else.ts', 'revision': 3}]}
+
++ []
+- [{'accepted_at_close': False,
+-   'action': 'use',
+-   'basis': [{'id': 'other', 'revision': 3, 'source': 'lib/Else.ts'}],
+-   'claim': 'result',
+-   'reason': 'supported',
+-   'requires': [],
+-   'text': 'Decision'},
+-  {'accepted_at_close': False,
+-   'action': 'use',
+-   'basis': [{'id': 'view', 'revision': 3, 'source': 'app/view.ts'}],
+-   'claim': 'price',
+-   'reason': 'supported',
+-   'requires': ['result'],
+-   'text': 'Sensitive'}]
+
+======================================================================
+FAIL: test_only_match_cannot_authorize_another_source_or_a_dependent_claim (test_261_search.AddressSearch.test_only_match_cannot_authorize_another_source_or_a_dependent_claim) (query='src\\inventory\\Price.ts')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 155, in test_only_match_cannot_authorize_another_source_or_a_dependent_claim
+    self.assertEqual(result["decisions"], [])
+AssertionError: Lists differ: [{'claim': 'result', 'action': 'use', 'tex[346 chars]3}]}] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+{'claim': 'result', 'action': 'use', 'text': 'Decision', 'reason': 'supported', 'accepted_at_close': False, 'requires': [], 'basis': [{'id': 'other', 'source': 'lib/Else.ts', 'revision': 3}]}
+
++ []
+- [{'accepted_at_close': False,
+-   'action': 'use',
+-   'basis': [{'id': 'other', 'revision': 3, 'source': 'lib/Else.ts'}],
+-   'claim': 'result',
+-   'reason': 'supported',
+-   'requires': [],
+-   'text': 'Decision'},
+-  {'accepted_at_close': False,
+-   'action': 'use',
+-   'basis': [{'id': 'view', 'revision': 3, 'source': 'app/view.ts'}],
+-   'claim': 'price',
+-   'reason': 'supported',
+-   'requires': ['result'],
+-   'text': 'Sensitive'}]
+
+======================================================================
+FAIL: test_only_match_cannot_authorize_another_source_or_a_dependent_claim (test_261_search.AddressSearch.test_only_match_cannot_authorize_another_source_or_a_dependent_claim) (query='StockService.fetchPrice')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 155, in test_only_match_cannot_authorize_another_source_or_a_dependent_claim
+    self.assertEqual(result["decisions"], [])
+AssertionError: Lists differ: [{'claim': 'result', 'action': 'use', 'tex[346 chars]3}]}] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+{'claim': 'result', 'action': 'use', 'text': 'Decision', 'reason': 'supported', 'accepted_at_close': False, 'requires': [], 'basis': [{'id': 'other', 'source': 'lib/Else.ts', 'revision': 3}]}
+
++ []
+- [{'accepted_at_close': False,
+-   'action': 'use',
+-   'basis': [{'id': 'other', 'revision': 3, 'source': 'lib/Else.ts'}],
+-   'claim': 'result',
+-   'reason': 'supported',
+-   'requires': [],
+-   'text': 'Decision'},
+-  {'accepted_at_close': False,
+-   'action': 'use',
+-   'basis': [{'id': 'view', 'revision': 3, 'source': 'app/view.ts'}],
+-   'claim': 'price',
+-   'reason': 'supported',
+-   'requires': ['result'],
+-   'text': 'Sensitive'}]
+
+======================================================================
+FAIL: test_only_match_cannot_authorize_another_source_or_a_dependent_claim (test_261_search.AddressSearch.test_only_match_cannot_authorize_another_source_or_a_dependent_claim) (query='StockService.fetch_price')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 155, in test_only_match_cannot_authorize_another_source_or_a_dependent_claim
+    self.assertEqual(result["decisions"], [])
+AssertionError: Lists differ: [{'claim': 'result', 'action': 'use', 'tex[346 chars]3}]}] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+{'claim': 'result', 'action': 'use', 'text': 'Decision', 'reason': 'supported', 'accepted_at_close': False, 'requires': [], 'basis': [{'id': 'other', 'source': 'lib/Else.ts', 'revision': 3}]}
+
++ []
+- [{'accepted_at_close': False,
+-   'action': 'use',
+-   'basis': [{'id': 'other', 'revision': 3, 'source': 'lib/Else.ts'}],
+-   'claim': 'result',
+-   'reason': 'supported',
+-   'requires': [],
+-   'text': 'Decision'},
+-  {'accepted_at_close': False,
+-   'action': 'use',
+-   'basis': [{'id': 'view', 'revision': 3, 'source': 'app/view.ts'}],
+-   'claim': 'price',
+-   'reason': 'supported',
+-   'requires': ['result'],
+-   'text': 'Sensitive'}]
+
+======================================================================
+FAIL: test_page_boundary_after_filter_and_invalidation (test_261_search.AddressSearch.test_page_boundary_after_filter_and_invalidation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 181, in test_page_boundary_after_filter_and_invalidation
+    self.assertEqual((page["matches"][0]["task_id"], page["omitted_tasks"]), (second, 1))
+AssertionError: Tuples differ: ('b3a654562c3648e9b18a334677d98f90', 2) != ('b3a654562c3648e9b18a334677d98f90', 1)
+
+First differing element 1:
+2
+1
+
+- ('b3a654562c3648e9b18a334677d98f90', 2)
+?                                      ^
+
++ ('b3a654562c3648e9b18a334677d98f90', 1)
+?                                      ^
+
+
+======================================================================
+FAIL: test_target_belongs_to_one_observation_of_the_requested_source (test_261_search.AddressSearch.test_target_belongs_to_one_observation_of_the_requested_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 137, in test_target_belongs_to_one_observation_of_the_requested_source
+    self.assertEqual((result["task"]["task_id"], result["other_matches"]), (winner, 4))
+AssertionError: Tuples differ: ('6401de9c6f1749ffad1ee75224b668ad', 4) != ('0a2347c367344b4ea0752b689382281c', 4)
+
+First differing element 0:
+'6401de9c6f1749ffad1ee75224b668ad'
+'0a2347c367344b4ea0752b689382281c'
+
+- ('6401de9c6f1749ffad1ee75224b668ad', 4)
++ ('0a2347c367344b4ea0752b689382281c', 4)
+
+======================================================================
+FAIL: test_variant_stays_inside_one_mention_and_does_not_replace_free_text (test_261_search.AddressSearch.test_variant_stays_inside_one_mention_and_does_not_replace_free_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 90, in test_variant_stays_inside_one_mention_and_does_not_replace_free_text
+    self.assertEqual(self.ask("AuditEngine.read_summary")["other_matches"], 0)
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_vector_alone_never_matches_explicit_code (test_261_search.AddressSearch.test_vector_alone_never_matches_explicit_code) (name='doctor.findVisit', strict=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 104, in test_vector_alone_never_matches_explicit_code
+    self.assertFalse(self.context(name, require_match=strict)["matches"])
+AssertionError: [{'task_id': '04cf101d36db4ddebc260d87e26b656c', 'revision': 3, 'head': 'aae0e3a6116c663dc85b7efb284115446b6ff249771bdbe101c84b429a92807e', 'status': 'active', 'version': 'v2', 'relation': 'search', 'version_fit': 'same', 'claims': [{'id': 'result', 'revision': 3, 'text': 'Decision', 'state': 'supported', 'requires': [], 'usable': True, 'reasons': [], 'evidence': [{'id': 'main', 'revision': 3, 'actor': 'writer', 'source': 'src/inventory/Price.ts', 'text': 'Measured', 'conditions': 'prod', 'sha256': '97b0560280ed60a5a1eaa1bc45492543c8a986ad5a25b468c427eb83c3e88191', 'stance': 'supports', 'active': True}], 'accepted_at_close': False, 'action': 'use'}], 'attempts': [], 'omitted_claims': 0, 'omitted_attempts': 0, 'truncated': False, 'similarity': 1.0}] is not false
+
+======================================================================
+FAIL: test_vector_alone_never_matches_explicit_code (test_261_search.AddressSearch.test_vector_alone_never_matches_explicit_code) (name='doctor.findVisit', strict=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 104, in test_vector_alone_never_matches_explicit_code
+    self.assertFalse(self.context(name, require_match=strict)["matches"])
+AssertionError: [{'task_id': '04cf101d36db4ddebc260d87e26b656c', 'revision': 3, 'head': 'aae0e3a6116c663dc85b7efb284115446b6ff249771bdbe101c84b429a92807e', 'status': 'active', 'version': 'v2', 'relation': 'search', 'version_fit': 'same', 'claims': [{'id': 'result', 'revision': 3, 'text': 'Decision', 'state': 'supported', 'requires': [], 'usable': True, 'reasons': [], 'evidence': [{'id': 'main', 'revision': 3, 'actor': 'writer', 'source': 'src/inventory/Price.ts', 'text': 'Measured', 'conditions': 'prod', 'sha256': '97b0560280ed60a5a1eaa1bc45492543c8a986ad5a25b468c427eb83c3e88191', 'stance': 'supports', 'active': True}], 'accepted_at_close': False, 'action': 'use'}], 'attempts': [], 'omitted_claims': 0, 'omitted_attempts': 0, 'truncated': False, 'similarity': 1.0}] is not false
+
+======================================================================
+FAIL: test_vector_alone_never_matches_explicit_code (test_261_search.AddressSearch.test_vector_alone_never_matches_explicit_code) (name='doctorFind', strict=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 104, in test_vector_alone_never_matches_explicit_code
+    self.assertFalse(self.context(name, require_match=strict)["matches"])
+AssertionError: [{'task_id': '04cf101d36db4ddebc260d87e26b656c', 'revision': 3, 'head': 'aae0e3a6116c663dc85b7efb284115446b6ff249771bdbe101c84b429a92807e', 'status': 'active', 'version': 'v2', 'relation': 'search', 'version_fit': 'same', 'claims': [{'id': 'result', 'revision': 3, 'text': 'Decision', 'state': 'supported', 'requires': [], 'usable': True, 'reasons': [], 'evidence': [{'id': 'main', 'revision': 3, 'actor': 'writer', 'source': 'src/inventory/Price.ts', 'text': 'Measured', 'conditions': 'prod', 'sha256': '97b0560280ed60a5a1eaa1bc45492543c8a986ad5a25b468c427eb83c3e88191', 'stance': 'supports', 'active': True}], 'accepted_at_close': False, 'action': 'use'}], 'attempts': [], 'omitted_claims': 0, 'omitted_attempts': 0, 'truncated': False, 'similarity': 1.0}] is not false
+
+======================================================================
+FAIL: test_vector_alone_never_matches_explicit_code (test_261_search.AddressSearch.test_vector_alone_never_matches_explicit_code) (name='doctorFind', strict=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 104, in test_vector_alone_never_matches_explicit_code
+    self.assertFalse(self.context(name, require_match=strict)["matches"])
+AssertionError: [{'task_id': '04cf101d36db4ddebc260d87e26b656c', 'revision': 3, 'head': 'aae0e3a6116c663dc85b7efb284115446b6ff249771bdbe101c84b429a92807e', 'status': 'active', 'version': 'v2', 'relation': 'search', 'version_fit': 'same', 'claims': [{'id': 'result', 'revision': 3, 'text': 'Decision', 'state': 'supported', 'requires': [], 'usable': True, 'reasons': [], 'evidence': [{'id': 'main', 'revision': 3, 'actor': 'writer', 'source': 'src/inventory/Price.ts', 'text': 'Measured', 'conditions': 'prod', 'sha256': '97b0560280ed60a5a1eaa1bc45492543c8a986ad5a25b468c427eb83c3e88191', 'stance': 'supports', 'active': True}], 'accepted_at_close': False, 'action': 'use'}], 'attempts': [], 'omitted_claims': 0, 'omitted_attempts': 0, 'truncated': False, 'similarity': 1.0}] is not false
+
+======================================================================
+FAIL: test_vector_alone_never_matches_explicit_code (test_261_search.AddressSearch.test_vector_alone_never_matches_explicit_code) (name='doctor_find', strict=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 104, in test_vector_alone_never_matches_explicit_code
+    self.assertFalse(self.context(name, require_match=strict)["matches"])
+AssertionError: [{'task_id': '04cf101d36db4ddebc260d87e26b656c', 'revision': 3, 'head': 'aae0e3a6116c663dc85b7efb284115446b6ff249771bdbe101c84b429a92807e', 'status': 'active', 'version': 'v2', 'relation': 'search', 'version_fit': 'same', 'claims': [{'id': 'result', 'revision': 3, 'text': 'Decision', 'state': 'supported', 'requires': [], 'usable': True, 'reasons': [], 'evidence': [{'id': 'main', 'revision': 3, 'actor': 'writer', 'source': 'src/inventory/Price.ts', 'text': 'Measured', 'conditions': 'prod', 'sha256': '97b0560280ed60a5a1eaa1bc45492543c8a986ad5a25b468c427eb83c3e88191', 'stance': 'supports', 'active': True}], 'accepted_at_close': False, 'action': 'use'}], 'attempts': [], 'omitted_claims': 0, 'omitted_attempts': 0, 'truncated': False, 'similarity': 1.0}] is not false
+
+======================================================================
+FAIL: test_vector_alone_never_matches_explicit_code (test_261_search.AddressSearch.test_vector_alone_never_matches_explicit_code) (name='doctor_find', strict=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 104, in test_vector_alone_never_matches_explicit_code
+    self.assertFalse(self.context(name, require_match=strict)["matches"])
+AssertionError: [{'task_id': '04cf101d36db4ddebc260d87e26b656c', 'revision': 3, 'head': 'aae0e3a6116c663dc85b7efb284115446b6ff249771bdbe101c84b429a92807e', 'status': 'active', 'version': 'v2', 'relation': 'search', 'version_fit': 'same', 'claims': [{'id': 'result', 'revision': 3, 'text': 'Decision', 'state': 'supported', 'requires': [], 'usable': True, 'reasons': [], 'evidence': [{'id': 'main', 'revision': 3, 'actor': 'writer', 'source': 'src/inventory/Price.ts', 'text': 'Measured', 'conditions': 'prod', 'sha256': '97b0560280ed60a5a1eaa1bc45492543c8a986ad5a25b468c427eb83c3e88191', 'stance': 'supports', 'active': True}], 'accepted_at_close': False, 'action': 'use'}], 'attempts': [], 'omitted_claims': 0, 'omitted_attempts': 0, 'truncated': False, 'similarity': 1.0}] is not false
+
+======================================================================
+FAIL: test_withdrawn_path_cannot_return_use_from_an_adjacent_source (test_261_search.AddressSearch.test_withdrawn_path_cannot_return_use_from_an_adjacent_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_261_search.py", line 217, in test_withdrawn_path_cannot_return_use_from_an_adjacent_source
+    self.assertFalse(self.ask(other)["decisions"])
+AssertionError: [{'claim': 'result', 'action': 'use', 'text': 'Decision', 'reason': 'supported', 'accepted_at_close': False, 'requires': [], 'basis': [{'id': 'main', 'source': 'src/inventory/Price.ts', 'revision': 3}]}] is not false
+
+----------------------------------------------------------------------
+Ran 14 tests in 4.055s
+
+FAILED (failures=32)

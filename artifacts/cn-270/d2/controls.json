@@ -1,0 +1,189 @@
+{
+  "gzip_identical": true,
+  "training_only": true,
+  "baseline_n1_own": {
+    "solved": 30,
+    "solvable": 36,
+    "assigned": 40
+  },
+  "cases": [
+    {
+      "case": "remove success",
+      "id": "development-01.2:own:N1",
+      "errors": {
+        "missing trial": 1,
+        "incomplete own prefix": 8
+      },
+      "expected": "missing trial",
+      "exit": 2,
+      "n1_own": {
+        "solved": 29,
+        "solvable": 36,
+        "assigned": 40
+      }
+    },
+    {
+      "case": "duplicate success",
+      "id": "development-01.2:own:N1",
+      "errors": {
+        "unexpected or duplicate trial": 1
+      },
+      "expected": "unexpected or duplicate trial",
+      "exit": 2,
+      "n1_own": {
+        "solved": 29,
+        "solvable": 36,
+        "assigned": 40
+      }
+    },
+    {
+      "case": "remove verdict",
+      "id": "development-01.2:own:N1",
+      "errors": {
+        "missing judge": 1,
+        "incomplete own prefix": 8
+      },
+      "expected": "missing judge",
+      "exit": 2,
+      "n1_own": {
+        "solved": 29,
+        "solvable": 36,
+        "assigned": 40
+      }
+    },
+    {
+      "case": "replace snapshot",
+      "id": "development-01.2:own:N1",
+      "errors": {
+        "record: trial substitution": 1,
+        "incomplete own prefix": 8
+      },
+      "expected": "record: trial substitution",
+      "exit": 2,
+      "n1_own": {
+        "solved": 29,
+        "solvable": 36,
+        "assigned": 40
+      }
+    },
+    {
+      "case": "future observation",
+      "id": "development-01.2:own:N1",
+      "errors": {
+        "record: future/out-of-window event": 1,
+        "incomplete own prefix": 8
+      },
+      "expected": "record: future/out-of-window event",
+      "exit": 2,
+      "n1_own": {
+        "solved": 29,
+        "solvable": 36,
+        "assigned": 40
+      }
+    },
+    {
+      "case": "own prefix",
+      "id": "development-01.2:own:N1",
+      "errors": {
+        "own prefix mismatch": 1
+      },
+      "expected": "own prefix mismatch",
+      "exit": 2,
+      "n1_own": {
+        "solved": 29,
+        "solvable": 36,
+        "assigned": 40
+      }
+    },
+    {
+      "case": "shared prefix",
+      "id": "development-01.2:shared:N1",
+      "errors": {
+        "record: shared prefix": 1,
+        "unequal common decision/measurement": 1
+      },
+      "expected": "record: shared prefix",
+      "exit": 2,
+      "n1_own": {
+        "solved": 30,
+        "solvable": 36,
+        "assigned": 40
+      }
+    },
+    {
+      "case": "comparison",
+      "id": "development-01.1:middle:S0",
+      "errors": {
+        "unequal common decision/measurement": 1
+      },
+      "expected": "unequal common decision/measurement",
+      "exit": 2,
+      "n1_own": {
+        "solved": 30,
+        "solvable": 36,
+        "assigned": 40
+      }
+    },
+    {
+      "case": "missing partner",
+      "id": "development-01.2:own:N1",
+      "errors": {
+        "missing assignment": 1,
+        "P3 assignment matrix": 1,
+        "unexpected or duplicate judge": 1,
+        "unexpected or duplicate trial": 1,
+        "incomplete own prefix": 8
+      },
+      "expected": "missing assignment",
+      "exit": 2,
+      "n1_own": {
+        "solved": 29,
+        "solvable": 35,
+        "assigned": 39
+      }
+    },
+    {
+      "case": "stale receipt",
+      "id": "development-01.2:own:N1",
+      "errors": {
+        "record: receipt": 1
+      },
+      "expected": "record: receipt",
+      "exit": 2,
+      "n1_own": {
+        "solved": 29,
+        "solvable": 36,
+        "assigned": 40
+      }
+    },
+    {
+      "case": "missing elapsed",
+      "id": "development-01.2:own:N1",
+      "errors": {
+        "record: timing": 1,
+        "incomplete own prefix": 8
+      },
+      "expected": "record: timing",
+      "exit": 2,
+      "n1_own": {
+        "solved": 29,
+        "solvable": 36,
+        "assigned": 40
+      }
+    },
+    {
+      "case": "false refusal",
+      "id": "development-01.2:own:N1",
+      "errors": {
+        "record: judge verdict": 1
+      },
+      "expected": "record: judge verdict",
+      "exit": 2,
+      "n1_own": {
+        "solved": 29,
+        "solvable": 36,
+        "assigned": 40
+      }
+    }
+  ]
+}

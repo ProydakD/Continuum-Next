@@ -1,0 +1,7 @@
+{"contracts_sha256": "ec9628ad544aa465bf055df54f438e7a1c763658d4ca46d8f21ce50d90f67e50"}
+{"events": 3, "files_created": ["continuum.contracts.json", "synthetic.db"], "implicit": false, "issue": null, "modules": 15, "ready": true, "refusal": null, "repeat": true, "shared": false, "sources": 16}
+{"events": 3, "files_created": ["continuum.contracts.json", "synthetic.db"], "implicit": false, "issue": null, "modules": 16, "ready": true, "refusal": null, "repeat": true, "shared": false, "sources": 17}
+{"events": 6, "files_created": ["continuum.contracts.json", "synthetic.db"], "implicit": false, "issue": null, "modules": 16, "ready": true, "refusal": null, "repeat": true, "shared": true, "sources": 18}
+{"events": 0, "files_created": ["continuum.contracts.json", "synthetic.db"], "implicit": false, "issue": null, "modules": 17, "ready": true, "refusal": "ValueError: entry module missing or dependency chain too large", "repeat": null, "shared": false, "sources": 18}
+{"events": 0, "files_created": ["continuum.contracts.json", "synthetic.db"], "implicit": false, "issue": null, "modules": 18, "ready": true, "refusal": "ValueError: entry module missing or dependency chain too large", "repeat": null, "shared": false, "sources": 19}
+{"events": 0, "files_created": [], "implicit": true, "issue": null, "modules": 17, "ready": false, "refusal": "ConflictError: contract preview changed or incomplete; review again", "repeat": null, "shared": false, "sources": 0}

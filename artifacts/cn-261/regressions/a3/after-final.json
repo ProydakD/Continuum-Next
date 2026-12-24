@@ -1,0 +1,24 @@
+{
+  "cwd": "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next",
+  "command": [
+    "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\env260\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_261_contract*.py",
+    "-v"
+  ],
+  "exit": 0,
+  "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "sha256": {
+    "continuum_next/openapi.py": "dad60698cc7ce91a3c6a46b68d5bf56f8b23694cfb5c7223b45843a8dd17796f",
+    "continuum_next/contracts.py": "9224a78f046cb48a79568a0e8f98986567ab4ec7db5d6e302549971f26854f71",
+    "tests/test_261_contracts.py": "eb4f3bc5d9837c577711c10c9468beb8f3e9852c7fa3058f6c65d0c8fb1984db"
+  }
+}

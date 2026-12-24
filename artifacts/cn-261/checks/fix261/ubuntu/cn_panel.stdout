@@ -1,0 +1,53 @@
+[
+  {
+    "case": "stable",
+    "projection": {
+      "operation": "GET /items 200 application/json",
+      "property": [
+        "units"
+      ],
+      "files": {
+        "src/count.mjs": "7d68f43fd4cf821ec2d139ab7f94aefc583d7fe91a47c434cbfe0613882b9e2d"
+      }
+    },
+    "action": "use",
+    "reason": "verified",
+    "finish": "accepted",
+    "recorded": true,
+    "revision": 5
+  },
+  {
+    "case": "changed",
+    "projection": {
+      "operation": "GET /items 200 application/json",
+      "property": [
+        "units"
+      ],
+      "files": {
+        "src/count.mjs": "7d68f43fd4cf821ec2d139ab7f94aefc583d7fe91a47c434cbfe0613882b9e2d"
+      }
+    },
+    "action": "recheck",
+    "reason": "type_not_guaranteed",
+    "finish": "blocked_basis",
+    "recorded": false,
+    "revision": 4
+  },
+  {
+    "case": "incomplete",
+    "projection": {
+      "operation": "GET /items 200 application/json",
+      "property": [
+        "units"
+      ],
+      "files": {
+        "src/count.mjs": "7d68f43fd4cf821ec2d139ab7f94aefc583d7fe91a47c434cbfe0613882b9e2d"
+      }
+    },
+    "action": "recheck",
+    "reason": "invalid_json",
+    "finish": "blocked_basis",
+    "recorded": false,
+    "revision": 4
+  }
+]

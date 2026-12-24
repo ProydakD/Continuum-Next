@@ -1,0 +1,2 @@
+{"query": "src/inventory/Price.ts", "conditions": "prod", "warnings": [], "decisions": [{"claim": "result", "action": "use", "text": "Decision", "reason": "supported", "accepted_at_close": false, "requires": [], "basis": [{"id": "other", "source": "other/file.ts", "revision": 3}]}]}
+{"query": "StockService.fetchPrice", "conditions": "prod", "warnings": [], "decisions": [{"claim": "result", "action": "use", "text": "Decision", "reason": "supported", "accepted_at_close": false, "requires": [], "basis": [{"id": "other", "source": "other/file.ts", "revision": 3}]}]}

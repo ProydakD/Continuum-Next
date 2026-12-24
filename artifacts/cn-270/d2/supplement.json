@@ -1,0 +1,19 @@
+{
+  "P4": {
+    "repeat_sha": "0e1a22baab6b879fab3bd7c70da6dfb1d532e78ad950c4e39f08646102511cf7",
+    "matched_prefix_pairs": 16,
+    "equal_projection_pairs": 16,
+    "operator_count_not_independently_replayed": 32
+  },
+  "P3": {
+    "observed_methods": 5521,
+    "replicated": 5507,
+    "unequal": 0,
+    "first_unequal": [],
+    "shared": {
+      "confirmed": 1817,
+      "not_probed": 439,
+      "unauthorized_for_trial": 120
+    }
+  }
+}

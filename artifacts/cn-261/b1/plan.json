@@ -1,0 +1,403 @@
+{
+  "role": "B1",
+  "task": "Continuum Next 2.6.1",
+  "language": "ru",
+  "reference": "49c286b59b4a3f83e5d5ecf0a1175af0bd4e6d7d",
+  "inputs": [
+    "START.md",
+    "FIX-2.6.1.md",
+    "base260: документация и API 2.6.0"
+  ],
+  "independence": "Ожидания заданы до раскрытия кода, тестов и результатов исполнителей. Локальные синтетические данные; старый писатель — установленный 2.6.0. Отдельная копия БД каждому читателю; нет обращения к пользовательским профилям, внешним ресурсам, .env.",
+  "method": "Два установленных пакета [ast,mcp], нейтральный cwd. Запуск python -I -B -X utf8 probe.py --old-python OLD --version VERSION --out NEW_DIR. Все проверки детерминированы по смыслу, не по сгенерированным ID и времени.",
+  "invariants": [
+    "F1–F3: глубокое равенство next_step и full_scan, в том числе повтор после rebuild_index; индекс нельзя подменять полным обходом.",
+    "Проверка чтения: неизменность байтов SQLite, audit, исторических событий и профиля. Служебные WAL/SHM не являются записями в журнал.",
+    "Сравнить Python с CLI --json и MCP stdio на одинаковой БД с одними параметрами запроса. Для пагинации — не более max_bytes в компактном UTF-8, инвалидировать следующий page cursor при смене снимка, delta unchanged/replace.",
+    "Другой процесс с пакетом-кандидатом читает копию профиля 2.6.0. Успех audit, check_history, чтение состояния на старой ревизии без обновления. Проверка повторного чтения исходной копии 2.6.0."
+  ],
+  "F1": {
+    "positive": "ParcelMeter.loadManifest",
+    "variant": "ParcelMeter.load_manifest",
+    "source": "src/dock/ParcelMeter.ts",
+    "version": "r4",
+    "requested": "r5/quay",
+    "exclude": [
+      "ParcelMeter.storeManifest и DeckIndex.loadManifest",
+      "ParcelMeter.manifestLoad",
+      "ParcelMeter.loadManifestTotal",
+      "объектив рядом с названием задачи: ParcelMeter + loadManifest",
+      "ParcelMeter.load в одной метке и Other.manifest в другой",
+      "ParcelMeter.loadManifest в имени класса ExtraParcelMeter"
+    ],
+    "negative": [
+      "DeckIndex.storeManifest",
+      "ParcelMeter.totalLoad",
+      "StowHouse.loadManifest"
+    ],
+    "expect": "Только r4, без альтернатив при конкуренции выше лимита; recheck/version_different. Отсутствие — insufficient, task=null, нет решений. Учитывать варианты регистра и snake/camel по правилам интерфейса. Строгий context не подмешивает составленные имена. Не ограничивать лексический свободный context (диагностика). Одиночный метод, путь .ts и русский запрос сохраняют полезные совпадения. Тест вектора — отдельный детерминированный дубль сходства 1, не ONNX."
+  },
+  "F2": {
+    "source": "dock/berth.ts",
+    "symbol": "BerthPanel.openGate",
+    "conditions": [
+      "quay",
+      "shed"
+    ],
+    "version": "r5",
+    "expect": [
+      "Для обоих порядков обе среды выбираются по одной точной паре; other_matches=1 при двух кандидатах. Свежесть разрешает ничью одинаковых пар.",
+      "Подмена версии проекта версией файла, склейка r4/quay с r5/shed или условиями на соседнем источнике и отозванное свидетельство не дают преимущества. Нельзя использовать другое основание по одному отозванному пути.",
+      "Точное написание пути с / важнее правильной среды у эквивалента с обратной косой. Только несовместимая запись — явно recheck, не use.",
+      "При одной паре не прятать новый отзыв вывода или stale за старым use. Подтверждённое watch полное основание прежней версии годится, неподтверждённое не даёт приоритета."
+    ]
+  },
+  "F3": {
+    "source": "proof/gauge.txt",
+    "other": "proof/past.txt",
+    "chain": [
+      "dispatch",
+      "seal",
+      "gauge"
+    ],
+    "expect": [
+      "После изменения только gauge: recheck, путь к gauge, basis id=probeA, revision из ревизии его добавления, исходный путь. Повторить с другим порядком записей и ревизией. Исключить ссылку на отзыв и позднее постороннее свидетельство.",
+      "Неоднозначная причина — без basis, не терять причину и путь. При конфликте не выдавать use, при отзыве скрыть исходный текст. origin_issue должен направить к первичной задаче, не соседнему основанию.",
+      "Синтетическая передача: другой читатель получает решение с активным основанием без ID, запрет при изменении, историю старой версии, защищённое закрытие не меняет БД при отказе."
+    ]
+  },
+  "F4": {
+    "operation": "GET /dock 200 application/json",
+    "property": "palletCount",
+    "expect": "Предварительно вычисленное множество допустимых скаляров или представителей класса. Пустое множество = unavailable/empty_domain. Для непустой области измеряются required и только указанные дополнительно гарантии. Enum сравнить отдельно, в том числе эффективное множество. Нарушенный формат ограничений не даёт разрешения. Отпечатки одинаковы при одинаковой гарантии при сохранённом алгоритме, старое наблюдение не подтвердить задним числом при смене алгоритма. После зарегистрированного A → B → A нужен новый замер.",
+    "assertions": [
+      "required",
+      "nullable",
+      "nonnullable",
+      "integer",
+      "number",
+      "boolean",
+      "string",
+      "nonnegative_integer",
+      "positive_integer",
+      "zero_allowed",
+      "zero_forbidden",
+      "enum"
+    ],
+    "cases": [
+      [
+        "gap",
+        {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "exclusiveMinimum": -4,
+          "exclusiveMaximum": -3
+        },
+        [
+          null
+        ],
+        [
+          "nullable"
+        ]
+      ],
+      [
+        "gapEnum",
+        {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "exclusiveMinimum": -4,
+          "exclusiveMaximum": -3,
+          "enum": [
+            -4,
+            null,
+            -3
+          ]
+        },
+        [
+          null
+        ],
+        [
+          "nullable",
+          "enum"
+        ]
+      ],
+      [
+        "noNull",
+        {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "exclusiveMinimum": -4,
+          "exclusiveMaximum": -3,
+          "enum": [
+            -4,
+            -3
+          ]
+        },
+        [],
+        []
+      ],
+      [
+        "empty",
+        {
+          "type": "integer",
+          "exclusiveMinimum": -4,
+          "exclusiveMaximum": -3
+        },
+        [],
+        []
+      ],
+      [
+        "text",
+        {
+          "type": [
+            "string",
+            "integer"
+          ],
+          "minimum": 4,
+          "maximum": 2
+        },
+        [
+          "",
+          "z"
+        ],
+        [
+          "string",
+          "nonnullable"
+        ]
+      ],
+      [
+        "flag",
+        {
+          "type": [
+            "integer",
+            "boolean"
+          ],
+          "minimum": 3,
+          "exclusiveMaximum": 3
+        },
+        [
+          true,
+          false
+        ],
+        [
+          "boolean",
+          "nonnullable"
+        ]
+      ],
+      [
+        "flagEnum",
+        {
+          "type": [
+            "integer",
+            "boolean"
+          ],
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1,
+          "enum": [
+            false,
+            0,
+            1
+          ]
+        },
+        [
+          false
+        ],
+        [
+          "boolean",
+          "nonnullable",
+          "enum"
+        ]
+      ],
+      [
+        "real",
+        {
+          "type": "number",
+          "exclusiveMinimum": -4,
+          "exclusiveMaximum": -3
+        },
+        [
+          -3.5
+        ],
+        [
+          "number",
+          "nonnullable",
+          "zero_forbidden"
+        ]
+      ],
+      [
+        "same",
+        {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 2
+        },
+        [
+          2
+        ],
+        [
+          "integer",
+          "number",
+          "nonnullable",
+          "nonnegative_integer",
+          "positive_integer",
+          "zero_forbidden"
+        ]
+      ],
+      [
+        "reverseEnum",
+        {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 50,
+          "maximum": -3,
+          "enum": [
+            50,
+            null,
+            -4
+          ]
+        },
+        [
+          null
+        ],
+        [
+          "nullable",
+          "enum"
+        ]
+      ],
+      [
+        "mixed",
+        {
+          "type": [
+            "integer",
+            "null",
+            "string"
+          ],
+          "exclusiveMinimum": 9007199254740991,
+          "exclusiveMaximum": 9007199254740992
+        },
+        [
+          null,
+          ""
+        ],
+        [
+          "nullable"
+        ]
+      ],
+      [
+        "onlyZero",
+        {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "exclusiveMaximum": 1,
+          "enum": [
+            -1,
+            0,
+            1
+          ]
+        },
+        [
+          0
+        ],
+        [
+          "integer",
+          "number",
+          "nonnullable",
+          "nonnegative_integer",
+          "zero_allowed",
+          "enum"
+        ]
+      ],
+      [
+        "legacy",
+        {
+          "type": "integer",
+          "nullable": true,
+          "minimum": 6,
+          "maximum": 7,
+          "exclusiveMinimum": true,
+          "exclusiveMaximum": true
+        },
+        [
+          null
+        ],
+        [
+          "nullable"
+        ],
+        "3.0.3"
+      ],
+      [
+        "legacySingle",
+        {
+          "type": "integer",
+          "nullable": false,
+          "minimum": 6,
+          "maximum": 7,
+          "exclusiveMinimum": true,
+          "exclusiveMaximum": false
+        },
+        [
+          7
+        ],
+        [
+          "integer",
+          "number",
+          "nonnullable",
+          "nonnegative_integer",
+          "positive_integer",
+          "zero_forbidden"
+        ],
+        "3.0.3"
+      ],
+      [
+        "bad",
+        {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "exclusiveMinimum": true,
+          "maximum": 2
+        },
+        null,
+        []
+      ],
+      [
+        "legacyBad",
+        {
+          "type": "integer",
+          "nullable": true,
+          "exclusiveMinimum": 1
+        },
+        null,
+        [],
+        "3.0.3"
+      ]
+    ]
+  },
+  "F5": {
+    "sizes": [
+      15,
+      16,
+      17,
+      18
+    ],
+    "shape": "ESM: реэкспорты .mjs, общий хвост и две разные точки входа. Уникальные модули считаются для каждой группы, включая входной.",
+    "expect": [
+      "15 и 16: ready, accept дважды с тем же digest возвращает те же задачи, события не дублируются. У двух валидных групп по 16 общий хвост из 15, всего 17 — обе допустимы.",
+      "17 и 18: ready=false, структурированная диагностика имени группы, числа модулей и лимита 16 в Python и CLI. Принудительный accept отвергается до появления манифеста или БД. Проверить и смешанную группу.",
+      "При отказе не меняются существующий профиль, события, индекс и bytes БД. После смены сценария или контракта, включая изменение без потери гарантии, старый digest отвергается."
+    ]
+  },
+  "limits": "Нет вывода о других ОС, стоимости, производительности, живой системе или фактической семантике произвольной схемы; статические синтетические примеры и реальные локальные процессы."
+}

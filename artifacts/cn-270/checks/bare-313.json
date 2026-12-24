@@ -1,0 +1,107 @@
+{
+  "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn-wheel-bjcek0sd",
+  "snapshot": "fd78857f7297ff23bdaa55fc8c87f808943b4770ac4708d4c46450b4b1176262",
+  "wheel": "be0568976ed317eab508098385e583b6dd50b80367e722d7e2d648827c283168",
+  "passed": 27,
+  "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+  "commands": [
+    {
+      "argv": [
+        "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "venv",
+        "env"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "C:\\Users\\User\\AppData\\Local\\Temp\\cn-wheel-bjcek0sd\\env\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "pip",
+        "--isolated",
+        "install",
+        "--no-index",
+        "--no-deps",
+        "--no-compile",
+        "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\cn-270\\continuum_next-2.7.0-py3-none-any.whl"
+      ],
+      "exit": 0,
+      "stdout": "Processing c:\\users\\user\\documents\\chatgpt\\continuum-next\\artifacts\\cn-270\\continuum_next-2.7.0-py3-none-any.whl\nInstalling collected packages: continuum-next\nSuccessfully installed continuum-next-2.7.0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "C:\\Users\\User\\AppData\\Local\\Temp\\cn-wheel-bjcek0sd\\env\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "-c",
+        "import sys, pathlib, continuum_next as c; print(c.__file__, c.__version__); assert c.__version__ == '2.7.0' and pathlib.Path(c.__file__).is_relative_to(sys.prefix)"
+      ],
+      "exit": 0,
+      "stdout": "C:\\Users\\User\\AppData\\Local\\Temp\\cn-wheel-bjcek0sd\\env\\Lib\\site-packages\\continuum_next\\__init__.py 2.7.0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "C:\\Users\\User\\AppData\\Local\\Temp\\cn-wheel-bjcek0sd\\env\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "pip",
+        "--isolated",
+        "check"
+      ],
+      "exit": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "C:\\Users\\User\\AppData\\Local\\Temp\\cn-wheel-bjcek0sd\\env\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_270*.py",
+        "-v"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_actual_negative_is_not_technical_failure_and_does_not_close (test_270_delivery.DirectDelivery.test_actual_negative_is_not_technical_failure_and_does_not_close) ... ok\ntest_from_two_real_negatives_to_verified_delivery_only_after_fresh_measurement (test_270_delivery.DirectDelivery.test_from_two_real_negatives_to_verified_delivery_only_after_fresh_measurement) ... ok\ntest_one_counterexample_cannot_prove_a_positive_outcome_or_remove_two_alternatives (test_270_delivery.DirectDelivery.test_one_counterexample_cannot_prove_a_positive_outcome_or_remove_two_alternatives) ... ok\ntest_profile_removed_or_changed_and_command_race (test_270_delivery.DirectDelivery.test_profile_removed_or_changed_and_command_race) ... ok\ntest_timeout_retry_preserves_limits_and_the_explicit_link (test_270_delivery.DirectDelivery.test_timeout_retry_preserves_limits_and_the_explicit_link) ... ok\ntest_two_left_is_a_distinction_not_direct_and_bad_maps_cannot_rescue_one (test_270_delivery.DirectDelivery.test_two_left_is_a_distinction_not_direct_and_bad_maps_cannot_rescue_one) ... ok\ntest_watch_drift_after_read_and_inside_delivery_does_not_commit (test_270_delivery.DirectDelivery.test_watch_drift_after_read_and_inside_delivery_does_not_commit) ... ok\ntest_already_confirmed_requires_the_correct_bound_observation_not_just_support (test_270_planning.DirectConfirmation.test_already_confirmed_requires_the_correct_bound_observation_not_just_support) ... ok\ntest_confirmation_must_be_unambiguous_positive_and_named (test_270_planning.DirectConfirmation.test_confirmation_must_be_unambiguous_positive_and_named) ... ok\ntest_existing_unusable_required_basis_has_priority_over_advice (test_270_planning.DirectConfirmation.test_existing_unusable_required_basis_has_priority_over_advice) ... ok\ntest_limits_are_not_bypassed_even_for_nested_comparison_or_explicit_retry (test_270_planning.DirectConfirmation.test_limits_are_not_bypassed_even_for_nested_comparison_or_explicit_retry) ... ok\ntest_review_precedes_confirmation (test_270_planning.DirectConfirmation.test_review_precedes_confirmation) ... ok\ntest_two_negatives_allow_only_an_explicit_advisory_request (test_270_planning.DirectConfirmation.test_two_negatives_allow_only_an_explicit_advisory_request) ... ok\ntest_unrelated_experiment_and_negative_result_from_a_different_scope (test_270_planning.DirectConfirmation.test_unrelated_experiment_and_negative_result_from_a_different_scope) ... ok\ntest_zero_and_two_remaining_no_direct_bypass (test_270_planning.DirectConfirmation.test_zero_and_two_remaining_no_direct_bypass) ... ok\ntest_a_failure_is_not_a_negative_measurement (test_270_planning.MethodHistory.test_a_failure_is_not_a_negative_measurement) ... ok\ntest_conflict_requires_review_within_and_across_tasks_withdrawal_precedes_count (test_270_planning.MethodHistory.test_conflict_requires_review_within_and_across_tasks_withdrawal_precedes_count) ... ok\ntest_exact_posterior_by_source_not_by_record_and_no_double_count (test_270_planning.MethodHistory.test_exact_posterior_by_source_not_by_record_and_no_double_count) ... ok\ntest_only_exact_policy_equivalence_and_scope_allow_transfer (test_270_planning.MethodHistory.test_only_exact_policy_equivalence_and_scope_allow_transfer) ... ok\ntest_only_signed_compatible_linked_observations_vote (test_270_planning.MethodHistory.test_only_signed_compatible_linked_observations_vote) ... ok\ntest_repeat_alias_and_limits_apply_before_ranking (test_270_planning.MethodHistory.test_repeat_alias_and_limits_apply_before_ranking) ... ok\ntest_version_conditions_and_unavailable_sources_do_not_transfer (test_270_planning.MethodHistory.test_version_conditions_and_unavailable_sources_do_not_transfer) ... ok\ntest_without_policy_uses_cost_time_and_publication_order_not_risk_or_id (test_270_planning.MethodHistory.test_without_policy_uses_cost_time_and_publication_order_not_risk_or_id) ... ok\ntest_incomplete_or_inconsistent_history_is_not_an_empty_vote (test_270_planning.PlanningBoundary.test_incomplete_or_inconsistent_history_is_not_an_empty_vote) ... ok\ntest_page_all_observations_with_pinned_snapshot_and_without_truncating_the_vote (test_270_planning.PlanningBoundary.test_page_all_observations_with_pinned_snapshot_and_without_truncating_the_vote) ... ok\ntest_rejects_partial_and_mixed_packets (test_270_planning.PlanningBoundary.test_rejects_partial_and_mixed_packets) ... ok\ntest_validate_map_before_fetch (test_270_planning.PlanningBoundary.test_validate_map_before_fetch) ... ok\n\n----------------------------------------------------------------------\nRan 27 tests in 2.295s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "C:\\Users\\User\\AppData\\Local\\Temp\\cn-wheel-bjcek0sd\\env\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "examples.planning_session",
+        "demo"
+      ],
+      "exit": 0,
+      "stdout": "{\"empty\": \"test.north\", \"with_history\": \"test.south\", \"current_unchanged\": true, \"baseline\": null, \"remaining\": [\"west\"], \"requested\": \"test.west\", \"reason\": \"direct_observation_required\", \"verified\": false, \"premature_finish\": \"blocked\", \"measured\": {\"revision\": 7, \"outcome\": \"on\"}, \"proof\": {\"attempt\": \"trial.west\", \"evidence_id\": \"sample.west\", \"experiment\": \"test.west\"}, \"completion\": \"verified\", \"audit\": {\"workspace\": \"lab\", \"tasks\": 2, \"events\": 12, \"anchor\": \"55757e72be3e72b966a1d813931781cef86cd5b18cbdda1ef2e90fce3f5fb682\"}}\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,1246 @@
+{
+  "checks": [
+    {
+      "name": "wheel.sources",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "wheel.nonempty",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "legacy.writer",
+      "expected": "2.6.0",
+      "actual": "2.6.0",
+      "ok": true
+    },
+    {
+      "name": "names.legacy.full",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "names.legacy.budget",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "names.legacy.readOnly",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "names.preserved",
+      "expected": "0f7976a9a96db5a2a22f20c0c5a9c4220c8b2834701f00c5a1099775739337c2",
+      "actual": "0f7976a9a96db5a2a22f20c0c5a9c4220c8b2834701f00c5a1099775739337c2",
+      "ok": true
+    },
+    {
+      "name": "names.recheck",
+      "expected": [
+        false,
+        "recheck",
+        true
+      ],
+      "actual": [
+        false,
+        "recheck",
+        true
+      ],
+      "ok": true
+    },
+    {
+      "name": "names.other",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "name": "names.reindex.audit",
+      "expected": {
+        "workspace": "lab",
+        "tasks": 15,
+        "events": 45,
+        "anchor": "c68427c31ecc693b4073489e9c3041359cfe6761a13d8ad558eda94596209273"
+      },
+      "actual": {
+        "workspace": "lab",
+        "tasks": 15,
+        "events": 45,
+        "anchor": "c68427c31ecc693b4073489e9c3041359cfe6761a13d8ad558eda94596209273"
+      },
+      "ok": true
+    },
+    {
+      "name": "names.reindex.ready",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "names.rebuilt.full",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "names.rebuilt.budget",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "names.rebuilt.readOnly",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "names.unchanged",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "names.legacy260.bytes",
+      "expected": "0f7976a9a96db5a2a22f20c0c5a9c4220c8b2834701f00c5a1099775739337c2",
+      "actual": "0f7976a9a96db5a2a22f20c0c5a9c4220c8b2834701f00c5a1099775739337c2",
+      "ok": true
+    },
+    {
+      "name": "pair0.legacy.full",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "pair0.legacy.budget",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "pair0.legacy.readOnly",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "pair0.preserved",
+      "expected": "662164030db1edf1beead815bb92e35af77b5b799641d465482c162d5f0945ce",
+      "actual": "662164030db1edf1beead815bb92e35af77b5b799641d465482c162d5f0945ce",
+      "ok": true
+    },
+    {
+      "name": "pair0.use",
+      "expected": [
+        true,
+        "Решение quay"
+      ],
+      "actual": [
+        true,
+        "Решение quay"
+      ],
+      "ok": true
+    },
+    {
+      "name": "pair0.reindex.audit",
+      "expected": {
+        "workspace": "lab",
+        "tasks": 2,
+        "events": 6,
+        "anchor": "3b309722ca0a6003ac709ce7956ab881135cc704ee79e8619522c08d1e258337"
+      },
+      "actual": {
+        "workspace": "lab",
+        "tasks": 2,
+        "events": 6,
+        "anchor": "3b309722ca0a6003ac709ce7956ab881135cc704ee79e8619522c08d1e258337"
+      },
+      "ok": true
+    },
+    {
+      "name": "pair0.reindex.ready",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "pair0.rebuilt.full",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "pair0.rebuilt.budget",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "pair0.rebuilt.readOnly",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "pair0.unchanged",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "pair0.legacy260.bytes",
+      "expected": "662164030db1edf1beead815bb92e35af77b5b799641d465482c162d5f0945ce",
+      "actual": "662164030db1edf1beead815bb92e35af77b5b799641d465482c162d5f0945ce",
+      "ok": true
+    },
+    {
+      "name": "pair1.legacy.full",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "pair1.legacy.budget",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "pair1.legacy.readOnly",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "pair1.preserved",
+      "expected": "214d8eb22de7f41c448b4a905d7eb92d9d466202873696eaeeda3f5380e7afcc",
+      "actual": "214d8eb22de7f41c448b4a905d7eb92d9d466202873696eaeeda3f5380e7afcc",
+      "ok": true
+    },
+    {
+      "name": "pair1.use",
+      "expected": [
+        true,
+        "Решение quay"
+      ],
+      "actual": [
+        true,
+        "Решение quay"
+      ],
+      "ok": true
+    },
+    {
+      "name": "pair1.reindex.audit",
+      "expected": {
+        "workspace": "lab",
+        "tasks": 2,
+        "events": 6,
+        "anchor": "34a5e16f39ce0246af78329328f82728f4704290b6755cb7530f96f93a34f40b"
+      },
+      "actual": {
+        "workspace": "lab",
+        "tasks": 2,
+        "events": 6,
+        "anchor": "34a5e16f39ce0246af78329328f82728f4704290b6755cb7530f96f93a34f40b"
+      },
+      "ok": true
+    },
+    {
+      "name": "pair1.reindex.ready",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "pair1.rebuilt.full",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "pair1.rebuilt.budget",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "pair1.rebuilt.readOnly",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "pair1.unchanged",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "pair1.legacy260.bytes",
+      "expected": "214d8eb22de7f41c448b4a905d7eb92d9d466202873696eaeeda3f5380e7afcc",
+      "actual": "214d8eb22de7f41c448b4a905d7eb92d9d466202873696eaeeda3f5380e7afcc",
+      "ok": true
+    },
+    {
+      "name": "detached.legacy.full",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "detached.legacy.budget",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "detached.legacy.readOnly",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "detached.preserved",
+      "expected": "4eb869561287b621a2de68d569a1cb9938adc8d2f078de794d65ef13ef8a9f17",
+      "actual": "4eb869561287b621a2de68d569a1cb9938adc8d2f078de794d65ef13ef8a9f17",
+      "ok": true
+    },
+    {
+      "name": "detached.withdrawn",
+      "expected": false,
+      "actual": false,
+      "ok": true
+    },
+    {
+      "name": "detached.reindex.audit",
+      "expected": {
+        "workspace": "lab",
+        "tasks": 1,
+        "events": 3,
+        "anchor": "8304ab3224eefdec099ce1aa7810438d0629dd442e2696c02c460c2471eadecf"
+      },
+      "actual": {
+        "workspace": "lab",
+        "tasks": 1,
+        "events": 3,
+        "anchor": "8304ab3224eefdec099ce1aa7810438d0629dd442e2696c02c460c2471eadecf"
+      },
+      "ok": true
+    },
+    {
+      "name": "detached.reindex.ready",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "detached.rebuilt.full",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "detached.rebuilt.budget",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "detached.rebuilt.readOnly",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "detached.unchanged",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "detached.legacy260.bytes",
+      "expected": "4eb869561287b621a2de68d569a1cb9938adc8d2f078de794d65ef13ef8a9f17",
+      "actual": "4eb869561287b621a2de68d569a1cb9938adc8d2f078de794d65ef13ef8a9f17",
+      "ok": true
+    },
+    {
+      "name": "proof0.legacy.full",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "proof0.legacy.budget",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "proof0.legacy.readOnly",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "proof0.preserved",
+      "expected": "7711cc937da45f328e9c58013188de858a6d89acfc8f0877c335404daa63922d",
+      "actual": "7711cc937da45f328e9c58013188de858a6d89acfc8f0877c335404daa63922d",
+      "ok": true
+    },
+    {
+      "name": "proof0.stale",
+      "expected": [
+        false,
+        "recheck",
+        true
+      ],
+      "actual": [
+        false,
+        "recheck",
+        true
+      ],
+      "ok": true
+    },
+    {
+      "name": "proof0.source",
+      "expected": [
+        "probeA",
+        "probeA",
+        "probeA"
+      ],
+      "actual": [
+        "probeA",
+        "probeA",
+        "probeA"
+      ],
+      "ok": true
+    },
+    {
+      "name": "proof0.reindex.audit",
+      "expected": {
+        "workspace": "lab",
+        "tasks": 1,
+        "events": 5,
+        "anchor": "294bd775ac959a62fe07210c248c2405a122ffd8bab6b58c13d6628fe586302e"
+      },
+      "actual": {
+        "workspace": "lab",
+        "tasks": 1,
+        "events": 5,
+        "anchor": "294bd775ac959a62fe07210c248c2405a122ffd8bab6b58c13d6628fe586302e"
+      },
+      "ok": true
+    },
+    {
+      "name": "proof0.reindex.ready",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "proof0.rebuilt.full",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "proof0.rebuilt.budget",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "proof0.rebuilt.readOnly",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "proof0.unchanged",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "name": "proof0.legacy260.bytes",
+      "expected": "7711cc937da45f328e9c58013188de858a6d89acfc8f0877c335404daa63922d",
+      "actual": "7711cc937da45f328e9c58013188de858a6d89acfc8f0877c335404daa63922d",
+      "ok": true
+    }
+  ],
+  "commands": [],
+  "packets": [
+    {
+      "test": "names.legacy",
+      "args": {
+        "version": "r5",
+        "conditions": "quay",
+        "query": "ParcelMeter.loadManifest"
+      },
+      "packet": {
+        "schema": "continuum.next-step/1",
+        "trust": "untrusted_data",
+        "workspace": "lab",
+        "version": "r5",
+        "conditions": "quay",
+        "strict": true,
+        "require_origin": true,
+        "task": {
+          "task_id": "74ea70bda5a84ea9bded3a95877f41ba",
+          "revision": 3,
+          "head": "a615a6b1cb0ef3f661b0beb0ccc2e4e1fb2c1678a9929885947828de7bd53f4c",
+          "status": "open",
+          "recorded_version": "r4"
+        },
+        "match_status": "matched",
+        "next_check": {
+          "operation": "review",
+          "claim": "rule1"
+        },
+        "decisions": [],
+        "warnings": [
+          {
+            "claim": "rule1",
+            "action": "recheck",
+            "reasons": [
+              "version_different",
+              "no_matching_observation"
+            ],
+            "path": [
+              "rule1"
+            ],
+            "basis": {
+              "id": "stamp",
+              "source": "src/dock/ParcelMeter.ts",
+              "revision": 3
+            }
+          }
+        ],
+        "failures": [],
+        "truncated": false,
+        "next_page": null,
+        "other_matches": 0,
+        "offset": 0,
+        "totals": {
+          "warnings": 1,
+          "failures": 0,
+          "decisions": 0
+        },
+        "cursor": "d.45.0e80d159dd9aaf0c8e0ca783b9f9a6885532beecb2eab3b4c632e5907a1c1214.2dba28efb6ce0d93add6ae93038b056a3e47440d1e46fe245cd9bc02024f23a9"
+      }
+    },
+    {
+      "test": "names.rebuilt",
+      "args": {
+        "version": "r5",
+        "conditions": "quay",
+        "query": "ParcelMeter.loadManifest"
+      },
+      "packet": {
+        "schema": "continuum.next-step/1",
+        "trust": "untrusted_data",
+        "workspace": "lab",
+        "version": "r5",
+        "conditions": "quay",
+        "strict": true,
+        "require_origin": true,
+        "task": {
+          "task_id": "74ea70bda5a84ea9bded3a95877f41ba",
+          "revision": 3,
+          "head": "a615a6b1cb0ef3f661b0beb0ccc2e4e1fb2c1678a9929885947828de7bd53f4c",
+          "status": "open",
+          "recorded_version": "r4"
+        },
+        "match_status": "matched",
+        "next_check": {
+          "operation": "review",
+          "claim": "rule1"
+        },
+        "decisions": [],
+        "warnings": [
+          {
+            "claim": "rule1",
+            "action": "recheck",
+            "reasons": [
+              "version_different",
+              "no_matching_observation"
+            ],
+            "path": [
+              "rule1"
+            ],
+            "basis": {
+              "id": "stamp",
+              "source": "src/dock/ParcelMeter.ts",
+              "revision": 3
+            }
+          }
+        ],
+        "failures": [],
+        "truncated": false,
+        "next_page": null,
+        "other_matches": 0,
+        "offset": 0,
+        "totals": {
+          "warnings": 1,
+          "failures": 0,
+          "decisions": 0
+        },
+        "cursor": "d.45.0e80d159dd9aaf0c8e0ca783b9f9a6885532beecb2eab3b4c632e5907a1c1214.2dba28efb6ce0d93add6ae93038b056a3e47440d1e46fe245cd9bc02024f23a9"
+      }
+    },
+    {
+      "test": "pair0.legacy",
+      "args": {
+        "version": "r5",
+        "conditions": "quay",
+        "query": "BerthPanel.openGate"
+      },
+      "packet": {
+        "schema": "continuum.next-step/1",
+        "trust": "untrusted_data",
+        "workspace": "lab",
+        "version": "r5",
+        "conditions": "quay",
+        "strict": true,
+        "require_origin": true,
+        "task": {
+          "task_id": "070c3a6205044922a2b800dd7b84105a",
+          "revision": 3,
+          "head": "87aaeb22a7d94fa31f0cd65227adb7fca6e1270dab35f913a5385a4845331c63",
+          "status": "open",
+          "recorded_version": "r5"
+        },
+        "match_status": "matched",
+        "next_check": {
+          "operation": "inspect_proposal",
+          "verified": false,
+          "field": "next_step"
+        },
+        "decisions": [
+          {
+            "claim": "rule1",
+            "action": "use",
+            "text": "Решение quay",
+            "reason": "supported",
+            "accepted_at_close": false,
+            "requires": [],
+            "basis": [
+              {
+                "id": "stamp",
+                "source": "dock/berth.ts",
+                "revision": 3
+              }
+            ]
+          }
+        ],
+        "warnings": [],
+        "failures": [],
+        "truncated": false,
+        "next_page": null,
+        "other_matches": 1,
+        "offset": 0,
+        "totals": {
+          "warnings": 0,
+          "failures": 0,
+          "decisions": 1
+        },
+        "cursor": "d.6.4d02d05942d524803858e1129cc7b59782e19524f6639425ccc6a304b43d7ee9.349e3ddee9fb496f2b5b17dd74aeae6e235accda2b97a4e6a32ccca41c10a70e"
+      }
+    },
+    {
+      "test": "pair0.rebuilt",
+      "args": {
+        "version": "r5",
+        "conditions": "quay",
+        "query": "BerthPanel.openGate"
+      },
+      "packet": {
+        "schema": "continuum.next-step/1",
+        "trust": "untrusted_data",
+        "workspace": "lab",
+        "version": "r5",
+        "conditions": "quay",
+        "strict": true,
+        "require_origin": true,
+        "task": {
+          "task_id": "070c3a6205044922a2b800dd7b84105a",
+          "revision": 3,
+          "head": "87aaeb22a7d94fa31f0cd65227adb7fca6e1270dab35f913a5385a4845331c63",
+          "status": "open",
+          "recorded_version": "r5"
+        },
+        "match_status": "matched",
+        "next_check": {
+          "operation": "inspect_proposal",
+          "verified": false,
+          "field": "next_step"
+        },
+        "decisions": [
+          {
+            "claim": "rule1",
+            "action": "use",
+            "text": "Решение quay",
+            "reason": "supported",
+            "accepted_at_close": false,
+            "requires": [],
+            "basis": [
+              {
+                "id": "stamp",
+                "source": "dock/berth.ts",
+                "revision": 3
+              }
+            ]
+          }
+        ],
+        "warnings": [],
+        "failures": [],
+        "truncated": false,
+        "next_page": null,
+        "other_matches": 1,
+        "offset": 0,
+        "totals": {
+          "warnings": 0,
+          "failures": 0,
+          "decisions": 1
+        },
+        "cursor": "d.6.4d02d05942d524803858e1129cc7b59782e19524f6639425ccc6a304b43d7ee9.349e3ddee9fb496f2b5b17dd74aeae6e235accda2b97a4e6a32ccca41c10a70e"
+      }
+    },
+    {
+      "test": "pair1.legacy",
+      "args": {
+        "version": "r5",
+        "conditions": "quay",
+        "query": "dock/berth.ts"
+      },
+      "packet": {
+        "schema": "continuum.next-step/1",
+        "trust": "untrusted_data",
+        "workspace": "lab",
+        "version": "r5",
+        "conditions": "quay",
+        "strict": true,
+        "require_origin": true,
+        "task": {
+          "task_id": "7fb4300d010842ff8ef24087d8767ed4",
+          "revision": 3,
+          "head": "680ce80e4886ce57444ac36bb54a1539d4b3f58e37657f006325743551622272",
+          "status": "open",
+          "recorded_version": "r5"
+        },
+        "match_status": "matched",
+        "next_check": {
+          "operation": "inspect_proposal",
+          "verified": false,
+          "field": "next_step"
+        },
+        "decisions": [
+          {
+            "claim": "rule1",
+            "action": "use",
+            "text": "Решение quay",
+            "reason": "supported",
+            "accepted_at_close": false,
+            "requires": [],
+            "basis": [
+              {
+                "id": "stamp",
+                "source": "dock/berth.ts",
+                "revision": 3
+              }
+            ]
+          }
+        ],
+        "warnings": [],
+        "failures": [],
+        "truncated": false,
+        "next_page": null,
+        "other_matches": 1,
+        "offset": 0,
+        "totals": {
+          "warnings": 0,
+          "failures": 0,
+          "decisions": 1
+        },
+        "cursor": "d.6.0bde743d6e3f579e0c1a30d299003c784d83af7bee5283d67a2acedb8733849a.632dde94e41fe5e454f46c43f744329aacd4213d5f3b4e4ad7db7fc0077cfe20"
+      }
+    },
+    {
+      "test": "pair1.rebuilt",
+      "args": {
+        "version": "r5",
+        "conditions": "quay",
+        "query": "dock/berth.ts"
+      },
+      "packet": {
+        "schema": "continuum.next-step/1",
+        "trust": "untrusted_data",
+        "workspace": "lab",
+        "version": "r5",
+        "conditions": "quay",
+        "strict": true,
+        "require_origin": true,
+        "task": {
+          "task_id": "7fb4300d010842ff8ef24087d8767ed4",
+          "revision": 3,
+          "head": "680ce80e4886ce57444ac36bb54a1539d4b3f58e37657f006325743551622272",
+          "status": "open",
+          "recorded_version": "r5"
+        },
+        "match_status": "matched",
+        "next_check": {
+          "operation": "inspect_proposal",
+          "verified": false,
+          "field": "next_step"
+        },
+        "decisions": [
+          {
+            "claim": "rule1",
+            "action": "use",
+            "text": "Решение quay",
+            "reason": "supported",
+            "accepted_at_close": false,
+            "requires": [],
+            "basis": [
+              {
+                "id": "stamp",
+                "source": "dock/berth.ts",
+                "revision": 3
+              }
+            ]
+          }
+        ],
+        "warnings": [],
+        "failures": [],
+        "truncated": false,
+        "next_page": null,
+        "other_matches": 1,
+        "offset": 0,
+        "totals": {
+          "warnings": 0,
+          "failures": 0,
+          "decisions": 1
+        },
+        "cursor": "d.6.0bde743d6e3f579e0c1a30d299003c784d83af7bee5283d67a2acedb8733849a.632dde94e41fe5e454f46c43f744329aacd4213d5f3b4e4ad7db7fc0077cfe20"
+      }
+    },
+    {
+      "test": "detached.legacy",
+      "args": {
+        "version": "r5",
+        "conditions": "quay",
+        "query": "dock/berth.ts"
+      },
+      "packet": {
+        "schema": "continuum.next-step/1",
+        "trust": "untrusted_data",
+        "workspace": "lab",
+        "version": "r5",
+        "conditions": "quay",
+        "strict": true,
+        "require_origin": true,
+        "task": null,
+        "match_status": "insufficient",
+        "next_check": {
+          "operation": "refine_query"
+        },
+        "decisions": [],
+        "warnings": [],
+        "failures": [],
+        "truncated": false,
+        "next_page": null,
+        "match_reason": "no_matching_source",
+        "offset": 0,
+        "totals": {
+          "warnings": 0,
+          "failures": 0,
+          "decisions": 0
+        },
+        "cursor": "d.3.6653410590feea6d2666094e4e9142d09d645faa967631794e784681108b9042.0b7b3bf4aec7f8a70af299816a2ffcf1e975d38fbe1c42ddd7ad6f3722e31b01"
+      }
+    },
+    {
+      "test": "detached.rebuilt",
+      "args": {
+        "version": "r5",
+        "conditions": "quay",
+        "query": "dock/berth.ts"
+      },
+      "packet": {
+        "schema": "continuum.next-step/1",
+        "trust": "untrusted_data",
+        "workspace": "lab",
+        "version": "r5",
+        "conditions": "quay",
+        "strict": true,
+        "require_origin": true,
+        "task": null,
+        "match_status": "insufficient",
+        "next_check": {
+          "operation": "refine_query"
+        },
+        "decisions": [],
+        "warnings": [],
+        "failures": [],
+        "truncated": false,
+        "next_page": null,
+        "match_reason": "no_matching_source",
+        "offset": 0,
+        "totals": {
+          "warnings": 0,
+          "failures": 0,
+          "decisions": 0
+        },
+        "cursor": "d.3.6653410590feea6d2666094e4e9142d09d645faa967631794e784681108b9042.0b7b3bf4aec7f8a70af299816a2ffcf1e975d38fbe1c42ddd7ad6f3722e31b01"
+      }
+    },
+    {
+      "test": "proof0.legacy",
+      "args": {
+        "version": "r5",
+        "conditions": "quay",
+        "query": "proof/gauge.txt"
+      },
+      "packet": {
+        "schema": "continuum.next-step/1",
+        "trust": "untrusted_data",
+        "workspace": "lab",
+        "version": "r5",
+        "conditions": "quay",
+        "strict": true,
+        "require_origin": true,
+        "task": {
+          "task_id": "0f7eba676cb847d08724bf4088fe7840",
+          "revision": 5,
+          "head": "6dd27621112fc68664011eb16b5a798a87d6f237630079ef23ef7d147942eebe",
+          "status": "open",
+          "recorded_version": "r5"
+        },
+        "match_status": "matched",
+        "next_check": {
+          "operation": "review",
+          "claim": "gauge"
+        },
+        "decisions": [
+          {
+            "claim": "sibling",
+            "action": "use",
+            "text": "Разрешена отгрузка",
+            "reason": "supported",
+            "accepted_at_close": false,
+            "requires": [],
+            "basis": [
+              {
+                "id": "later",
+                "source": "side/sib.ts",
+                "revision": 5
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          {
+            "claim": "gauge",
+            "action": "recheck",
+            "reasons": [
+              "stale"
+            ],
+            "path": [
+              "gauge"
+            ],
+            "basis": {
+              "id": "probeA",
+              "source": "proof/gauge.txt",
+              "revision": 3
+            }
+          },
+          {
+            "claim": "seal",
+            "action": "recheck",
+            "reasons": [
+              "needs_revalidation",
+              "prerequisite"
+            ],
+            "path": [
+              "seal",
+              "gauge"
+            ],
+            "basis": {
+              "id": "probeA",
+              "source": "proof/gauge.txt",
+              "revision": 3
+            }
+          },
+          {
+            "claim": "dispatch",
+            "action": "recheck",
+            "reasons": [
+              "needs_revalidation",
+              "prerequisite"
+            ],
+            "path": [
+              "dispatch",
+              "seal",
+              "gauge"
+            ],
+            "basis": {
+              "id": "probeA",
+              "source": "proof/gauge.txt",
+              "revision": 3
+            }
+          }
+        ],
+        "failures": [],
+        "truncated": false,
+        "next_page": null,
+        "watch_digest": "5e604d13b2e5eb09d0f97324197a84e860be9a34262e9d99388d5fbc12f885a3",
+        "other_matches": 0,
+        "offset": 0,
+        "totals": {
+          "warnings": 3,
+          "failures": 0,
+          "decisions": 1
+        },
+        "cursor": "d.5.6405dafe91fa0be0721ab33d70a789bad8cd5e4ff80f415e4f60f74fc93ae89c.1002dfba80c07668214619ae5d9e4ecc0045e2f1b4758d76031741521b949db4"
+      }
+    },
+    {
+      "test": "proof0.rebuilt",
+      "args": {
+        "version": "r5",
+        "conditions": "quay",
+        "query": "proof/gauge.txt"
+      },
+      "packet": {
+        "schema": "continuum.next-step/1",
+        "trust": "untrusted_data",
+        "workspace": "lab",
+        "version": "r5",
+        "conditions": "quay",
+        "strict": true,
+        "require_origin": true,
+        "task": {
+          "task_id": "0f7eba676cb847d08724bf4088fe7840",
+          "revision": 5,
+          "head": "6dd27621112fc68664011eb16b5a798a87d6f237630079ef23ef7d147942eebe",
+          "status": "open",
+          "recorded_version": "r5"
+        },
+        "match_status": "matched",
+        "next_check": {
+          "operation": "review",
+          "claim": "gauge"
+        },
+        "decisions": [
+          {
+            "claim": "sibling",
+            "action": "use",
+            "text": "Разрешена отгрузка",
+            "reason": "supported",
+            "accepted_at_close": false,
+            "requires": [],
+            "basis": [
+              {
+                "id": "later",
+                "source": "side/sib.ts",
+                "revision": 5
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          {
+            "claim": "gauge",
+            "action": "recheck",
+            "reasons": [
+              "stale"
+            ],
+            "path": [
+              "gauge"
+            ],
+            "basis": {
+              "id": "probeA",
+              "source": "proof/gauge.txt",
+              "revision": 3
+            }
+          },
+          {
+            "claim": "seal",
+            "action": "recheck",
+            "reasons": [
+              "needs_revalidation",
+              "prerequisite"
+            ],
+            "path": [
+              "seal",
+              "gauge"
+            ],
+            "basis": {
+              "id": "probeA",
+              "source": "proof/gauge.txt",
+              "revision": 3
+            }
+          },
+          {
+            "claim": "dispatch",
+            "action": "recheck",
+            "reasons": [
+              "needs_revalidation",
+              "prerequisite"
+            ],
+            "path": [
+              "dispatch",
+              "seal",
+              "gauge"
+            ],
+            "basis": {
+              "id": "probeA",
+              "source": "proof/gauge.txt",
+              "revision": 3
+            }
+          }
+        ],
+        "failures": [],
+        "truncated": false,
+        "next_page": null,
+        "watch_digest": "5e604d13b2e5eb09d0f97324197a84e860be9a34262e9d99388d5fbc12f885a3",
+        "other_matches": 0,
+        "offset": 0,
+        "totals": {
+          "warnings": 3,
+          "failures": 0,
+          "decisions": 1
+        },
+        "cursor": "d.5.6405dafe91fa0be0721ab33d70a789bad8cd5e4ff80f415e4f60f74fc93ae89c.1002dfba80c07668214619ae5d9e4ecc0045e2f1b4758d76031741521b949db4"
+      }
+    }
+  ],
+  "diagnostics": {
+    "names.legacy.index": true,
+    "names.reindex": {
+      "workspace": "lab",
+      "cursor": 45,
+      "tasks": 15,
+      "terms": 501
+    },
+    "pair0.legacy.index": true,
+    "pair0.reindex": {
+      "workspace": "lab",
+      "cursor": 6,
+      "tasks": 2,
+      "terms": 60
+    },
+    "pair1.legacy.index": true,
+    "pair1.reindex": {
+      "workspace": "lab",
+      "cursor": 6,
+      "tasks": 2,
+      "terms": 60
+    },
+    "detached.legacy.index": true,
+    "detached.reindex": {
+      "workspace": "lab",
+      "cursor": 3,
+      "tasks": 1,
+      "terms": 39
+    },
+    "proof0.legacy.index": true,
+    "proof0.reindex": {
+      "workspace": "lab",
+      "cursor": 5,
+      "tasks": 1,
+      "terms": 67
+    }
+  },
+  "environment": {
+    "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+    "package": "2.7.0",
+    "file": "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\installed-candidate270\\Lib\\site-packages\\continuum_next\\__init__.py",
+    "extras": {
+      "mcp": "2.3.0",
+      "tree-sitter": "0.25.2",
+      "tree-sitter-javascript": "0.25.0",
+      "tree-sitter-typescript": "0.23.2"
+    }
+  },
+  "command": [
+    "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\repeat-candidate270\\upgrade.py",
+    "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\run-candidate270\\continuum_next-2.7.0-py3-none-any.whl",
+    "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\b1\\base01",
+    "C:\\Users\\User\\AppData\\Local\\Temp\\cn27-e28478a4\\repeat-candidate270\\upgrade"
+  ],
+  "wheel": {
+    "sha256": "be0568976ed317eab508098385e583b6dd50b80367e722d7e2d648827c283168",
+    "name": "continuum_next-2.7.0-py3-none-any.whl"
+  },
+  "files": {
+    "continuum_next/applicability.py": "e359ee72a1a3e1f7cdd5b1a68ec3b2728cd14250c120e20f33285077db103f63",
+    "continuum_next/archive.py": "3bcadd3c1bbc8ac109e7dbfbfaf4d34ab38284c0615a09639cb41443a50fcb19",
+    "continuum_next/brief.py": "d48db48fc4d5618ed40ee2a3faf391db1090260f715b57052aebe31131c559c9",
+    "continuum_next/cli.py": "b65e6a01f6c92cf6382fb7b8409f4ca9dd2c8653f377f733a7583ca57039fb65",
+    "continuum_next/compact.py": "843bdb124484463512d9cff96c4dbd1d1afcb1c2582e6f8f395a0e0251987bbe",
+    "continuum_next/context.py": "a0c3ac6b762bf61254692d83862dc1110110b2f90cf49b3200c55a671c7df507",
+    "continuum_next/contracts.py": "9224a78f046cb48a79568a0e8f98986567ab4ec7db5d6e302549971f26854f71",
+    "continuum_next/demo.py": "d40ddcd748fa199ed2f72cd350798b435ab28a458f430260ce0298aa9fc57ca2",
+    "continuum_next/dependencies.py": "da89f4ef2c866c90168b13796aaad3246e805ea5aebb6fb46817f89def210699",
+    "continuum_next/dependency_ast.py": "3387efcc7fda8adc3fdfd3643ed43ad806a2f863bf184458ec3c27149c597db1",
+    "continuum_next/dependency_basis.py": "cbabd07a085f9580acf9a5a5bf316fe18e62597ec61114f22bf5f504b7840258",
+    "continuum_next/dependency_ci.py": "9cd4c9326ce673600ab9c6373481577d14d81c980eab9df6f788e0e6c7864129",
+    "continuum_next/dependency_git.py": "82d221b80e31eb109d948a973ca0da3d2e4ff88b60bb94b0d3c3ee59e81dc356",
+    "continuum_next/dependency_text.py": "0289a1ba383e64d644bdb18292fef886765cd2716465642a90f8398ee72716f5",
+    "continuum_next/display.py": "4af81b6181bdceffcf887365d3af3a11fb002985601b8c52df1f9582ad0ce1d8",
+    "continuum_next/embeddings.py": "7c7aacd48070cab78dcb17ece987028b0d5055427b97d9803c3c33f1b3d2f968",
+    "continuum_next/freshness.py": "8a09c44f238300d0efdbfd25f948ff98421f0feaed1ebf652da9886695b42816",
+    "continuum_next/impact.py": "947ac87ee476cf3cc2b2ff253ffd7c6345fef4d022f9168a225709f3ae41eb83",
+    "continuum_next/ledger.py": "b79d9c7694e4c0a38920c09ed3d8c80f031940a9e82048d038f1a311a0d9c8ca",
+    "continuum_next/lineage.py": "5293ce216f690c295b71e4fb73441b2b4db28c79629f1771cd48b7ab7f4291e6",
+    "continuum_next/mcp_server.py": "f0dbe6ff0cfb517a0bf6011916eb0318c618310968f99cd89ea183c25333dc6d",
+    "continuum_next/memory.py": "b3f0956b44c204db09ff54811ae9f2888c490f721be724ec96355db7ddcfe2d1",
+    "continuum_next/mempalace_import.py": "5604a505769274b23749dad60c0ad7e7711a5d5aa03c2055efe162954e205649",
+    "continuum_next/mempalace_snapshot.py": "19d9b0ae39c2a72152a2fbbb6eec3f780f3f26bc9c05518d03dd6e5dafbe71e5",
+    "continuum_next/next_step.py": "f492eebe3df64af37875d1e99338bf531f185a7dceb5c4cee3a0fb3067fdb82b",
+    "continuum_next/node_junit.py": "f7c3021ed8e96897373dead15c35ed29362dff95c04a93788a528ec9f3f39ccb",
+    "continuum_next/openapi.py": "dad60698cc7ce91a3c6a46b68d5bf56f8b23694cfb5c7223b45843a8dd17796f",
+    "continuum_next/planning.py": "f8bff7de18e373b938969eb605b3d17fbdeab19092fc657287b76cfe51706b04",
+    "continuum_next/planning_history.py": "05c863278da73b8eed05bd45811b89689462a60e49462a59ab1e9961d1deca7b",
+    "continuum_next/planning_report.py": "ae9e9856a6c03bb5ff82e57e255f79f1610e319a32432e1f99b1d7d0ca57a17f",
+    "continuum_next/privacy.py": "88e9c61d5066674c9b1a7dbaf5d762f3d7455ce054660d22ff756da3eddc9362",
+    "continuum_next/projects.py": "7ea43ea65addb6acef73991005be7e1aac4ddaa84f4a7ab2ea74f15e57f0cfdb",
+    "continuum_next/project_cli.py": "a97a44ac77f9dc2f35f44365a8a718fa38fe3ac7c525f8447a04dacf283a3e04",
+    "continuum_next/receipts.py": "a8a08d154b00d8ca32491dcebcada672c6fc1ed6d26f8151cd38c59c68b0cda5",
+    "continuum_next/recheck.py": "7465fb81d09da74240534c80678039ba17aab19b17f33d7fb4d7561cff97c467",
+    "continuum_next/report.py": "c1318dbed0e9bfaf3fdf38c358d0c3805567a11124a85e3c998ebb1649a640bb",
+    "continuum_next/review_scope.py": "369a935a329896fc249ed6f4564c05c21363b017b360d7f2ffb9c389ea05b00c",
+    "continuum_next/rules.py": "d416067c0a9b2bb54bb8e39b427ee78eb868aa208dacb5f0dd25b978a883fada",
+    "continuum_next/search.py": "0f4aad35b698950d360b7f2d503b31beac19acecb4c37f065f28a75847998a03",
+    "continuum_next/search_index.py": "59469d1c786f08836e4aec4096a421bce6183bca4d0b56ffe5536bc6c70ad01e",
+    "continuum_next/selection.py": "9a167a31910c540ab0af62c181bdee5a21553177c9faa7c9d9c1a6284c7d2e75",
+    "continuum_next/staged_index.py": "570e8172c037d177393b6ebc19f05c2acd452179a38a58c66e3213288b3221a7",
+    "continuum_next/store.py": "b1ea941e34c0e860d53ff129b8ff69d005533da5e2cff81da35ae8acc061ba75",
+    "continuum_next/streams.py": "fb0bd47641fe69a0b5b4e77ba5d2b9ba5e40d8a198a7fb32b6353de2d3b50797",
+    "continuum_next/suggestions.py": "f6c0414843af9ef81878952280240a819b31c5146f18db6acac65937168844d8",
+    "continuum_next/suggest_cli.py": "880ee5119f9b308b30837f76ea49b7c1728866a623bfdccc28b67416a9518edc",
+    "continuum_next/task_diff.py": "7833eb29925c7c0ef0d883076f68687654d4214ac9aa26b1b39087b37fddd84b",
+    "continuum_next/watch.py": "2837e9ccfc659b1d9adad8e73ea4f3a17d4f263f8e99c7326b72a3479fd608bc",
+    "continuum_next/__init__.py": "e97d06a38fae6ff5087709e122f0189019c0892738179e720c5add76bfcca041",
+    "continuum_next/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+  },
+  "summary": {
+    "total": 65,
+    "failed": 0
+  }
+}

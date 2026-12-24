@@ -1,0 +1,17 @@
+test_ambiguous_stale_evidence_omits_basis (test_261_warnings.WarningBasis.test_ambiguous_stale_evidence_omits_basis) ... ok
+test_ambiguous_version_mismatch_has_no_arbitrary_reference (test_261_warnings.WarningBasis.test_ambiguous_version_mismatch_has_no_arbitrary_reference) ... ok
+test_counterexample_is_the_cause_of_a_direct_conflict (test_261_warnings.WarningBasis.test_counterexample_is_the_cause_of_a_direct_conflict) ... ok
+test_disagreeing_alternatives_have_no_single_responsible_observation (test_261_warnings.WarningBasis.test_disagreeing_alternatives_have_no_single_responsible_observation) ... ok
+test_exclusion_by_invalidation_references_the_invalidated_observation (test_261_warnings.WarningBasis.test_exclusion_by_invalidation_references_the_invalidated_observation) ... ok
+test_origin_issue_precedes_local_basis (test_261_warnings.WarningBasis.test_origin_issue_precedes_local_basis) ... ok
+test_stale_counterexample_not_one_of_two_supports (test_261_warnings.WarningBasis.test_stale_counterexample_not_one_of_two_supports) ... ok
+test_three_levels_use_the_terminal_revision_not_a_later_unrelated_source (test_261_warnings.WarningBasis.test_three_levels_use_the_terminal_revision_not_a_later_unrelated_source) ... ok
+test_unique_version_mismatch_before_a_different_issue (test_261_warnings.WarningBasis.test_unique_version_mismatch_before_a_different_issue) ... ok
+test_watch_change_after_withdrawal_survives_reindex_and_delta_without_writes (test_261_warnings.WarningBasis.test_watch_change_after_withdrawal_survives_reindex_and_delta_without_writes) ... ok
+test_watch_unavailable_skips_withdrawn_source (test_261_warnings.WarningBasis.test_watch_unavailable_skips_withdrawn_source) ... ok
+test_withdrawals_are_not_linked_to_unrelated_evidence_or_disclosed (test_261_warnings.WarningBasis.test_withdrawals_are_not_linked_to_unrelated_evidence_or_disclosed) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.709s
+
+OK

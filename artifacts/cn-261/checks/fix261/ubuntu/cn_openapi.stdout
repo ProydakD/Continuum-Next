@@ -1,0 +1,324 @@
+{
+  "schema": "cn.openapi.diagnostic/1",
+  "algorithm": "continuum.openapi/1",
+  "python": "3.12.3",
+  "code_sha256": {
+    "experiments/cn_openapi.py": "396fedc2bf7e783051e49482a72dbf4cad01f2eda7024db7ae01a145d00426ef",
+    "continuum_next/openapi.py": "dad60698cc7ce91a3c6a46b68d5bf56f8b23694cfb5c7223b45843a8dd17796f",
+    "continuum_next/watch.py": "2837e9ccfc659b1d9adad8e73ea4f3a17d4f263f8e99c7326b72a3479fd608bc"
+  },
+  "scale": [
+    {
+      "phase": "cold",
+      "elapsed_ns": 4635632,
+      "physical_reads": 1,
+      "parses": 1,
+      "cache_hits": 0,
+      "fragments": 96,
+      "file_sha256": "b49bbb6ce16d1e9c6a6da86b9f3d5e3f7a86c3664db470c704b60f2127c1262b",
+      "measured": 96,
+      "signal_sha256": "05cf816cfe95e5cdae66ffdd3ee41368cc2839b56892b0ed60cede058ad64c9a"
+    },
+    {
+      "phase": "warm",
+      "elapsed_ns": 3900661,
+      "physical_reads": 1,
+      "parses": 0,
+      "cache_hits": 1,
+      "fragments": 96,
+      "file_sha256": "b49bbb6ce16d1e9c6a6da86b9f3d5e3f7a86c3664db470c704b60f2127c1262b",
+      "measured": 96,
+      "signal_sha256": "05cf816cfe95e5cdae66ffdd3ee41368cc2839b56892b0ed60cede058ad64c9a"
+    },
+    {
+      "phase": "single_change",
+      "elapsed_ns": 5173250,
+      "physical_reads": 1,
+      "parses": 1,
+      "cache_hits": 0,
+      "fragments": 96,
+      "file_sha256": "3cc38fef3ecb0fbf0370f805069cec3d543e5ad5c3aea7682331723b161e3f96",
+      "measured": 95,
+      "signal_sha256": "ad57ff22a6af8234c5436087abfcd8f56b4315e5ab04d09ed750b7fffa99090c"
+    },
+    {
+      "phase": "broken_document",
+      "elapsed_ns": 2572112,
+      "physical_reads": 1,
+      "parses": 1,
+      "cache_hits": 0,
+      "fragments": 96,
+      "file_sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96",
+      "measured": 0,
+      "signal_sha256": "2506c7928f53bffb3f3c40dbfbe649b9fc8c998d1177291b84c463ce3ad40a75"
+    }
+  ],
+  "intervals": {
+    "intervals": 588,
+    "empty_intervals": 405,
+    "observations": 2352,
+    "proofs_expected": 376,
+    "mismatches": [],
+    "physical_reads": 12
+  },
+  "coverage": {
+    "positive": 25,
+    "negative": 3,
+    "unnecessary_refusals": 8,
+    "false_permissions": 0,
+    "rows": [
+      {
+        "case": "strengthen",
+        "source": "stock:nonnegative_integer",
+        "proof_expected": true,
+        "state": "measured",
+        "reason": "verified",
+        "boundary": "fragment",
+        "file_sha256": "d675dc16022ed1076cef039c4c5649ce20e08ef02b52710d58276415ec7384b0"
+      },
+      {
+        "case": "strengthen",
+        "source": "control:nonnegative_integer",
+        "proof_expected": true,
+        "state": "measured",
+        "reason": "verified",
+        "boundary": "fragment",
+        "file_sha256": "d675dc16022ed1076cef039c4c5649ce20e08ef02b52710d58276415ec7384b0"
+      },
+      {
+        "case": "finite",
+        "source": "stock:nonnegative_integer",
+        "proof_expected": true,
+        "state": "measured",
+        "reason": "verified",
+        "boundary": "fragment",
+        "file_sha256": "5453197e049ed34fe1a2c7e10cc370ed15a6070d6765e4bf18b9bda64b0063e2"
+      },
+      {
+        "case": "finite",
+        "source": "control:nonnegative_integer",
+        "proof_expected": true,
+        "state": "measured",
+        "reason": "verified",
+        "boundary": "fragment",
+        "file_sha256": "5453197e049ed34fe1a2c7e10cc370ed15a6070d6765e4bf18b9bda64b0063e2"
+      },
+      {
+        "case": "annotation",
+        "source": "stock:nonnegative_integer",
+        "proof_expected": true,
+        "state": "measured",
+        "reason": "verified",
+        "boundary": "fragment",
+        "file_sha256": "095fa763af8e999e7a984d06e03012c16353c218cf5d5318f483c8c1127bdf85"
+      },
+      {
+        "case": "annotation",
+        "source": "control:nonnegative_integer",
+        "proof_expected": true,
+        "state": "measured",
+        "reason": "verified",
+        "boundary": "fragment",
+        "file_sha256": "095fa763af8e999e7a984d06e03012c16353c218cf5d5318f483c8c1127bdf85"
+      },
+      {
+        "case": "oas30",
+        "source": "stock:nonnegative_integer",
+        "proof_expected": true,
+        "state": "measured",
+        "reason": "verified",
+        "boundary": "fragment",
+        "file_sha256": "aba3f0424e38e611eb622388e8577760e28e344751d1ac7dde288636d31e3598"
+      },
+      {
+        "case": "oas30",
+        "source": "control:nonnegative_integer",
+        "proof_expected": true,
+        "state": "measured",
+        "reason": "verified",
+        "boundary": "fragment",
+        "file_sha256": "aba3f0424e38e611eb622388e8577760e28e344751d1ac7dde288636d31e3598"
+      },
+      {
+        "case": "allOf",
+        "source": "stock:nonnegative_integer",
+        "proof_expected": true,
+        "state": "unavailable",
+        "reason": "unsupported_schema",
+        "boundary": "fragment",
+        "file_sha256": "48eac46e1d734b3b4ecf4b5f00dd1bcf562fcd90ee41eb13f888ea172c77d4df"
+      },
+      {
+        "case": "allOf",
+        "source": "control:nonnegative_integer",
+        "proof_expected": true,
+        "state": "measured",
+        "reason": "verified",
+        "boundary": "fragment",
+        "file_sha256": "48eac46e1d734b3b4ecf4b5f00dd1bcf562fcd90ee41eb13f888ea172c77d4df"
+      },
+      {
+        "case": "anyOf",
+        "source": "stock:nonnegative_integer",
+        "proof_expected": true,
+        "state": "unavailable",
+        "reason": "unsupported_schema",
+        "boundary": "fragment",
+        "file_sha256": "ffd61924e4d2cafc5684c38ba13aecd9e61625b829a1e171c59684b3b254fdab"
+      },
+      {
+        "case": "anyOf",
+        "source": "control:nonnegative_integer",
+        "proof_expected": true,
+        "state": "measured",
+        "reason": "verified",
+        "boundary": "fragment",
+        "file_sha256": "ffd61924e4d2cafc5684c38ba13aecd9e61625b829a1e171c59684b3b254fdab"
+      },
+      {
+        "case": "oneOf",
+        "source": "stock:nonnegative_integer",
+        "proof_expected": true,
+        "state": "unavailable",
+        "reason": "unsupported_schema",
+        "boundary": "fragment",
+        "file_sha256": "04149c43944921add7b2e8fdf943125abb40ed7d56cb47c91f53077599612692"
+      },
+      {
+        "case": "oneOf",
+        "source": "control:nonnegative_integer",
+        "proof_expected": true,
+        "state": "measured",
+        "reason": "verified",
+        "boundary": "fragment",
+        "file_sha256": "04149c43944921add7b2e8fdf943125abb40ed7d56cb47c91f53077599612692"
+      },
+      {
+        "case": "const",
+        "source": "stock:nonnegative_integer",
+        "proof_expected": true,
+        "state": "unavailable",
+        "reason": "unsupported_schema",
+        "boundary": "fragment",
+        "file_sha256": "4b7a379f0a01310f71511e6a219b0da60d0ca7af45eb4e2149507eed6ceac1f0"
+      },
+      {
+        "case": "const",
+        "source": "control:nonnegative_integer",
+        "proof_expected": true,
+        "state": "measured",
+        "reason": "verified",
+        "boundary": "fragment",
+        "file_sha256": "4b7a379f0a01310f71511e6a219b0da60d0ca7af45eb4e2149507eed6ceac1f0"
+      },
+      {
+        "case": "multipleOf",
+        "source": "stock:nonnegative_integer",
+        "proof_expected": true,
+        "state": "unavailable",
+        "reason": "unsupported_schema",
+        "boundary": "fragment",
+        "file_sha256": "5916d05e08c2cd08d8819b69b80fc0d891e7de3fb360f30cbf5ea12152bd4704"
+      },
+      {
+        "case": "multipleOf",
+        "source": "control:nonnegative_integer",
+        "proof_expected": true,
+        "state": "measured",
+        "reason": "verified",
+        "boundary": "fragment",
+        "file_sha256": "5916d05e08c2cd08d8819b69b80fc0d891e7de3fb360f30cbf5ea12152bd4704"
+      },
+      {
+        "case": "cross_file",
+        "source": "stock:nonnegative_integer",
+        "proof_expected": true,
+        "state": "unavailable",
+        "reason": "external_reference",
+        "boundary": "fragment",
+        "file_sha256": "bc75bacbf33d04b3b4dd652449c7e7a6481275cc19a8c6c5c1ce252d29bb9574"
+      },
+      {
+        "case": "cross_file",
+        "source": "control:nonnegative_integer",
+        "proof_expected": true,
+        "state": "measured",
+        "reason": "verified",
+        "boundary": "fragment",
+        "file_sha256": "bc75bacbf33d04b3b4dd652449c7e7a6481275cc19a8c6c5c1ce252d29bb9574"
+      },
+      {
+        "case": "yaml",
+        "source": "stock:nonnegative_integer",
+        "proof_expected": true,
+        "state": "unavailable",
+        "reason": "yaml_unsupported",
+        "boundary": "file",
+        "file_sha256": "664ac0b19d16e87900e378bebf6bd7b110990c0e9c5d2c92713b38bbd62510bb"
+      },
+      {
+        "case": "yaml",
+        "source": "control:nonnegative_integer",
+        "proof_expected": true,
+        "state": "unavailable",
+        "reason": "yaml_unsupported",
+        "boundary": "file",
+        "file_sha256": "664ac0b19d16e87900e378bebf6bd7b110990c0e9c5d2c92713b38bbd62510bb"
+      },
+      {
+        "case": "nullable",
+        "source": "stock:nonnegative_integer",
+        "proof_expected": false,
+        "state": "not_guaranteed",
+        "reason": "nullable",
+        "boundary": "fragment",
+        "file_sha256": "980ec4d04b269c7b3276037a3eef67bb6a1b0848fc5215a2987dc3ce53f59ee6"
+      },
+      {
+        "case": "nullable",
+        "source": "control:nonnegative_integer",
+        "proof_expected": true,
+        "state": "measured",
+        "reason": "verified",
+        "boundary": "fragment",
+        "file_sha256": "980ec4d04b269c7b3276037a3eef67bb6a1b0848fc5215a2987dc3ce53f59ee6"
+      },
+      {
+        "case": "weaken",
+        "source": "stock:nonnegative_integer",
+        "proof_expected": false,
+        "state": "not_guaranteed",
+        "reason": "negative_possible",
+        "boundary": "fragment",
+        "file_sha256": "e5398016559d94d79598438354ca721ace3f08899fa36ead0d8a5cf8db2041a4"
+      },
+      {
+        "case": "weaken",
+        "source": "control:nonnegative_integer",
+        "proof_expected": true,
+        "state": "measured",
+        "reason": "verified",
+        "boundary": "fragment",
+        "file_sha256": "e5398016559d94d79598438354ca721ace3f08899fa36ead0d8a5cf8db2041a4"
+      },
+      {
+        "case": "missing_ref",
+        "source": "stock:nonnegative_integer",
+        "proof_expected": false,
+        "state": "unavailable",
+        "reason": "reference_missing",
+        "boundary": "fragment",
+        "file_sha256": "8c22478e4bcfcb2c2906d6c7feab8ed53c274adf1a7dfc8f27c49a7ee31b3739"
+      },
+      {
+        "case": "missing_ref",
+        "source": "control:nonnegative_integer",
+        "proof_expected": true,
+        "state": "measured",
+        "reason": "verified",
+        "boundary": "fragment",
+        "file_sha256": "8c22478e4bcfcb2c2906d6c7feab8ed53c274adf1a7dfc8f27c49a7ee31b3739"
+      }
+    ]
+  }
+}
