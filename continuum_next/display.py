@@ -48,6 +48,10 @@ def render_context(result: dict) -> str:
     if result.get("for_use"):
         lines.append("Для применения: показаны тексты только доступных выводов и оснований. "
                      "Для расследования откройте обычный context.")
+    if "match_status" in result:
+        lines.append("Отбор: " + result["match_status"])
+        if result.get("match_reason"):
+            lines.append(result["match_reason"])
     if watch := result.get("watch"):
         lines.append(watch_notice(watch))
     if encoder := result.get("encoder"):
@@ -64,6 +68,8 @@ def render_context(result: dict) -> str:
             detail = (f"{rule['scope']} · причина: {rule['reason']}" if "reason" in rule
                       else f"подробности: show {card['task_id']}")
             lines.append(f"Правило {rule['key']} · {rule['state']} · {detail}")
+            if issue := rule.get("origin_issue"):
+                lines.append(f"Цепочка нарушена: {issue['task_id']} / {issue['claim']} · {issue['reason']}")
         if origin := card.get("origin"):
             location = (f"{origin['wing']} / {origin.get('room', 'без темы')}" if "wing" in origin
                         else f"подробности: show {card['task_id']}")

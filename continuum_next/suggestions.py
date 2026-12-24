@@ -36,6 +36,7 @@ _WARNINGS = {
     "changed_criterion": "Условия или критерий проверки изменились. Сверьте исходную цель и порог.",
     "review_threshold": "У вывода нет точного машинного критерия. Вручную сверьте порог и смысл замера.",
     "new_check": "Нет привязки к прежнему выводу в этих условиях. Если проверку переименовали, сверьте ID для claim.",
+    "unresolved_binding": "Нет подтверждённой привязки. Сверьте проверку и условия с владельцем.",
     "scope_mismatch": "Условия не совпадают с областью вывода. Проверьте явную привязку перед записью.",
     "ambiguous_criterion": "Для проверки в этой среде есть разные критерии. Уточните цель и порог.",
     "ambiguous_target": "Несколько выводов совпадают. Проверьте контракт и укажите один ID в claim.",
@@ -58,18 +59,72 @@ def _signal_float(literal: str) -> float:
     raise ValueError("signals: потеря точности числа, используйте целые единицы измерения")
 
 
-def _report(signals: list[dict] | bytes) -> tuple[list[dict], str]:
+def _report(signals: list[dict] | bytes, *, field: str = "signals", minimum: int = 1) -> tuple[list[dict], str]:
+    if not isinstance(signals, (list, bytes)):
+        raise ValueError(f"{field}: expected an array")
     try:
         raw = signals if isinstance(signals, bytes) else canonical(signals).encode()
         if len(raw) > MAX_BYTES:
-            raise ValueError("signals exceed 64 KiB")
+            raise ValueError(f"{field} exceed 64 KiB")
         rows = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_fields, parse_float=_signal_float)
         canonical(rows).encode()  # Отсеять NaN, бесконечности и непарные суррогаты.
     except RecursionError as exc:
         raise ValueError("слишком глубокая вложенность JSON") from exc
-    if not isinstance(rows, list) or not 1 <= len(rows) <= 64 or not all(isinstance(s, dict) for s in rows):
-        raise ValueError("expected an array of 1..64 signals")
+    except TypeError as exc:
+        raise ValueError(f"{field}: expected JSON values") from exc
+    if not isinstance(rows, list) or not minimum <= len(rows) <= 64 or not all(isinstance(s, dict) for s in rows):
+        raise ValueError(f"expected an array of {minimum}..64 {field}")
     return rows, sha256(raw).hexdigest()
+
+
+class _BindingMismatch(ValueError):
+    """Карта корректна по форме, но не соответствует этому отчёту или ревизии."""
+
+
+class _BindingKey(NamedTuple):
+    check: str
+    source: str
+    conditions: str
+    project_version: str
+
+
+def _owner_bindings(rows: list[dict], bindings: list[dict] | bytes, task: dict,
+                    ledger: Ledger) -> tuple[dict[int, str], list]:
+    """Сверить карту с исходной ревизией, не добавляя claim в отчёт."""
+    owners = {}
+    items, _ = _report(bindings, field="bindings", minimum=0)
+    for item in items:
+        check_fields(item, {*_BindingKey._fields, "claim"})
+        key = _BindingKey(*(require_text(item[k], k, 128 if k == "project_version" else 500)
+                            for k in _BindingKey._fields))
+        claim = identifier(item["claim"])
+        if key in owners:
+            raise ValueError("bindings: duplicate check, source, conditions and project_version")
+        if claim not in ledger.claims or claim in ledger.withdrawn:
+            raise _BindingMismatch("bindings: unknown or withdrawn claim")
+        if ledger.claims[claim].get("scope", key.conditions) != key.conditions:
+            raise _BindingMismatch("bindings: claim scope does not match conditions")
+        if task.get("version") and task["version"] != key.project_version:
+            raise _BindingMismatch("bindings: project_version does not match task")
+        owners[key] = claim
+    matched = set()
+    targets = {}
+    for index, row in enumerate(rows):
+        if "check" not in row or "hypothesis" in row:
+            continue
+        values = (row.get("check"), row.get("source"), row.get("conditions"),
+                  row.get("project_version", task.get("version")))
+        if not all(isinstance(value, str) for value in values):
+            continue
+        key = _BindingKey(*(value.strip() for value in values))
+        if key in owners:
+            if "claim" in row and row["claim"] != owners[key]:
+                raise _BindingMismatch("bindings: conflicting explicit claim")
+            targets[index] = owners[key]
+            matched.add(key)
+    if owners.keys() != matched:
+        raise _BindingMismatch("bindings: no signal with matching check, source, conditions and project_version")
+    return targets, sorted(owners.items())
 
 
 class _Summary(NamedTuple):
@@ -209,8 +264,12 @@ def _duplicate(entry: dict, ledger: Ledger) -> bool:
 
 
 def _target(label: str, ledger: Ledger, binding: str | None = None, *,
-            conditions: str | None = None) -> tuple[str | None, str | None]:
+            conditions: str | None = None, owner: str | None = None) -> tuple[str | None, str | None]:
     matches = [key for key, c in ledger.claims.items() if label in (key, c.get("test"))]
+    if owner is not None:
+        # Имя, занятое на другом стенде, не мешает согласованному переименованию здесь.
+        matches = [key for key in matches if ledger.claims[key].get("scope", conditions) == conditions]
+        binding = owner
     if binding is not None:
         if binding not in ledger.claims:
             return None, "unknown_target"
@@ -290,10 +349,10 @@ def _attempt(row: dict, target: str | None, check: str, summary: str, project: s
 
 
 def _check(row: dict, ledger: Ledger, project: str | None, source: str, conditions: str,
-           receipt: str | None, identity: dict) -> dict | str:
+           receipt: str | None, identity: dict, owner: str | None) -> dict | str:
     check = require_text(row.get("check"), "check", 500)
     target, error = _target(check, ledger, identifier(row["claim"]) if "claim" in row else None,
-                            conditions=conditions)
+                            conditions=conditions, owner=owner)
     if error == "scope_mismatch":
         # Тесту можно предложить отдельный вывод о новом окружении. Для
         # замера не переносим порог между стендами, для сбоя — цель попытки.
@@ -301,7 +360,7 @@ def _check(row: dict, ledger: Ledger, project: str | None, source: str, conditio
             return "changed_criterion" if "actual" in row else error
     elif error:
         return error
-    if target and "claim" not in row and ledger.claims[target].get("test", check) != check:
+    if target and owner is None and "claim" not in row and ledger.claims[target].get("test", check) != check:
         return "different_check"
     partial = False
     if "blocked" in row:
@@ -331,10 +390,11 @@ def _check(row: dict, ledger: Ledger, project: str | None, source: str, conditio
         claim = _entry("claim", text=f"{check} {criterion}", scope=conditions, test=check, requires=[])
         entries.append(claim)
         target = claim["id"]
-    elif target.startswith("sg-claim-") and (
-        ledger.claims[target]["text"] != f"{check} {criterion}" or ledger.claims[target].get("scope") != conditions
-    ):
-        return "changed_criterion"
+    elif target.startswith("sg-claim-"):
+        previous = ledger.claims[target]
+        label = previous.get("test", check) if owner else check
+        if previous["text"] != f"{label} {criterion}" or previous.get("scope") != conditions:
+            return "changed_criterion"
     elif (declared := _declared_criterion(ledger.claims[target])) is not None and declared != criterion:
         return "changed_criterion"
     entries.append(_entry("evidence", claim=target, source=source, conditions=conditions, **identity,
@@ -375,7 +435,7 @@ def _unusable(ledger: Ledger, source: str, conditions: str, identity: dict) -> b
     return False
 
 
-def _candidate(row: dict, task: dict, ledger: Ledger, receipts: dict) -> dict | str:
+def _candidate(row: dict, task: dict, ledger: Ledger, receipts: dict, owner: str | None) -> dict | str:
     if any(contains_secret(value) for value in row.values() if isinstance(value, str)):
         return "sensitive_input"
     if not row.get("source") or not row.get("conditions"):
@@ -403,13 +463,13 @@ def _candidate(row: dict, task: dict, ledger: Ledger, receipts: dict) -> dict | 
             return "stale_source"
         if project and not task.get("version"):
             identity["project_version"] = project
-        draft = _check(row, ledger, project, source, conditions, receipt, identity)
+        draft = _check(row, ledger, project, source, conditions, receipt, identity, owner)
         if isinstance(draft, dict):
             target = draft["claims"][0]
             claim = ledger.claims.get(target)
             if receipt:
                 draft["receipt"] = receipt
-            if "claim" in row:
+            if owner or "claim" in row:
                 draft["auto_blocked"] = "manual_binding"
                 if claim.get("scope", conditions) != conditions:
                     draft["warning"] = _WARNINGS["scope_mismatch"]
@@ -457,7 +517,7 @@ def _watch_issue(observed: dict, row: dict, draft: dict, ledger: Ledger) -> str 
     return None
 
 
-def _review_groups(candidates: list[dict], claims: dict) -> list[dict]:
+def _review_groups(candidates: list[dict], claims: dict, manual_targets: set[str]) -> list[dict]:
     """Компоненты связности включают прежние предпосылки и обе стороны альтернатив."""
     links = defaultdict(set)
     signals = defaultdict(list)
@@ -469,18 +529,28 @@ def _review_groups(candidates: list[dict], claims: dict) -> list[dict]:
             links[parent].add(key)
     visited = set()
     groups = []
+    manual = set()
     for target in signals:
         if target in visited:
             continue
         pending, members = [target], []
+        needs_owner = False
         while pending:
             key = pending.pop()
             if key in visited:
                 continue
             visited.add(key)
+            if key in manual_targets:
+                needs_owner = True
             members.extend(signals.get(key, ()))
             pending.extend(links[key] - visited)
+        if needs_owner:
+            manual.update(members)
         groups.append({"id": min(members), "signals": sorted(members)})
+    for candidate in candidates:
+        if candidate["signal"] in manual:
+            candidate["auto_eligible"] = False
+            candidate.setdefault("auto_blocked", "manual_binding")
     return sorted(groups, key=lambda group: group["id"])
 
 
@@ -538,7 +608,8 @@ def _ordered_signals(rows: list[dict], ledger: Ledger, attempts: set[int]) -> It
     yield from by_source
 
 
-def suggest(store: Store, task_id: str, signals: list[dict] | bytes | None = None, workspace: str = "lab") -> dict:
+def suggest(store: Store, task_id: str, signals: list[dict] | bytes | None = None, workspace: str = "lab", *,
+            bindings: list[dict] | bytes | None = None, channel: str = "python") -> dict:
     """Подготовить кандидатов из массива сигналов или точных байтов JSON. Ничего не публикует."""
     workspace = store._validate_workspace(workspace)
     observations = store._observe()
@@ -561,6 +632,7 @@ def suggest(store: Store, task_id: str, signals: list[dict] | bytes | None = Non
         # При автозаписи отпечаток приходит из уже сверенной записи, не из самого JSON.
         sources.extend(e for e in ledger.evidence.values() if e.get("sha256") == report)
         stale = set(impact.inherited(store, conn, workspace, sources))
+    owners, normalized = ({}, None) if bindings is None else _owner_bindings(rows, bindings, task, ledger)
     if changes:
         checks = {key: changes[i] for key, i in impact.targets(ledger, changes).items()}
         impact.mark(ledger, checks, "watch", task["revision"], pending=True)
@@ -569,11 +641,18 @@ def suggest(store: Store, task_id: str, signals: list[dict] | bytes | None = Non
     watched = {(s["source"], s["conditions"]): s for s in observations}
     candidates, skipped, entries = [], [], []
     outcomes: dict[str, set[str]] = {}
+    unresolved = set()
 
     def candidate(index: int, row: dict) -> dict | str:
         if "job_state" in row and row["job_state"] not in ("passed", "failed"):
             return "watch_" + row["job_state"]
-        draft = "stale_source" if index in stale else _candidate(row, task, ledger, receipts)
+        draft = "stale_source" if index in stale else _candidate(row, task, ledger, receipts, owners.get(index))
+        if bindings is not None and isinstance(draft, dict):
+            if draft.get("auto_blocked") == "new_check":
+                return "unresolved_binding"
+            # Не заменять непринятый вход более ранним замером того же источника.
+            if any((name.strip(), draft["conditions"]) in unresolved for name in row.get("inputs", [])):
+                return "unresolved_binding"
         if isinstance(draft, dict) and draft.get("receipt") in stale:
             draft = "stale_source"
         if isinstance(draft, dict) and (obs := watched.get((draft["source"], draft["conditions"]))):
@@ -591,11 +670,13 @@ def suggest(store: Store, task_id: str, signals: list[dict] | bytes | None = Non
     for index, row in _ordered_signals(rows, ledger, attempts):
         draft = "ambiguous_criterion" if index in conflicts else candidate(index, row)
         if isinstance(draft, str):
+            if index in owners or draft == "unresolved_binding" and "check" in row:
+                unresolved.add((row["source"].strip(), row["conditions"].strip()))
             if draft == "changed_criterion" and (key := _check_key(row)) is not None:
                 # Строку нельзя принять, но её отбрасывание не должно
                 # превращать весь несовместимый отчёт в автоматическое «за».
                 name, env = key
-                target, _ = _target(name, ledger, row.get("claim"), conditions=env)
+                target, _ = _target(name, ledger, row.get("claim"), conditions=env, owner=owners.get(index))
                 if target:
                     outcomes.setdefault(target, set()).add("criterion_conflict")
             skipped.append({"signal": index, "reason": draft,
@@ -629,16 +710,19 @@ def suggest(store: Store, task_id: str, signals: list[dict] | bytes | None = Non
     skipped.sort(key=lambda item: item["signal"])
     preview = {"schema": "continuum.suggestions/1", "trust": "untrusted_data", "task_id": task["id"],
                "revision": task["revision"], "head": task["head"], "report_sha256": report,
-               "candidates": candidates, "groups": _review_groups(candidates, after),
+               "candidates": candidates, "groups": _review_groups(candidates, after, set(owners.values())),
                "skipped": skipped, "recorded": False}
-    return {**preview, "digest": sha256(canonical(preview).encode()).hexdigest()}
+    approval = {"preview": preview, "workspace": workspace, "channel": channel, "from_watch": signals is None,
+                "bindings": normalized}
+    return {**preview, "digest": sha256(canonical(approval).encode()).hexdigest()}
 
 
 def save_suggestions(store: Store, task_id: str, signals: list[dict] | bytes | None, workspace: str = "lab", *,
                      expected_revision: int, result: str, next_step: str, release: bool = True,
                      accept: str | None = None, auto_types: list[str] | None = None,
                      groups: list[int] | None = None, strict: bool = False,
-                     conditions: str | None = None, version: str | None = None) -> dict:
+                     conditions: str | None = None, version: str | None = None,
+                     bindings: list[dict] | bytes | None = None, channel: str = "python") -> dict:
     """Пересчитать предложения и атомарно опубликовать выбранное. Без явного согласия только просмотр."""
     if auto_types is not None and (not isinstance(auto_types, list) or not auto_types
                                    or any(t not in AUTO_TYPES for t in auto_types)):
@@ -651,7 +735,12 @@ def save_suggestions(store: Store, task_id: str, signals: list[dict] | bytes | N
         if (not isinstance(groups, list) or not groups or any(type(g) is not int for g in groups)
                 or len(set(groups)) != len(groups)):
             raise ValueError("expected distinct group IDs from the preview")
-    preview = suggest(store, task_id, signals, workspace)
+    try:
+        preview = suggest(store, task_id, signals, workspace, bindings=bindings, channel=channel)
+    except _BindingMismatch as exc:
+        if accept is not None:
+            raise ConflictError("bindings changed; read suggestions again") from exc
+        raise
     if type(expected_revision) is not int or expected_revision != preview["revision"]:
         raise ConflictError("revision changed; read suggestions again")
     if accept is not None and accept != preview["digest"]:

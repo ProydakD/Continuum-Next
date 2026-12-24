@@ -6,18 +6,20 @@ from hashlib import sha256
 from itertools import combinations
 from math import comb
 
-from .applicability import evaluate, project_version
+from .applicability import evaluate, flag, project_version
 from .freshness import IDENTITY
 from .ledger import canonical, identifier, require_text
+from .lineage import origin_guard
 
 
 def _digest(obj):
     return sha256(canonical(obj).encode()).hexdigest()
 
 
-def snapshot(store, workspace, version, conditions, strict, *, focus=None):
+def snapshot(store, workspace, version, conditions, strict, *, focus=None, require_origin=False):
     """Один набор измерений, привязка и ревизии для всех выводов."""
     workspace = store._validate_workspace(workspace)
+    flag(require_origin, "require_origin")
     if conditions is not None:
         conditions = require_text(conditions, "conditions", 500)
     if version is not None:
@@ -27,7 +29,7 @@ def snapshot(store, workspace, version, conditions, strict, *, focus=None):
     strict = store.strict or bool(strict)
     signals = store._observe()
     specs = store.watch.sources if store.watch else []
-    packets = []
+    packets, heads = [], []
     with store._tx() as conn:
         scope = conn.binding or {"target": {"kind": "workspace"}, "origin": {}}
         origin = dict(scope["origin"])
@@ -36,6 +38,10 @@ def snapshot(store, workspace, version, conditions, strict, *, focus=None):
         if version is None and "head" in origin:
             version = origin["head"] or "git:unresolved"
         pending, _ = store._pending(conn, workspace, signals)
+        if require_origin:
+            # Версия самой публикации ниже — не версия целевого проекта.
+            guard = origin_guard(store, conn, version=version, conditions=conditions, strict=strict,
+                                 signals=signals, pending=pending)
         keys = [identifier(focus)] if focus is not None else (
             row[0] for row in conn.execute(
                 "SELECT DISTINCT task_id FROM events WHERE workspace=? ORDER BY task_id", (workspace,)))
@@ -46,10 +52,14 @@ def snapshot(store, workspace, version, conditions, strict, *, focus=None):
             if focus is not None:
                 version = target
             rows = evaluate(packet, version=target, conditions=conditions, strict=strict, signals=signals)
+            heads.append((key, packet["task"]["head"]))
+            if require_origin:
+                heads.extend(guard(packet, rows))
             packets.append((packet, rows))
     meta = dict(workspace=workspace, origin=origin, scope=scope["target"], version=version,
                 conditions=conditions, strict=strict, trust="untrusted_data")
-    heads = [(p["task"]["id"], p["task"]["head"]) for p, _ in packets]
+    if require_origin:
+        meta["require_origin"] = True
     meta["snapshot"] = _digest([meta, heads, specs, signals])
     return meta, packets, signals
 

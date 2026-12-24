@@ -16,6 +16,7 @@ def add_parsers(sub, save: argparse.ArgumentParser) -> None:
         source = parser.add_mutually_exclusive_group(required=parser is preview)
         source.add_argument("--signals", metavar="FILE", help="JSON-массив сигналов или - для stdin")
         source.add_argument("--from-watch", action="store_true", help="разобрать результаты заданий из --watch")
+        parser.add_argument("--bindings", metavar="FILE", help="JSON-массив подтверждённых привязок; [] — ждать решения")
     approval = save.add_mutually_exclusive_group()
     approval.add_argument("--accept", metavar="DIGEST", help="принять просмотренные предложения (все без --group)")
     save.add_argument("--group", type=int, action="append", metavar="ID",
@@ -26,7 +27,15 @@ def add_parsers(sub, save: argparse.ArgumentParser) -> None:
 
 def requested(args: argparse.Namespace) -> bool:
     return args.cmd == "suggest" or args.from_watch or any(
-        getattr(args, field, None) is not None for field in ("signals", "auto_type", "accept", "group"))
+        getattr(args, field, None) is not None for field in ("signals", "bindings", "auto_type", "accept", "group"))
+
+
+def _read_file(name: str, option: str) -> bytes:
+    path = Path(name)
+    if not path.is_file():
+        raise ValueError(f"{option}: ожидается обычный файл")
+    with path.open("rb") as src:
+        return src.read(MAX_BYTES + 1)
 
 
 def execute(store: Store, args: argparse.Namespace) -> dict:
@@ -41,14 +50,11 @@ def execute(store: Store, args: argparse.Namespace) -> dict:
     elif args.signals == "-":
         raw = sys.stdin.buffer.read(MAX_BYTES + 1)
     else:
-        path = Path(args.signals)
-        if not path.is_file():
-            raise ValueError("--signals: ожидается обычный файл")
-        with path.open("rb") as src:
-            raw = src.read(MAX_BYTES + 1)
+        raw = _read_file(args.signals, "--signals")
+    bindings = _read_file(args.bindings, "--bindings") if args.bindings is not None else None
     if args.cmd == "suggest":
-        return suggest(store, args.task, raw, args.workspace)
+        return suggest(store, args.task, raw, args.workspace, bindings=bindings, channel="cli")
     return save_suggestions(store, args.task, raw, args.workspace, expected_revision=args.rev,
                             next_step=args.next, result=args.result, release=not args.keep,
                             accept=args.accept, auto_types=args.auto_type, groups=args.group,
-                            version=args.version, conditions=args.conditions)
+                            version=args.version, conditions=args.conditions, bindings=bindings, channel="cli")

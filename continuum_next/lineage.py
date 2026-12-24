@@ -55,20 +55,25 @@ def _common_basis(recorded, claim, decisions, incoming):
             continue
         seen.add(parent)
         pending.extend(parents[parent])
-        shared = decisions[parent]["active"]
-        if incoming is not None:
-            shared = shared.intersection(incoming.get(parent, ()))
+        # У каждого ещё общего замера сохраняем его ID в самой внешней копии.
+        active = decisions[parent]["active"]
+        if incoming is None:
+            shared = {obs: obs for obs in active}
+        else:
+            shared = {obs: copy for obs, copy in incoming.get(parent, {}).items() if obs in active}
         if not shared:
             return {}, parent
         if origin:
             basis = origin.get("basis", {})
-            if parent not in basis or not shared.issubset(basis):
+            if parent not in basis or any(obs not in basis for obs in shared):
                 raise IntegrityError("cannot map prerequisite evidence to its origin")
-            outgoing[basis[parent]] = {basis[obs] for obs in shared}
+            outgoing[basis[parent]] = {basis[obs]: copy for obs, copy in shared.items()}
+        else:
+            outgoing[parent] = shared
     return outgoing, None
 
 
-def chain(store, conn, current, decisions, *, version, conditions, strict, signals, pending):
+def chain(store, conn, current, decisions, *, version, conditions, strict, signals, pending, active_basis=None):
     workspace = current["task"]["workspace"]
     recorded = current
     claim, evidence = "rule", "primary"
@@ -97,6 +102,9 @@ def chain(store, conn, current, decisions, *, version, conditions, strict, signa
         store._restrict_context(conn, current, signals)
         decisions = applicability.evaluate(current, version=version, conditions=conditions,
                                             strict=strict, signals=signals)
+    if continuous and active_basis is not None:
+        for observations in incoming.values():
+            active_basis.update(observations.values())
     return steps, continuous
 
 
@@ -107,6 +115,39 @@ def summarize(steps, continuous):
         result["origin_issue"] = dict(task_id=step["task_id"], claim=step.get("basis_break", step["claim"]),
                                       reason="basis_break" if "basis_break" in step else step["reasons"][0])
     return result
+
+
+def origin_guard(store, conn, *, version, conditions, strict, signals, pending):
+    """Проверка выбранных публикаций на том же снимке, включая повторные пробы размера карточки."""
+    checked = {}
+
+    def guard(packet, decisions):
+        task = packet["task"]
+        if not task.get("rule", {}).get("origin"):
+            return ()
+        if version is None or conditions is None:
+            raise ValueError("require_origin needs the target project version and conditions for copied rules")
+        if task["id"] not in checked:
+            active_basis = set()
+            steps, continuous = chain(store, conn, packet, decisions, version=version, conditions=conditions,
+                                      strict=strict, signals=signals, pending=pending, active_basis=active_basis)
+            issue = summarize(steps, continuous).get("origin_issue")
+            heads = [(step["task_id"], step["current_head"]) for step in steps[1:]]
+            checked[task["id"]] = issue, active_basis, heads
+        issue, active_basis, heads = checked[task["id"]]
+        for key, row in decisions.items():
+            # Предпосылки тоже скопированы: их нельзя выдать в обход заблокированного правила.
+            if issue:
+                row.update(usable=False, origin_issue=issue, reasons=row["reasons"] or [issue["reason"]])
+                row["active"].clear()
+                row["targets"].clear()
+            elif key != "rule":
+                for obs in row["active"] - active_basis:
+                    row["issues"][obs] = "origin_inactive"
+                row["active"].intersection_update(active_basis)
+        return heads
+
+    return guard
 
 
 def trace(store, key, workspace, *, version, conditions, strict):

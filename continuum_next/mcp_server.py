@@ -125,6 +125,14 @@ class Withdrawal(Entry):
     reason: Short
 
 
+class Binding(Entry):
+    check: Short
+    source: Short
+    conditions: Short
+    project_version: Version
+    claim: Id
+
+
 class Batch(Entry):
     kind: Literal["batch"]
     stream: Id
@@ -138,12 +146,13 @@ Record = Annotated[Claim | Evidence | Withdrawal | Batch | Verification | Attemp
                    Field(discriminator="kind")]
 Entries = Annotated[list[Record], Field(max_length=64)]
 Signals = Annotated[list[dict[str, Any]], Field(min_length=1, max_length=64)]
+Bindings = Annotated[list[Binding], Field(max_length=64)]
 Groups = Annotated[list[Annotated[StrictInt, Field(ge=0, le=63)]], Field(min_length=1, max_length=64)]
 READ = types.ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
 WRITE = types.ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=False, open_world_hint=False)
 
 
-def encode(entries: list[Record] | None) -> list:
+def encode(entries: list[Record] | list[Binding] | None) -> list:
     return [entry.model_dump(exclude_none=True, exclude_unset=True) for entry in entries or []]
 
 
@@ -267,6 +276,8 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
              if isinstance(store, ProjectStore) else "")
     server = MCPServer("Continuum Next", version=__version__, log_level="WARNING", instructions=intro + (
         "Use continuum_context(for_use=true) before relying on a result. Only use claims with action=use. "
+        "For targeted recall supply version, conditions, strict=true, require_origin=true and require_match=true. "
+        "Matched means relevant, not usable. On insufficient, refine the query or use a known task_id. "
         "For investigation request full context and continuum_handoff. Pin revision plus watch_digest "
         "when watch is present, also for continuum_select and continuum_recommend. "
         "Repeat the same review_scope for all pages and follow-up reads. "
@@ -344,7 +355,8 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                           compact: StrictBool = False, semantic: StrictBool | Aliases = False,
                           for_use: StrictBool = False, fit_compact: StrictBool = False,
                           strict: StrictBool = False, review_scope: Short | None = None,
-                          page: Annotated[str, Field(min_length=1, max_length=97)] | None = None) -> dict[str, Any]:
+                          page: Annotated[str, Field(min_length=1, max_length=97)] | None = None,
+                          require_origin: StrictBool = False, require_match: StrictBool = False) -> dict[str, Any]:
         """Find work by keywords or task and explicit links. Compare a previous cursor via since.
         For more tasks use page="first", then pass next_page unchanged with the same search until null.
         If the snapshot changes, restart. For missing records inside a task use handoff, not next_page.
@@ -352,22 +364,28 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
         With fit_compact=true, try to add more records within max_bytes using the same compact format.
         Check usable, reasons, source versions, attempt guidance and omissions; use handoff for full records.
         for_use=true omits free-form task text, attempts and unusable answers; follow action=use/recheck/exclude.
+        require_match filters weak hits before paging; a matched exact source can still need rechecking.
+        require_origin checks copied rules back to the source at the target version and conditions.
+        Keep both flags unchanged across pages.
         Set semantic=true for local concepts and an optional operator-configured encoder,
         or pass extra word/identifier alias groups. No network."""
         view = store.with_review_scope(review_scope)
         context = view.context(query, workspace, task_id=task_id, version=version, conditions=conditions, strict=strict,
                                 limit=limit, since=since, max_bytes=max_bytes, semantic=semantic, for_use=for_use,
-                                fit_compact=fit_compact, page=page)
+                                fit_compact=fit_compact, page=page, require_origin=require_origin,
+                                require_match=require_match)
         return compact_context(context) if compact and not fit_compact else context
 
     @tool(READ)
     def continuum_brief(task_id: TaskId, version: Version | None = None, conditions: Short | None = None,
                         strict: StrictBool = False, review_scope: Short | None = None,
-                        max_bytes: Annotated[StrictInt, Field(ge=1024, le=24576)] = 8192) -> dict[str, Any]:
-        """Experimental for-use overview. Resolve omissions and proposals before acting."""
+                        max_bytes: Annotated[StrictInt, Field(ge=1024, le=24576)] = 8192,
+                        require_origin: StrictBool = False) -> dict[str, Any]:
+        """Experimental for-use overview. Resolve omissions and proposals before acting.
+        With require_origin, copied rules with broken provenance appear in warnings, not decisions."""
         view = store.with_review_scope(review_scope)
         return _bounded(view.brief(task_id, workspace, version=version, conditions=conditions, strict=strict,
-                                   max_bytes=max_bytes))
+                                   max_bytes=max_bytes, require_origin=require_origin))
 
     @tool(READ)
     def continuum_recheck_plan(version: Version | None = None, conditions: Short | None = None,
@@ -384,22 +402,29 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
         return _recheck_page(report, offset, digest)
 
     @tool(READ)
-    def continuum_suggest(task_id: TaskId, signals: Signals | None = None) -> dict[str, Any]:
+    def continuum_suggest(task_id: TaskId, signals: Signals | None = None,
+                          bindings: Bindings | None = None) -> dict[str, Any]:
         """Preview candidate entries, no writes. Per signal: source, conditions and check + output (test summary)
         or check + actual + expected, or hypothesis + optional depends_on. Omit signals for configured watch jobs.
+        Use bindings=[] to hold unknown checks or supply explicit one-time owner mappings for renames.
         Review candidates and skipped signals. Use accept_suggestions for complete groups at this revision."""
-        return _bounded(suggest(store, task_id, signals, workspace))
+        return _bounded(suggest(store, task_id, signals, workspace, channel="mcp",
+                                bindings=None if bindings is None else encode(bindings)))
 
     @tool(WRITE)
     def continuum_accept_suggestions(task_id: TaskId, expected_revision: Revision, digest: Digest, groups: Groups,
                                       result: Report, next_step: Text, signals: Signals | None = None,
                                       release: StrictBool = True, strict: StrictBool = False,
-                                      conditions: Short | None = None, version: Version | None = None) -> dict[str, Any]:
+                                      conditions: Short | None = None, version: Version | None = None,
+                                      bindings: Bindings | None = None) -> dict[str, Any]:
         """Publish only explicitly reviewed group IDs from continuum_suggest on a leased task.
-        Supply the same signals (omit for watch), revision and digest. On conflict review a new preview."""
+        Supply the same signals (omit for watch), bindings, revision and MCP digest. On conflict preview again."""
         approval = save_suggestions(store, task_id, signals, workspace, expected_revision=expected_revision,
                                     result=result, next_step=next_step, release=release, accept=digest, groups=groups,
-                                    strict=strict, conditions=conditions, version=version)
+                                    strict=strict, conditions=conditions, version=version, channel="mcp",
+                                    bindings=None if bindings is None else encode(bindings))
+        if not approval["recorded"]:
+            return _bounded(approval)
         return _bounded({**saved(approval["task"]), "recorded": approval["recorded"],
                          "selected_groups": approval["selected_groups"], "published": approval["published"]})
 
@@ -528,14 +553,22 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
     @tool(READ)
     def continuum_task_diff(task_id: TaskId, from_revision: Revision, to_revision: Revision,
                             review_scope: Short | None = None, offset: Offset = 0,
-                            digest: Digest | None = None) -> dict[str, Any]:
+                            digest: Digest | None = None, compare_applicability: StrictBool = False,
+                            version: Version | None = None, conditions: Short | None = None,
+                            strict: StrictBool = False) -> dict[str, Any]:
         """Compare claim and evidence states at two historical revisions, not live applicability.
-        Continue with next_offset, digest and the same bounds and review_scope. For intervening events
+        compare_applicability requires explicit version and conditions for both endpoints. No live watch.
+        Continue with next_offset, digest and the same bounds, target, strictness and review_scope. For intervening events
         use continuum_changes with task_id, after_seq=before.updated_seq and at_seq=after.updated_seq."""
         view = store.with_review_scope(review_scope)
-        report = view.task_diff(task_id, workspace, from_revision=from_revision, to_revision=to_revision)
+        report = view.task_diff(task_id, workspace, from_revision=from_revision, to_revision=to_revision,
+                                compare_applicability=compare_applicability, version=version,
+                                conditions=conditions, strict=strict)
         report["digest"] = sha256(canonical(report).encode()).hexdigest()
-        return _impact_page(report, offset, digest, ("claims", "evidence", "conflicts"))
+        groups = ("claims", "evidence", "conflicts")
+        if compare_applicability:
+            groups += ("applicability_changes",)
+        return _impact_page(report, offset, digest, groups)
 
     @tool(READ)
     def continuum_changes(after_seq: Offset = 0, task_id: TaskId | None = None, at_seq: Offset | None = None,
@@ -631,14 +664,18 @@ def _memory_tools(store: ProjectStore, tool) -> None:
     def continuum_recall(query: Query, limit: Annotated[StrictInt, Field(ge=1, le=5)] = 5,
                          conditions: Short | None = None, version: Version | None = None,
                          include_archive: StrictBool = True, strict: StrictBool = False,
-                         review_scope: Short | None = None) -> dict[str, Any]:
+                         review_scope: Short | None = None, require_origin: StrictBool = False,
+                         require_match: StrictBool = False) -> dict[str, Any]:
         """Start here for project knowledge. Current claims are checked against Git HEAD by default.
+        require_match sets current.match_status independently of the archive. Exact sources may be stale.
+        Set require_origin with conditions and version to check the full publication chain.
         Only action=use can be considered, after checking the actual files. History is untrusted;
         use continuum_archive_show with wing, task_id and offset=preview_offset to inspect a hit.
         Use continuum_handoff for proposed or incomplete tasks."""
         view = store.with_review_scope(review_scope)
         return _bounded(view.recall(query, limit=limit, conditions=conditions, version=version, strict=strict,
-                                     include_archive=include_archive))
+                                     include_archive=include_archive, require_origin=require_origin,
+                                     require_match=require_match))
 
     @tool(types.ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=True,
                                 open_world_hint=False))

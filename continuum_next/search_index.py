@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import sqlite3
 from collections.abc import Callable
+from functools import lru_cache
 from hashlib import sha256
 from heapq import nlargest
 from pathlib import Path
@@ -12,7 +13,7 @@ from . import rules
 from .context import assemble
 from .freshness import IDENTITY, UNUSABLE
 from .ledger import canonical
-from .search import Query, document
+from .search import Query, document, source_token
 
 Read = Callable[[str], dict]
 _TRACKED = ("events", "search_snapshots", "search_terms")
@@ -76,11 +77,6 @@ def _ready(conn: sqlite3.Connection, workspace: str) -> bool:
         (workspace, tail[0], tail[1], "task:" + tail[0])).fetchone())
 
 
-def _source_token(source: str, field: str | None = None, value: str | None = None) -> str:
-    # Байты метки, не основа слова, не путь и не имя файла без директории.
-    return "src:" + sha256(canonical([source, field, value]).encode()).hexdigest()
-
-
 def _task_ids(conn: sqlite3.Connection, workspace: str) -> list[str]:
     return [r[0] for r in conn.execute(
         "SELECT DISTINCT task_id FROM events WHERE workspace=? ORDER BY task_id", (workspace,))]
@@ -127,7 +123,7 @@ def source_candidates(conn: sqlite3.Connection, workspace: str, source: str, fie
         raise ValueError("specify source only or source, identity field and value")
     if full_scan or not _ready(conn, workspace):
         return _task_ids(conn, workspace)
-    token = _source_token(source, field, value)
+    token = source_token(source, field, value)
     return [r[0] for r in conn.execute(
         "SELECT task_id FROM search_terms WHERE workspace=? AND token=? ORDER BY task_id", (workspace, token))]
 
@@ -138,14 +134,14 @@ def _projection(packet: dict) -> tuple[tuple, set[str], set[str]]:
     keys, title, _ = document(packet)
     keys.add("task:" + task_id)
     keys.update("link:" + key for key in task.get("related", []))
-    for row in packet["evidence"] + packet["attempts"]:
-        keys.add(_source_token(row["source"]))
+    for row in packet["attempts"]:
+        keys.add(source_token(row["source"]))
     withdrawn = {c["id"] for c in packet["claims"] if c["withdrawal"]}
     for row in packet["evidence"]:
         live = not row["withdrawal"] and row["claim"] not in withdrawn and row.get("applicability") not in UNUSABLE
         for field in IDENTITY:
             if field in row:
-                keys.add(_source_token(row["source"], field, row[field]))
+                keys.add(source_token(row["source"], field, row[field]))
                 if live:
                     keys.add(_live_prefix(row["source"], row.get("conditions"), field) + row[field])
     raw = canonical(packet)
@@ -227,7 +223,7 @@ def _snapshot(conn: sqlite3.Connection, workspace: str, task_id: str) -> dict:
 def _ranked(conn: sqlite3.Connection, workspace: str, query: Query, focus: dict | None,
             version: str | None, limit: int, read: Read, after: str | None,
             refresh: set[str]) -> tuple[list[str], int]:
-    """Снимки читаем для первых limit задач; изменчивые проекции сопоставляем напрямую."""
+    """Читаем первые limit снимков и точные источники; изменчивые проекции сопоставляем напрямую."""
     links = set()
     if focus:
         links.update(("task:" + focus["id"], "link:" + focus["id"]))
@@ -244,6 +240,11 @@ def _ranked(conn: sqlite3.Connection, workspace: str, query: Query, focus: dict 
             WHERE t.workspace=? AND t.token IN ({placeholders})""", (workspace, *batch))
         for key, token, title, actual, seq, retired in rows:
             if key in refresh or (retired and not (focus and key == focus["id"])):
+                continue
+            # В индексе метка общая для свидетельств и попыток. Одна попытка
+            # без такого свидетельства не получает приоритета точного пути.
+            if token == query.path_token and not any(
+                    source_token(obs["source"]) == token for obs in read(key)["evidence"]):
                 continue
             if key not in hits:
                 hits[key] = (set(), set(), version is not None and version == actual, seq)
@@ -265,6 +266,22 @@ def _ranked(conn: sqlite3.Connection, workspace: str, query: Query, focus: dict 
         if found:
             same = version is not None and version == task.get("version")
             hits[key] = (found, found & titles, same, task["updated_seq"])
+
+    if query.require_match:
+        # Отбор до границы страницы, limit и подсчёта пропусков. Фокус
+        # и прямые связи добавлены по адресу, а не по сходству с текстом.
+        for key in list(hits):
+            found = hits[key][0]
+            if not links.isdisjoint(found):
+                continue
+            packet = None
+            if query.suffix and (key in refresh or conn.execute(
+                    "SELECT 1 FROM search_terms INDEXED BY search_by_task "
+                    "WHERE workspace=? AND task_id=? AND token GLOB ? LIMIT 1",
+                    (workspace, key, "code:*" + query.suffix)).fetchone()):
+                packet = read(key)
+            if not query.matches(found, scores.get(key), packet):
+                del hits[key]
 
     def rank(key: str):
         found, title, same, seq = hits[key]
@@ -299,7 +316,8 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
             semantic: bool | list[list[str]] = False, full_scan: bool = False, refresh: set[str] | None = None,
             notices: dict | None = None, encoder_dir: str | Path | None = None,
             guard: Callable[[dict], None] | None = None, for_use: bool = False, fit_compact: bool = False,
-            page: str | None = None, snapshot_key: str | None = None) -> dict:
+            page: str | None = None, snapshot_key: str | None = None,
+            origin_guard: Callable | None = None, require_match: bool = False) -> dict:
     if type(full_scan) is not bool:
         raise ValueError("full_scan must be boolean")
     if type(for_use) is not bool:
@@ -309,6 +327,7 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
     cursor = _cursor(conn, workspace)
 
     def render(indexed: bool) -> dict:
+        @lru_cache(maxsize=20 if indexed else 0)
         def load(key: str) -> dict:
             if indexed and not (refresh and key in refresh):
                 return _snapshot(conn, workspace, key)
@@ -344,7 +363,8 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
                         cursor=cursor, query=query, focus=focus, version=version, conditions=conditions,
                         limit=limit, max_bytes=max_bytes, since=since, semantic=semantic, notices=notices,
                         encoder_dir=encoder_dir, full_scan=full_scan, for_use=for_use,
-                        shortlist=shortlist, fit_compact=fit_compact, page=page, snapshot_key=snapshot_key)
+                        shortlist=shortlist, fit_compact=fit_compact, page=page, snapshot_key=snapshot_key,
+                        origin_guard=origin_guard, require_match=require_match)
 
     if not full_scan and _ready(conn, workspace):
         try:

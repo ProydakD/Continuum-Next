@@ -4,15 +4,22 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 from functools import lru_cache
+from hashlib import sha256
 from pathlib import Path
 
-from .ledger import require_text
+from .ledger import canonical, require_text
 
 _WORD = re.compile(r"[^\W_]+", re.UNICODE)
 _NAME = re.compile(r"(?<![\w-])[a-zA-Z][a-zA-Z0-9_-]*(?![\w-])")
 # Начинать только с границы. Иначе поиск кода в одном длинном слове квадратичен.
 _CODE = re.compile(r"(?<![^\W_])[^\W_]+(?:[.:_-]+[^\W_]+)+", re.UNICODE)
 _STOP = frozenset("и на по для как что это при или где почему проверь the a for of is and or to in".split())
+# Не меняем словарь индекса и ранжирование обычного поиска.
+_FUNCTION_WORDS = _STOP | frozenset("""
+    в с во из не за к над перед через про между под без от ещё только а об до но если ли когда мы он она
+    они зачем чем уже я который on by where into from over under at this that with as an when why does do
+    was has but if it without our your are were
+""".split())
 _RUSSIAN = re.compile("[а-яё]+")
 # Не словарная лемматизация. Окончания снимаются с конца, начиная с длинных.
 _ENDINGS = sorted("""
@@ -85,33 +92,39 @@ def _identifiers(*parts: str) -> set[str]:
             | {"fold:" + s.casefold() for s in parts if s != s.casefold()})
 
 
-def attempt_keys(row: dict) -> set[str]:
+def source_token(source: str, field: str | None = None, value: str | None = None) -> str:
+    # Байты метки, не основа слова и не имя файла без директории.
+    return "src:" + sha256(canonical([source, field, value]).encode()).hexdigest()
+
+
+def attempt_keys(row: dict, *, tokens=_keys) -> set[str]:
     source = row.get("source", "")
-    return _keys(row["id"], row["text"], row.get("result", ""), row.get("retry_when", ""), source) | (
+    return tokens(row["id"], row["text"], row.get("result", ""), row.get("retry_when", ""), source) | (
         _identifiers(row["id"], source))
 
 
-def document(packet: dict) -> tuple[set[str], set[str], dict[str, set[str]]]:
+def document(packet: dict, *, tokens=_keys) -> tuple[set[str], set[str], dict[str, set[str]]]:
     """Один набор полей и для инвертированного индекса, и для повторного чтения."""
     task = packet["task"]
-    title = _keys(task["title"], task["objective"])
-    keys = title | _keys(task["result"], task["next_step"]) | _identifiers(task["id"])
+    title = tokens(task["title"], task["objective"])
+    keys = title | tokens(task["result"], task["next_step"]) | _identifiers(task["id"])
     for meta in (task.get("rule", {}), task.get("origin", {})):
         values = [meta[k] for k in ("key", "source", "id", "wing", "room") if isinstance(meta.get(k), str)]
-        keys.update(_keys(*values, meta.get("scope", ""), meta.get("reason", "")), _identifiers(*values))
+        keys.update(tokens(*values, meta.get("scope", ""), meta.get("reason", "")), _identifiers(*values))
     claims = defaultdict(set)
     for row in packet["claims"]:
-        claims[row["id"]].update(_keys(row["id"], row["text"], row.get("scope", ""), row.get("test", "")),
+        claims[row["id"]].update(tokens(row["id"], row["text"], row.get("scope", ""), row.get("test", "")),
                                  _identifiers(row["id"]))
     for row in packet["evidence"]:
-        claims[row["claim"]].update(_keys(row["id"], row["source"], row["text"]),
+        claims[row["claim"]].update(tokens(row["id"], row["source"], row["text"]),
                                     _identifiers(row["id"], row["source"]))
+        keys.add(source_token(row["source"]))
         # Массовый пересмотр описывает замену, а не содержимое каждой старой записи.
         check = row.get("verification")
         if check and not check.get("pending") and check["verdict"] != "changed":
-            claims[row["claim"]].update(_keys(check.get("reason", ""), check.get("version", "")))
+            claims[row["claim"]].update(tokens(check.get("reason", ""), check.get("version", "")))
     for row in packet["attempts"] + packet["experiments"]:
-        terms = attempt_keys(row)
+        terms = attempt_keys(row, tokens=tokens)
         for key in row["hypotheses"]:
             claims[key].update(terms)
     for terms in claims.values():
@@ -166,7 +179,7 @@ class Query:
     """Несколько форм одного слова и его синонимы дают максимум один голос."""
 
     def __init__(self, query: str | None, focus: dict | None, semantic: bool | list[list[str]], *,
-                 encoder_dir: str | Path | None = None, full_scan: bool = False):
+                 encoder_dir: str | Path | None = None, full_scan: bool = False, require_match: bool = False):
         text = query if query else (focus["title"] + " " + focus["objective"] if focus else "")
         self.terms: dict[str, tuple[str, int]] = {}
         for key in sorted(_keys(text, query=True)):
@@ -182,10 +195,16 @@ class Query:
             else:
                 self.terms[key] = (key, 3)
         # Метки источников шире синтаксиса ID (например, of/in).
-        if query and (self.terms or (_WORD.search(query) and not re.search(r"\s", query))):
+        self.path_token = None
+        if query and (self.terms or (_WORD.search(query) and (
+                "/" in query or "\\" in query or not re.search(r"\s", query)))):
             self.terms["fold:" + query.casefold()] = ("id", 1)
             self.terms["id:" + query.casefold()] = ("id", 1)
             self.terms["id:" + query] = ("id", 2)
+            if "/" in query or "\\" in query or "." in query:
+                # Ровно записанная метка. Относительные пути не разрешаем через файловую систему.
+                self.path_token = source_token(query)
+                self.terms[self.path_token] = ("id", 2)
         originals = set(self.terms)
         active_groups = []
         for group in _concepts(semantic):
@@ -219,8 +238,15 @@ class Query:
             for token in _NAME.findall(query):
                 if token != query:
                     self._expand_name(token)
-        if not focus and not self.terms:
+        if not focus and not self.terms and not (query and require_match):
             raise ValueError("context needs search terms or a task_id")
+        self.require_match = require_match
+        self.suffix = None
+        if require_match:
+            self._prepare_match(text)
+            if active_groups and (alias := _alias(text)) in self.terms:
+                # Короткий синоним (например, db) тоже может быть целым запросом.
+                self._anchors.add(self.terms[alias][0])
         self.vectors = None
         if encoder_dir is not None and semantic is not False:
             from .embeddings import Similarities
@@ -242,6 +268,74 @@ class Query:
             if previous is None or (previous[0] == slot and previous[1] < weight):
                 self.terms[term] = (slot, weight)
 
+    def _prepare_match(self, text: str) -> None:
+        """Считаем понятия запроса, а не все словоформы и синонимы."""
+        self._anchors = {"id"}
+        self._content: set[str] = set()
+        self._minimum = 1
+        lower = text.casefold()
+        if lower.startswith(".") and _WORD.fullmatch(lower[1:]):
+            return  # Одного расширения мало, даже если его нашли в имени файла.
+        if (code := "code:" + lower) in self.terms:
+            self._anchors.add(self.terms[code][0])
+        if "/" in lower or "\\" in lower:
+            # В свободном тексте индекс не хранит порядок каталогов. Требуем
+            # и компоненты, и имя файла целиком, даже если его основа — стоп-слово.
+            directory, _, name = lower.replace("\\", "/").rpartition("/")
+            # Пробелы внутри пути допустимы. Текст вопроса после расширения
+            # не является частью имени.
+            if end := re.search(r"\.[^\W_]+(?=\s|$)", name):
+                name = name[:end.end()]
+            if not _keys(name, query=True):
+                return  # Остаётся только точная метка: одних каталогов мало.
+            if name.startswith(".") and _WORD.fullmatch(name[1:]):
+                # Скрытый файл в тексте пути — не одноимённое расширение.
+                self.suffix = name
+            self._content = {self.terms[key][0] for key in _keys(directory, name, query=True)
+                             if key.startswith(("word:", "code:")) and key in self.terms}
+            self._minimum = max(2, len(self._content))
+            return
+        if ("." in lower or ":" in lower) and _CODE.fullmatch(lower):
+            parts = re.split(r"[.:]+", lower)
+            self._content = {self.terms[key][0] for part in parts if (key := _alias(part)) in self.terms}
+            self._minimum = max(2, len(self._content))
+            return
+        self._anchors.update(self.terms["code:" + code][0] for code in _CODE.findall(lower))
+        self._anchors.update(self.terms[key][0] for key in self.explicit_names if key in self.terms)
+        if " " in (phrase := re.sub(r"[ \t\u00a0]+", " ", text)):
+            self._anchors.add(_alias(phrase))  # Например, refresh token → refreshToken.
+        words = set(_WORD.findall(lower)) - _FUNCTION_WORDS
+        if _WORD.fullmatch(lower) and lower in words and not _name_parts(text):
+            self.suffix = "." + lower
+        self._content = {self.terms["word:" + w][0] for w in words if len(w) >= 3 and not w.isdigit()}
+        # Одного понятия достаточно лишь для одиночного запроса. Для фразы
+        # нужно не менее половины понятий, но не больше трёх даже в длинном вопросе.
+        count = len(self._content)
+        self._minimum = 1 if count <= 1 else min(3, max(2, (count + 1) // 2))
+
+    def _without_suffix(self, *parts: str) -> set[str]:
+        def drop(match):
+            code = match.group()
+            base, _, suffix = code.rpartition(".")
+            # Уточнение после точки может быть целым методом Class.readSummary.
+            if "." + suffix.casefold() == self.suffix and not _name_parts(suffix):
+                return base
+            return code
+
+        return _keys(_CODE.sub(drop, " ".join(parts)))
+
+    def matches(self, keys: set[str], similarity: float | None, packet: dict | None = None) -> bool:
+        if similarity is not None:  # Уже прошла порог Similarities для всего пространства.
+            return True
+        if not self.require_match:
+            return not self.terms.keys().isdisjoint(keys)
+        if self.suffix and packet is not None:
+            # В старом индексе слово и расширение дают один и тот же токен.
+            # Проверяем наличие отдельного упоминания, не меняя вес в ранжировании.
+            keys = keys & document(packet, tokens=self._without_suffix)[0]
+        found = {self.terms[key][0] for key in self.terms.keys() & keys}
+        return not self._anchors.isdisjoint(found) or len(self._content & found) >= self._minimum
+
     def score(self, keys: set[str]) -> tuple[int, bool, int, int]:
         scores = {}
         for term in self.terms.keys() & keys:
@@ -252,9 +346,10 @@ class Query:
     def rank(self, relation: str, same_version: bool, hits: set[str], title: set[str],
              seq: int, similarity: float | None) -> tuple:
         priority = {"focus": 3, "linked": 2, "search": 1}[relation]
+        exact_path = relation == "search" and self.path_token in hits
         lexical = self.score(hits)
         if self.vectors is not None:
             exact, explicit, coverage, strength = lexical
             relevance = 3 * coverage + strength + 12 * (similarity or 0)
-            return priority, exact, same_version, explicit, relevance, self.score(title), seq
-        return priority, same_version, lexical, self.score(title), seq
+            return priority, exact_path, exact, same_version, explicit, relevance, self.score(title), seq
+        return priority, exact_path, same_version, lexical, self.score(title), seq

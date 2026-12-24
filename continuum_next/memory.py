@@ -9,7 +9,6 @@ import re
 import sqlite3
 
 from .applicability import flag
-from .embeddings import EncoderError
 from .ledger import Ledger, canonical, require_text
 from .privacy import contains_secret
 from .projects import Project
@@ -79,7 +78,8 @@ class ProjectStore(Store):
                                    version=version, related=related, complete_basis=complete_basis)
 
     def context(self, query=None, workspace="lab", **kwargs):
-        implicit_head = kwargs.get("for_use") and kwargs.get("version") is None and self.project.location.kind != "folder"
+        implicit_head = ((kwargs.get("for_use") or kwargs.get("require_origin"))
+                         and kwargs.get("version") is None and self.project.location.kind != "folder")
         if implicit_head:
             # Коммит — предохранитель, а не утверждение, что рабочее дерево чистое.
             head = self.project.revision
@@ -198,33 +198,25 @@ class ProjectStore(Store):
                     "recorded_state": ledger.assess()["note"]["state"], "action": "check_context"}
 
     def recall(self, query: str, *, limit: int = 5, conditions: str | None = None, version: str | None = None,
-               include_archive: bool = True, strict: bool = False) -> dict:
+               include_archive: bool = True, strict: bool = False, require_origin: bool = False,
+               require_match: bool = False) -> dict:
         """Две независимые секции: применимость кода и исторические подсказки, без повышения доверия."""
         query = require_text(query, "query", 250)
         if type(limit) is not int or not 1 <= limit <= 5:
             raise ValueError("expected limit 1..5")
         _check_private(query)
-        options = {"version": version, "conditions": conditions, "for_use": True, "semantic": True,
-                   "limit": limit, "max_bytes": 12288, "strict": strict}
-        fallback = None
-
-        def lexical():
-            return ProjectStore(self.project, strict=self.strict, review_scope=self.review_scope)
-
-        reader = self if self.encoder_dir is None or self.path.exists() else lexical()
-        try:
-            active = reader.context(query, self.project.workspace, **options)
-        except EncoderError as exc:
-            fallback = str(exc)
-            active = lexical().context(query, self.project.workspace, **options)
+        warnings = []
+        active = self.context(query, self.project.workspace, version=version, conditions=conditions,
+                              for_use=True, semantic=True, limit=limit, max_bytes=12288, strict=strict,
+                              require_origin=require_origin, require_match=require_match, _encoder_warnings=warnings)
         project = self.project.describe()
         if (version is None and project["kind"] != "folder"
                 and active["version"] != (project["git_head"] or "git:unresolved")):
             raise ConflictError("Git HEAD changed while preparing recall; retry the query")
         result = {"trust": "untrusted_data", "project": project, "current": active,
                   "history": [], "archive_errors": [], "history_omitted": False}
-        if fallback:
-            result["encoder_warning"] = fallback
+        if warnings:
+            result["encoder_warning"] = warnings[0]
         if include_archive and self.project.wings:
             from .archive import Archive
             archive = Archive(self.project)

@@ -50,6 +50,10 @@ try {
 
 ## Контракт для агента
 
+1. Проверьте проект и рабочую копию. Вызовите, например, `continuum_recall(query="src/export.ts", version="v9", conditions="unit", strict=true, require_origin=true, require_match=true)`. В Python: `store.recall(query, version="v9", conditions="unit", strict=True, require_origin=True, require_match=True)`.
+2. При `current.match_status="insufficient"` уточните запрос или перейдите к известному `task_id` в `continuum_context`. Подсказки из `history` не делают текущую выдачу надёжнее. При `matched` сначала проверьте `action` и `origin_issue`. Точный путь может вести к устаревшему основанию. Изучите пропуски и только затем рассматривайте `action=use`.
+3. Для продолжения поиска не меняйте флаги, проект, условия или область. Для сравнения ревизий используйте `continuum_task_diff` с `compare_applicability=true` и явными координатами; перед применением снова вызовите текущий `continuum_context(for_use=true)`. Подтверждайте переименования только по [одноразовой карте владельца](suggestions.md), не редактируя сигналы.
+
 | Цель | Инструменты и условия |
 | --- | --- |
 | Проверить проект | `continuum_project`. Привязка фиксирована при старте. При смене репозитория начните новую сессию или вызовите CLI из целевой папки. |

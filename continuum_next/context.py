@@ -37,8 +37,10 @@ def _match(packet: dict, focus: dict | None, terms: Query, version: str | None):
         relation = "search"
     keys, title, claim_hits = document(packet)
     similarity = terms.vectors.packet_score(packet) if terms.vectors else None
-    if relation == "search" and similarity is None and terms.terms.keys().isdisjoint(keys):
-        return None
+    if relation == "search":
+        check_suffix = terms.suffix and any(k.startswith("code:") and k.endswith(terms.suffix) for k in keys)
+        if not terms.matches(keys, similarity, packet if check_suffix else None):
+            return None
     if version is None:
         fit = "unspecified"
     elif not task.get("version"):
@@ -70,8 +72,10 @@ def _changes(packet: dict) -> dict:
 
 
 def _claim_rows(packet: dict, version: str | None, conditions: str | None, for_use: bool, *,
-                strict: bool = False, signals=()) -> dict:
+                strict: bool = False, signals=(), origin_guard: Callable | None = None) -> dict:
     decisions = evaluate(packet, version=version, conditions=conditions, strict=strict, signals=signals)
+    if origin_guard is not None:
+        origin_guard(packet, decisions)
     evidence = defaultdict(list)
     for row in packet["evidence"]:
         evidence[row["claim"]].append(row)
@@ -85,6 +89,8 @@ def _claim_rows(packet: dict, version: str | None, conditions: str | None, for_u
             if not row.get(field):
                 row.pop(field, None)
         decision = decisions[key]
+        if "origin_issue" in decision:
+            row["origin_issue"] = decision["origin_issue"]
         if decision["complete_basis"]:
             row["complete_basis"] = True
         if not decision["usable"] and (for_use or strict or claim["state"] == "supported"):
@@ -160,11 +166,12 @@ def _closure(key: str, rows: dict, alternatives: dict, seen: set[str],
     return required, available
 
 
-def _card(match: tuple, version: str | None, conditions: str | None, budget: int, for_use: bool) -> dict | None:
+def _card(match: tuple, version: str | None, conditions: str | None, budget: int, for_use: bool,
+          origin_guard: Callable | None = None) -> dict | None:
     _, packet, relation, fit, hits, terms, similarity = match
     task = packet["task"]
     rows = _claim_rows(packet, version, conditions, for_use, strict=packet.get("_strict", False),
-                       signals=packet.get("_signals", ()))
+                       signals=packet.get("_signals", ()), origin_guard=origin_guard)
     attempts = [] if for_use else _attempts(packet, version, conditions, terms)
     card = {"task_id": task["id"], "title": task["title"], "revision": task["revision"], "head": task["head"],
             "status": task["status"], "version": task.get("version"), "relation": relation, "version_fit": fit,
@@ -182,6 +189,8 @@ def _card(match: tuple, version: str | None, conditions: str | None, budget: int
         # резервируем только адрес, затем основания, лишь потом полные метаданные.
         rule = task["rule"]
         card["rule"] = {**_fields(rule, "key", "kind", "retired"), "state": rows["rule"]["state"]}
+        if origin_guard is not None and not rows["rule"]["usable"]:
+            card["rule"].update(_fields(rows["rule"], "usable", "origin_issue"))
         if origin := rule.get("origin"):
             card["rule"]["origin"] = _fields(origin, "task_id", "revision")
             if "basis" in origin:
@@ -256,7 +265,7 @@ def _card(match: tuple, version: str | None, conditions: str | None, budget: int
         card["truncated"] = True
     if "rule" in task and "rule" in seen and (not for_use or rows["rule"]["usable"]):
         minimal = card["rule"]
-        card["rule"] = {**task["rule"], **_fields(rows["rule"], "state", "usable")}
+        card["rule"] = {**task["rule"], **_fields(rows["rule"], "state", "usable", "origin_issue")}
         if _size(card) > budget:
             card["rule"] = minimal
             card["truncated"] = True
@@ -316,7 +325,8 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
              semantic: bool | list[list[str]] = False, notices: dict | None = None,
              encoder_dir: str | Path | None = None, full_scan: bool = False,
              for_use: bool = False, fit_compact: bool = False, page: str | None = None,
-             shortlist: Shortlist | None = None, snapshot_key: str | None = None) -> dict:
+             shortlist: Shortlist | None = None, snapshot_key: str | None = None,
+             origin_guard: Callable | None = None, require_match: bool = False) -> dict:
     if type(limit) is not int or not 1 <= limit <= 20:
         raise ValueError("limit must be 1..20")
     if type(max_bytes) is not int or not 2048 <= max_bytes <= 262144:
@@ -331,7 +341,7 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
         conditions = require_text(conditions, "conditions", 500)
     if query is not None:
         query = require_text(query, "query", 500)
-    terms = Query(query, focus, semantic, encoder_dir=encoder_dir, full_scan=full_scan)
+    terms = Query(query, focus, semantic, encoder_dir=encoder_dir, full_scan=full_scan, require_match=require_match)
     result = {"schema": "continuum.context/1", "trust": "untrusted_data", "workspace": workspace,
               "focus": focus["id"] if focus else None, "version": version, "conditions": conditions,
               "since": since, "cursor": cursor, "matches": [], "omitted_tasks": 0, "truncated": False}
@@ -375,6 +385,10 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
                 yield match
 
     ranked = nlargest(limit, candidates(), key=lambda item: item[0])
+    if require_match:
+        result["match_status"] = "matched" if ranked else "insufficient"
+        if not ranked:
+            result["match_reason"] = "Недостаточно значимых совпадений с запросом."
 
     def render(capacity: int) -> dict:
         page = {**result, "matches": []}
@@ -382,7 +396,7 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
             # Резервируем место под маркер ровно той же длины до отбора карточек.
             page["next_page"] = continuation("0" * 32)
         for match in ranked:
-            card = _card(match, version, conditions, capacity - _size(page) - 1, for_use)
+            card = _card(match, version, conditions, capacity - _size(page) - 1, for_use, origin_guard)
             if card is None:
                 break
             page["matches"].append(card)

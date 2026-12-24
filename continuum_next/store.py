@@ -13,6 +13,7 @@ import time
 import uuid
 
 from . import applicability, impact, review_scope, rules, search_index
+from .embeddings import EncoderError
 from .watch import restrict
 from .ledger import Ledger, canonical, identifier, references, require_text
 
@@ -465,7 +466,9 @@ class Store:
         task["lease_active"] = (task["lease_until"] or 0) > int(time.time())
         return packet
 
-    def task_diff(self, task_id: str, workspace: str = "lab", *, from_revision: int, to_revision: int) -> dict:
+    def task_diff(self, task_id: str, workspace: str = "lab", *, from_revision: int, to_revision: int,
+                  compare_applicability: bool = False, version: str | None = None,
+                  conditions: str | None = None, strict: bool = False) -> dict:
         """Две явные ревизии в одной проекции журнала. Не проверяет текущие источники."""
         from .task_diff import compare, snapshot
 
@@ -473,6 +476,13 @@ class Store:
         if (type(from_revision) is not int or type(to_revision) is not int
                 or not 1 <= from_revision <= to_revision < 2**63):
             raise ValueError("expected 1 <= from_revision <= to_revision within SQLite integer range")
+        strict = applicability.flag(strict) or self.strict
+        target = None
+        if applicability.flag(compare_applicability, "compare_applicability"):
+            target = dict(version=require_text(version, "version", 128),
+                          conditions=require_text(conditions, "conditions", 500), strict=strict)
+        elif version is not None or conditions is not None:
+            raise ValueError("version and conditions require compare_applicability")
         actions: dict[str, int] = {}
 
         def count(event: dict) -> None:
@@ -482,14 +492,15 @@ class Store:
 
         with self._tx() as conn:
             prefix = self._read(conn, task_id, workspace, from_revision)
-            left = snapshot(*prefix)
+            left = snapshot(*prefix, target=target)
             if from_revision == to_revision:
                 right = left
             elif "rule" in prefix[0]:
                 # Для прежних правил _read восстанавливает основания отдельно для каждой редакции.
-                right = snapshot(*self._read(conn, task_id, workspace, to_revision, emit=count))
+                right = snapshot(*self._read(conn, task_id, workspace, to_revision, emit=count), target=target)
             else:
-                right = snapshot(*self._replay(conn, task_id, workspace, to_revision, emit=count, resume=prefix))
+                end = self._replay(conn, task_id, workspace, to_revision, emit=count, resume=prefix)
+                right = snapshot(*end, target=target)
             return compare(left, right, review_scope.fingerprint(conn.binding), actions)
 
     def select(self, task_id: str, ids: list[str], workspace: str = "lab", *, revision: int | None = None,
@@ -543,10 +554,13 @@ class Store:
                 version: str | None = None, conditions: str | None = None, limit: int = 5,
                 max_bytes: int = 24576, since: int | None = None, semantic: bool | list[list[str]] = False,
                 full_scan: bool = False, for_use: bool = False, fit_compact: bool = False,
-                page: str | None = None, strict: bool = False) -> dict:
+                page: str | None = None, strict: bool = False, require_origin: bool = False,
+                require_match: bool = False, _encoder_warnings: list[str] | None = None) -> dict:
         """Срез из одной транзакции. Внешние локальные сверки — только с явным манифестом."""
         workspace = self._validate_workspace(workspace)
         strict = applicability.flag(strict) or self.strict
+        applicability.flag(require_origin, "require_origin")
+        applicability.flag(require_match, "require_match")
         signals = self._observe()
         with self._tx() as conn:
             def guard(packet):
@@ -554,18 +568,38 @@ class Store:
                 packet.update(_strict=strict, _signals=signals)
 
             pending, notices = self._pending(conn, workspace, signals, full_scan=full_scan)
+            check_origin = None
+            if require_origin:
+                from .lineage import origin_guard
+
+                check_origin = origin_guard(self, conn, version=version, conditions=conditions, strict=strict,
+                                            signals=signals, pending=pending)
             snapshot_key = None
             if page is not None:
-                snapshot_key = _digest(dict(scope=review_scope.fingerprint(conn.binding), strict=strict,
-                                            heads=_workspace_heads(conn, workspace)))
-            return search_index.context(
-                conn, workspace, lambda key: self._packet(conn, workspace, key, pending),
-                query=query, task_id=task_id, version=version, conditions=conditions,
-                limit=limit, max_bytes=max_bytes, since=since, semantic=semantic, full_scan=full_scan,
-                refresh=set(pending) | impact.scoped_tasks(conn, workspace), notices=notices,
-                snapshot_key=snapshot_key, encoder_dir=self.encoder_dir,
-                guard=guard,
-                for_use=for_use, fit_compact=fit_compact, page=page)
+                snapshot = dict(scope=review_scope.fingerprint(conn.binding), strict=strict,
+                                heads=_workspace_heads(conn, workspace))
+                if require_origin or require_match:
+                    snapshot.update(require_origin=require_origin, require_match=require_match)
+                snapshot_key = _digest(snapshot)
+            refresh = set(pending) | impact.scoped_tasks(conn, workspace)
+
+            def search(encoder_dir):
+                return search_index.context(
+                    conn, workspace, lambda key: self._packet(conn, workspace, key, pending),
+                    query=query, task_id=task_id, version=version, conditions=conditions,
+                    limit=limit, max_bytes=max_bytes, since=since, semantic=semantic, full_scan=full_scan,
+                    refresh=refresh, notices=notices, snapshot_key=snapshot_key, encoder_dir=encoder_dir,
+                    guard=guard, origin_guard=check_origin, require_match=require_match,
+                    for_use=for_use, fit_compact=fit_compact, page=page)
+
+            # Только recall разрешает резервный поиск; не перечитываем журнал, HEAD и watch.
+            if _encoder_warnings is None:
+                return search(self.encoder_dir)
+            try:
+                return search(None if self._deferred else self.encoder_dir)
+            except EncoderError as exc:
+                _encoder_warnings.append(str(exc))
+                return search(None)
 
     def recheck_plan(self, workspace: str = "lab", *, version=None, conditions=None, strict=False,
                      max_checks: int | None = None) -> dict:
@@ -575,11 +609,12 @@ class Store:
                             strict=self.strict or strict, max_checks=max_checks)
 
     def brief(self, task_id: str, workspace: str = "lab", *, version=None, conditions=None,
-              strict=False, max_bytes=8192) -> dict:
+              strict=False, max_bytes=8192, require_origin: bool = False) -> dict:
         from .brief import brief
 
         return brief(self, self._validate_workspace(workspace), task_id, version=version, conditions=conditions,
-                     strict=self.strict or strict, max_bytes=max_bytes)
+                     strict=applicability.flag(strict) or self.strict, max_bytes=max_bytes,
+                     require_origin=applicability.flag(require_origin, "require_origin"))
 
     def with_review_scope(self, scope: str | None):
         """Отдельная проекция для операции MCP без изменения состояния других запросов."""

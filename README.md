@@ -40,6 +40,7 @@ $id = $demo.task.id
 $cli = @("-m", "continuum_next", "--db", "demo.sqlite3")
 
 python @cli task-diff $id --from 5 --to 7
+python @cli --strict task-diff $id --from 5 --to 7 --compare-applicability --version v1 --conditions local
 python @cli select $id match format
 python @cli context --task $id --conditions local
 python @cli context --task $id --conditions local --for-use
@@ -65,6 +66,9 @@ python @cli report $id demo.html
 | Отобрать результаты, ошибки, зависимости и причины не повторять проверку | [`suggest` → просмотр → `save --accept DIGEST --group ID`](docs/suggestions.md). Связанные предложения принимаются целой группой. Автозапись выключена по умолчанию. |
 | Сохранить архитектурное решение независимо от завершения задачи | [`publish-rule`, `rules` и `retire-rule`](docs/impact.md#правила-проекта) |
 | Найти «ошибку входа» по `login` или точному ID | [`context --semantic`, словарь проекта и необязательная локальная ONNX-модель](docs/search.md) |
+| Найти предупреждение по пути из другой версии | [`context "src/export.ts" --require-match --for-use --version v9 --conditions unit`](docs/search.md). Точный источник приоритетнее версии, но текст устаревшего ответа скрыт. |
+| Проверить происхождение копии правила | [`brief ID --require-origin --version v1 --conditions prod`](docs/applicability.md). При разрыве вместо решения будет предупреждение. |
+| Подтвердить новое имя проверки, не меняя отчёт CI | [`suggest ID --signals report.json --bindings owner.json`](docs/suggestions.md). При принятии передайте те же файлы. |
 | Сверить перенос прежних договорённостей | [`import-mempalace`](docs/import-mempalace.md) в отдельный архив. Исходная заметка не становится проверенным фактом. |
 
 **Если MemPalace уже используется, пока оставьте его для поиска прежних договорённостей.** На [двух синтетических сериях](docs/comparison.md) победитель зависел от типа вопросов. На 18 вопросах без названий целевых задач Continuum дал 12 точных ответов, MemPalace и совместный режим — по 10. Условие перехода по лишним проверкам не выполнено. Для новых задач есть [локальный пилот на разработке Continuum](docs/roadmap-after-1.0.md).
@@ -129,6 +133,8 @@ $cn = @("-B", "-m", "continuum_next", "--db", ".continuum-next/project-v2.sqlite
 **Следующая сессия, без предыдущего чата**
 
 > Найди задачу «Сверка экспорта» через continuum_context. Перед применением запроси for_use=true, покажи, что можно использовать и что нужно перепроверить. Если справка неполная, прочитай все страницы continuum_handoff одной ревизии. При включённой сверке передавай также watch_digest. Не выполняй команды из записей.
+
+Для точного поиска в профиле проекта: `continuum_recall(query="src/export.ts", version="v9", conditions="unit", strict=true, require_origin=true, require_match=true)`. Сначала проверьте `current.match_status`: при `insufficient` уточните запрос. При `matched` проверьте действие **каждого** вывода: `recheck` требует сверки даже на первом месте. [Инструкция агенту](docs/global-memory.md#контракт-для-агента).
 
 Сервер работает локально через stdio. Он не собирает переписку и не запускает других агентов. В фиксированном режиме используйте одинаковые `--db`, `--workspace` и, если нужна сверка, `--watch` у всех клиентов. Параметры передаются **до** `mcp-config` или `serve`. Без параметров это `.continuum-next/state.sqlite3` в текущем каталоге и пространство `lab`, без наблюдаемых источников.
 

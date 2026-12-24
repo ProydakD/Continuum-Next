@@ -32,6 +32,7 @@ def add_parsers(sub) -> None:
     brief = sub.add_parser("brief", help="экспериментальная сводка для новой сессии")
     brief.add_argument("task")
     brief.add_argument("--max-bytes", type=int, default=8192)
+    brief.add_argument("--require-origin", action="store_true", help="проверить всю цепочку публикации")
     for parser in (plan, brief, ls):
         parser.add_argument("--version")
         parser.add_argument("--conditions")
@@ -81,7 +82,8 @@ def semantic(args) -> bool | list[list[str]]:
 def execute(store, args) -> dict:
     ws = args.workspace
     if args.cmd == "brief":
-        return store.brief(args.task, ws, conditions=args.conditions, version=args.version, max_bytes=args.max_bytes)
+        return store.brief(args.task, ws, conditions=args.conditions, version=args.version, max_bytes=args.max_bytes,
+                           require_origin=args.require_origin)
     if args.cmd == "recheck-plan":
         return store.recheck_plan(ws, conditions=args.conditions, version=args.version, max_checks=args.max_checks)
     if args.cmd == "reindex":

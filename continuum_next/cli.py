@@ -81,10 +81,17 @@ def parser() -> argparse.ArgumentParser:
     ctx.add_argument("--full-scan", action="store_true", help="обойти индекс и прочитать журнал")
     ctx.add_argument("--for-use", action="store_true",
                      help="для применения: скрыть тексты неприменимых выводов и непроверенные заметки")
+    for search in (ctx, recall):
+        search.add_argument("--require-origin", action="store_true", help="проверить всю цепочку публикации")
+        search.add_argument("--require-match", action="store_true", help="не выдавать слабые совпадения")
     diff = sub.add_parser("task-diff", help="сравнить два исторических состояния одной задачи")
     diff.add_argument("task")
     diff.add_argument("--from", dest="from_revision", type=int, required=True, metavar="REV")
     diff.add_argument("--to", dest="to_revision", type=int, required=True, metavar="REV")
+    diff.add_argument("--compare-applicability", action="store_true",
+                      help="сравнить пригодность на одном стенде (нужны --version и --conditions)")
+    diff.add_argument("--version", help="явная версия проекта на обеих границах")
+    diff.add_argument("--conditions", help="одинаковые условия для обеих ревизий")
     report = sub.add_parser("report", help="сохранить автономную HTML-сводку одной задачи")
     report.add_argument("task")
     report.add_argument("output", type=Path, help="новый файл .html")
@@ -313,7 +320,8 @@ def execute(args: argparse.Namespace) -> dict | None:
         store = ProjectStore(project, actor=args.actor, encoder_dir=args.encoder_dir, lazy=cmd != "init", **options)
         if cmd == "recall":
             return store.recall(args.query, version=args.version, conditions=args.conditions,
-                                limit=args.limit, include_archive=not args.no_archive)
+                                limit=args.limit, include_archive=not args.no_archive,
+                                require_origin=args.require_origin, require_match=args.require_match)
         if cmd == "remember":
             return store.remember(args.title, args.text, observation=args.observation, source=args.source,
                                   conditions=args.conditions, version=args.version, sha256_hex=args.sha256,
@@ -339,10 +347,13 @@ def execute(args: argparse.Namespace) -> dict | None:
         context = store.context(args.query, ws, task_id=args.task, version=args.version, conditions=args.conditions,
                                 limit=args.limit, max_bytes=args.max_bytes, since=args.since,
                                 semantic=project_cli.semantic(args), full_scan=args.full_scan, for_use=args.for_use,
-                                fit_compact=args.fit_compact, page=args.page)
+                                fit_compact=args.fit_compact, page=args.page,
+                                require_origin=args.require_origin, require_match=args.require_match)
         return compact_context(context) if args.compact and not args.fit_compact else context
     if cmd == "task-diff":
-        return store.task_diff(args.task, ws, from_revision=args.from_revision, to_revision=args.to_revision)
+        return store.task_diff(args.task, ws, from_revision=args.from_revision, to_revision=args.to_revision,
+                               compare_applicability=args.compare_applicability,
+                               version=args.version, conditions=args.conditions)
     if cmd == "report":
         from .report import render_report
 

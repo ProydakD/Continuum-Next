@@ -6,10 +6,12 @@ from .planning import attempt_history
 from .recheck import snapshot
 
 
-def brief(store, workspace, task_id, *, version=None, conditions=None, strict=None, max_bytes=8192):
+def brief(store, workspace, task_id, *, version=None, conditions=None, strict=None, max_bytes=8192,
+          require_origin=False):
     if type(max_bytes) is not int or not 1024 <= max_bytes <= 24576:
         raise ValueError("max_bytes must be 1024..24576")
-    meta, packets, signals = snapshot(store, workspace, version, conditions, strict, focus=identifier(task_id))
+    meta, packets, signals = snapshot(store, workspace, version, conditions, strict, focus=identifier(task_id),
+                                      require_origin=require_origin)
     (packet, rows), = packets
     task = packet["task"]
     ref = dict(task_id=task_id, revision=task["revision"])
@@ -19,7 +21,10 @@ def brief(store, workspace, task_id, *, version=None, conditions=None, strict=No
         row = rows[key]
         if not row["usable"]:
             action = "exclude" if claim["state"] in ("withdrawn", "invalidated") else "recheck"
-            warnings.append(dict(claim=key, action=action, reasons=row["reasons"], path=row["example_path"]))
+            warning = dict(claim=key, action=action, reasons=row["reasons"], path=row["example_path"])
+            if "origin_issue" in row:
+                warning["origin_issue"] = row["origin_issue"]
+            warnings.append(warning)
         else:
             decisions.append(dict(claim=key, action="use", text=claim["text"],
                                   accepted_at_close=key in task["conclusions"],
@@ -34,8 +39,13 @@ def brief(store, workspace, task_id, *, version=None, conditions=None, strict=No
     # Не возвращаем тексты попыток, заголовок, цель, результат, тест или цитаты.
     # Шаг из handoff не проверен: для небезопасного контекста только адрес.
     proposal = {"handoff": ref} if task["next_step"] else None
+    if require_origin and "rule" in task:
+        # При тесном бюджете сначала объясняем отказ от самой публикации.
+        warnings.sort(key=lambda item: item["claim"] != "rule")
     blocked = next((w for w in warnings if w["action"] == "recheck"), None)
-    if blocked:
+    if blocked and (issue := blocked.get("origin_issue")):
+        nearest = dict(operation="review", task_id=issue["task_id"], claim=issue["claim"])
+    elif blocked:
         nearest = dict(operation="review", claim=blocked["path"][-1])
     elif task["next_step"]:
         nearest = dict(operation="inspect_proposal")
@@ -43,9 +53,10 @@ def brief(store, workspace, task_id, *, version=None, conditions=None, strict=No
         nearest = None
     for alert in alerts:
         warnings.append({k: alert[k] for k in ("reason", "attempt", "experiment", "attempts") if k in alert})
+    context = "context --for-use" + (" --require-origin" if require_origin else "")
     result = dict(**meta, task=dict(**ref, status=task["status"], recorded_version=task.get("version")),
                   proposed=proposal, next_check=nearest, warnings=[], decisions=[], failures=[],
-                  read_more="context --for-use (same task, version and conditions); handoff at revision for history",
+                  read_more=f"{context} (same task, version and conditions); handoff at revision for history",
                   omitted=dict(warnings=len(warnings), decisions=len(decisions), failures=len(failures)))
 
     def fits():
@@ -60,6 +71,13 @@ def brief(store, workspace, task_id, *, version=None, conditions=None, strict=No
                 continue
             result[section].append(item)
             result["omitted"][section] -= 1
+            if "origin_issue" in item and not fits():
+                # Указатель next_check уже ведёт к месту разрыва. При тесном
+                # бюджете сначала сокращаем подсказку, затем дублирующий путь.
+                result["read_more"] = context
+                if not fits():
+                    result[section][-1] = dict(claim=item["claim"], action=item["action"],
+                                               reasons=[item["origin_issue"]["reason"]])
             if not fits():
                 result[section].pop()
                 result["omitted"][section] += 1
