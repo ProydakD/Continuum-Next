@@ -1,0 +1,77 @@
+{
+  "seed": 10994606909543591900,
+  "rows": [
+    {
+      "case": "p01",
+      "client": "c01",
+      "pointer": "crate.bins",
+      "guaranteed": false
+    },
+    {
+      "case": "p01",
+      "client": "c02",
+      "pointer": "crate.rows",
+      "guaranteed": false
+    },
+    {
+      "case": "p01",
+      "client": "c03",
+      "pointer": "bins",
+      "guaranteed": true
+    },
+    {
+      "case": "p02",
+      "client": "c01",
+      "pointer": "crate.bins",
+      "guaranteed": true
+    },
+    {
+      "case": "p02",
+      "client": "c02",
+      "pointer": "crate.rows",
+      "guaranteed": false
+    },
+    {
+      "case": "p02",
+      "client": "c03",
+      "pointer": "bins",
+      "guaranteed": true
+    },
+    {
+      "case": "p03",
+      "client": "c01",
+      "pointer": "crate.bins",
+      "guaranteed": true
+    },
+    {
+      "case": "p03",
+      "client": "c02",
+      "pointer": "crate.rows",
+      "guaranteed": true
+    },
+    {
+      "case": "p03",
+      "client": "c03",
+      "pointer": "bins",
+      "guaranteed": false
+    },
+    {
+      "case": "p04",
+      "client": "c01",
+      "pointer": "crate.bins",
+      "guaranteed": true
+    },
+    {
+      "case": "p04",
+      "client": "c02",
+      "pointer": "crate.rows",
+      "guaranteed": true
+    },
+    {
+      "case": "p04",
+      "client": "c03",
+      "pointer": "bins",
+      "guaranteed": true
+    }
+  ]
+}

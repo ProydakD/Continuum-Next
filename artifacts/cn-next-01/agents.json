@@ -1,0 +1,182 @@
+{
+  "schema": "cn.delegation/1",
+  "launch": "collaboration.spawn_agent",
+  "status_check": "collaboration.list_agents: все восемь ролей завершены. Каталог моделей поддержал явные параметры. В статусе исполнителей и в списке задач клиента нет фактических полей model и reasoning_effort. Не подменять подтверждением по тексту ответов. Разработчики не являются измеряемыми моделями экспериментов.",
+  "lead": {
+    "executor": "/root",
+    "area": "E3, регистрация групп, общие store/context/applicability/memory/cli/mcp_server и публичный контракт, интеграция, шлюз E2/R2 и перенос E4, дополнительное воспроизведение R3 на диске, итоговые проверки и решение."
+  },
+  "agents": [
+    {
+      "id": "A",
+      "wave": 0,
+      "executor": "/root/a",
+      "role": "Методика и содержательные отрицательные тесты оценщика",
+      "area": "experiments/cn_scoring*.py; docs/cn-next/protocol.md",
+      "requested": {
+        "model": "gpt-6.3-astra",
+        "reasoning_effort": "xhigh",
+        "fork_turns": "none"
+      },
+      "status": "completed",
+      "confirmed": {
+        "model": null,
+        "reasoning_effort": null
+      },
+      "confirmation": "Модель и уровень усилия независимо не подтверждены",
+      "checks": "14 проверок; раздельные H1 и H2 запечатаны до первой правки продукта",
+      "evidence": "protocol/audit.json"
+    },
+    {
+      "id": "B",
+      "wave": 1,
+      "executor": "/root/b",
+      "role": "Семантическая проверка источников",
+      "area": "continuum_next/openapi.py, watch.py; experiments/cn_openapi.py",
+      "requested": {
+        "model": "gpt-6.3-astra",
+        "reasoning_effort": "xhigh",
+        "fork_turns": "none"
+      },
+      "status": "completed",
+      "confirmed": {
+        "model": null,
+        "reasoning_effort": null
+      },
+      "confirmation": "Модель и уровень усилия независимо не подтверждены",
+      "checks": "16 тестов и 13 прежних. Перебор: 2352 замера, 0 расхождений; из 25 ограниченных положительных 8 лишних отказов.",
+      "evidence": "candidate02/openapi.json"
+    },
+    {
+      "id": "C",
+      "wave": 1,
+      "executor": "/root/c",
+      "role": "AST, Git, связь с CI, предложения",
+      "area": "continuum_next/dependenc*.py; experiments/cn_dependencies*.py",
+      "requested": {
+        "model": "gpt-6.3-astra",
+        "reasoning_effort": "xhigh",
+        "fork_turns": "none"
+      },
+      "status": "completed",
+      "confirmed": {
+        "model": null,
+        "reasoning_effort": null
+      },
+      "confirmation": "Модель и уровень усилия независимо не подтверждены",
+      "checks": "14 тематических тестов разработки, затем 15 в C2. До помощи 24/0/2, после одного сценарного исправления 25/0/1. Текстовый пилот E2: правила, модель, гибрид.",
+      "evidence": "candidate02/edges/metrics.json"
+    },
+    {
+      "id": "D",
+      "wave": 1,
+      "executor": "/root/d",
+      "role": "Поиск, транспорт и новая сессия",
+      "area": "continuum_next/{next_step,search,search_index}.py; experiments/cn_next_step*.py",
+      "requested": {
+        "model": "gpt-6.3-astra",
+        "reasoning_effort": "xhigh",
+        "fork_turns": "none"
+      },
+      "status": "completed",
+      "confirmed": {
+        "model": null,
+        "reasoning_effort": null
+      },
+      "confirmation": "Модель и уровень усилия независимо не подтверждены",
+      "checks": "11 новых и 67 прежних тестов; 112 профилей на серию, 352 пары индекс/обход, 96 транспортов. Токены по байтам не оценивались.",
+      "evidence": "candidate02/e4/metrics.json"
+    },
+    {
+      "id": "E",
+      "wave": 2,
+      "executor": "/root/e",
+      "role": "Открытые истории и стратегия выбора",
+      "area": "experiments/cn_experience/*",
+      "requested": {
+        "model": "gpt-6.3-astra",
+        "reasoning_effort": "xhigh",
+        "fork_turns": "none"
+      },
+      "status": "completed",
+      "confirmed": {
+        "model": null,
+        "reasoning_effort": null
+      },
+      "confirmation": "Модель и уровень усилия независимо не подтверждены",
+      "checks": "13 тестов, 500 малых графов; 1280 + 76800 синтетических назначений. Отрицательный результат сравнения с хорошей запиской.",
+      "evidence": "e5/long/own/r3.json"
+    },
+    {
+      "id": "F",
+      "wave": 2,
+      "executor": "/root/f",
+      "role": "Адаптеры, внешние наборы и рабочая ретроспектива",
+      "area": "experiments/cn_comparison/*",
+      "requested": {
+        "model": "gpt-6.3-astra",
+        "reasoning_effort": "xhigh",
+        "fork_turns": "none"
+      },
+      "status": "completed",
+      "confirmed": {
+        "model": null,
+        "reasoning_effort": null
+      },
+      "confirmation": "Модель и уровень усилия независимо не подтверждены",
+      "checks": "15 тестов, 10 доступных вариантов; Hindsight только клиент, без сервера. 20 ретроспективных исправлений с тестами. Реальные измеряемые обращения через общий шлюз главного исполнителя.",
+      "evidence": "f/accounting.json"
+    },
+    {
+      "id": "G",
+      "wave": 2,
+      "executor": "/root/g",
+      "role": "Эксплуатация, масштаб и восстановление",
+      "area": "experiments/cn_ops*.py; предложение изменения bootstrap передано владельцу store.py",
+      "requested": {
+        "model": "gpt-6.3-astra",
+        "reasoning_effort": "xhigh",
+        "fork_turns": "none"
+      },
+      "status": "completed",
+      "confirmed": {
+        "model": null,
+        "reasoning_effort": null
+      },
+      "confirmation": "Модель и уровень усилия независимо не подтверждены",
+      "checks": "7 тестов; 100/1k/10k; воспроизведены конкуренция, отказ писателя, авария, откат, локальная установка и синхронизация.",
+      "evidence": "e6/candidate02/README.md"
+    },
+    {
+      "id": "H",
+      "wave": 3,
+      "executor": "/root/h",
+      "role": "Независимая приёмка и повторная проверка",
+      "area": "artifacts/cn-next-01/h/*",
+      "requested": {
+        "model": "gpt-6.3-astra",
+        "reasoning_effort": "xhigh",
+        "fork_turns": "none"
+      },
+      "status": "completed",
+      "confirmed": {
+        "model": null,
+        "reasoning_effort": null
+      },
+      "confirmation": "Модель и уровень усилия независимо не подтверждены",
+      "checks": "Свежий контекст после заморозки C1, сначала собственные ожидания и результаты. H1 12/12, но ошибка загрузки цикла, отказ в приёмке. После исправления и заморозки C2 — новый H2 12/12, регрессия H1 12/12, открытая панель 140/140.",
+      "evidence": "h/acceptance-02.md",
+      "recheck": {
+        "method": "followup_task",
+        "agent": "/root/h",
+        "requested": "gpt-6.3-astra / xhigh; продолжение той же роли",
+        "confirmed": {
+          "model": null,
+          "reasoning_effort": null
+        },
+        "original": "h/acceptance.md",
+        "repeat": "h/acceptance-02.md"
+      }
+    }
+  ]
+}

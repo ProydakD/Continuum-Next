@@ -1,0 +1,23 @@
+[
+  {
+    "id": "c01",
+    "module": "src/m1.mjs",
+    "export": "read",
+    "argument": 0,
+    "input": "GET /orchard558 200 application/json"
+  },
+  {
+    "id": "c02",
+    "module": "src/m2.mjs",
+    "export": "read",
+    "argument": 0,
+    "input": "GET /orchard558 200 application/json"
+  },
+  {
+    "id": "c03",
+    "module": "src/m3.mjs",
+    "export": "read",
+    "argument": 0,
+    "input": "GET /orchard558 200 application/json"
+  }
+]

@@ -1,0 +1,2272 @@
+{
+  "schema": "cn.ops-scale/1",
+  "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+  "sqlite": "3.50.4",
+  "system": "Windows-11-10.0.26300-SP0",
+  "cpu_count": 20,
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "driver_sha256": "4075e763949168955a17e72b3e8784edba0127b13565489c586a54e403993b10",
+  "source": "ae83a15d8cc68e4867ae74c8db0e61ec2bb5da3dbd1698ba0ce1bde2156d086e",
+  "cold": 10,
+  "warm": 30,
+  "race_rounds": 10,
+  "series": [
+    {
+      "size": 100,
+      "audit": {
+        "workspace": "lab",
+        "tasks": 100,
+        "events": 106,
+        "anchor": "f1fc125ca908881c61d2d6d954e8b4a4afe0cfaa69ea7aabe85175f1aa63f52d",
+        "binding": null,
+        "strict": false,
+        "schema_version": 3,
+        "index_ready": true,
+        "manifest": "none"
+      },
+      "space": {
+        "database_bytes": 376832,
+        "search_index_bytes": 290816,
+        "page_size": 4096,
+        "free_bytes": 0
+      },
+      "seed_batch_s": 0.0522793999989517,
+      "cold_processes": [
+        {
+          "seconds": 0.009707699995487928,
+          "pid": 50068,
+          "rss": 35655680,
+          "peak_rss": 35872768,
+          "read_ops": 399
+        },
+        {
+          "seconds": 0.00788960000500083,
+          "pid": 52160,
+          "rss": 35676160,
+          "peak_rss": 35872768,
+          "read_ops": 399
+        },
+        {
+          "seconds": 0.009119900001678616,
+          "pid": 49408,
+          "rss": 35667968,
+          "peak_rss": 35864576,
+          "read_ops": 399
+        },
+        {
+          "seconds": 0.010285000025760382,
+          "pid": 53688,
+          "rss": 35659776,
+          "peak_rss": 35868672,
+          "read_ops": 399
+        },
+        {
+          "seconds": 0.008869100012816489,
+          "pid": 48368,
+          "rss": 35504128,
+          "peak_rss": 35864576,
+          "read_ops": 399
+        },
+        {
+          "seconds": 0.010813999979291111,
+          "pid": 35076,
+          "rss": 35663872,
+          "peak_rss": 35868672,
+          "read_ops": 399
+        },
+        {
+          "seconds": 0.009986499964725226,
+          "pid": 25860,
+          "rss": 35500032,
+          "peak_rss": 35868672,
+          "read_ops": 399
+        },
+        {
+          "seconds": 0.009229100018274039,
+          "pid": 22968,
+          "rss": 35663872,
+          "peak_rss": 35860480,
+          "read_ops": 399
+        },
+        {
+          "seconds": 0.010025299969129264,
+          "pid": 34304,
+          "rss": 35667968,
+          "peak_rss": 35868672,
+          "read_ops": 399
+        },
+        {
+          "seconds": 0.010085599962621927,
+          "pid": 44240,
+          "rss": 35663872,
+          "peak_rss": 35864576,
+          "read_ops": 399
+        }
+      ],
+      "cold_bootstrap": {
+        "n": 10,
+        "mean": 9.6012,
+        "p50": 9.847100000000001,
+        "p95": 10.814,
+        "ms": [
+          9.7077,
+          7.8896,
+          9.1199,
+          10.285,
+          8.8691,
+          10.814,
+          9.9865,
+          9.2291,
+          10.0253,
+          10.0856
+        ]
+      },
+      "warm": {
+        "bootstrap": {
+          "timing": {
+            "n": 30,
+            "mean": 3.7559,
+            "p50": 2.7912,
+            "p95": 11.1882,
+            "ms": [
+              2.8869,
+              3.1131,
+              2.8179,
+              2.4934,
+              2.6326,
+              2.7178,
+              3.2469,
+              2.7798,
+              2.4759,
+              2.5671,
+              2.8026,
+              3.0623,
+              2.6882,
+              2.9514,
+              11.1882,
+              2.736,
+              2.9676,
+              2.6151,
+              2.5695,
+              21.0717,
+              3.0889,
+              2.3815,
+              2.586,
+              2.8222,
+              4.0546,
+              4.0858,
+              2.6564,
+              2.742,
+              2.4778,
+              3.3984
+            ]
+          },
+          "probe": {
+            "sql_statements": 16,
+            "sql_selects": 14,
+            "json_parses": 12,
+            "events_read": 12,
+            "vm_100_steps": 115,
+            "process_reads": 22,
+            "rss_after": 41299968,
+            "peak_rss": 41304064,
+            "query_plan": [
+              "SEARCH latest USING INDEX events_by_workspace (workspace=? AND seq=?)",
+              "LIST SUBQUERY 1",
+              "SEARCH events USING COVERING INDEX sqlite_autoindex_events_1 (workspace=?)",
+              "CREATE BLOOM FILTER",
+              "CORRELATED SCALAR SUBQUERY 2",
+              "SEARCH state USING INDEX events_by_workspace (workspace=? AND seq<?)",
+              "USE TEMP B-TREE FOR ORDER BY",
+              "CORRELATED SCALAR SUBQUERY 3",
+              "SEARCH history USING INDEX events_by_workspace (workspace=? AND seq<?)"
+            ]
+          },
+          "result_sha256": "c3c5b207db92129eb847e6c8acbf14ee08a712466b280a61a4402129a9e97efb"
+        },
+        "miss": {
+          "timing": {
+            "n": 30,
+            "mean": 4.2537,
+            "p50": 3.57735,
+            "p95": 5.7171,
+            "ms": [
+              3.2488,
+              3.7006,
+              3.2753,
+              3.5181,
+              3.4379,
+              3.4691,
+              3.2929,
+              3.5415,
+              3.5311,
+              3.684,
+              3.8413,
+              3.4207,
+              3.0815,
+              3.5426,
+              3.3506,
+              3.711,
+              3.8397,
+              3.8177,
+              5.7171,
+              4.3642,
+              5.2386,
+              3.829,
+              3.8564,
+              3.2385,
+              3.5314,
+              3.6121,
+              18.9979,
+              3.4522,
+              4.364,
+              4.1065
+            ]
+          },
+          "probe": {
+            "sql_statements": 4,
+            "sql_selects": 2,
+            "json_parses": 0,
+            "events_read": 0,
+            "vm_100_steps": 776,
+            "process_reads": 22,
+            "rss_after": 41336832,
+            "peak_rss": 41340928,
+            "query_plan": [
+              "SEARCH latest USING INDEX events_by_workspace (workspace=? AND seq=?)",
+              "LIST SUBQUERY 1",
+              "SEARCH events USING COVERING INDEX sqlite_autoindex_events_1 (workspace=?)",
+              "CREATE BLOOM FILTER",
+              "CORRELATED SCALAR SUBQUERY 2",
+              "SEARCH state USING INDEX events_by_workspace (workspace=? AND seq<?)",
+              "USE TEMP B-TREE FOR ORDER BY",
+              "CORRELATED SCALAR SUBQUERY 3",
+              "SEARCH history USING INDEX events_by_workspace (workspace=? AND seq<?)"
+            ]
+          },
+          "result_sha256": "12c6da17ab23e585e00bc4148596a442bf55dc48b2ffa233fe19132df49c41bb"
+        },
+        "handoff_1x1": {
+          "timing": {
+            "n": 30,
+            "mean": 2.714,
+            "p50": 2.12935,
+            "p95": 3.0557,
+            "ms": [
+              1.9757,
+              2.0721,
+              2.4642,
+              2.2407,
+              2.6014,
+              2.1049,
+              2.0692,
+              2.0093,
+              1.9659,
+              2.1517,
+              1.9154,
+              1.9165,
+              1.8217,
+              2.0149,
+              2.0006,
+              2.107,
+              2.2188,
+              2.1771,
+              17.7261,
+              2.8254,
+              2.5106,
+              3.0557,
+              2.3816,
+              2.5967,
+              1.7675,
+              1.9116,
+              2.2391,
+              2.0618,
+              2.3427,
+              2.1734
+            ]
+          },
+          "probe": {
+            "sql_statements": 3,
+            "sql_selects": 1,
+            "json_parses": 3,
+            "events_read": 3,
+            "vm_100_steps": 1,
+            "process_reads": 9,
+            "rss_after": 41369600,
+            "peak_rss": 41373696
+          },
+          "result_sha256": "0e1da7701dbe1620216bf49f71125b71a83864236f425be097783638660fb176"
+        },
+        "handoff_16x1": {
+          "timing": {
+            "n": 30,
+            "mean": 2.5063,
+            "p50": 2.49015,
+            "p95": 2.825,
+            "ms": [
+              2.203,
+              2.1737,
+              2.5736,
+              2.3475,
+              2.1976,
+              3.2023,
+              2.574,
+              2.6675,
+              2.4549,
+              2.3988,
+              2.825,
+              2.4686,
+              2.7704,
+              2.4151,
+              2.6998,
+              2.5391,
+              2.57,
+              2.3717,
+              2.5767,
+              2.4565,
+              2.3169,
+              2.5117,
+              2.7024,
+              2.4293,
+              2.383,
+              2.3889,
+              2.2089,
+              2.548,
+              2.6941,
+              2.5201
+            ]
+          },
+          "probe": {
+            "sql_statements": 3,
+            "sql_selects": 1,
+            "json_parses": 3,
+            "events_read": 3,
+            "vm_100_steps": 1,
+            "process_reads": 10,
+            "rss_after": 41463808,
+            "peak_rss": 41467904
+          },
+          "result_sha256": "41f528e628a1392660ed49d6e0c9626096af83a3dbabed65978c3a1d4bb51dc2"
+        },
+        "handoff_2x8": {
+          "timing": {
+            "n": 30,
+            "mean": 2.6384,
+            "p50": 2.6503,
+            "p95": 2.9284,
+            "ms": [
+              2.9811,
+              2.9284,
+              2.6873,
+              2.6124,
+              2.6526,
+              2.648,
+              2.6922,
+              2.5411,
+              2.6597,
+              2.6752,
+              2.8761,
+              2.853,
+              2.3967,
+              2.2396,
+              2.4349,
+              2.4397,
+              2.6403,
+              2.4198,
+              2.513,
+              2.7113,
+              2.6476,
+              2.5671,
+              2.4618,
+              2.5924,
+              2.724,
+              2.6636,
+              2.9242,
+              2.4766,
+              2.684,
+              2.8089
+            ]
+          },
+          "probe": {
+            "sql_statements": 3,
+            "sql_selects": 1,
+            "json_parses": 3,
+            "events_read": 3,
+            "vm_100_steps": 1,
+            "process_reads": 11,
+            "rss_after": 41529344,
+            "peak_rss": 41533440
+          },
+          "result_sha256": "49aabdc0334738102cf37401d0331a7191b6431dcbbdbaf130ca5fb8f3ad3156"
+        }
+      },
+      "profile_10_bootstrap": [
+        {
+          "name": "~:0 <method 'close' of 'sqlite3.Connection' objects>",
+          "calls": 10,
+          "own_ms": 11.404,
+          "total_ms": 11.404
+        },
+        {
+          "name": "~:0 <method 'execute' of 'sqlite3.Connection' objects>",
+          "calls": 150,
+          "own_ms": 10.187,
+          "total_ms": 10.187
+        },
+        {
+          "name": "store.py:917 bootstrap",
+          "calls": 10,
+          "own_ms": 1.673,
+          "total_ms": 29.907
+        },
+        {
+          "name": "~:0 <built-in method _sqlite3.connect>",
+          "calls": 10,
+          "own_ms": 1.405,
+          "total_ms": 1.555
+        },
+        {
+          "name": "store.py:318 _replay",
+          "calls": 120,
+          "own_ms": 0.701,
+          "total_ms": 4.639
+        },
+        {
+          "name": "encoder.py:205 iterencode",
+          "calls": 120,
+          "own_ms": 0.601,
+          "total_ms": 0.601
+        },
+        {
+          "name": "store.py:284 _decode",
+          "calls": 120,
+          "own_ms": 0.415,
+          "total_ms": 2.571
+        },
+        {
+          "name": "store.py:59 _apply",
+          "calls": 120,
+          "own_ms": 0.273,
+          "total_ms": 0.399
+        }
+      ],
+      "contention": {
+        "rounds": 10,
+        "clients": [
+          {
+            "actor": "client-0",
+            "pid": 40420,
+            "rows": [
+              [
+                "claimed",
+                0.010743799968622625
+              ],
+              [
+                "conflict",
+                0.014719500031787902
+              ],
+              [
+                "claimed",
+                0.02391320001333952
+              ],
+              [
+                "conflict",
+                0.03038020001258701
+              ],
+              [
+                "conflict",
+                0.027810300001874566
+              ],
+              [
+                "conflict",
+                0.012336699990555644
+              ],
+              [
+                "claimed",
+                0.007855799980461597
+              ],
+              [
+                "conflict",
+                0.014927399985026568
+              ],
+              [
+                "claimed",
+                0.004421799967531115
+              ],
+              [
+                "conflict",
+                0.01349159999517724
+              ]
+            ]
+          },
+          {
+            "actor": "client-1",
+            "pid": 33292,
+            "rows": [
+              [
+                "conflict",
+                0.014182100014295429
+              ],
+              [
+                "claimed",
+                0.008555500011425465
+              ],
+              [
+                "conflict",
+                0.027973400021437556
+              ],
+              [
+                "claimed",
+                0.015144200006034225
+              ],
+              [
+                "claimed",
+                0.007298799988348037
+              ],
+              [
+                "claimed",
+                0.008245799981523305
+              ],
+              [
+                "conflict",
+                0.013213500031270087
+              ],
+              [
+                "claimed",
+                0.003998000000137836
+              ],
+              [
+                "conflict",
+                0.013704999990295619
+              ],
+              [
+                "claimed",
+                0.009840300015639514
+              ]
+            ]
+          },
+          {
+            "actor": "client-2",
+            "pid": 23808,
+            "rows": [
+              [
+                "reader_rev2",
+                0.01704470004187897
+              ],
+              [
+                "reader_rev1",
+                0.00620800000615418
+              ],
+              [
+                "reader_rev2",
+                0.032788500015158206
+              ],
+              [
+                "reader_rev1",
+                0.013418600021395832
+              ],
+              [
+                "reader_rev2",
+                0.04827049997402355
+              ],
+              [
+                "reader_rev1",
+                0.004383500025141984
+              ],
+              [
+                "reader_rev2",
+                0.013749599980656058
+              ],
+              [
+                "reader_rev1",
+                0.003344800032209605
+              ],
+              [
+                "reader_rev1",
+                0.004676199983805418
+              ],
+              [
+                "reader_rev1",
+                0.004415500035975128
+              ]
+            ]
+          },
+          {
+            "actor": "client-3",
+            "pid": 14328,
+            "rows": [
+              [
+                "reader_rev1",
+                0.008524900011252612
+              ],
+              [
+                "reader_rev1",
+                0.006565699994098395
+              ],
+              [
+                "reader_rev1",
+                0.021451700013130903
+              ],
+              [
+                "reader_rev1",
+                0.004584299982525408
+              ],
+              [
+                "reader_rev2",
+                0.013440199953038245
+              ],
+              [
+                "reader_rev1",
+                0.005997100030072033
+              ],
+              [
+                "reader_rev1",
+                0.005487399990670383
+              ],
+              [
+                "reader_rev2",
+                0.015697099966928363
+              ],
+              [
+                "reader_rev1",
+                0.003856699971947819
+              ],
+              [
+                "reader_rev1",
+                0.007665299985092133
+              ]
+            ]
+          },
+          {
+            "actor": "client-4",
+            "pid": 15184,
+            "rows": [
+              [
+                "reader_rev1",
+                0.002209800004493445
+              ],
+              [
+                "reader_rev1",
+                0.007400900009088218
+              ],
+              [
+                "reader_rev1",
+                0.016665699949953705
+              ],
+              [
+                "reader_rev1",
+                0.01324689999455586
+              ],
+              [
+                "reader_rev1",
+                0.005130100005771965
+              ],
+              [
+                "reader_rev1",
+                0.0061876000254414976
+              ],
+              [
+                "reader_rev2",
+                0.013825200032442808
+              ],
+              [
+                "reader_rev2",
+                0.015843300032429397
+              ],
+              [
+                "reader_rev2",
+                0.01822239998728037
+              ],
+              [
+                "reader_rev1",
+                0.00772649998543784
+              ]
+            ]
+          }
+        ],
+        "latency": {
+          "conflict": {
+            "n": 10,
+            "mean": 18.274,
+            "p50": 14.450800000000001,
+            "p95": 30.3802,
+            "ms": [
+              14.1821,
+              14.7195,
+              27.9734,
+              30.3802,
+              27.8103,
+              12.3367,
+              13.2135,
+              14.9274,
+              13.705,
+              13.4916
+            ]
+          },
+          "claimed": {
+            "n": 10,
+            "mean": 10.0017,
+            "p50": 8.400649999999999,
+            "p95": 23.9132,
+            "ms": [
+              10.7438,
+              8.5555,
+              23.9132,
+              15.1442,
+              7.2988,
+              8.2458,
+              7.8558,
+              3.998,
+              4.4218,
+              9.8403
+            ]
+          },
+          "reader": {
+            "n": 30,
+            "mean": 11.601,
+            "p50": 7.6959,
+            "p95": 32.7885,
+            "ms": [
+              17.0447,
+              8.5249,
+              2.2098,
+              6.208,
+              6.5657,
+              7.4009,
+              32.7885,
+              21.4517,
+              16.6657,
+              13.4186,
+              4.5843,
+              13.2469,
+              48.2705,
+              13.4402,
+              5.1301,
+              4.3835,
+              5.9971,
+              6.1876,
+              13.7496,
+              5.4874,
+              13.8252,
+              3.3448,
+              15.6971,
+              15.8433,
+              4.6762,
+              3.8567,
+              18.2224,
+              4.4155,
+              7.6653,
+              7.7265
+            ]
+          }
+        }
+      },
+      "events_after": 116
+    },
+    {
+      "size": 1000,
+      "audit": {
+        "workspace": "lab",
+        "tasks": 1000,
+        "events": 1006,
+        "anchor": "6d2cc1bd910ee0f2cd30add7df22fc12da8d84ced08d490cc687bca5c7c2d244",
+        "binding": null,
+        "strict": false,
+        "schema_version": 3,
+        "index_ready": true,
+        "manifest": "none"
+      },
+      "space": {
+        "database_bytes": 2359296,
+        "search_index_bytes": 1916928,
+        "page_size": 4096,
+        "free_bytes": 0
+      },
+      "seed_batch_s": 0.2142689999891445,
+      "cold_processes": [
+        {
+          "seconds": 0.012181400030385703,
+          "pid": 14180,
+          "rss": 35471360,
+          "peak_rss": 35864576,
+          "read_ops": 483
+        },
+        {
+          "seconds": 0.013022400031331927,
+          "pid": 34292,
+          "rss": 35459072,
+          "peak_rss": 35860480,
+          "read_ops": 483
+        },
+        {
+          "seconds": 0.013289299968164414,
+          "pid": 25512,
+          "rss": 35471360,
+          "peak_rss": 35864576,
+          "read_ops": 483
+        },
+        {
+          "seconds": 0.013511199969798326,
+          "pid": 29528,
+          "rss": 35553280,
+          "peak_rss": 35553280,
+          "read_ops": 483
+        },
+        {
+          "seconds": 0.01128840004093945,
+          "pid": 10988,
+          "rss": 35483648,
+          "peak_rss": 35868672,
+          "read_ops": 483
+        },
+        {
+          "seconds": 0.01185720000648871,
+          "pid": 46956,
+          "rss": 35790848,
+          "peak_rss": 35868672,
+          "read_ops": 483
+        },
+        {
+          "seconds": 0.012275199987925589,
+          "pid": 21028,
+          "rss": 35479552,
+          "peak_rss": 35864576,
+          "read_ops": 483
+        },
+        {
+          "seconds": 0.011898100026883185,
+          "pid": 46612,
+          "rss": 35790848,
+          "peak_rss": 35868672,
+          "read_ops": 483
+        },
+        {
+          "seconds": 0.012243499979376793,
+          "pid": 5852,
+          "rss": 35471360,
+          "peak_rss": 35864576,
+          "read_ops": 483
+        },
+        {
+          "seconds": 0.011985599994659424,
+          "pid": 26116,
+          "rss": 35467264,
+          "peak_rss": 35864576,
+          "read_ops": 483
+        }
+      ],
+      "cold_bootstrap": {
+        "n": 10,
+        "mean": 12.3552,
+        "p50": 12.21245,
+        "p95": 13.5112,
+        "ms": [
+          12.1814,
+          13.0224,
+          13.2893,
+          13.5112,
+          11.2884,
+          11.8572,
+          12.2752,
+          11.8981,
+          12.2435,
+          11.9856
+        ]
+      },
+      "warm": {
+        "bootstrap": {
+          "timing": {
+            "n": 30,
+            "mean": 5.0025,
+            "p50": 4.2181999999999995,
+            "p95": 10.975,
+            "ms": [
+              4.126,
+              4.3901,
+              4.9867,
+              4.1601,
+              19.3615,
+              4.7981,
+              10.975,
+              5.0859,
+              4.2283,
+              4.2048,
+              3.8294,
+              4.3948,
+              3.9809,
+              3.9309,
+              4.7215,
+              3.8345,
+              3.8866,
+              3.8916,
+              4.0667,
+              4.1971,
+              3.7048,
+              4.0771,
+              4.4433,
+              4.3551,
+              4.0007,
+              4.2396,
+              4.6591,
+              4.4901,
+              4.8464,
+              4.2081
+            ]
+          },
+          "probe": {
+            "sql_statements": 16,
+            "sql_selects": 14,
+            "json_parses": 12,
+            "events_read": 12,
+            "vm_100_steps": 1042,
+            "process_reads": 106,
+            "rss_after": 43765760,
+            "peak_rss": 45277184,
+            "query_plan": [
+              "SEARCH latest USING INDEX events_by_workspace (workspace=? AND seq=?)",
+              "LIST SUBQUERY 1",
+              "SEARCH events USING COVERING INDEX sqlite_autoindex_events_1 (workspace=?)",
+              "CREATE BLOOM FILTER",
+              "CORRELATED SCALAR SUBQUERY 2",
+              "SEARCH state USING INDEX events_by_workspace (workspace=? AND seq<?)",
+              "USE TEMP B-TREE FOR ORDER BY",
+              "CORRELATED SCALAR SUBQUERY 3",
+              "SEARCH history USING INDEX events_by_workspace (workspace=? AND seq<?)"
+            ]
+          },
+          "result_sha256": "49a61e0350e2b1bd6a6bd33032709c0c2c26d012241abd398ff6b3ef8523ec9e"
+        },
+        "miss": {
+          "timing": {
+            "n": 30,
+            "mean": 89.8788,
+            "p50": 89.8329,
+            "p95": 93.4734,
+            "ms": [
+              91.3437,
+              88.2376,
+              87.9927,
+              88.1675,
+              90.6139,
+              89.4145,
+              87.9573,
+              90.2513,
+              85.6436,
+              85.7848,
+              88.6519,
+              92.346,
+              93.1778,
+              91.9697,
+              87.7193,
+              85.1015,
+              85.074,
+              89.3693,
+              89.0159,
+              89.3311,
+              90.687,
+              92.9297,
+              90.8916,
+              93.2868,
+              93.4734,
+              94.7605,
+              91.7219,
+              90.3939,
+              88.6602,
+              92.3969
+            ]
+          },
+          "probe": {
+            "sql_statements": 4,
+            "sql_selects": 2,
+            "json_parses": 0,
+            "events_read": 0,
+            "vm_100_steps": 61742,
+            "process_reads": 106,
+            "rss_after": 42905600,
+            "peak_rss": 45277184,
+            "query_plan": [
+              "SEARCH latest USING INDEX events_by_workspace (workspace=? AND seq=?)",
+              "LIST SUBQUERY 1",
+              "SEARCH events USING COVERING INDEX sqlite_autoindex_events_1 (workspace=?)",
+              "CREATE BLOOM FILTER",
+              "CORRELATED SCALAR SUBQUERY 2",
+              "SEARCH state USING INDEX events_by_workspace (workspace=? AND seq<?)",
+              "USE TEMP B-TREE FOR ORDER BY",
+              "CORRELATED SCALAR SUBQUERY 3",
+              "SEARCH history USING INDEX events_by_workspace (workspace=? AND seq<?)"
+            ]
+          },
+          "result_sha256": "279f2d678b27e27b71a05d12d2ffc3912f1c8fa5fef728189193a413643af88c"
+        },
+        "handoff_1x1": {
+          "timing": {
+            "n": 30,
+            "mean": 2.4209,
+            "p50": 2.35825,
+            "p95": 3.0541,
+            "ms": [
+              2.723,
+              2.1872,
+              2.3696,
+              2.5079,
+              2.4817,
+              2.2502,
+              2.3488,
+              2.3081,
+              2.2283,
+              2.7508,
+              2.1251,
+              2.0137,
+              2.415,
+              2.8509,
+              2.1689,
+              2.2213,
+              3.0541,
+              2.3677,
+              2.2494,
+              2.3915,
+              2.4091,
+              2.4409,
+              2.5274,
+              2.1695,
+              2.231,
+              3.3455,
+              2.6863,
+              2.3482,
+              2.2138,
+              2.2421
+            ]
+          },
+          "probe": {
+            "sql_statements": 3,
+            "sql_selects": 1,
+            "json_parses": 3,
+            "events_read": 3,
+            "vm_100_steps": 1,
+            "process_reads": 9,
+            "rss_after": 43048960,
+            "peak_rss": 45277184
+          },
+          "result_sha256": "0e1da7701dbe1620216bf49f71125b71a83864236f425be097783638660fb176"
+        },
+        "handoff_16x1": {
+          "timing": {
+            "n": 30,
+            "mean": 3.4314,
+            "p50": 3.1186,
+            "p95": 4.153,
+            "ms": [
+              3.1435,
+              2.8394,
+              2.917,
+              3.0575,
+              3.1231,
+              2.7585,
+              2.8673,
+              3.2016,
+              3.2745,
+              3.6878,
+              3.5866,
+              3.2548,
+              3.1513,
+              3.1322,
+              2.9411,
+              2.9906,
+              3.0954,
+              3.0364,
+              4.0407,
+              3.2144,
+              11.599,
+              3.2103,
+              4.153,
+              2.9711,
+              3.1141,
+              3.3592,
+              2.8332,
+              2.7574,
+              2.9374,
+              2.6922
+            ]
+          },
+          "probe": {
+            "sql_statements": 3,
+            "sql_selects": 1,
+            "json_parses": 3,
+            "events_read": 3,
+            "vm_100_steps": 1,
+            "process_reads": 10,
+            "rss_after": 43073536,
+            "peak_rss": 45277184
+          },
+          "result_sha256": "41f528e628a1392660ed49d6e0c9626096af83a3dbabed65978c3a1d4bb51dc2"
+        },
+        "handoff_2x8": {
+          "timing": {
+            "n": 30,
+            "mean": 3.103,
+            "p50": 2.96605,
+            "p95": 4.0504,
+            "ms": [
+              5.0706,
+              2.9381,
+              3.0119,
+              2.9366,
+              3.0972,
+              3.7148,
+              3.6378,
+              3.0325,
+              3.1557,
+              2.6625,
+              2.9349,
+              2.9654,
+              2.9377,
+              2.924,
+              3.2699,
+              2.9667,
+              2.9843,
+              3.4074,
+              3.0319,
+              3.6353,
+              4.0504,
+              2.7688,
+              2.8255,
+              3.1074,
+              2.7912,
+              2.7021,
+              2.7845,
+              2.5848,
+              2.5215,
+              2.6375
+            ]
+          },
+          "probe": {
+            "sql_statements": 3,
+            "sql_selects": 1,
+            "json_parses": 3,
+            "events_read": 3,
+            "vm_100_steps": 1,
+            "process_reads": 11,
+            "rss_after": 43118592,
+            "peak_rss": 45277184
+          },
+          "result_sha256": "49aabdc0334738102cf37401d0331a7191b6431dcbbdbaf130ca5fb8f3ad3156"
+        }
+      },
+      "profile_10_bootstrap": [
+        {
+          "name": "~:0 <method 'execute' of 'sqlite3.Connection' objects>",
+          "calls": 150,
+          "own_ms": 17.896,
+          "total_ms": 17.896
+        },
+        {
+          "name": "~:0 <method 'close' of 'sqlite3.Connection' objects>",
+          "calls": 10,
+          "own_ms": 10.997,
+          "total_ms": 10.997
+        },
+        {
+          "name": "store.py:917 bootstrap",
+          "calls": 10,
+          "own_ms": 10.765,
+          "total_ms": 47.773
+        },
+        {
+          "name": "~:0 <built-in method _sqlite3.connect>",
+          "calls": 10,
+          "own_ms": 1.816,
+          "total_ms": 1.999
+        },
+        {
+          "name": "store.py:318 _replay",
+          "calls": 120,
+          "own_ms": 0.782,
+          "total_ms": 5.402
+        },
+        {
+          "name": "encoder.py:205 iterencode",
+          "calls": 120,
+          "own_ms": 0.734,
+          "total_ms": 0.734
+        },
+        {
+          "name": "store.py:284 _decode",
+          "calls": 120,
+          "own_ms": 0.534,
+          "total_ms": 3.079
+        },
+        {
+          "name": "store.py:59 _apply",
+          "calls": 120,
+          "own_ms": 0.329,
+          "total_ms": 0.484
+        }
+      ],
+      "contention": {
+        "rounds": 10,
+        "clients": [
+          {
+            "actor": "client-0",
+            "pid": 46016,
+            "rows": [
+              [
+                "claimed",
+                0.009596200019586831
+              ],
+              [
+                "conflict",
+                0.026332799985539168
+              ],
+              [
+                "claimed",
+                0.0077485000365413725
+              ],
+              [
+                "conflict",
+                0.012146799999754876
+              ],
+              [
+                "claimed",
+                0.01004809996811673
+              ],
+              [
+                "conflict",
+                0.031581000017467886
+              ],
+              [
+                "claimed",
+                0.01087350002489984
+              ],
+              [
+                "conflict",
+                0.028869700036011636
+              ],
+              [
+                "conflict",
+                0.012860000017099082
+              ],
+              [
+                "claimed",
+                0.011100500007160008
+              ]
+            ]
+          },
+          {
+            "actor": "client-1",
+            "pid": 37896,
+            "rows": [
+              [
+                "conflict",
+                0.010467000014614314
+              ],
+              [
+                "claimed",
+                0.007939099974464625
+              ],
+              [
+                "conflict",
+                0.012020900030620396
+              ],
+              [
+                "claimed",
+                0.008872199978213757
+              ],
+              [
+                "conflict",
+                0.02845450001768768
+              ],
+              [
+                "claimed",
+                0.017144599987659603
+              ],
+              [
+                "conflict",
+                0.012784000020474195
+              ],
+              [
+                "claimed",
+                0.014514099981170148
+              ],
+              [
+                "claimed",
+                0.009199899970553815
+              ],
+              [
+                "conflict",
+                0.01105430000461638
+              ]
+            ]
+          },
+          {
+            "actor": "client-2",
+            "pid": 45584,
+            "rows": [
+              [
+                "reader_rev2",
+                0.015451900020707399
+              ],
+              [
+                "reader_rev2",
+                0.02880410000216216
+              ],
+              [
+                "reader_rev1",
+                0.007605799997691065
+              ],
+              [
+                "reader_rev2",
+                0.016992999997455627
+              ],
+              [
+                "reader_rev1",
+                0.0077757000108249485
+              ],
+              [
+                "reader_rev1",
+                0.015503800008445978
+              ],
+              [
+                "reader_rev2",
+                0.01775260001886636
+              ],
+              [
+                "reader_rev1",
+                0.012793299974873662
+              ],
+              [
+                "reader_rev1",
+                0.007875600014813244
+              ],
+              [
+                "reader_rev2",
+                0.029351399978622794
+              ]
+            ]
+          },
+          {
+            "actor": "client-3",
+            "pid": 34452,
+            "rows": [
+              [
+                "reader_rev1",
+                0.007749399985186756
+              ],
+              [
+                "reader_rev2",
+                0.013876100012566894
+              ],
+              [
+                "reader_rev1",
+                0.0068023999920114875
+              ],
+              [
+                "reader_rev1",
+                0.007936400012113154
+              ],
+              [
+                "reader_rev1",
+                0.007836700009647757
+              ],
+              [
+                "reader_rev1",
+                0.0063603000016883016
+              ],
+              [
+                "reader_rev1",
+                0.008703200030140579
+              ],
+              [
+                "reader_rev1",
+                0.0056668000179342926
+              ],
+              [
+                "reader_rev2",
+                0.01723699999274686
+              ],
+              [
+                "reader_rev2",
+                0.02956549997907132
+              ]
+            ]
+          },
+          {
+            "actor": "client-4",
+            "pid": 40188,
+            "rows": [
+              [
+                "reader_rev1",
+                0.007769699965137988
+              ],
+              [
+                "reader_rev2",
+                0.03245480003533885
+              ],
+              [
+                "reader_rev1",
+                0.007497999991755933
+              ],
+              [
+                "reader_rev1",
+                0.00773690000642091
+              ],
+              [
+                "reader_rev1",
+                0.012348900025244802
+              ],
+              [
+                "reader_rev1",
+                0.015418299997691065
+              ],
+              [
+                "reader_rev1",
+                0.008883900009095669
+              ],
+              [
+                "reader_rev1",
+                0.012630300014279783
+              ],
+              [
+                "reader_rev1",
+                0.008425700012594461
+              ],
+              [
+                "reader_rev2",
+                0.016539500036742538
+              ]
+            ]
+          }
+        ],
+        "latency": {
+          "conflict": {
+            "n": 10,
+            "mean": 18.6571,
+            "p50": 12.822,
+            "p95": 31.581,
+            "ms": [
+              10.467,
+              26.3328,
+              12.0209,
+              12.1468,
+              28.4545,
+              31.581,
+              12.784,
+              28.8697,
+              12.86,
+              11.0543
+            ]
+          },
+          "claimed": {
+            "n": 10,
+            "mean": 10.7037,
+            "p50": 9.82215,
+            "p95": 17.1446,
+            "ms": [
+              9.5962,
+              7.9391,
+              7.7485,
+              8.8722,
+              10.0481,
+              17.1446,
+              10.8735,
+              14.5141,
+              9.1999,
+              11.1005
+            ]
+          },
+          "reader": {
+            "n": 30,
+            "mean": 13.3782,
+            "p50": 10.6164,
+            "p95": 29.5655,
+            "ms": [
+              15.4519,
+              7.7494,
+              7.7697,
+              28.8041,
+              13.8761,
+              32.4548,
+              7.6058,
+              6.8024,
+              7.498,
+              16.993,
+              7.9364,
+              7.7369,
+              7.7757,
+              7.8367,
+              12.3489,
+              15.5038,
+              6.3603,
+              15.4183,
+              17.7526,
+              8.7032,
+              8.8839,
+              12.7933,
+              5.6668,
+              12.6303,
+              7.8756,
+              17.237,
+              8.4257,
+              29.3514,
+              29.5655,
+              16.5395
+            ]
+          }
+        }
+      },
+      "events_after": 1016
+    },
+    {
+      "size": 10000,
+      "audit": {
+        "workspace": "lab",
+        "tasks": 10000,
+        "events": 10006,
+        "anchor": "5bf093b1f35620d5c8ed44895b11aae97250eadcecf56a2e28ef41aa747b62d5",
+        "binding": null,
+        "strict": false,
+        "schema_version": 3,
+        "index_ready": true,
+        "manifest": "none"
+      },
+      "space": {
+        "database_bytes": 22175744,
+        "search_index_bytes": 18153472,
+        "page_size": 4096,
+        "free_bytes": 0
+      },
+      "seed_batch_s": 1.935546200023964,
+      "cold_processes": [
+        {
+          "seconds": 0.05289069999707863,
+          "pid": 47008,
+          "rss": 35545088,
+          "peak_rss": 35868672,
+          "read_ops": 11070
+        },
+        {
+          "seconds": 0.05308679997688159,
+          "pid": 15120,
+          "rss": 35549184,
+          "peak_rss": 35860480,
+          "read_ops": 11070
+        },
+        {
+          "seconds": 0.048684699984733015,
+          "pid": 35204,
+          "rss": 35799040,
+          "peak_rss": 35868672,
+          "read_ops": 11070
+        },
+        {
+          "seconds": 0.06851440004538745,
+          "pid": 47828,
+          "rss": 35545088,
+          "peak_rss": 35864576,
+          "read_ops": 11070
+        },
+        {
+          "seconds": 0.052995000034570694,
+          "pid": 35560,
+          "rss": 35553280,
+          "peak_rss": 35864576,
+          "read_ops": 11070
+        },
+        {
+          "seconds": 0.050517599971499294,
+          "pid": 8732,
+          "rss": 35926016,
+          "peak_rss": 35926016,
+          "read_ops": 11070
+        },
+        {
+          "seconds": 0.05401010002242401,
+          "pid": 21580,
+          "rss": 35545088,
+          "peak_rss": 35864576,
+          "read_ops": 11070
+        },
+        {
+          "seconds": 0.05384000000776723,
+          "pid": 46360,
+          "rss": 35549184,
+          "peak_rss": 35864576,
+          "read_ops": 11070
+        },
+        {
+          "seconds": 0.05395420000422746,
+          "pid": 41008,
+          "rss": 36061184,
+          "peak_rss": 36130816,
+          "read_ops": 11070
+        },
+        {
+          "seconds": 0.059382200008258224,
+          "pid": 33748,
+          "rss": 35553280,
+          "peak_rss": 35872768,
+          "read_ops": 11070
+        }
+      ],
+      "cold_bootstrap": {
+        "n": 10,
+        "mean": 54.7876,
+        "p50": 53.4634,
+        "p95": 68.5144,
+        "ms": [
+          52.8907,
+          53.0868,
+          48.6847,
+          68.5144,
+          52.995,
+          50.5176,
+          54.0101,
+          53.84,
+          53.9542,
+          59.3822
+        ]
+      },
+      "warm": {
+        "bootstrap": {
+          "timing": {
+            "n": 30,
+            "mean": 54.7049,
+            "p50": 53.65755,
+            "p95": 60.9398,
+            "ms": [
+              53.9753,
+              53.3775,
+              52.3822,
+              52.8506,
+              52.622,
+              54.1489,
+              52.9645,
+              52.1908,
+              51.2972,
+              52.2262,
+              54.1097,
+              51.8345,
+              51.5024,
+              50.9733,
+              53.7973,
+              60.7574,
+              70.0867,
+              60.9398,
+              55.399,
+              58.5721,
+              59.1543,
+              55.6481,
+              54.7255,
+              52.3762,
+              53.2854,
+              53.5178,
+              54.0064,
+              53.1825,
+              54.9024,
+              54.3403
+            ]
+          },
+          "probe": {
+            "sql_statements": 16,
+            "sql_selects": 14,
+            "json_parses": 12,
+            "events_read": 12,
+            "vm_100_steps": 10312,
+            "process_reads": 10693,
+            "rss_after": 45522944,
+            "peak_rss": 51113984,
+            "query_plan": [
+              "SEARCH latest USING INDEX events_by_workspace (workspace=? AND seq=?)",
+              "LIST SUBQUERY 1",
+              "SEARCH events USING COVERING INDEX sqlite_autoindex_events_1 (workspace=?)",
+              "CREATE BLOOM FILTER",
+              "CORRELATED SCALAR SUBQUERY 2",
+              "SEARCH state USING INDEX events_by_workspace (workspace=? AND seq<?)",
+              "USE TEMP B-TREE FOR ORDER BY",
+              "CORRELATED SCALAR SUBQUERY 3",
+              "SEARCH history USING INDEX events_by_workspace (workspace=? AND seq<?)"
+            ]
+          },
+          "result_sha256": "33277554ee61011d8dff7b880c1ed27a4d1652eb83f2556f990acdaa670fe7b6"
+        },
+        "miss": {
+          "timing": {
+            "n": 30,
+            "mean": 39524.6232,
+            "p50": 32247.10195,
+            "p95": 102523.7778,
+            "ms": [
+              25269.2158,
+              25905.8073,
+              26489.3805,
+              28387.7679,
+              24538.2973,
+              23985.4865,
+              24181.471,
+              25196.8755,
+              62160.5639,
+              29748.9474,
+              27521.0643,
+              43924.1426,
+              30358.8753,
+              30174.7784,
+              34555.3545,
+              33724.2574,
+              38329.5378,
+              36113.1896,
+              37068.8856,
+              30661.8381,
+              30769.9465,
+              45028.4318,
+              30209.0679,
+              52443.1097,
+              102523.7778,
+              111930.5159,
+              47225.2857,
+              46567.2163,
+              40760.1902,
+              39985.4187
+            ]
+          },
+          "probe": {
+            "sql_statements": 4,
+            "sql_selects": 2,
+            "json_parses": 0,
+            "events_read": 0,
+            "vm_100_steps": 6017402,
+            "process_reads": 5338475,
+            "rss_after": 45555712,
+            "peak_rss": 51113984,
+            "query_plan": [
+              "SEARCH latest USING INDEX events_by_workspace (workspace=? AND seq=?)",
+              "LIST SUBQUERY 1",
+              "SEARCH events USING COVERING INDEX sqlite_autoindex_events_1 (workspace=?)",
+              "CREATE BLOOM FILTER",
+              "CORRELATED SCALAR SUBQUERY 2",
+              "SEARCH state USING INDEX events_by_workspace (workspace=? AND seq<?)",
+              "USE TEMP B-TREE FOR ORDER BY",
+              "CORRELATED SCALAR SUBQUERY 3",
+              "SEARCH history USING INDEX events_by_workspace (workspace=? AND seq<?)"
+            ]
+          },
+          "result_sha256": "cae08095fd9f268385c21d6f9c97dcf7d84515da58bcda6832fff380c949f46c"
+        },
+        "handoff_1x1": {
+          "timing": {
+            "n": 30,
+            "mean": 3.3724,
+            "p50": 2.8768000000000002,
+            "p95": 5.5,
+            "ms": [
+              3.2348,
+              3.5381,
+              3.1872,
+              12.0713,
+              5.5,
+              3.9128,
+              3.8276,
+              2.5937,
+              2.6888,
+              2.3569,
+              2.4829,
+              2.5433,
+              2.6324,
+              3.4307,
+              3.4441,
+              3.7772,
+              3.0027,
+              2.8582,
+              2.7825,
+              2.5742,
+              2.8734,
+              2.4256,
+              2.6378,
+              3.0649,
+              3.7639,
+              2.8802,
+              2.6737,
+              2.8141,
+              2.7079,
+              2.8908
+            ]
+          },
+          "probe": {
+            "sql_statements": 3,
+            "sql_selects": 1,
+            "json_parses": 3,
+            "events_read": 3,
+            "vm_100_steps": 1,
+            "process_reads": 11,
+            "rss_after": 45686784,
+            "peak_rss": 51113984
+          },
+          "result_sha256": "0e1da7701dbe1620216bf49f71125b71a83864236f425be097783638660fb176"
+        },
+        "handoff_16x1": {
+          "timing": {
+            "n": 30,
+            "mean": 4.6605,
+            "p50": 3.30625,
+            "p95": 12.1911,
+            "ms": [
+              3.2029,
+              3.3152,
+              3.1746,
+              3.0303,
+              2.897,
+              2.8649,
+              3.2301,
+              3.3936,
+              3.2628,
+              2.8651,
+              3.082,
+              3.2547,
+              3.2973,
+              4.5104,
+              3.1045,
+              3.0265,
+              3.1568,
+              3.7991,
+              3.6922,
+              3.723,
+              3.2414,
+              3.6979,
+              4.8167,
+              5.021,
+              12.1911,
+              19.5317,
+              6.3838,
+              6.5708,
+              6.061,
+              6.4176
+            ]
+          },
+          "probe": {
+            "sql_statements": 3,
+            "sql_selects": 1,
+            "json_parses": 3,
+            "events_read": 3,
+            "vm_100_steps": 1,
+            "process_reads": 12,
+            "rss_after": 45740032,
+            "peak_rss": 51113984
+          },
+          "result_sha256": "41f528e628a1392660ed49d6e0c9626096af83a3dbabed65978c3a1d4bb51dc2"
+        },
+        "handoff_2x8": {
+          "timing": {
+            "n": 30,
+            "mean": 5.5985,
+            "p50": 5.56815,
+            "p95": 6.6834,
+            "ms": [
+              5.9458,
+              5.5811,
+              4.1607,
+              5.4726,
+              4.3464,
+              5.1917,
+              5.9643,
+              5.372,
+              5.7503,
+              6.4936,
+              6.1616,
+              6.5132,
+              4.7439,
+              5.1898,
+              5.929,
+              6.2212,
+              4.1858,
+              4.6956,
+              6.0034,
+              6.9107,
+              6.1398,
+              5.8282,
+              6.6834,
+              5.5247,
+              5.4221,
+              5.5552,
+              4.9183,
+              5.458,
+              6.6072,
+              4.9864
+            ]
+          },
+          "probe": {
+            "sql_statements": 3,
+            "sql_selects": 1,
+            "json_parses": 3,
+            "events_read": 3,
+            "vm_100_steps": 1,
+            "process_reads": 13,
+            "rss_after": 45764608,
+            "peak_rss": 51113984
+          },
+          "result_sha256": "49aabdc0334738102cf37401d0331a7191b6431dcbbdbaf130ca5fb8f3ad3156"
+        }
+      },
+      "profile_10_bootstrap": [
+        {
+          "name": "store.py:917 bootstrap",
+          "calls": 10,
+          "own_ms": 715.216,
+          "total_ms": 913.839
+        },
+        {
+          "name": "~:0 <method 'execute' of 'sqlite3.Connection' objects>",
+          "calls": 150,
+          "own_ms": 151.634,
+          "total_ms": 151.634
+        },
+        {
+          "name": "~:0 <method 'close' of 'sqlite3.Connection' objects>",
+          "calls": 10,
+          "own_ms": 20.195,
+          "total_ms": 20.195
+        },
+        {
+          "name": "store.py:318 _replay",
+          "calls": 120,
+          "own_ms": 3.334,
+          "total_ms": 25.196
+        },
+        {
+          "name": "~:0 <built-in method _sqlite3.connect>",
+          "calls": 10,
+          "own_ms": 3.053,
+          "total_ms": 3.385
+        },
+        {
+          "name": "encoder.py:205 iterencode",
+          "calls": 120,
+          "own_ms": 2.683,
+          "total_ms": 2.683
+        },
+        {
+          "name": "store.py:284 _decode",
+          "calls": 120,
+          "own_ms": 2.642,
+          "total_ms": 13.52
+        },
+        {
+          "name": "~:0 <built-in method _hashlib.openssl_sha256>",
+          "calls": 120,
+          "own_ms": 1.584,
+          "total_ms": 1.584
+        }
+      ],
+      "contention": {
+        "rounds": 10,
+        "clients": [
+          {
+            "actor": "client-0",
+            "pid": 19164,
+            "rows": [
+              [
+                "claimed",
+                0.011522599961608648
+              ],
+              [
+                "conflict",
+                0.016441200044937432
+              ],
+              [
+                "claimed",
+                0.01105130003998056
+              ],
+              [
+                "conflict",
+                0.020595299953129143
+              ],
+              [
+                "claimed",
+                0.016092900012154132
+              ],
+              [
+                "claimed",
+                0.012108599999919534
+              ],
+              [
+                "conflict",
+                0.010574500018265098
+              ],
+              [
+                "conflict",
+                0.023162899946328253
+              ],
+              [
+                "conflict",
+                0.01737340004183352
+              ],
+              [
+                "conflict",
+                0.014992600015830249
+              ]
+            ]
+          },
+          {
+            "actor": "client-1",
+            "pid": 43084,
+            "rows": [
+              [
+                "conflict",
+                0.01182159996824339
+              ],
+              [
+                "claimed",
+                0.010783400037325919
+              ],
+              [
+                "conflict",
+                0.02474289998644963
+              ],
+              [
+                "claimed",
+                0.009671599953435361
+              ],
+              [
+                "conflict",
+                0.030793899961281568
+              ],
+              [
+                "conflict",
+                0.021128899999894202
+              ],
+              [
+                "claimed",
+                0.008353999990504235
+              ],
+              [
+                "claimed",
+                0.011816500045824796
+              ],
+              [
+                "claimed",
+                0.012105799978598952
+              ],
+              [
+                "claimed",
+                0.01012379996245727
+              ]
+            ]
+          },
+          {
+            "actor": "client-2",
+            "pid": 35988,
+            "rows": [
+              [
+                "reader_rev1",
+                0.12143270001979545
+              ],
+              [
+                "reader_rev1",
+                0.10232140001608059
+              ],
+              [
+                "reader_rev1",
+                0.11351120000472292
+              ],
+              [
+                "reader_rev1",
+                0.15732489997753873
+              ],
+              [
+                "reader_rev1",
+                0.18156549998093396
+              ],
+              [
+                "reader_rev1",
+                0.13877709995722398
+              ],
+              [
+                "reader_rev1",
+                0.14526279998244718
+              ],
+              [
+                "reader_rev1",
+                0.12301059998571873
+              ],
+              [
+                "reader_rev1",
+                0.11474029999226332
+              ],
+              [
+                "reader_rev2",
+                0.1335514999809675
+              ]
+            ]
+          },
+          {
+            "actor": "client-3",
+            "pid": 51252,
+            "rows": [
+              [
+                "reader_rev1",
+                0.1222128999652341
+              ],
+              [
+                "reader_rev2",
+                0.11605609999969602
+              ],
+              [
+                "reader_rev1",
+                0.10592299996642396
+              ],
+              [
+                "reader_rev1",
+                0.17331569996895269
+              ],
+              [
+                "reader_rev1",
+                0.16723680001450703
+              ],
+              [
+                "reader_rev1",
+                0.13900779996765777
+              ],
+              [
+                "reader_rev1",
+                0.13399570004548877
+              ],
+              [
+                "reader_rev1",
+                0.13039359997492284
+              ],
+              [
+                "reader_rev1",
+                0.1254291000077501
+              ],
+              [
+                "reader_rev2",
+                0.13866889994824305
+              ]
+            ]
+          },
+          {
+            "actor": "client-4",
+            "pid": 53976,
+            "rows": [
+              [
+                "reader_rev2",
+                0.13470799999777228
+              ],
+              [
+                "reader_rev1",
+                0.10748639999656007
+              ],
+              [
+                "reader_rev1",
+                0.10899099998641759
+              ],
+              [
+                "reader_rev1",
+                0.178564700006973
+              ],
+              [
+                "reader_rev1",
+                0.17348800000036135
+              ],
+              [
+                "reader_rev2",
+                0.15115619997959584
+              ],
+              [
+                "reader_rev1",
+                0.13729959999909624
+              ],
+              [
+                "reader_rev1",
+                0.11835040000732988
+              ],
+              [
+                "reader_rev2",
+                0.14302499999757856
+              ],
+              [
+                "reader_rev1",
+                0.1263054000446573
+              ]
+            ]
+          }
+        ],
+        "latency": {
+          "conflict": {
+            "n": 10,
+            "mean": 19.1627,
+            "p50": 18.98435,
+            "p95": 30.7939,
+            "ms": [
+              11.8216,
+              16.4412,
+              24.7429,
+              20.5953,
+              30.7939,
+              21.1289,
+              10.5745,
+              23.1629,
+              17.3734,
+              14.9926
+            ]
+          },
+          "claimed": {
+            "n": 10,
+            "mean": 11.363,
+            "p50": 11.286950000000001,
+            "p95": 16.0929,
+            "ms": [
+              11.5226,
+              10.7834,
+              11.0513,
+              9.6716,
+              16.0929,
+              12.1086,
+              8.354,
+              11.8165,
+              12.1058,
+              10.1238
+            ]
+          },
+          "reader": {
+            "n": 30,
+            "mean": 135.4371,
+            "p50": 133.7736,
+            "p95": 178.5647,
+            "ms": [
+              121.4327,
+              122.2129,
+              134.708,
+              102.3214,
+              116.0561,
+              107.4864,
+              113.5112,
+              105.923,
+              108.991,
+              157.3249,
+              173.3157,
+              178.5647,
+              181.5655,
+              167.2368,
+              173.488,
+              138.7771,
+              139.0078,
+              151.1562,
+              145.2628,
+              133.9957,
+              137.2996,
+              123.0106,
+              130.3936,
+              118.3504,
+              114.7403,
+              125.4291,
+              143.025,
+              133.5515,
+              138.6689,
+              126.3054
+            ]
+          }
+        }
+      },
+      "events_after": 10016
+    }
+  ],
+  "complete": true
+}

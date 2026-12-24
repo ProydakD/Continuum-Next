@@ -1,0 +1,72 @@
+[
+  {
+    "id": "obs-0",
+    "method": "disk",
+    "status": "hit",
+    "task": "case-0",
+    "scope": "legacy",
+    "conditions": "linux",
+    "version": "A",
+    "epoch": 1,
+    "issuer": "local",
+    "cost": 2,
+    "seconds": 2,
+    "source": "receipt-0"
+  },
+  {
+    "id": "obs-1",
+    "method": "disk",
+    "status": "hit",
+    "task": "case-1",
+    "scope": "legacy",
+    "conditions": "linux",
+    "version": "A",
+    "epoch": 1,
+    "issuer": "local",
+    "cost": 2,
+    "seconds": 2,
+    "source": "receipt-1"
+  },
+  {
+    "id": "duplicate",
+    "method": "disk",
+    "status": "hit",
+    "task": "case-0",
+    "scope": "legacy",
+    "conditions": "linux",
+    "version": "A",
+    "epoch": 1,
+    "issuer": "local",
+    "cost": 2,
+    "seconds": 2,
+    "source": "receipt-0"
+  },
+  {
+    "id": "accepted",
+    "method": "disk",
+    "status": "accept",
+    "task": "case-0",
+    "scope": "legacy",
+    "conditions": "linux",
+    "version": "A",
+    "epoch": 1,
+    "issuer": "local",
+    "cost": 2,
+    "seconds": 2,
+    "source": "owner"
+  },
+  {
+    "id": "miss",
+    "method": "disk",
+    "status": "miss",
+    "task": "case-0",
+    "scope": "legacy",
+    "conditions": "linux",
+    "version": "A",
+    "epoch": 1,
+    "issuer": "local",
+    "cost": 2,
+    "seconds": 2,
+    "source": "receipt-3"
+  }
+]

@@ -69,13 +69,14 @@ class ProjectStore(Store):
         return super()._append(conn, task, ledger, workspace, action, payload, request_key)
 
     def create_task(self, title, objective, next_step, workspace="lab", request_key=None, *, version=None,
-                    related=None, complete_basis=False):
+                    related=None, complete_basis=False, required_conclusions=None, allow_unverified=False):
         if isinstance(request_key, str) and request_key.strip().startswith("memory:"):
             raise ValueError("reserved project memory key")
         if version is None:
             version = self.project.revision
         return super().create_task(title, objective, next_step, workspace, request_key,
-                                   version=version, related=related, complete_basis=complete_basis)
+                                   version=version, related=related, complete_basis=complete_basis,
+                                   required_conclusions=required_conclusions, allow_unverified=allow_unverified)
 
     def context(self, query=None, workspace="lab", **kwargs):
         implicit_head = ((kwargs.get("for_use") or kwargs.get("require_origin"))

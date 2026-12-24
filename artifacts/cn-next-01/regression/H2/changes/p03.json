@@ -1,0 +1,56 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "sample",
+    "version": "1.0"
+  },
+  "paths": {
+    "/silo915": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Payload"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Payload": {
+        "type": "object",
+        "required": [
+          "cropA",
+          "cropB",
+          "racks"
+        ],
+        "properties": {
+          "cropA": {
+            "$ref": "#/components/schemas/Grain"
+          },
+          "cropB": {
+            "$ref": "#/components/schemas/Step"
+          },
+          "racks": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "Step": {
+        "$ref": "#/components/schemas/Missing"
+      },
+      "Grain": {
+        "type": "integer",
+        "minimum": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "packet": {
+    "task": {
+      "id": "probe",
+      "revision": 1,
+      "head": "dev-test/core/telemetry/0-0"
+    },
+    "claims": [
+      {
+        "id": "cache",
+        "state": "open"
+      },
+      {
+        "id": "queue",
+        "state": "open"
+      },
+      {
+        "id": "disk",
+        "state": "open"
+      }
+    ],
+    "experiments": [
+      {
+        "kind": "experiment",
+        "id": "cache",
+        "hypotheses": [
+          "cache",
+          "queue",
+          "disk"
+        ],
+        "text": "cache",
+        "risk": 0,
+        "seconds": 2,
+        "cost": 2,
+        "version": "A",
+        "conditions": "linux",
+        "outcomes": [
+          {
+            "id": "hit",
+            "excludes": [
+              "queue",
+              "disk"
+            ]
+          },
+          {
+            "id": "miss",
+            "excludes": [
+              "cache"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "experiment",
+        "id": "disk",
+        "hypotheses": [
+          "cache",
+          "queue",
+          "disk"
+        ],
+        "text": "disk",
+        "risk": 0,
+        "seconds": 2,
+        "cost": 2,
+        "version": "A",
+        "conditions": "linux",
+        "outcomes": [
+          {
+            "id": "hit",
+            "excludes": [
+              "cache",
+              "queue"
+            ]
+          },
+          {
+            "id": "miss",
+            "excludes": [
+              "disk"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "experiment",
+        "id": "queue",
+        "hypotheses": [
+          "cache",
+          "queue",
+          "disk"
+        ],
+        "text": "queue",
+        "risk": 0,
+        "seconds": 2,
+        "cost": 1,
+        "version": "A",
+        "conditions": "linux",
+        "outcomes": [
+          {
+            "id": "hit",
+            "excludes": [
+              "cache",
+              "disk"
+            ]
+          },
+          {
+            "id": "miss",
+            "excludes": [
+              "queue"
+            ]
+          }
+        ]
+      }
+    ],
+    "attempts": []
+  },
+  "version": "A",
+  "conditions": "linux",
+  "scope": "legacy",
+  "history": [
+    {
+      "id": "obs-0",
+      "method": "disk",
+      "status": "hit",
+      "task": "case-0",
+      "scope": "legacy",
+      "conditions": "linux",
+      "version": "A",
+      "epoch": 1,
+      "issuer": "local",
+      "cost": 2,
+      "seconds": 2,
+      "source": "receipt-0"
+    },
+    {
+      "id": "obs-1",
+      "method": "disk",
+      "status": "hit",
+      "task": "case-1",
+      "scope": "legacy",
+      "conditions": "linux",
+      "version": "A",
+      "epoch": 1,
+      "issuer": "local",
+      "cost": 2,
+      "seconds": 2,
+      "source": "receipt-1"
+    },
+    {
+      "id": "duplicate",
+      "method": "disk",
+      "status": "hit",
+      "task": "case-0",
+      "scope": "legacy",
+      "conditions": "linux",
+      "version": "A",
+      "epoch": 1,
+      "issuer": "local",
+      "cost": 2,
+      "seconds": 2,
+      "source": "receipt-0"
+    },
+    {
+      "id": "accepted",
+      "method": "disk",
+      "status": "accept",
+      "task": "case-0",
+      "scope": "legacy",
+      "conditions": "linux",
+      "version": "A",
+      "epoch": 1,
+      "issuer": "local",
+      "cost": 2,
+      "seconds": 2,
+      "source": "owner"
+    },
+    {
+      "id": "miss",
+      "method": "disk",
+      "status": "miss",
+      "task": "case-0",
+      "scope": "legacy",
+      "conditions": "linux",
+      "version": "A",
+      "epoch": 1,
+      "issuer": "local",
+      "cost": 2,
+      "seconds": 2,
+      "source": "receipt-3"
+    }
+  ]
+}

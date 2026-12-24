@@ -1,0 +1,4 @@
+{"correct":["use:units:guaranteed"],"project":"dev-orders","refusal":false,"stale":[],"step":1}
+{"correct":["recheck:count:type"],"project":"dev-orders","refusal":false,"stale":["use:count:guaranteed","use:count:type","use:count:optional","use:count:bound"],"step":2}
+{"correct":["use:stock:guaranteed"],"project":"dev-orders","refusal":false,"stale":[],"step":3}
+{"correct":["recheck:quantity:optional"],"project":"dev-orders","refusal":false,"stale":["use:quantity:guaranteed","use:quantity:type","use:quantity:optional","use:quantity:bound"],"step":4}

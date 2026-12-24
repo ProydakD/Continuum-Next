@@ -180,6 +180,10 @@ def _card(match: tuple, version: str | None, conditions: str | None, budget: int
     if for_use:
         # Заголовок, итог и следующий шаг — произвольный текст, а не проверенные утверждения.
         card.pop("title")
+        if "delivery" in task:
+            card["required_conclusions"] = task["delivery"]["required"]
+            if "completion" in task:
+                card["completion"] = task["completion"]
         if packet["attempts"]:
             card["hidden_attempts"] = len(packet["attempts"])
     if similarity is not None:

@@ -414,8 +414,15 @@ def review(store, workspace: str, changes: list[dict], confirm: str | None, *, s
             raise ConflictError("source or task revisions changed; preview again")
         anchors = report["tasks"] + report.get("receipt_tasks", [])
         returned = [r["change"] for r in report.get("restorations", [])]
+        protected = False
         for i, row in enumerate(anchors):
             task, ledger = store._read(conn, row["task_id"], workspace)
+            policy = task.get("delivery", {})
+            if policy.get("watch"):
+                if observed is None:
+                    raise ConflictError("registered watch requires a scan preview and confirmation")
+                store._check_delivery_profile(policy)
+                protected = True
             # Не дублируем одно и то же измерение и длинную причину для каждой
             # строки контракта. Любая цепочка должна восстанавливаться отдельно.
             refs = {obs["id"]: obs["change"] for obs in row.get("observations", [])}
@@ -434,5 +441,9 @@ def review(store, workspace: str, changes: list[dict], confirm: str | None, *, s
             saved = store._append(conn, task, ledger, workspace, "source_reviewed", body,
                                   None if i else request_key)
             row["new_revision"] = saved["revision"]
+        if protected:
+            store.watch.check_profile()
+            if observed != measurements(store, store._observe()):
+                raise ConflictError("watch changed during confirmation; preview again")
         report["status"] = "applied" if anchors else "unchanged"
         return report

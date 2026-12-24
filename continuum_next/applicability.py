@@ -42,6 +42,19 @@ def observation_target(task, claim, obs, measured, *, version, conditions, stric
     revision = project_version(task, obs)
     complete = complete_basis(task, claim)
     identity = {k: obs.get(k, check.get(k)) for k in IDENTITY if k in obs or k in check}
+    policy = task.get("delivery", {})
+    if policy.get("watch") and measured.get((obs["source"], env)) != identity:
+        return None, "required_observation_unconfirmed"
+    expected = policy.get("sources", {}).get(claim["id"])
+    if expected and obs["source"] != expected:
+        return None, "unexpected_source"
+    projection_sha = policy.get("projection", {}).get(claim["id"])
+    if projection_sha:
+        from .dependencies import ALGORITHM
+        if policy.get("projection_algorithm") != ALGORITHM:
+            return None, "projection_algorithm_changed"
+        if identity.get("sha256") != projection_sha:
+            return None, "projection_changed"
     if claim.get("origin_unresolved"):
         return None, "origin_unresolved"
     if not env and (strict or conditions or not legacy_selection):
@@ -72,6 +85,9 @@ def evaluate(packet: dict, *, version: str | None = None, conditions: str | None
     if version is not None:
         version = require_text(version, "version", 128)
     task = packet["task"]
+    strict = strict or "delivery" in task
+    if "delivery" in task and version is None:
+        version = task.get("version")
     measured = measured_sources(signals)
     evidence = defaultdict(list)
     for obs in packet["evidence"]:
@@ -81,6 +97,10 @@ def evaluate(packet: dict, *, version: str | None = None, conditions: str | None
         key = claim["id"]
         complete = complete_basis(task, claim)
         reasons, path, issues = [], [key], {}
+        if "delivery" in task and (not version or not conditions):
+            reasons.append("delivery_target_missing")
+        if packet.get("profile_issue"):
+            reasons.append(packet["profile_issue"])
         if claim["state"] != "supported":
             reasons.append(claim["state"])
         if claim.get("watch_blocked"):

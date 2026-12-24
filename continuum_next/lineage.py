@@ -117,20 +117,28 @@ def summarize(steps, continuous):
     return result
 
 
-def origin_guard(store, conn, *, version, conditions, strict, signals, pending):
+def origin_guard(store, conn, *, version, conditions, strict, signals, pending, registered_only=False):
     """Проверка выбранных публикаций на том же снимке, включая повторные пробы размера карточки."""
     checked = {}
 
     def guard(packet, decisions):
         task = packet["task"]
-        if not task.get("rule", {}).get("origin"):
+        rule = task.get("rule", {})
+        if not rule.get("origin") or (registered_only and not rule.get("require_origin")):
             return ()
         if version is None or conditions is None:
+            if registered_only:
+                for row in decisions.values():
+                    row.update(usable=False, reasons=["origin_target_missing"])
+                    row["active"].clear()
+                    row["targets"].clear()
+                return ()
             raise ValueError("require_origin needs the target project version and conditions for copied rules")
         if task["id"] not in checked:
             active_basis = set()
             steps, continuous = chain(store, conn, packet, decisions, version=version, conditions=conditions,
-                                      strict=strict, signals=signals, pending=pending, active_basis=active_basis)
+                                      strict=strict or rule.get("require_origin", False),
+                                      signals=signals, pending=pending, active_basis=active_basis)
             issue = summarize(steps, continuous).get("origin_issue")
             heads = [(step["task_id"], step["current_head"]) for step in steps[1:]]
             checked[task["id"]] = issue, active_basis, heads

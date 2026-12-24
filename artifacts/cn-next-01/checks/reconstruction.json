@@ -1,0 +1,44 @@
+{
+  "schema": "cn.rebuild/1",
+  "at": "2026-12-24T09:35:53.025037+00:00",
+  "script_sha256": "c92a91b4d7eae89229734c86ee60869367c8d5b207d0869bb11328a845c68307",
+  "source_sha256": "45be87e3c6a3f4b341970fc86e37cc4f85e126d6dd338b3d030d7d84c235cbe5",
+  "command": "python -B -X utf8 artifacts/cn-next-01/rebuild.py $TEMP_RUN/reconstruction",
+  "exit": 0,
+  "recovered": {
+    "base": {
+      "revision": "91d57cd75d32e2a5c7b62e852a43101864b17089",
+      "sha256": "974ec556e3060668f702f2056c321c2489109847042a8e637d1e587844005491",
+      "tree": "c593f5884b16afbcec038354ff033f0f491ad476"
+    },
+    "start": {
+      "revision": "1d6b670d5ea55eb5636a8b4bc45210fd582ee0f7",
+      "sha256": "6509f40ab0ebb6aafeba23a6492c3501f7fd509c334d734fb67481ebaf2fd38c",
+      "tree": "4c0499a7ed79c2a4696ae02c47368319000882de"
+    },
+    "candidate01": {
+      "git_tree": "52adf2691f6df3d9811fedfa04eccdb07d7b66ae",
+      "manifest_sha256": "273e81435b799b976d41e00200101e6b8bacf65e3d3a497f3db8fa1c56f1036b",
+      "product_sha256": "4e0aff475e4c52cd2fbb1021f434f44abc25dfa54052d1901b6aae36b52442ca",
+      "files": 2373
+    },
+    "candidate02": {
+      "git_tree": "9451f2c32da9d88a1441f4ef1aca2bd99f13e5cb",
+      "manifest_sha256": "3f6a2692eed73e3ff4d30b02fef15c7b8d0780730c93dd6497546aba695d8810",
+      "product_sha256": "fc4887125aab07b2a95e46316ec5cf760dba8dfc03c066286f693831d83f6341",
+      "files": 2375
+    },
+    "r2-candidate": {
+      "product_sha256": "fa8734eff126f4968e80ff205ad2d937101b0478bb8ed8daf8b7346c9b9577b3",
+      "files": 68
+    }
+  },
+  "h2": {
+    "comparison": "checks/recheck-H2/comparison.json",
+    "class_of_check": "post-unseal reproduction by lead, not another blind sample",
+    "identical_actions_and_counts": true,
+    "readers": 36
+  },
+  "e5": "All four original manifests recognized by pinned() from rebuilt E5 source in isolated directory.",
+  "r2": "First check from parent working folder stopped at protocol.REPO assertion (exit 1) before loading a manifest. Retried under python -I with only restored r2-candidate on path. Rebuilt protocol.manifest(reader=False) == f/r2-pinned-shared and f/r2-raw, both modes; no network or new model calls."
+}

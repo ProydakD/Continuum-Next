@@ -1,0 +1,54 @@
+{
+  "schema": "cn.series/1",
+  "series": "cn-confirm-pilot-common",
+  "level": 1,
+  "mode": "common",
+  "plan_sha256": "3f9e9291e57735114f76e168e2321a1a2152018440e90a1902a2bc066856f5bd",
+  "design_sha256": "8ab60702745185016fbc828d588939f50fce9eaa33770c6d381a7266415077ad",
+  "seed": 20261224,
+  "limits": {
+    "assignments": 14640,
+    "model_calls": 0,
+    "tokens": 0,
+    "usd": 0,
+    "disk_mib": 128,
+    "seconds": 300,
+    "parallelism": 1,
+    "probes": 2
+  },
+  "model": null,
+  "effort": null,
+  "arms": {
+    "note": "4a008614db0582dc3f3bb615c0cf093cc3e8768e6a8d369ed817493b9d0cb352",
+    "experience": "75ab76ce673b14ea5e4b6ca38fe101827f361ea1350c7d62020aa8df8ad5ae60",
+    "confirm": "ac496e49efe20179c4d557c0e153aae711b0cc5615d79f25d690a55c4efdf69c"
+  },
+  "unavailable": {},
+  "candidate": "confirm",
+  "projects": [
+    "dev-proof-01",
+    "dev-proof-02"
+  ],
+  "steps": 20,
+  "repeats": 1,
+  "inputs_sha256": "62a839795132e59c5c2ed32aa791d8fd927536bc8f337348d280b51d1653b4de",
+  "sources": {
+    "experiments/cn_comparison/sandbox.py": "61e58eefe30aa81e17f20f23d22d90b46d68a19d44f11021afc5cded5e6ac4b4",
+    "experiments/cn_confirm_probe.py": "9756bf83d8a328076a9577c5d384e160a4aa0acc132fd043fe4cb1005ba59eb5",
+    "experiments/cn_experience/__init__.py": "a1c67eb6e4568ea71e678c7492ac6443799d5802e7b1bc794c3b74eedc7ea346",
+    "experiments/cn_experience/__main__.py": "042a8bbcad87ce8082c6e99ae948df61a9726f7c1e6255c2b278a74039a2972f",
+    "experiments/cn_experience/graphs.py": "836821dc24a776cee1a282224cf70def74a0b5346ce7b1d14e6cd06fd6ff71ec",
+    "experiments/cn_experience/history.py": "79352cc292a6ca3694350e59af190d357302f7a5b79c1a701450a385da4af14e",
+    "experiments/cn_experience/report.py": "3ad85d769b2f73a8cc48fb0abeb50e4fc5606005fa99377511fa1d808429740d",
+    "experiments/cn_experience/series.py": "f3920758e27acb859185017fe473fab9f994006f6b2e1974134feacd2a35165e",
+    "experiments/cn_experience/strategy.py": "4745c82e9e29e2615cb3026dc896ab3eb3dc141cd92ce0e5ae06aa794335db77",
+    "experiments/cn_experience/trial.py": "935eb636915af16a8825b03769ebf56bf23085556b33b068215c0871695374ab",
+    "experiments/cn_proof_trial.py": "8c6a049aae8582a08776d202254bdd511d442ec71261fca4dccad88c2b625fc0",
+    "experiments/cn_replay/isolation.py": "e3c35a5f699fe492f7d8963649fbc80081e1b5137b35addde8107ad528963e99"
+  },
+  "core": "fc4887125aab07b2a95e46316ec5cf760dba8dfc03c066286f693831d83f6341",
+  "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+  "generator": "cn.history/1",
+  "cohort": "pilot",
+  "created_utc": "2026-12-24T07:56:46.976213+00:00"
+}

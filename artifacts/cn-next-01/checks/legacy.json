@@ -1,0 +1,177 @@
+{
+  "version": "2.5.0",
+  "strict": true,
+  "measurements": [
+    {
+      "edit": "none",
+      "source": "whole_file",
+      "watch": true,
+      "requires": true,
+      "named_conclusion": true,
+      "clients": 10,
+      "type_changes": 0,
+      "client_rechecks": 0,
+      "extra_rechecks": 0,
+      "missed_rechecks": [],
+      "closed": 10,
+      "closed_despite_type_change": [],
+      "refusal_messages": {}
+    },
+    {
+      "edit": "format",
+      "source": "whole_file",
+      "watch": true,
+      "requires": true,
+      "named_conclusion": true,
+      "clients": 10,
+      "type_changes": 0,
+      "client_rechecks": 10,
+      "extra_rechecks": 10,
+      "missed_rechecks": [],
+      "closed": 0,
+      "closed_despite_type_change": [],
+      "refusal_messages": {
+        "source changed; review impact before accepting conclusions": 10
+      }
+    },
+    {
+      "edit": "quantity",
+      "source": "whole_file",
+      "watch": true,
+      "requires": true,
+      "named_conclusion": true,
+      "clients": 10,
+      "type_changes": 1,
+      "client_rechecks": 10,
+      "extra_rechecks": 9,
+      "missed_rechecks": [],
+      "closed": 0,
+      "closed_despite_type_change": [],
+      "refusal_messages": {
+        "source changed; review impact before accepting conclusions": 10
+      }
+    },
+    {
+      "edit": "none",
+      "source": "per_field",
+      "watch": true,
+      "requires": true,
+      "named_conclusion": true,
+      "clients": 10,
+      "type_changes": 0,
+      "client_rechecks": 0,
+      "extra_rechecks": 0,
+      "missed_rechecks": [],
+      "closed": 10,
+      "closed_despite_type_change": [],
+      "refusal_messages": {}
+    },
+    {
+      "edit": "format",
+      "source": "per_field",
+      "watch": true,
+      "requires": true,
+      "named_conclusion": true,
+      "clients": 10,
+      "type_changes": 0,
+      "client_rechecks": 0,
+      "extra_rechecks": 0,
+      "missed_rechecks": [],
+      "closed": 10,
+      "closed_despite_type_change": [],
+      "refusal_messages": {}
+    },
+    {
+      "edit": "quantity",
+      "source": "per_field",
+      "watch": true,
+      "requires": true,
+      "named_conclusion": true,
+      "clients": 10,
+      "type_changes": 1,
+      "client_rechecks": 1,
+      "extra_rechecks": 0,
+      "missed_rechecks": [],
+      "closed": 9,
+      "closed_despite_type_change": [],
+      "refusal_messages": {
+        "source changed; review impact before accepting conclusions": 1
+      }
+    },
+    {
+      "edit": "quantity",
+      "source": "whole_file",
+      "watch": true,
+      "requires": false,
+      "named_conclusion": true,
+      "clients": 10,
+      "type_changes": 1,
+      "client_rechecks": 0,
+      "extra_rechecks": 0,
+      "missed_rechecks": [
+        "quantity"
+      ],
+      "closed": 10,
+      "closed_despite_type_change": [
+        "quantity"
+      ],
+      "refusal_messages": {}
+    },
+    {
+      "edit": "quantity",
+      "source": "whole_file",
+      "watch": true,
+      "requires": true,
+      "named_conclusion": false,
+      "clients": 10,
+      "type_changes": 1,
+      "client_rechecks": 10,
+      "extra_rechecks": 9,
+      "missed_rechecks": [],
+      "closed": 10,
+      "closed_despite_type_change": [
+        "quantity"
+      ],
+      "refusal_messages": {}
+    },
+    {
+      "edit": "quantity",
+      "source": "whole_file",
+      "watch": false,
+      "requires": true,
+      "named_conclusion": true,
+      "clients": 10,
+      "type_changes": 1,
+      "client_rechecks": 0,
+      "extra_rechecks": 0,
+      "missed_rechecks": [
+        "quantity"
+      ],
+      "closed": 10,
+      "closed_despite_type_change": [
+        "quantity"
+      ],
+      "refusal_messages": {}
+    }
+  ],
+  "archived_answers": {
+    "comparison-01": {
+      "core": "2.0.0",
+      "model": "gpt-6-luna",
+      "n": 12,
+      "next_only": 0,
+      "palace_only": 0,
+      "both_right": 11,
+      "both_wrong": 1
+    },
+    "comparison-02": {
+      "core": "2.0.0",
+      "model": "gpt-6-luna",
+      "n": 18,
+      "next_only": 5,
+      "palace_only": 3,
+      "both_right": 7,
+      "both_wrong": 3
+    }
+  }
+}

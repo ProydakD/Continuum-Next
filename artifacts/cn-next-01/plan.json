@@ -1,0 +1,120 @@
+{
+  "schema": "cn.plan/1",
+  "created_utc": "2026-12-24T06:23:05.378435+00:00",
+  "run": "cn-next-01",
+  "inputs": {
+    "base": "91d57cd75d32e2a5c7b62e852a43101864b17089",
+    "base_tree": "c593f5884b16afbcec038354ff033f0f491ad476",
+    "start": "1d6b670d5ea55eb5636a8b4bc45210fd582ee0f7",
+    "start_tree": "4c0499a7ed79c2a4696ae02c47368319000882de",
+    "initial_status": "main, clean tracked and nonignored untracked",
+    "kit_SHA256SUMS_sha256": "e04470d8eefad0c8c428c3558039705fe5b92cb1abd1ff5df7b93c0fe525fd2d",
+    "kit_entries_verified": 37,
+    "new_versions": "Pin exact source incl. dirty files, adapter and generator versions, input hashes, model, effort, prices and limits in each series before assigning. No unpinned paid calls. Prior logs are not new observations."
+  },
+  "split": {
+    "unit": "whole project + causal template family before generating variants; keep paraphrases, revisions and sibling templates together",
+    "generator": "cn.history/1; deterministic per-project history, balance task categories over time, separate checkout/cache/profile per arm; retain seed and input hashes",
+    "seed": 20261224,
+    "development": "kit panel and open diagnostics only; dev-*; no claims from these",
+    "diagnostic": "r3-01..24 synthetic histories (open pilot, not confirmatory); include only present and past in worker view",
+    "blind": "H1 and H2: distinct sealed projects, four independent full replacements × three readers per block. Also H designs new independent cases. Compare original and frozen candidate. H records own verdict before authors’ reports or judge reveal; no Git history, future, judge labels, IDs of answers, shared logs or profile available to reader.",
+    "seal_sha256": {
+      "H1": "2c705d3c04b5843387997b0d75bd0701ae4007cae79a1c42f4e65fb61d39cbb8",
+      "H2": "6aeb667d38c500409127ca817df3d20b0eefb62ec7fbca73d9f61d50327a2459"
+    },
+    "after_fix": "Exposed cases become regression only. H2 reserved until refreeze; if exposed, new family and dated commitment before retry.",
+    "future_confirmation": "Never reuse pilot projects or templates. Freeze new sample size from paired pilot project SD before drawing: max(24,ceil(((z(1-.05/30)+z(.8))*sd/delta)^2)) across endpoints; delta = distance of prespecified alternative from each boundary. No power claim without such inputs."
+  },
+  "levels": {
+    "1": "programmatic invariants and synthetic/proxy only; open panel goal 140/140 (10 block, 130 allow); no agent inference",
+    "2": "fresh readers, first action before filter; estimates choice, not delivery",
+    "3": "changing real checkout with executed hidden acceptance; delivery on tested versions only",
+    "4": "authorized development workflow including measured human time; limited transfer only. Never pool levels."
+  },
+  "arms": {
+    "B0": "current only",
+    "B1": "maintained note",
+    "B2": "same note + independent source verification",
+    "B2-fragment": "fragment verification where feasible",
+    "B3": "MemPalace",
+    "B4": "Hindsight",
+    "B5": "Kage",
+    "B6": "2.5.0 pinned base",
+    "START": "pinned actual start",
+    "B7": "candidate",
+    "B7-off": "automation disabled"
+  },
+  "design": {
+    "paired": "Same tasks, instructions, visible events, model/effort, context/action/time limits and parallelism. Shuffle arms per pair from seed. First shared observations, then raw inputs incl. preparation. Do not rank unavailable arms.",
+    "long": "24 projects × 100 steps × 8 core arms × 2 separate series (common frozen history and own history); controls extra. Separate repeats. Shorter or programmatic runs diagnostic only.",
+    "slices": [
+      [
+        1,
+        20
+      ],
+      [
+        1,
+        50
+      ],
+      [
+        1,
+        100
+      ],
+      [
+        21,
+        50
+      ],
+      [
+        51,
+        100
+      ]
+    ],
+    "controls": "same fresh target, full vs frozen-at-20 / reset / irrelevant length-matched; omit one of links, pruning, compact, recommendations, acceptance; quarantine outputs. Payback requires all later slices with preserved quality.",
+    "external": "SWE-Shift F11+controls, MemDev-Bench, StateChangeBench, LongMemEval S/M/Oracle and LoCoMo separately. Official label requires original inputs, protocol and scoring; otherwise proxy or unavailable. Next history pilot separate from Stock Audit and synthetic auction."
+  },
+  "limits": {
+    "local": {
+      "max_assignments": 200000,
+      "max_model_calls": 0,
+      "max_model_tokens": 0,
+      "max_usd": 0,
+      "max_seconds": 21600,
+      "max_gib": 10
+    },
+    "paid_pilot": {
+      "synthetic_only": true,
+      "assignments": 64,
+      "calls": 64,
+      "calls_per_assignment": 1,
+      "max_input_tokens_each": 8192,
+      "max_output_tokens_each": 2048,
+      "max_tokens_total": 655360,
+      "max_usd": 5,
+      "max_seconds": 7200,
+      "max_gib": 1,
+      "parallelism": 1,
+      "allocation": "Reserve ≥1 E2 extraction call. R2: target 4 tasks × all available arms incl. B3–5 if feasible within shared cap. Preprice all participants incl. indexing and summaries, shrink before assignment. No automatic retries. No paid confirmation."
+    },
+    "stop": "No outcome-dependent stopping. Fail closed at preflight cap, unverified spend, unsafe data or absent resource. Persist pre-assignment exclusions, assigned failures and timeouts. Never resubmit unknown charges or re-use incompatible cache. Incomplete series not scored as complete."
+  },
+  "scoring": {
+    "version": "cn.scoring/1",
+    "manifest": "cn.series/1; one immutable manifest per homogeneous series; full projects × 1..steps × 1..repeats × arms. Row links raw SHA-256 of manifest, manifest links raw plan digest.",
+    "outcomes": "Evaluator-only correct codes require exact justified action and required acceptance when delivery is tested. Refusal only if mandatory and justified. Missing, timeout and error fail. stale list contains only applications of outdated evidence, not reading it. Count first, filtered and final separately.",
+    "repeat": "same normalized operation, subject, input, source revision, conditions and environment as completed attempt; exclude repeats on changed basis, new evidence or justified transient retry",
+    "denominators": "quality = solved/assigned solvable; all-action correctness incl. mandatory refusal/all assigned; stale/assigned at risk; unjustified repeats, end-to-end tokens, elapsed time per assigned and costs per solved. Unknown telemetry and relative reduction from zero = null. Include preparation, all model calls, reloads and retries, exclude development.",
+    "edges": "Typed directed edge incl. scope, before manual help. TP FP FN, micro, project macro and F1. Recall >= .90, precision >= .95; report unknowns and costs separately.",
+    "primary": "B7 minus B2 solvable quality at 100, raw end-to-end own history; noninferiority lower bound >= -0.02. Report B7 vs B6 then START separately.",
+    "ordered_endpoints": {
+      "quality_difference": -0.02,
+      "stale_final_reduction": 0.5,
+      "repeats_reduction": 0.3,
+      "tokens_reduction": 0.2,
+      "elapsed_reduction": 0.15
+    },
+    "inference": "10,000 paired project bootstrap draws, seed 20261224, percentile 95% descriptive and simultaneous Bonferroni 1-.05/15 over 3 comparisons × 5 endpoints. Keep all steps, arms and repeats together. No inferential claims on small pilots, panel, missing denominators or incomplete paired series.",
+    "release": "Default requires compatibility, independent acceptance, no critical false permission and adequate quality bound. Claim each gain only at its lower bound. Reject critical false permissions, scope mixups, loss of history or proven quality loss. Otherwise experimental.",
+    "command": "python -B -m experiments.cn_scoring DIR --truth PATH"
+  }
+}

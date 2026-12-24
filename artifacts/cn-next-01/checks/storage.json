@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-24T09:38:15.601024+00:00",
+  "observation": {
+    "temporary_root": {
+      "bytes": 2194029867,
+      "files": 53361
+    },
+    "holdout_root": {
+      "bytes": 18500,
+      "files": 24
+    },
+    "ast": {
+      "bytes": 3565546,
+      "files": 47
+    },
+    "evidence_so_far": {
+      "bytes": 17089987,
+      "files": 994
+    }
+  },
+  "total": 2214703900,
+  "source": "logical file sizes during final tests; after reconstructed snapshots, before final reports and patch rehearsal on the complete tree. Not a peak RSS, filesystem allocation or per-assignment disk measurement. No real project memory databases counted."
+}

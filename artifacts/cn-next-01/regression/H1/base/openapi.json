@@ -1,0 +1,55 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "sample",
+    "version": "1.0"
+  },
+  "paths": {
+    "/orchard558": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "crate",
+                    "bins"
+                  ],
+                  "properties": {
+                    "crate": {
+                      "type": "object",
+                      "required": [
+                        "bins",
+                        "rows"
+                      ],
+                      "properties": {
+                        "bins": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "rows": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    },
+                    "bins": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {}
+  }
+}

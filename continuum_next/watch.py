@@ -19,19 +19,27 @@ from .receipts import COMMIT, JOBS
 _MAX_DATA = 16 * 1024 * 1024
 
 
-def _read(path: Path, limit: int = _MAX_DATA) -> str:
+def _bytes(path: Path, limit: int) -> bytes:
     if not path.is_file():
         raise ValueError("expected a regular file")
     with path.open("rb") as stream:
         raw = stream.read(limit + 1)
     if len(raw) > limit:
         raise ValueError("local report or manifest too large")
-    return raw.decode("utf-8-sig")
+    return raw
+
+
+def _read(path: Path, limit: int = _MAX_DATA) -> str:
+    return _bytes(path, limit).decode("utf-8-sig")
 
 
 def _json(path: Path, limit: int = _MAX_DATA) -> dict:
+    return _object(_read(path, limit))
+
+
+def _object(text: str) -> dict:
     try:
-        data = json.loads(_read(path, limit), object_pairs_hook=unique_fields)
+        data = json.loads(text, object_pairs_hook=unique_fields)
     except RecursionError as exc:
         raise ValueError("nested JSON too deep") from exc
     if not isinstance(data, dict):
@@ -136,18 +144,41 @@ class Watch:
     """Список путей фиксируется при запуске. При каждом чтении проверяется разрешённая область."""
 
     def __init__(self, path: Path, *, root: Path | None = None):
-        manifest = path.expanduser().resolve(strict=True)
+        self._manifest = path.expanduser().absolute()
+        manifest = self._manifest.resolve(strict=True)
+        self._target = manifest
         self.root = root.resolve(strict=True) if root is not None else manifest.parent
-        data = _json(manifest, 65536)
+        raw = _bytes(manifest, 65536)
+        self._manifest_digest = sha256(raw).hexdigest()
+        self._configure(_object(raw.decode("utf-8-sig")))
+
+    @classmethod
+    def preview(cls, root: Path, manifest: dict) -> Watch:
+        """Проверить предложение оператора в памяти, не сохраняя профиль на диск."""
+        try:
+            if not isinstance(manifest, dict) or len(canonical(manifest).encode()) > 65536:
+                raise ValueError("expected a watch manifest of at most 64 KiB")
+        except (RecursionError, TypeError) as exc:
+            raise ValueError("expected a JSON watch manifest") from exc
+        watch = cls.__new__(cls)
+        watch._manifest = None
+        watch.root = root.resolve(strict=True)
+        watch._configure(manifest)
+        return watch
+
+    def _configure(self, data: dict) -> None:
         check_fields(data, {"workspace", "sources"})
         self.workspace = require_text(data["workspace"], "workspace", 128)
         sources = data["sources"]
-        if not isinstance(sources, list) or not 1 <= len(sources) <= 64:
-            raise ValueError("watch requires 1..64 sources")
+        if not isinstance(sources, list) or not 1 <= len(sources) <= 256:
+            raise ValueError("watch requires 1..256 observations")
         self.sources = []
         seen = set()
+        paths = set()
+        documents = set()
+        slots = 0
         for row in sources:
-            if not isinstance(row, dict):
+            if not isinstance(row, dict) or not isinstance(row.get("kind"), str):
                 raise ValueError("watch expects source objects")
             kind = row.get("kind")
             required = {"kind", "path", "source", "conditions"}
@@ -155,29 +186,95 @@ class Watch:
                 required.add("job")
             elif kind == "dependency":
                 required.add("package")
+            elif kind == "openapi":
+                required.update(("operation", "property", "assertion"))
             elif kind not in ("file", "git"):
                 raise ValueError("unknown watch source kind")
             check_fields(row, required, ("commit", "identity") if kind in JOBS else ())
-            spec = {k: require_text(v, k, 1000 if k == "path" else 500) for k, v in row.items()}
+            spec = {k: require_text(v, k, 1000 if k == "path" else 500) for k, v in row.items()
+                    if k != "property"}
             if "identity" in spec and spec["identity"] not in ("suite", "suite+artifact"):
                 raise ValueError("watch identity must be suite or suite+artifact")
             if "commit" in spec and not COMMIT.fullmatch(spec["commit"]):
                 raise ValueError("watch commit must be a full Git object id")
             if any(contains_secret(v) for v in spec.values()):
                 raise ValueError("sensitive watch parameter")
-            _path(self.root, spec["path"])
+            if kind == "openapi":
+                from .openapi import validate_fragment
+
+                spec["property"] = validate_fragment(spec, row["property"])
+                documents.add(spec["path"])
+            else:
+                slots += 1
+            if slots + len(documents) > 64:
+                raise ValueError("watch requires at most 64 sources; group fragments by OpenAPI file")
+            if spec["path"] not in paths:
+                _path(self.root, spec["path"])
+                paths.add(spec["path"])
             pair = spec["source"], spec["conditions"]
             if pair in seen:
                 raise ValueError("ambiguous watch source and conditions")
             seen.add(pair)
             self.sources.append(spec)
+        self.profile_digest = sha256(canonical([self.workspace, self.sources]).encode()).hexdigest()
+        self._configured_root = self.root
+        self._has_fragments = bool(documents)
+        self._cache = {}
+        self.stats = {}
+
+    def check_profile(self) -> None:
+        """Сверить утверждённые параметры без открытия путей из новой редакции."""
+        try:
+            if self.root != self._configured_root:
+                raise ValueError("watch root changed")
+            if self._manifest is not None:
+                if self._manifest.resolve(strict=True) != self._target:
+                    raise ValueError("watch manifest moved")
+                if sha256(_bytes(self._target, 65536)).hexdigest() != self._manifest_digest:
+                    raise ValueError("watch manifest changed")
+            if sha256(canonical([self.workspace, self.sources]).encode()).hexdigest() != self.profile_digest:
+                raise ValueError("watch configuration changed")
+        except (ValueError, TypeError, OSError, RuntimeError) as exc:
+            raise ValueError("watch profile changed or unavailable; reopen explicitly") from exc
+
+    def _fragments(self, stats: dict) -> tuple[dict, dict]:
+        from .openapi import measure, snapshot
+
+        paths = {}
+        grouped = {}
+        for index, spec in enumerate(self.sources):
+            if spec["kind"] != "openapi":
+                continue
+            name = spec["path"]
+            if name not in paths:
+                try:
+                    paths[name] = _path(self.root, name)
+                except (OSError, ValueError, RuntimeError):
+                    paths[name] = None
+            grouped.setdefault(paths[name], []).append(index)
+        fragments, digests = {}, {}
+        for path, indexes in grouped.items():
+            document = snapshot(path, self._cache, stats)
+            if document.error != "file_too_large":
+                digests[path] = document.file_sha256
+            for index in indexes:
+                fragments[index] = measure(document, self.sources[index])
+        stats["fragments"] = len(fragments)
+        return fragments, digests
 
     def observe(self) -> list:
+        if self._has_fragments or self._manifest is None:
+            self.check_profile()
+        stats = {"physical_reads": 0, "parses": 0, "cache_hits": 0, "fragments": 0}
+        fragments, digests = self._fragments(stats) if self._has_fragments else ({}, {})
         signals = []
         head = None
-        for spec in self.sources:
+        for index, spec in enumerate(self.sources):
             kind = spec["kind"]
             row = {k: spec[k] for k in ("kind", "source", "conditions")}
+            if kind == "openapi":
+                signals.append({**row, **fragments[index]})
+                continue
             if "job" in spec:
                 row["job"] = spec["job"]
                 if "identity" in spec:
@@ -187,10 +284,15 @@ class Watch:
                 if head is None and (kind == "git" or (kind in JOBS and "commit" not in spec)):
                     head = _git(self.root, "rev-parse", "--verify", "HEAD")
                 if kind == "file":
-                    if not path.is_file() or path.stat().st_size > 256 * 1024 * 1024:
-                        raise ValueError("not a supported local file")
-                    with path.open("rb") as stream:
-                        digest = file_digest(stream, "sha256").hexdigest()
+                    if path in digests:
+                        digest = digests[path]
+                        if digest is None:
+                            raise ValueError("file unavailable")
+                    else:
+                        if not path.is_file() or path.stat().st_size > 256 * 1024 * 1024:
+                            raise ValueError("not a supported local file")
+                        with path.open("rb") as stream:
+                            digest = file_digest(stream, "sha256").hexdigest()
                     row.update(state="measured", observed={"sha256": digest})
                 elif kind == "git":
                     # Не блокируем контракт при коммите с правкой соседнего файла.
@@ -210,6 +312,7 @@ class Watch:
                 # Не раскрываем локальные пути, вывод Git или фрагменты отчётов клиентам MCP.
                 row.update(state="unavailable")
             signals.append(row)
+        self.stats = stats
         return signals
 
 
@@ -218,8 +321,9 @@ def changes(signals: list[dict]) -> list[dict]:
     for signal in signals:
         if not signal.get("observed"):
             continue
+        reason = signal.get("reason", signal["state"])
         item = change(signal["source"], conditions=signal["conditions"], **signal["observed"],
-                      reason=f"watch: {signal['kind']} ({signal['state']})")
+                      reason=f"watch: {signal['kind']} ({reason})")
         if signal["state"] not in ("measured", "passed"):
             item["target_only"] = True
         result.append(item)

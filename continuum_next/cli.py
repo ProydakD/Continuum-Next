@@ -64,7 +64,24 @@ def parser() -> argparse.ArgumentParser:
     new.add_argument("--key", help="ключ идемпотентности создания")
     new.add_argument("--version", help="версия проекта для отбора контекста")
     new.add_argument("--complete-basis", action="store_true")
+    new.add_argument("--require-conclusion", action="append", metavar="ID", help="обязательный результат сдачи")
+    new.add_argument("--allow-unverified", action="store_true", help="разрешить явную сдачу без подтверждения")
     new.add_argument("--related", action="append", metavar="TASK_ID", help="связанная задача, можно повторять")
+    step = sub.add_parser("next-step", help="экспериментальная передача по запросу без ID")
+    step.add_argument("query")
+    step.add_argument("--version", required=True)
+    step.add_argument("--conditions", required=True)
+    step.add_argument("--max-bytes", type=int, default=4096)
+    step.add_argument("--cursor")
+    step.add_argument("--ignore-case", action="store_true")
+    step.add_argument("--full-scan", action="store_true")
+    contracts = sub.add_parser("contracts", help="просмотр и регистрация проекций JS/TS на OpenAPI")
+    contracts.add_argument("root", type=Path)
+    contracts.add_argument("--targets", type=Path, required=True, help="JSON точек входа")
+    contracts.add_argument("--contract", default="openapi.json")
+    contracts.add_argument("--version", required=True)
+    contracts.add_argument("--conditions", required=True)
+    contracts.add_argument("--confirm", help="отпечаток просмотренной группы")
     ctx = sub.add_parser("context", help="собрать контекст, основания, изменения и прошлые попытки")
     ctx.add_argument("query", nargs="?", help="ключевые слова (не обязательны при --task)")
     ctx.add_argument("--task", help="фокус: эта задача и её явные связи приоритетны")
@@ -127,6 +144,7 @@ def parser() -> argparse.ArgumentParser:
             q.add_argument("ids", nargs="+")
             q.add_argument("--version")
             q.add_argument("--conditions")
+            q.add_argument("--require-origin", action="store_true")
         if name == "check-file":
             q.add_argument("evidence_id")
             q.add_argument("file", type=Path)
@@ -156,6 +174,7 @@ def parser() -> argparse.ArgumentParser:
             save = cmd
         if name == "finish":
             cmd.add_argument("--conclusion", action="append", help="ID принятого вывода, можно повторять")
+            cmd.add_argument("--unverified", action="store_true", help="явно завершить без подтверждения")
         if name == "reopen":
             cmd.add_argument("--reason", required=True)
     export = sub.add_parser("export-history", help="проверить и выгрузить сырые события одной задачи в новый JSONL")
@@ -248,6 +267,21 @@ def check_file(store: Store, args: argparse.Namespace) -> dict:
 def execute(args: argparse.Namespace) -> dict | None:
     cmd = args.cmd
     project = None
+    if cmd == "contracts":
+        from .contracts import accept, preview
+
+        if args.auto or args.watch or args.home or args.review_scope:
+            raise ValueError("contracts requires a separate project directory and an explicit local profile")
+        if not args.targets.is_file() or args.targets.stat().st_size > 65536:
+            raise ValueError("expected a local targets file of at most 64 KiB")
+        targets = json.loads(args.targets.read_bytes(), object_pairs_hook=unique_fields)
+        params = dict(workspace=args.workspace or "lab", contract=args.contract, conditions=args.conditions,
+                      version=args.version)
+        if args.confirm is None:
+            return preview(args.root, targets, **params)
+        if not args.db or not args.actor:
+            raise ValueError("contracts --confirm requires --db and --actor")
+        return accept(args.root, targets, db_path=args.db, digest=args.confirm, actor=args.actor, **params)
     if args.auto:
         if any(value is not None for value in (args.db, args.workspace, args.watch)):
             raise ValueError("--auto нельзя совмещать с --db, --workspace или --watch")
@@ -342,7 +376,12 @@ def execute(args: argparse.Namespace) -> dict | None:
                                at_seq=args.at_seq, lease=args.lease, lease_at=args.lease_at)
     if cmd == "new":
         return store.create_task(args.title, args.objective, args.next, ws, args.key,
-                                 version=args.version, related=args.related, complete_basis=args.complete_basis)
+                                 version=args.version, related=args.related, complete_basis=args.complete_basis,
+                                 required_conclusions=args.require_conclusion, allow_unverified=args.allow_unverified)
+    if cmd == "next-step":
+        return store.next_step(ws, query=args.query, version=args.version, conditions=args.conditions,
+                               max_bytes=args.max_bytes, cursor=args.cursor, case_sensitive=not args.ignore_case,
+                               full_scan=args.full_scan)
     if cmd == "context":
         context = store.context(args.query, ws, task_id=args.task, version=args.version, conditions=args.conditions,
                                 limit=args.limit, max_bytes=args.max_bytes, since=args.since,
@@ -393,7 +432,7 @@ def execute(args: argparse.Namespace) -> dict | None:
         return store.pinned_handoff(args.task, ws, args.at)
     if cmd == "select":
         return store.select(args.task, args.ids, ws, revision=args.at, version=args.version,
-                            conditions=args.conditions)
+                            conditions=args.conditions, require_origin=args.require_origin)
     kw = dict(task_id=args.task, workspace=ws, expected_revision=args.rev)
     if cmd == "claim":
         return store.claim_task(**kw, lease_seconds=args.seconds)
@@ -406,7 +445,7 @@ def execute(args: argparse.Namespace) -> dict | None:
                                      entries=read_entries(args))
     if cmd == "finish":
         return store.finish_task(**kw, result=args.result, entries=read_entries(args), conclusions=args.conclusion,
-                                 conditions=args.conditions, version=args.version)
+                                 conditions=args.conditions, version=args.version, unverified=args.unverified)
     raise ValueError("неизвестная команда")
 
 
@@ -418,6 +457,10 @@ def render_task(task: dict) -> str:
              "Цель: " + task["objective"]]
     if task.get("version"):
         lines.append("Версия: " + task["version"])
+    if "delivery" in task:
+        lines.append("Обязательные выводы: " + ", ".join(task["delivery"]["required"]))
+        if task.get("completion"):
+            lines.append("Сдача: " + ("проверено" if task["completion"] == "verified" else "без подтверждения"))
     if task.get("related"):
         lines.append("Связанные задачи: " + ", ".join(task["related"]))
     if task["result"]:

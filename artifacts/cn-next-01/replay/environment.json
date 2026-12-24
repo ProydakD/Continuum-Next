@@ -1,0 +1,8 @@
+{
+  "created_utc": "2026-12-24T07:27:20.254192+00:00",
+  "dev_common": "Default PATH inherited, no repository, git binary visible. 400 assignments in 93.182 s. Rough extrapolation 5591 s > 4200 per long run.",
+  "remaining": "pilot/own and both long modes: same Python and Node, PATH restricted to Node directory and SystemRoot/System32 in experiment only. git not available to ANY branch, all synthetic sources are independent files without .git. This avoids spawning git on non-repositories. Kage dev-install five steps 7.146 -> 1.299 s. Do not compare time across pilot environments. Same pinned code.",
+  "preflight_smoke": "Kage 5.0.0 correctly rejected serialized raw receipts during pre-assignment smoke. Fixed adapter before pilot to write short human insights with exact citations; native retrieval + verification, full source for machine checks. Positive, missing input, changed type, restart succeeded in all ten available arms on dev-install. No outcome-based exclusions.",
+  "limitation": "PATH not part of legacy source fingerprint. Check this sidecar and use matching command before resume.",
+  "model_calls": 0
+}

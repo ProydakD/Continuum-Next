@@ -1,0 +1,39 @@
+{
+  "schema": "cn.protocol-audit/1",
+  "utc": "2026-12-24T06:32:24.342235+00:00",
+  "python": "3.13.9",
+  "scope": "Level 1 only: evaluator tests and precommitted external file hashes, no task results or network calls.",
+  "files_sha256": {
+    "artifacts/cn-next-01/plan.json": "3f9e9291e57735114f76e168e2321a1a2152018440e90a1902a2bc066856f5bd",
+    "artifacts/cn-next-01/plan.sha256": "dbd99079ea86ae78fd768e1f3660f035706713b1b4798cdc16cb1839e9a3c50b",
+    "docs/cn-next/protocol.md": "cbf620659e3c14e05b4c294ecc19a5d848906e9af595ef7df3c63b087d00bcc2",
+    "experiments/cn_scoring.py": "3cd756cbb42ddbf96063400d0eb4e93e2f1089bbd364854a6fb04c64a78c721b",
+    "experiments/cn_scoring_metrics.py": "755bff501db0b8ce10ff90c73e04eac6acfb10a83a3ed507b1fbed518911d3d8",
+    "tests/test_cn_scoring.py": "d524bd72e19925ebb118c428f759b1b1abfcab47f08930ac3d3d32cb5b6e814c"
+  },
+  "seals": {
+    "H1": {
+      "sha256": "2c705d3c04b5843387997b0d75bd0701ae4007cae79a1c42f4e65fb61d39cbb8",
+      "verified_files": 11
+    },
+    "H2": {
+      "sha256": "6aeb667d38c500409127ca817df3d20b0eefb62ec7fbca73d9f61d50327a2459",
+      "verified_files": 11
+    }
+  },
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_cn_scoring*.py",
+    "-v"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": "test_changed_versions_and_invalid_observations (test_cn_scoring.ScoringTests.test_changed_versions_and_invalid_observations) ... ok\ntest_cli_gzip_direct_replay_and_rejection_without_overwriting_previous_outputs (test_cn_scoring.ScoringTests.test_cli_gzip_direct_replay_and_rejection_without_overwriting_previous_outputs) ... ok\ntest_denominators_first_action_and_timeout_with_plausible_last_output (test_cn_scoring.ScoringTests.test_denominators_first_action_and_timeout_with_plausible_last_output) ... ok\ntest_incomplete_duplicate_or_contradictory_truth (test_cn_scoring.ScoringTests.test_incomplete_duplicate_or_contradictory_truth) ... ok\ntest_invalid_or_drifting_manifest (test_cn_scoring.ScoringTests.test_invalid_or_drifting_manifest) ... ok\ntest_micro_macro_typed_edges_with_coordinates (test_cn_scoring.ScoringTests.test_micro_macro_typed_edges_with_coordinates) ... ok\ntest_no_macro_precision_claim_if_one_project_has_no_proposed_edges (test_cn_scoring.ScoringTests.test_no_macro_precision_claim_if_one_project_has_no_proposed_edges) ... ok\ntest_no_solvable_or_at_risk_task (test_cn_scoring.ScoringTests.test_no_solvable_or_at_risk_task) ... ok\ntest_null_telemetry_and_zero_control_do_not_create_savings (test_cn_scoring.ScoringTests.test_null_telemetry_and_zero_control_do_not_create_savings) ... ok\ntest_partial_duplicate_unavailable_and_wrong_pair_fail (test_cn_scoring.ScoringTests.test_partial_duplicate_unavailable_and_wrong_pair_fail) ... ok\ntest_raw_hash_and_duplicate_json_keys (test_cn_scoring.ScoringTests.test_raw_hash_and_duplicate_json_keys) ... ok\ntest_related_fixture_variants_are_not_independent_projects (test_cn_scoring.ScoringTests.test_related_fixture_variants_are_not_independent_projects) ... ok\ntest_resample_projects_not_inner_steps_or_repeated_runs (test_cn_scoring.ScoringTests.test_resample_projects_not_inner_steps_or_repeated_runs) ... ok\ntest_time_and_tokens_include_failures (test_cn_scoring.ScoringTests.test_time_and_tokens_include_failures) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.406s\n\nOK\n"
+}

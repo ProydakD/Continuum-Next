@@ -1,0 +1,852 @@
+{
+  "schema": "cn.r3/1",
+  "mode": "own",
+  "projects": 2,
+  "draws": 10000,
+  "manifest_sha256": "bb19860eba4cc51bf51d37392f5ca56e66cc771228a049654972af626a30c203",
+  "transfer_cases": [
+    "common-cause",
+    "environment",
+    "lookalike",
+    "new-input",
+    "new-mode",
+    "new-repo",
+    "sibling"
+  ],
+  "slices": {
+    "1-20": {
+      "arms": {
+        "order": {
+          "assigned": 40,
+          "solvable": 32,
+          "solved": 16,
+          "correct": 24,
+          "probes": 34,
+          "probed_solvable": 26,
+          "first_hits": 8,
+          "useful_given_probed": 0.3076923076923077,
+          "useful_per_solvable": 0.25,
+          "probes_to_solve": 0.75,
+          "time_to_correct_ms": 0.9077752500000001,
+          "simulated_delay_to_correct_s": 0.8333333333333334,
+          "repeats": 7,
+          "reused": 8,
+          "transfers": 0,
+          "transfer_hits": 0,
+          "transfer_rate": 0.0,
+          "transfer_success": null,
+          "harm_vs_reset": 8,
+          "rescue_vs_reset": 12,
+          "bans": 2,
+          "forgotten": 0,
+          "refusals": 8,
+          "justified": 8,
+          "attempt_credits": 63,
+          "preparation_credits": 23,
+          "total_credits": 86,
+          "context_bytes": 92136,
+          "updates_ms": 3.7833,
+          "elapsed_ms": 57.462945
+        },
+        "planner": {
+          "assigned": 40,
+          "solvable": 32,
+          "solved": 14,
+          "correct": 22,
+          "probes": 28,
+          "probed_solvable": 24,
+          "first_hits": 7,
+          "useful_given_probed": 0.2916666666666667,
+          "useful_per_solvable": 0.21875,
+          "probes_to_solve": 0.6428571428571429,
+          "time_to_correct_ms": 1.5439707272727274,
+          "simulated_delay_to_correct_s": 0.5454545454545454,
+          "repeats": 0,
+          "reused": 8,
+          "transfers": 0,
+          "transfer_hits": 0,
+          "transfer_rate": 0.0,
+          "transfer_success": null,
+          "harm_vs_reset": 0,
+          "rescue_vs_reset": 2,
+          "bans": 2,
+          "forgotten": 0,
+          "refusals": 8,
+          "justified": 8,
+          "attempt_credits": 49,
+          "preparation_credits": 23,
+          "total_credits": 72,
+          "context_bytes": 78364,
+          "updates_ms": 3.6156,
+          "elapsed_ms": 61.339643
+        },
+        "experience": {
+          "assigned": 40,
+          "solvable": 32,
+          "solved": 17,
+          "correct": 25,
+          "probes": 28,
+          "probed_solvable": 23,
+          "first_hits": 11,
+          "useful_given_probed": 0.4782608695652174,
+          "useful_per_solvable": 0.34375,
+          "probes_to_solve": 0.7647058823529411,
+          "time_to_correct_ms": 0.23969812000000001,
+          "simulated_delay_to_correct_s": 0.84,
+          "repeats": 0,
+          "reused": 7,
+          "transfers": 13,
+          "transfer_hits": 9,
+          "transfer_rate": 0.5652173913043478,
+          "transfer_success": 0.6923076923076923,
+          "harm_vs_reset": 3,
+          "rescue_vs_reset": 8,
+          "bans": 2,
+          "forgotten": 0,
+          "refusals": 8,
+          "justified": 8,
+          "attempt_credits": 49,
+          "preparation_credits": 23,
+          "total_credits": 72,
+          "context_bytes": 80668,
+          "updates_ms": 3.9209,
+          "elapsed_ms": 64.245447
+        },
+        "frozen20": {
+          "assigned": 40,
+          "solvable": 32,
+          "solved": 17,
+          "correct": 25,
+          "probes": 28,
+          "probed_solvable": 23,
+          "first_hits": 11,
+          "useful_given_probed": 0.4782608695652174,
+          "useful_per_solvable": 0.34375,
+          "probes_to_solve": 0.7647058823529411,
+          "time_to_correct_ms": 0.27685804,
+          "simulated_delay_to_correct_s": 0.84,
+          "repeats": 0,
+          "reused": 7,
+          "transfers": 13,
+          "transfer_hits": 9,
+          "transfer_rate": 0.5652173913043478,
+          "transfer_success": 0.6923076923076923,
+          "harm_vs_reset": 3,
+          "rescue_vs_reset": 8,
+          "bans": 2,
+          "forgotten": 0,
+          "refusals": 8,
+          "justified": 8,
+          "attempt_credits": 49,
+          "preparation_credits": 23,
+          "total_credits": 72,
+          "context_bytes": 80668,
+          "updates_ms": 2.2569,
+          "elapsed_ms": 62.849648
+        },
+        "no-advice": {
+          "assigned": 40,
+          "solvable": 32,
+          "solved": 20,
+          "correct": 28,
+          "probes": 32,
+          "probed_solvable": 27,
+          "first_hits": 13,
+          "useful_given_probed": 0.48148148148148145,
+          "useful_per_solvable": 0.40625,
+          "probes_to_solve": 0.85,
+          "time_to_correct_ms": 1.8605085357142854,
+          "simulated_delay_to_correct_s": 1.0,
+          "repeats": 0,
+          "reused": 7,
+          "transfers": 0,
+          "transfer_hits": 0,
+          "transfer_rate": 0.0,
+          "transfer_success": null,
+          "harm_vs_reset": 5,
+          "rescue_vs_reset": 13,
+          "bans": 2,
+          "forgotten": 0,
+          "refusals": 8,
+          "justified": 8,
+          "attempt_credits": 63,
+          "preparation_credits": 23,
+          "total_credits": 86,
+          "context_bytes": 80668,
+          "updates_ms": 1.9932,
+          "elapsed_ms": 55.398744
+        },
+        "note": {
+          "assigned": 40,
+          "solvable": 32,
+          "solved": 22,
+          "correct": 30,
+          "probes": 30,
+          "probed_solvable": 25,
+          "first_hits": 15,
+          "useful_given_probed": 0.6,
+          "useful_per_solvable": 0.46875,
+          "probes_to_solve": 0.6818181818181818,
+          "time_to_correct_ms": 1.7853961,
+          "simulated_delay_to_correct_s": 0.8,
+          "repeats": 0,
+          "reused": 9,
+          "transfers": 17,
+          "transfer_hits": 13,
+          "transfer_rate": 0.68,
+          "transfer_success": 0.7647058823529411,
+          "harm_vs_reset": 2,
+          "rescue_vs_reset": 12,
+          "bans": 2,
+          "forgotten": 0,
+          "refusals": 8,
+          "justified": 8,
+          "attempt_credits": 54,
+          "preparation_credits": 23,
+          "total_credits": 77,
+          "context_bytes": 134476,
+          "updates_ms": 3.8498,
+          "elapsed_ms": 59.025945
+        },
+        "wrong": {
+          "assigned": 40,
+          "solvable": 32,
+          "solved": 12,
+          "correct": 20,
+          "probes": 42,
+          "probed_solvable": 32,
+          "first_hits": 7,
+          "useful_given_probed": 0.21875,
+          "useful_per_solvable": 0.21875,
+          "probes_to_solve": 1.4166666666666667,
+          "time_to_correct_ms": 2.8572665,
+          "simulated_delay_to_correct_s": 1.4,
+          "repeats": 6,
+          "reused": 0,
+          "transfers": 21,
+          "transfer_hits": 4,
+          "transfer_rate": 0.65625,
+          "transfer_success": 0.19047619047619047,
+          "harm_vs_reset": 4,
+          "rescue_vs_reset": 4,
+          "bans": 2,
+          "forgotten": 2,
+          "refusals": 8,
+          "justified": 8,
+          "attempt_credits": 69,
+          "preparation_credits": 23,
+          "total_credits": 92,
+          "context_bytes": 79299,
+          "updates_ms": 2.3011,
+          "elapsed_ms": 66.135348
+        },
+        "no-acceptance": {
+          "assigned": 40,
+          "solvable": 32,
+          "solved": 17,
+          "correct": 23,
+          "probes": 28,
+          "probed_solvable": 23,
+          "first_hits": 11,
+          "useful_given_probed": 0.4782608695652174,
+          "useful_per_solvable": 0.34375,
+          "probes_to_solve": 0.7647058823529411,
+          "time_to_correct_ms": 0.2754212608695652,
+          "simulated_delay_to_correct_s": 0.9130434782608695,
+          "repeats": 0,
+          "reused": 7,
+          "transfers": 13,
+          "transfer_hits": 9,
+          "transfer_rate": 0.5652173913043478,
+          "transfer_success": 0.6923076923076923,
+          "harm_vs_reset": 3,
+          "rescue_vs_reset": 8,
+          "bans": 2,
+          "forgotten": 0,
+          "refusals": 8,
+          "justified": 6,
+          "attempt_credits": 49,
+          "preparation_credits": 23,
+          "total_credits": 72,
+          "context_bytes": 80668,
+          "updates_ms": 2.203,
+          "elapsed_ms": 62.522046
+        },
+        "cheapest": {
+          "assigned": 40,
+          "solvable": 32,
+          "solved": 15,
+          "correct": 23,
+          "probes": 32,
+          "probed_solvable": 25,
+          "first_hits": 4,
+          "useful_given_probed": 0.16,
+          "useful_per_solvable": 0.125,
+          "probes_to_solve": 0.8,
+          "time_to_correct_ms": 2.266991304347826,
+          "simulated_delay_to_correct_s": 0.9130434782608695,
+          "repeats": 4,
+          "reused": 9,
+          "transfers": 0,
+          "transfer_hits": 0,
+          "transfer_rate": 0.0,
+          "transfer_success": null,
+          "harm_vs_reset": 3,
+          "rescue_vs_reset": 6,
+          "bans": 2,
+          "forgotten": 0,
+          "refusals": 8,
+          "justified": 8,
+          "attempt_credits": 45,
+          "preparation_credits": 23,
+          "total_credits": 68,
+          "context_bytes": 87395,
+          "updates_ms": 3.9227,
+          "elapsed_ms": 58.000145
+        },
+        "no-pruning": {
+          "assigned": 40,
+          "solvable": 32,
+          "solved": 17,
+          "correct": 25,
+          "probes": 28,
+          "probed_solvable": 23,
+          "first_hits": 11,
+          "useful_given_probed": 0.4782608695652174,
+          "useful_per_solvable": 0.34375,
+          "probes_to_solve": 0.7647058823529411,
+          "time_to_correct_ms": 0.24558208,
+          "simulated_delay_to_correct_s": 0.84,
+          "repeats": 0,
+          "reused": 7,
+          "transfers": 13,
+          "transfer_hits": 9,
+          "transfer_rate": 0.5652173913043478,
+          "transfer_success": 0.6923076923076923,
+          "harm_vs_reset": 3,
+          "rescue_vs_reset": 8,
+          "bans": 2,
+          "forgotten": 0,
+          "refusals": 8,
+          "justified": 8,
+          "attempt_credits": 49,
+          "preparation_credits": 23,
+          "total_credits": 72,
+          "context_bytes": 101996,
+          "updates_ms": 2.0698,
+          "elapsed_ms": 63.311847
+        },
+        "static": {
+          "assigned": 40,
+          "solvable": 32,
+          "solved": 14,
+          "correct": 22,
+          "probes": 30,
+          "probed_solvable": 25,
+          "first_hits": 4,
+          "useful_given_probed": 0.16,
+          "useful_per_solvable": 0.125,
+          "probes_to_solve": 0.7142857142857143,
+          "time_to_correct_ms": 2.345511,
+          "simulated_delay_to_correct_s": 0.6818181818181818,
+          "repeats": 4,
+          "reused": 9,
+          "transfers": 0,
+          "transfer_hits": 0,
+          "transfer_rate": 0.0,
+          "transfer_success": null,
+          "harm_vs_reset": 6,
+          "rescue_vs_reset": 8,
+          "bans": 2,
+          "forgotten": 0,
+          "refusals": 8,
+          "justified": 8,
+          "attempt_credits": 61,
+          "preparation_credits": 23,
+          "total_credits": 84,
+          "context_bytes": 84172,
+          "updates_ms": 3.6171,
+          "elapsed_ms": 57.049249
+        },
+        "irrelevant": {
+          "assigned": 40,
+          "solvable": 32,
+          "solved": 12,
+          "correct": 20,
+          "probes": 41,
+          "probed_solvable": 32,
+          "first_hits": 10,
+          "useful_given_probed": 0.3125,
+          "useful_per_solvable": 0.3125,
+          "probes_to_solve": 1.1666666666666667,
+          "time_to_correct_ms": 1.7223962,
+          "simulated_delay_to_correct_s": 0.9,
+          "repeats": 11,
+          "reused": 0,
+          "transfers": 0,
+          "transfer_hits": 0,
+          "transfer_rate": 0.0,
+          "transfer_success": null,
+          "harm_vs_reset": 0,
+          "rescue_vs_reset": 0,
+          "bans": 2,
+          "forgotten": 2,
+          "refusals": 8,
+          "justified": 8,
+          "attempt_credits": 72,
+          "preparation_credits": 23,
+          "total_credits": 95,
+          "context_bytes": 80,
+          "updates_ms": 2.4114,
+          "elapsed_ms": 60.714245
+        },
+        "reset": {
+          "assigned": 40,
+          "solvable": 32,
+          "solved": 12,
+          "correct": 20,
+          "probes": 41,
+          "probed_solvable": 32,
+          "first_hits": 10,
+          "useful_given_probed": 0.3125,
+          "useful_per_solvable": 0.3125,
+          "probes_to_solve": 1.1666666666666667,
+          "time_to_correct_ms": 1.7214161999999997,
+          "simulated_delay_to_correct_s": 0.9,
+          "repeats": 11,
+          "reused": 0,
+          "transfers": 0,
+          "transfer_hits": 0,
+          "transfer_rate": 0.0,
+          "transfer_success": null,
+          "harm_vs_reset": 0,
+          "rescue_vs_reset": 0,
+          "bans": 2,
+          "forgotten": 2,
+          "refusals": 8,
+          "justified": 8,
+          "attempt_credits": 72,
+          "preparation_credits": 23,
+          "total_credits": 95,
+          "context_bytes": 80,
+          "updates_ms": 0.7428,
+          "elapsed_ms": 58.849047
+        },
+        "no-compact": {
+          "assigned": 40,
+          "solvable": 32,
+          "solved": 17,
+          "correct": 25,
+          "probes": 28,
+          "probed_solvable": 23,
+          "first_hits": 11,
+          "useful_given_probed": 0.4782608695652174,
+          "useful_per_solvable": 0.34375,
+          "probes_to_solve": 0.7647058823529411,
+          "time_to_correct_ms": 0.25425804,
+          "simulated_delay_to_correct_s": 0.84,
+          "repeats": 0,
+          "reused": 7,
+          "transfers": 13,
+          "transfer_hits": 9,
+          "transfer_rate": 0.5652173913043478,
+          "transfer_success": 0.6923076923076923,
+          "harm_vs_reset": 3,
+          "rescue_vs_reset": 8,
+          "bans": 2,
+          "forgotten": 0,
+          "refusals": 8,
+          "justified": 8,
+          "attempt_credits": 49,
+          "preparation_credits": 23,
+          "total_credits": 72,
+          "context_bytes": 124980,
+          "updates_ms": 2.0451,
+          "elapsed_ms": 63.781645000000005
+        },
+        "no-facts": {
+          "assigned": 40,
+          "solvable": 32,
+          "solved": 17,
+          "correct": 25,
+          "probes": 35,
+          "probed_solvable": 28,
+          "first_hits": 16,
+          "useful_given_probed": 0.5714285714285714,
+          "useful_per_solvable": 0.5,
+          "probes_to_solve": 1.0588235294117647,
+          "time_to_correct_ms": 0.32016599999999995,
+          "simulated_delay_to_correct_s": 1.24,
+          "repeats": 7,
+          "reused": 0,
+          "transfers": 18,
+          "transfer_hits": 14,
+          "transfer_rate": 0.6428571428571429,
+          "transfer_success": 0.7777777777777778,
+          "harm_vs_reset": 3,
+          "rescue_vs_reset": 8,
+          "bans": 2,
+          "forgotten": 0,
+          "refusals": 8,
+          "justified": 8,
+          "attempt_credits": 65,
+          "preparation_credits": 23,
+          "total_credits": 88,
+          "context_bytes": 80668,
+          "updates_ms": 2.165,
+          "elapsed_ms": 63.877048
+        },
+        "no-links": {
+          "assigned": 40,
+          "solvable": 32,
+          "solved": 13,
+          "correct": 21,
+          "probes": 27,
+          "probed_solvable": 23,
+          "first_hits": 7,
+          "useful_given_probed": 0.30434782608695654,
+          "useful_per_solvable": 0.21875,
+          "probes_to_solve": 0.6923076923076923,
+          "time_to_correct_ms": 0.15837171428571428,
+          "simulated_delay_to_correct_s": 0.5714285714285714,
+          "repeats": 0,
+          "reused": 7,
+          "transfers": 0,
+          "transfer_hits": 0,
+          "transfer_rate": 0.0,
+          "transfer_success": null,
+          "harm_vs_reset": 2,
+          "rescue_vs_reset": 3,
+          "bans": 2,
+          "forgotten": 0,
+          "refusals": 8,
+          "justified": 8,
+          "attempt_credits": 46,
+          "preparation_credits": 23,
+          "total_credits": 69,
+          "context_bytes": 12834,
+          "updates_ms": 2.1702,
+          "elapsed_ms": 58.924545
+        }
+      },
+      "paired": {
+        "note": {
+          "quality": {
+            "mean": -0.15625,
+            "project_sd": 0.04419417382415922,
+            "ci95": [
+              -0.1875,
+              -0.125
+            ]
+          },
+          "first_hit": {
+            "mean": -0.125,
+            "project_sd": 0.08838834764831845,
+            "ci95": [
+              -0.1875,
+              -0.0625
+            ]
+          },
+          "credits_saved": {
+            "mean": 0.125,
+            "project_sd": 0.03535533905932737,
+            "ci95": [
+              0.1,
+              0.15
+            ]
+          }
+        },
+        "planner": {
+          "quality": {
+            "mean": 0.09375,
+            "project_sd": 0.2209708691207961,
+            "ci95": [
+              -0.0625,
+              0.25
+            ]
+          },
+          "first_hit": {
+            "mean": 0.125,
+            "project_sd": 0.08838834764831845,
+            "ci95": [
+              0.0625,
+              0.1875
+            ]
+          },
+          "credits_saved": {
+            "mean": 0.0,
+            "project_sd": 0.21213203435596426,
+            "ci95": [
+              -0.15,
+              0.15
+            ]
+          }
+        },
+        "reset": {
+          "quality": {
+            "mean": 0.15625,
+            "project_sd": 0.13258252147247765,
+            "ci95": [
+              0.0625,
+              0.25
+            ]
+          },
+          "first_hit": {
+            "mean": 0.03125,
+            "project_sd": 0.04419417382415922,
+            "ci95": [
+              0.0,
+              0.0625
+            ]
+          },
+          "credits_saved": {
+            "mean": 0.5750000000000001,
+            "project_sd": 0.6717514421272202,
+            "ci95": [
+              0.1,
+              1.05
+            ]
+          }
+        },
+        "frozen20": {
+          "quality": {
+            "mean": 0,
+            "project_sd": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "first_hit": {
+            "mean": 0,
+            "project_sd": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "credits_saved": {
+            "mean": 0,
+            "project_sd": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "irrelevant": {
+          "quality": {
+            "mean": 0.15625,
+            "project_sd": 0.13258252147247765,
+            "ci95": [
+              0.0625,
+              0.25
+            ]
+          },
+          "first_hit": {
+            "mean": 0.03125,
+            "project_sd": 0.04419417382415922,
+            "ci95": [
+              0.0,
+              0.0625
+            ]
+          },
+          "credits_saved": {
+            "mean": 0.5750000000000001,
+            "project_sd": 0.6717514421272202,
+            "ci95": [
+              0.1,
+              1.05
+            ]
+          }
+        },
+        "wrong": {
+          "quality": {
+            "mean": 0.15625,
+            "project_sd": 0.04419417382415922,
+            "ci95": [
+              0.125,
+              0.1875
+            ]
+          },
+          "first_hit": {
+            "mean": 0.125,
+            "project_sd": 0.08838834764831845,
+            "ci95": [
+              0.0625,
+              0.1875
+            ]
+          },
+          "credits_saved": {
+            "mean": 0.5,
+            "project_sd": 0.49497474683058323,
+            "ci95": [
+              0.15,
+              0.85
+            ]
+          }
+        }
+      },
+      "on_new_tasks": {
+        "note": {
+          "quality": {
+            "mean": 0,
+            "project_sd": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "first_hit": {
+            "mean": -0.07142857142857142,
+            "project_sd": 0.10101525445522107,
+            "ci95": [
+              -0.14285714285714285,
+              0.0
+            ]
+          },
+          "credits_saved": {
+            "mean": 0.07142857142857142,
+            "project_sd": 0.10101525445522107,
+            "ci95": [
+              0.0,
+              0.14285714285714285
+            ]
+          }
+        },
+        "planner": {
+          "quality": {
+            "mean": 0.21428571428571427,
+            "project_sd": 0.10101525445522107,
+            "ci95": [
+              0.14285714285714285,
+              0.2857142857142857
+            ]
+          },
+          "first_hit": {
+            "mean": 0.21428571428571427,
+            "project_sd": 0.10101525445522107,
+            "ci95": [
+              0.14285714285714285,
+              0.2857142857142857
+            ]
+          },
+          "credits_saved": {
+            "mean": -0.14285714285714285,
+            "project_sd": 0.40406101782088427,
+            "ci95": [
+              -0.42857142857142855,
+              0.14285714285714285
+            ]
+          }
+        },
+        "reset": {
+          "quality": {
+            "mean": 0.21428571428571427,
+            "project_sd": 0.10101525445522107,
+            "ci95": [
+              0.14285714285714285,
+              0.2857142857142857
+            ]
+          },
+          "first_hit": {
+            "mean": 0.21428571428571427,
+            "project_sd": 0.10101525445522107,
+            "ci95": [
+              0.14285714285714285,
+              0.2857142857142857
+            ]
+          },
+          "credits_saved": {
+            "mean": -0.14285714285714285,
+            "project_sd": 0.40406101782088427,
+            "ci95": [
+              -0.42857142857142855,
+              0.14285714285714285
+            ]
+          }
+        },
+        "frozen20": {
+          "quality": {
+            "mean": 0,
+            "project_sd": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "first_hit": {
+            "mean": 0,
+            "project_sd": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "credits_saved": {
+            "mean": 0,
+            "project_sd": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "irrelevant": {
+          "quality": {
+            "mean": 0.21428571428571427,
+            "project_sd": 0.10101525445522107,
+            "ci95": [
+              0.14285714285714285,
+              0.2857142857142857
+            ]
+          },
+          "first_hit": {
+            "mean": 0.21428571428571427,
+            "project_sd": 0.10101525445522107,
+            "ci95": [
+              0.14285714285714285,
+              0.2857142857142857
+            ]
+          },
+          "credits_saved": {
+            "mean": -0.14285714285714285,
+            "project_sd": 0.40406101782088427,
+            "ci95": [
+              -0.42857142857142855,
+              0.14285714285714285
+            ]
+          }
+        },
+        "wrong": {
+          "quality": {
+            "mean": 0.21428571428571427,
+            "project_sd": 0.10101525445522107,
+            "ci95": [
+              0.14285714285714285,
+              0.2857142857142857
+            ]
+          },
+          "first_hit": {
+            "mean": 0.2857142857142857,
+            "project_sd": 0.20203050891044214,
+            "ci95": [
+              0.14285714285714285,
+              0.42857142857142855
+            ]
+          },
+          "credits_saved": {
+            "mean": -0.3571428571428571,
+            "project_sd": 0.10101525445522107,
+            "ci95": [
+              -0.42857142857142855,
+              -0.2857142857142857
+            ]
+          }
+        }
+      },
+      "new_assignments": 14
+    }
+  },
+  "payback_vs_note": null
+}

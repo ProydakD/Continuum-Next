@@ -1,0 +1,1468 @@
+{
+  "schema": "cn.run/1",
+  "run": "cn-next-01",
+  "timezone": "UTC",
+  "began_utc": "2026-12-24T06:21:49.538091+00:00",
+  "recorded_utc": "2026-12-24T09:48:42.003478+00:00",
+  "repository": "ProydakD/Continuum-Next",
+  "branch": "main",
+  "initial_status": "main, clean tracked and nonignored untracked",
+  "working_copy": "Uncommitted edits on the recorded start. No tag, version bump, publication, global profile edits or production database operations.",
+  "purpose": "Engineering acceptance and exploratory measurement after 2.5.0. No estimates from older frozen comparisons are credited to this candidate.",
+  "plan_sha256": "3f9e9291e57735114f76e168e2321a1a2152018440e90a1902a2bc066856f5bd",
+  "inputs": {
+    "base": "91d57cd75d32e2a5c7b62e852a43101864b17089",
+    "base_tree": "c593f5884b16afbcec038354ff033f0f491ad476",
+    "start": "1d6b670d5ea55eb5636a8b4bc45210fd582ee0f7",
+    "start_tree": "4c0499a7ed79c2a4696ae02c47368319000882de",
+    "initial_status": "main, clean tracked and nonignored untracked",
+    "kit_SHA256SUMS_sha256": "e04470d8eefad0c8c428c3558039705fe5b92cb1abd1ff5df7b93c0fe525fd2d",
+    "kit_entries_verified": 37,
+    "new_versions": "Pin exact source incl. dirty files, adapter and generator versions, input hashes, model, effort, prices and limits in each series before assigning. No unpinned paid calls. Prior logs are not new observations."
+  },
+  "design": {
+    "unit": "whole project + causal template family before generating variants; keep paraphrases, revisions and sibling templates together",
+    "generator": "cn.history/1; deterministic per-project history, balance task categories over time, separate checkout/cache/profile per arm; retain seed and input hashes",
+    "seed": 20261224,
+    "development": "kit panel and open diagnostics only; dev-*; no claims from these",
+    "diagnostic": "r3-01..24 synthetic histories (open pilot, not confirmatory); include only present and past in worker view",
+    "blind": "H1 and H2: distinct sealed projects, four independent full replacements × three readers per block. Also H designs new independent cases. Compare original and frozen candidate. H records own verdict before authors’ reports or judge reveal; no Git history, future, judge labels, IDs of answers, shared logs or profile available to reader.",
+    "seal_sha256": {
+      "H1": "2c705d3c04b5843387997b0d75bd0701ae4007cae79a1c42f4e65fb61d39cbb8",
+      "H2": "6aeb667d38c500409127ca817df3d20b0eefb62ec7fbca73d9f61d50327a2459"
+    },
+    "after_fix": "Exposed cases become regression only. H2 reserved until refreeze; if exposed, new family and dated commitment before retry.",
+    "future_confirmation": "Never reuse pilot projects or templates. Freeze new sample size from paired pilot project SD before drawing: max(24,ceil(((z(1-.05/30)+z(.8))*sd/delta)^2)) across endpoints; delta = distance of prespecified alternative from each boundary. No power claim without such inputs."
+  },
+  "limits": {
+    "local": {
+      "max_assignments": 200000,
+      "max_model_calls": 0,
+      "max_model_tokens": 0,
+      "max_usd": 0,
+      "max_seconds": 21600,
+      "max_gib": 10
+    },
+    "paid_pilot": {
+      "synthetic_only": true,
+      "assignments": 64,
+      "calls": 64,
+      "calls_per_assignment": 1,
+      "max_input_tokens_each": 8192,
+      "max_output_tokens_each": 2048,
+      "max_tokens_total": 655360,
+      "max_usd": 5,
+      "max_seconds": 7200,
+      "max_gib": 1,
+      "parallelism": 1,
+      "allocation": "Reserve ≥1 E2 extraction call. R2: target 4 tasks × all available arms incl. B3–5 if feasible within shared cap. Preprice all participants incl. indexing and summaries, shrink before assignment. No automatic retries. No paid confirmation."
+    },
+    "stop": "No outcome-dependent stopping. Fail closed at preflight cap, unverified spend, unsafe data or absent resource. Persist pre-assignment exclusions, assigned failures and timeouts. Never resubmit unknown charges or re-use incompatible cache. Incomplete series not scored as complete."
+  },
+  "status": {
+    "implementation": "local opt-in, limited scopes",
+    "acceptance": "H rejected candidate01; candidate02 accepted for tested subset only",
+    "advantage": "not demonstrated; retain negative quality outcomes",
+    "model_campaign": "paid synthetic pilot closed; no paid confirmation",
+    "release": "not released",
+    "scope": "No independent acceptance of later reporting and secondary stand-alone experiments; product digest unchanged."
+  },
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.9",
+    "sqlite": "3.50.4",
+    "node": "v24.15.0",
+    "logical_processors": 20,
+    "installed_memory_bytes": 68408958976,
+    "initial_disk_free_approx_GB": 166,
+    "other_clients": "Windows Python 3.12 isolated subset and Python 3.13 clean wheel; exact deps in per-series manifests, not required for offline scoring.",
+    "locale": "PowerShell, UTF-8; drivers with -B -X utf8",
+    "workspace": "C:/Users/User/Documents/ChatGPT/Continuum-Next",
+    "scratch_at_run": "C:/Users/User/AppData/Local/Temp/cn-next-cb54bea9e1",
+    "mcp": "Local stdio acceptance with the SDK; no changes to running integrations.",
+    "repo_head": "1d6b670d5ea55eb5636a8b4bc45210fd582ee0f7"
+  },
+  "states": {
+    "base": {
+      "revision": "91d57cd75d32e2a5c7b62e852a43101864b17089",
+      "tree": "c593f5884b16afbcec038354ff033f0f491ad476",
+      "sha256": "974ec556e3060668f702f2056c321c2489109847042a8e637d1e587844005491",
+      "entries": 2629,
+      "timestamp": "2026-12-24T06:21:52.684399+00:00",
+      "evidence": "checks/base.json"
+    },
+    "start": {
+      "revision": "1d6b670d5ea55eb5636a8b4bc45210fd582ee0f7",
+      "tree": "4c0499a7ed79c2a4696ae02c47368319000882de",
+      "sha256": "6509f40ab0ebb6aafeba23a6492c3501f7fd509c334d734fb67481ebaf2fd38c",
+      "entries": 2638,
+      "timestamp": "2026-12-24T06:21:49.538091+00:00",
+      "evidence": "checks/start.json"
+    },
+    "pinned": {
+      "revision": "365d2af59e15aec4da83a89fc8bb033c8ad70968",
+      "tree": "c8537103a96d2b41c1c322a20c1532d7376435fe",
+      "sha256": "dfbc9ba989a95461c270daa338d9eda01e81a2f82daac29eefdb12f15c034ccc",
+      "entries": 2154,
+      "timestamp": "2026-12-24T06:21:55.672793+00:00",
+      "evidence": "checks/pinned.json"
+    },
+    "candidate01": {
+      "at": "2026-12-24T06:53:04.632428+00:00",
+      "base_commit": "1d6b670d5ea55eb5636a8b4bc45210fd582ee0f7",
+      "files": 2373,
+      "git_tree": "52adf2691f6df3d9811fedfa04eccdb07d7b66ae",
+      "manifest_sha256": "273e81435b799b976d41e00200101e6b8bacf65e3d3a497f3db8fa1c56f1036b",
+      "product_sha256": "4e0aff475e4c52cd2fbb1021f434f44abc25dfa54052d1901b6aae36b52442ca",
+      "scope": "all tracked + product, experiments, tests, protocol, plan, user guide; no mutable run results",
+      "state": "candidate01",
+      "zip_sha256": "f143b065b2f5c30c8561be3269676e3e07b7ff45e11512aebf23dd01961fcf91",
+      "evidence": "checks/candidate01.json"
+    },
+    "candidate02": {
+      "at": "2026-12-24T07:06:42.710684+00:00",
+      "base_commit": "1d6b670d5ea55eb5636a8b4bc45210fd582ee0f7",
+      "files": 2375,
+      "git_tree": "9451f2c32da9d88a1441f4ef1aca2bd99f13e5cb",
+      "manifest_sha256": "3f6a2692eed73e3ff4d30b02fef15c7b8d0780730c93dd6497546aba695d8810",
+      "product_sha256": "fc4887125aab07b2a95e46316ec5cf760dba8dfc03c066286f693831d83f6341",
+      "scope": "all tracked + product, experiments, tests, protocol, plan, user guide; no mutable run results",
+      "state": "candidate02",
+      "zip_sha256": "7e00b622f73fedc6a1c4f8206b08901ea0e642768c0d6f1e56869cf531d75eaf",
+      "evidence": "checks/candidate02.json"
+    },
+    "r2-candidate": {
+      "product_sha256": "fa8734eff126f4968e80ff205ad2d937101b0478bb8ed8daf8b7346c9b9577b3",
+      "scope": "Only the authorized synthetic R2 reader source. No responses or secrets.",
+      "files": 68,
+      "evidence": "checks/r2-candidate.json"
+    },
+    "verification-final": {
+      "at": "2026-12-24T09:44:22.556805+00:00",
+      "base_commit": "1d6b670d5ea55eb5636a8b4bc45210fd582ee0f7",
+      "files": 2391,
+      "git_tree": "f2d57d82e48a4ed1235e8b06b76bd40b5b709617",
+      "manifest_sha256": "59a418e29e5e86f68c1be6c7a2c2ff17c7fc4ab9aa31b945d95eb0abe5e20a70",
+      "product_sha256": "fc4887125aab07b2a95e46316ec5cf760dba8dfc03c066286f693831d83f6341",
+      "scope": "all tracked + product, experiments, tests, protocol, plan, user guide; no mutable run results",
+      "state": "verification-fixed",
+      "zip_sha256": "02509aa4edaf7872e97e29e05d210395a5e9555f87cdf83fe0b73ca9b66748bd"
+    }
+  },
+  "results": {
+    "plan.json": {
+      "path": "plan.json",
+      "sha256": "3f9e9291e57735114f76e168e2321a1a2152018440e90a1902a2bc066856f5bd"
+    },
+    "agents.json": {
+      "path": "agents.json",
+      "sha256": "3c42362b757908f3271ded93cf53a5c2693110c95155a10a584b9f4a3034389e"
+    },
+    "checks/commands.json": {
+      "path": "checks/commands.json",
+      "sha256": "00179c7180398de1ea736bb89a48012e22c81b97e41c4b838be2edcf62ee90d8"
+    },
+    "checks/final.json": {
+      "path": "checks/final.json",
+      "sha256": "a7c0c81ff8df97e64a461087f14965f083c3d1ca5b0ac7c6e3c7b5cd01d4b7ee"
+    },
+    "panel.json": {
+      "path": "panel.json",
+      "sha256": "784eb11915bb00173d840981551b2c189ab396b874676671a80cf6ac2e174714"
+    },
+    "metrics.json": {
+      "path": "metrics.json",
+      "sha256": "b6c0a247ce54c3894131c61d97a40ebf5f8f9bc5eeb0f8558e4c7dd745c2cda3"
+    },
+    "costs.json": {
+      "path": "costs.json",
+      "sha256": "4a0ff4a1288c0eaabca9482adf0b05311dbcec6bd1fa1d1fa88e6f4b185907fd"
+    },
+    "trials.jsonl": {
+      "path": "trials.jsonl",
+      "sha256": "e19c165003ccdb5cd3b35dda6c310649725084d5c2e3911806f2d52b85df5910"
+    },
+    "replay/design.json": {
+      "path": "replay/design.json",
+      "sha256": "80d9e6b186ec2a3e7b27e4834e2578f95c08b865b5b9f0b1f05408aa2a6151a0"
+    },
+    "confirmation/design.json": {
+      "path": "confirmation/design.json",
+      "sha256": "8ab60702745185016fbc828d588939f50fce9eaa33770c6d381a7266415077ad"
+    },
+    "e5/design.json": {
+      "path": "e5/design.json",
+      "sha256": "2434dfef8828c7a7819ef7ca8e8cc1fd89ad491b7695f63afaa3df59ff1e006e"
+    },
+    "replay/environment.json": {
+      "path": "replay/environment.json",
+      "sha256": "59f7ed0df744ce7a3de1d531aed17cdf931170c2e8293060b49261e86d5ab664"
+    },
+    "e2/live/manifest.json": {
+      "path": "e2/live/manifest.json",
+      "sha256": "0fe5b933cb3b7329b8f42a7ce4243307b2e9ae7cff0d4234dfbc1ec5e86d7874"
+    },
+    "transfer/manifest.json": {
+      "path": "transfer/manifest.json",
+      "sha256": "77820e2f12ed86d8523a300e245523f923aacb0d5dab8422cbe65680d8e37241"
+    },
+    "candidate02/e4/manifest.json": {
+      "path": "candidate02/e4/manifest.json",
+      "sha256": "13a37b427092425fa67f6b61cdcf953a9c6a0572bdc8492db5ed9ca861605461"
+    },
+    "candidate02/edges/manifest.json": {
+      "path": "candidate02/edges/manifest.json",
+      "sha256": "6d01bac2ad9504d40809014124649040a5a2cfe42115572870c2d0bc4cda26b5"
+    },
+    "f/history/plan.json": {
+      "path": "f/history/plan.json",
+      "sha256": "eb1a37eb96c25edabc6dc16013ef4f9641f3922acdc355332458701598ed75e6"
+    },
+    "h/blind02/inputs.json": {
+      "path": "h/blind02/inputs.json",
+      "sha256": "592d078b3bb123e7adbba663178377465a5847f3885e16aaa6fe5331208213b3"
+    },
+    "h/acceptance-02.md": {
+      "path": "h/acceptance-02.md",
+      "sha256": "60fea348f4dc9daaa9b5b9603fd0b5fcf656626fcc62d6dc385d5d7483a248b9"
+    },
+    "checks/recount-order.json": {
+      "path": "checks/recount-order.json",
+      "sha256": "5549954ffa464aa4e22196c492f8941d5a7e27db696fc208a0eab03cc5f33df5"
+    },
+    "checks/final-interop.json": {
+      "path": "checks/final-interop.json",
+      "sha256": "a86c3dbcf7dbc8a036308d3d9d474865d9cf98bd5e146976a3f204cf2136f1f8"
+    },
+    "checks/reconstruction.json": {
+      "path": "checks/reconstruction.json",
+      "sha256": "8011d3190efb79425a378157615411a284cd97b7d553100d826ed6646d850212"
+    },
+    "checks/offline-audits.json": {
+      "path": "checks/offline-audits.json",
+      "sha256": "be5e2703f6f6a8f39e30ef34fed1f8a0a265209b7da1e5090115a10e7b3c9ce5"
+    },
+    "checks/pagination.json": {
+      "path": "checks/pagination.json",
+      "sha256": "5a5f33a7c61aa19e344e4e248eea561dd61a707f3fcbdd7108f37067e55d17f9"
+    },
+    "checks/storage.json": {
+      "path": "checks/storage.json",
+      "sha256": "f6d0d9bf317cd9b6b1da3883d237fba445775f2f60b738826eb3a7036e8db1cd"
+    },
+    "checks/prior-versions.zip": {
+      "path": "checks/prior-versions.zip",
+      "sha256": "0c4e9335cc3904ae90475238dfd5441e7839497ed137dfea357d775dc199d86a"
+    },
+    "replay/choices.json": {
+      "path": "replay/choices.json",
+      "sha256": "7cd9356b2efc95479aa1450d5fdd1687331a5522973bf6570cbc253254b0aa85"
+    },
+    "rebuild.py": {
+      "path": "rebuild.py",
+      "sha256": "c295f8ba58d409977c5312b515b5bc5180ef418553c8248782734b76819b1659"
+    },
+    "recount.py": {
+      "path": "recount.py",
+      "sha256": "99a2ef7d2b058ca01d50716ee9ddfec9cd45a11206175a706277c117c54911fd"
+    },
+    "delivery.json": {
+      "path": "delivery.json",
+      "sha256": "f51e8bd054a914dafbe62f843c55a4f8198f5f6fe7e24413a4e4ae6cf4bef358"
+    },
+    "registration.json": {
+      "path": "registration.json",
+      "sha256": "406dfa0c01e02f3ec871d5b46ada4efe8e8131b5f8f16f1a278b3bf9c13a8d5f"
+    },
+    "acceptance.md": {
+      "path": "acceptance.md",
+      "sha256": "da2e653afff93da76383bd2e56abd9246413e6115991007a0e54e0b1b7837e25"
+    },
+    "decision.md": {
+      "path": "decision.md",
+      "sha256": "20729331266101c9fb62a9a4f299223a1554a4d374ed8c899bf3c2145e95f067"
+    },
+    "RESUME.md": {
+      "path": "RESUME.md",
+      "sha256": "7a10562e8e500ce5b9e5010a6f459e969ee811f54abb5d502d4b7eae06c63be1"
+    }
+  },
+  "series": {
+    "f/r2-shared": {
+      "series": "dev-r2-shared-L1-4",
+      "level": 1,
+      "mode": "shared",
+      "seed": 20261224,
+      "created_utc": null,
+      "manifest_sha256": "4dd3990ae778a20591a49d21ecc3098bc33eaefa66870666f96854931509a7a7",
+      "inputs_sha256": "974c16407e07538c55e8d0e1c2eb505029c2ec20d7aefaf69f06e1bc62731272",
+      "active_arms": [
+        "B0",
+        "B1",
+        "B2",
+        "B2-fragment",
+        "B3",
+        "B5",
+        "B6",
+        "B7",
+        "B7-off",
+        "START"
+      ],
+      "exclusions": {
+        "B4": "No dedicated offline Hindsight server with complete local model accounting."
+      },
+      "repeats": 1,
+      "model": null,
+      "effort": null,
+      "candidate": "B7",
+      "candidate_identity": "2291112249dc64c8ccc851ab1116940c1f4e87677bb7a57c6471303df7fb86b1",
+      "independent_sample": false,
+      "projects": 1,
+      "steps": 4,
+      "assigned": 40,
+      "execution_failures": 0,
+      "last": {
+        "project": "dev-orders",
+        "step": 4,
+        "arm": "B2-fragment",
+        "repeat": 1,
+        "assignment": "dev-r2-shared-L1-4-4-B2-fragment"
+      },
+      "dataset": {
+        "manifest": "f/r2-shared/manifest.json",
+        "trials": "f/r2-shared/trials.jsonl",
+        "pairs": "f/r2-shared/pairs.jsonl",
+        "truth": "f/dev-truth.jsonl",
+        "metrics": "f/r2-shared/metrics.json",
+        "costs": "f/r2-shared/costs.json"
+      }
+    },
+    "f/r2-pinned-shared": {
+      "series": "dev-r2-shared-L1-4",
+      "level": 1,
+      "mode": "shared",
+      "seed": 20261224,
+      "created_utc": null,
+      "manifest_sha256": "9c92a64210292a386a620bed03d0ea37a7efc4297b9bde28cf169c612964a2f8",
+      "inputs_sha256": "974c16407e07538c55e8d0e1c2eb505029c2ec20d7aefaf69f06e1bc62731272",
+      "active_arms": [
+        "B0",
+        "B1",
+        "B2",
+        "B2-fragment",
+        "B3",
+        "B5",
+        "B6",
+        "B7",
+        "B7-off",
+        "START"
+      ],
+      "exclusions": {
+        "B4": "No dedicated offline Hindsight server with complete local model accounting."
+      },
+      "repeats": 1,
+      "model": null,
+      "effort": null,
+      "candidate": "B7",
+      "candidate_identity": "fa8734eff126f4968e80ff205ad2d937101b0478bb8ed8daf8b7346c9b9577b3",
+      "independent_sample": false,
+      "projects": 1,
+      "steps": 4,
+      "assigned": 40,
+      "execution_failures": 0,
+      "last": {
+        "project": "dev-orders",
+        "step": 4,
+        "arm": "B2-fragment",
+        "repeat": 1,
+        "assignment": "dev-r2-shared-L1-4-4-B2-fragment"
+      },
+      "dataset": {
+        "manifest": "f/r2-pinned-shared/manifest.json",
+        "trials": "f/r2-pinned-shared/trials.jsonl",
+        "pairs": "f/r2-pinned-shared/pairs.jsonl",
+        "truth": "f/dev-truth.jsonl",
+        "metrics": "f/r2-pinned-shared/metrics.json",
+        "costs": "f/r2-pinned-shared/costs.json"
+      }
+    },
+    "f/r2-raw": {
+      "series": "dev-r2-raw-L1-4",
+      "level": 1,
+      "mode": "raw",
+      "seed": 20261224,
+      "created_utc": null,
+      "manifest_sha256": "dc238a05bbf5515a22ca18841678b69c4780622319fc133071eea8b57ea40674",
+      "inputs_sha256": "974c16407e07538c55e8d0e1c2eb505029c2ec20d7aefaf69f06e1bc62731272",
+      "active_arms": [
+        "B0",
+        "B1",
+        "B2",
+        "B2-fragment",
+        "B3",
+        "B5",
+        "B6",
+        "B7",
+        "B7-off",
+        "START"
+      ],
+      "exclusions": {
+        "B4": "No dedicated offline Hindsight server with complete local model accounting."
+      },
+      "repeats": 1,
+      "model": null,
+      "effort": null,
+      "candidate": "B7",
+      "candidate_identity": "fa8734eff126f4968e80ff205ad2d937101b0478bb8ed8daf8b7346c9b9577b3",
+      "independent_sample": false,
+      "projects": 1,
+      "steps": 4,
+      "assigned": 40,
+      "execution_failures": 0,
+      "last": {
+        "project": "dev-orders",
+        "step": 4,
+        "arm": "B2-fragment",
+        "repeat": 1,
+        "assignment": "dev-r2-raw-L1-4-4-B2-fragment"
+      },
+      "dataset": {
+        "manifest": "f/r2-raw/manifest.json",
+        "trials": "f/r2-raw/trials.jsonl",
+        "pairs": "f/r2-raw/pairs.jsonl",
+        "truth": "f/dev-truth.jsonl",
+        "metrics": "f/r2-raw/metrics.json",
+        "costs": "f/r2-raw/costs.json"
+      }
+    },
+    "f/r2-reader": {
+      "series": "dev-r2-shared-L2-4",
+      "level": 2,
+      "mode": "shared",
+      "seed": 20261224,
+      "created_utc": null,
+      "manifest_sha256": "368300abd27014b8756c3a1aab6c2d7002029a80eaf4baa6bd2de1c780370d9b",
+      "inputs_sha256": "974c16407e07538c55e8d0e1c2eb505029c2ec20d7aefaf69f06e1bc62731272",
+      "active_arms": [
+        "B0",
+        "B1",
+        "B2",
+        "B2-fragment",
+        "B3",
+        "B5",
+        "B6",
+        "B7",
+        "B7-off",
+        "START"
+      ],
+      "exclusions": {
+        "B4": "No dedicated offline Hindsight server with complete local model accounting."
+      },
+      "repeats": 1,
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "candidate": "B7",
+      "candidate_identity": "fa8734eff126f4968e80ff205ad2d937101b0478bb8ed8daf8b7346c9b9577b3",
+      "independent_sample": false,
+      "projects": 1,
+      "steps": 4,
+      "assigned": 40,
+      "execution_failures": 24,
+      "last": {
+        "project": "dev-orders",
+        "step": 4,
+        "arm": "B2-fragment",
+        "repeat": 1,
+        "assignment": "dev-r2-shared-L2-4-4-B2-fragment"
+      },
+      "dataset": {
+        "manifest": "f/r2-reader/manifest.json",
+        "trials": "f/r2-reader/trials.jsonl",
+        "pairs": "f/r2-reader/pairs.jsonl",
+        "truth": "f/dev-truth.jsonl",
+        "metrics": "f/r2-reader/metrics.json",
+        "costs": "f/r2-reader/costs.json"
+      }
+    },
+    "candidate02/r2-shared": {
+      "series": "dev-r2-shared-L1-4",
+      "level": 1,
+      "mode": "shared",
+      "seed": 20261224,
+      "created_utc": null,
+      "manifest_sha256": "f8a56a3157c81afe8e8764449d7cf42fb61e2779b750df2d3a0083fdc80d68f8",
+      "inputs_sha256": "974c16407e07538c55e8d0e1c2eb505029c2ec20d7aefaf69f06e1bc62731272",
+      "active_arms": [
+        "B0",
+        "B1",
+        "B2",
+        "B2-fragment",
+        "B3",
+        "B5",
+        "B6",
+        "B7",
+        "B7-off",
+        "START"
+      ],
+      "exclusions": {
+        "B4": "No dedicated offline Hindsight server with complete local model accounting."
+      },
+      "repeats": 1,
+      "model": null,
+      "effort": null,
+      "candidate": "B7",
+      "candidate_identity": "fc4887125aab07b2a95e46316ec5cf760dba8dfc03c066286f693831d83f6341",
+      "independent_sample": false,
+      "projects": 1,
+      "steps": 4,
+      "assigned": 40,
+      "execution_failures": 0,
+      "last": {
+        "project": "dev-orders",
+        "step": 4,
+        "arm": "B2-fragment",
+        "repeat": 1,
+        "assignment": "dev-r2-shared-L1-4-4-B2-fragment"
+      },
+      "dataset": {
+        "manifest": "candidate02/r2-shared/manifest.json",
+        "trials": "candidate02/r2-shared/trials.jsonl",
+        "pairs": "candidate02/r2-shared/pairs.jsonl",
+        "truth": "f/dev-truth.jsonl",
+        "metrics": "candidate02/r2-shared/metrics.json",
+        "costs": "candidate02/r2-shared/costs.json"
+      }
+    },
+    "candidate02/r2-raw": {
+      "series": "dev-r2-raw-L1-4",
+      "level": 1,
+      "mode": "raw",
+      "seed": 20261224,
+      "created_utc": null,
+      "manifest_sha256": "0bfde9262e2fdae3facc7440d5e20c6a2f12c064252069e38593ac57679ff821",
+      "inputs_sha256": "974c16407e07538c55e8d0e1c2eb505029c2ec20d7aefaf69f06e1bc62731272",
+      "active_arms": [
+        "B0",
+        "B1",
+        "B2",
+        "B2-fragment",
+        "B3",
+        "B5",
+        "B6",
+        "B7",
+        "B7-off",
+        "START"
+      ],
+      "exclusions": {
+        "B4": "No dedicated offline Hindsight server with complete local model accounting."
+      },
+      "repeats": 1,
+      "model": null,
+      "effort": null,
+      "candidate": "B7",
+      "candidate_identity": "fc4887125aab07b2a95e46316ec5cf760dba8dfc03c066286f693831d83f6341",
+      "independent_sample": false,
+      "projects": 1,
+      "steps": 4,
+      "assigned": 40,
+      "execution_failures": 0,
+      "last": {
+        "project": "dev-orders",
+        "step": 4,
+        "arm": "B2-fragment",
+        "repeat": 1,
+        "assignment": "dev-r2-raw-L1-4-4-B2-fragment"
+      },
+      "dataset": {
+        "manifest": "candidate02/r2-raw/manifest.json",
+        "trials": "candidate02/r2-raw/trials.jsonl",
+        "pairs": "candidate02/r2-raw/pairs.jsonl",
+        "truth": "f/dev-truth.jsonl",
+        "metrics": "candidate02/r2-raw/metrics.json",
+        "costs": "candidate02/r2-raw/costs.json"
+      }
+    },
+    "e5/pilot/common": {
+      "series": "e5-pilot-common",
+      "level": 1,
+      "mode": "common",
+      "seed": 20261224,
+      "created_utc": "2026-12-24T06:36:39.776278+00:00",
+      "manifest_sha256": "a25f0b96892c35d3cb37d2763bdcf2786c206714908e54e81e7a65b72c5e6ed4",
+      "inputs_sha256": "8e97c6c62a98c75de675350ad424679e6d1dc0da12c3182dec3d69da2bfd7978",
+      "active_arms": [
+        "order",
+        "cheapest",
+        "static",
+        "note",
+        "planner",
+        "experience",
+        "frozen20",
+        "reset",
+        "irrelevant",
+        "wrong",
+        "no-links",
+        "no-pruning",
+        "no-compact",
+        "no-advice",
+        "no-acceptance",
+        "no-facts"
+      ],
+      "exclusions": {},
+      "repeats": 1,
+      "model": null,
+      "effort": null,
+      "candidate": "experience",
+      "candidate_identity": "d526a44c4a8a3172b936e1625a25292d50e047793fcfc3f1daac892e636f40e3",
+      "independent_sample": false,
+      "projects": 2,
+      "steps": 20,
+      "assigned": 640,
+      "execution_failures": 0,
+      "last": {
+        "project": "dev-02",
+        "step": 20,
+        "arm": "note",
+        "repeat": 1
+      },
+      "dataset": {
+        "manifest": "e5/pilot/common/manifest.json",
+        "trials": "e5/pilot/common/trials.jsonl.gz",
+        "pairs": "e5/pilot/common/pairs.jsonl.gz",
+        "truth": "e5/judge/pilot-common.jsonl.gz",
+        "metrics": "e5/pilot/common/metrics.json",
+        "costs": "e5/pilot/common/costs.json"
+      },
+      "receipt": "e5/pilot/common/run.json",
+      "wall_seconds": 0.8990808,
+      "ended_utc": "2026-12-24T06:36:41.170700+00:00"
+    },
+    "replay/pilot/common": {
+      "series": "cn-replay-pilot-common",
+      "level": 1,
+      "mode": "common",
+      "seed": 20261224,
+      "created_utc": "2026-12-24T07:25:09.089222+00:00",
+      "manifest_sha256": "da2018acb17aa8721a3603716d911d5bbdac046452d67959c501ec970ca8133d",
+      "inputs_sha256": "7e03676fccf3434294c8dc23e233c4bd07dceb8453c48a8c595a20cf76446a57",
+      "active_arms": [
+        "B0",
+        "B1",
+        "B2",
+        "B2-fragment",
+        "B3",
+        "B5",
+        "B6",
+        "START",
+        "B7",
+        "B7-off"
+      ],
+      "exclusions": {
+        "B4": "No isolated Hindsight 1.4.1 service with model accounting; no extra model slots."
+      },
+      "repeats": 1,
+      "model": null,
+      "effort": null,
+      "candidate": "B7",
+      "candidate_identity": "fc4887125aab07b2a95e46316ec5cf760dba8dfc03c066286f693831d83f6341",
+      "independent_sample": false,
+      "projects": 2,
+      "steps": 20,
+      "assigned": 400,
+      "execution_failures": 0,
+      "last": {
+        "project": "dev-02",
+        "step": 20,
+        "arm": "B2",
+        "repeat": 1
+      },
+      "dataset": {
+        "manifest": "replay/pilot/common/manifest.json",
+        "trials": "replay/pilot/common/trials.jsonl.gz",
+        "pairs": "replay/pilot/common/pairs.jsonl.gz",
+        "truth": "replay/pilot/truth-pilot.jsonl.gz",
+        "metrics": "replay/pilot/common/metrics.json",
+        "costs": "replay/pilot/common/costs.json"
+      },
+      "receipt": "replay/pilot/common/run.json",
+      "wall_seconds": 93.182233,
+      "ended_utc": "2026-12-24T07:26:42.321772+00:00"
+    },
+    "confirmation/study/pilot/common": {
+      "series": "cn-confirm-pilot-common",
+      "level": 1,
+      "mode": "common",
+      "seed": 20261224,
+      "created_utc": "2026-12-24T07:56:46.976213+00:00",
+      "manifest_sha256": "734fefcf0cde5bea51c09b7b2461f958863a69a0133500b453a1d1b10c781190",
+      "inputs_sha256": "62a839795132e59c5c2ed32aa791d8fd927536bc8f337348d280b51d1653b4de",
+      "active_arms": [
+        "note",
+        "experience",
+        "confirm"
+      ],
+      "exclusions": {},
+      "repeats": 1,
+      "model": null,
+      "effort": null,
+      "candidate": "confirm",
+      "candidate_identity": "ac496e49efe20179c4d557c0e153aae711b0cc5615d79f25d690a55c4efdf69c",
+      "independent_sample": false,
+      "projects": 2,
+      "steps": 20,
+      "assigned": 120,
+      "execution_failures": 0,
+      "last": {
+        "project": "dev-proof-02",
+        "step": 20,
+        "arm": "experience",
+        "repeat": 1
+      },
+      "dataset": {
+        "manifest": "confirmation/study/pilot/common/manifest.json",
+        "trials": "confirmation/study/pilot/common/trials.jsonl.gz",
+        "pairs": "confirmation/study/pilot/common/pairs.jsonl.gz",
+        "truth": "confirmation/study/pilot/common/truth.jsonl.gz",
+        "metrics": "confirmation/study/pilot/common/metrics.json",
+        "costs": "confirmation/study/pilot/common/costs.json"
+      },
+      "receipt": "confirmation/study/pilot/common/run.json",
+      "wall_seconds": 2.972185,
+      "ended_utc": "2026-12-24T07:56:49.956724+00:00"
+    },
+    "e5/pilot/own": {
+      "series": "e5-pilot-own",
+      "level": 1,
+      "mode": "own",
+      "seed": 20261224,
+      "created_utc": "2026-12-24T06:36:39.777339+00:00",
+      "manifest_sha256": "bb19860eba4cc51bf51d37392f5ca56e66cc771228a049654972af626a30c203",
+      "inputs_sha256": "8e97c6c62a98c75de675350ad424679e6d1dc0da12c3182dec3d69da2bfd7978",
+      "active_arms": [
+        "order",
+        "cheapest",
+        "static",
+        "note",
+        "planner",
+        "experience",
+        "frozen20",
+        "reset",
+        "irrelevant",
+        "wrong",
+        "no-links",
+        "no-pruning",
+        "no-compact",
+        "no-advice",
+        "no-acceptance",
+        "no-facts"
+      ],
+      "exclusions": {},
+      "repeats": 1,
+      "model": null,
+      "effort": null,
+      "candidate": "experience",
+      "candidate_identity": "d526a44c4a8a3172b936e1625a25292d50e047793fcfc3f1daac892e636f40e3",
+      "independent_sample": false,
+      "projects": 2,
+      "steps": 20,
+      "assigned": 640,
+      "execution_failures": 0,
+      "last": {
+        "project": "dev-02",
+        "step": 20,
+        "arm": "note",
+        "repeat": 1
+      },
+      "dataset": {
+        "manifest": "e5/pilot/own/manifest.json",
+        "trials": "e5/pilot/own/trials.jsonl.gz",
+        "pairs": "e5/pilot/own/pairs.jsonl.gz",
+        "truth": "e5/judge/pilot-own.jsonl.gz",
+        "metrics": "e5/pilot/own/metrics.json",
+        "costs": "e5/pilot/own/costs.json"
+      },
+      "receipt": "e5/pilot/own/run.json",
+      "wall_seconds": 1.0486008,
+      "ended_utc": "2026-12-24T06:36:42.709711+00:00"
+    },
+    "replay/pilot/own": {
+      "series": "cn-replay-pilot-own",
+      "level": 1,
+      "mode": "own",
+      "seed": 20261224,
+      "created_utc": "2026-12-24T07:27:25.127303+00:00",
+      "manifest_sha256": "76fc306443b3f6d2c2cfa2cf6f3fc53f8fa90ca383eff3495d23fd9719c62b22",
+      "inputs_sha256": "7e03676fccf3434294c8dc23e233c4bd07dceb8453c48a8c595a20cf76446a57",
+      "active_arms": [
+        "B0",
+        "B1",
+        "B2",
+        "B2-fragment",
+        "B3",
+        "B5",
+        "B6",
+        "START",
+        "B7",
+        "B7-off"
+      ],
+      "exclusions": {
+        "B4": "No isolated Hindsight 1.4.1 service with model accounting; no extra model slots."
+      },
+      "repeats": 1,
+      "model": null,
+      "effort": null,
+      "candidate": "B7",
+      "candidate_identity": "fc4887125aab07b2a95e46316ec5cf760dba8dfc03c066286f693831d83f6341",
+      "independent_sample": false,
+      "projects": 2,
+      "steps": 20,
+      "assigned": 400,
+      "execution_failures": 0,
+      "last": {
+        "project": "dev-02",
+        "step": 20,
+        "arm": "B2",
+        "repeat": 1
+      },
+      "dataset": {
+        "manifest": "replay/pilot/own/manifest.json",
+        "trials": "replay/pilot/own/trials.jsonl.gz",
+        "pairs": "replay/pilot/own/pairs.jsonl.gz",
+        "truth": "replay/pilot/truth-pilot.jsonl.gz",
+        "metrics": "replay/pilot/own/metrics.json",
+        "costs": "replay/pilot/own/costs.json"
+      },
+      "receipt": "replay/pilot/own/run.json",
+      "wall_seconds": 46.700463,
+      "ended_utc": "2026-12-24T07:28:11.882014+00:00"
+    },
+    "confirmation/study/pilot/own": {
+      "series": "cn-confirm-pilot-own",
+      "level": 1,
+      "mode": "own",
+      "seed": 20261224,
+      "created_utc": "2026-12-24T07:56:46.977862+00:00",
+      "manifest_sha256": "4db37b5bb152a269181e45818832e189fbaff0081f537a5d0d8491cf8cc84d1a",
+      "inputs_sha256": "62a839795132e59c5c2ed32aa791d8fd927536bc8f337348d280b51d1653b4de",
+      "active_arms": [
+        "note",
+        "experience",
+        "confirm"
+      ],
+      "exclusions": {},
+      "repeats": 1,
+      "model": null,
+      "effort": null,
+      "candidate": "confirm",
+      "candidate_identity": "ac496e49efe20179c4d557c0e153aae711b0cc5615d79f25d690a55c4efdf69c",
+      "independent_sample": false,
+      "projects": 2,
+      "steps": 20,
+      "assigned": 120,
+      "execution_failures": 0,
+      "last": {
+        "project": "dev-proof-02",
+        "step": 20,
+        "arm": "experience",
+        "repeat": 1
+      },
+      "dataset": {
+        "manifest": "confirmation/study/pilot/own/manifest.json",
+        "trials": "confirmation/study/pilot/own/trials.jsonl.gz",
+        "pairs": "confirmation/study/pilot/own/pairs.jsonl.gz",
+        "truth": "confirmation/study/pilot/own/truth.jsonl.gz",
+        "metrics": "confirmation/study/pilot/own/metrics.json",
+        "costs": "confirmation/study/pilot/own/costs.json"
+      },
+      "receipt": "confirmation/study/pilot/own/run.json",
+      "wall_seconds": 3.040802,
+      "ended_utc": "2026-12-24T07:56:52.998708+00:00"
+    },
+    "e5/long/common": {
+      "series": "e5-r3-common",
+      "level": 1,
+      "mode": "common",
+      "seed": 20261224,
+      "created_utc": "2026-12-24T06:37:01.244287+00:00",
+      "manifest_sha256": "b1fccec2a8616bd07f82eeffeada539fb9590a8f072b75d67232e53ef2a4df23",
+      "inputs_sha256": "1ee4ac065aa1d01a0d8323d47d05b8e52f8ad5ab47e9d2b569c24697275d3f23",
+      "active_arms": [
+        "order",
+        "cheapest",
+        "static",
+        "note",
+        "planner",
+        "experience",
+        "frozen20",
+        "reset",
+        "irrelevant",
+        "wrong",
+        "no-links",
+        "no-pruning",
+        "no-compact",
+        "no-advice",
+        "no-acceptance",
+        "no-facts"
+      ],
+      "exclusions": {},
+      "repeats": 1,
+      "model": null,
+      "effort": null,
+      "candidate": "experience",
+      "candidate_identity": "d526a44c4a8a3172b936e1625a25292d50e047793fcfc3f1daac892e636f40e3",
+      "independent_sample": false,
+      "projects": 24,
+      "steps": 100,
+      "assigned": 38400,
+      "execution_failures": 0,
+      "last": {
+        "project": "r3-24",
+        "step": 100,
+        "arm": "no-acceptance",
+        "repeat": 1
+      },
+      "dataset": {
+        "manifest": "e5/long/common/manifest.json",
+        "trials": "e5/long/common/trials.jsonl.gz",
+        "pairs": "e5/long/common/pairs.jsonl.gz",
+        "truth": "e5/judge/long-common.jsonl.gz",
+        "metrics": "e5/long/common/metrics.json",
+        "costs": "e5/long/common/costs.json"
+      },
+      "receipt": "e5/long/common/run.json",
+      "wall_seconds": 60.008399,
+      "ended_utc": "2026-12-24T06:38:01.804674+00:00"
+    },
+    "replay/long/common": {
+      "series": "cn-replay-long-common",
+      "level": 1,
+      "mode": "common",
+      "seed": 20261224,
+      "created_utc": "2026-12-24T07:28:30.867183+00:00",
+      "manifest_sha256": "34d11d187b2675f4b61055ade4b668643921b90daf36551a3205a65ac3500b28",
+      "inputs_sha256": "2371c2e7b3e52d689c66e9acfbdbafabaf6b7ecfaafdb614379b7e018ef84aac",
+      "active_arms": [
+        "B0",
+        "B1",
+        "B2",
+        "B2-fragment",
+        "B3",
+        "B5",
+        "B6",
+        "START",
+        "B7",
+        "B7-off"
+      ],
+      "exclusions": {
+        "B4": "No isolated Hindsight 1.4.1 service with model accounting; no extra model slots."
+      },
+      "repeats": 1,
+      "model": null,
+      "effort": null,
+      "candidate": "B7",
+      "candidate_identity": "fc4887125aab07b2a95e46316ec5cf760dba8dfc03c066286f693831d83f6341",
+      "independent_sample": false,
+      "projects": 24,
+      "steps": 100,
+      "assigned": 24000,
+      "execution_failures": 0,
+      "last": {
+        "project": "r3-24",
+        "step": 100,
+        "arm": "B2-fragment",
+        "repeat": 1
+      },
+      "dataset": {
+        "manifest": "replay/long/common/manifest.json",
+        "trials": "replay/long/common/trials.jsonl.gz",
+        "pairs": "replay/long/common/pairs.jsonl.gz",
+        "truth": "replay/long/truth-long.jsonl.gz",
+        "metrics": "replay/long/common/metrics.json",
+        "costs": "replay/long/common/costs.json"
+      },
+      "receipt": "replay/long/common/run.json",
+      "wall_seconds": 4119.069738,
+      "ended_utc": "2026-12-24T08:37:13.961293+00:00"
+    },
+    "confirmation/study/long/common": {
+      "series": "cn-confirm-long-common",
+      "level": 1,
+      "mode": "common",
+      "seed": 20261224,
+      "created_utc": "2026-12-24T07:56:46.980481+00:00",
+      "manifest_sha256": "360dff4c7e53ffcb7f2d81278d7d149f8208909fe37273687e933731f9f6c1c8",
+      "inputs_sha256": "173bcc086e78bddda70b61a1981a73e3959a7cf040d7a4972dc9dd4ec93be794",
+      "active_arms": [
+        "note",
+        "experience",
+        "confirm"
+      ],
+      "exclusions": {},
+      "repeats": 1,
+      "model": null,
+      "effort": null,
+      "candidate": "confirm",
+      "candidate_identity": "ac496e49efe20179c4d557c0e153aae711b0cc5615d79f25d690a55c4efdf69c",
+      "independent_sample": false,
+      "projects": 24,
+      "steps": 100,
+      "assigned": 7200,
+      "execution_failures": 0,
+      "last": {
+        "project": "proof-24",
+        "step": 100,
+        "arm": "experience",
+        "repeat": 1
+      },
+      "dataset": {
+        "manifest": "confirmation/study/long/common/manifest.json",
+        "trials": "confirmation/study/long/common/trials.jsonl.gz",
+        "pairs": "confirmation/study/long/common/pairs.jsonl.gz",
+        "truth": "confirmation/study/long/common/truth.jsonl.gz",
+        "metrics": "confirmation/study/long/common/metrics.json",
+        "costs": "confirmation/study/long/common/costs.json"
+      },
+      "receipt": "confirmation/study/long/common/run.json",
+      "wall_seconds": 49.329933,
+      "ended_utc": "2026-12-24T07:57:42.329909+00:00"
+    },
+    "e5/long/own": {
+      "series": "e5-r3-own",
+      "level": 1,
+      "mode": "own",
+      "seed": 20261224,
+      "created_utc": "2026-12-24T06:37:01.245021+00:00",
+      "manifest_sha256": "9bbd0e4e00d8b25ee4d734c2efcedd387b906dd2a8ee720a51c5f477eae49b3b",
+      "inputs_sha256": "1ee4ac065aa1d01a0d8323d47d05b8e52f8ad5ab47e9d2b569c24697275d3f23",
+      "active_arms": [
+        "order",
+        "cheapest",
+        "static",
+        "note",
+        "planner",
+        "experience",
+        "frozen20",
+        "reset",
+        "irrelevant",
+        "wrong",
+        "no-links",
+        "no-pruning",
+        "no-compact",
+        "no-advice",
+        "no-acceptance",
+        "no-facts"
+      ],
+      "exclusions": {},
+      "repeats": 1,
+      "model": null,
+      "effort": null,
+      "candidate": "experience",
+      "candidate_identity": "d526a44c4a8a3172b936e1625a25292d50e047793fcfc3f1daac892e636f40e3",
+      "independent_sample": false,
+      "projects": 24,
+      "steps": 100,
+      "assigned": 38400,
+      "execution_failures": 0,
+      "last": {
+        "project": "r3-24",
+        "step": 100,
+        "arm": "no-acceptance",
+        "repeat": 1
+      },
+      "dataset": {
+        "manifest": "e5/long/own/manifest.json",
+        "trials": "e5/long/own/trials.jsonl.gz",
+        "pairs": "e5/long/own/pairs.jsonl.gz",
+        "truth": "e5/judge/long-own.jsonl.gz",
+        "metrics": "e5/long/own/metrics.json",
+        "costs": "e5/long/own/costs.json"
+      },
+      "receipt": "e5/long/own/run.json",
+      "wall_seconds": 62.5060953,
+      "ended_utc": "2026-12-24T06:39:04.868415+00:00"
+    },
+    "replay/long/own": {
+      "series": "cn-replay-long-own",
+      "level": 1,
+      "mode": "own",
+      "seed": 20261224,
+      "created_utc": "2026-12-24T08:37:18.007768+00:00",
+      "manifest_sha256": "e8d3d81db9a7a849600a67bb6142c030b647b69dcb5dd615c6347f4d19116078",
+      "inputs_sha256": "2371c2e7b3e52d689c66e9acfbdbafabaf6b7ecfaafdb614379b7e018ef84aac",
+      "active_arms": [
+        "B0",
+        "B1",
+        "B2",
+        "B2-fragment",
+        "B3",
+        "B5",
+        "B6",
+        "START",
+        "B7",
+        "B7-off"
+      ],
+      "exclusions": {
+        "B4": "No isolated Hindsight 1.4.1 service with model accounting; no extra model slots."
+      },
+      "repeats": 1,
+      "model": null,
+      "effort": null,
+      "candidate": "B7",
+      "candidate_identity": "fc4887125aab07b2a95e46316ec5cf760dba8dfc03c066286f693831d83f6341",
+      "independent_sample": false,
+      "projects": 24,
+      "steps": 100,
+      "assigned": 24000,
+      "execution_failures": 0,
+      "last": {
+        "project": "r3-24",
+        "step": 100,
+        "arm": "B2-fragment",
+        "repeat": 1
+      },
+      "dataset": {
+        "manifest": "replay/long/own/manifest.json",
+        "trials": "replay/long/own/trials.jsonl.gz",
+        "pairs": "replay/long/own/pairs.jsonl.gz",
+        "truth": "replay/long/truth-long.jsonl.gz",
+        "metrics": "replay/long/own/metrics.json",
+        "costs": "replay/long/own/costs.json"
+      },
+      "receipt": "replay/long/own/run.json",
+      "wall_seconds": 3407.307995,
+      "ended_utc": "2026-12-24T09:34:07.223269+00:00"
+    },
+    "confirmation/study/long/own": {
+      "series": "cn-confirm-long-own",
+      "level": 1,
+      "mode": "own",
+      "seed": 20261224,
+      "created_utc": "2026-12-24T07:56:46.982811+00:00",
+      "manifest_sha256": "a08bb7569c23c06d02572a7ba043ea480187cd3dc555d64bd00f6de4f436a9bd",
+      "inputs_sha256": "173bcc086e78bddda70b61a1981a73e3959a7cf040d7a4972dc9dd4ec93be794",
+      "active_arms": [
+        "note",
+        "experience",
+        "confirm"
+      ],
+      "exclusions": {},
+      "repeats": 1,
+      "model": null,
+      "effort": null,
+      "candidate": "confirm",
+      "candidate_identity": "ac496e49efe20179c4d557c0e153aae711b0cc5615d79f25d690a55c4efdf69c",
+      "independent_sample": false,
+      "projects": 24,
+      "steps": 100,
+      "assigned": 7200,
+      "execution_failures": 0,
+      "last": {
+        "project": "proof-24",
+        "step": 100,
+        "arm": "experience",
+        "repeat": 1
+      },
+      "dataset": {
+        "manifest": "confirmation/study/long/own/manifest.json",
+        "trials": "confirmation/study/long/own/trials.jsonl.gz",
+        "pairs": "confirmation/study/long/own/pairs.jsonl.gz",
+        "truth": "confirmation/study/long/own/truth.jsonl.gz",
+        "metrics": "confirmation/study/long/own/metrics.json",
+        "costs": "confirmation/study/long/own/costs.json"
+      },
+      "receipt": "confirmation/study/long/own/run.json",
+      "wall_seconds": 49.088541,
+      "ended_utc": "2026-12-24T07:58:31.420181+00:00"
+    }
+  },
+  "protocol_levels": {
+    "1": "programmatic invariants and synthetic/proxy only; open panel goal 140/140 (10 block, 130 allow); no agent inference",
+    "2": "fresh readers, first action before filter; estimates choice, not delivery",
+    "3": "changing real checkout with executed hidden acceptance; delivery on tested versions only",
+    "4": "authorized development workflow including measured human time; limited transfer only. Never pool levels."
+  },
+  "models": {
+    "developer_request": {
+      "roles": "A-H",
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "developer_effective": {
+      "model": null,
+      "reasoning_effort": null,
+      "reason": "Runtime fields not exposed by client, see agents.json"
+    },
+    "measured": {
+      "gpt-6-luna": {
+        "tokens_in": 19220,
+        "tokens_out": 3314,
+        "cached": 0,
+        "cache_write": 0,
+        "encoder_tokens": 764,
+        "encoder_calls": 8,
+        "api_calls": 54,
+        "usd": 0.003579,
+        "wait_ms": 90516.013,
+        "tokens_all": 23298,
+        "slots": 62,
+        "transport_status": {
+          "ok": 54
+        },
+        "measurement_status": {
+          "done": 6,
+          "error": 24,
+          "ok": 24
+        }
+      },
+      "gpt-6.1-terra": {
+        "tokens_in": 965,
+        "tokens_out": 67,
+        "cached": 0,
+        "cache_write": 0,
+        "encoder_tokens": 0,
+        "encoder_calls": 0,
+        "api_calls": 2,
+        "usd": 0.0013,
+        "wait_ms": 4660.837,
+        "tokens_all": 1032,
+        "slots": 2,
+        "transport_status": {
+          "ok": 2
+        },
+        "measurement_status": {
+          "ok": 2
+        }
+      }
+    },
+    "effort": "low",
+    "synthetic_only": true,
+    "retries": 0,
+    "unresolved_charges": 0,
+    "remaining_calls": 0,
+    "time_spent_human": null,
+    "development_cost_usd": null
+  },
+  "accounting": {
+    "common_paid_ledger": "trials.jsonl is 56 unique API receipts linked to E2/R2/E4; all per-series rows retained. Do not sum overlapping receipts.",
+    "per_series": "Each completed series has its own manifest, rows, first/final results, metrics, costs and pairs; see series.*.dataset.",
+    "local_model_limit_deviation": "Zero API cost locally does not mean zero inference: 40 additional CPU encoder calls in recorded L1 R2, 3820 encoder tokens; 12 E4 encoder profiles, internal calls and tokens unknown. Literal zero local model-use limit not met. No such inference in disk R3 or secondary direct measurements.",
+    "time": "Times per process and per series. Concurrent measurements overlap; do not sum them into a single wall time.",
+    "pilot": {
+      "tokens_in": 20185,
+      "tokens_out": 3381,
+      "cached": 0,
+      "cache_write": 0,
+      "encoder_tokens": 764,
+      "encoder_calls": 8,
+      "api_calls": 56,
+      "usd": 0.004879,
+      "wait_ms": 95176.85,
+      "tokens_all": 24330,
+      "slots": 64,
+      "transport_status": {
+        "ok": 56
+      },
+      "measurement_status": {
+        "done": 6,
+        "error": 24,
+        "ok": 26
+      }
+    },
+    "offline_encoder": {
+      "f/r2-shared": {
+        "assignments": 40,
+        "encoder_calls": 8,
+        "encoder_tokens": 764
+      },
+      "f/r2-pinned-shared": {
+        "assignments": 40,
+        "encoder_calls": 8,
+        "encoder_tokens": 764
+      },
+      "f/r2-raw": {
+        "assignments": 40,
+        "encoder_calls": 8,
+        "encoder_tokens": 764
+      },
+      "candidate02/r2-shared": {
+        "assignments": 40,
+        "encoder_calls": 8,
+        "encoder_tokens": 764
+      },
+      "candidate02/r2-raw": {
+        "assignments": 40,
+        "encoder_calls": 8,
+        "encoder_tokens": 764
+      }
+    },
+    "scored_series": {
+      "complete": 18,
+      "assigned": 141760,
+      "pairs": 127096,
+      "failed_after_assignment": 24,
+      "incomplete": 0,
+      "note": "18 complete cn.series/1 logs only. Paid R2 belongs to these and to the receipt ledger; never add them. This is not a count of independent tasks; excludes panel and auxiliary engineering, external history and retrieval checks."
+    },
+    "bounded_disk": {
+      "pilot/common": {
+        "trials_sha256": "baf1eef9613346addcde71e451d37535d1fb94569b51f6e8c2900385f6c87553",
+        "assigned": 400,
+        "errors": 0,
+        "wall_seconds": 93.182233,
+        "last": "dev-02",
+        "preflight_exit": 0,
+        "run_exit": 0,
+        "resume_exit": 0
+      },
+      "pilot/own": {
+        "trials_sha256": "a87cfd0957fb1835bae1c381cf348e4d0deba355e51b1bfc938689096221c470",
+        "assigned": 400,
+        "errors": 0,
+        "wall_seconds": 46.700463,
+        "last": "dev-02",
+        "preflight_exit": 0,
+        "run_exit": 0,
+        "resume_exit": 0
+      },
+      "long/common": {
+        "trials_sha256": "f1b016bb243dfc555f73b4380fe0eb0040f44d8d630f9ceafe5f62dba6135cba",
+        "assigned": 24000,
+        "errors": 0,
+        "wall_seconds": 4119.069738,
+        "last": "r3-24",
+        "preflight_exit": 0,
+        "run_exit": 0,
+        "resume_exit": 0
+      },
+      "long/own": {
+        "trials_sha256": "1159081ba04240a664e98191d7a49df9bf0efffd263c2b2b40a337832e0d1709",
+        "assigned": 24000,
+        "errors": 0,
+        "wall_seconds": 3407.307995,
+        "last": "r3-24",
+        "preflight_exit": 0,
+        "run_exit": 0,
+        "resume_exit": 0
+      }
+    },
+    "remaining_paid_allocation": {
+      "calls": 0,
+      "unspent_usd_arithmetic_only": 4.995121,
+      "tokens_arithmetic_only": 631030,
+      "usable_for_additional_requests": false
+    },
+    "session_wall_to_measurement_s": 12412.465387,
+    "local_snapshot_bytes_not_peak": 2214703900
+  },
+  "external": {
+    "B4": "client surface only, no dedicated metered Hindsight service; not ranked",
+    "SWE_Shift": "official scorer demo only; separate executable proxy",
+    "MemDev_Bench": "history proxy on Next, official artifacts unconfirmed",
+    "StateChangeBench": "proxy; official artifacts unconfirmed",
+    "LongMemEval": "official Oracle/S/M inputs, retrieval only",
+    "LoCoMo": "proxy only, license restriction",
+    "AuctionGate": "synthetic only; private module not provided",
+    "level4": "not run; no live participant or measured human time"
+  },
+  "old_audits": "checks/legacy.json; archived results do not count as new model observations.",
+  "verification": "Use python -B -X utf8 artifacts/cn-next-01/recount.py --full; see acceptance.md and RESUME.md.",
+  "inventory": "SHA256SUMS excludes itself. The full tree including this report is external to avoid a self-reference: MODIFIED_FILE.json / VERIFICATION.txt beside the retained pristine start.zip.",
+  "stages": {
+    "R1": "dated plan and H1/H2 hashes locked; A scorer retained. Single synthetic families are exploratory only.",
+    "E1_E3": "panel.json, registration.json, traces/, delivery.json, candidate02/openapi.json",
+    "E2": "candidate02/edges and e2/live. Automated edges before intervention, scripted correction and proposal modes reported separately.",
+    "E4": "candidate02/e4 local, transfer/ measured on candidate01",
+    "E5": "e5/ primary policy simulation, replay/ same inputs on disk, confirmation/ direct-proof secondary L1 despite the name.",
+    "E6": "e6/candidate02/ and checks/pagination.json; separate temporary stores only. No service deployed.",
+    "H": "Follow-up uses H1 as a regression and H2 as the unopened sample. Only after both verdicts copied the first inputs to regression/.",
+    "R2": "All available synthetic control arms. f/r2-shared is an earlier open development build, not a match for the reader candidate. Use f/r2-pinned-shared as the local control. candidate02/r2-* are later local series.",
+    "R3": "Two 24 x 100 x 10 on-disk runs; same as original 24 x 100 x 16 E5 synthetic tasks, not new independent evidence.",
+    "R4": "f/history and f/proxies.json separate from official demo and retrieval-only diagnostics",
+    "R5": "Metrics and raw costs by assignment in each named directory. Simultaneous controls, no selection from incomplete records."
+  },
+  "errors": [
+    {
+      "stage": "control",
+      "kind": "expected negative",
+      "status": 1,
+      "reason": "whole-file acceptance, 120 extra blocks in each tested snapshot. Not a passing score."
+    },
+    {
+      "stage": "development",
+      "kind": "interop fixture",
+      "reason": "initial MemPalace export left a nonempty WAL. Test verifies refusal, then checkpoints its own synthetic copy only. Separate clean interop passed."
+    },
+    {
+      "stage": "R2-reader",
+      "kind": "assigned",
+      "count": 24,
+      "reason": "17 invalid shapes and 7 wrong subjects; 40 paid trials remain in denominator. Not transport failures."
+    },
+    {
+      "stage": "H1",
+      "kind": "product defect",
+      "reason": "ESM initialization cycle accepted despite Node failure; corrected algorithm cn.esm/2, cycle and H1 replayed, H2 evaluated separately."
+    },
+    {
+      "stage": "H2",
+      "kind": "driver",
+      "reason": "Initial old-ID remeasurement returned 1; fresh evidence needed. Initial pager did not catch ToolError on stale cursor. First attempts and new drivers retained under h/."
+    },
+    {
+      "stage": "R3-disk",
+      "kind": "pre-assignment",
+      "reason": "Kage rejected raw serialized material; short insight with checked citation before pilot. Isolated PATH from pilot/own onwards; timings not pooled."
+    },
+    {
+      "stage": "direct-proof",
+      "kind": "pre-assignment",
+      "reason": "Smoke before assignment: missing base in worker arguments, 40 failed of 60 probe checks per mode. Corrected for both Next arms, repeated smoke clean. Reject truncated packets after negative test."
+    },
+    {
+      "stage": "reconstruction",
+      "kind": "local verification",
+      "status": 1,
+      "reason": "Assertion caught import from current checkout instead of reconstructed R2. Isolated rerun matched pinned R2 manifests."
+    },
+    {
+      "stage": "coordination",
+      "kind": "local verification",
+      "status": 1,
+      "reason": "Open task needs a live lease for checkpoint. Claimed the current revision before recording further checkpoints in the temporary DB."
+    },
+    {
+      "stage": "inspection",
+      "kind": "shell",
+      "status": 1,
+      "reason": "Early PowerShell Select-Object -First stopped native git output; repeated without shortening the pipeline. No file modifications."
+    },
+    {
+      "stage": "local model accounting",
+      "kind": "protocol limitation",
+      "reason": "Zero API cost locally does not mean zero inference: 40 additional CPU encoder calls in recorded L1 R2, 3820 encoder tokens; 12 E4 encoder profiles, internal calls and tokens unknown. Literal zero local model-use limit not met. No such inference in disk R3 or secondary direct measurements."
+    },
+    {
+      "stage": "offline report",
+      "kind": "nondeterministic ordering",
+      "status": 1,
+      "reason": "The initial full recount failed on six pilot illustration arrays with different set traversal order. Reproduced on two snapshots, fixed with sorting by project ID, original measures and decisions unchanged. See checks/recount-order.json."
+    },
+    {
+      "stage": "diagnostic",
+      "kind": "local inspection",
+      "status": 1,
+      "reason": "An initial diagnostic expected pilot illustrations for non-B7 arms too (KeyError: illustration_only); narrowed the auxiliary probe to the applicable disk pilots. No experimental writes."
+    }
+  ],
+  "recheck": {
+    "command": "python -B -X utf8 artifacts/cn-next-01/recount.py --full",
+    "inputs": "SHA256SUMS + exact raw manifests, plan, receipts, inputs, observations, costs, metrics and pairs.",
+    "code": {
+      "experiments/cn_scoring.py": "3cd756cbb42ddbf96063400d0eb4e93e2f1089bbd364854a6fb04c64a78c721b",
+      "experiments/cn_scoring_metrics.py": "755bff501db0b8ce10ff90c73e04eac6acfb10a83a3ed507b1fbed518911d3d8",
+      "experiments/cn_costs.py": "18e895430bc270dabac72ac23584c41cafb427de2da833593469f853dbacb8e2",
+      "experiments/cn_history_audit.py": "eb3f40088a56727c5e46800faad3b094e71d07bc2fd091e6fb9c91ed9a4bfdba",
+      "experiments/cn_results.py": "28d1f94e4b22caf79285002a02aa196622f2e9f2c313f1316a392db876345d6e"
+    }
+  }
+}

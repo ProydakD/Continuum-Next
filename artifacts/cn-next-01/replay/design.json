@@ -1,0 +1,53 @@
+{
+  "schema": "cn.replay/1",
+  "created_utc": "2026-12-24T07:23:55.624090+00:00",
+  "plan_sha256": "3f9e9291e57735114f76e168e2321a1a2152018440e90a1902a2bc066856f5bd",
+  "candidate": "fc4887125aab07b2a95e46316ec5cf760dba8dfc03c066286f693831d83f6341",
+  "candidate_tree": "9451f2c32da9d88a1441f4ef1aca2bd99f13e5cb",
+  "purpose": "Additional open programmatic L1 replay on disk; frozen E5 generator and same already exposed tasks. No new sample, not the originally planned full confirmation, no added endpoint. No user/LLM outcome or relabeling of R2 or E5.",
+  "arms": [
+    "B0",
+    "B1",
+    "B2",
+    "B2-fragment",
+    "B3",
+    "B5",
+    "B6",
+    "START",
+    "B7",
+    "B7-off"
+  ],
+  "unavailable": {
+    "B4": "No isolated Hindsight 1.4.1 service with model accounting; no extra model slots."
+  },
+  "limits": {
+    "pilot": {
+      "assignments": 400,
+      "seconds": 450,
+      "profile_mib": 256,
+      "log_mib": 128,
+      "model_calls": 0,
+      "tokens": 0,
+      "usd": 0,
+      "parallelism": 1,
+      "probes": 2
+    },
+    "long": {
+      "assignments": 24000,
+      "seconds": 4200,
+      "profile_mib": 256,
+      "log_mib": 128,
+      "model_calls": 0,
+      "tokens": 0,
+      "usd": 0,
+      "parallelism": 1,
+      "probes": 2
+    }
+  },
+  "allocation": "Limits per homogeneous series, once per mode: pilot × 2 then long × 2. 48,800 assignments, 9,300 seconds max, <1 GiB additional planned. No model or API. No accuracy-dependent stopping.",
+  "generator": "cn.history/1: dev-01..02 x 20 then r3-01..24 x 100. Same 20261224 permutation per step and per mode; common neutral observations then own probe receipts, no judge feedback. Snapshot and preflight before each series. Reader sees no generation logic, trial, future state, labels or Git. Restart on restart task of each block.",
+  "measurement": "Positive receipt for this task, exact version, scope, epoch and conditions; at most two simulated probes. Conflict and withdrawal by explicit owner. Evidence instrument: raw JS projection and OpenAPI nonnegative order quantity, absent guarantee at unknown, late type change at race. Each submission on a fresh enrolled instrument copy independent from accumulated receipts. Allow only when final check passes. Invalid source cannot be considered a correct refusal on a solvable task.",
+  "arms_detail": "B0 no history; B1 good note; B2 auto-hashed note + watch whole file, also B2-fragment. B3 MemPalace 3.12.0 sqlite_exact query with explicit scope one-hot; B5 Kage 5.0.0 capture/recall/verifyCitations. Both retrieve up to 200 prior pages (<=100 present), using same note decision as B1/B2. B3 is not R2's Chroma configuration. B6, START, B7-off: real Next disk checkpoint/change streams, watch, strict, for_use, planner; B7 also raw AST, OpenAPI, compact step, advise, delivery. B2 implements no Next imports. Same public outcome and measurement semantics; receipts persisted as journal observations, not automatic accepted facts.",
+  "endpoints": "Original R5 thresholds unchanged. Report B7 vs B2, B6 and START on full horizon in each mode using scorer A. Unknown telemetry null. Include preparation, subprocess restart, receipt verification, updates and journal in wall estimates. Storage snapshot includes instrument copy and persistent memory, not inert prior job scratch copies, libraries, or weights. No population inference from replays.",
+  "resume": "One new directory per series. Resume completed project shards under pinned hashes only; never retry a partial shard silently. Keep failures in denominator; stop on cap or missing prerequisites. Do not select by outcomes."
+}

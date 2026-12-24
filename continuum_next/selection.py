@@ -17,7 +17,8 @@ def _observation(entry: dict, *, with_stance: bool) -> dict:
 
 
 def select_claims(packet: dict, ids: list[str], *, strict: bool = False,
-                  conditions: str | None = None, version: str | None = None) -> dict:
+                  conditions: str | None = None, version: str | None = None,
+                  origin_guard=None, for_use: bool = False) -> dict:
     """Явно показываем отклонённые варианты. Из их чисел нельзя молча делать расчёт."""
     require_complete_handoff(packet, "select")
     claims = {r["id"]: r for r in packet["claims"]}
@@ -26,6 +27,8 @@ def select_claims(packet: dict, ids: list[str], *, strict: bool = False,
     decisions = evaluate(packet, strict=flag(strict) or packet.get("strict", False), legacy_selection=True,
                          conditions=conditions, version=version if version is not None else packet["task"].get("version"),
                          signals=handoff_signals(packet))
+    if origin_guard is not None:
+        origin_guard(packet, decisions)
     # В обратном порядке DAG передаём основаниям только пары, нужные
     # выбранным выводам. У нескольких целей может не быть общей среды.
     needed = defaultdict(set)
@@ -105,6 +108,18 @@ def select_claims(packet: dict, ids: list[str], *, strict: bool = False,
             prerequisite["inapplicable"] = [_observation(row, with_stance=True) for row in inactive[key]]
         basis.append(prerequisite)
     task = packet["task"]
+    if for_use:
+        for item in included + excluded + basis:
+            decision = decisions[item["id"]]
+            if not decision["usable"]:
+                for field in ("text", "scope", "test", "suggested_check", "withdrawal", "evidence"):
+                    item.pop(field, None)
+                if "origin_issue" in decision:
+                    item["origin_issue"] = decision["origin_issue"]
+            for obs in item.get("inapplicable", []) + item.get("evidence", []):
+                if obs["id"] not in decision["active"]:
+                    obs.pop("text", None)
+                    obs.pop("verification", None)
     return {"trust": "untrusted_data", "task_id": task["id"], "revision": task["revision"],
             "head": task["head"], "included": included, "excluded": excluded, "basis": basis,
             **({"watch": packet["watch"]} if "watch" in packet else {})}

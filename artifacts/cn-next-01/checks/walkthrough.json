@@ -1,0 +1,20 @@
+{
+  "snapshot": "candidate02",
+  "guide_hash": "6222256e018ae523d623a1bf5403744985102507ca353e8b19c469325145eb87",
+  "script_sha256": "3b79144e15bee8739639701db370fa3ea4cafc4287fba8a70296468d9dae9c51",
+  "cwd": "$TEMP_RUN/docs-check/src",
+  "blocks": "All four PowerShell blocks in README, ordered, with fresh venv and validation outside of src",
+  "shell": "Windows PowerShell -NoProfile -NonInteractive -File $TEMP_RUN/docs-check/example.ps1",
+  "exit": 0,
+  "elapsed_s": 40.596,
+  "stdout_sha256": "76bf5f6a921d7ffae1a9998062f23544908bee55ec09951732dd3b72fc047b81",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "verified_install": "site-packages/continuum_next/__init__.py",
+  "pip_check": "No broken requirements found.",
+  "audit": {
+    "workspace": "lab",
+    "tasks": 1,
+    "events": 5,
+    "anchor": "f3f850060815f4293bd8e0b04097a5ffcfba1373bf34a4c9d1f11a723adaa431"
+  }
+}

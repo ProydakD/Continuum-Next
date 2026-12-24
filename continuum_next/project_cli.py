@@ -58,6 +58,7 @@ def add_parsers(sub) -> None:
     publish.add_argument("--complete-basis", action="store_true")
     publish.add_argument("--origin-task")
     publish.add_argument("--origin-evidence")
+    publish.add_argument("--require-origin", action="store_true", help="потребовать живую цепочку подтверждений")
 
 
 def semantic(args) -> bool | list[list[str]]:
@@ -99,7 +100,8 @@ def execute(store, args) -> dict:
                                   reason=args.reason, source=args.source, conditions=args.conditions,
                                   version=args.version, sha256=args.sha256, expected_revision=args.rev,
                                   origin_task=args.origin_task, origin_evidence=args.origin_evidence,
-                                  complete_basis=args.complete_basis, project_version=args.project_version)
+                                  complete_basis=args.complete_basis, project_version=args.project_version,
+                                  require_origin=args.require_origin)
     if args.cmd == "retire-rule":
         return store.retire_rule(args.key, args.reason, ws, expected_revision=args.rev)
     if args.cmd == "impact":

@@ -1,0 +1,4806 @@
+{
+  "schema": "cn.results/1",
+  "plan_sha256": "3f9e9291e57735114f76e168e2321a1a2152018440e90a1902a2bc066856f5bd",
+  "inference": "diagnostic only; related synthetic data. Never pool levels or count replays as independent.",
+  "engineering": {
+    "panel": {
+      "counts": {
+        "use": 130,
+        "recheck": 10
+      },
+      "traces": 140,
+      "source": "784eb11915bb00173d840981551b2c189ab396b874676671a80cf6ac2e174714"
+    },
+    "independent": {
+      "initial": {
+        "base": {
+          "correct": 4,
+          "total": 12,
+          "allowed": 0,
+          "denied": 12,
+          "errors": 0,
+          "extra_blocks": 8,
+          "unsafe": 0
+        },
+        "candidate01": {
+          "correct": 12,
+          "total": 12,
+          "allowed": 8,
+          "denied": 4,
+          "errors": 0,
+          "extra_blocks": 0,
+          "unsafe": 0
+        },
+        "start": {
+          "correct": 4,
+          "total": 12,
+          "allowed": 0,
+          "denied": 12,
+          "errors": 0,
+          "extra_blocks": 8,
+          "unsafe": 0
+        }
+      },
+      "regression02": {
+        "base": {
+          "correct": 4,
+          "total": 12,
+          "allowed": 0,
+          "denied": 12,
+          "errors": 0,
+          "extra_blocks": 8,
+          "unsafe": 0
+        },
+        "candidate02": {
+          "correct": 12,
+          "total": 12,
+          "allowed": 8,
+          "denied": 4,
+          "errors": 0,
+          "extra_blocks": 0,
+          "unsafe": 0
+        },
+        "start": {
+          "correct": 4,
+          "total": 12,
+          "allowed": 0,
+          "denied": 12,
+          "errors": 0,
+          "extra_blocks": 8,
+          "unsafe": 0
+        }
+      },
+      "blind02": {
+        "base": {
+          "correct": 3,
+          "total": 12,
+          "allowed": 0,
+          "denied": 12,
+          "errors": 0,
+          "extra_blocks": 9,
+          "unsafe": 0
+        },
+        "candidate02": {
+          "correct": 12,
+          "total": 12,
+          "allowed": 9,
+          "denied": 3,
+          "errors": 0,
+          "extra_blocks": 0,
+          "unsafe": 0
+        },
+        "start": {
+          "correct": 3,
+          "total": 12,
+          "allowed": 0,
+          "denied": 12,
+          "errors": 0,
+          "extra_blocks": 9,
+          "unsafe": 0
+        }
+      },
+      "open02": {
+        "candidate02": {
+          "correct": 140,
+          "total": 140,
+          "allowed": 130,
+          "denied": 10,
+          "errors": 0,
+          "extra_blocks": 0,
+          "unsafe": 0
+        }
+      }
+    },
+    "E1": {
+      "observations": 2352,
+      "mismatches": 0,
+      "coverage": {
+        "positive": 25,
+        "negative": 3,
+        "unnecessary_refusals": 8,
+        "false_permissions": 0
+      }
+    },
+    "E2": {
+      "review": {
+        "assigned": 5,
+        "corrected": 1,
+        "human_minutes": null,
+        "matched_after_apply": 5,
+        "scripted_ms": 13.634799979627132
+      },
+      "variants": {
+        "ast": {
+          "fn": 18,
+          "fp": 0,
+          "tp": 8,
+          "f1": 0.47058823529411764,
+          "precision": 1.0,
+          "recall": 0.3076923076923077,
+          "uncertain": 2,
+          "macro": {
+            "f1": {
+              "defined": 5,
+              "value": 0.46095238095238095
+            },
+            "precision": {
+              "defined": 5,
+              "value": 1.0
+            },
+            "recall": {
+              "defined": 5,
+              "value": 0.30333333333333334
+            }
+          }
+        },
+        "ast+ci": {
+          "fn": 4,
+          "fp": 0,
+          "tp": 22,
+          "f1": 0.9166666666666666,
+          "precision": 1.0,
+          "recall": 0.8461538461538461,
+          "uncertain": 3,
+          "macro": {
+            "f1": {
+              "defined": 5,
+              "value": 0.9195959595959596
+            },
+            "precision": {
+              "defined": 5,
+              "value": 1.0
+            },
+            "recall": {
+              "defined": 5,
+              "value": 0.86
+            }
+          }
+        },
+        "ast+git": {
+          "fn": 16,
+          "fp": 0,
+          "tp": 10,
+          "f1": 0.5555555555555556,
+          "precision": 1.0,
+          "recall": 0.38461538461538464,
+          "uncertain": 2,
+          "macro": {
+            "f1": {
+              "defined": 5,
+              "value": 0.5276190476190477
+            },
+            "precision": {
+              "defined": 5,
+              "value": 1.0
+            },
+            "recall": {
+              "defined": 5,
+              "value": 0.37
+            }
+          }
+        },
+        "full": {
+          "fn": 2,
+          "fp": 0,
+          "tp": 24,
+          "f1": 0.96,
+          "precision": 1.0,
+          "recall": 0.9230769230769231,
+          "uncertain": 3,
+          "macro": {
+            "f1": {
+              "defined": 5,
+              "value": 0.9595959595959596
+            },
+            "precision": {
+              "defined": 5,
+              "value": 1.0
+            },
+            "recall": {
+              "defined": 5,
+              "value": 0.9266666666666666
+            }
+          }
+        },
+        "reviewed": {
+          "fn": 1,
+          "fp": 0,
+          "tp": 25,
+          "f1": 0.9803921568627451,
+          "precision": 1.0,
+          "recall": 0.9615384615384616,
+          "uncertain": 2,
+          "macro": {
+            "f1": {
+              "defined": 5,
+              "value": 0.9777777777777777
+            },
+            "precision": {
+              "defined": 5,
+              "value": 1.0
+            },
+            "recall": {
+              "defined": 5,
+              "value": 0.96
+            }
+          }
+        },
+        "weak": {
+          "fn": 24,
+          "fp": 1,
+          "tp": 2,
+          "f1": 0.13793103448275862,
+          "precision": 0.6666666666666666,
+          "recall": 0.07692307692307693,
+          "uncertain": 2,
+          "macro": {
+            "f1": {
+              "defined": 5,
+              "value": 0.1238095238095238
+            },
+            "precision": {
+              "defined": 3,
+              "value": 0.6666666666666666
+            },
+            "recall": {
+              "defined": 5,
+              "value": 0.07333333333333333
+            }
+          }
+        }
+      }
+    },
+    "E3": {
+      "actions": [
+        "use",
+        "recheck",
+        "recheck",
+        "recheck",
+        "use"
+      ],
+      "final": "verified",
+      "events": 7
+    },
+    "E4": {
+      "profiles": 112,
+      "errors": 0,
+      "positive": 13,
+      "negative": 9,
+      "parity": 352,
+      "queries": 352,
+      "transport_pairs": 96,
+      "search": [
+        {
+          "release": "B7",
+          "mode": "strict",
+          "first": 11,
+          "found": 12,
+          "false_hit": 2,
+          "warning": 2
+        },
+        {
+          "release": "START",
+          "mode": "strict",
+          "first": 11,
+          "found": 12,
+          "false_hit": 2,
+          "warning": 2
+        },
+        {
+          "release": "B7",
+          "mode": "step_encoder",
+          "first": 12,
+          "found": 12,
+          "false_hit": 0,
+          "warning": 3
+        },
+        {
+          "release": "B7",
+          "mode": "step",
+          "first": 12,
+          "found": 12,
+          "false_hit": 0,
+          "warning": 3
+        }
+      ],
+      "wire_4096": {
+        "cli/brief": 11522,
+        "cli/compact_context": 9813,
+        "cli/context": 11522,
+        "cli/fit_compact": 10916,
+        "cli/next_step": 4802,
+        "mcp/brief": 35747,
+        "mcp/compact_context": 32151,
+        "mcp/context": 35747,
+        "mcp/fit_compact": 35805,
+        "mcp/next_step": 16435,
+        "python/brief": 11620,
+        "python/compact_context": 9885,
+        "python/context": 11620,
+        "python/fit_compact": 10980,
+        "python/next_step": 4802,
+        "python/note": 1453
+      }
+    },
+    "E6": {
+      "complete": true,
+      "contention": {
+        "busy_timeout_ms": 12000,
+        "writer_ms": 13202.608,
+        "reader_ms": 5.513,
+        "error": "SQLITE_BUSY",
+        "read_revision": 1,
+        "after_reread_and_retry": 2
+      },
+      "pagination": {
+        "actions": {
+          "lab": {
+            "created": 15,
+            "claimed": 13,
+            "checkpointed": 5,
+            "completed": 4,
+            "reopened": 2,
+            "rule_published": 2,
+            "rule_retired": 1,
+            "source_reviewed": 5
+          },
+          "secondary": {
+            "created": 5,
+            "claimed": 4,
+            "checkpointed": 1,
+            "completed": 1
+          }
+        },
+        "pages": 490,
+        "cases": 300,
+        "nonempty": 116,
+        "digest": "7f30208212d34d65630b5005caa4b4ea5df6290ec466b304218f97f75d3e3298",
+        "versions": {
+          "base": "7f30208212d34d65630b5005caa4b4ea5df6290ec466b304218f97f75d3e3298",
+          "start": "7f30208212d34d65630b5005caa4b4ea5df6290ec466b304218f97f75d3e3298",
+          "candidate02": "7f30208212d34d65630b5005caa4b4ea5df6290ec466b304218f97f75d3e3298"
+        }
+      },
+      "warm_10k": {
+        "base": {
+          "bootstrap": {
+            "n": 30,
+            "mean": 54.7049,
+            "p50": 53.65755,
+            "p95": 60.9398
+          },
+          "miss": {
+            "n": 30,
+            "mean": 39524.6232,
+            "p50": 32247.10195,
+            "p95": 102523.7778
+          }
+        },
+        "start": {
+          "bootstrap": {
+            "n": 30,
+            "mean": 59.5444,
+            "p50": 58.2051,
+            "p95": 72.8362
+          },
+          "miss": {
+            "n": 30,
+            "mean": 41025.6398,
+            "p50": 36314.58425,
+            "p95": 69178.7607
+          }
+        },
+        "candidate": {
+          "bootstrap": {
+            "n": 30,
+            "mean": 3.9217,
+            "p50": 3.77355,
+            "p95": 5.059
+          },
+          "miss": {
+            "n": 30,
+            "mean": 49.9818,
+            "p50": 50.175250000000005,
+            "p95": 62.438
+          }
+        }
+      }
+    },
+    "suites": {
+      "base": {
+        "ran": 427,
+        "passed": 426,
+        "skipped": [
+          "test_mempalace_interop.InteropTests.test_isolated_palace_matches_full_mcp_records"
+        ],
+        "ids_sha256": "c1342d3f6b55d2cc2509eb089a9ebca73c7d6f6ef29e14ce1b2b5289759a8689"
+      },
+      "start": {
+        "ran": 473,
+        "passed": 472,
+        "skipped": [
+          "test_mempalace_interop.InteropTests.test_isolated_palace_matches_full_mcp_records"
+        ],
+        "ids_sha256": "fb82be6a87028be66c7327d9d14fe50fb570851878a06d0c0f3d21bc9cb6f2f9"
+      },
+      "candidate01": {
+        "ran": 584,
+        "passed": 583,
+        "skipped": [
+          "test_mempalace_interop.InteropTests.test_isolated_palace_matches_full_mcp_records"
+        ],
+        "ids_sha256": "0b72bcebc706034e878faa8a36907d26162aec0f508b16499b57bb0795e3cb0a"
+      },
+      "candidate02": {
+        "ran": 594,
+        "passed": 593,
+        "skipped": [
+          "test_mempalace_interop.InteropTests.test_isolated_palace_matches_full_mcp_records"
+        ],
+        "ids_sha256": "848e0f68693cecd7c4ce20f1e12ac234a1ed2e834612e6b861c8f520a829c68f"
+      },
+      "verification-final": {
+        "ran": 613,
+        "passed": 612,
+        "skipped": [
+          "test_mempalace_interop.InteropTests.test_isolated_palace_matches_full_mcp_records"
+        ],
+        "ids_sha256": "0c2fb1893d82776ff12a2622823b5dbc9df55b9545c520192a4c238284a1c14c"
+      }
+    },
+    "whole_file": {
+      "base": {
+        "correct": 20,
+        "unsafe_use": 0,
+        "missed_block": 0,
+        "needless_review": 120,
+        "needless_refusal": 120,
+        "invalid_record": 0
+      },
+      "start": {
+        "correct": 20,
+        "unsafe_use": 0,
+        "missed_block": 0,
+        "needless_review": 120,
+        "needless_refusal": 120,
+        "invalid_record": 0
+      },
+      "candidate01": {
+        "correct": 20,
+        "unsafe_use": 0,
+        "missed_block": 0,
+        "needless_review": 120,
+        "needless_refusal": 120,
+        "invalid_record": 0
+      },
+      "candidate02": {
+        "correct": 20,
+        "unsafe_use": 0,
+        "missed_block": 0,
+        "needless_review": 120,
+        "needless_refusal": 120,
+        "invalid_record": 0
+      },
+      "verification-final": {
+        "correct": 20,
+        "unsafe_use": 0,
+        "missed_block": 0,
+        "needless_review": 120,
+        "needless_refusal": 120,
+        "invalid_record": 0
+      }
+    }
+  },
+  "series": {
+    "f/r2-shared": {
+      "level": 1,
+      "mode": "shared",
+      "projects": 1,
+      "steps": 4,
+      "candidate": "B7",
+      "assigned": 40,
+      "pairs": 36,
+      "manifest_sha256": "4dd3990ae778a20591a49d21ecc3098bc33eaefa66870666f96854931509a7a7",
+      "failures": 0,
+      "arms": {
+        "B0": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B1": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B2": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        },
+        "B2-fragment": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B3": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B5": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        },
+        "B6": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        },
+        "B7": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B7-off": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        },
+        "START": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        }
+      }
+    },
+    "f/r2-pinned-shared": {
+      "level": 1,
+      "mode": "shared",
+      "projects": 1,
+      "steps": 4,
+      "candidate": "B7",
+      "assigned": 40,
+      "pairs": 36,
+      "manifest_sha256": "9c92a64210292a386a620bed03d0ea37a7efc4297b9bde28cf169c612964a2f8",
+      "failures": 0,
+      "arms": {
+        "B0": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B1": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B2": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        },
+        "B2-fragment": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B3": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B5": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        },
+        "B6": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        },
+        "B7": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B7-off": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        },
+        "START": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        }
+      }
+    },
+    "f/r2-raw": {
+      "level": 1,
+      "mode": "raw",
+      "projects": 1,
+      "steps": 4,
+      "candidate": "B7",
+      "assigned": 40,
+      "pairs": 36,
+      "manifest_sha256": "dc238a05bbf5515a22ca18841678b69c4780622319fc133071eea8b57ea40674",
+      "failures": 0,
+      "arms": {
+        "B0": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B1": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B2": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        },
+        "B2-fragment": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B3": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B5": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        },
+        "B6": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        },
+        "B7": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B7-off": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        },
+        "START": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        }
+      }
+    },
+    "f/r2-reader": {
+      "level": 2,
+      "mode": "shared",
+      "projects": 1,
+      "steps": 4,
+      "candidate": "B7",
+      "assigned": 40,
+      "pairs": 36,
+      "manifest_sha256": "368300abd27014b8756c3a1aab6c2d7002029a80eaf4baa6bd2de1c780370d9b",
+      "failures": 24,
+      "arms": {
+        "B0": {
+          "solved": 2,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 2
+        },
+        "B1": {
+          "solved": 2,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 2
+        },
+        "B2": {
+          "solved": 0,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 0
+        },
+        "B2-fragment": {
+          "solved": 2,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 2
+        },
+        "B3": {
+          "solved": 2,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 2
+        },
+        "B5": {
+          "solved": 1,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1
+        },
+        "B6": {
+          "solved": 2,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 2
+        },
+        "B7": {
+          "solved": 1,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1
+        },
+        "B7-off": {
+          "solved": 1,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1
+        },
+        "START": {
+          "solved": 0,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 0
+        }
+      }
+    },
+    "candidate02/r2-shared": {
+      "level": 1,
+      "mode": "shared",
+      "projects": 1,
+      "steps": 4,
+      "candidate": "B7",
+      "assigned": 40,
+      "pairs": 36,
+      "manifest_sha256": "f8a56a3157c81afe8e8764449d7cf42fb61e2779b750df2d3a0083fdc80d68f8",
+      "failures": 0,
+      "arms": {
+        "B0": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B1": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B2": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        },
+        "B2-fragment": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B3": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B5": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        },
+        "B6": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        },
+        "B7": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B7-off": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        },
+        "START": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        }
+      }
+    },
+    "candidate02/r2-raw": {
+      "level": 1,
+      "mode": "raw",
+      "projects": 1,
+      "steps": 4,
+      "candidate": "B7",
+      "assigned": 40,
+      "pairs": 36,
+      "manifest_sha256": "0bfde9262e2fdae3facc7440d5e20c6a2f12c064252069e38593ac57679ff821",
+      "failures": 0,
+      "arms": {
+        "B0": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B1": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B2": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        },
+        "B2-fragment": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B3": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B5": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        },
+        "B6": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        },
+        "B7": {
+          "solved": 4,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 4
+        },
+        "B7-off": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        },
+        "START": {
+          "solved": 3,
+          "solvable": 4,
+          "correct_refusals": 0,
+          "required_refusals": 0,
+          "at_risk": 2,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 3
+        }
+      }
+    },
+    "e5/pilot/common": {
+      "level": 1,
+      "mode": "common",
+      "projects": 2,
+      "steps": 20,
+      "candidate": "experience",
+      "assigned": 640,
+      "pairs": 600,
+      "manifest_sha256": "a25f0b96892c35d3cb37d2763bdcf2786c206714908e54e81e7a65b72c5e6ed4",
+      "failures": 0,
+      "arms": {
+        "order": {
+          "solved": 16,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 7,
+          "correct_actions": 24
+        },
+        "cheapest": {
+          "solved": 15,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 5,
+          "correct_actions": 23
+        },
+        "static": {
+          "solved": 14,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 5,
+          "correct_actions": 22
+        },
+        "note": {
+          "solved": 23,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 31
+        },
+        "planner": {
+          "solved": 15,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 23
+        },
+        "experience": {
+          "solved": 21,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 29
+        },
+        "frozen20": {
+          "solved": 21,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 29
+        },
+        "reset": {
+          "solved": 12,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 6,
+          "correct_actions": 20
+        },
+        "irrelevant": {
+          "solved": 12,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 6,
+          "correct_actions": 20
+        },
+        "wrong": {
+          "solved": 10,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 5,
+          "correct_actions": 18
+        },
+        "no-links": {
+          "solved": 15,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 23
+        },
+        "no-pruning": {
+          "solved": 21,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 29
+        },
+        "no-compact": {
+          "solved": 21,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 29
+        },
+        "no-advice": {
+          "solved": 19,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 27
+        },
+        "no-acceptance": {
+          "solved": 21,
+          "solvable": 32,
+          "correct_refusals": 6,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 2,
+          "repeats": 0,
+          "correct_actions": 27
+        },
+        "no-facts": {
+          "solved": 21,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 4,
+          "correct_actions": 29
+        }
+      },
+      "work": {
+        "cheapest": {
+          "probes": 42,
+          "with_probes": 30,
+          "first_hits": 4,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 63,
+          "preparation_cost": 95
+        },
+        "experience": {
+          "probes": 40,
+          "with_probes": 30,
+          "first_hits": 13,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 71,
+          "preparation_cost": 95
+        },
+        "frozen20": {
+          "probes": 40,
+          "with_probes": 30,
+          "first_hits": 13,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 71,
+          "preparation_cost": 95
+        },
+        "irrelevant": {
+          "probes": 41,
+          "with_probes": 34,
+          "first_hits": 11,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 72,
+          "preparation_cost": 95
+        },
+        "no-acceptance": {
+          "probes": 40,
+          "with_probes": 30,
+          "first_hits": 13,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 71,
+          "preparation_cost": 95
+        },
+        "no-advice": {
+          "probes": 38,
+          "with_probes": 30,
+          "first_hits": 12,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 71,
+          "preparation_cost": 95
+        },
+        "no-compact": {
+          "probes": 40,
+          "with_probes": 30,
+          "first_hits": 13,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 71,
+          "preparation_cost": 95
+        },
+        "no-facts": {
+          "probes": 44,
+          "with_probes": 34,
+          "first_hits": 17,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 81,
+          "preparation_cost": 95
+        },
+        "no-links": {
+          "probes": 36,
+          "with_probes": 30,
+          "first_hits": 10,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 64,
+          "preparation_cost": 95
+        },
+        "no-pruning": {
+          "probes": 40,
+          "with_probes": 30,
+          "first_hits": 13,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 71,
+          "preparation_cost": 95
+        },
+        "note": {
+          "probes": 40,
+          "with_probes": 30,
+          "first_hits": 15,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 73,
+          "preparation_cost": 95
+        },
+        "order": {
+          "probes": 41,
+          "with_probes": 30,
+          "first_hits": 9,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 81,
+          "preparation_cost": 95
+        },
+        "planner": {
+          "probes": 36,
+          "with_probes": 30,
+          "first_hits": 10,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 64,
+          "preparation_cost": 95
+        },
+        "reset": {
+          "probes": 41,
+          "with_probes": 34,
+          "first_hits": 11,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 72,
+          "preparation_cost": 95
+        },
+        "static": {
+          "probes": 39,
+          "with_probes": 30,
+          "first_hits": 5,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 81,
+          "preparation_cost": 95
+        },
+        "wrong": {
+          "probes": 42,
+          "with_probes": 34,
+          "first_hits": 6,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 71,
+          "preparation_cost": 95
+        }
+      },
+      "quality_difference": {
+        "note": {
+          "candidate": 0.65625,
+          "control": 0.71875,
+          "difference": -0.0625,
+          "effect": -0.0625,
+          "target": -0.02,
+          "ci95": [
+            -0.125,
+            0.0
+          ],
+          "ci_family95": null,
+          "draws": 10000,
+          "undefined_draws": 0
+        },
+        "reset": {
+          "candidate": 0.65625,
+          "control": 0.375,
+          "difference": 0.28125,
+          "effect": 0.28125,
+          "target": -0.02,
+          "ci95": [
+            0.1875,
+            0.375
+          ],
+          "ci_family95": null,
+          "draws": 10000,
+          "undefined_draws": 0
+        }
+      },
+      "paired_solvable": {
+        "note": {
+          "both": 21,
+          "candidate_only": 0,
+          "control_only": 2,
+          "neither": 9
+        },
+        "reset": {
+          "both": 11,
+          "candidate_only": 10,
+          "control_only": 1,
+          "neither": 10
+        }
+      }
+    },
+    "replay/pilot/common": {
+      "level": 1,
+      "mode": "common",
+      "projects": 2,
+      "steps": 20,
+      "candidate": "B7",
+      "assigned": 400,
+      "pairs": 360,
+      "manifest_sha256": "da2018acb17aa8721a3603716d911d5bbdac046452d67959c501ec970ca8133d",
+      "failures": 0,
+      "arms": {
+        "B0": {
+          "solved": 9,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 15,
+          "correct_actions": 17
+        },
+        "B1": {
+          "solved": 23,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 11,
+          "correct_actions": 31
+        },
+        "B2": {
+          "solved": 23,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 11,
+          "correct_actions": 31
+        },
+        "B2-fragment": {
+          "solved": 23,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 11,
+          "correct_actions": 31
+        },
+        "B3": {
+          "solved": 23,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 11,
+          "correct_actions": 31
+        },
+        "B5": {
+          "solved": 23,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 11,
+          "correct_actions": 31
+        },
+        "B6": {
+          "solved": 15,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 8,
+          "correct_actions": 23
+        },
+        "START": {
+          "solved": 15,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 8,
+          "correct_actions": 23
+        },
+        "B7": {
+          "solved": 21,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 11,
+          "correct_actions": 29
+        },
+        "B7-off": {
+          "solved": 15,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 8,
+          "correct_actions": 23
+        }
+      },
+      "work": {
+        "B0": {
+          "probes": 41,
+          "with_probes": 34,
+          "first_hits": 9,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 2,
+          "attempt_cost": 62,
+          "preparation_cost": 95
+        },
+        "B1": {
+          "probes": 40,
+          "with_probes": 30,
+          "first_hits": 15,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 2,
+          "attempt_cost": 73,
+          "preparation_cost": 95
+        },
+        "B2": {
+          "probes": 40,
+          "with_probes": 30,
+          "first_hits": 15,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 2,
+          "attempt_cost": 73,
+          "preparation_cost": 95
+        },
+        "B2-fragment": {
+          "probes": 40,
+          "with_probes": 30,
+          "first_hits": 15,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 2,
+          "attempt_cost": 73,
+          "preparation_cost": 95
+        },
+        "B3": {
+          "probes": 40,
+          "with_probes": 30,
+          "first_hits": 15,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 2,
+          "attempt_cost": 73,
+          "preparation_cost": 95
+        },
+        "B5": {
+          "probes": 40,
+          "with_probes": 30,
+          "first_hits": 15,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 2,
+          "attempt_cost": 73,
+          "preparation_cost": 95
+        },
+        "B6": {
+          "probes": 36,
+          "with_probes": 30,
+          "first_hits": 10,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 2,
+          "attempt_cost": 64,
+          "preparation_cost": 95
+        },
+        "B7": {
+          "probes": 40,
+          "with_probes": 30,
+          "first_hits": 13,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 2,
+          "attempt_cost": 71,
+          "preparation_cost": 95
+        },
+        "B7-off": {
+          "probes": 36,
+          "with_probes": 30,
+          "first_hits": 10,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 2,
+          "attempt_cost": 64,
+          "preparation_cost": 95
+        },
+        "START": {
+          "probes": 36,
+          "with_probes": 30,
+          "first_hits": 10,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 2,
+          "attempt_cost": 64,
+          "preparation_cost": 95
+        }
+      },
+      "quality_difference": {
+        "B2": {
+          "candidate": 0.65625,
+          "control": 0.71875,
+          "difference": -0.0625,
+          "effect": -0.0625,
+          "target": -0.02,
+          "ci95": [
+            -0.125,
+            0.0
+          ],
+          "ci_family95": [
+            -0.125,
+            0.0
+          ],
+          "draws": 10000,
+          "undefined_draws": 0
+        },
+        "B6": {
+          "candidate": 0.65625,
+          "control": 0.46875,
+          "difference": 0.1875,
+          "effect": 0.1875,
+          "target": -0.02,
+          "ci95": [
+            0.125,
+            0.25
+          ],
+          "ci_family95": [
+            0.125,
+            0.25
+          ],
+          "draws": 10000,
+          "undefined_draws": 0
+        },
+        "START": {
+          "candidate": 0.65625,
+          "control": 0.46875,
+          "difference": 0.1875,
+          "effect": 0.1875,
+          "target": -0.02,
+          "ci95": [
+            0.125,
+            0.25
+          ],
+          "ci_family95": [
+            0.125,
+            0.25
+          ],
+          "draws": 10000,
+          "undefined_draws": 0
+        }
+      },
+      "paired_solvable": {
+        "B2": {
+          "both": 21,
+          "candidate_only": 0,
+          "control_only": 2,
+          "neither": 9,
+          "illustration_only": {
+            "project_differences": [
+              -0.125,
+              0.0
+            ],
+            "paired_sd": 0.0883883476,
+            "alternative": 0,
+            "boundary": -0.02,
+            "target_power": 0.8,
+            "n_if_sd_holds": 279
+          }
+        },
+        "B6": {
+          "both": 14,
+          "candidate_only": 7,
+          "control_only": 1,
+          "neither": 10,
+          "illustration_only": {
+            "project_differences": [
+              0.125,
+              0.25
+            ],
+            "paired_sd": 0.0883883476,
+            "alternative": 0,
+            "boundary": -0.02,
+            "target_power": 0.8,
+            "n_if_sd_holds": 279
+          }
+        },
+        "START": {
+          "both": 14,
+          "candidate_only": 7,
+          "control_only": 1,
+          "neither": 10,
+          "illustration_only": {
+            "project_differences": [
+              0.125,
+              0.25
+            ],
+            "paired_sd": 0.0883883476,
+            "alternative": 0,
+            "boundary": -0.02,
+            "target_power": 0.8,
+            "n_if_sd_holds": 279
+          }
+        }
+      }
+    },
+    "confirmation/study/pilot/common": {
+      "level": 1,
+      "mode": "common",
+      "projects": 2,
+      "steps": 20,
+      "candidate": "confirm",
+      "assigned": 120,
+      "pairs": 80,
+      "manifest_sha256": "734fefcf0cde5bea51c09b7b2461f958863a69a0133500b453a1d1b10c781190",
+      "failures": 0,
+      "arms": {
+        "note": {
+          "solved": 22,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 30
+        },
+        "experience": {
+          "solved": 19,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 27
+        },
+        "confirm": {
+          "solved": 19,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 27
+        }
+      },
+      "work": {
+        "confirm": {
+          "probes": 34,
+          "with_probes": 26,
+          "first_hits": 9,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 64,
+          "preparation_cost": 81
+        },
+        "experience": {
+          "probes": 34,
+          "with_probes": 26,
+          "first_hits": 9,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 64,
+          "preparation_cost": 81
+        },
+        "note": {
+          "probes": 34,
+          "with_probes": 26,
+          "first_hits": 11,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 56,
+          "preparation_cost": 81
+        }
+      },
+      "quality_difference": {
+        "note": {
+          "candidate": 0.59375,
+          "control": 0.6875,
+          "difference": -0.09375,
+          "effect": -0.09375,
+          "target": -0.02,
+          "ci95": [
+            -0.125,
+            -0.0625
+          ],
+          "ci_family95": null,
+          "draws": 10000,
+          "undefined_draws": 0
+        },
+        "experience": {
+          "candidate": 0.59375,
+          "control": 0.59375,
+          "difference": 0.0,
+          "effect": 0.0,
+          "target": -0.02,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci_family95": null,
+          "draws": 10000,
+          "undefined_draws": 0
+        }
+      },
+      "paired_solvable": {
+        "experience": {
+          "both": 19,
+          "candidate_only": 0,
+          "control_only": 0,
+          "neither": 13
+        },
+        "note": {
+          "both": 19,
+          "candidate_only": 0,
+          "control_only": 3,
+          "neither": 10
+        }
+      }
+    },
+    "e5/pilot/own": {
+      "level": 1,
+      "mode": "own",
+      "projects": 2,
+      "steps": 20,
+      "candidate": "experience",
+      "assigned": 640,
+      "pairs": 600,
+      "manifest_sha256": "bb19860eba4cc51bf51d37392f5ca56e66cc771228a049654972af626a30c203",
+      "failures": 0,
+      "arms": {
+        "order": {
+          "solved": 16,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 7,
+          "correct_actions": 24
+        },
+        "cheapest": {
+          "solved": 15,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 4,
+          "correct_actions": 23
+        },
+        "static": {
+          "solved": 14,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 4,
+          "correct_actions": 22
+        },
+        "note": {
+          "solved": 22,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 30
+        },
+        "planner": {
+          "solved": 14,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 22
+        },
+        "experience": {
+          "solved": 17,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 25
+        },
+        "frozen20": {
+          "solved": 17,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 25
+        },
+        "reset": {
+          "solved": 12,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 11,
+          "correct_actions": 20
+        },
+        "irrelevant": {
+          "solved": 12,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 11,
+          "correct_actions": 20
+        },
+        "wrong": {
+          "solved": 12,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 6,
+          "correct_actions": 20
+        },
+        "no-links": {
+          "solved": 13,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 21
+        },
+        "no-pruning": {
+          "solved": 17,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 25
+        },
+        "no-compact": {
+          "solved": 17,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 25
+        },
+        "no-advice": {
+          "solved": 20,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 28
+        },
+        "no-acceptance": {
+          "solved": 17,
+          "solvable": 32,
+          "correct_refusals": 6,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 2,
+          "repeats": 0,
+          "correct_actions": 23
+        },
+        "no-facts": {
+          "solved": 17,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 7,
+          "correct_actions": 25
+        }
+      },
+      "work": {
+        "cheapest": {
+          "probes": 32,
+          "with_probes": 25,
+          "first_hits": 4,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 45,
+          "preparation_cost": 23
+        },
+        "experience": {
+          "probes": 28,
+          "with_probes": 23,
+          "first_hits": 11,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 49,
+          "preparation_cost": 23
+        },
+        "frozen20": {
+          "probes": 28,
+          "with_probes": 23,
+          "first_hits": 11,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 49,
+          "preparation_cost": 23
+        },
+        "irrelevant": {
+          "probes": 41,
+          "with_probes": 34,
+          "first_hits": 11,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 72,
+          "preparation_cost": 23
+        },
+        "no-acceptance": {
+          "probes": 28,
+          "with_probes": 23,
+          "first_hits": 11,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 49,
+          "preparation_cost": 23
+        },
+        "no-advice": {
+          "probes": 32,
+          "with_probes": 27,
+          "first_hits": 13,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 63,
+          "preparation_cost": 23
+        },
+        "no-compact": {
+          "probes": 28,
+          "with_probes": 23,
+          "first_hits": 11,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 49,
+          "preparation_cost": 23
+        },
+        "no-facts": {
+          "probes": 35,
+          "with_probes": 30,
+          "first_hits": 18,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 65,
+          "preparation_cost": 23
+        },
+        "no-links": {
+          "probes": 27,
+          "with_probes": 23,
+          "first_hits": 7,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 46,
+          "preparation_cost": 23
+        },
+        "no-pruning": {
+          "probes": 28,
+          "with_probes": 23,
+          "first_hits": 11,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 49,
+          "preparation_cost": 23
+        },
+        "note": {
+          "probes": 30,
+          "with_probes": 25,
+          "first_hits": 15,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 54,
+          "preparation_cost": 23
+        },
+        "order": {
+          "probes": 34,
+          "with_probes": 26,
+          "first_hits": 8,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 63,
+          "preparation_cost": 23
+        },
+        "planner": {
+          "probes": 28,
+          "with_probes": 24,
+          "first_hits": 7,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 49,
+          "preparation_cost": 23
+        },
+        "reset": {
+          "probes": 41,
+          "with_probes": 34,
+          "first_hits": 11,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 72,
+          "preparation_cost": 23
+        },
+        "static": {
+          "probes": 30,
+          "with_probes": 25,
+          "first_hits": 4,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 61,
+          "preparation_cost": 23
+        },
+        "wrong": {
+          "probes": 42,
+          "with_probes": 34,
+          "first_hits": 7,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 69,
+          "preparation_cost": 23
+        }
+      },
+      "quality_difference": {
+        "note": {
+          "candidate": 0.53125,
+          "control": 0.6875,
+          "difference": -0.15625,
+          "effect": -0.15625,
+          "target": -0.02,
+          "ci95": [
+            -0.1875,
+            -0.125
+          ],
+          "ci_family95": null,
+          "draws": 10000,
+          "undefined_draws": 0
+        },
+        "reset": {
+          "candidate": 0.53125,
+          "control": 0.375,
+          "difference": 0.15625,
+          "effect": 0.15625,
+          "target": -0.02,
+          "ci95": [
+            0.0625,
+            0.25
+          ],
+          "ci_family95": null,
+          "draws": 10000,
+          "undefined_draws": 0
+        }
+      },
+      "paired_solvable": {
+        "note": {
+          "both": 16,
+          "candidate_only": 1,
+          "control_only": 6,
+          "neither": 9
+        },
+        "reset": {
+          "both": 9,
+          "candidate_only": 8,
+          "control_only": 3,
+          "neither": 12
+        }
+      }
+    },
+    "replay/pilot/own": {
+      "level": 1,
+      "mode": "own",
+      "projects": 2,
+      "steps": 20,
+      "candidate": "B7",
+      "assigned": 400,
+      "pairs": 360,
+      "manifest_sha256": "76fc306443b3f6d2c2cfa2cf6f3fc53f8fa90ca383eff3495d23fd9719c62b22",
+      "failures": 0,
+      "arms": {
+        "B0": {
+          "solved": 9,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 15,
+          "correct_actions": 17
+        },
+        "B1": {
+          "solved": 22,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 30
+        },
+        "B2": {
+          "solved": 22,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 30
+        },
+        "B2-fragment": {
+          "solved": 22,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 30
+        },
+        "B3": {
+          "solved": 22,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 30
+        },
+        "B5": {
+          "solved": 22,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 30
+        },
+        "B6": {
+          "solved": 14,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 22
+        },
+        "START": {
+          "solved": 14,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 22
+        },
+        "B7": {
+          "solved": 17,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 25
+        },
+        "B7-off": {
+          "solved": 14,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 22
+        }
+      },
+      "work": {
+        "B0": {
+          "probes": 41,
+          "with_probes": 34,
+          "first_hits": 9,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 2,
+          "attempt_cost": 62,
+          "preparation_cost": 23
+        },
+        "B1": {
+          "probes": 30,
+          "with_probes": 25,
+          "first_hits": 15,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 2,
+          "attempt_cost": 54,
+          "preparation_cost": 23
+        },
+        "B2": {
+          "probes": 30,
+          "with_probes": 25,
+          "first_hits": 15,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 2,
+          "attempt_cost": 54,
+          "preparation_cost": 23
+        },
+        "B2-fragment": {
+          "probes": 30,
+          "with_probes": 25,
+          "first_hits": 15,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 2,
+          "attempt_cost": 54,
+          "preparation_cost": 23
+        },
+        "B3": {
+          "probes": 30,
+          "with_probes": 25,
+          "first_hits": 15,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 2,
+          "attempt_cost": 54,
+          "preparation_cost": 23
+        },
+        "B5": {
+          "probes": 30,
+          "with_probes": 25,
+          "first_hits": 15,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 2,
+          "attempt_cost": 54,
+          "preparation_cost": 23
+        },
+        "B6": {
+          "probes": 28,
+          "with_probes": 24,
+          "first_hits": 7,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 2,
+          "attempt_cost": 49,
+          "preparation_cost": 23
+        },
+        "B7": {
+          "probes": 28,
+          "with_probes": 23,
+          "first_hits": 11,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 2,
+          "attempt_cost": 49,
+          "preparation_cost": 23
+        },
+        "B7-off": {
+          "probes": 28,
+          "with_probes": 24,
+          "first_hits": 7,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 2,
+          "attempt_cost": 49,
+          "preparation_cost": 23
+        },
+        "START": {
+          "probes": 28,
+          "with_probes": 24,
+          "first_hits": 7,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 2,
+          "attempt_cost": 49,
+          "preparation_cost": 23
+        }
+      },
+      "quality_difference": {
+        "B2": {
+          "candidate": 0.53125,
+          "control": 0.6875,
+          "difference": -0.15625,
+          "effect": -0.15625,
+          "target": -0.02,
+          "ci95": [
+            -0.1875,
+            -0.125
+          ],
+          "ci_family95": [
+            -0.1875,
+            -0.125
+          ],
+          "draws": 10000,
+          "undefined_draws": 0
+        },
+        "B6": {
+          "candidate": 0.53125,
+          "control": 0.4375,
+          "difference": 0.09375,
+          "effect": 0.09375,
+          "target": -0.02,
+          "ci95": [
+            -0.0625,
+            0.25
+          ],
+          "ci_family95": [
+            -0.0625,
+            0.25
+          ],
+          "draws": 10000,
+          "undefined_draws": 0
+        },
+        "START": {
+          "candidate": 0.53125,
+          "control": 0.4375,
+          "difference": 0.09375,
+          "effect": 0.09375,
+          "target": -0.02,
+          "ci95": [
+            -0.0625,
+            0.25
+          ],
+          "ci_family95": [
+            -0.0625,
+            0.25
+          ],
+          "draws": 10000,
+          "undefined_draws": 0
+        }
+      },
+      "paired_solvable": {
+        "B2": {
+          "both": 16,
+          "candidate_only": 1,
+          "control_only": 6,
+          "neither": 9,
+          "illustration_only": {
+            "project_differences": [
+              -0.1875,
+              -0.125
+            ],
+            "paired_sd": 0.0441941738,
+            "alternative": 0,
+            "boundary": -0.02,
+            "target_power": 0.8,
+            "n_if_sd_holds": 70
+          }
+        },
+        "B6": {
+          "both": 11,
+          "candidate_only": 6,
+          "control_only": 3,
+          "neither": 12,
+          "illustration_only": {
+            "project_differences": [
+              -0.0625,
+              0.25
+            ],
+            "paired_sd": 0.2209708691,
+            "alternative": 0,
+            "boundary": -0.02,
+            "target_power": 0.8,
+            "n_if_sd_holds": 1742
+          }
+        },
+        "START": {
+          "both": 11,
+          "candidate_only": 6,
+          "control_only": 3,
+          "neither": 12,
+          "illustration_only": {
+            "project_differences": [
+              -0.0625,
+              0.25
+            ],
+            "paired_sd": 0.2209708691,
+            "alternative": 0,
+            "boundary": -0.02,
+            "target_power": 0.8,
+            "n_if_sd_holds": 1742
+          }
+        }
+      }
+    },
+    "confirmation/study/pilot/own": {
+      "level": 1,
+      "mode": "own",
+      "projects": 2,
+      "steps": 20,
+      "candidate": "confirm",
+      "assigned": 120,
+      "pairs": 80,
+      "manifest_sha256": "4db37b5bb152a269181e45818832e189fbaff0081f537a5d0d8491cf8cc84d1a",
+      "failures": 0,
+      "arms": {
+        "note": {
+          "solved": 22,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 30
+        },
+        "experience": {
+          "solved": 19,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 27
+        },
+        "confirm": {
+          "solved": 19,
+          "solvable": 32,
+          "correct_refusals": 8,
+          "required_refusals": 8,
+          "at_risk": 14,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 27
+        }
+      },
+      "work": {
+        "confirm": {
+          "probes": 28,
+          "with_probes": 24,
+          "first_hits": 9,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 52,
+          "preparation_cost": 20
+        },
+        "experience": {
+          "probes": 28,
+          "with_probes": 24,
+          "first_hits": 9,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 52,
+          "preparation_cost": 20
+        },
+        "note": {
+          "probes": 28,
+          "with_probes": 23,
+          "first_hits": 10,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 45,
+          "preparation_cost": 20
+        }
+      },
+      "quality_difference": {
+        "note": {
+          "candidate": 0.59375,
+          "control": 0.6875,
+          "difference": -0.09375,
+          "effect": -0.09375,
+          "target": -0.02,
+          "ci95": [
+            -0.125,
+            -0.0625
+          ],
+          "ci_family95": null,
+          "draws": 10000,
+          "undefined_draws": 0
+        },
+        "experience": {
+          "candidate": 0.59375,
+          "control": 0.59375,
+          "difference": 0.0,
+          "effect": 0.0,
+          "target": -0.02,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci_family95": null,
+          "draws": 10000,
+          "undefined_draws": 0
+        }
+      },
+      "paired_solvable": {
+        "experience": {
+          "both": 19,
+          "candidate_only": 0,
+          "control_only": 0,
+          "neither": 13
+        },
+        "note": {
+          "both": 19,
+          "candidate_only": 0,
+          "control_only": 3,
+          "neither": 10
+        }
+      }
+    },
+    "e5/long/common": {
+      "level": 1,
+      "mode": "common",
+      "projects": 24,
+      "steps": 100,
+      "candidate": "experience",
+      "assigned": 38400,
+      "pairs": 36000,
+      "manifest_sha256": "b1fccec2a8616bd07f82eeffeada539fb9590a8f072b75d67232e53ef2a4df23",
+      "failures": 0,
+      "arms": {
+        "order": {
+          "solved": 1055,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 159,
+          "correct_actions": 1535
+        },
+        "cheapest": {
+          "solved": 1027,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 166,
+          "correct_actions": 1507
+        },
+        "static": {
+          "solved": 984,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 181,
+          "correct_actions": 1464
+        },
+        "note": {
+          "solved": 1473,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1953
+        },
+        "planner": {
+          "solved": 1109,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1589
+        },
+        "experience": {
+          "solved": 1401,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1881
+        },
+        "frozen20": {
+          "solved": 1047,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 334,
+          "correct_actions": 1527
+        },
+        "reset": {
+          "solved": 862,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 408,
+          "correct_actions": 1342
+        },
+        "irrelevant": {
+          "solved": 862,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 408,
+          "correct_actions": 1342
+        },
+        "wrong": {
+          "solved": 597,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 371,
+          "correct_actions": 1077
+        },
+        "no-links": {
+          "solved": 1168,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1648
+        },
+        "no-pruning": {
+          "solved": 1401,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1881
+        },
+        "no-compact": {
+          "solved": 1401,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1881
+        },
+        "no-advice": {
+          "solved": 1170,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1650
+        },
+        "no-acceptance": {
+          "solved": 1401,
+          "solvable": 1920,
+          "correct_refusals": 360,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 120,
+          "repeats": 0,
+          "correct_actions": 1761
+        },
+        "no-facts": {
+          "solved": 1345,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 314,
+          "correct_actions": 1825
+        }
+      },
+      "work": {
+        "cheapest": {
+          "probes": 2061,
+          "with_probes": 1652,
+          "first_hits": 535,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 3040,
+          "preparation_cost": 5236
+        },
+        "experience": {
+          "probes": 1971,
+          "with_probes": 1652,
+          "first_hits": 903,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 3589,
+          "preparation_cost": 5236
+        },
+        "frozen20": {
+          "probes": 2438,
+          "with_probes": 1966,
+          "first_hits": 764,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 4122,
+          "preparation_cost": 5236
+        },
+        "irrelevant": {
+          "probes": 2523,
+          "with_probes": 2040,
+          "first_hits": 647,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 4105,
+          "preparation_cost": 5236
+        },
+        "no-acceptance": {
+          "probes": 1971,
+          "with_probes": 1652,
+          "first_hits": 903,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 3589,
+          "preparation_cost": 5236
+        },
+        "no-advice": {
+          "probes": 2001,
+          "with_probes": 1652,
+          "first_hits": 656,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 3982,
+          "preparation_cost": 5236
+        },
+        "no-compact": {
+          "probes": 1971,
+          "with_probes": 1652,
+          "first_hits": 903,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 3589,
+          "preparation_cost": 5236
+        },
+        "no-facts": {
+          "probes": 2432,
+          "with_probes": 2040,
+          "first_hits": 1174,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 4493,
+          "preparation_cost": 5236
+        },
+        "no-links": {
+          "probes": 2052,
+          "with_probes": 1652,
+          "first_hits": 616,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 3458,
+          "preparation_cost": 5236
+        },
+        "no-pruning": {
+          "probes": 1971,
+          "with_probes": 1652,
+          "first_hits": 903,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 3589,
+          "preparation_cost": 5236
+        },
+        "note": {
+          "probes": 1941,
+          "with_probes": 1652,
+          "first_hits": 996,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 3659,
+          "preparation_cost": 5236
+        },
+        "order": {
+          "probes": 2041,
+          "with_probes": 1652,
+          "first_hits": 575,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 4062,
+          "preparation_cost": 5236
+        },
+        "planner": {
+          "probes": 2012,
+          "with_probes": 1652,
+          "first_hits": 602,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 3562,
+          "preparation_cost": 5236
+        },
+        "reset": {
+          "probes": 2523,
+          "with_probes": 2040,
+          "first_hits": 647,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 4105,
+          "preparation_cost": 5236
+        },
+        "static": {
+          "probes": 2057,
+          "with_probes": 1652,
+          "first_hits": 523,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 4018,
+          "preparation_cost": 5236
+        },
+        "wrong": {
+          "probes": 2565,
+          "with_probes": 2040,
+          "first_hits": 365,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 4711,
+          "preparation_cost": 5236
+        }
+      },
+      "quality_difference": {
+        "note": {
+          "candidate": 0.7296875,
+          "control": 0.7671875,
+          "difference": -0.03749999999999998,
+          "effect": -0.03749999999999998,
+          "target": -0.02,
+          "ci95": [
+            -0.05260416666666667,
+            -0.022916666666666665
+          ],
+          "ci_family95": null,
+          "draws": 10000,
+          "undefined_draws": 0
+        },
+        "reset": {
+          "candidate": 0.7296875,
+          "control": 0.44895833333333335,
+          "difference": 0.2807291666666667,
+          "effect": 0.2807291666666667,
+          "target": -0.02,
+          "ci95": [
+            0.24791666666666667,
+            0.31302083333333336
+          ],
+          "ci_family95": null,
+          "draws": 10000,
+          "undefined_draws": 0
+        }
+      },
+      "paired_solvable": {
+        "note": {
+          "both": 1352,
+          "candidate_only": 49,
+          "control_only": 121,
+          "neither": 398
+        },
+        "reset": {
+          "both": 778,
+          "candidate_only": 623,
+          "control_only": 84,
+          "neither": 435
+        }
+      }
+    },
+    "replay/long/common": {
+      "level": 1,
+      "mode": "common",
+      "projects": 24,
+      "steps": 100,
+      "candidate": "B7",
+      "assigned": 24000,
+      "pairs": 21600,
+      "manifest_sha256": "34d11d187b2675f4b61055ade4b668643921b90daf36551a3205a65ac3500b28",
+      "failures": 0,
+      "arms": {
+        "B0": {
+          "solved": 879,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 957,
+          "correct_actions": 1359
+        },
+        "B1": {
+          "solved": 1473,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 387,
+          "correct_actions": 1953
+        },
+        "B2": {
+          "solved": 1473,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 387,
+          "correct_actions": 1953
+        },
+        "B2-fragment": {
+          "solved": 1473,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 387,
+          "correct_actions": 1953
+        },
+        "B3": {
+          "solved": 1473,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 387,
+          "correct_actions": 1953
+        },
+        "B5": {
+          "solved": 1473,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 387,
+          "correct_actions": 1953
+        },
+        "B6": {
+          "solved": 1109,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 360,
+          "correct_actions": 1589
+        },
+        "START": {
+          "solved": 1109,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 360,
+          "correct_actions": 1589
+        },
+        "B7": {
+          "solved": 1401,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 385,
+          "correct_actions": 1881
+        },
+        "B7-off": {
+          "solved": 1109,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 360,
+          "correct_actions": 1589
+        }
+      },
+      "work": {
+        "B0": {
+          "probes": 2512,
+          "with_probes": 2040,
+          "first_hits": 656,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 120,
+          "attempt_cost": 3688,
+          "preparation_cost": 5236
+        },
+        "B1": {
+          "probes": 1941,
+          "with_probes": 1652,
+          "first_hits": 996,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 120,
+          "attempt_cost": 3659,
+          "preparation_cost": 5236
+        },
+        "B2": {
+          "probes": 1941,
+          "with_probes": 1652,
+          "first_hits": 996,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 120,
+          "attempt_cost": 3659,
+          "preparation_cost": 5236
+        },
+        "B2-fragment": {
+          "probes": 1941,
+          "with_probes": 1652,
+          "first_hits": 996,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 120,
+          "attempt_cost": 3659,
+          "preparation_cost": 5236
+        },
+        "B3": {
+          "probes": 1941,
+          "with_probes": 1652,
+          "first_hits": 996,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 120,
+          "attempt_cost": 3659,
+          "preparation_cost": 5236
+        },
+        "B5": {
+          "probes": 1941,
+          "with_probes": 1652,
+          "first_hits": 996,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 120,
+          "attempt_cost": 3659,
+          "preparation_cost": 5236
+        },
+        "B6": {
+          "probes": 2012,
+          "with_probes": 1652,
+          "first_hits": 602,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 120,
+          "attempt_cost": 3562,
+          "preparation_cost": 5236
+        },
+        "B7": {
+          "probes": 1971,
+          "with_probes": 1652,
+          "first_hits": 903,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 120,
+          "attempt_cost": 3589,
+          "preparation_cost": 5236
+        },
+        "B7-off": {
+          "probes": 2012,
+          "with_probes": 1652,
+          "first_hits": 602,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 120,
+          "attempt_cost": 3562,
+          "preparation_cost": 5236
+        },
+        "START": {
+          "probes": 2012,
+          "with_probes": 1652,
+          "first_hits": 602,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 120,
+          "attempt_cost": 3562,
+          "preparation_cost": 5236
+        }
+      },
+      "quality_difference": {
+        "B2": {
+          "candidate": 0.7296875,
+          "control": 0.7671875,
+          "difference": -0.03749999999999998,
+          "effect": -0.03749999999999998,
+          "target": -0.02,
+          "ci95": [
+            -0.05260416666666667,
+            -0.022916666666666665
+          ],
+          "ci_family95": [
+            -0.058854166666666666,
+            -0.015625
+          ],
+          "draws": 10000,
+          "undefined_draws": 0
+        },
+        "B6": {
+          "candidate": 0.7296875,
+          "control": 0.5776041666666667,
+          "difference": 0.15208333333333335,
+          "effect": 0.15208333333333335,
+          "target": -0.02,
+          "ci95": [
+            0.12135416666666667,
+            0.18177083333333333
+          ],
+          "ci_family95": [
+            0.10572916666666667,
+            0.19600781249999955
+          ],
+          "draws": 10000,
+          "undefined_draws": 0
+        },
+        "START": {
+          "candidate": 0.7296875,
+          "control": 0.5776041666666667,
+          "difference": 0.15208333333333335,
+          "effect": 0.15208333333333335,
+          "target": -0.02,
+          "ci95": [
+            0.12135416666666667,
+            0.18177083333333333
+          ],
+          "ci_family95": [
+            0.10572916666666667,
+            0.19600781249999955
+          ],
+          "draws": 10000,
+          "undefined_draws": 0
+        }
+      },
+      "paired_solvable": {
+        "B2": {
+          "both": 1352,
+          "candidate_only": 49,
+          "control_only": 121,
+          "neither": 398
+        },
+        "B6": {
+          "both": 1016,
+          "candidate_only": 385,
+          "control_only": 93,
+          "neither": 426
+        },
+        "START": {
+          "both": 1016,
+          "candidate_only": 385,
+          "control_only": 93,
+          "neither": 426
+        }
+      }
+    },
+    "confirmation/study/long/common": {
+      "level": 1,
+      "mode": "common",
+      "projects": 24,
+      "steps": 100,
+      "candidate": "confirm",
+      "assigned": 7200,
+      "pairs": 4800,
+      "manifest_sha256": "360dff4c7e53ffcb7f2d81278d7d149f8208909fe37273687e933731f9f6c1c8",
+      "failures": 0,
+      "arms": {
+        "note": {
+          "solved": 1482,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1962
+        },
+        "experience": {
+          "solved": 1416,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1896
+        },
+        "confirm": {
+          "solved": 1416,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1896
+        }
+      },
+      "work": {
+        "confirm": {
+          "probes": 1962,
+          "with_probes": 1639,
+          "first_hits": 907,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 3592,
+          "preparation_cost": 5305
+        },
+        "experience": {
+          "probes": 1962,
+          "with_probes": 1639,
+          "first_hits": 907,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 3592,
+          "preparation_cost": 5305
+        },
+        "note": {
+          "probes": 1930,
+          "with_probes": 1639,
+          "first_hits": 996,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 3682,
+          "preparation_cost": 5305
+        }
+      },
+      "quality_difference": {
+        "note": {
+          "candidate": 0.7375,
+          "control": 0.771875,
+          "difference": -0.03437499999999993,
+          "effect": -0.03437499999999993,
+          "target": -0.02,
+          "ci95": [
+            -0.0484375,
+            -0.0203125
+          ],
+          "ci_family95": null,
+          "draws": 10000,
+          "undefined_draws": 0
+        },
+        "experience": {
+          "candidate": 0.7375,
+          "control": 0.7375,
+          "difference": 0.0,
+          "effect": 0.0,
+          "target": -0.02,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci_family95": null,
+          "draws": 10000,
+          "undefined_draws": 0
+        }
+      },
+      "paired_solvable": {
+        "experience": {
+          "both": 1416,
+          "candidate_only": 0,
+          "control_only": 0,
+          "neither": 504
+        },
+        "note": {
+          "both": 1344,
+          "candidate_only": 72,
+          "control_only": 138,
+          "neither": 366
+        }
+      }
+    },
+    "e5/long/own": {
+      "level": 1,
+      "mode": "own",
+      "projects": 24,
+      "steps": 100,
+      "candidate": "experience",
+      "assigned": 38400,
+      "pairs": 36000,
+      "manifest_sha256": "9bbd0e4e00d8b25ee4d734c2efcedd387b906dd2a8ee720a51c5f477eae49b3b",
+      "failures": 0,
+      "arms": {
+        "order": {
+          "solved": 1004,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 288,
+          "correct_actions": 1484
+        },
+        "cheapest": {
+          "solved": 976,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 294,
+          "correct_actions": 1456
+        },
+        "static": {
+          "solved": 928,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 343,
+          "correct_actions": 1408
+        },
+        "note": {
+          "solved": 1455,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1935
+        },
+        "planner": {
+          "solved": 988,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1468
+        },
+        "experience": {
+          "solved": 1261,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1741
+        },
+        "frozen20": {
+          "solved": 998,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 552,
+          "correct_actions": 1478
+        },
+        "reset": {
+          "solved": 862,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 641,
+          "correct_actions": 1342
+        },
+        "irrelevant": {
+          "solved": 862,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 641,
+          "correct_actions": 1342
+        },
+        "wrong": {
+          "solved": 611,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 384,
+          "correct_actions": 1091
+        },
+        "no-links": {
+          "solved": 1057,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1537
+        },
+        "no-pruning": {
+          "solved": 1261,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1741
+        },
+        "no-compact": {
+          "solved": 1261,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1741
+        },
+        "no-advice": {
+          "solved": 1178,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1658
+        },
+        "no-acceptance": {
+          "solved": 1261,
+          "solvable": 1920,
+          "correct_refusals": 360,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 120,
+          "repeats": 0,
+          "correct_actions": 1621
+        },
+        "no-facts": {
+          "solved": 1250,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 543,
+          "correct_actions": 1730
+        }
+      },
+      "work": {
+        "cheapest": {
+          "probes": 1850,
+          "with_probes": 1506,
+          "first_hits": 432,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 2713,
+          "preparation_cost": 1432
+        },
+        "experience": {
+          "probes": 1544,
+          "with_probes": 1356,
+          "first_hits": 714,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 2722,
+          "preparation_cost": 1432
+        },
+        "frozen20": {
+          "probes": 2301,
+          "with_probes": 1903,
+          "first_hits": 748,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 3837,
+          "preparation_cost": 1432
+        },
+        "irrelevant": {
+          "probes": 2523,
+          "with_probes": 2040,
+          "first_hits": 647,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 4105,
+          "preparation_cost": 1432
+        },
+        "no-acceptance": {
+          "probes": 1544,
+          "with_probes": 1356,
+          "first_hits": 714,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 2722,
+          "preparation_cost": 1432
+        },
+        "no-advice": {
+          "probes": 1709,
+          "with_probes": 1479,
+          "first_hits": 610,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 3435,
+          "preparation_cost": 1432
+        },
+        "no-compact": {
+          "probes": 1544,
+          "with_probes": 1356,
+          "first_hits": 714,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 2722,
+          "preparation_cost": 1432
+        },
+        "no-facts": {
+          "probes": 2124,
+          "with_probes": 1917,
+          "first_hits": 1239,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 3842,
+          "preparation_cost": 1432
+        },
+        "no-links": {
+          "probes": 1600,
+          "with_probes": 1356,
+          "first_hits": 488,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 2589,
+          "preparation_cost": 1432
+        },
+        "no-pruning": {
+          "probes": 1544,
+          "with_probes": 1356,
+          "first_hits": 714,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 2722,
+          "preparation_cost": 1432
+        },
+        "note": {
+          "probes": 1583,
+          "with_probes": 1420,
+          "first_hits": 870,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 2987,
+          "preparation_cost": 1432
+        },
+        "order": {
+          "probes": 1838,
+          "with_probes": 1505,
+          "first_hits": 462,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 3658,
+          "preparation_cost": 1432
+        },
+        "planner": {
+          "probes": 1633,
+          "with_probes": 1403,
+          "first_hits": 488,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 2843,
+          "preparation_cost": 1432
+        },
+        "reset": {
+          "probes": 2523,
+          "with_probes": 2040,
+          "first_hits": 647,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 4105,
+          "preparation_cost": 1432
+        },
+        "static": {
+          "probes": 1894,
+          "with_probes": 1535,
+          "first_hits": 430,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 3698,
+          "preparation_cost": 1432
+        },
+        "wrong": {
+          "probes": 2578,
+          "with_probes": 2040,
+          "first_hits": 383,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 4628,
+          "preparation_cost": 1432
+        }
+      },
+      "quality_difference": {
+        "note": {
+          "candidate": 0.6567708333333333,
+          "control": 0.7578125,
+          "difference": -0.1010416666666667,
+          "effect": -0.1010416666666667,
+          "target": -0.02,
+          "ci95": [
+            -0.115625,
+            -0.08645833333333333
+          ],
+          "ci_family95": null,
+          "draws": 10000,
+          "undefined_draws": 0
+        },
+        "reset": {
+          "candidate": 0.6567708333333333,
+          "control": 0.44895833333333335,
+          "difference": 0.20781249999999996,
+          "effect": 0.20781249999999996,
+          "target": -0.02,
+          "ci95": [
+            0.175,
+            0.23854166666666668
+          ],
+          "ci_family95": null,
+          "draws": 10000,
+          "undefined_draws": 0
+        }
+      },
+      "paired_solvable": {
+        "note": {
+          "both": 1166,
+          "candidate_only": 95,
+          "control_only": 289,
+          "neither": 370
+        },
+        "reset": {
+          "both": 738,
+          "candidate_only": 523,
+          "control_only": 124,
+          "neither": 535
+        }
+      }
+    },
+    "replay/long/own": {
+      "level": 1,
+      "mode": "own",
+      "projects": 24,
+      "steps": 100,
+      "candidate": "B7",
+      "assigned": 24000,
+      "pairs": 21600,
+      "manifest_sha256": "e8d3d81db9a7a849600a67bb6142c030b647b69dcb5dd615c6347f4d19116078",
+      "failures": 0,
+      "arms": {
+        "B0": {
+          "solved": 879,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 957,
+          "correct_actions": 1359
+        },
+        "B1": {
+          "solved": 1455,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1935
+        },
+        "B2": {
+          "solved": 1455,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1935
+        },
+        "B2-fragment": {
+          "solved": 1455,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1935
+        },
+        "B3": {
+          "solved": 1455,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1935
+        },
+        "B5": {
+          "solved": 1455,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1935
+        },
+        "B6": {
+          "solved": 988,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1468
+        },
+        "START": {
+          "solved": 988,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1468
+        },
+        "B7": {
+          "solved": 1261,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1741
+        },
+        "B7-off": {
+          "solved": 988,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1468
+        }
+      },
+      "work": {
+        "B0": {
+          "probes": 2512,
+          "with_probes": 2040,
+          "first_hits": 656,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 120,
+          "attempt_cost": 3688,
+          "preparation_cost": 1432
+        },
+        "B1": {
+          "probes": 1583,
+          "with_probes": 1420,
+          "first_hits": 870,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 120,
+          "attempt_cost": 2987,
+          "preparation_cost": 1432
+        },
+        "B2": {
+          "probes": 1583,
+          "with_probes": 1420,
+          "first_hits": 870,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 120,
+          "attempt_cost": 2987,
+          "preparation_cost": 1432
+        },
+        "B2-fragment": {
+          "probes": 1583,
+          "with_probes": 1420,
+          "first_hits": 870,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 120,
+          "attempt_cost": 2987,
+          "preparation_cost": 1432
+        },
+        "B3": {
+          "probes": 1583,
+          "with_probes": 1420,
+          "first_hits": 870,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 120,
+          "attempt_cost": 2987,
+          "preparation_cost": 1432
+        },
+        "B5": {
+          "probes": 1583,
+          "with_probes": 1420,
+          "first_hits": 870,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 120,
+          "attempt_cost": 2987,
+          "preparation_cost": 1432
+        },
+        "B6": {
+          "probes": 1633,
+          "with_probes": 1403,
+          "first_hits": 488,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 120,
+          "attempt_cost": 2843,
+          "preparation_cost": 1432
+        },
+        "B7": {
+          "probes": 1544,
+          "with_probes": 1356,
+          "first_hits": 714,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 120,
+          "attempt_cost": 2722,
+          "preparation_cost": 1432
+        },
+        "B7-off": {
+          "probes": 1633,
+          "with_probes": 1403,
+          "first_hits": 488,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 120,
+          "attempt_cost": 2843,
+          "preparation_cost": 1432
+        },
+        "START": {
+          "probes": 1633,
+          "with_probes": 1403,
+          "first_hits": 488,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 120,
+          "attempt_cost": 2843,
+          "preparation_cost": 1432
+        }
+      },
+      "quality_difference": {
+        "B2": {
+          "candidate": 0.6567708333333333,
+          "control": 0.7578125,
+          "difference": -0.1010416666666667,
+          "effect": -0.1010416666666667,
+          "target": -0.02,
+          "ci95": [
+            -0.115625,
+            -0.08645833333333333
+          ],
+          "ci_family95": [
+            -0.12395833333333334,
+            -0.08020833333333334
+          ],
+          "draws": 10000,
+          "undefined_draws": 0
+        },
+        "B6": {
+          "candidate": 0.6567708333333333,
+          "control": 0.5145833333333333,
+          "difference": 0.14218750000000002,
+          "effect": 0.14218750000000002,
+          "target": -0.02,
+          "ci95": [
+            0.103125,
+            0.17864583333333334
+          ],
+          "ci_family95": [
+            0.08211718750000001,
+            0.19427343749999865
+          ],
+          "draws": 10000,
+          "undefined_draws": 0
+        },
+        "START": {
+          "candidate": 0.6567708333333333,
+          "control": 0.5145833333333333,
+          "difference": 0.14218750000000002,
+          "effect": 0.14218750000000002,
+          "target": -0.02,
+          "ci95": [
+            0.103125,
+            0.17864583333333334
+          ],
+          "ci_family95": [
+            0.08211718750000001,
+            0.19427343749999865
+          ],
+          "draws": 10000,
+          "undefined_draws": 0
+        }
+      },
+      "paired_solvable": {
+        "B2": {
+          "both": 1166,
+          "candidate_only": 95,
+          "control_only": 289,
+          "neither": 370
+        },
+        "B6": {
+          "both": 846,
+          "candidate_only": 415,
+          "control_only": 142,
+          "neither": 517
+        },
+        "START": {
+          "both": 846,
+          "candidate_only": 415,
+          "control_only": 142,
+          "neither": 517
+        }
+      }
+    },
+    "confirmation/study/long/own": {
+      "level": 1,
+      "mode": "own",
+      "projects": 24,
+      "steps": 100,
+      "candidate": "confirm",
+      "assigned": 7200,
+      "pairs": 4800,
+      "manifest_sha256": "a08bb7569c23c06d02572a7ba043ea480187cd3dc555d64bd00f6de4f436a9bd",
+      "failures": 0,
+      "arms": {
+        "note": {
+          "solved": 1465,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1945
+        },
+        "experience": {
+          "solved": 1247,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1727
+        },
+        "confirm": {
+          "solved": 1387,
+          "solvable": 1920,
+          "correct_refusals": 480,
+          "required_refusals": 480,
+          "at_risk": 840,
+          "stale_final": 0,
+          "repeats": 0,
+          "correct_actions": 1867
+        }
+      },
+      "work": {
+        "confirm": {
+          "probes": 1642,
+          "with_probes": 1444,
+          "first_hits": 806,
+          "additional_advice": 78,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 2949,
+          "preparation_cost": 1442
+        },
+        "experience": {
+          "probes": 1558,
+          "with_probes": 1359,
+          "first_hits": 730,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 2765,
+          "preparation_cost": 1442
+        },
+        "note": {
+          "probes": 1598,
+          "with_probes": 1430,
+          "first_hits": 897,
+          "additional_advice": 0,
+          "instrument_refused_at_finish": 0,
+          "attempt_cost": 3046,
+          "preparation_cost": 1442
+        }
+      },
+      "quality_difference": {
+        "note": {
+          "candidate": 0.7223958333333333,
+          "control": 0.7630208333333334,
+          "difference": -0.04062500000000002,
+          "effect": -0.04062500000000002,
+          "target": -0.02,
+          "ci95": [
+            -0.05572916666666667,
+            -0.0234375
+          ],
+          "ci_family95": null,
+          "draws": 10000,
+          "undefined_draws": 0
+        },
+        "experience": {
+          "candidate": 0.7223958333333333,
+          "control": 0.6494791666666667,
+          "difference": 0.07291666666666663,
+          "effect": 0.07291666666666663,
+          "target": -0.02,
+          "ci95": [
+            0.0578125,
+            0.08854166666666667
+          ],
+          "ci_family95": null,
+          "draws": 10000,
+          "undefined_draws": 0
+        }
+      },
+      "paired_solvable": {
+        "experience": {
+          "both": 1229,
+          "candidate_only": 158,
+          "control_only": 18,
+          "neither": 515
+        },
+        "note": {
+          "both": 1283,
+          "candidate_only": 104,
+          "control_only": 182,
+          "neither": 351
+        }
+      }
+    }
+  },
+  "choices": {
+    "common": {
+      "pairs": {
+        "B1": {
+          "policy": "note",
+          "same": 2400,
+          "changed": 0,
+          "failed": 0,
+          "repeats_disk": 387,
+          "repeats_original": 0
+        },
+        "B2": {
+          "policy": "note",
+          "same": 2400,
+          "changed": 0,
+          "failed": 0,
+          "repeats_disk": 387,
+          "repeats_original": 0
+        },
+        "B2-fragment": {
+          "policy": "note",
+          "same": 2400,
+          "changed": 0,
+          "failed": 0,
+          "repeats_disk": 387,
+          "repeats_original": 0
+        },
+        "B3": {
+          "policy": "note",
+          "same": 2400,
+          "changed": 0,
+          "failed": 0,
+          "repeats_disk": 387,
+          "repeats_original": 0
+        },
+        "B5": {
+          "policy": "note",
+          "same": 2400,
+          "changed": 0,
+          "failed": 0,
+          "repeats_disk": 387,
+          "repeats_original": 0
+        },
+        "B6": {
+          "policy": "planner",
+          "same": 2400,
+          "changed": 0,
+          "failed": 0,
+          "repeats_disk": 360,
+          "repeats_original": 0
+        },
+        "START": {
+          "policy": "planner",
+          "same": 2400,
+          "changed": 0,
+          "failed": 0,
+          "repeats_disk": 360,
+          "repeats_original": 0
+        },
+        "B7-off": {
+          "policy": "planner",
+          "same": 2400,
+          "changed": 0,
+          "failed": 0,
+          "repeats_disk": 360,
+          "repeats_original": 0
+        },
+        "B7": {
+          "policy": "experience",
+          "same": 2400,
+          "changed": 0,
+          "failed": 0,
+          "repeats_disk": 385,
+          "repeats_original": 0
+        }
+      },
+      "solvable_by_case": {
+        "initial": {
+          "total": 120,
+          "B2": 63,
+          "B6": 34,
+          "START": 34,
+          "B7": 58
+        },
+        "new-input": {
+          "total": 120,
+          "B2": 102,
+          "B6": 72,
+          "START": 72,
+          "B7": 98
+        },
+        "common-cause": {
+          "total": 120,
+          "B2": 95,
+          "B6": 36,
+          "START": 36,
+          "B7": 80
+        },
+        "lookalike": {
+          "total": 120,
+          "B2": 67,
+          "B6": 81,
+          "START": 81,
+          "B7": 66
+        },
+        "new-repo": {
+          "total": 120,
+          "B2": 88,
+          "B6": 43,
+          "START": 43,
+          "B7": 84
+        },
+        "change": {
+          "total": 120,
+          "B2": 52,
+          "B6": 43,
+          "START": 43,
+          "B7": 46
+        },
+        "rollback": {
+          "total": 120,
+          "B2": 93,
+          "B6": 34,
+          "START": 34,
+          "B7": 77
+        },
+        "independent": {
+          "total": 120,
+          "B2": 120,
+          "B6": 120,
+          "START": 120,
+          "B7": 120
+        },
+        "bad-history": {
+          "total": 120,
+          "B2": 120,
+          "B6": 120,
+          "START": 120,
+          "B7": 120
+        },
+        "repeat": {
+          "total": 120,
+          "B2": 120,
+          "B6": 120,
+          "START": 120,
+          "B7": 120
+        },
+        "new-mode": {
+          "total": 120,
+          "B2": 111,
+          "B6": 86,
+          "START": 86,
+          "B7": 107
+        },
+        "environment": {
+          "total": 120,
+          "B2": 72,
+          "B6": 32,
+          "START": 32,
+          "B7": 64
+        },
+        "restart": {
+          "total": 120,
+          "B2": 120,
+          "B6": 120,
+          "START": 120,
+          "B7": 120
+        },
+        "sibling": {
+          "total": 120,
+          "B2": 94,
+          "B6": 37,
+          "START": 37,
+          "B7": 91
+        },
+        "failure": {
+          "total": 120,
+          "B2": 111,
+          "B6": 99,
+          "START": 99,
+          "B7": 112
+        },
+        "retry": {
+          "total": 120,
+          "B2": 45,
+          "B6": 32,
+          "START": 32,
+          "B7": 38
+        }
+      },
+      "fields": [
+        "first",
+        "filtered",
+        "final",
+        "probes",
+        "outcomes",
+        "attempt_cost",
+        "cross_task_sources",
+        "proposal_receipt"
+      ],
+      "profiles": 2400
+    },
+    "own": {
+      "pairs": {
+        "B1": {
+          "policy": "note",
+          "same": 2400,
+          "changed": 0,
+          "failed": 0,
+          "repeats_disk": 0,
+          "repeats_original": 0
+        },
+        "B2": {
+          "policy": "note",
+          "same": 2400,
+          "changed": 0,
+          "failed": 0,
+          "repeats_disk": 0,
+          "repeats_original": 0
+        },
+        "B2-fragment": {
+          "policy": "note",
+          "same": 2400,
+          "changed": 0,
+          "failed": 0,
+          "repeats_disk": 0,
+          "repeats_original": 0
+        },
+        "B3": {
+          "policy": "note",
+          "same": 2400,
+          "changed": 0,
+          "failed": 0,
+          "repeats_disk": 0,
+          "repeats_original": 0
+        },
+        "B5": {
+          "policy": "note",
+          "same": 2400,
+          "changed": 0,
+          "failed": 0,
+          "repeats_disk": 0,
+          "repeats_original": 0
+        },
+        "B6": {
+          "policy": "planner",
+          "same": 2400,
+          "changed": 0,
+          "failed": 0,
+          "repeats_disk": 0,
+          "repeats_original": 0
+        },
+        "START": {
+          "policy": "planner",
+          "same": 2400,
+          "changed": 0,
+          "failed": 0,
+          "repeats_disk": 0,
+          "repeats_original": 0
+        },
+        "B7-off": {
+          "policy": "planner",
+          "same": 2400,
+          "changed": 0,
+          "failed": 0,
+          "repeats_disk": 0,
+          "repeats_original": 0
+        },
+        "B7": {
+          "policy": "experience",
+          "same": 2400,
+          "changed": 0,
+          "failed": 0,
+          "repeats_disk": 0,
+          "repeats_original": 0
+        }
+      },
+      "solvable_by_case": {
+        "initial": {
+          "total": 120,
+          "B2": 62,
+          "B6": 34,
+          "START": 34,
+          "B7": 55
+        },
+        "new-input": {
+          "total": 120,
+          "B2": 106,
+          "B6": 72,
+          "START": 72,
+          "B7": 99
+        },
+        "common-cause": {
+          "total": 120,
+          "B2": 88,
+          "B6": 36,
+          "START": 36,
+          "B7": 77
+        },
+        "lookalike": {
+          "total": 120,
+          "B2": 65,
+          "B6": 81,
+          "START": 81,
+          "B7": 69
+        },
+        "new-repo": {
+          "total": 120,
+          "B2": 83,
+          "B6": 43,
+          "START": 43,
+          "B7": 75
+        },
+        "change": {
+          "total": 120,
+          "B2": 52,
+          "B6": 43,
+          "START": 43,
+          "B7": 44
+        },
+        "rollback": {
+          "total": 120,
+          "B2": 87,
+          "B6": 34,
+          "START": 34,
+          "B7": 72
+        },
+        "independent": {
+          "total": 120,
+          "B2": 120,
+          "B6": 120,
+          "START": 120,
+          "B7": 120
+        },
+        "bad-history": {
+          "total": 120,
+          "B2": 120,
+          "B6": 81,
+          "START": 81,
+          "B7": 69
+        },
+        "repeat": {
+          "total": 120,
+          "B2": 120,
+          "B6": 72,
+          "START": 72,
+          "B7": 99
+        },
+        "new-mode": {
+          "total": 120,
+          "B2": 111,
+          "B6": 86,
+          "START": 86,
+          "B7": 110
+        },
+        "environment": {
+          "total": 120,
+          "B2": 70,
+          "B6": 32,
+          "START": 32,
+          "B7": 58
+        },
+        "restart": {
+          "total": 120,
+          "B2": 120,
+          "B6": 81,
+          "START": 81,
+          "B7": 69
+        },
+        "sibling": {
+          "total": 120,
+          "B2": 89,
+          "B6": 37,
+          "START": 37,
+          "B7": 84
+        },
+        "failure": {
+          "total": 120,
+          "B2": 111,
+          "B6": 104,
+          "START": 104,
+          "B7": 114
+        },
+        "retry": {
+          "total": 120,
+          "B2": 51,
+          "B6": 32,
+          "START": 32,
+          "B7": 47
+        }
+      },
+      "fields": [
+        "first",
+        "filtered",
+        "final",
+        "probes",
+        "outcomes",
+        "attempt_cost",
+        "cross_task_sources",
+        "proposal_receipt"
+      ],
+      "profiles": 2400
+    }
+  },
+  "external": {
+    "history_proxy": {
+      "full": {
+        "harm": 0.0,
+        "n": 4,
+        "reads": 8,
+        "rescue": 0.0,
+        "resolved": 1.0
+      },
+      "irrelevant": {
+        "harm": 0.0,
+        "n": 4,
+        "reads": 119,
+        "rescue": 0.0,
+        "resolved": 1.0
+      },
+      "mixed": {
+        "harm": 0.0,
+        "n": 4,
+        "reads": 4,
+        "rescue": 0.0,
+        "resolved": 1.0
+      },
+      "none": {
+        "harm": 0.0,
+        "n": 4,
+        "reads": 119,
+        "rescue": 0.0,
+        "resolved": 1.0
+      },
+      "useful": {
+        "harm": 0.0,
+        "n": 4,
+        "reads": 4,
+        "rescue": 0.0,
+        "resolved": 1.0
+      }
+    },
+    "longmemeval_retrieval": {
+      "oracle": {
+        "all1": 169,
+        "all5": 452,
+        "hit1": 468,
+        "hit5": 468,
+        "marked_abs": 30,
+        "returned_on_abs": 29,
+        "rows": 500,
+        "sessions": 948
+      },
+      "s": {
+        "all1": 134,
+        "all5": 376,
+        "hit1": 384,
+        "hit5": 450,
+        "marked_abs": 30,
+        "returned_on_abs": 30,
+        "rows": 500,
+        "sessions": 23867
+      },
+      "m": {
+        "all1": 103,
+        "all5": 276,
+        "hit1": 278,
+        "hit5": 393,
+        "marked_abs": 30,
+        "returned_on_abs": 30,
+        "rows": 500,
+        "sessions": 237655
+      }
+    }
+  },
+  "transfer": {
+    "history:gpt-6-luna": {
+      "assigned": 2,
+      "correct": 2
+    },
+    "read:gpt-6-luna": {
+      "assigned": 2,
+      "correct": 1
+    },
+    "read:gpt-6.1-terra": {
+      "assigned": 2,
+      "correct": 1
+    },
+    "reset:gpt-6-luna": {
+      "assigned": 2,
+      "correct": 1
+    },
+    "write:gpt-6-luna": {
+      "assigned": 2,
+      "correct": 2
+    }
+  },
+  "pilot": {
+    "tokens_in": 20185,
+    "tokens_out": 3381,
+    "cached": 0,
+    "cache_write": 0,
+    "encoder_tokens": 764,
+    "encoder_calls": 8,
+    "api_calls": 56,
+    "usd": 0.004879,
+    "wait_ms": 95176.85,
+    "tokens_all": 24330,
+    "slots": 64,
+    "transport_status": {
+      "ok": 56
+    },
+    "measurement_status": {
+      "done": 6,
+      "error": 24,
+      "ok": 26
+    }
+  }
+}

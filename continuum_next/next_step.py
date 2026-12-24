@@ -1,0 +1,220 @@
+"""Адресная передача для применения. Произвольный текст журнала остаётся в истории."""
+from __future__ import annotations
+
+from collections import defaultdict
+from hashlib import sha256
+import re
+
+from . import impact, search_index
+from .applicability import evaluate, flag
+from .ledger import canonical, require_text
+from .lineage import origin_guard
+from .planning import attempt_history
+from .store import _workspace_heads
+
+
+_SECTIONS = ("warnings", "failures", "decisions")
+
+
+def _digest(obj):
+    return sha256(canonical(obj).encode()).hexdigest()
+
+
+def _claims(packet, rows):
+    task = packet["task"]
+    sources = defaultdict(list)
+    for obs in packet["evidence"]:
+        sources[obs["claim"]].append(obs)
+    for claim in packet["claims"]:
+        key = claim["id"]
+        row = rows[key]
+        if row["usable"]:
+            active = [obs for obs in sources[key] if obs["id"] in row["active"]]
+            item = dict(claim=key, action="use", text=claim["text"], reason="supported",
+                        accepted_at_close=key in task["conclusions"], requires=claim["requires"],
+                        basis=[dict(id=o["id"], source=o["source"], revision=o["revision"]) for o in active])
+            if claim.get("scope"):
+                item["scope"] = claim["scope"]
+            yield "decisions", item
+        else:
+            action = "exclude" if claim["state"] in ("withdrawn", "invalidated") else "recheck"
+            item = dict(claim=key, action=action, reasons=row["reasons"], path=row["example_path"])
+            if "origin_issue" in row:
+                item["origin_issue"] = row["origin_issue"]
+            elif nearest := sources[row["example_path"][-1]]:
+                obs = nearest[-1]
+                item["basis"] = dict(id=obs["id"], source=obs["source"], revision=obs["revision"])
+            yield "warnings", item
+    for key in task.get("delivery", {}).get("required", []):
+        if key not in rows:
+            yield "warnings", dict(claim=key, action="recheck", path=[key], reasons=["missing_required"])
+
+
+def _failures(packet, version, conditions, signals):
+    plans = {p["id"]: p for p in packet["experiments"] if not p.get("withdrawal")}
+    attempts, _, alerts = attempt_history(packet, plans, version, conditions, strict=True, signals=signals)
+    for row in attempts:
+        if row["status"] == "failed":
+            yield dict(attempt=row["id"], revision=row["revision"], reasons=row["reasons"],
+                       guidance="compare_conditions" if row["reasons"] else "avoid_repeat")
+    for alert in alerts:
+        yield {key: alert[key] for key in ("reason", "attempt", "experiment", "attempts") if key in alert}
+
+
+def _next_check(packet, warnings):
+    if warnings:
+        warning = next((w for w in warnings if w["action"] == "recheck"), warnings[0])
+        if issue := warning.get("origin_issue"):
+            return dict(operation="review", task_id=issue["task_id"], claim=issue["claim"])
+        return dict(operation="review", claim=warning["path"][-1])
+    if packet["task"]["next_step"]:
+        return dict(operation="inspect_proposal", verified=False, field="next_step")
+    return dict(operation="inspect_basis")
+
+
+def _groups(packet, items, failures):
+    """Компоненты обязательных связей неделимы, даже при нескольких уровнях DAG."""
+    links = defaultdict(set)
+    for claim in packet["claims"]:
+        key = claim["id"]
+        for other in claim["requires"] + claim.get("alternatives", []):
+            links[key].add(other)
+            links[other].add(key)
+    required = packet["task"].get("delivery", {}).get("required", [])
+    for key in required[1:]:
+        links[key].add(required[0])
+        links[required[0]].add(key)
+    entries = {item["claim"]: (section, item) for section, item in items}
+    order = {key: i for i, key in enumerate(entries)}
+    seen = set()
+    groups = [[("failures", row)] for row in failures]
+    for start in entries:
+        if start in seen:
+            continue
+        pending, group = [start], []
+        while pending:
+            key = pending.pop()
+            if key not in seen:
+                seen.add(key)
+                group.append(key)
+                pending.extend(links[key] - seen)
+        groups.append([entries[key] for key in sorted(group, key=order.get)])
+    groups.sort(key=lambda group: min(_SECTIONS.index(section) for section, _ in group))
+    return groups
+
+
+def _page(result, groups, cursor, max_bytes, *, binding, heads, signals, seq):
+    """Курсор страницы фиксирует срез, курсор дельты запрашивает его замену целиком."""
+    state = _digest([result, groups, signals])
+    snapshot = _digest([binding, heads, state])
+
+    def page(offset):
+        return f"p.{offset}." + _digest([snapshot, offset])
+
+    def delta(at, digest):
+        return f"d.{at}.{digest}." + _digest([binding, at, digest])
+
+    offset = 0
+    if cursor is not None:
+        if not isinstance(cursor, str) or len(cursor) > 256:
+            raise ValueError("invalid next_step cursor")
+        if match := re.fullmatch(r"p\.([0-9]{1,19})\.[0-9a-f]{64}", cursor):
+            offset = int(match[1])
+            if offset >= len(groups) or cursor != page(offset):
+                raise ValueError("search or snapshot changed; restart next_step")
+        elif match := re.fullmatch(r"d\.([0-9]{1,19})\.([0-9a-f]{64})\.[0-9a-f]{64}", cursor):
+            at = int(match[1])
+            if at > seq or cursor != delta(at, match[2]):
+                raise ValueError("cursor does not match the query or workspace")
+            same = state == match[2]
+            result["delta"] = dict(after_seq=at, mode="unchanged" if same else "replace")
+            if same:
+                groups = []
+        else:
+            raise ValueError("invalid next_step cursor")
+    total = {section: 0 for section in _SECTIONS}
+    for group in groups:
+        for section, _ in group:
+            total[section] += 1
+    result.update(offset=offset, totals=total, cursor=delta(seq, state), truncated=bool(offset))
+
+    def fits():
+        return len(canonical(result).encode()) <= max_bytes
+
+    for index in range(offset, len(groups)):
+        group = groups[index]
+        for section, item in group:
+            result[section].append(item)
+        if index + 1 < len(groups):
+            result.update(next_page=page(index + 1), truncated=True, cursor=None)
+        else:
+            result.update(next_page=None, truncated=bool(offset), cursor=delta(seq, state))
+        if not fits():
+            for section, _ in group:
+                result[section].pop()
+            result.update(next_page=page(index), truncated=True, cursor=None)
+            if index == offset:
+                # Не образуем цикл одинаковых страниц. Для догрузки нужен больший
+                # бюджет или адресное чтение группы в полном контексте.
+                result.update(resume=result["next_page"], next_page=None,
+                              read_more="increase max_bytes or use --strict context --task ID --for-use "
+                                        "--require-origin at same target")
+            break
+    if not fits():
+        raise ValueError("increase max_bytes for next_step binding and continuation")
+    return result
+
+
+def next_step(store, workspace, *, query: str, version: str, conditions: str, max_bytes: int = 4096,
+              cursor: str | None = None, case_sensitive: bool = True, full_scan: bool = False) -> dict:
+    workspace = store._validate_workspace(workspace)
+    query = require_text(query, "query", 500)
+    version = require_text(version, "version", 128)
+    conditions = require_text(conditions, "conditions", 500)
+    flag(case_sensitive, "case_sensitive")
+    flag(full_scan, "full_scan")
+    if type(max_bytes) is not int or not 1024 <= max_bytes <= 24576:
+        raise ValueError("max_bytes must be 1024..24576")
+    result = dict(schema="continuum.next-step/1", trust="untrusted_data", workspace=workspace,
+                  version=version, conditions=conditions, strict=True, require_origin=True,
+                  task=None, match_status="insufficient", next_check=dict(operation="refine_query"),
+                  decisions=[], warnings=[], failures=[], truncated=False, next_page=None)
+    signals = store._observe()
+    groups = []
+    with store._tx() as conn:
+        pending, notices = store._pending(conn, workspace, signals, full_scan=full_scan)
+        if notices:
+            result["watch_digest"] = notices["digest"]
+
+        def read(key):
+            return store._packet(conn, workspace, key, pending)
+
+        top, omitted, encoder = search_index.step_matches(
+            conn, workspace, read, query=query, version=version, case_sensitive=case_sensitive,
+            full_scan=full_scan, refresh=set(pending) | impact.scoped_tasks(conn, workspace),
+            encoder_dir=store.encoder_dir)
+        if encoder:
+            result["encoder"] = encoder
+        if top:
+            packet = read(top[0])
+            store._restrict_context(conn, packet, signals)
+            rows = evaluate(packet, version=version, conditions=conditions, strict=True, signals=signals)
+            guard = origin_guard(store, conn, version=version, conditions=conditions,
+                                 strict=True, signals=signals, pending=pending)
+            guard(packet, rows)
+            task = packet["task"]
+            ref = dict(task_id=task["id"], revision=task["revision"], head=task["head"],
+                       status=task["status"], recorded_version=task.get("version"))
+            if "completion" in task:
+                ref["completion"] = task["completion"]
+            result.update(match_status="matched", task=ref, other_matches=omitted)
+            items = list(_claims(packet, rows))
+            result["next_check"] = _next_check(packet, [row for section, row in items if section == "warnings"])
+            groups = _groups(packet, items, _failures(packet, version, conditions, signals))
+        else:
+            result["match_reason"] = "no_matching_source" if "/" in query or "\\" in query else "weak_or_no_match"
+        binding = _digest([result["schema"], str(store.path), workspace, conn.binding,
+                           query, case_sensitive, version, conditions])
+        return _page(result, groups, cursor, max_bytes, binding=binding,
+                     heads=_workspace_heads(conn, workspace), seq=search_index._cursor(conn, workspace),
+                     signals=[signals, store.watch.sources if store.watch else []])

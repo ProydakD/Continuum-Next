@@ -64,6 +64,10 @@ def render_context(result: dict) -> str:
         lines.append(f"\n{card.get('title', 'Задача')} · {card['relation']} · {card['status']} · "
                      f"версия задачи {card['version'] or 'не задана'} ({card['version_fit']})")
         lines.append(f"{card['task_id']} · ревизия {card['revision']}")
+        if card.get("required_conclusions"):
+            lines.append("Обязательные выводы: " + ", ".join(card["required_conclusions"]))
+            if card.get("completion"):
+                lines.append("Сдача: " + ("проверено" if card["completion"] == "verified" else "без подтверждения"))
         if rule := card.get("rule"):
             detail = (f"{rule['scope']} · причина: {rule['reason']}" if "reason" in rule
                       else f"подробности: show {card['task_id']}")

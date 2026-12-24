@@ -90,6 +90,7 @@ def _apply(task: dict, ledger: Ledger, event: dict, conn: review_scope.Connectio
         if task["status"] != "done":
             raise ConflictError("only a finished task may be reopened")
         task.update(status="open", result="", conclusions=[], next_step=body["next_step"])
+        task.pop("completion", None)
     elif task["status"] == "done":
         raise ConflictError("completed task; reopen explicitly with a reason")
     elif action == "claimed":
@@ -127,6 +128,9 @@ def _apply(task: dict, ledger: Ledger, event: dict, conn: review_scope.Connectio
                 if blocked and not (replay_store is not None and body.get("review_view")):
                     raise ConflictError("unresolved conclusions: " + ", ".join(blocked))
                 task.update(status="done", next_step="", conclusions=conclusions)
+                if "delivery" in task:
+                    # Старый писатель мог не знать политику. Не повышаем такую сдачу до проверенной.
+                    task["completion"] = body.get("completion", "unverified")
             else:
                 task.update(status="open" if body["release"] else "active", next_step=body["next_step"])
             task["result"] = body["result"]
@@ -362,7 +366,7 @@ class Store:
             if isinstance(records, list):
                 rows.extend(records)
             if conn.binding or self.strict or any(isinstance(row, dict) and
-                    ("complete_basis" in row or "project_version" in row) for row in rows):
+                    ("complete_basis" in row or "project_version" in row or "delivery" in row) for row in rows):
                 raise ConflictError("2.3 policies require upgrade on a copy")
         seq = conn.execute("SELECT COALESCE(MAX(seq),0)+1 FROM events").fetchone()[0]
         key = task.get("id") or (rules.task_id(workspace, payload["rule"]["key"])
@@ -399,25 +403,73 @@ class Store:
 
     def _change(self, task_id: str, workspace: str, revision: int, action: str, *,
                 strict: bool = False, conditions: str | None = None, version: str | None = None,
-                selected: list[str] | None = None, **body: Any) -> dict:
+                selected: list[str] | None = None, unverified: bool = False, **body: Any) -> dict:
         workspace = self._validate_workspace(workspace)
         strict = applicability.flag(strict) or self.strict
-        accepted = body.get("conclusions") or (selected if strict else None)
         with self._tx(write=True) as conn:
             task, ledger = self._read(conn, task_id, workspace)
             self._check_revision(task, revision)
+            policy = task.get("delivery")
+            if policy:
+                strict = True
+            accepted = body.get("conclusions") or (selected if strict else None)
+            if unverified and (not policy or not policy["allow_unverified"] or body["conclusions"]):
+                raise ConflictError("unverified completion requires explicit permission and no conclusions")
+            if policy and action == "completed":
+                if not unverified:
+                    if not isinstance(accepted, list) or not set(policy["required"]) <= {identifier(k) for k in accepted}:
+                        raise ConflictError("missing required conclusions: " + ", ".join(policy["required"]))
+                    require_text(conditions, "conditions", 500)
+                    if not self._target_version(task, version):
+                        raise ConflictError("verified completion requires a project version")
+                body["completion"] = "unverified" if unverified else "verified"
+            entries = [body["check"]] if action == "source_checked" else body.get("entries")
+            checks = [c for c in entries if isinstance(c, dict) and c.get("kind") == "verification"
+                      and c.get("verdict") == "checked"] if policy and isinstance(entries, list) else []
+            guarded = bool(policy and (accepted or checks))
+            if guarded:
+                self._check_delivery_profile(policy)
+                target = self._target_version(task, version)
+                before = self._observe()
             saved = self._append(conn, task, ledger, workspace, action, body)
+            if checks:
+                # После подтверждённой смены основания даже новые совпадающие
+                # байты не аттестуют старое наблюдение: нужен новый evidence ID.
+                changed = {row["target"] for row in ledger.checks.history if row["verdict"] == "changed"}
+                measured = applicability.measured_sources(before)
+                for check in checks:
+                    if check["target"] in changed:
+                        raise ConflictError("reviewed source requires a new observation, not a check of the old one")
+                    if policy.get("watch"):
+                        source = ledger.evidence[check["target"]]["source"]
+                        identity = {k: check[k] for k in ("version", "sha256") if k in check}
+                        if measured.get((source, check["conditions"])) != identity:
+                            raise ConflictError("verification does not match the live watch measurement")
             if accepted:
                 if selected and any(key not in ledger.claims for key in selected):
                     raise ValueError("unknown selected claim")
-                self._guard_conclusions(saved, ledger, self._observe(), strict=strict, conditions=conditions,
-                                        version=version, accepted=accepted)
+                self._guard_conclusions(saved, ledger, before if guarded else self._observe(),
+                                        strict=strict, conditions=conditions,
+                                        version=target if guarded else version, accepted=accepted)
+            if guarded:
+                self._check_delivery_profile(policy)
+                if target != self._target_version(saved, version):
+                    raise ConflictError("project version changed during publication; inspect the new snapshot")
+                if before != self._observe():
+                    raise ConflictError("watch changed during publication; inspect the new snapshot")
             return saved
+
+    def _check_delivery_profile(self, policy: dict) -> None:
+        if policy.get("watch"):
+            if not self.watch or self.watch.profile_digest != policy["watch"]:
+                raise ConflictError("required watch profile missing or changed")
+            self.watch.check_profile()
 
     def create_task(self, title: str, objective: str, next_step: str,
                     workspace: str = "lab", request_key: str | None = None, *,
                     version: str | None = None, related: list[str] | None = None,
-                    complete_basis: bool = False) -> dict:
+                    complete_basis: bool = False, required_conclusions: list[str] | None = None,
+                    allow_unverified: bool = False) -> dict:
         workspace = self._validate_workspace(workspace)
         body = {"title": require_text(title, "title", 250), "objective": require_text(objective, "objective"),
                 "next_step": require_text(next_step, "next_step")}
@@ -425,6 +477,10 @@ class Store:
             body["version"] = require_text(version, "version", 128)
         if applicability.flag(complete_basis, "complete_basis"):
             body["complete_basis"] = True
+        if applicability.flag(allow_unverified, "allow_unverified") and required_conclusions is None:
+            raise ValueError("allow_unverified requires a delivery policy")
+        if required_conclusions is not None:
+            body["delivery"] = self._delivery_policy(required_conclusions, allow_unverified)
         if related is not None:
             if not isinstance(related, list) or len(related) > 16:
                 raise ValueError("expected an array of up to 16 related tasks")
@@ -447,6 +503,17 @@ class Store:
                 if request_key.startswith("impact:"):
                     raise ValueError("reserved request_key prefix: impact:")
             return self._append(conn, {}, Ledger(), workspace, "created", body, request_key)
+
+    def _delivery_policy(self, required: list[str], allow_unverified: bool = False) -> dict:
+        if not isinstance(required, list) or not 1 <= len(required) <= 16:
+            raise ValueError("expected 1..16 required conclusions")
+        if len({identifier(key) for key in required}) != len(required):
+            raise ValueError("duplicate required conclusion")
+        policy = dict(required=required, allow_unverified=allow_unverified)
+        if self.watch:
+            self.watch.check_profile()
+            policy["watch"] = self.watch.profile_digest
+        return policy
 
     def get_task(self, task_id: str, workspace: str = "lab") -> dict:
         with self._tx() as conn:
@@ -505,39 +572,64 @@ class Store:
 
     def select(self, task_id: str, ids: list[str], workspace: str = "lab", *, revision: int | None = None,
                watch_digest: str | None = None, version: str | None = None,
-               conditions: str | None = None, strict: bool = False) -> dict:
+               conditions: str | None = None, strict: bool = False, require_origin: bool = False) -> dict:
+        from .lineage import origin_guard
         from .selection import select_claims
 
-        live = revision is None or watch_digest is not None
-        target = self._target_version({}, version) if live else version
-        packet = self.pinned_handoff(task_id, workspace, revision, watch_digest)
-        if live and version is None and target != self._target_version({}, None):
+        require_origin = applicability.flag(require_origin, "require_origin")
+        strict = applicability.flag(strict) or self.strict
+        if revision is not None and watch_digest is None:
+            if require_origin:
+                raise ValueError("require_origin needs a live selection, not a historical revision")
+            return select_claims(self.handoff(task_id, workspace, revision), ids, version=version,
+                                 conditions=conditions, strict=strict)
+        if watch_digest is not None and (type(revision) is not int or revision < 1):
+            raise ValueError("pin the task revision with watch_digest")
+        workspace = self._validate_workspace(workspace)
+        target = self._target_version({}, version)
+        signals = self._observe()
+        with self._tx() as conn:
+            packet, pending = self._handoff(conn, task_id, workspace, None, signals)
+            task = packet["task"]
+            if watch_digest is not None and (task["revision"] != revision
+                                             or packet.get("watch", {}).get("digest") != watch_digest):
+                raise ConflictError("watch preview changed; start with page one")
+            guard = None
+            if require_origin or task.get("rule", {}).get("require_origin"):
+                guard = origin_guard(self, conn, version=target, conditions=conditions, strict=strict,
+                                     signals=signals, pending=pending, registered_only=not require_origin)
+            result = select_claims(packet, ids, version=target, conditions=conditions, strict=strict,
+                                   origin_guard=guard, for_use=bool(guard or task.get("delivery")))
+        if version is None and target != self._target_version({}, None):
             raise ConflictError("Git HEAD changed while selecting claims; retry")
-        return select_claims(packet, ids, version=target, conditions=conditions,
-                             strict=applicability.flag(strict) or self.strict)
+        return result
 
     def handoff(self, task_id: str, workspace: str = "lab", revision: int | None = None) -> dict:
         workspace = self._validate_workspace(workspace)
         signals = self._observe() if revision is None else []
         with self._tx() as conn:
-            task, ledger = self._read(conn, task_id, workspace, revision)
-            pending, notices = self._pending(conn, workspace, signals)
-            if task_id in pending:
-                impact.mark(ledger, pending[task_id], "watch", task["revision"], pending=True)
-            packet = ledger.packet(task)
-            if self.strict:
-                packet["strict"] = True
-            if revision is None:
-                self._restrict_context(conn, packet, signals)
-                if notices:
-                    packet["watch"] = notices
-                    if task.get("complete_basis") or any(c.get("complete_basis") for c in packet["claims"]):
-                        monitored = applicability.measured_sources(signals)
-                        for obs in packet["evidence"]:
-                            env = obs.get("conditions") or obs.get("verification", {}).get("conditions")
-                            if measured := monitored.get((obs["source"], env)):
-                                obs["measured"] = measured
-            return packet
+            return self._handoff(conn, task_id, workspace, revision, signals)[0]
+
+    def _handoff(self, conn, task_id, workspace, revision, signals):
+        task, ledger = self._read(conn, task_id, workspace, revision)
+        pending, notices = self._pending(conn, workspace, signals)
+        if task_id in pending:
+            impact.mark(ledger, pending[task_id], "watch", task["revision"], pending=True)
+        packet = ledger.packet(task)
+        if self.strict or "delivery" in task:
+            packet["strict"] = True
+        if revision is None:
+            self._restrict_context(conn, packet, signals)
+            if notices:
+                packet["watch"] = notices
+                if task.get("delivery") or task.get("complete_basis") or any(
+                        c.get("complete_basis") for c in packet["claims"]):
+                    monitored = applicability.measured_sources(signals)
+                    for obs in packet["evidence"]:
+                        env = obs.get("conditions") or obs.get("verification", {}).get("conditions")
+                        if measured := monitored.get((obs["source"], env)):
+                            obs["measured"] = measured
+        return packet, pending
 
     def _packet(self, conn: sqlite3.Connection, workspace: str, key: str, pending: dict | None = None) -> dict:
         task, ledger = self._read(conn, key, workspace)
@@ -549,6 +641,11 @@ class Store:
         """Ограничения чтения в том же снимке для индекса и прямого обхода журнала."""
         if signals:
             restrict(packet, signals)
+        if policy := packet["task"].get("delivery"):
+            try:
+                self._check_delivery_profile(policy)
+            except (ConflictError, ValueError):
+                packet["profile_issue"] = "delivery_profile_changed"
 
     def context(self, query: str | None = None, workspace: str = "lab", *, task_id: str | None = None,
                 version: str | None = None, conditions: str | None = None, limit: int = 5,
@@ -569,11 +666,11 @@ class Store:
 
             pending, notices = self._pending(conn, workspace, signals, full_scan=full_scan)
             check_origin = None
-            if require_origin:
+            if require_origin or for_use:
                 from .lineage import origin_guard
 
                 check_origin = origin_guard(self, conn, version=version, conditions=conditions, strict=strict,
-                                            signals=signals, pending=pending)
+                                            signals=signals, pending=pending, registered_only=not require_origin)
             snapshot_key = None
             if page is not None:
                 snapshot = dict(scope=review_scope.fingerprint(conn.binding), strict=strict,
@@ -607,6 +704,15 @@ class Store:
 
         return recheck_plan(self, self._validate_workspace(workspace), version=version, conditions=conditions,
                             strict=self.strict or strict, max_checks=max_checks)
+
+    def next_step(self, workspace: str = "lab", *, query: str, version: str, conditions: str,
+                  max_bytes: int = 4096, cursor: str | None = None, case_sensitive: bool = True,
+                  full_scan: bool = False) -> dict:
+        from .next_step import next_step
+
+        return next_step(self, self._validate_workspace(workspace), query=query, version=version,
+                         conditions=conditions, max_bytes=max_bytes, cursor=cursor,
+                         case_sensitive=case_sensitive, full_scan=full_scan)
 
     def brief(self, task_id: str, workspace: str = "lab", *, version=None, conditions=None,
               strict=False, max_bytes=8192, require_origin: bool = False) -> dict:
@@ -737,7 +843,8 @@ class Store:
                      reason: str, source: str, conditions: str, expected_revision: int,
                      version: str | None = None, sha256: str | None = None,
                      origin_task: str | None = None, origin_evidence: str | None = None,
-                     strict: bool = False, project_version: str | None = None, complete_basis: bool = False) -> dict:
+                     strict: bool = False, project_version: str | None = None, complete_basis: bool = False,
+                     require_origin: bool = False) -> dict:
         workspace = self._validate_workspace(workspace)
         rule = rules.definition(key, text, kind=kind, scope=scope, reason=reason, source=source,
                                 conditions=conditions, version=version, digest=sha256)
@@ -748,6 +855,8 @@ class Store:
         task_id = rules.task_id(workspace, key)
         if (origin_task is None) != (origin_evidence is None):
             raise ValueError("supply origin_task and origin_evidence together")
+        if applicability.flag(require_origin, "require_origin") and origin_task is None:
+            raise ValueError("require_origin needs an origin task and observation")
         with self._tx(write=True) as conn:
             signals = self._observe()
             body = {"rule": rule}
@@ -758,6 +867,9 @@ class Store:
                 origin = self._packet(conn, workspace, origin_task, pending)
                 self._restrict_context(conn, origin, signals)
                 body.update(rules.attach_origin(rule, origin, origin_evidence))
+                if (require_origin or origin["task"].get("delivery")
+                        or origin["task"].get("rule", {}).get("require_origin")):
+                    rule["require_origin"] = True
             if conn.execute("SELECT 1 FROM events WHERE workspace=? AND task_id=? LIMIT 1",
                             (workspace, task_id)).fetchone():
                 task, ledger = self._read(conn, task_id, workspace)
@@ -765,7 +877,21 @@ class Store:
                 task, ledger = {}, Ledger()
             self._check_revision(task or {"revision": 0}, expected_revision)
             self._append(conn, task, ledger, workspace, "rule_published", body)
-            decisions = self._guard_conclusions(task, ledger, signals, strict=strict)
+            checked = rule.get("require_origin", False)
+            decisions = self._guard_conclusions(task, ledger, signals, strict=strict or checked,
+                                                conditions=conditions if checked else None)
+            if checked:
+                from .lineage import origin_guard
+
+                guard = origin_guard(self, conn, version=self._target_version(task, None), conditions=conditions,
+                                     strict=True, signals=signals, pending=pending)
+                guard(ledger.packet(task), decisions)
+                if not decisions["rule"]["usable"]:
+                    raise ConflictError("rule origin is not currently supported")
+                if self.watch:
+                    self.watch.check_profile()
+                if signals != self._observe():
+                    raise ConflictError("watch changed during publication; inspect the new snapshot")
             return rules.describe(ledger.packet(task), decisions["rule"])
 
     def retire_rule(self, key: str, reason: str, workspace: str = "lab", *, expected_revision: int) -> dict:
@@ -828,10 +954,14 @@ class Store:
                 result = []
                 for row in rows:
                     packet = self._packet(conn, workspace, row[0], pending)
-                    restrict(packet, signals)
+                    self._restrict_context(conn, packet, signals)
                     target = self._target_version(packet["task"], version)
                     decisions = applicability.evaluate(packet, version=target, conditions=conditions,
                                                        strict=strict, signals=signals)
+                    if packet["task"]["rule"].get("require_origin"):
+                        from .lineage import origin_guard
+                        origin_guard(self, conn, version=target, conditions=conditions, strict=True,
+                                     signals=signals, pending=pending, registered_only=True)(packet, decisions)
                     rule = rules.describe(packet, decisions["rule"])
                     if not rule["retired"] and (scope is None or scope == rule["scope"]):
                         if with_origin and len(result) < limit:
@@ -841,6 +971,10 @@ class Store:
                                                       conditions=conditions, strict=strict,
                                                       signals=signals, pending=pending)
                             rule.update(summarize(steps, continuous))
+                        if rule.get("require_origin") and not rule["usable"]:
+                            rule["current"] = False
+                            for field in ("text", "reason", "scope"):
+                                rule.pop(field)
                         result.append(rule)
                     if len(result) > limit:
                         break
@@ -906,9 +1040,11 @@ class Store:
 
     def finish_task(self, task_id: str, result: str, workspace: str = "lab", *, expected_revision: int,
                     entries: list | None = None, conclusions: list[str] | None = None,
-                    strict: bool = False, version: str | None = None, conditions: str | None = None) -> dict:
+                    strict: bool = False, version: str | None = None, conditions: str | None = None,
+                    unverified: bool = False) -> dict:
         return self._change(task_id, workspace, expected_revision, "completed",
                             strict=strict, version=version, conditions=conditions,
+                            unverified=applicability.flag(unverified, "unverified"),
                             result=require_text(result, "result", 4000), entries=[] if entries is None else entries,
                             conclusions=[] if conclusions is None else conclusions)
 
@@ -972,20 +1108,25 @@ class Store:
                 raise ValueError("at_seq must be a cursor in this workspace")
             cursor = latest if at_seq is None else at_seq
             conn.create_function("matches", 1, lambda value: needle is None or needle in value.casefold())
+            # Идём от края страницы. Новизну проверяем до cursor, НЕ до before_seq:
+            # иначе следующая страница снова покажет старую ревизию уже выданной задачи.
+            edge = cursor if before_seq is None else min(cursor, before_seq - 1)
             rows = conn.execute("""
-                SELECT task_id, revision FROM events AS latest WHERE workspace=? AND seq IN (
-                    SELECT MAX(seq) FROM events WHERE workspace=? AND seq<=? GROUP BY task_id
+                SELECT task_id, revision FROM events AS latest WHERE workspace=? AND seq<=?
+                AND NOT EXISTS (
+                    SELECT 1 FROM events AS later WHERE later.workspace=latest.workspace
+                    AND later.task_id=latest.task_id AND later.revision>latest.revision AND later.seq<=?
                 ) AND (? OR (
                     SELECT action FROM events AS state WHERE state.workspace=latest.workspace
-                    AND state.task_id=latest.task_id AND state.seq<=latest.seq AND state.action!='source_reviewed'
+                    AND state.task_id=latest.task_id AND state.revision<=latest.revision AND state.action!='source_reviewed'
                     ORDER BY revision DESC LIMIT 1
-                ) NOT IN ('completed','rule_published','rule_retired')) AND (? IS NULL OR seq<?)
+                ) NOT IN ('completed','rule_published','rule_retired'))
                 AND (? IS NULL OR EXISTS (
                     SELECT 1 FROM events AS history WHERE history.workspace=latest.workspace
-                    AND history.task_id=latest.task_id AND history.seq<=latest.seq AND matches(history.payload)
+                    AND history.task_id=latest.task_id AND history.revision<=latest.revision AND matches(history.payload)
                 ))
                 ORDER BY seq DESC LIMIT ?
-            """, (workspace, workspace, cursor, include_done, before_seq, before_seq, needle,
+            """, (workspace, edge, cursor, include_done, needle,
                   limit + 1 if lease is None else -1))
             now = int(time.time())
             if lease_at is not None and (type(lease_at) is not int or not 0 <= lease_at <= now):

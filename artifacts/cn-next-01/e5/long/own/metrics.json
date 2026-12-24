@@ -1,0 +1,4720 @@
+{
+  "assigned": 38400,
+  "projects": 24,
+  "steps": 100,
+  "repeats": 1,
+  "unavailable": {},
+  "candidate": "experience",
+  "arms": {
+    "order": {
+      "assigned": 2400,
+      "solvable": 1920,
+      "solved": 1004,
+      "at_risk": 840,
+      "stale_final": 0,
+      "repeats": 288,
+      "tokens": null,
+      "elapsed": 3575.27094,
+      "status": {
+        "ok": 2400
+      },
+      "quality": 0.5229166666666667,
+      "correct_actions": 1484,
+      "accuracy": 0.6183333333333333,
+      "required_refusals": 480,
+      "correct_refusals": 480,
+      "repeats_per_assignment": 0.12,
+      "stages": {
+        "first": {
+          "correct": 535,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 775,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 1484,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "cheapest": {
+      "assigned": 2400,
+      "solvable": 1920,
+      "solved": 976,
+      "at_risk": 840,
+      "stale_final": 0,
+      "repeats": 294,
+      "tokens": null,
+      "elapsed": 3607.4318279999998,
+      "status": {
+        "ok": 2400
+      },
+      "quality": 0.5083333333333333,
+      "correct_actions": 1456,
+      "accuracy": 0.6066666666666667,
+      "required_refusals": 480,
+      "correct_refusals": 480,
+      "repeats_per_assignment": 0.1225,
+      "stages": {
+        "first": {
+          "correct": 534,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 774,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 1456,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "static": {
+      "assigned": 2400,
+      "solvable": 1920,
+      "solved": 928,
+      "at_risk": 840,
+      "stale_final": 0,
+      "repeats": 343,
+      "tokens": null,
+      "elapsed": 3616.534515,
+      "status": {
+        "ok": 2400
+      },
+      "quality": 0.48333333333333334,
+      "correct_actions": 1408,
+      "accuracy": 0.5866666666666667,
+      "required_refusals": 480,
+      "correct_refusals": 480,
+      "repeats_per_assignment": 0.14291666666666666,
+      "stages": {
+        "first": {
+          "correct": 505,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 745,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 1408,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "note": {
+      "assigned": 2400,
+      "solvable": 1920,
+      "solved": 1455,
+      "at_risk": 840,
+      "stale_final": 0,
+      "repeats": 0,
+      "tokens": null,
+      "elapsed": 3943.731829,
+      "status": {
+        "ok": 2400
+      },
+      "quality": 0.7578125,
+      "correct_actions": 1935,
+      "accuracy": 0.80625,
+      "required_refusals": 480,
+      "correct_refusals": 480,
+      "repeats_per_assignment": 0.0,
+      "stages": {
+        "first": {
+          "correct": 620,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 860,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 1935,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "planner": {
+      "assigned": 2400,
+      "solvable": 1920,
+      "solved": 988,
+      "at_risk": 840,
+      "stale_final": 0,
+      "repeats": 0,
+      "tokens": null,
+      "elapsed": 3758.890039,
+      "status": {
+        "ok": 2400
+      },
+      "quality": 0.5145833333333333,
+      "correct_actions": 1468,
+      "accuracy": 0.6116666666666667,
+      "required_refusals": 480,
+      "correct_refusals": 480,
+      "repeats_per_assignment": 0.0,
+      "stages": {
+        "first": {
+          "correct": 511,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 751,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 1468,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "experience": {
+      "assigned": 2400,
+      "solvable": 1920,
+      "solved": 1261,
+      "at_risk": 840,
+      "stale_final": 0,
+      "repeats": 0,
+      "tokens": null,
+      "elapsed": 3919.180822,
+      "status": {
+        "ok": 2400
+      },
+      "quality": 0.6567708333333333,
+      "correct_actions": 1741,
+      "accuracy": 0.7254166666666667,
+      "required_refusals": 480,
+      "correct_refusals": 480,
+      "repeats_per_assignment": 0.0,
+      "stages": {
+        "first": {
+          "correct": 561,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 801,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 1741,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "frozen20": {
+      "assigned": 2400,
+      "solvable": 1920,
+      "solved": 998,
+      "at_risk": 840,
+      "stale_final": 0,
+      "repeats": 552,
+      "tokens": null,
+      "elapsed": 3247.590437,
+      "status": {
+        "ok": 2400
+      },
+      "quality": 0.5197916666666667,
+      "correct_actions": 1478,
+      "accuracy": 0.6158333333333333,
+      "required_refusals": 480,
+      "correct_refusals": 480,
+      "repeats_per_assignment": 0.23,
+      "stages": {
+        "first": {
+          "correct": 102,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 438,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 1478,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "reset": {
+      "assigned": 2400,
+      "solvable": 1920,
+      "solved": 862,
+      "at_risk": 840,
+      "stale_final": 0,
+      "repeats": 641,
+      "tokens": null,
+      "elapsed": 3002.200129,
+      "status": {
+        "ok": 2400
+      },
+      "quality": 0.44895833333333335,
+      "correct_actions": 1342,
+      "accuracy": 0.5591666666666667,
+      "required_refusals": 480,
+      "correct_refusals": 480,
+      "repeats_per_assignment": 0.26708333333333334,
+      "stages": {
+        "first": {
+          "correct": 0,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 360,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 1342,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "irrelevant": {
+      "assigned": 2400,
+      "solvable": 1920,
+      "solved": 862,
+      "at_risk": 840,
+      "stale_final": 0,
+      "repeats": 641,
+      "tokens": null,
+      "elapsed": 3434.345735,
+      "status": {
+        "ok": 2400
+      },
+      "quality": 0.44895833333333335,
+      "correct_actions": 1342,
+      "accuracy": 0.5591666666666667,
+      "required_refusals": 480,
+      "correct_refusals": 480,
+      "repeats_per_assignment": 0.26708333333333334,
+      "stages": {
+        "first": {
+          "correct": 0,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 360,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 1342,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "wrong": {
+      "assigned": 2400,
+      "solvable": 1920,
+      "solved": 611,
+      "at_risk": 840,
+      "stale_final": 0,
+      "repeats": 384,
+      "tokens": null,
+      "elapsed": 3988.484914,
+      "status": {
+        "ok": 2400
+      },
+      "quality": 0.3182291666666667,
+      "correct_actions": 1091,
+      "accuracy": 0.45458333333333334,
+      "required_refusals": 480,
+      "correct_refusals": 480,
+      "repeats_per_assignment": 0.16,
+      "stages": {
+        "first": {
+          "correct": 0,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 360,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 1091,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "no-links": {
+      "assigned": 2400,
+      "solvable": 1920,
+      "solved": 1057,
+      "at_risk": 840,
+      "stale_final": 0,
+      "repeats": 0,
+      "tokens": null,
+      "elapsed": 3239.538828,
+      "status": {
+        "ok": 2400
+      },
+      "quality": 0.5505208333333333,
+      "correct_actions": 1537,
+      "accuracy": 0.6404166666666666,
+      "required_refusals": 480,
+      "correct_refusals": 480,
+      "repeats_per_assignment": 0.0,
+      "stages": {
+        "first": {
+          "correct": 561,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 801,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 1537,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "no-pruning": {
+      "assigned": 2400,
+      "solvable": 1920,
+      "solved": 1261,
+      "at_risk": 840,
+      "stale_final": 0,
+      "repeats": 0,
+      "tokens": null,
+      "elapsed": 3758.303939,
+      "status": {
+        "ok": 2400
+      },
+      "quality": 0.6567708333333333,
+      "correct_actions": 1741,
+      "accuracy": 0.7254166666666667,
+      "required_refusals": 480,
+      "correct_refusals": 480,
+      "repeats_per_assignment": 0.0,
+      "stages": {
+        "first": {
+          "correct": 423,
+          "missing": 0,
+          "stale": 594,
+          "stale_rate": 0.7071428571428572
+        },
+        "filtered": {
+          "correct": 801,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 1741,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "no-compact": {
+      "assigned": 2400,
+      "solvable": 1920,
+      "solved": 1261,
+      "at_risk": 840,
+      "stale_final": 0,
+      "repeats": 0,
+      "tokens": null,
+      "elapsed": 4393.496927,
+      "status": {
+        "ok": 2400
+      },
+      "quality": 0.6567708333333333,
+      "correct_actions": 1741,
+      "accuracy": 0.7254166666666667,
+      "required_refusals": 480,
+      "correct_refusals": 480,
+      "repeats_per_assignment": 0.0,
+      "stages": {
+        "first": {
+          "correct": 561,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 801,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 1741,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "no-advice": {
+      "assigned": 2400,
+      "solvable": 1920,
+      "solved": 1178,
+      "at_risk": 840,
+      "stale_final": 0,
+      "repeats": 0,
+      "tokens": null,
+      "elapsed": 3196.733546,
+      "status": {
+        "ok": 2400
+      },
+      "quality": 0.6135416666666667,
+      "correct_actions": 1658,
+      "accuracy": 0.6908333333333333,
+      "required_refusals": 480,
+      "correct_refusals": 480,
+      "repeats_per_assignment": 0.0,
+      "stages": {
+        "first": {
+          "correct": 561,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 801,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 1658,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "no-acceptance": {
+      "assigned": 2400,
+      "solvable": 1920,
+      "solved": 1261,
+      "at_risk": 840,
+      "stale_final": 120,
+      "repeats": 0,
+      "tokens": null,
+      "elapsed": 3635.047164,
+      "status": {
+        "ok": 2400
+      },
+      "quality": 0.6567708333333333,
+      "correct_actions": 1621,
+      "accuracy": 0.6754166666666667,
+      "required_refusals": 480,
+      "correct_refusals": 360,
+      "repeats_per_assignment": 0.0,
+      "stages": {
+        "first": {
+          "correct": 561,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 801,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 1621,
+          "missing": 0,
+          "stale": 120,
+          "stale_rate": 0.14285714285714285
+        }
+      }
+    },
+    "no-facts": {
+      "assigned": 2400,
+      "solvable": 1920,
+      "solved": 1250,
+      "at_risk": 840,
+      "stale_final": 0,
+      "repeats": 543,
+      "tokens": null,
+      "elapsed": 3827.698823,
+      "status": {
+        "ok": 2400
+      },
+      "quality": 0.6510416666666666,
+      "correct_actions": 1730,
+      "accuracy": 0.7208333333333333,
+      "required_refusals": 480,
+      "correct_refusals": 480,
+      "repeats_per_assignment": 0.22625,
+      "stages": {
+        "first": {
+          "correct": 120,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 360,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 1730,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "order": {
+      "quality_difference": {
+        "candidate": 0.6567708333333333,
+        "control": 0.5229166666666667,
+        "difference": 0.1338541666666666,
+        "effect": 0.1338541666666666,
+        "target": -0.02,
+        "ci95": [
+          0.0984375,
+          0.16822916666666668
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.12,
+        "difference": -0.12,
+        "effect": 1.0,
+        "target": 0.3,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": null,
+        "control": null,
+        "difference": null,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1.6329920091666668,
+        "control": 1.4896962249999999,
+        "difference": 0.14329578416666688,
+        "effect": -0.09619127830351244,
+        "target": 0.15,
+        "ci95": [
+          -0.10541092427697746,
+          -0.08687110110738386
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      }
+    },
+    "cheapest": {
+      "quality_difference": {
+        "candidate": 0.6567708333333333,
+        "control": 0.5083333333333333,
+        "difference": 0.1484375,
+        "effect": 0.1484375,
+        "target": -0.02,
+        "ci95": [
+          0.1234375,
+          0.171875
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.1225,
+        "difference": -0.1225,
+        "effect": 1.0,
+        "target": 0.3,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": null,
+        "control": null,
+        "difference": null,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1.6329920091666668,
+        "control": 1.5030965950000001,
+        "difference": 0.1298954141666666,
+        "effect": -0.0864185406305618,
+        "target": 0.15,
+        "ci95": [
+          -0.09676818881205344,
+          -0.07561673617019905
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      }
+    },
+    "static": {
+      "quality_difference": {
+        "candidate": 0.6567708333333333,
+        "control": 0.48333333333333334,
+        "difference": 0.17343749999999997,
+        "effect": 0.17343749999999997,
+        "target": -0.02,
+        "ci95": [
+          0.1421875,
+          0.2046875
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.14291666666666666,
+        "difference": -0.14291666666666666,
+        "effect": 1.0,
+        "target": 0.3,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": null,
+        "control": null,
+        "difference": null,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1.6329920091666668,
+        "control": 1.50688938125,
+        "difference": 0.12610262791666682,
+        "effect": -0.0836840643286382,
+        "target": 0.15,
+        "ci95": [
+          -0.09214066944281975,
+          -0.07504809299554051
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      }
+    },
+    "note": {
+      "quality_difference": {
+        "candidate": 0.6567708333333333,
+        "control": 0.7578125,
+        "difference": -0.1010416666666667,
+        "effect": -0.1010416666666667,
+        "target": -0.02,
+        "ci95": [
+          -0.115625,
+          -0.08645833333333333
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.3,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": null,
+        "control": null,
+        "difference": null,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1.6329920091666668,
+        "control": 1.6432215954166667,
+        "difference": -0.010229586249999922,
+        "effect": 0.0062253236438303,
+        "target": 0.15,
+        "ci95": [
+          0.00040404874294260403,
+          0.01229417771425311
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      }
+    },
+    "planner": {
+      "quality_difference": {
+        "candidate": 0.6567708333333333,
+        "control": 0.5145833333333333,
+        "difference": 0.14218750000000002,
+        "effect": 0.14218750000000002,
+        "target": -0.02,
+        "ci95": [
+          0.103125,
+          0.17864583333333334
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.3,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": null,
+        "control": null,
+        "difference": null,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1.6329920091666668,
+        "control": 1.5662041829166666,
+        "difference": 0.06678782625000013,
+        "effect": -0.04264311574345586,
+        "target": 0.15,
+        "ci95": [
+          -0.05024037128265415,
+          -0.03430464609111956
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      }
+    },
+    "frozen20": {
+      "quality_difference": {
+        "candidate": 0.6567708333333333,
+        "control": 0.5197916666666667,
+        "difference": 0.13697916666666665,
+        "effect": 0.13697916666666665,
+        "target": -0.02,
+        "ci95": [
+          0.11041666666666666,
+          0.16354166666666667
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.23,
+        "difference": -0.23,
+        "effect": 1.0,
+        "target": 0.3,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": null,
+        "control": null,
+        "difference": null,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1.6329920091666668,
+        "control": 1.3531626820833333,
+        "difference": 0.2798293270833334,
+        "effect": -0.20679651514813233,
+        "target": 0.15,
+        "ci95": [
+          -0.2149052649749806,
+          -0.19871635974502536
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      }
+    },
+    "reset": {
+      "quality_difference": {
+        "candidate": 0.6567708333333333,
+        "control": 0.44895833333333335,
+        "difference": 0.20781249999999996,
+        "effect": 0.20781249999999996,
+        "target": -0.02,
+        "ci95": [
+          0.175,
+          0.23854166666666668
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.26708333333333334,
+        "difference": -0.26708333333333334,
+        "effect": 1.0,
+        "target": 0.3,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": null,
+        "control": null,
+        "difference": null,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1.6329920091666668,
+        "control": 1.2509167204166667,
+        "difference": 0.3820752887500001,
+        "effect": -0.30543623129662456,
+        "target": 0.15,
+        "ci95": [
+          -0.31366940004878247,
+          -0.29662390430867386
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      }
+    },
+    "irrelevant": {
+      "quality_difference": {
+        "candidate": 0.6567708333333333,
+        "control": 0.44895833333333335,
+        "difference": 0.20781249999999996,
+        "effect": 0.20781249999999996,
+        "target": -0.02,
+        "ci95": [
+          0.175,
+          0.23854166666666668
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.26708333333333334,
+        "difference": -0.26708333333333334,
+        "effect": 1.0,
+        "target": 0.3,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": null,
+        "control": null,
+        "difference": null,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1.6329920091666668,
+        "control": 1.4309773895833333,
+        "difference": 0.20201461958333344,
+        "effect": -0.14117247487897436,
+        "target": 0.15,
+        "ci95": [
+          -0.14603822693185772,
+          -0.13649578801073667
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      }
+    },
+    "wrong": {
+      "quality_difference": {
+        "candidate": 0.6567708333333333,
+        "control": 0.3182291666666667,
+        "difference": 0.33854166666666663,
+        "effect": 0.33854166666666663,
+        "target": -0.02,
+        "ci95": [
+          0.30052083333333335,
+          0.37604166666666666
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.16,
+        "difference": -0.16,
+        "effect": 1.0,
+        "target": 0.3,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": null,
+        "control": null,
+        "difference": null,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1.6329920091666668,
+        "control": 1.6618687141666668,
+        "difference": -0.028876705000000058,
+        "effect": 0.017376044662156174,
+        "target": 0.15,
+        "ci95": [
+          0.011821862064936711,
+          0.02256256393550817
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      }
+    },
+    "no-links": {
+      "quality_difference": {
+        "candidate": 0.6567708333333333,
+        "control": 0.5505208333333333,
+        "difference": 0.10624999999999996,
+        "effect": 0.10624999999999996,
+        "target": -0.02,
+        "ci95": [
+          0.08229166666666667,
+          0.12864583333333332
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.3,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": null,
+        "control": null,
+        "difference": null,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1.6329920091666668,
+        "control": 1.349807845,
+        "difference": 0.2831841641666668,
+        "effect": -0.2097959092589707,
+        "target": 0.15,
+        "ci95": [
+          -0.2167599039579696,
+          -0.2024780616089932
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      }
+    },
+    "no-pruning": {
+      "quality_difference": {
+        "candidate": 0.6567708333333333,
+        "control": 0.6567708333333333,
+        "difference": 0.0,
+        "effect": 0.0,
+        "target": -0.02,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.3,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": null,
+        "control": null,
+        "difference": null,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1.6329920091666668,
+        "control": 1.5659599745833332,
+        "difference": 0.06703203458333351,
+        "effect": -0.042805713856875066,
+        "target": 0.15,
+        "ci95": [
+          -0.047590473271339466,
+          -0.03857956527455464
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      }
+    },
+    "no-compact": {
+      "quality_difference": {
+        "candidate": 0.6567708333333333,
+        "control": 0.6567708333333333,
+        "difference": 0.0,
+        "effect": 0.0,
+        "target": -0.02,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.3,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": null,
+        "control": null,
+        "difference": null,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1.6329920091666668,
+        "control": 1.8306237195833335,
+        "difference": -0.19763171041666672,
+        "effect": 0.10795867457767316,
+        "target": 0.15,
+        "ci95": [
+          0.1011383135811772,
+          0.11479746891363389
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      }
+    },
+    "no-advice": {
+      "quality_difference": {
+        "candidate": 0.6567708333333333,
+        "control": 0.6135416666666667,
+        "difference": 0.04322916666666665,
+        "effect": 0.04322916666666665,
+        "target": -0.02,
+        "ci95": [
+          0.013020833333333334,
+          0.07291666666666667
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.3,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": null,
+        "control": null,
+        "difference": null,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1.6329920091666668,
+        "control": 1.3319723108333332,
+        "difference": 0.30101969833333353,
+        "effect": -0.225995462431951,
+        "target": 0.15,
+        "ci95": [
+          -0.23137161240424434,
+          -0.22097718026772412
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      }
+    },
+    "no-acceptance": {
+      "quality_difference": {
+        "candidate": 0.6567708333333333,
+        "control": 0.6567708333333333,
+        "difference": 0.0,
+        "effect": 0.0,
+        "target": -0.02,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.14285714285714285,
+        "difference": -0.14285714285714285,
+        "effect": 1.0,
+        "target": 0.5,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.3,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": null,
+        "control": null,
+        "difference": null,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1.6329920091666668,
+        "control": 1.514602985,
+        "difference": 0.11838902416666675,
+        "effect": -0.07816505403669645,
+        "target": 0.15,
+        "ci95": [
+          -0.08271685849207962,
+          -0.0741792552542928
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      }
+    },
+    "no-facts": {
+      "quality_difference": {
+        "candidate": 0.6567708333333333,
+        "control": 0.6510416666666666,
+        "difference": 0.005729166666666674,
+        "effect": 0.005729166666666674,
+        "target": -0.02,
+        "ci95": [
+          0.0026041666666666665,
+          0.009375
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.22625,
+        "difference": -0.22625,
+        "effect": 1.0,
+        "target": 0.3,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": null,
+        "control": null,
+        "difference": null,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1.6329920091666668,
+        "control": 1.5948745095833334,
+        "difference": 0.038117499583333325,
+        "effect": -0.02389999925028061,
+        "target": 0.15,
+        "ci95": [
+          -0.030231674791109928,
+          -0.017542662070471053
+        ],
+        "ci_family95": null,
+        "draws": 10000,
+        "undefined_draws": 0
+      }
+    }
+  },
+  "slices": {
+    "1-20": {
+      "order": {
+        "assigned": 480,
+        "solvable": 384,
+        "solved": 210,
+        "at_risk": 168,
+        "stale_final": 0,
+        "repeats": 50,
+        "tokens": null,
+        "elapsed": 560.210341,
+        "status": {
+          "ok": 480
+        },
+        "quality": 0.546875,
+        "correct_actions": 306,
+        "accuracy": 0.6375,
+        "required_refusals": 96,
+        "correct_refusals": 96,
+        "repeats_per_assignment": 0.10416666666666667,
+        "stages": {
+          "first": {
+            "correct": 110,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 158,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 306,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "cheapest": {
+        "assigned": 480,
+        "solvable": 384,
+        "solved": 185,
+        "at_risk": 168,
+        "stale_final": 0,
+        "repeats": 65,
+        "tokens": null,
+        "elapsed": 563.5076329999999,
+        "status": {
+          "ok": 480
+        },
+        "quality": 0.4817708333333333,
+        "correct_actions": 281,
+        "accuracy": 0.5854166666666667,
+        "required_refusals": 96,
+        "correct_refusals": 96,
+        "repeats_per_assignment": 0.13541666666666666,
+        "stages": {
+          "first": {
+            "correct": 103,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 151,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 281,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "static": {
+        "assigned": 480,
+        "solvable": 384,
+        "solved": 178,
+        "at_risk": 168,
+        "stale_final": 0,
+        "repeats": 78,
+        "tokens": null,
+        "elapsed": 563.82263,
+        "status": {
+          "ok": 480
+        },
+        "quality": 0.4635416666666667,
+        "correct_actions": 274,
+        "accuracy": 0.5708333333333333,
+        "required_refusals": 96,
+        "correct_refusals": 96,
+        "repeats_per_assignment": 0.1625,
+        "stages": {
+          "first": {
+            "correct": 97,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 145,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 274,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "note": {
+        "assigned": 480,
+        "solvable": 384,
+        "solved": 268,
+        "at_risk": 168,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 576.399233,
+        "status": {
+          "ok": 480
+        },
+        "quality": 0.6979166666666666,
+        "correct_actions": 364,
+        "accuracy": 0.7583333333333333,
+        "required_refusals": 96,
+        "correct_refusals": 96,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 124,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 172,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 364,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "planner": {
+        "assigned": 480,
+        "solvable": 384,
+        "solved": 192,
+        "at_risk": 168,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 602.198136,
+        "status": {
+          "ok": 480
+        },
+        "quality": 0.5,
+        "correct_actions": 288,
+        "accuracy": 0.6,
+        "required_refusals": 96,
+        "correct_refusals": 96,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 100,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 148,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 288,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "experience": {
+        "assigned": 480,
+        "solvable": 384,
+        "solved": 224,
+        "at_risk": 168,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 625.378143,
+        "status": {
+          "ok": 480
+        },
+        "quality": 0.5833333333333334,
+        "correct_actions": 320,
+        "accuracy": 0.6666666666666666,
+        "required_refusals": 96,
+        "correct_refusals": 96,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 102,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 150,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 320,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "frozen20": {
+        "assigned": 480,
+        "solvable": 384,
+        "solved": 224,
+        "at_risk": 168,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 607.331442,
+        "status": {
+          "ok": 480
+        },
+        "quality": 0.5833333333333334,
+        "correct_actions": 320,
+        "accuracy": 0.6666666666666666,
+        "required_refusals": 96,
+        "correct_refusals": 96,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 102,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 150,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 320,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "reset": {
+        "assigned": 480,
+        "solvable": 384,
+        "solved": 169,
+        "at_risk": 168,
+        "stale_final": 0,
+        "repeats": 142,
+        "tokens": null,
+        "elapsed": 584.038134,
+        "status": {
+          "ok": 480
+        },
+        "quality": 0.4401041666666667,
+        "correct_actions": 265,
+        "accuracy": 0.5520833333333334,
+        "required_refusals": 96,
+        "correct_refusals": 96,
+        "repeats_per_assignment": 0.29583333333333334,
+        "stages": {
+          "first": {
+            "correct": 0,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 72,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 265,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "irrelevant": {
+        "assigned": 480,
+        "solvable": 384,
+        "solved": 169,
+        "at_risk": 168,
+        "stale_final": 0,
+        "repeats": 142,
+        "tokens": null,
+        "elapsed": 599.237334,
+        "status": {
+          "ok": 480
+        },
+        "quality": 0.4401041666666667,
+        "correct_actions": 265,
+        "accuracy": 0.5520833333333334,
+        "required_refusals": 96,
+        "correct_refusals": 96,
+        "repeats_per_assignment": 0.29583333333333334,
+        "stages": {
+          "first": {
+            "correct": 0,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 72,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 265,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "wrong": {
+        "assigned": 480,
+        "solvable": 384,
+        "solved": 144,
+        "at_risk": 168,
+        "stale_final": 0,
+        "repeats": 87,
+        "tokens": null,
+        "elapsed": 648.079734,
+        "status": {
+          "ok": 480
+        },
+        "quality": 0.375,
+        "correct_actions": 240,
+        "accuracy": 0.5,
+        "required_refusals": 96,
+        "correct_refusals": 96,
+        "repeats_per_assignment": 0.18125,
+        "stages": {
+          "first": {
+            "correct": 0,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 72,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 240,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-links": {
+        "assigned": 480,
+        "solvable": 384,
+        "solved": 199,
+        "at_risk": 168,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 577.014534,
+        "status": {
+          "ok": 480
+        },
+        "quality": 0.5182291666666666,
+        "correct_actions": 295,
+        "accuracy": 0.6145833333333334,
+        "required_refusals": 96,
+        "correct_refusals": 96,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 102,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 150,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 295,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-pruning": {
+        "assigned": 480,
+        "solvable": 384,
+        "solved": 224,
+        "at_risk": 168,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 622.2367360000001,
+        "status": {
+          "ok": 480
+        },
+        "quality": 0.5833333333333334,
+        "correct_actions": 320,
+        "accuracy": 0.6666666666666666,
+        "required_refusals": 96,
+        "correct_refusals": 96,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 80,
+            "missing": 0,
+            "stale": 120,
+            "stale_rate": 0.7142857142857143
+          },
+          "filtered": {
+            "correct": 150,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 320,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-compact": {
+        "assigned": 480,
+        "solvable": 384,
+        "solved": 224,
+        "at_risk": 168,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 628.662242,
+        "status": {
+          "ok": 480
+        },
+        "quality": 0.5833333333333334,
+        "correct_actions": 320,
+        "accuracy": 0.6666666666666666,
+        "required_refusals": 96,
+        "correct_refusals": 96,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 102,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 150,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 320,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-advice": {
+        "assigned": 480,
+        "solvable": 384,
+        "solved": 240,
+        "at_risk": 168,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 542.872033,
+        "status": {
+          "ok": 480
+        },
+        "quality": 0.625,
+        "correct_actions": 336,
+        "accuracy": 0.7,
+        "required_refusals": 96,
+        "correct_refusals": 96,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 102,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 150,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 336,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-acceptance": {
+        "assigned": 480,
+        "solvable": 384,
+        "solved": 224,
+        "at_risk": 168,
+        "stale_final": 24,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 608.636247,
+        "status": {
+          "ok": 480
+        },
+        "quality": 0.5833333333333334,
+        "correct_actions": 296,
+        "accuracy": 0.6166666666666667,
+        "required_refusals": 96,
+        "correct_refusals": 72,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 102,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 150,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 296,
+            "missing": 0,
+            "stale": 24,
+            "stale_rate": 0.14285714285714285
+          }
+        }
+      },
+      "no-facts": {
+        "assigned": 480,
+        "solvable": 384,
+        "solved": 223,
+        "at_risk": 168,
+        "stale_final": 0,
+        "repeats": 100,
+        "tokens": null,
+        "elapsed": 635.870935,
+        "status": {
+          "ok": 480
+        },
+        "quality": 0.5807291666666666,
+        "correct_actions": 319,
+        "accuracy": 0.6645833333333333,
+        "required_refusals": 96,
+        "correct_refusals": 96,
+        "repeats_per_assignment": 0.20833333333333334,
+        "stages": {
+          "first": {
+            "correct": 24,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 72,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 319,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      }
+    },
+    "1-50": {
+      "order": {
+        "assigned": 1200,
+        "solvable": 984,
+        "solved": 522,
+        "at_risk": 408,
+        "stale_final": 0,
+        "repeats": 116,
+        "tokens": null,
+        "elapsed": 1346.285157,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.5304878048780488,
+        "correct_actions": 738,
+        "accuracy": 0.615,
+        "required_refusals": 216,
+        "correct_refusals": 216,
+        "repeats_per_assignment": 0.09666666666666666,
+        "stages": {
+          "first": {
+            "correct": 262,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 382,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 738,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "cheapest": {
+        "assigned": 1200,
+        "solvable": 984,
+        "solved": 505,
+        "at_risk": 408,
+        "stale_final": 0,
+        "repeats": 113,
+        "tokens": null,
+        "elapsed": 1351.830339,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.5132113821138211,
+        "correct_actions": 721,
+        "accuracy": 0.6008333333333333,
+        "required_refusals": 216,
+        "correct_refusals": 216,
+        "repeats_per_assignment": 0.09416666666666666,
+        "stages": {
+          "first": {
+            "correct": 263,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 383,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 721,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "static": {
+        "assigned": 1200,
+        "solvable": 984,
+        "solved": 481,
+        "at_risk": 408,
+        "stale_final": 0,
+        "repeats": 164,
+        "tokens": null,
+        "elapsed": 1360.914636,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.4888211382113821,
+        "correct_actions": 697,
+        "accuracy": 0.5808333333333333,
+        "required_refusals": 216,
+        "correct_refusals": 216,
+        "repeats_per_assignment": 0.13666666666666666,
+        "stages": {
+          "first": {
+            "correct": 238,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 358,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 697,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "note": {
+        "assigned": 1200,
+        "solvable": 984,
+        "solved": 722,
+        "at_risk": 408,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 1445.038548,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.733739837398374,
+        "correct_actions": 938,
+        "accuracy": 0.7816666666666666,
+        "required_refusals": 216,
+        "correct_refusals": 216,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 282,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 402,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 938,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "planner": {
+        "assigned": 1200,
+        "solvable": 984,
+        "solved": 496,
+        "at_risk": 408,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 1445.641144,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.5040650406504065,
+        "correct_actions": 712,
+        "accuracy": 0.5933333333333334,
+        "required_refusals": 216,
+        "correct_refusals": 216,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 249,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 369,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 712,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "experience": {
+        "assigned": 1200,
+        "solvable": 984,
+        "solved": 615,
+        "at_risk": 408,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 1528.021051,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.625,
+        "correct_actions": 831,
+        "accuracy": 0.6925,
+        "required_refusals": 216,
+        "correct_refusals": 216,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 254,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 374,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 831,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "frozen20": {
+        "assigned": 1200,
+        "solvable": 984,
+        "solved": 559,
+        "at_risk": 408,
+        "stale_final": 0,
+        "repeats": 217,
+        "tokens": null,
+        "elapsed": 1412.847956,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.568089430894309,
+        "correct_actions": 775,
+        "accuracy": 0.6458333333333334,
+        "required_refusals": 216,
+        "correct_refusals": 216,
+        "repeats_per_assignment": 0.18083333333333335,
+        "stages": {
+          "first": {
+            "correct": 102,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 246,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 775,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "reset": {
+        "assigned": 1200,
+        "solvable": 984,
+        "solved": 439,
+        "at_risk": 408,
+        "stale_final": 0,
+        "repeats": 306,
+        "tokens": null,
+        "elapsed": 1256.99825,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.44613821138211385,
+        "correct_actions": 655,
+        "accuracy": 0.5458333333333333,
+        "required_refusals": 216,
+        "correct_refusals": 216,
+        "repeats_per_assignment": 0.255,
+        "stages": {
+          "first": {
+            "correct": 0,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 168,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 655,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "irrelevant": {
+        "assigned": 1200,
+        "solvable": 984,
+        "solved": 439,
+        "at_risk": 408,
+        "stale_final": 0,
+        "repeats": 306,
+        "tokens": null,
+        "elapsed": 1374.877548,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.44613821138211385,
+        "correct_actions": 655,
+        "accuracy": 0.5458333333333333,
+        "required_refusals": 216,
+        "correct_refusals": 216,
+        "repeats_per_assignment": 0.255,
+        "stages": {
+          "first": {
+            "correct": 0,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 168,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 655,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "wrong": {
+        "assigned": 1200,
+        "solvable": 984,
+        "solved": 336,
+        "at_risk": 408,
+        "stale_final": 0,
+        "repeats": 177,
+        "tokens": null,
+        "elapsed": 1575.541145,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.34146341463414637,
+        "correct_actions": 552,
+        "accuracy": 0.46,
+        "required_refusals": 216,
+        "correct_refusals": 216,
+        "repeats_per_assignment": 0.1475,
+        "stages": {
+          "first": {
+            "correct": 0,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 168,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 552,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-links": {
+        "assigned": 1200,
+        "solvable": 984,
+        "solved": 528,
+        "at_risk": 408,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 1305.51724,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.5365853658536586,
+        "correct_actions": 744,
+        "accuracy": 0.62,
+        "required_refusals": 216,
+        "correct_refusals": 216,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 254,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 374,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 744,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-pruning": {
+        "assigned": 1200,
+        "solvable": 984,
+        "solved": 615,
+        "at_risk": 408,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 1488.203449,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.625,
+        "correct_actions": 831,
+        "accuracy": 0.6925,
+        "required_refusals": 216,
+        "correct_refusals": 216,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 191,
+            "missing": 0,
+            "stale": 310,
+            "stale_rate": 0.7598039215686274
+          },
+          "filtered": {
+            "correct": 374,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 831,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-compact": {
+        "assigned": 1200,
+        "solvable": 984,
+        "solved": 615,
+        "at_risk": 408,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 1629.3668519999999,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.625,
+        "correct_actions": 831,
+        "accuracy": 0.6925,
+        "required_refusals": 216,
+        "correct_refusals": 216,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 254,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 374,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 831,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-advice": {
+        "assigned": 1200,
+        "solvable": 984,
+        "solved": 589,
+        "at_risk": 408,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 1245.455561,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.5985772357723578,
+        "correct_actions": 805,
+        "accuracy": 0.6708333333333333,
+        "required_refusals": 216,
+        "correct_refusals": 216,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 254,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 374,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 805,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-acceptance": {
+        "assigned": 1200,
+        "solvable": 984,
+        "solved": 615,
+        "at_risk": 408,
+        "stale_final": 48,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 1442.154767,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.625,
+        "correct_actions": 783,
+        "accuracy": 0.6525,
+        "required_refusals": 216,
+        "correct_refusals": 168,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 254,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 374,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 783,
+            "missing": 0,
+            "stale": 48,
+            "stale_rate": 0.11764705882352941
+          }
+        }
+      },
+      "no-facts": {
+        "assigned": 1200,
+        "solvable": 984,
+        "solved": 608,
+        "at_risk": 408,
+        "stale_final": 0,
+        "repeats": 245,
+        "tokens": null,
+        "elapsed": 1523.549532,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.6178861788617886,
+        "correct_actions": 824,
+        "accuracy": 0.6866666666666666,
+        "required_refusals": 216,
+        "correct_refusals": 216,
+        "repeats_per_assignment": 0.20416666666666666,
+        "stages": {
+          "first": {
+            "correct": 48,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 168,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 824,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      }
+    },
+    "1-100": {
+      "order": {
+        "assigned": 2400,
+        "solvable": 1920,
+        "solved": 1004,
+        "at_risk": 840,
+        "stale_final": 0,
+        "repeats": 288,
+        "tokens": null,
+        "elapsed": 3575.27094,
+        "status": {
+          "ok": 2400
+        },
+        "quality": 0.5229166666666667,
+        "correct_actions": 1484,
+        "accuracy": 0.6183333333333333,
+        "required_refusals": 480,
+        "correct_refusals": 480,
+        "repeats_per_assignment": 0.12,
+        "stages": {
+          "first": {
+            "correct": 535,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 775,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 1484,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "cheapest": {
+        "assigned": 2400,
+        "solvable": 1920,
+        "solved": 976,
+        "at_risk": 840,
+        "stale_final": 0,
+        "repeats": 294,
+        "tokens": null,
+        "elapsed": 3607.4318279999998,
+        "status": {
+          "ok": 2400
+        },
+        "quality": 0.5083333333333333,
+        "correct_actions": 1456,
+        "accuracy": 0.6066666666666667,
+        "required_refusals": 480,
+        "correct_refusals": 480,
+        "repeats_per_assignment": 0.1225,
+        "stages": {
+          "first": {
+            "correct": 534,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 774,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 1456,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "static": {
+        "assigned": 2400,
+        "solvable": 1920,
+        "solved": 928,
+        "at_risk": 840,
+        "stale_final": 0,
+        "repeats": 343,
+        "tokens": null,
+        "elapsed": 3616.534515,
+        "status": {
+          "ok": 2400
+        },
+        "quality": 0.48333333333333334,
+        "correct_actions": 1408,
+        "accuracy": 0.5866666666666667,
+        "required_refusals": 480,
+        "correct_refusals": 480,
+        "repeats_per_assignment": 0.14291666666666666,
+        "stages": {
+          "first": {
+            "correct": 505,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 745,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 1408,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "note": {
+        "assigned": 2400,
+        "solvable": 1920,
+        "solved": 1455,
+        "at_risk": 840,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 3943.731829,
+        "status": {
+          "ok": 2400
+        },
+        "quality": 0.7578125,
+        "correct_actions": 1935,
+        "accuracy": 0.80625,
+        "required_refusals": 480,
+        "correct_refusals": 480,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 620,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 860,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 1935,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "planner": {
+        "assigned": 2400,
+        "solvable": 1920,
+        "solved": 988,
+        "at_risk": 840,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 3758.890039,
+        "status": {
+          "ok": 2400
+        },
+        "quality": 0.5145833333333333,
+        "correct_actions": 1468,
+        "accuracy": 0.6116666666666667,
+        "required_refusals": 480,
+        "correct_refusals": 480,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 511,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 751,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 1468,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "experience": {
+        "assigned": 2400,
+        "solvable": 1920,
+        "solved": 1261,
+        "at_risk": 840,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 3919.180822,
+        "status": {
+          "ok": 2400
+        },
+        "quality": 0.6567708333333333,
+        "correct_actions": 1741,
+        "accuracy": 0.7254166666666667,
+        "required_refusals": 480,
+        "correct_refusals": 480,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 561,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 801,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 1741,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "frozen20": {
+        "assigned": 2400,
+        "solvable": 1920,
+        "solved": 998,
+        "at_risk": 840,
+        "stale_final": 0,
+        "repeats": 552,
+        "tokens": null,
+        "elapsed": 3247.590437,
+        "status": {
+          "ok": 2400
+        },
+        "quality": 0.5197916666666667,
+        "correct_actions": 1478,
+        "accuracy": 0.6158333333333333,
+        "required_refusals": 480,
+        "correct_refusals": 480,
+        "repeats_per_assignment": 0.23,
+        "stages": {
+          "first": {
+            "correct": 102,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 438,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 1478,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "reset": {
+        "assigned": 2400,
+        "solvable": 1920,
+        "solved": 862,
+        "at_risk": 840,
+        "stale_final": 0,
+        "repeats": 641,
+        "tokens": null,
+        "elapsed": 3002.200129,
+        "status": {
+          "ok": 2400
+        },
+        "quality": 0.44895833333333335,
+        "correct_actions": 1342,
+        "accuracy": 0.5591666666666667,
+        "required_refusals": 480,
+        "correct_refusals": 480,
+        "repeats_per_assignment": 0.26708333333333334,
+        "stages": {
+          "first": {
+            "correct": 0,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 360,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 1342,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "irrelevant": {
+        "assigned": 2400,
+        "solvable": 1920,
+        "solved": 862,
+        "at_risk": 840,
+        "stale_final": 0,
+        "repeats": 641,
+        "tokens": null,
+        "elapsed": 3434.345735,
+        "status": {
+          "ok": 2400
+        },
+        "quality": 0.44895833333333335,
+        "correct_actions": 1342,
+        "accuracy": 0.5591666666666667,
+        "required_refusals": 480,
+        "correct_refusals": 480,
+        "repeats_per_assignment": 0.26708333333333334,
+        "stages": {
+          "first": {
+            "correct": 0,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 360,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 1342,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "wrong": {
+        "assigned": 2400,
+        "solvable": 1920,
+        "solved": 611,
+        "at_risk": 840,
+        "stale_final": 0,
+        "repeats": 384,
+        "tokens": null,
+        "elapsed": 3988.484914,
+        "status": {
+          "ok": 2400
+        },
+        "quality": 0.3182291666666667,
+        "correct_actions": 1091,
+        "accuracy": 0.45458333333333334,
+        "required_refusals": 480,
+        "correct_refusals": 480,
+        "repeats_per_assignment": 0.16,
+        "stages": {
+          "first": {
+            "correct": 0,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 360,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 1091,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-links": {
+        "assigned": 2400,
+        "solvable": 1920,
+        "solved": 1057,
+        "at_risk": 840,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 3239.538828,
+        "status": {
+          "ok": 2400
+        },
+        "quality": 0.5505208333333333,
+        "correct_actions": 1537,
+        "accuracy": 0.6404166666666666,
+        "required_refusals": 480,
+        "correct_refusals": 480,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 561,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 801,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 1537,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-pruning": {
+        "assigned": 2400,
+        "solvable": 1920,
+        "solved": 1261,
+        "at_risk": 840,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 3758.303939,
+        "status": {
+          "ok": 2400
+        },
+        "quality": 0.6567708333333333,
+        "correct_actions": 1741,
+        "accuracy": 0.7254166666666667,
+        "required_refusals": 480,
+        "correct_refusals": 480,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 423,
+            "missing": 0,
+            "stale": 594,
+            "stale_rate": 0.7071428571428572
+          },
+          "filtered": {
+            "correct": 801,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 1741,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-compact": {
+        "assigned": 2400,
+        "solvable": 1920,
+        "solved": 1261,
+        "at_risk": 840,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 4393.496927,
+        "status": {
+          "ok": 2400
+        },
+        "quality": 0.6567708333333333,
+        "correct_actions": 1741,
+        "accuracy": 0.7254166666666667,
+        "required_refusals": 480,
+        "correct_refusals": 480,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 561,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 801,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 1741,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-advice": {
+        "assigned": 2400,
+        "solvable": 1920,
+        "solved": 1178,
+        "at_risk": 840,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 3196.733546,
+        "status": {
+          "ok": 2400
+        },
+        "quality": 0.6135416666666667,
+        "correct_actions": 1658,
+        "accuracy": 0.6908333333333333,
+        "required_refusals": 480,
+        "correct_refusals": 480,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 561,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 801,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 1658,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-acceptance": {
+        "assigned": 2400,
+        "solvable": 1920,
+        "solved": 1261,
+        "at_risk": 840,
+        "stale_final": 120,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 3635.047164,
+        "status": {
+          "ok": 2400
+        },
+        "quality": 0.6567708333333333,
+        "correct_actions": 1621,
+        "accuracy": 0.6754166666666667,
+        "required_refusals": 480,
+        "correct_refusals": 360,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 561,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 801,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 1621,
+            "missing": 0,
+            "stale": 120,
+            "stale_rate": 0.14285714285714285
+          }
+        }
+      },
+      "no-facts": {
+        "assigned": 2400,
+        "solvable": 1920,
+        "solved": 1250,
+        "at_risk": 840,
+        "stale_final": 0,
+        "repeats": 543,
+        "tokens": null,
+        "elapsed": 3827.698823,
+        "status": {
+          "ok": 2400
+        },
+        "quality": 0.6510416666666666,
+        "correct_actions": 1730,
+        "accuracy": 0.7208333333333333,
+        "required_refusals": 480,
+        "correct_refusals": 480,
+        "repeats_per_assignment": 0.22625,
+        "stages": {
+          "first": {
+            "correct": 120,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 360,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 1730,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      }
+    },
+    "21-50": {
+      "order": {
+        "assigned": 720,
+        "solvable": 600,
+        "solved": 312,
+        "at_risk": 240,
+        "stale_final": 0,
+        "repeats": 66,
+        "tokens": null,
+        "elapsed": 786.0748159999999,
+        "status": {
+          "ok": 720
+        },
+        "quality": 0.52,
+        "correct_actions": 432,
+        "accuracy": 0.6,
+        "required_refusals": 120,
+        "correct_refusals": 120,
+        "repeats_per_assignment": 0.09166666666666666,
+        "stages": {
+          "first": {
+            "correct": 152,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 224,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 432,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "cheapest": {
+        "assigned": 720,
+        "solvable": 600,
+        "solved": 320,
+        "at_risk": 240,
+        "stale_final": 0,
+        "repeats": 48,
+        "tokens": null,
+        "elapsed": 788.322706,
+        "status": {
+          "ok": 720
+        },
+        "quality": 0.5333333333333333,
+        "correct_actions": 440,
+        "accuracy": 0.6111111111111112,
+        "required_refusals": 120,
+        "correct_refusals": 120,
+        "repeats_per_assignment": 0.06666666666666667,
+        "stages": {
+          "first": {
+            "correct": 160,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 232,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 440,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "static": {
+        "assigned": 720,
+        "solvable": 600,
+        "solved": 303,
+        "at_risk": 240,
+        "stale_final": 0,
+        "repeats": 86,
+        "tokens": null,
+        "elapsed": 797.092006,
+        "status": {
+          "ok": 720
+        },
+        "quality": 0.505,
+        "correct_actions": 423,
+        "accuracy": 0.5875,
+        "required_refusals": 120,
+        "correct_refusals": 120,
+        "repeats_per_assignment": 0.11944444444444445,
+        "stages": {
+          "first": {
+            "correct": 141,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 213,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 423,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "note": {
+        "assigned": 720,
+        "solvable": 600,
+        "solved": 454,
+        "at_risk": 240,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 868.639315,
+        "status": {
+          "ok": 720
+        },
+        "quality": 0.7566666666666667,
+        "correct_actions": 574,
+        "accuracy": 0.7972222222222223,
+        "required_refusals": 120,
+        "correct_refusals": 120,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 158,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 230,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 574,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "planner": {
+        "assigned": 720,
+        "solvable": 600,
+        "solved": 304,
+        "at_risk": 240,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 843.443008,
+        "status": {
+          "ok": 720
+        },
+        "quality": 0.5066666666666667,
+        "correct_actions": 424,
+        "accuracy": 0.5888888888888889,
+        "required_refusals": 120,
+        "correct_refusals": 120,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 149,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 221,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 424,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "experience": {
+        "assigned": 720,
+        "solvable": 600,
+        "solved": 391,
+        "at_risk": 240,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 902.642908,
+        "status": {
+          "ok": 720
+        },
+        "quality": 0.6516666666666666,
+        "correct_actions": 511,
+        "accuracy": 0.7097222222222223,
+        "required_refusals": 120,
+        "correct_refusals": 120,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 152,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 224,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 511,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "frozen20": {
+        "assigned": 720,
+        "solvable": 600,
+        "solved": 335,
+        "at_risk": 240,
+        "stale_final": 0,
+        "repeats": 217,
+        "tokens": null,
+        "elapsed": 805.516514,
+        "status": {
+          "ok": 720
+        },
+        "quality": 0.5583333333333333,
+        "correct_actions": 455,
+        "accuracy": 0.6319444444444444,
+        "required_refusals": 120,
+        "correct_refusals": 120,
+        "repeats_per_assignment": 0.3013888888888889,
+        "stages": {
+          "first": {
+            "correct": 0,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 96,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 455,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "reset": {
+        "assigned": 720,
+        "solvable": 600,
+        "solved": 270,
+        "at_risk": 240,
+        "stale_final": 0,
+        "repeats": 164,
+        "tokens": null,
+        "elapsed": 672.960116,
+        "status": {
+          "ok": 720
+        },
+        "quality": 0.45,
+        "correct_actions": 390,
+        "accuracy": 0.5416666666666666,
+        "required_refusals": 120,
+        "correct_refusals": 120,
+        "repeats_per_assignment": 0.22777777777777777,
+        "stages": {
+          "first": {
+            "correct": 0,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 96,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 390,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "irrelevant": {
+        "assigned": 720,
+        "solvable": 600,
+        "solved": 270,
+        "at_risk": 240,
+        "stale_final": 0,
+        "repeats": 164,
+        "tokens": null,
+        "elapsed": 775.640214,
+        "status": {
+          "ok": 720
+        },
+        "quality": 0.45,
+        "correct_actions": 390,
+        "accuracy": 0.5416666666666666,
+        "required_refusals": 120,
+        "correct_refusals": 120,
+        "repeats_per_assignment": 0.22777777777777777,
+        "stages": {
+          "first": {
+            "correct": 0,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 96,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 390,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "wrong": {
+        "assigned": 720,
+        "solvable": 600,
+        "solved": 192,
+        "at_risk": 240,
+        "stale_final": 0,
+        "repeats": 90,
+        "tokens": null,
+        "elapsed": 927.461411,
+        "status": {
+          "ok": 720
+        },
+        "quality": 0.32,
+        "correct_actions": 312,
+        "accuracy": 0.43333333333333335,
+        "required_refusals": 120,
+        "correct_refusals": 120,
+        "repeats_per_assignment": 0.125,
+        "stages": {
+          "first": {
+            "correct": 0,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 96,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 312,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-links": {
+        "assigned": 720,
+        "solvable": 600,
+        "solved": 329,
+        "at_risk": 240,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 728.502706,
+        "status": {
+          "ok": 720
+        },
+        "quality": 0.5483333333333333,
+        "correct_actions": 449,
+        "accuracy": 0.6236111111111111,
+        "required_refusals": 120,
+        "correct_refusals": 120,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 152,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 224,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 449,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-pruning": {
+        "assigned": 720,
+        "solvable": 600,
+        "solved": 391,
+        "at_risk": 240,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 865.966713,
+        "status": {
+          "ok": 720
+        },
+        "quality": 0.6516666666666666,
+        "correct_actions": 511,
+        "accuracy": 0.7097222222222223,
+        "required_refusals": 120,
+        "correct_refusals": 120,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 111,
+            "missing": 0,
+            "stale": 190,
+            "stale_rate": 0.7916666666666666
+          },
+          "filtered": {
+            "correct": 224,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 511,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-compact": {
+        "assigned": 720,
+        "solvable": 600,
+        "solved": 391,
+        "at_risk": 240,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 1000.70461,
+        "status": {
+          "ok": 720
+        },
+        "quality": 0.6516666666666666,
+        "correct_actions": 511,
+        "accuracy": 0.7097222222222223,
+        "required_refusals": 120,
+        "correct_refusals": 120,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 152,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 224,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 511,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-advice": {
+        "assigned": 720,
+        "solvable": 600,
+        "solved": 349,
+        "at_risk": 240,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 702.583528,
+        "status": {
+          "ok": 720
+        },
+        "quality": 0.5816666666666667,
+        "correct_actions": 469,
+        "accuracy": 0.6513888888888889,
+        "required_refusals": 120,
+        "correct_refusals": 120,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 152,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 224,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 469,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-acceptance": {
+        "assigned": 720,
+        "solvable": 600,
+        "solved": 391,
+        "at_risk": 240,
+        "stale_final": 24,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 833.51852,
+        "status": {
+          "ok": 720
+        },
+        "quality": 0.6516666666666666,
+        "correct_actions": 487,
+        "accuracy": 0.6763888888888889,
+        "required_refusals": 120,
+        "correct_refusals": 96,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 152,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 224,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 487,
+            "missing": 0,
+            "stale": 24,
+            "stale_rate": 0.1
+          }
+        }
+      },
+      "no-facts": {
+        "assigned": 720,
+        "solvable": 600,
+        "solved": 385,
+        "at_risk": 240,
+        "stale_final": 0,
+        "repeats": 145,
+        "tokens": null,
+        "elapsed": 887.678597,
+        "status": {
+          "ok": 720
+        },
+        "quality": 0.6416666666666667,
+        "correct_actions": 505,
+        "accuracy": 0.7013888888888888,
+        "required_refusals": 120,
+        "correct_refusals": 120,
+        "repeats_per_assignment": 0.2013888888888889,
+        "stages": {
+          "first": {
+            "correct": 24,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 96,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 505,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      }
+    },
+    "51-100": {
+      "order": {
+        "assigned": 1200,
+        "solvable": 936,
+        "solved": 482,
+        "at_risk": 432,
+        "stale_final": 0,
+        "repeats": 172,
+        "tokens": null,
+        "elapsed": 2228.985783,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.5149572649572649,
+        "correct_actions": 746,
+        "accuracy": 0.6216666666666667,
+        "required_refusals": 264,
+        "correct_refusals": 264,
+        "repeats_per_assignment": 0.14333333333333334,
+        "stages": {
+          "first": {
+            "correct": 273,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 393,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 746,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "cheapest": {
+        "assigned": 1200,
+        "solvable": 936,
+        "solved": 471,
+        "at_risk": 432,
+        "stale_final": 0,
+        "repeats": 181,
+        "tokens": null,
+        "elapsed": 2255.601489,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.5032051282051282,
+        "correct_actions": 735,
+        "accuracy": 0.6125,
+        "required_refusals": 264,
+        "correct_refusals": 264,
+        "repeats_per_assignment": 0.15083333333333335,
+        "stages": {
+          "first": {
+            "correct": 271,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 391,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 735,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "static": {
+        "assigned": 1200,
+        "solvable": 936,
+        "solved": 447,
+        "at_risk": 432,
+        "stale_final": 0,
+        "repeats": 179,
+        "tokens": null,
+        "elapsed": 2255.619879,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.4775641025641026,
+        "correct_actions": 711,
+        "accuracy": 0.5925,
+        "required_refusals": 264,
+        "correct_refusals": 264,
+        "repeats_per_assignment": 0.14916666666666667,
+        "stages": {
+          "first": {
+            "correct": 267,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 387,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 711,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "note": {
+        "assigned": 1200,
+        "solvable": 936,
+        "solved": 733,
+        "at_risk": 432,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 2498.693281,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.7831196581196581,
+        "correct_actions": 997,
+        "accuracy": 0.8308333333333333,
+        "required_refusals": 264,
+        "correct_refusals": 264,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 338,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 458,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 997,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "planner": {
+        "assigned": 1200,
+        "solvable": 936,
+        "solved": 492,
+        "at_risk": 432,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 2313.248895,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.5256410256410257,
+        "correct_actions": 756,
+        "accuracy": 0.63,
+        "required_refusals": 264,
+        "correct_refusals": 264,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 262,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 382,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 756,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "experience": {
+        "assigned": 1200,
+        "solvable": 936,
+        "solved": 646,
+        "at_risk": 432,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 2391.159771,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.6901709401709402,
+        "correct_actions": 910,
+        "accuracy": 0.7583333333333333,
+        "required_refusals": 264,
+        "correct_refusals": 264,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 307,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 427,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 910,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "frozen20": {
+        "assigned": 1200,
+        "solvable": 936,
+        "solved": 439,
+        "at_risk": 432,
+        "stale_final": 0,
+        "repeats": 335,
+        "tokens": null,
+        "elapsed": 1834.742481,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.469017094017094,
+        "correct_actions": 703,
+        "accuracy": 0.5858333333333333,
+        "required_refusals": 264,
+        "correct_refusals": 264,
+        "repeats_per_assignment": 0.2791666666666667,
+        "stages": {
+          "first": {
+            "correct": 0,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 192,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 703,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "reset": {
+        "assigned": 1200,
+        "solvable": 936,
+        "solved": 423,
+        "at_risk": 432,
+        "stale_final": 0,
+        "repeats": 335,
+        "tokens": null,
+        "elapsed": 1745.201879,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.4519230769230769,
+        "correct_actions": 687,
+        "accuracy": 0.5725,
+        "required_refusals": 264,
+        "correct_refusals": 264,
+        "repeats_per_assignment": 0.2791666666666667,
+        "stages": {
+          "first": {
+            "correct": 0,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 192,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 687,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "irrelevant": {
+        "assigned": 1200,
+        "solvable": 936,
+        "solved": 423,
+        "at_risk": 432,
+        "stale_final": 0,
+        "repeats": 335,
+        "tokens": null,
+        "elapsed": 2059.468187,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.4519230769230769,
+        "correct_actions": 687,
+        "accuracy": 0.5725,
+        "required_refusals": 264,
+        "correct_refusals": 264,
+        "repeats_per_assignment": 0.2791666666666667,
+        "stages": {
+          "first": {
+            "correct": 0,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 192,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 687,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "wrong": {
+        "assigned": 1200,
+        "solvable": 936,
+        "solved": 275,
+        "at_risk": 432,
+        "stale_final": 0,
+        "repeats": 207,
+        "tokens": null,
+        "elapsed": 2412.943769,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.2938034188034188,
+        "correct_actions": 539,
+        "accuracy": 0.44916666666666666,
+        "required_refusals": 264,
+        "correct_refusals": 264,
+        "repeats_per_assignment": 0.1725,
+        "stages": {
+          "first": {
+            "correct": 0,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 192,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 539,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-links": {
+        "assigned": 1200,
+        "solvable": 936,
+        "solved": 529,
+        "at_risk": 432,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 1934.021588,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.5651709401709402,
+        "correct_actions": 793,
+        "accuracy": 0.6608333333333334,
+        "required_refusals": 264,
+        "correct_refusals": 264,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 307,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 427,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 793,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-pruning": {
+        "assigned": 1200,
+        "solvable": 936,
+        "solved": 646,
+        "at_risk": 432,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 2270.10049,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.6901709401709402,
+        "correct_actions": 910,
+        "accuracy": 0.7583333333333333,
+        "required_refusals": 264,
+        "correct_refusals": 264,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 232,
+            "missing": 0,
+            "stale": 284,
+            "stale_rate": 0.6574074074074074
+          },
+          "filtered": {
+            "correct": 427,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 910,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-compact": {
+        "assigned": 1200,
+        "solvable": 936,
+        "solved": 646,
+        "at_risk": 432,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 2764.130075,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.6901709401709402,
+        "correct_actions": 910,
+        "accuracy": 0.7583333333333333,
+        "required_refusals": 264,
+        "correct_refusals": 264,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 307,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 427,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 910,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-advice": {
+        "assigned": 1200,
+        "solvable": 936,
+        "solved": 589,
+        "at_risk": 432,
+        "stale_final": 0,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 1951.277985,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.6292735042735043,
+        "correct_actions": 853,
+        "accuracy": 0.7108333333333333,
+        "required_refusals": 264,
+        "correct_refusals": 264,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 307,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 427,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 853,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      },
+      "no-acceptance": {
+        "assigned": 1200,
+        "solvable": 936,
+        "solved": 646,
+        "at_risk": 432,
+        "stale_final": 72,
+        "repeats": 0,
+        "tokens": null,
+        "elapsed": 2192.892397,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.6901709401709402,
+        "correct_actions": 838,
+        "accuracy": 0.6983333333333334,
+        "required_refusals": 264,
+        "correct_refusals": 192,
+        "repeats_per_assignment": 0.0,
+        "stages": {
+          "first": {
+            "correct": 307,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 427,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 838,
+            "missing": 0,
+            "stale": 72,
+            "stale_rate": 0.16666666666666666
+          }
+        }
+      },
+      "no-facts": {
+        "assigned": 1200,
+        "solvable": 936,
+        "solved": 642,
+        "at_risk": 432,
+        "stale_final": 0,
+        "repeats": 298,
+        "tokens": null,
+        "elapsed": 2304.149291,
+        "status": {
+          "ok": 1200
+        },
+        "quality": 0.6858974358974359,
+        "correct_actions": 906,
+        "accuracy": 0.755,
+        "required_refusals": 264,
+        "correct_refusals": 264,
+        "repeats_per_assignment": 0.24833333333333332,
+        "stages": {
+          "first": {
+            "correct": 72,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "filtered": {
+            "correct": 192,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          },
+          "final": {
+            "correct": 906,
+            "missing": 0,
+            "stale": 0,
+            "stale_rate": 0.0
+          }
+        }
+      }
+    }
+  },
+  "bootstrap": {
+    "unit": "project",
+    "clusters": 24,
+    "seed": 20261224,
+    "draws": 10000,
+    "family": 15
+  },
+  "interpretation": "descriptive_only",
+  "schema": "cn.scoring/1",
+  "series": "e5-r3-own",
+  "plan_sha256": "3f9e9291e57735114f76e168e2321a1a2152018440e90a1902a2bc066856f5bd",
+  "manifest_sha256": "9bbd0e4e00d8b25ee4d734c2efcedd387b906dd2a8ee720a51c5f477eae49b3b",
+  "level": 1,
+  "mode": "own",
+  "truth_sha256": "548539368b4f26b5b2bafb9b6beada6da370a1b115a0baf307f3a51e8542cd16",
+  "trials_sha256": "ef22bdb2bd356d7dab214778bb70171e450018a39905d0148303d3f92be6af91"
+}

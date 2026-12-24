@@ -1,0 +1,28 @@
+{
+  "schema": "cn.direct-proof/1",
+  "at": "2026-12-24T07:35:36.476890+00:00",
+  "plan_sha256": "3f9e9291e57735114f76e168e2321a1a2152018440e90a1902a2bc066856f5bd",
+  "core": "fc4887125aab07b2a95e46316ec5cf760dba8dfc03c066286f693831d83f6341",
+  "motivation": "Open E5 diagnostic r3-01:2 and :12: two previous misses can leave one possible cause. Discrimination gain is zero but the task still requires a current positive observation. Do not equate elimination with a certificate.",
+  "status": "New secondary L1 experiment outside the unchanged initial series. Not a confirmation, no new model, no product behavior change. Related synthetic template, whole new project seeds. Retain all original results and A thresholds.",
+  "policy": "Explicit operator mapping of (experiment, outcome, sole remaining hypothesis) to required direct proof. Only if existing advice abstains without warnings and reason is no eligible probe, and no authority/withdrawal/conflict/recheck or previous attempt prevents it. Match version and environment. Disjoint hit directly excludes every other initial hypothesis, and other outcomes exclude this one. Return a proposal only. No fallback based on correctness of evaluator feedback.",
+  "series": "cn.history/1: dev-proof-01..02 x 20; proof-01..24 x 100. Separate common then own modes; same shuffled order within event pairs, independent profiles and isolated readers. Each sees only observation prefix and current task. No future, no label, no data from another variant. A simulated instrument produces hit/miss only on actual probes. Positive direct confirmation required. No hidden score feeds back.",
+  "arms": [
+    "note",
+    "experience",
+    "confirm"
+  ],
+  "candidate": "confirm",
+  "seed": 20261224,
+  "metrics": "Use frozen cn.scoring/1 and project bootstrap; report paired quality, changes, extra probes, measurement credits and wall time. Compare confirm vs original abstention strategy then vs note. No outcome-based stopping; retain errors and reject incomplete data. No claim of default use or generalization.",
+  "limits": {
+    "assignments": 14640,
+    "model_calls": 0,
+    "tokens": 0,
+    "usd": 0,
+    "disk_mib": 128,
+    "seconds": 300,
+    "parallelism": 1,
+    "probes": 2
+  }
+}

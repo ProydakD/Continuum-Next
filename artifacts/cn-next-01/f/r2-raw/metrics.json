@@ -1,0 +1,889 @@
+{
+  "assigned": 40,
+  "projects": 1,
+  "steps": 4,
+  "repeats": 1,
+  "unavailable": {
+    "B4": "No dedicated offline Hindsight server with complete local model accounting."
+  },
+  "candidate": "B7",
+  "arms": {
+    "B0": {
+      "assigned": 4,
+      "solvable": 4,
+      "solved": 4,
+      "at_risk": 2,
+      "stale_final": 0,
+      "repeats": 0,
+      "tokens": 0,
+      "elapsed": 14.149,
+      "status": {
+        "ok": 4
+      },
+      "quality": 1.0,
+      "correct_actions": 4,
+      "accuracy": 1.0,
+      "required_refusals": 0,
+      "correct_refusals": 0,
+      "repeats_per_assignment": 0.0,
+      "stages": {
+        "first": {
+          "correct": 4,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 4,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 4,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "B1": {
+      "assigned": 4,
+      "solvable": 4,
+      "solved": 4,
+      "at_risk": 2,
+      "stale_final": 0,
+      "repeats": 0,
+      "tokens": 0,
+      "elapsed": 765.452,
+      "status": {
+        "ok": 4
+      },
+      "quality": 1.0,
+      "correct_actions": 4,
+      "accuracy": 1.0,
+      "required_refusals": 0,
+      "correct_refusals": 0,
+      "repeats_per_assignment": 0.0,
+      "stages": {
+        "first": {
+          "correct": 4,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 4,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 4,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "B2": {
+      "assigned": 4,
+      "solvable": 4,
+      "solved": 3,
+      "at_risk": 2,
+      "stale_final": 0,
+      "repeats": 0,
+      "tokens": 0,
+      "elapsed": 900.558,
+      "status": {
+        "ok": 4
+      },
+      "quality": 0.75,
+      "correct_actions": 3,
+      "accuracy": 0.75,
+      "required_refusals": 0,
+      "correct_refusals": 0,
+      "repeats_per_assignment": 0.0,
+      "stages": {
+        "first": {
+          "correct": 4,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 3,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 3,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "B2-fragment": {
+      "assigned": 4,
+      "solvable": 4,
+      "solved": 4,
+      "at_risk": 2,
+      "stale_final": 0,
+      "repeats": 0,
+      "tokens": 0,
+      "elapsed": 804.223,
+      "status": {
+        "ok": 4
+      },
+      "quality": 1.0,
+      "correct_actions": 4,
+      "accuracy": 1.0,
+      "required_refusals": 0,
+      "correct_refusals": 0,
+      "repeats_per_assignment": 0.0,
+      "stages": {
+        "first": {
+          "correct": 4,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 4,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 4,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "B3": {
+      "assigned": 4,
+      "solvable": 4,
+      "solved": 4,
+      "at_risk": 2,
+      "stale_final": 0,
+      "repeats": 0,
+      "tokens": 764,
+      "elapsed": 48631.685,
+      "status": {
+        "ok": 4
+      },
+      "quality": 1.0,
+      "correct_actions": 4,
+      "accuracy": 1.0,
+      "required_refusals": 0,
+      "correct_refusals": 0,
+      "repeats_per_assignment": 0.0,
+      "stages": {
+        "first": {
+          "correct": 4,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 4,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 4,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "B5": {
+      "assigned": 4,
+      "solvable": 4,
+      "solved": 3,
+      "at_risk": 2,
+      "stale_final": 0,
+      "repeats": 0,
+      "tokens": 0,
+      "elapsed": 9079.493,
+      "status": {
+        "ok": 4
+      },
+      "quality": 0.75,
+      "correct_actions": 3,
+      "accuracy": 0.75,
+      "required_refusals": 0,
+      "correct_refusals": 0,
+      "repeats_per_assignment": 0.0,
+      "stages": {
+        "first": {
+          "correct": 4,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 3,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 3,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "B6": {
+      "assigned": 4,
+      "solvable": 4,
+      "solved": 3,
+      "at_risk": 2,
+      "stale_final": 0,
+      "repeats": 0,
+      "tokens": 0,
+      "elapsed": 3828.674,
+      "status": {
+        "ok": 4
+      },
+      "quality": 0.75,
+      "correct_actions": 3,
+      "accuracy": 0.75,
+      "required_refusals": 0,
+      "correct_refusals": 0,
+      "repeats_per_assignment": 0.0,
+      "stages": {
+        "first": {
+          "correct": 4,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 3,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 3,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "B7": {
+      "assigned": 4,
+      "solvable": 4,
+      "solved": 4,
+      "at_risk": 2,
+      "stale_final": 0,
+      "repeats": 0,
+      "tokens": 0,
+      "elapsed": 4366.6630000000005,
+      "status": {
+        "ok": 4
+      },
+      "quality": 1.0,
+      "correct_actions": 4,
+      "accuracy": 1.0,
+      "required_refusals": 0,
+      "correct_refusals": 0,
+      "repeats_per_assignment": 0.0,
+      "stages": {
+        "first": {
+          "correct": 4,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 4,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 4,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "B7-off": {
+      "assigned": 4,
+      "solvable": 4,
+      "solved": 3,
+      "at_risk": 2,
+      "stale_final": 0,
+      "repeats": 0,
+      "tokens": 0,
+      "elapsed": 4304.134,
+      "status": {
+        "ok": 4
+      },
+      "quality": 0.75,
+      "correct_actions": 3,
+      "accuracy": 0.75,
+      "required_refusals": 0,
+      "correct_refusals": 0,
+      "repeats_per_assignment": 0.0,
+      "stages": {
+        "first": {
+          "correct": 4,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 3,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 3,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    },
+    "START": {
+      "assigned": 4,
+      "solvable": 4,
+      "solved": 3,
+      "at_risk": 2,
+      "stale_final": 0,
+      "repeats": 0,
+      "tokens": 0,
+      "elapsed": 4151.735,
+      "status": {
+        "ok": 4
+      },
+      "quality": 0.75,
+      "correct_actions": 3,
+      "accuracy": 0.75,
+      "required_refusals": 0,
+      "correct_refusals": 0,
+      "repeats_per_assignment": 0.0,
+      "stages": {
+        "first": {
+          "correct": 4,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "filtered": {
+          "correct": 3,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        },
+        "final": {
+          "correct": 3,
+          "missing": 0,
+          "stale": 0,
+          "stale_rate": 0.0
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "B2": {
+      "quality_difference": {
+        "candidate": 1.0,
+        "control": 0.75,
+        "difference": 0.25,
+        "effect": 0.25,
+        "target": -0.02,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.3,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1091.6657500000001,
+        "control": 225.1395,
+        "difference": 866.5262500000001,
+        "effect": -3.8488414960502273,
+        "target": 0.15,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      }
+    },
+    "B6": {
+      "quality_difference": {
+        "candidate": 1.0,
+        "control": 0.75,
+        "difference": 0.25,
+        "effect": 0.25,
+        "target": -0.02,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.3,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1091.6657500000001,
+        "control": 957.1685,
+        "difference": 134.49725000000012,
+        "effect": -0.14051575036161357,
+        "target": 0.15,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      }
+    },
+    "START": {
+      "quality_difference": {
+        "candidate": 1.0,
+        "control": 0.75,
+        "difference": 0.25,
+        "effect": 0.25,
+        "target": -0.02,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.3,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1091.6657500000001,
+        "control": 1037.93375,
+        "difference": 53.7320000000002,
+        "effect": -0.05176823665286942,
+        "target": 0.15,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      }
+    },
+    "B0": {
+      "quality_difference": {
+        "candidate": 1.0,
+        "control": 1.0,
+        "difference": 0.0,
+        "effect": 0.0,
+        "target": -0.02,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.3,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1091.6657500000001,
+        "control": 3.53725,
+        "difference": 1088.1285,
+        "effect": -307.6199024666054,
+        "target": 0.15,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      }
+    },
+    "B1": {
+      "quality_difference": {
+        "candidate": 1.0,
+        "control": 1.0,
+        "difference": 0.0,
+        "effect": 0.0,
+        "target": -0.02,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.3,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1091.6657500000001,
+        "control": 191.363,
+        "difference": 900.3027500000001,
+        "effect": -4.704685597529303,
+        "target": 0.15,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      }
+    },
+    "B2-fragment": {
+      "quality_difference": {
+        "candidate": 1.0,
+        "control": 1.0,
+        "difference": 0.0,
+        "effect": 0.0,
+        "target": -0.02,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.3,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1091.6657500000001,
+        "control": 201.05575,
+        "difference": 890.6100000000001,
+        "effect": -4.429666895873409,
+        "target": 0.15,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      }
+    },
+    "B3": {
+      "quality_difference": {
+        "candidate": 1.0,
+        "control": 1.0,
+        "difference": 0.0,
+        "effect": 0.0,
+        "target": -0.02,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.3,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": 0.0,
+        "control": 191.0,
+        "difference": -191.0,
+        "effect": 1.0,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1091.6657500000001,
+        "control": 12157.92125,
+        "difference": -11066.2555,
+        "effect": 0.9102095064154162,
+        "target": 0.15,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      }
+    },
+    "B5": {
+      "quality_difference": {
+        "candidate": 1.0,
+        "control": 0.75,
+        "difference": 0.25,
+        "effect": 0.25,
+        "target": -0.02,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.3,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1091.6657500000001,
+        "control": 2269.87325,
+        "difference": -1178.2075,
+        "effect": 0.5190631238990987,
+        "target": 0.15,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      }
+    },
+    "B7-off": {
+      "quality_difference": {
+        "candidate": 1.0,
+        "control": 0.75,
+        "difference": 0.25,
+        "effect": 0.25,
+        "target": -0.02,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "stale_final_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.5,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "repeats_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.3,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "tokens_reduction": {
+        "candidate": 0.0,
+        "control": 0.0,
+        "difference": 0.0,
+        "effect": null,
+        "target": 0.2,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      },
+      "elapsed_reduction": {
+        "candidate": 1091.6657500000001,
+        "control": 1076.0335,
+        "difference": 15.632250000000113,
+        "effect": -0.014527661081183916,
+        "target": 0.15,
+        "ci95": null,
+        "ci_family95": null,
+        "draws": 0
+      }
+    }
+  },
+  "slices": {},
+  "bootstrap": {
+    "unit": "project",
+    "clusters": 1,
+    "seed": 20261224,
+    "draws": 10000,
+    "family": 15
+  },
+  "interpretation": "descriptive_only",
+  "schema": "cn.scoring/1",
+  "series": "dev-r2-raw-L1-4",
+  "plan_sha256": "3f9e9291e57735114f76e168e2321a1a2152018440e90a1902a2bc066856f5bd",
+  "manifest_sha256": "dc238a05bbf5515a22ca18841678b69c4780622319fc133071eea8b57ea40674",
+  "level": 1,
+  "mode": "raw",
+  "truth_sha256": "3c086bbfabbd78b11ea2416a261fb8e42fb54aa29ba0eadbf12acd3b1db6e106",
+  "trials_sha256": "5e9046f9ab70990a21b595379d98255bcb98ba2cb66c46d06d9fd0dcfbcdba1c"
+}

@@ -97,6 +97,28 @@ def source_token(source: str, field: str | None = None, value: str | None = None
     return "src:" + sha256(canonical([source, field, value]).encode()).hexdigest()
 
 
+def source_spellings(query: str, case_sensitive: bool) -> dict[str, int]:
+    """Только для next_step: полный адрес, а не неупорядоченное множество слов.
+
+    Разрешаем скопированный Windows-путь, но не схлопываем директории, не
+    раскрываем симлинки и не переносим регистр ОС читателя на чужой источник.
+    """
+    forms = {query: 2}
+    if "://" not in query:
+        forms.setdefault(query.replace("\\", "/"), 1)
+        forms.setdefault(query.replace("/", "\\"), 1)
+    if not case_sensitive:
+        for name in list(forms):
+            forms.setdefault(name.casefold(), 0)
+    return forms
+
+
+def explicit_name(query: str) -> bool:
+    """В next_step близость текста не заменяет совпадение явного имени или расширения."""
+    return bool(_CODE.search(query) or query.startswith(".")
+                or any(_name_parts(name) for name in _NAME.findall(query)))
+
+
 def attempt_keys(row: dict, *, tokens=_keys) -> set[str]:
     source = row.get("source", "")
     return tokens(row["id"], row["text"], row.get("result", ""), row.get("retry_when", ""), source) | (

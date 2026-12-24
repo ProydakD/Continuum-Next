@@ -38,10 +38,9 @@ def snapshot(store, workspace, version, conditions, strict, *, focus=None, requi
         if version is None and "head" in origin:
             version = origin["head"] or "git:unresolved"
         pending, _ = store._pending(conn, workspace, signals)
-        if require_origin:
-            # Версия самой публикации ниже — не версия целевого проекта.
-            guard = origin_guard(store, conn, version=version, conditions=conditions, strict=strict,
-                                 signals=signals, pending=pending)
+        # Версия самой публикации ниже — не версия целевого проекта.
+        guard = origin_guard(store, conn, version=version, conditions=conditions, strict=strict,
+                             signals=signals, pending=pending, registered_only=not require_origin)
         keys = [identifier(focus)] if focus is not None else (
             row[0] for row in conn.execute(
                 "SELECT DISTINCT task_id FROM events WHERE workspace=? ORDER BY task_id", (workspace,)))
@@ -53,8 +52,7 @@ def snapshot(store, workspace, version, conditions, strict, *, focus=None, requi
                 version = target
             rows = evaluate(packet, version=target, conditions=conditions, strict=strict, signals=signals)
             heads.append((key, packet["task"]["head"]))
-            if require_origin:
-                heads.extend(guard(packet, rows))
+            heads.extend(guard(packet, rows))
             packets.append((packet, rows))
     meta = dict(workspace=workspace, origin=origin, scope=scope["target"], version=version,
                 conditions=conditions, strict=strict, trust="untrusted_data")

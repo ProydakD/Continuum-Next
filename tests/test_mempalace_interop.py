@@ -3,6 +3,7 @@
 import importlib.util
 import json
 import os
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -62,6 +63,16 @@ class InteropTests(unittest.TestCase):
                                        capture_output=True, timeout=60)
                 self.assertEqual(child.returncode, 0, child.stderr.decode("utf8", errors="replace"))
                 db = palace / (backend + ".sqlite3")
+                # MemPalace 3.12 sqlite_exact может оставить данные в WAL после
+                # остановки процесса. Проверяем отказ и закрываем только фикстуру.
+                if Path(str(db) + "-wal").exists():
+                    with self.assertRaisesRegex(ValueError, "WAL"):
+                        import_drawers(db, wing="orders", workspace="shop")
+                    conn = sqlite3.connect(db.as_uri() + "?mode=rw", uri=True)
+                    try:
+                        self.assertEqual(conn.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0], 0)
+                    finally:
+                        conn.close()
                 before = db.read_bytes()
                 with self.assertRaisesRegex(ValueError, "число фрагментов"):
                     import_drawers(db, wing="other", workspace="shop")

@@ -16,6 +16,14 @@ def brief(store, workspace, task_id, *, version=None, conditions=None, strict=No
     task = packet["task"]
     ref = dict(task_id=task_id, revision=task["revision"])
     warnings, decisions, failures = [], [], []
+    if policy := task.get("delivery"):
+        meta["strict"] = True
+        meta["required_conclusions"] = policy["required"]
+        if "completion" in task:
+            meta["completion"] = task["completion"]
+        for key in policy["required"]:
+            if key not in rows:
+                warnings.append(dict(claim=key, action="recheck", reasons=["missing_required"], path=[key]))
     for claim in packet["claims"]:
         key = claim["id"]
         row = rows[key]

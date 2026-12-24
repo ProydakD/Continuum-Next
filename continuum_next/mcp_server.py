@@ -377,6 +377,19 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
         return compact_context(context) if compact and not fit_compact else context
 
     @tool(READ)
+    def continuum_next_step(query: Short, version: Version, conditions: Short,
+                            max_bytes: Annotated[StrictInt, Field(ge=1024, le=24576)] = 4096,
+                            cursor: Annotated[str, Field(max_length=256)] | None = None,
+                            case_sensitive: StrictBool = True, full_scan: StrictBool = False,
+                            review_scope: Short | None = None) -> dict[str, Any]:
+        """Experimental: find a task without its ID. Inspect warnings and omissions before acting.
+        Continue with next_page and the same query. Never treat a proposal as a verified result."""
+        view = store.with_review_scope(review_scope)
+        return _bounded(view.next_step(workspace, query=query, version=version, conditions=conditions,
+                                       cursor=cursor, max_bytes=max_bytes, case_sensitive=case_sensitive,
+                                       full_scan=full_scan))
+
+    @tool(READ)
     def continuum_brief(task_id: TaskId, version: Version | None = None, conditions: Short | None = None,
                         strict: StrictBool = False, review_scope: Short | None = None,
                         max_bytes: Annotated[StrictInt, Field(ge=1024, le=24576)] = 8192,
@@ -446,8 +459,13 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
     def continuum_scan(offset: Offset = 0, digest: Digest | None = None, review_scope: Short | None = None) -> dict[str, Any]:
         """Preview changes to operator-configured --watch sources. No supplied paths or commands.
         review_scope: checkout (Git default), project, branch:NAME or release:ID:SHA256.
-        Unavailable, wrong environment and old reports are not test failures. Follow next_offset with digest."""
-        return _impact_page(store.with_review_scope(review_scope).scan(workspace), offset, digest)
+        Unavailable, wrong environment and old reports are not test failures. Follow next_offset with digest.
+        For OpenAPI, concatenate each array in totals across all pages before interpreting change indexes."""
+        report = store.with_review_scope(review_scope).scan(workspace)
+        if any(signal["kind"] == "openapi" for signal in report["signals"]):
+            groups = tuple(k for k in ("signals", "changes", "tasks", "restorations", "receipt_tasks") if k in report)
+            return _impact_page(report, offset, digest, groups)
+        return _impact_page(report, offset, digest)
 
     @tool(WRITE)
     def continuum_confirm_scan(digest: Digest, review_scope: Short | None = None) -> dict[str, Any]:
@@ -475,13 +493,15 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                                scope: Short, reason: Note, source: Short, conditions: Short, expected_revision: Offset,
                                version: Version | None = None, sha256: Digest | None = None,
                                strict: StrictBool = False, complete_basis: StrictBool = False,
-                               project_version: Version | None = None, origin_task: TaskId | None = None, origin_evidence: Id | None = None) -> dict[str, Any]:
+                               project_version: Version | None = None, origin_task: TaskId | None = None,
+                               origin_evidence: Id | None = None, require_origin: StrictBool = False) -> dict[str, Any]:
         """Adopt a reviewed project rule, not a hypothesis. Require primary source version or sha256.
         Use expected_revision=0 to create; supply the current revision for a replacement."""
         rule = store.publish_rule(key, text, workspace, kind=kind, scope=scope, reason=reason, source=source,
                                   conditions=conditions, expected_revision=expected_revision, version=version,
                                   sha256=sha256, origin_task=origin_task, origin_evidence=origin_evidence,
-                                  project_version=project_version, complete_basis=complete_basis, strict=strict)
+                                  project_version=project_version, complete_basis=complete_basis, strict=strict,
+                                  require_origin=require_origin)
         return {"trust": "untrusted_data", "rule": rule}
 
     @tool(WRITE)
@@ -540,12 +560,12 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
     @tool(READ)
     def continuum_select(task_id: TaskId, claim_ids: Ids, revision: Revision | None = None,
                          watch_digest: Digest | None = None, strict: StrictBool = False,
-                         review_scope: Short | None = None,
+                        review_scope: Short | None = None, require_origin: StrictBool = False,
                          conditions: Short | None = None, version: Version | None = None) -> dict[str, Any]:
         """Get claims, basis and exclusions. Pin revision + watch_digest for live, revision alone for history."""
         view = store.with_review_scope(review_scope)
         result = view.select(task_id, claim_ids, workspace, revision=revision, watch_digest=watch_digest,
-                             strict=strict, conditions=conditions, version=version)
+                             strict=strict, conditions=conditions, version=version, require_origin=require_origin)
         if len(canonical(result).encode()) > 24576:
             raise ValueError("request fewer claims or page through continuum_handoff")
         return result
@@ -587,11 +607,14 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
     def continuum_create_task(title: Annotated[str, Field(min_length=1, max_length=250)],
                               objective: Text, next_step: Text, complete_basis: StrictBool = False,
                               request_key: Version | None = None, version: Version | None = None,
-                              related: Annotated[list[TaskId], Field(max_length=16)] | None = None
+                              related: Annotated[list[TaskId], Field(max_length=16)] | None = None,
+                              required_conclusions: Ids | None = None, allow_unverified: StrictBool = False
                               ) -> dict[str, Any]:
-        """Start a task. Link earlier tasks from this workspace. Reuse an identical request_key only for retries."""
+        """Start a task. Optional required_conclusions registers a checked delivery policy at creation.
+        Reuse an identical request_key only for retries."""
         return saved(store.create_task(title, objective, next_step, workspace, request_key,
-                                       version=version, related=related, complete_basis=complete_basis))
+                                       version=version, related=related, complete_basis=complete_basis,
+                                       required_conclusions=required_conclusions, allow_unverified=allow_unverified))
 
     @tool(WRITE)
     def continuum_claim_task(task_id: TaskId, expected_revision: Revision,
@@ -627,11 +650,13 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
     @tool(WRITE)
     def continuum_finish_task(task_id: TaskId, expected_revision: Revision, result: Report,
                               conclusions: Ids, entries: Entries | None = None, strict: StrictBool = False,
-                              version: Version | None = None, conditions: Short | None = None) -> dict[str, Any]:
-        """Close a leased task, naming only supported conclusions. Use [] for no positive conclusion."""
+                              version: Version | None = None, conditions: Short | None = None,
+                              unverified: StrictBool = False) -> dict[str, Any]:
+        """Close a leased task. Include required conclusions with conditions, or explicitly finish
+        unverified with [] only when permitted. Ordinary journal tasks still accept []."""
         return saved(store.finish_task(task_id, result, workspace, expected_revision=expected_revision,
                                        entries=encode(entries), conclusions=conclusions, strict=strict,
-                                       version=version, conditions=conditions))
+                                       version=version, conditions=conditions, unverified=unverified))
 
     @tool(WRITE)
     def continuum_reopen_task(task_id: TaskId, expected_revision: Revision, reason: Text,

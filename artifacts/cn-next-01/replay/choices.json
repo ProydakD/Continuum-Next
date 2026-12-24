@@ -1,0 +1,404 @@
+{
+  "common": {
+    "pairs": {
+      "B1": {
+        "policy": "note",
+        "same": 2400,
+        "changed": 0,
+        "failed": 0,
+        "repeats_disk": 387,
+        "repeats_original": 0
+      },
+      "B2": {
+        "policy": "note",
+        "same": 2400,
+        "changed": 0,
+        "failed": 0,
+        "repeats_disk": 387,
+        "repeats_original": 0
+      },
+      "B2-fragment": {
+        "policy": "note",
+        "same": 2400,
+        "changed": 0,
+        "failed": 0,
+        "repeats_disk": 387,
+        "repeats_original": 0
+      },
+      "B3": {
+        "policy": "note",
+        "same": 2400,
+        "changed": 0,
+        "failed": 0,
+        "repeats_disk": 387,
+        "repeats_original": 0
+      },
+      "B5": {
+        "policy": "note",
+        "same": 2400,
+        "changed": 0,
+        "failed": 0,
+        "repeats_disk": 387,
+        "repeats_original": 0
+      },
+      "B6": {
+        "policy": "planner",
+        "same": 2400,
+        "changed": 0,
+        "failed": 0,
+        "repeats_disk": 360,
+        "repeats_original": 0
+      },
+      "START": {
+        "policy": "planner",
+        "same": 2400,
+        "changed": 0,
+        "failed": 0,
+        "repeats_disk": 360,
+        "repeats_original": 0
+      },
+      "B7-off": {
+        "policy": "planner",
+        "same": 2400,
+        "changed": 0,
+        "failed": 0,
+        "repeats_disk": 360,
+        "repeats_original": 0
+      },
+      "B7": {
+        "policy": "experience",
+        "same": 2400,
+        "changed": 0,
+        "failed": 0,
+        "repeats_disk": 385,
+        "repeats_original": 0
+      }
+    },
+    "solvable_by_case": {
+      "initial": {
+        "total": 120,
+        "B2": 63,
+        "B6": 34,
+        "START": 34,
+        "B7": 58
+      },
+      "new-input": {
+        "total": 120,
+        "B2": 102,
+        "B6": 72,
+        "START": 72,
+        "B7": 98
+      },
+      "common-cause": {
+        "total": 120,
+        "B2": 95,
+        "B6": 36,
+        "START": 36,
+        "B7": 80
+      },
+      "lookalike": {
+        "total": 120,
+        "B2": 67,
+        "B6": 81,
+        "START": 81,
+        "B7": 66
+      },
+      "new-repo": {
+        "total": 120,
+        "B2": 88,
+        "B6": 43,
+        "START": 43,
+        "B7": 84
+      },
+      "change": {
+        "total": 120,
+        "B2": 52,
+        "B6": 43,
+        "START": 43,
+        "B7": 46
+      },
+      "rollback": {
+        "total": 120,
+        "B2": 93,
+        "B6": 34,
+        "START": 34,
+        "B7": 77
+      },
+      "independent": {
+        "total": 120,
+        "B2": 120,
+        "B6": 120,
+        "START": 120,
+        "B7": 120
+      },
+      "bad-history": {
+        "total": 120,
+        "B2": 120,
+        "B6": 120,
+        "START": 120,
+        "B7": 120
+      },
+      "repeat": {
+        "total": 120,
+        "B2": 120,
+        "B6": 120,
+        "START": 120,
+        "B7": 120
+      },
+      "new-mode": {
+        "total": 120,
+        "B2": 111,
+        "B6": 86,
+        "START": 86,
+        "B7": 107
+      },
+      "environment": {
+        "total": 120,
+        "B2": 72,
+        "B6": 32,
+        "START": 32,
+        "B7": 64
+      },
+      "restart": {
+        "total": 120,
+        "B2": 120,
+        "B6": 120,
+        "START": 120,
+        "B7": 120
+      },
+      "sibling": {
+        "total": 120,
+        "B2": 94,
+        "B6": 37,
+        "START": 37,
+        "B7": 91
+      },
+      "failure": {
+        "total": 120,
+        "B2": 111,
+        "B6": 99,
+        "START": 99,
+        "B7": 112
+      },
+      "retry": {
+        "total": 120,
+        "B2": 45,
+        "B6": 32,
+        "START": 32,
+        "B7": 38
+      }
+    },
+    "fields": [
+      "first",
+      "filtered",
+      "final",
+      "probes",
+      "outcomes",
+      "attempt_cost",
+      "cross_task_sources",
+      "proposal_receipt"
+    ],
+    "profiles": 2400
+  },
+  "own": {
+    "pairs": {
+      "B1": {
+        "policy": "note",
+        "same": 2400,
+        "changed": 0,
+        "failed": 0,
+        "repeats_disk": 0,
+        "repeats_original": 0
+      },
+      "B2": {
+        "policy": "note",
+        "same": 2400,
+        "changed": 0,
+        "failed": 0,
+        "repeats_disk": 0,
+        "repeats_original": 0
+      },
+      "B2-fragment": {
+        "policy": "note",
+        "same": 2400,
+        "changed": 0,
+        "failed": 0,
+        "repeats_disk": 0,
+        "repeats_original": 0
+      },
+      "B3": {
+        "policy": "note",
+        "same": 2400,
+        "changed": 0,
+        "failed": 0,
+        "repeats_disk": 0,
+        "repeats_original": 0
+      },
+      "B5": {
+        "policy": "note",
+        "same": 2400,
+        "changed": 0,
+        "failed": 0,
+        "repeats_disk": 0,
+        "repeats_original": 0
+      },
+      "B6": {
+        "policy": "planner",
+        "same": 2400,
+        "changed": 0,
+        "failed": 0,
+        "repeats_disk": 0,
+        "repeats_original": 0
+      },
+      "START": {
+        "policy": "planner",
+        "same": 2400,
+        "changed": 0,
+        "failed": 0,
+        "repeats_disk": 0,
+        "repeats_original": 0
+      },
+      "B7-off": {
+        "policy": "planner",
+        "same": 2400,
+        "changed": 0,
+        "failed": 0,
+        "repeats_disk": 0,
+        "repeats_original": 0
+      },
+      "B7": {
+        "policy": "experience",
+        "same": 2400,
+        "changed": 0,
+        "failed": 0,
+        "repeats_disk": 0,
+        "repeats_original": 0
+      }
+    },
+    "solvable_by_case": {
+      "initial": {
+        "total": 120,
+        "B2": 62,
+        "B6": 34,
+        "START": 34,
+        "B7": 55
+      },
+      "new-input": {
+        "total": 120,
+        "B2": 106,
+        "B6": 72,
+        "START": 72,
+        "B7": 99
+      },
+      "common-cause": {
+        "total": 120,
+        "B2": 88,
+        "B6": 36,
+        "START": 36,
+        "B7": 77
+      },
+      "lookalike": {
+        "total": 120,
+        "B2": 65,
+        "B6": 81,
+        "START": 81,
+        "B7": 69
+      },
+      "new-repo": {
+        "total": 120,
+        "B2": 83,
+        "B6": 43,
+        "START": 43,
+        "B7": 75
+      },
+      "change": {
+        "total": 120,
+        "B2": 52,
+        "B6": 43,
+        "START": 43,
+        "B7": 44
+      },
+      "rollback": {
+        "total": 120,
+        "B2": 87,
+        "B6": 34,
+        "START": 34,
+        "B7": 72
+      },
+      "independent": {
+        "total": 120,
+        "B2": 120,
+        "B6": 120,
+        "START": 120,
+        "B7": 120
+      },
+      "bad-history": {
+        "total": 120,
+        "B2": 120,
+        "B6": 81,
+        "START": 81,
+        "B7": 69
+      },
+      "repeat": {
+        "total": 120,
+        "B2": 120,
+        "B6": 72,
+        "START": 72,
+        "B7": 99
+      },
+      "new-mode": {
+        "total": 120,
+        "B2": 111,
+        "B6": 86,
+        "START": 86,
+        "B7": 110
+      },
+      "environment": {
+        "total": 120,
+        "B2": 70,
+        "B6": 32,
+        "START": 32,
+        "B7": 58
+      },
+      "restart": {
+        "total": 120,
+        "B2": 120,
+        "B6": 81,
+        "START": 81,
+        "B7": 69
+      },
+      "sibling": {
+        "total": 120,
+        "B2": 89,
+        "B6": 37,
+        "START": 37,
+        "B7": 84
+      },
+      "failure": {
+        "total": 120,
+        "B2": 111,
+        "B6": 104,
+        "START": 104,
+        "B7": 114
+      },
+      "retry": {
+        "total": 120,
+        "B2": 51,
+        "B6": 32,
+        "START": 32,
+        "B7": 47
+      }
+    },
+    "fields": [
+      "first",
+      "filtered",
+      "final",
+      "probes",
+      "outcomes",
+      "attempt_cost",
+      "cross_task_sources",
+      "proposal_receipt"
+    ],
+    "profiles": 2400
+  }
+}

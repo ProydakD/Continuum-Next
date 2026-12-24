@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-24T09:44:55.792015+00:00",
+  "elapsed": 10.1514,
+  "snapshot": "verification-fixed",
+  "cwd": "$TEMP_RUN/verification-fixed",
+  "argv": [
+    "$TEMP_RUN/f/venv/Scripts/python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mempalace_interop.py",
+    "-v"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": "test_isolated_palace_matches_full_mcp_records (test_mempalace_interop.InteropTests.test_isolated_palace_matches_full_mcp_records) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 1 test in 9.874s\r\n\r\nOK\r\n",
+  "test_sha256": "55c95af878560c65218be6df77112e348808f9e80514cb954bf10a645d952618"
+}

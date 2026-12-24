@@ -1,0 +1,77 @@
+{
+  "seed": 3934713965099832395,
+  "rows": [
+    {
+      "case": "p01",
+      "client": "c01",
+      "pointer": "cropA",
+      "guaranteed": true
+    },
+    {
+      "case": "p01",
+      "client": "c02",
+      "pointer": "cropB",
+      "guaranteed": true
+    },
+    {
+      "case": "p01",
+      "client": "c03",
+      "pointer": "racks",
+      "guaranteed": true
+    },
+    {
+      "case": "p02",
+      "client": "c01",
+      "pointer": "cropA",
+      "guaranteed": true
+    },
+    {
+      "case": "p02",
+      "client": "c02",
+      "pointer": "cropB",
+      "guaranteed": true
+    },
+    {
+      "case": "p02",
+      "client": "c03",
+      "pointer": "racks",
+      "guaranteed": true
+    },
+    {
+      "case": "p03",
+      "client": "c01",
+      "pointer": "cropA",
+      "guaranteed": true
+    },
+    {
+      "case": "p03",
+      "client": "c02",
+      "pointer": "cropB",
+      "guaranteed": false
+    },
+    {
+      "case": "p03",
+      "client": "c03",
+      "pointer": "racks",
+      "guaranteed": true
+    },
+    {
+      "case": "p04",
+      "client": "c01",
+      "pointer": "cropA",
+      "guaranteed": false
+    },
+    {
+      "case": "p04",
+      "client": "c02",
+      "pointer": "cropB",
+      "guaranteed": false
+    },
+    {
+      "case": "p04",
+      "client": "c03",
+      "pointer": "racks",
+      "guaranteed": true
+    }
+  ]
+}

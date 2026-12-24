@@ -1,0 +1,178 @@
+{
+  "schema": "cn.costs/1",
+  "plan_sha256": "3f9e9291e57735114f76e168e2321a1a2152018440e90a1902a2bc066856f5bd",
+  "trials_sha256": "e19c165003ccdb5cd3b35dda6c310649725084d5c2e3911806f2d52b85df5910",
+  "status": "closed",
+  "remaining_calls": 0,
+  "unresolved": 0,
+  "paid_pilot": {
+    "tokens_in": 20185,
+    "tokens_out": 3381,
+    "cached": 0,
+    "cache_write": 0,
+    "encoder_tokens": 764,
+    "encoder_calls": 8,
+    "api_calls": 56,
+    "usd": 0.004879,
+    "wait_ms": 95176.85,
+    "tokens_all": 24330,
+    "slots": 64,
+    "transport_status": {
+      "ok": 56
+    },
+    "measurement_status": {
+      "done": 6,
+      "error": 24,
+      "ok": 26
+    }
+  },
+  "by_cohort": {
+    "E2": {
+      "tokens_in": 918,
+      "tokens_out": 687,
+      "cached": 0,
+      "cache_write": 0,
+      "encoder_tokens": 0,
+      "encoder_calls": 0,
+      "api_calls": 6,
+      "usd": 0.0004353,
+      "wait_ms": 14725.353,
+      "tokens_all": 1605,
+      "slots": 6,
+      "transport_status": {
+        "ok": 6
+      },
+      "measurement_status": {
+        "done": 6
+      }
+    },
+    "R2": {
+      "tokens_in": 16697,
+      "tokens_out": 2004,
+      "cached": 0,
+      "cache_write": 0,
+      "encoder_tokens": 764,
+      "encoder_calls": 8,
+      "api_calls": 40,
+      "usd": 0.0026717,
+      "wait_ms": 58416.328,
+      "tokens_all": 19465,
+      "slots": 48,
+      "transport_status": {
+        "ok": 40
+      },
+      "measurement_status": {
+        "error": 24,
+        "ok": 16
+      }
+    },
+    "E4": {
+      "tokens_in": 2570,
+      "tokens_out": 690,
+      "cached": 0,
+      "cache_write": 0,
+      "encoder_tokens": 0,
+      "encoder_calls": 0,
+      "api_calls": 10,
+      "usd": 0.001772,
+      "wait_ms": 22035.169,
+      "tokens_all": 3260,
+      "slots": 10,
+      "transport_status": {
+        "ok": 10
+      },
+      "measurement_status": {
+        "ok": 10
+      }
+    }
+  },
+  "by_api_model": {
+    "gpt-6-luna": {
+      "tokens_in": 19220,
+      "tokens_out": 3314,
+      "cached": 0,
+      "cache_write": 0,
+      "encoder_tokens": 764,
+      "encoder_calls": 8,
+      "api_calls": 54,
+      "usd": 0.003579,
+      "wait_ms": 90516.013,
+      "tokens_all": 23298,
+      "slots": 62,
+      "transport_status": {
+        "ok": 54
+      },
+      "measurement_status": {
+        "done": 6,
+        "error": 24,
+        "ok": 24
+      }
+    },
+    "gpt-6.1-terra": {
+      "tokens_in": 965,
+      "tokens_out": 67,
+      "cached": 0,
+      "cache_write": 0,
+      "encoder_tokens": 0,
+      "encoder_calls": 0,
+      "api_calls": 2,
+      "usd": 0.0013,
+      "wait_ms": 4660.837,
+      "tokens_all": 1032,
+      "slots": 2,
+      "transport_status": {
+        "ok": 2
+      },
+      "measurement_status": {
+        "ok": 2
+      }
+    }
+  },
+  "limits": {
+    "synthetic_only": true,
+    "assignments": 64,
+    "calls": 64,
+    "calls_per_assignment": 1,
+    "max_input_tokens_each": 8192,
+    "max_output_tokens_each": 2048,
+    "max_tokens_total": 655360,
+    "max_usd": 5,
+    "max_seconds": 7200,
+    "max_gib": 1,
+    "parallelism": 1,
+    "allocation": "Reserve ≥1 E2 extraction call. R2: target 4 tasks × all available arms incl. B3–5 if feasible within shared cap. Preprice all participants incl. indexing and summaries, shrink before assignment. No automatic retries. No paid confirmation."
+  },
+  "separate_local_r2": {
+    "f/r2-shared": {
+      "assignments": 40,
+      "encoder_calls": 8,
+      "encoder_tokens": 764
+    },
+    "f/r2-pinned-shared": {
+      "assignments": 40,
+      "encoder_calls": 8,
+      "encoder_tokens": 764
+    },
+    "f/r2-raw": {
+      "assignments": 40,
+      "encoder_calls": 8,
+      "encoder_tokens": 764
+    },
+    "candidate02/r2-shared": {
+      "assignments": 40,
+      "encoder_calls": 8,
+      "encoder_tokens": 764
+    },
+    "candidate02/r2-raw": {
+      "assignments": 40,
+      "encoder_calls": 8,
+      "encoder_tokens": 764
+    }
+  },
+  "developers_usd": null,
+  "human_minutes": null,
+  "scope": "Synthetic API pilot only. Encoder slots in R2 are already included once. Separate offline R2 reruns are not billable or part of these slots. The per-series ledgers own other local costs. Unknown telemetry is not zero.",
+  "valuation": "Usage receipts times rates, not an invoice. API waiting only, not wall time.",
+  "source": "https://developers.openai.com/api/docs/pricing",
+  "prices": "transfer/manifest.json"
+}

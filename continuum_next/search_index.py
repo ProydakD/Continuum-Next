@@ -10,10 +10,10 @@ from heapq import nlargest
 from pathlib import Path
 
 from . import rules
-from .context import assemble
+from .context import _match, assemble
 from .freshness import IDENTITY, UNUSABLE
 from .ledger import canonical
-from .search import Query, document, source_token
+from .search import Query, document, explicit_name, source_spellings, source_token
 
 Read = Callable[[str], dict]
 _TRACKED = ("events", "search_snapshots", "search_terms")
@@ -309,6 +309,56 @@ def _ranked(conn: sqlite3.Connection, workspace: str, query: Query, focus: dict 
 
     top = [key for _, key in nlargest(limit, remaining())]
     return top, count - len(top)
+
+
+def step_matches(conn, workspace, read, *, query, version, case_sensitive, full_scan, refresh,
+                 encoder_dir=None, limit=1):
+    """Поиск без ID для next_step. Не строим и не обрезаем полные карточки до выбора задачи."""
+    indexed = not full_scan and _ready(conn, workspace)
+    if "/" in query or "\\" in query:
+        forms = source_spellings(query, case_sensitive)
+        if indexed:
+            tokens = {"id:" + name for name in forms}
+            if not case_sensitive:
+                tokens.update("fold:" + name.casefold() for name in forms)
+            placeholders = ",".join("?" for _ in tokens)
+            ids = (row[0] for row in conn.execute(
+                f"SELECT DISTINCT task_id FROM search_terms WHERE workspace=? AND token IN ({placeholders})",
+                (workspace, *tokens)))
+        else:
+            ids = _task_ids(conn, workspace)
+
+        def rank(packet):
+            # В индексе те же термы могут принадлежать попытке или ID.
+            best = -1
+            for obs in packet["evidence"]:
+                name = obs["source"]
+                if name in forms:
+                    best = max(best, forms[name])
+                elif not case_sensitive and name.casefold() in forms:
+                    best = max(best, 0)
+            task = packet["task"]
+            if best >= 0 and not task.get("rule", {}).get("retired"):
+                return best, task.get("version") == version, task["updated_seq"]
+        encoder = None
+    else:
+        terms = Query(query, None, True, encoder_dir=None if explicit_name(query) else encoder_dir,
+                      full_scan=full_scan, require_match=True)
+        encoder = terms.vectors.info if terms.vectors else None
+        if indexed:
+            top, omitted = _ranked(conn, workspace, terms, None, version, limit, read, None, refresh)
+            return top, omitted, encoder
+        ids = _task_ids(conn, workspace)
+        if terms.vectors:
+            terms.vectors.from_packets(read(key) for key in ids)
+
+        def rank(packet):
+            match = _match(packet, None, terms, version)
+            return match[0] if match else None
+
+    scores = {key: score for key in ids if (score := rank(read(key))) is not None}
+    top = nlargest(limit, scores, key=scores.get)
+    return top, len(scores) - len(top), encoder
 
 
 def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str | None, task_id: str | None,

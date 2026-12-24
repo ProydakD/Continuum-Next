@@ -1,0 +1,20 @@
+{
+  "exhaustive": {
+    "graphs": 100,
+    "evaluated": 500,
+    "optimality_gap": 0,
+    "large_refusal": "too many combinations for exact planning; reduce max_checks or omit the option"
+  },
+  "store": {
+    "sources": [
+      "b"
+    ],
+    "actions": [
+      "recheck",
+      "recheck",
+      "review"
+    ],
+    "would_clear": 2,
+    "unchanged": true
+  }
+}

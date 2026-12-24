@@ -1,0 +1,1396 @@
+{
+  "arms": {
+    "order": {
+      "tokens_in": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens_out": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "usd": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "elapsed_ms": {
+        "unknown": 0,
+        "mean": 1.4080951554166667,
+        "observed_sum": 3379.428373,
+        "total": 3379.428373,
+        "per_solved": 3.2032496426540287,
+        "median": 0.3944375,
+        "p95": 2.304975
+      },
+      "wait_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "work_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "human_minutes": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "manual_edits": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0,
+        "fraction_assignments_edited": 0.0
+      },
+      "storage_bytes": {
+        "unknown": 0,
+        "mean": 15355.230833333333,
+        "peak": 29686
+      },
+      "update_ms": {
+        "unknown": 0,
+        "mean": 0.27516983333333334,
+        "observed_sum": 660.4076,
+        "total": 660.4076,
+        "per_solved": 0.6259787677725118,
+        "median": 0.251,
+        "p95": 0.6085
+      }
+    },
+    "cheapest": {
+      "tokens_in": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens_out": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "usd": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "elapsed_ms": {
+        "unknown": 0,
+        "mean": 1.4063274870833333,
+        "observed_sum": 3375.185969,
+        "total": 3375.185969,
+        "per_solved": 3.286451771178189,
+        "median": 0.3974285,
+        "p95": 2.040169
+      },
+      "wait_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "work_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "human_minutes": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "manual_edits": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0,
+        "fraction_assignments_edited": 0.0
+      },
+      "storage_bytes": {
+        "unknown": 0,
+        "mean": 15355.230833333333,
+        "peak": 29686
+      },
+      "update_ms": {
+        "unknown": 0,
+        "mean": 0.27310633333333334,
+        "observed_sum": 655.4552,
+        "total": 655.4552,
+        "per_solved": 0.6382231742940604,
+        "median": 0.2558,
+        "p95": 0.5887
+      }
+    },
+    "static": {
+      "tokens_in": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens_out": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "usd": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "elapsed_ms": {
+        "unknown": 0,
+        "mean": 1.4082523725,
+        "observed_sum": 3379.805694,
+        "total": 3379.805694,
+        "per_solved": 3.4347618841463414,
+        "median": 0.39937849999999997,
+        "p95": 2.455269
+      },
+      "wait_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "work_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "human_minutes": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "manual_edits": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0,
+        "fraction_assignments_edited": 0.0
+      },
+      "storage_bytes": {
+        "unknown": 0,
+        "mean": 15355.230833333333,
+        "peak": 29686
+      },
+      "update_ms": {
+        "unknown": 0,
+        "mean": 0.2749585,
+        "observed_sum": 659.9004,
+        "total": 659.9004,
+        "per_solved": 0.670630487804878,
+        "median": 0.25475000000000003,
+        "p95": 0.627
+      }
+    },
+    "note": {
+      "tokens_in": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens_out": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "usd": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "elapsed_ms": {
+        "unknown": 0,
+        "mean": 1.6006434454166667,
+        "observed_sum": 3841.544269,
+        "total": 3841.544269,
+        "per_solved": 2.607973027155465,
+        "median": 0.6132875,
+        "p95": 2.468456
+      },
+      "wait_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "work_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "human_minutes": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "manual_edits": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0,
+        "fraction_assignments_edited": 0.0
+      },
+      "storage_bytes": {
+        "unknown": 0,
+        "mean": 15355.230833333333,
+        "peak": 29686
+      },
+      "update_ms": {
+        "unknown": 0,
+        "mean": 0.2735137916666667,
+        "observed_sum": 656.4331,
+        "total": 656.4331,
+        "per_solved": 0.4456436524100475,
+        "median": 0.25485,
+        "p95": 0.5915
+      }
+    },
+    "planner": {
+      "tokens_in": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens_out": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "usd": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "elapsed_ms": {
+        "unknown": 0,
+        "mean": 1.510522735,
+        "observed_sum": 3625.254564,
+        "total": 3625.254564,
+        "per_solved": 3.2689400937781783,
+        "median": 0.4995995,
+        "p95": 2.972269
+      },
+      "wait_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "work_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "human_minutes": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "manual_edits": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0,
+        "fraction_assignments_edited": 0.0
+      },
+      "storage_bytes": {
+        "unknown": 0,
+        "mean": 15355.230833333333,
+        "peak": 29686
+      },
+      "update_ms": {
+        "unknown": 0,
+        "mean": 0.2802923333333333,
+        "observed_sum": 672.7016,
+        "total": 672.7016,
+        "per_solved": 0.6065839495040577,
+        "median": 0.25675,
+        "p95": 0.6164
+      }
+    },
+    "experience": {
+      "tokens_in": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens_out": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "usd": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "elapsed_ms": {
+        "unknown": 0,
+        "mean": 1.61072679,
+        "observed_sum": 3865.744296,
+        "total": 3865.744296,
+        "per_solved": 2.759275014989293,
+        "median": 0.5834935,
+        "p95": 3.22535
+      },
+      "wait_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "work_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "human_minutes": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "manual_edits": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0,
+        "fraction_assignments_edited": 0.0
+      },
+      "storage_bytes": {
+        "unknown": 0,
+        "mean": 15355.230833333333,
+        "peak": 29686
+      },
+      "update_ms": {
+        "unknown": 0,
+        "mean": 0.28089325000000004,
+        "observed_sum": 674.1438,
+        "total": 674.1438,
+        "per_solved": 0.4811875802997859,
+        "median": 0.2577,
+        "p95": 0.6069
+      }
+    },
+    "frozen20": {
+      "tokens_in": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens_out": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "usd": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "elapsed_ms": {
+        "unknown": 0,
+        "mean": 1.2740621116666666,
+        "observed_sum": 3057.749068,
+        "total": 3057.749068,
+        "per_solved": 2.9204862158548233,
+        "median": 0.2730905,
+        "p95": 5.675637
+      },
+      "wait_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "work_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "human_minutes": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "manual_edits": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0,
+        "fraction_assignments_edited": 0.0
+      },
+      "storage_bytes": {
+        "unknown": 0,
+        "mean": 5675.73125,
+        "peak": 6461
+      },
+      "update_ms": {
+        "unknown": 0,
+        "mean": 0.072358,
+        "observed_sum": 173.6592,
+        "total": 173.6592,
+        "per_solved": 0.16586361031518623,
+        "median": 0.0667,
+        "p95": 0.1342
+      }
+    },
+    "reset": {
+      "tokens_in": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens_out": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "usd": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "elapsed_ms": {
+        "unknown": 0,
+        "mean": 1.1606811229166667,
+        "observed_sum": 2785.634695,
+        "total": 2785.634695,
+        "per_solved": 3.231594773781903,
+        "median": 0.1844435,
+        "p95": 1.358937
+      },
+      "wait_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "work_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "human_minutes": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "manual_edits": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0,
+        "fraction_assignments_edited": 0.0
+      },
+      "storage_bytes": {
+        "unknown": 0,
+        "mean": 297.8566666666667,
+        "peak": 527
+      },
+      "update_ms": {
+        "unknown": 0,
+        "mean": 0.018257833333333334,
+        "observed_sum": 43.8188,
+        "total": 43.8188,
+        "per_solved": 0.0508338747099768,
+        "median": 0.0165,
+        "p95": 0.0341
+      }
+    },
+    "irrelevant": {
+      "tokens_in": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens_out": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "usd": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "elapsed_ms": {
+        "unknown": 0,
+        "mean": 1.35315013,
+        "observed_sum": 3247.560312,
+        "total": 3247.560312,
+        "per_solved": 3.7674713596287703,
+        "median": 0.361378,
+        "p95": 1.610219
+      },
+      "wait_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "work_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "human_minutes": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "manual_edits": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0,
+        "fraction_assignments_edited": 0.0
+      },
+      "storage_bytes": {
+        "unknown": 0,
+        "mean": 15881.280833333334,
+        "peak": 30721
+      },
+      "update_ms": {
+        "unknown": 0,
+        "mean": 0.16312041666666666,
+        "observed_sum": 391.489,
+        "total": 391.489,
+        "per_solved": 0.4541635730858468,
+        "median": 0.1509,
+        "p95": 0.3447
+      }
+    },
+    "wrong": {
+      "tokens_in": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens_out": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "usd": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "elapsed_ms": {
+        "unknown": 0,
+        "mean": 1.6019849445833334,
+        "observed_sum": 3844.763867,
+        "total": 3844.763867,
+        "per_solved": 6.440140480737019,
+        "median": 0.573028,
+        "p95": 5.30685
+      },
+      "wait_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "work_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "human_minutes": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "manual_edits": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0,
+        "fraction_assignments_edited": 0.0
+      },
+      "storage_bytes": {
+        "unknown": 0,
+        "mean": 15705.419166666667,
+        "peak": 30373
+      },
+      "update_ms": {
+        "unknown": 0,
+        "mean": 0.1618215,
+        "observed_sum": 388.3716,
+        "total": 388.3716,
+        "per_solved": 0.6505386934673367,
+        "median": 0.1499,
+        "p95": 0.3529
+      }
+    },
+    "no-links": {
+      "tokens_in": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens_out": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "usd": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "elapsed_ms": {
+        "unknown": 0,
+        "mean": 1.29545719625,
+        "observed_sum": 3109.097271,
+        "total": 3109.097271,
+        "per_solved": 2.6618983484589043,
+        "median": 0.306425,
+        "p95": 1.858
+      },
+      "wait_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "work_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "human_minutes": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "manual_edits": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0,
+        "fraction_assignments_edited": 0.0
+      },
+      "storage_bytes": {
+        "unknown": 0,
+        "mean": 15355.230833333333,
+        "peak": 29686
+      },
+      "update_ms": {
+        "unknown": 0,
+        "mean": 0.1533814166666667,
+        "observed_sum": 368.1154,
+        "total": 368.1154,
+        "per_solved": 0.315167294520548,
+        "median": 0.14245,
+        "p95": 0.328
+      }
+    },
+    "no-pruning": {
+      "tokens_in": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens_out": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "usd": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "elapsed_ms": {
+        "unknown": 0,
+        "mean": 1.51999453,
+        "observed_sum": 3647.986872,
+        "total": 3647.986872,
+        "per_solved": 2.6038450192719487,
+        "median": 0.478228,
+        "p95": 3.852737
+      },
+      "wait_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "work_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "human_minutes": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "manual_edits": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0,
+        "fraction_assignments_edited": 0.0
+      },
+      "storage_bytes": {
+        "unknown": 0,
+        "mean": 15355.230833333333,
+        "peak": 29686
+      },
+      "update_ms": {
+        "unknown": 0,
+        "mean": 0.15431345833333335,
+        "observed_sum": 370.3523,
+        "total": 370.3523,
+        "per_solved": 0.2643485367594575,
+        "median": 0.14215,
+        "p95": 0.3216
+      }
+    },
+    "no-compact": {
+      "tokens_in": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens_out": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "usd": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "elapsed_ms": {
+        "unknown": 0,
+        "mean": 1.8350419166666665,
+        "observed_sum": 4404.1006,
+        "total": 4404.1006,
+        "per_solved": 3.1435407566024267,
+        "median": 0.8126285,
+        "p95": 5.239244
+      },
+      "wait_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "work_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "human_minutes": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "manual_edits": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0,
+        "fraction_assignments_edited": 0.0
+      },
+      "storage_bytes": {
+        "unknown": 0,
+        "mean": 15355.230833333333,
+        "peak": 29686
+      },
+      "update_ms": {
+        "unknown": 0,
+        "mean": 0.15571016666666668,
+        "observed_sum": 373.7044,
+        "total": 373.7044,
+        "per_solved": 0.26674118486795145,
+        "median": 0.1456,
+        "p95": 0.3225
+      }
+    },
+    "no-advice": {
+      "tokens_in": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens_out": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "usd": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "elapsed_ms": {
+        "unknown": 0,
+        "mean": 1.2746579454166667,
+        "observed_sum": 3059.179069,
+        "total": 3059.179069,
+        "per_solved": 2.614682964957265,
+        "median": 0.274378,
+        "p95": 3.875637
+      },
+      "wait_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "work_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "human_minutes": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "manual_edits": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0,
+        "fraction_assignments_edited": 0.0
+      },
+      "storage_bytes": {
+        "unknown": 0,
+        "mean": 15355.230833333333,
+        "peak": 29686
+      },
+      "update_ms": {
+        "unknown": 0,
+        "mean": 0.14929991666666667,
+        "observed_sum": 358.3198,
+        "total": 358.3198,
+        "per_solved": 0.3062562393162393,
+        "median": 0.13815,
+        "p95": 0.3156
+      }
+    },
+    "no-acceptance": {
+      "tokens_in": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens_out": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "usd": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "elapsed_ms": {
+        "unknown": 0,
+        "mean": 1.4819079066666665,
+        "observed_sum": 3556.578976,
+        "total": 3556.578976,
+        "per_solved": 2.5386002683797284,
+        "median": 0.461719,
+        "p95": 2.290275
+      },
+      "wait_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "work_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "human_minutes": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "manual_edits": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0,
+        "fraction_assignments_edited": 0.0
+      },
+      "storage_bytes": {
+        "unknown": 0,
+        "mean": 15355.230833333333,
+        "peak": 29686
+      },
+      "update_ms": {
+        "unknown": 0,
+        "mean": 0.15506491666666666,
+        "observed_sum": 372.1558,
+        "total": 372.1558,
+        "per_solved": 0.26563583154889364,
+        "median": 0.1424,
+        "p95": 0.3378
+      }
+    },
+    "no-facts": {
+      "tokens_in": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens_out": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "tokens": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null
+      },
+      "usd": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "elapsed_ms": {
+        "unknown": 0,
+        "mean": 1.5366646175,
+        "observed_sum": 3687.995082,
+        "total": 3687.995082,
+        "per_solved": 2.7420037784386615,
+        "median": 0.511794,
+        "p95": 2.986737
+      },
+      "wait_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "work_ms": {
+        "unknown": 2400,
+        "mean": null,
+        "observed_sum": null,
+        "total": null,
+        "per_solved": null,
+        "median": null,
+        "p95": null
+      },
+      "human_minutes": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0
+      },
+      "manual_edits": {
+        "unknown": 0,
+        "mean": 0.0,
+        "observed_sum": 0,
+        "total": 0,
+        "per_solved": 0.0,
+        "fraction_assignments_edited": 0.0
+      },
+      "storage_bytes": {
+        "unknown": 0,
+        "mean": 15355.230833333333,
+        "peak": 29686
+      },
+      "update_ms": {
+        "unknown": 0,
+        "mean": 0.15583529166666668,
+        "observed_sum": 374.0047,
+        "total": 374.0047,
+        "per_solved": 0.2780704089219331,
+        "median": 0.14395,
+        "p95": 0.3277
+      }
+    }
+  },
+  "total": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens": null,
+    "usd": 0,
+    "human_minutes": 0,
+    "manual_edits": 0
+  },
+  "schema": "cn.scoring/1",
+  "series": "e5-r3-common",
+  "plan_sha256": "3f9e9291e57735114f76e168e2321a1a2152018440e90a1902a2bc066856f5bd",
+  "manifest_sha256": "b1fccec2a8616bd07f82eeffeada539fb9590a8f072b75d67232e53ef2a4df23",
+  "level": 1,
+  "mode": "common",
+  "truth_sha256": "875ef0fa82f5978a99c6f0e077d375101f5f7f4e32ee40f565df1e6af2d02052",
+  "trials_sha256": "8961435bfaadc9c6c1e886a062e80b0c987e2f913f1b2ba632c46555399408dc"
+}

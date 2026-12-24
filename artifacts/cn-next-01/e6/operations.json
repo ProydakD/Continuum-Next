@@ -1,0 +1,334 @@
+{
+  "schema": "cn.operations/1",
+  "source": "c36135e32995b782cf0a5125e33c5f4d32b7e33d8d8e7871112426dbcd83c215",
+  "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+  "sqlite": "3.50.4",
+  "drivers": {
+    "cn_ops.py": "bcf43d17ec303dfb5cbc952e73b4720885142b5a8893b0e1b59c1f7ef0b75833",
+    "cn_ops_check.py": "f2fb2d7166a258d1c2283e998aeed9c8157f4931fa67775c01fa0965af0ba191",
+    "cn_ops_scale.py": "4075e763949168955a17e72b3e8784edba0127b13565489c586a54e403993b10",
+    "cn_ops_sync.py": "bd989f3c904e579a852ceb9153d073e43f148e3d277647541698d5c8780b676c",
+    "cn_ops_wheel.py": "de4b90ec35d81b21beaf98519e4757c44f40399025efb8a49f3be0d893f4dcbd"
+  },
+  "clients": {
+    "1.0": {
+      "revision": "6504286ad2272e1be70a416610c31c02be34b571",
+      "source": "1d9beeece67f13b6ead1986ca70dc59504678dbdf0b4a268d38368e9e001d575",
+      "old": {
+        "version": "1.0.0",
+        "schema": 1,
+        "key": "6e6ed4eab7ad4c46af5dc170d7e91ef5",
+        "audit": {
+          "workspace": "lab",
+          "tasks": 1,
+          "events": 3,
+          "anchor": "5b6ffffa8e008a75593c6a14aeb5ae223e8ec643ee573a0e3ee00262c982ab93"
+        },
+        "conclusions": [
+          "old"
+        ]
+      },
+      "original_sha256": "1e5d67d33bb29af02e46b9b4486fd27be72432d4e395f5dd19fd8c3c2f583143",
+      "upgraded_schema": 3,
+      "verified": [
+        {
+          "workspace": "lab",
+          "tasks": 1,
+          "events": 3,
+          "anchor": "5b6ffffa8e008a75593c6a14aeb5ae223e8ec643ee573a0e3ee00262c982ab93"
+        }
+      ],
+      "rollback": true
+    },
+    "2.0": {
+      "revision": "c9eef0bb84056bb3089f49f495bd97d33dad4b5e",
+      "source": "5e77d42cee76791032649504c2e16e6c286cbcad718d1c486b78839a6f347f27",
+      "old": {
+        "version": "2.0.0",
+        "schema": 2,
+        "key": "88c1e813c89d433bb1dd2317e13ae34e",
+        "audit": {
+          "workspace": "lab",
+          "tasks": 1,
+          "events": 3,
+          "anchor": "6a8d1b96fff5c15e05daea58eb1025b6c3850d2af366d922da80d7bb1bdf9e17"
+        },
+        "conclusions": [
+          "old"
+        ]
+      },
+      "original_sha256": "6e910272a5d169bb7025a6b792b7e4436ff0bfc3e016c444ac2d86e63d49d1d9",
+      "upgraded_schema": 3,
+      "verified": [
+        {
+          "workspace": "lab",
+          "tasks": 1,
+          "events": 3,
+          "anchor": "6a8d1b96fff5c15e05daea58eb1025b6c3850d2af366d922da80d7bb1bdf9e17"
+        }
+      ],
+      "rollback": true
+    },
+    "base": {
+      "revision": "91d57cd75d32e2a5c7b62e852a43101864b17089",
+      "source": "ae83a15d8cc68e4867ae74c8db0e61ec2bb5da3dbd1698ba0ce1bde2156d086e",
+      "old": {
+        "version": "2.5.0",
+        "schema": 3,
+        "key": "43738140685a47f0aecedbf57361e6b4",
+        "audit": {
+          "workspace": "lab",
+          "tasks": 1,
+          "events": 3,
+          "anchor": "df9a06caa2e25e1ca1ee7ba07f641dfca454efcd459a6f22f86d8643d005cea4"
+        },
+        "conclusions": [
+          "old"
+        ]
+      },
+      "original_sha256": "81f935790ce7bb987220b2ed1d24109e7f07c18117834f573b39340dd869049f",
+      "upgraded_schema": 3,
+      "verified": [
+        {
+          "workspace": "lab",
+          "tasks": 1,
+          "events": 3,
+          "anchor": "df9a06caa2e25e1ca1ee7ba07f641dfca454efcd459a6f22f86d8643d005cea4"
+        }
+      ],
+      "rollback": true,
+      "mixed_writer": {
+        "legacy_status": "done",
+        "new_completion": "unverified",
+        "conclusions": [],
+        "safe_to_mix": false
+      }
+    },
+    "start": {
+      "revision": "1d6b670d5ea55eb5636a8b4bc45210fd582ee0f7",
+      "source": "6b494bdad51b6e2e8bd8f495831ca07ee65612a4cbe5c2ad216a8dff5affcf5b",
+      "old": {
+        "version": "2.5.0",
+        "schema": 3,
+        "key": "9f55b006c7134ffdbd8d82334510fa9d",
+        "audit": {
+          "workspace": "lab",
+          "tasks": 1,
+          "events": 3,
+          "anchor": "0923d9a476f01b7033a6282ca0b044a0084440b00be224da954b5178beb9b06f"
+        },
+        "conclusions": [
+          "old"
+        ]
+      },
+      "original_sha256": "faf7510b7d613a3234f9481ccf27008357de1fcaf49c682f20133cb6e561eba5",
+      "upgraded_schema": 3,
+      "verified": [
+        {
+          "workspace": "lab",
+          "tasks": 1,
+          "events": 3,
+          "anchor": "0923d9a476f01b7033a6282ca0b044a0084440b00be224da954b5178beb9b06f"
+        }
+      ],
+      "rollback": true,
+      "mixed_writer": {
+        "legacy_status": "done",
+        "new_completion": "unverified",
+        "conclusions": [],
+        "safe_to_mix": false
+      }
+    }
+  },
+  "recovery": {
+    "pre_commit_exit": 73,
+    "orphan_wal_bytes": 41232,
+    "before": {
+      "workspace": "lab",
+      "tasks": 1,
+      "events": 3,
+      "anchor": "40c5104db737b44ce1498fcf5834ab60e75ef7a2604f3578470fccfe4fee0a08",
+      "binding": null,
+      "strict": false,
+      "schema_version": 3,
+      "index_ready": true,
+      "manifest": "none"
+    },
+    "restored_anchor": "40c5104db737b44ce1498fcf5834ab60e75ef7a2604f3578470fccfe4fee0a08",
+    "fallback": {
+      "workspace": "lab",
+      "tasks": 1,
+      "events": 3,
+      "anchor": "40c5104db737b44ce1498fcf5834ab60e75ef7a2604f3578470fccfe4fee0a08",
+      "binding": null,
+      "strict": false,
+      "schema_version": 3,
+      "index_ready": false,
+      "manifest": "none"
+    },
+    "rebuilt": {
+      "workspace": "lab",
+      "cursor": 3,
+      "tasks": 1,
+      "terms": 72
+    },
+    "events_after_new_write": 4
+  },
+  "lock": {
+    "busy_timeout_ms": 12000,
+    "writer_ms": 13174.145,
+    "reader_ms": 6.09,
+    "error": "SQLITE_BUSY",
+    "read_revision": 1,
+    "after_reread_and_retry": 2
+  },
+  "server_tools_on_path": {
+    "postgres": false,
+    "initdb": false,
+    "pg_ctl": false,
+    "psql": false,
+    "mysqld": false,
+    "mariadbd": false
+  },
+  "sync": {
+    "initial": {
+      "events": 100,
+      "digest": "1e2509bfa41689aeac0f3728fed262a5372a08faf5e7ac950f598ae78abac6ae"
+    },
+    "received": {
+      "events": 102,
+      "digest": "dc81210c545f0882981fa3bed1ad91511b2fe40001589113c7a48183eb447e16"
+    },
+    "retry": {
+      "events": 102,
+      "digest": "dc81210c545f0882981fa3bed1ad91511b2fe40001589113c7a48183eb447e16"
+    },
+    "initial_ms": 70.045,
+    "two_events_ms": 108.439,
+    "retry_ms": 17.616,
+    "after_abort": {
+      "workspace": "e6-sync",
+      "tasks": 100,
+      "events": 100,
+      "anchor": "b8d94d20bb2f9b4a0a3bd67c502ed0cf91422248f68511ade38cb6559423f325",
+      "binding": null,
+      "strict": false,
+      "schema_version": 3,
+      "index_ready": true,
+      "manifest": "none"
+    },
+    "receiver_ahead": {
+      "reason": "journal fork or receiver ahead at event 103",
+      "source": {
+        "workspace": "e6-sync",
+        "tasks": 100,
+        "events": 102,
+        "anchor": "179656f8b4327a6d289a220fde9ec52b45a3273968b59ebb11a618110dccaaa7"
+      },
+      "receiver": {
+        "workspace": "e6-sync",
+        "tasks": 100,
+        "events": 104,
+        "anchor": "1cd03c2f24ed76cb833cbc81f928036992a12d31041f1d12aa9163068e71150e"
+      }
+    },
+    "concurrent_edits": {
+      "reason": "journal fork or receiver ahead at event 103",
+      "source": {
+        "workspace": "e6-sync",
+        "tasks": 100,
+        "events": 104,
+        "anchor": "01968fcf02f2e8ce125babcceabd1ee3badb3bc724100cea7929483286596986"
+      },
+      "receiver": {
+        "workspace": "e6-sync",
+        "tasks": 100,
+        "events": 104,
+        "anchor": "1cd03c2f24ed76cb833cbc81f928036992a12d31041f1d12aa9163068e71150e"
+      }
+    }
+  },
+  "wheel": {
+    "audit": {
+      "client": "2.5.0",
+      "modules": 48,
+      "events": 3,
+      "history_revision": 2,
+      "wheel_sha256": "8e776c7b6d5c3ef082c82ad8b19f2101190c019c8f5e26018322739966316f31",
+      "staged": true
+    },
+    "setup": [
+      {
+        "action": "wheel",
+        "seconds": 7.9438
+      },
+      {
+        "action": "venv",
+        "seconds": 10.2228
+      },
+      {
+        "action": "install",
+        "seconds": 3.4634
+      }
+    ],
+    "actions": [
+      {
+        "actor": "qa",
+        "command": "new",
+        "seconds": 0.4755
+      },
+      {
+        "actor": "qa",
+        "command": "claim",
+        "seconds": 0.4679
+      },
+      {
+        "actor": "qa",
+        "command": "suggest",
+        "seconds": 0.5986
+      },
+      {
+        "actor": "qa",
+        "command": "save",
+        "seconds": 0.4599
+      },
+      {
+        "actor": "reader",
+        "command": "list",
+        "seconds": 0.502
+      },
+      {
+        "actor": "reader",
+        "command": "show",
+        "seconds": 0.3902
+      },
+      {
+        "actor": "reader",
+        "command": "claim",
+        "seconds": 0.4148
+      },
+      {
+        "actor": "reader",
+        "command": "suggest",
+        "seconds": 0.3973
+      },
+      {
+        "actor": "reader",
+        "command": "save",
+        "seconds": 0.4331
+      },
+      {
+        "actor": "qa",
+        "command": "show",
+        "seconds": 0.4827
+      }
+    ],
+    "cli_to_handoff": 6,
+    "setup_and_cli_to_handoff": 9,
+    "correction_calls": 4,
+    "human_time": null,
+    "profile_removed": true,
+    "report_sha256": "7b1013267ed1d935955992430f8724cc4551209348246beecdadad3151702c63"
+  },
+  "complete": true
+}

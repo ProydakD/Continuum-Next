@@ -1,0 +1,2260 @@
+{
+  "schema": "cn.ops-scale/1",
+  "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+  "sqlite": "3.50.4",
+  "system": "Windows-11-10.0.26300-SP0",
+  "cpu_count": 20,
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "driver_sha256": "4075e763949168955a17e72b3e8784edba0127b13565489c586a54e403993b10",
+  "source": "6e6b672d399c5d1cecebacae3841a6f7f3ae23495a7d17a4731794cf770e54e9",
+  "cold": 10,
+  "warm": 30,
+  "race_rounds": 10,
+  "series": [
+    {
+      "size": 100,
+      "audit": {
+        "workspace": "lab",
+        "tasks": 100,
+        "events": 106,
+        "anchor": "f1fc125ca908881c61d2d6d954e8b4a4afe0cfaa69ea7aabe85175f1aa63f52d",
+        "binding": null,
+        "strict": false,
+        "schema_version": 3,
+        "index_ready": true,
+        "manifest": "none"
+      },
+      "space": {
+        "database_bytes": 376832,
+        "search_index_bytes": 290816,
+        "page_size": 4096,
+        "free_bytes": 0
+      },
+      "seed_batch_s": 0.08348239999031648,
+      "cold_processes": [
+        {
+          "seconds": 0.025466899969615042,
+          "pid": 18356,
+          "rss": 35889152,
+          "peak_rss": 36421632,
+          "read_ops": 390
+        },
+        {
+          "seconds": 0.02222130005247891,
+          "pid": 54132,
+          "rss": 35856384,
+          "peak_rss": 36421632,
+          "read_ops": 390
+        },
+        {
+          "seconds": 0.025935999990906566,
+          "pid": 11120,
+          "rss": 35889152,
+          "peak_rss": 36421632,
+          "read_ops": 390
+        },
+        {
+          "seconds": 0.025118099991232157,
+          "pid": 28080,
+          "rss": 35848192,
+          "peak_rss": 36421632,
+          "read_ops": 390
+        },
+        {
+          "seconds": 0.02236210001865402,
+          "pid": 8124,
+          "rss": 35831808,
+          "peak_rss": 36421632,
+          "read_ops": 390
+        },
+        {
+          "seconds": 0.019546399998944253,
+          "pid": 52340,
+          "rss": 35844096,
+          "peak_rss": 36421632,
+          "read_ops": 390
+        },
+        {
+          "seconds": 0.028556000033859164,
+          "pid": 47768,
+          "rss": 35897344,
+          "peak_rss": 36417536,
+          "read_ops": 390
+        },
+        {
+          "seconds": 0.0785048000398092,
+          "pid": 12424,
+          "rss": 35831808,
+          "peak_rss": 36421632,
+          "read_ops": 390
+        },
+        {
+          "seconds": 0.02768990001641214,
+          "pid": 32588,
+          "rss": 35889152,
+          "peak_rss": 36421632,
+          "read_ops": 390
+        },
+        {
+          "seconds": 0.02173979999497533,
+          "pid": 50068,
+          "rss": 35831808,
+          "peak_rss": 36421632,
+          "read_ops": 390
+        }
+      ],
+      "cold_bootstrap": {
+        "n": 10,
+        "mean": 29.7141,
+        "p50": 25.292499999999997,
+        "p95": 78.5048,
+        "ms": [
+          25.4669,
+          22.2213,
+          25.936,
+          25.1181,
+          22.3621,
+          19.5464,
+          28.556,
+          78.5048,
+          27.6899,
+          21.7398
+        ]
+      },
+      "warm": {
+        "bootstrap": {
+          "timing": {
+            "n": 30,
+            "mean": 6.861,
+            "p50": 6.7096,
+            "p95": 8.6351,
+            "ms": [
+              7.4135,
+              7.247,
+              7.8616,
+              8.6351,
+              8.3043,
+              8.1172,
+              7.2199,
+              7.3481,
+              6.3462,
+              6.9535,
+              5.7072,
+              6.4046,
+              6.2446,
+              5.996,
+              7.5368,
+              6.7281,
+              6.3965,
+              4.4182,
+              5.8166,
+              6.092,
+              6.5533,
+              7.3991,
+              6.5018,
+              4.5157,
+              6.6911,
+              6.0505,
+              6.0563,
+              9.594,
+              8.121,
+              7.5612
+            ]
+          },
+          "probe": {
+            "sql_statements": 16,
+            "sql_selects": 14,
+            "json_parses": 12,
+            "events_read": 12,
+            "vm_100_steps": 13,
+            "process_reads": 11,
+            "rss_after": 41082880,
+            "peak_rss": 41086976,
+            "query_plan": [
+              "SEARCH latest USING INDEX events_by_workspace (workspace=? AND seq<?)",
+              "CORRELATED SCALAR SUBQUERY 1",
+              "SEARCH later USING COVERING INDEX sqlite_autoindex_events_1 (workspace=? AND task_id=? AND revision>?)",
+              "CORRELATED SCALAR SUBQUERY 2",
+              "SEARCH state USING INDEX sqlite_autoindex_events_1 (workspace=? AND task_id=? AND revision<?)",
+              "CORRELATED SCALAR SUBQUERY 3",
+              "SEARCH history USING INDEX sqlite_autoindex_events_1 (workspace=? AND task_id=? AND revision<?)"
+            ]
+          },
+          "result_sha256": "c3c5b207db92129eb847e6c8acbf14ee08a712466b280a61a4402129a9e97efb"
+        },
+        "miss": {
+          "timing": {
+            "n": 30,
+            "mean": 6.1605,
+            "p50": 6.27195,
+            "p95": 8.1395,
+            "ms": [
+              6.6285,
+              8.1395,
+              6.3391,
+              4.2921,
+              6.1013,
+              5.3931,
+              6.2828,
+              6.6523,
+              5.5611,
+              6.4182,
+              6.2637,
+              6.9295,
+              6.3717,
+              6.9402,
+              5.7629,
+              5.9629,
+              5.5843,
+              6.4892,
+              6.2802,
+              6.2957,
+              4.9469,
+              7.2204,
+              8.4829,
+              5.6462,
+              5.8683,
+              5.4894,
+              6.2995,
+              5.5626,
+              5.3944,
+              5.2163
+            ]
+          },
+          "probe": {
+            "sql_statements": 4,
+            "sql_selects": 2,
+            "json_parses": 0,
+            "events_read": 0,
+            "vm_100_steps": 77,
+            "process_reads": 22,
+            "rss_after": 41111552,
+            "peak_rss": 41115648,
+            "query_plan": [
+              "SEARCH latest USING INDEX events_by_workspace (workspace=? AND seq<?)",
+              "CORRELATED SCALAR SUBQUERY 1",
+              "SEARCH later USING COVERING INDEX sqlite_autoindex_events_1 (workspace=? AND task_id=? AND revision>?)",
+              "CORRELATED SCALAR SUBQUERY 2",
+              "SEARCH state USING INDEX sqlite_autoindex_events_1 (workspace=? AND task_id=? AND revision<?)",
+              "CORRELATED SCALAR SUBQUERY 3",
+              "SEARCH history USING INDEX sqlite_autoindex_events_1 (workspace=? AND task_id=? AND revision<?)"
+            ]
+          },
+          "result_sha256": "12c6da17ab23e585e00bc4148596a442bf55dc48b2ffa233fe19132df49c41bb"
+        },
+        "handoff_1x1": {
+          "timing": {
+            "n": 30,
+            "mean": 4.9458,
+            "p50": 5.103,
+            "p95": 6.239,
+            "ms": [
+              5.1549,
+              5.1695,
+              5.4919,
+              3.9594,
+              4.8837,
+              5.4916,
+              4.5149,
+              4.1364,
+              6.0277,
+              5.3434,
+              6.239,
+              5.6283,
+              5.907,
+              5.4664,
+              4.1772,
+              4.28,
+              4.3664,
+              4.8197,
+              4.335,
+              5.1715,
+              6.4386,
+              5.5285,
+              5.3086,
+              5.8517,
+              3.5323,
+              3.5728,
+              3.5017,
+              4.1977,
+              4.8277,
+              5.0511
+            ]
+          },
+          "probe": {
+            "sql_statements": 3,
+            "sql_selects": 1,
+            "json_parses": 3,
+            "events_read": 3,
+            "vm_100_steps": 1,
+            "process_reads": 9,
+            "rss_after": 41140224,
+            "peak_rss": 41144320
+          },
+          "result_sha256": "0e1da7701dbe1620216bf49f71125b71a83864236f425be097783638660fb176"
+        },
+        "handoff_16x1": {
+          "timing": {
+            "n": 30,
+            "mean": 6.557,
+            "p50": 6.6083,
+            "p95": 8.0937,
+            "ms": [
+              7.2458,
+              5.691,
+              6.0443,
+              7.4928,
+              6.9337,
+              6.9275,
+              5.9647,
+              7.5321,
+              7.2082,
+              5.4916,
+              6.5716,
+              6.541,
+              8.3564,
+              7.2448,
+              5.5965,
+              4.7158,
+              5.6641,
+              5.7577,
+              4.5078,
+              6.645,
+              6.5342,
+              6.7368,
+              7.1324,
+              6.3293,
+              6.6651,
+              5.7863,
+              5.8601,
+              8.0937,
+              7.3884,
+              8.0519
+            ]
+          },
+          "probe": {
+            "sql_statements": 3,
+            "sql_selects": 1,
+            "json_parses": 3,
+            "events_read": 3,
+            "vm_100_steps": 1,
+            "process_reads": 10,
+            "rss_after": 41242624,
+            "peak_rss": 41246720
+          },
+          "result_sha256": "41f528e628a1392660ed49d6e0c9626096af83a3dbabed65978c3a1d4bb51dc2"
+        },
+        "handoff_2x8": {
+          "timing": {
+            "n": 30,
+            "mean": 7.0745,
+            "p50": 7.1023499999999995,
+            "p95": 7.916,
+            "ms": [
+              7.7556,
+              7.8262,
+              6.4639,
+              7.2864,
+              6.1107,
+              6.0782,
+              7.1074,
+              7.0973,
+              6.0469,
+              6.7435,
+              7.348,
+              6.9554,
+              7.1158,
+              7.043,
+              7.861,
+              7.1593,
+              7.7468,
+              6.8108,
+              6.8356,
+              6.6762,
+              6.5578,
+              7.2925,
+              7.382,
+              9.3157,
+              7.1213,
+              7.916,
+              6.9306,
+              6.2605,
+              5.654,
+              7.7354
+            ]
+          },
+          "probe": {
+            "sql_statements": 3,
+            "sql_selects": 1,
+            "json_parses": 3,
+            "events_read": 3,
+            "vm_100_steps": 1,
+            "process_reads": 11,
+            "rss_after": 41336832,
+            "peak_rss": 41340928
+          },
+          "result_sha256": "49aabdc0334738102cf37401d0331a7191b6431dcbbdbaf130ca5fb8f3ad3156"
+        }
+      },
+      "profile_10_bootstrap": [
+        {
+          "name": "~:0 <method 'execute' of 'sqlite3.Connection' objects>",
+          "calls": 150,
+          "own_ms": 31.0,
+          "total_ms": 31.0
+        },
+        {
+          "name": "~:0 <method 'close' of 'sqlite3.Connection' objects>",
+          "calls": 10,
+          "own_ms": 24.667,
+          "total_ms": 24.667
+        },
+        {
+          "name": "~:0 <built-in method _sqlite3.connect>",
+          "calls": 10,
+          "own_ms": 4.952,
+          "total_ms": 5.451
+        },
+        {
+          "name": "store.py:1029 bootstrap",
+          "calls": 10,
+          "own_ms": 2.588,
+          "total_ms": 78.765
+        },
+        {
+          "name": "store.py:323 _replay",
+          "calls": 120,
+          "own_ms": 1.902,
+          "total_ms": 13.776
+        },
+        {
+          "name": "encoder.py:205 iterencode",
+          "calls": 120,
+          "own_ms": 1.872,
+          "total_ms": 1.872
+        },
+        {
+          "name": "store.py:289 _decode",
+          "calls": 120,
+          "own_ms": 1.296,
+          "total_ms": 8.042
+        },
+        {
+          "name": "store.py:60 _apply",
+          "calls": 120,
+          "own_ms": 0.951,
+          "total_ms": 1.308
+        }
+      ],
+      "contention": {
+        "rounds": 10,
+        "clients": [
+          {
+            "actor": "client-0",
+            "pid": 53448,
+            "rows": [
+              [
+                "conflict",
+                0.03191650001099333
+              ],
+              [
+                "claimed",
+                0.016068700002506375
+              ],
+              [
+                "conflict",
+                0.027444300008937716
+              ],
+              [
+                "claimed",
+                0.012813899957109243
+              ],
+              [
+                "conflict",
+                0.02939959999639541
+              ],
+              [
+                "claimed",
+                0.013171600003261119
+              ],
+              [
+                "conflict",
+                0.06211729999631643
+              ],
+              [
+                "claimed",
+                0.01940320001449436
+              ],
+              [
+                "claimed",
+                0.018332699954044074
+              ],
+              [
+                "claimed",
+                0.015304700005799532
+              ]
+            ]
+          },
+          {
+            "actor": "client-1",
+            "pid": 14628,
+            "rows": [
+              [
+                "claimed",
+                0.014054400031454861
+              ],
+              [
+                "conflict",
+                0.030043700011447072
+              ],
+              [
+                "claimed",
+                0.017697200004477054
+              ],
+              [
+                "conflict",
+                0.02737709996290505
+              ],
+              [
+                "claimed",
+                0.016116199956741184
+              ],
+              [
+                "conflict",
+                0.03319379995809868
+              ],
+              [
+                "claimed",
+                0.04798339999979362
+              ],
+              [
+                "conflict",
+                0.02939350000815466
+              ],
+              [
+                "conflict",
+                0.029884999967180192
+              ],
+              [
+                "conflict",
+                0.031259600014891475
+              ]
+            ]
+          },
+          {
+            "actor": "client-2",
+            "pid": 4036,
+            "rows": [
+              [
+                "reader_rev1",
+                0.011727400007657707
+              ],
+              [
+                "reader_rev1",
+                0.009016200026962906
+              ],
+              [
+                "reader_rev2",
+                0.04403290001209825
+              ],
+              [
+                "reader_rev1",
+                0.009809400013182312
+              ],
+              [
+                "reader_rev1",
+                0.011255200020968914
+              ],
+              [
+                "reader_rev1",
+                0.009795600024517626
+              ],
+              [
+                "reader_rev1",
+                0.025783599994610995
+              ],
+              [
+                "reader_rev1",
+                0.010921200038865209
+              ],
+              [
+                "reader_rev1",
+                0.011830999981611967
+              ],
+              [
+                "reader_rev1",
+                0.011191500001586974
+              ]
+            ]
+          },
+          {
+            "actor": "client-3",
+            "pid": 50024,
+            "rows": [
+              [
+                "reader_rev1",
+                0.013933799986261874
+              ],
+              [
+                "reader_rev1",
+                0.01294029998825863
+              ],
+              [
+                "reader_rev2",
+                0.0651674999971874
+              ],
+              [
+                "reader_rev1",
+                0.01082319999113679
+              ],
+              [
+                "reader_rev1",
+                0.010963200009427965
+              ],
+              [
+                "reader_rev1",
+                0.013252700038719922
+              ],
+              [
+                "reader_rev1",
+                0.04445240000495687
+              ],
+              [
+                "reader_rev1",
+                0.009066900005564094
+              ],
+              [
+                "reader_rev1",
+                0.010903600021265447
+              ],
+              [
+                "reader_rev1",
+                0.011837499972898513
+              ]
+            ]
+          },
+          {
+            "actor": "client-4",
+            "pid": 29600,
+            "rows": [
+              [
+                "reader_rev1",
+                0.008567799988668412
+              ],
+              [
+                "reader_rev1",
+                0.012946499977260828
+              ],
+              [
+                "reader_rev1",
+                0.008469099993817508
+              ],
+              [
+                "reader_rev1",
+                0.009780199965462089
+              ],
+              [
+                "reader_rev1",
+                0.011071699962485582
+              ],
+              [
+                "reader_rev1",
+                0.01321740000275895
+              ],
+              [
+                "reader_rev1",
+                0.03298930003074929
+              ],
+              [
+                "reader_rev1",
+                0.015768100041896105
+              ],
+              [
+                "reader_rev1",
+                0.011674000008497387
+              ],
+              [
+                "reader_rev1",
+                0.01126020000083372
+              ]
+            ]
+          }
+        ],
+        "latency": {
+          "conflict": {
+            "n": 10,
+            "mean": 33.203,
+            "p50": 29.964350000000003,
+            "p95": 62.1173,
+            "ms": [
+              31.9165,
+              30.0437,
+              27.4443,
+              27.3771,
+              29.3996,
+              33.1938,
+              62.1173,
+              29.3935,
+              29.885,
+              31.2596
+            ]
+          },
+          "claimed": {
+            "n": 10,
+            "mean": 19.0946,
+            "p50": 16.09245,
+            "p95": 47.9834,
+            "ms": [
+              14.0544,
+              16.0687,
+              17.6972,
+              12.8139,
+              16.1162,
+              13.1716,
+              47.9834,
+              19.4032,
+              18.3327,
+              15.3047
+            ]
+          },
+          "reader": {
+            "n": 30,
+            "mean": 16.4816,
+            "p50": 11.467099999999999,
+            "p95": 44.4524,
+            "ms": [
+              11.7274,
+              13.9338,
+              8.5678,
+              9.0162,
+              12.9403,
+              12.9465,
+              44.0329,
+              65.1675,
+              8.4691,
+              9.8094,
+              10.8232,
+              9.7802,
+              11.2552,
+              10.9632,
+              11.0717,
+              9.7956,
+              13.2527,
+              13.2174,
+              25.7836,
+              44.4524,
+              32.9893,
+              10.9212,
+              9.0669,
+              15.7681,
+              11.831,
+              10.9036,
+              11.674,
+              11.1915,
+              11.8375,
+              11.2602
+            ]
+          }
+        }
+      },
+      "events_after": 116
+    },
+    {
+      "size": 1000,
+      "audit": {
+        "workspace": "lab",
+        "tasks": 1000,
+        "events": 1006,
+        "anchor": "6d2cc1bd910ee0f2cd30add7df22fc12da8d84ced08d490cc687bca5c7c2d244",
+        "binding": null,
+        "strict": false,
+        "schema_version": 3,
+        "index_ready": true,
+        "manifest": "none"
+      },
+      "space": {
+        "database_bytes": 2359296,
+        "search_index_bytes": 1916928,
+        "page_size": 4096,
+        "free_bytes": 0
+      },
+      "seed_batch_s": 0.6018046000390314,
+      "cold_processes": [
+        {
+          "seconds": 0.02690429997164756,
+          "pid": 45080,
+          "rss": 35885056,
+          "peak_rss": 36372480,
+          "read_ops": 391
+        },
+        {
+          "seconds": 0.027790899970568717,
+          "pid": 52736,
+          "rss": 35876864,
+          "peak_rss": 36372480,
+          "read_ops": 391
+        },
+        {
+          "seconds": 0.011816899990662932,
+          "pid": 43076,
+          "rss": 35840000,
+          "peak_rss": 36421632,
+          "read_ops": 391
+        },
+        {
+          "seconds": 0.010881699970923364,
+          "pid": 29536,
+          "rss": 35889152,
+          "peak_rss": 36417536,
+          "read_ops": 391
+        },
+        {
+          "seconds": 0.013147199992090464,
+          "pid": 14280,
+          "rss": 35909632,
+          "peak_rss": 36421632,
+          "read_ops": 391
+        },
+        {
+          "seconds": 0.015493499988224357,
+          "pid": 44508,
+          "rss": 35889152,
+          "peak_rss": 36372480,
+          "read_ops": 391
+        },
+        {
+          "seconds": 0.013536699989344925,
+          "pid": 52836,
+          "rss": 35827712,
+          "peak_rss": 36421632,
+          "read_ops": 391
+        },
+        {
+          "seconds": 0.010582299961242825,
+          "pid": 37624,
+          "rss": 35905536,
+          "peak_rss": 36421632,
+          "read_ops": 391
+        },
+        {
+          "seconds": 0.01176839997060597,
+          "pid": 46372,
+          "rss": 35872768,
+          "peak_rss": 36372480,
+          "read_ops": 391
+        },
+        {
+          "seconds": 0.018877700029406697,
+          "pid": 26812,
+          "rss": 35880960,
+          "peak_rss": 36372480,
+          "read_ops": 391
+        }
+      ],
+      "cold_bootstrap": {
+        "n": 10,
+        "mean": 16.08,
+        "p50": 13.34195,
+        "p95": 27.7909,
+        "ms": [
+          26.9043,
+          27.7909,
+          11.8169,
+          10.8817,
+          13.1472,
+          15.4935,
+          13.5367,
+          10.5823,
+          11.7684,
+          18.8777
+        ]
+      },
+      "warm": {
+        "bootstrap": {
+          "timing": {
+            "n": 30,
+            "mean": 4.4512,
+            "p50": 4.25595,
+            "p95": 5.7792,
+            "ms": [
+              4.3725,
+              4.2218,
+              4.2008,
+              4.2482,
+              4.5507,
+              5.073,
+              5.2604,
+              5.6854,
+              3.4232,
+              4.2773,
+              5.4718,
+              4.5655,
+              3.4465,
+              5.2723,
+              3.7977,
+              3.0391,
+              3.4768,
+              4.2313,
+              3.9553,
+              4.2523,
+              6.9987,
+              5.2545,
+              5.7792,
+              4.2596,
+              5.4915,
+              4.4964,
+              3.6298,
+              3.3275,
+              4.03,
+              3.4473
+            ]
+          },
+          "probe": {
+            "sql_statements": 16,
+            "sql_selects": 14,
+            "json_parses": 12,
+            "events_read": 12,
+            "vm_100_steps": 13,
+            "process_reads": 12,
+            "rss_after": 43651072,
+            "peak_rss": 45506560,
+            "query_plan": [
+              "SEARCH latest USING INDEX events_by_workspace (workspace=? AND seq<?)",
+              "CORRELATED SCALAR SUBQUERY 1",
+              "SEARCH later USING COVERING INDEX sqlite_autoindex_events_1 (workspace=? AND task_id=? AND revision>?)",
+              "CORRELATED SCALAR SUBQUERY 2",
+              "SEARCH state USING INDEX sqlite_autoindex_events_1 (workspace=? AND task_id=? AND revision<?)",
+              "CORRELATED SCALAR SUBQUERY 3",
+              "SEARCH history USING INDEX sqlite_autoindex_events_1 (workspace=? AND task_id=? AND revision<?)"
+            ]
+          },
+          "result_sha256": "49a61e0350e2b1bd6a6bd33032709c0c2c26d012241abd398ff6b3ef8523ec9e"
+        },
+        "miss": {
+          "timing": {
+            "n": 30,
+            "mean": 6.752,
+            "p50": 6.3215,
+            "p95": 8.7512,
+            "ms": [
+              6.5034,
+              6.699,
+              7.3921,
+              7.5524,
+              6.5182,
+              6.2299,
+              8.4407,
+              5.5962,
+              5.8092,
+              5.9008,
+              5.8022,
+              6.1744,
+              5.5953,
+              5.7679,
+              8.7512,
+              8.5818,
+              6.411,
+              6.232,
+              6.0255,
+              6.723,
+              5.3868,
+              5.8773,
+              5.7575,
+              6.8224,
+              6.0668,
+              14.2428,
+              6.5341,
+              6.5128,
+              5.8857,
+              6.7688
+            ]
+          },
+          "probe": {
+            "sql_statements": 4,
+            "sql_selects": 2,
+            "json_parses": 0,
+            "events_read": 0,
+            "vm_100_steps": 734,
+            "process_reads": 106,
+            "rss_after": 44085248,
+            "peak_rss": 45506560,
+            "query_plan": [
+              "SEARCH latest USING INDEX events_by_workspace (workspace=? AND seq<?)",
+              "CORRELATED SCALAR SUBQUERY 1",
+              "SEARCH later USING COVERING INDEX sqlite_autoindex_events_1 (workspace=? AND task_id=? AND revision>?)",
+              "CORRELATED SCALAR SUBQUERY 2",
+              "SEARCH state USING INDEX sqlite_autoindex_events_1 (workspace=? AND task_id=? AND revision<?)",
+              "CORRELATED SCALAR SUBQUERY 3",
+              "SEARCH history USING INDEX sqlite_autoindex_events_1 (workspace=? AND task_id=? AND revision<?)"
+            ]
+          },
+          "result_sha256": "279f2d678b27e27b71a05d12d2ffc3912f1c8fa5fef728189193a413643af88c"
+        },
+        "handoff_1x1": {
+          "timing": {
+            "n": 30,
+            "mean": 3.04,
+            "p50": 2.9395,
+            "p95": 4.5381,
+            "ms": [
+              3.224,
+              4.5381,
+              4.9364,
+              3.3133,
+              3.0543,
+              3.0524,
+              3.0717,
+              3.1265,
+              3.3459,
+              3.9796,
+              2.8433,
+              3.1266,
+              2.6838,
+              2.6859,
+              2.658,
+              3.6566,
+              2.4529,
+              3.6144,
+              3.0357,
+              2.5927,
+              2.429,
+              2.5384,
+              2.3061,
+              2.2838,
+              2.7795,
+              2.4651,
+              2.8262,
+              2.6707,
+              2.7829,
+              3.1263
+            ]
+          },
+          "probe": {
+            "sql_statements": 3,
+            "sql_selects": 1,
+            "json_parses": 3,
+            "events_read": 3,
+            "vm_100_steps": 1,
+            "process_reads": 9,
+            "rss_after": 44085248,
+            "peak_rss": 45506560
+          },
+          "result_sha256": "0e1da7701dbe1620216bf49f71125b71a83864236f425be097783638660fb176"
+        },
+        "handoff_16x1": {
+          "timing": {
+            "n": 30,
+            "mean": 3.3118,
+            "p50": 3.24045,
+            "p95": 4.2881,
+            "ms": [
+              3.293,
+              3.7932,
+              3.2403,
+              3.5994,
+              2.9661,
+              3.0232,
+              2.8694,
+              2.8359,
+              3.0151,
+              2.7286,
+              2.9592,
+              3.1057,
+              4.3603,
+              3.5577,
+              3.5153,
+              3.0492,
+              3.1901,
+              4.2881,
+              4.0397,
+              3.2463,
+              3.6059,
+              3.0926,
+              3.3384,
+              3.3707,
+              3.5568,
+              3.3178,
+              3.2406,
+              3.2046,
+              3.0544,
+              2.8961
+            ]
+          },
+          "probe": {
+            "sql_statements": 3,
+            "sql_selects": 1,
+            "json_parses": 3,
+            "events_read": 3,
+            "vm_100_steps": 1,
+            "process_reads": 10,
+            "rss_after": 44089344,
+            "peak_rss": 45506560
+          },
+          "result_sha256": "41f528e628a1392660ed49d6e0c9626096af83a3dbabed65978c3a1d4bb51dc2"
+        },
+        "handoff_2x8": {
+          "timing": {
+            "n": 30,
+            "mean": 3.2716,
+            "p50": 3.2412,
+            "p95": 3.9889,
+            "ms": [
+              3.0989,
+              3.2012,
+              3.1141,
+              3.0189,
+              2.6296,
+              3.559,
+              3.3818,
+              3.1936,
+              3.3855,
+              3.4439,
+              3.2653,
+              3.2652,
+              4.1456,
+              3.1085,
+              3.0941,
+              3.3911,
+              3.1556,
+              3.2172,
+              3.379,
+              3.3416,
+              3.9889,
+              3.0558,
+              2.8612,
+              3.2765,
+              3.7047,
+              3.2083,
+              2.6493,
+              2.788,
+              3.2904,
+              3.936
+            ]
+          },
+          "probe": {
+            "sql_statements": 3,
+            "sql_selects": 1,
+            "json_parses": 3,
+            "events_read": 3,
+            "vm_100_steps": 1,
+            "process_reads": 11,
+            "rss_after": 44122112,
+            "peak_rss": 45506560
+          },
+          "result_sha256": "49aabdc0334738102cf37401d0331a7191b6431dcbbdbaf130ca5fb8f3ad3156"
+        }
+      },
+      "profile_10_bootstrap": [
+        {
+          "name": "~:0 <method 'execute' of 'sqlite3.Connection' objects>",
+          "calls": 150,
+          "own_ms": 14.532,
+          "total_ms": 14.532
+        },
+        {
+          "name": "~:0 <method 'close' of 'sqlite3.Connection' objects>",
+          "calls": 10,
+          "own_ms": 12.202,
+          "total_ms": 12.202
+        },
+        {
+          "name": "~:0 <built-in method _sqlite3.connect>",
+          "calls": 10,
+          "own_ms": 1.98,
+          "total_ms": 2.194
+        },
+        {
+          "name": "store.py:1029 bootstrap",
+          "calls": 10,
+          "own_ms": 1.294,
+          "total_ms": 37.194
+        },
+        {
+          "name": "store.py:323 _replay",
+          "calls": 120,
+          "own_ms": 0.904,
+          "total_ms": 6.306
+        },
+        {
+          "name": "encoder.py:205 iterencode",
+          "calls": 120,
+          "own_ms": 0.864,
+          "total_ms": 0.864
+        },
+        {
+          "name": "store.py:289 _decode",
+          "calls": 120,
+          "own_ms": 0.582,
+          "total_ms": 3.556
+        },
+        {
+          "name": "store.py:60 _apply",
+          "calls": 120,
+          "own_ms": 0.404,
+          "total_ms": 0.578
+        }
+      ],
+      "contention": {
+        "rounds": 10,
+        "clients": [
+          {
+            "actor": "client-0",
+            "pid": 26552,
+            "rows": [
+              [
+                "conflict",
+                0.03485380002530292
+              ],
+              [
+                "claimed",
+                0.01189000002341345
+              ],
+              [
+                "claimed",
+                0.012428799993358552
+              ],
+              [
+                "claimed",
+                0.010453700029756874
+              ],
+              [
+                "claimed",
+                0.017384500009939075
+              ],
+              [
+                "conflict",
+                0.03026210004463792
+              ],
+              [
+                "claimed",
+                0.010429400019347668
+              ],
+              [
+                "claimed",
+                0.01311380002880469
+              ],
+              [
+                "claimed",
+                0.010644399968441576
+              ],
+              [
+                "claimed",
+                0.010688000009395182
+              ]
+            ]
+          },
+          {
+            "actor": "client-1",
+            "pid": 38964,
+            "rows": [
+              [
+                "claimed",
+                0.01534799998626113
+              ],
+              [
+                "conflict",
+                0.030650299973785877
+              ],
+              [
+                "conflict",
+                0.028370199957862496
+              ],
+              [
+                "conflict",
+                0.014997499994933605
+              ],
+              [
+                "conflict",
+                0.030896599986590445
+              ],
+              [
+                "claimed",
+                0.017335599986836314
+              ],
+              [
+                "conflict",
+                0.03204299998469651
+              ],
+              [
+                "conflict",
+                0.02531910000834614
+              ],
+              [
+                "conflict",
+                0.029573700041510165
+              ],
+              [
+                "conflict",
+                0.015220900007989258
+              ]
+            ]
+          },
+          {
+            "actor": "client-2",
+            "pid": 41632,
+            "rows": [
+              [
+                "reader_rev1",
+                0.015408099978230894
+              ],
+              [
+                "reader_rev1",
+                0.006006999989040196
+              ],
+              [
+                "reader_rev1",
+                0.0058453999808989465
+              ],
+              [
+                "reader_rev1",
+                0.00859480001963675
+              ],
+              [
+                "reader_rev1",
+                0.014886100019793957
+              ],
+              [
+                "reader_rev1",
+                0.008887699979823083
+              ],
+              [
+                "reader_rev1",
+                0.007530200004111975
+              ],
+              [
+                "reader_rev1",
+                0.006047200004104525
+              ],
+              [
+                "reader_rev1",
+                0.008208599989302456
+              ],
+              [
+                "reader_rev1",
+                0.009180299995932728
+              ]
+            ]
+          },
+          {
+            "actor": "client-3",
+            "pid": 47888,
+            "rows": [
+              [
+                "reader_rev1",
+                0.01606659998651594
+              ],
+              [
+                "reader_rev1",
+                0.01123060000827536
+              ],
+              [
+                "reader_rev1",
+                0.009898399992380291
+              ],
+              [
+                "reader_rev1",
+                0.00867329997709021
+              ],
+              [
+                "reader_rev1",
+                0.005786499998066574
+              ],
+              [
+                "reader_rev1",
+                0.014196400006767362
+              ],
+              [
+                "reader_rev1",
+                0.011478799977339804
+              ],
+              [
+                "reader_rev2",
+                0.02913290000287816
+              ],
+              [
+                "reader_rev1",
+                0.010844800039194524
+              ],
+              [
+                "reader_rev1",
+                0.007309100008569658
+              ]
+            ]
+          },
+          {
+            "actor": "client-4",
+            "pid": 31692,
+            "rows": [
+              [
+                "reader_rev1",
+                0.016354600025806576
+              ],
+              [
+                "reader_rev1",
+                0.011688700004015118
+              ],
+              [
+                "reader_rev1",
+                0.005816199991386384
+              ],
+              [
+                "reader_rev1",
+                0.008506199985276908
+              ],
+              [
+                "reader_rev1",
+                0.005844099971000105
+              ],
+              [
+                "reader_rev1",
+                0.0048201000317931175
+              ],
+              [
+                "reader_rev1",
+                0.009505099966190755
+              ],
+              [
+                "reader_rev2",
+                0.025351200019940734
+              ],
+              [
+                "reader_rev1",
+                0.0059649000177159905
+              ],
+              [
+                "reader_rev1",
+                0.00725110003259033
+              ]
+            ]
+          }
+        ],
+        "latency": {
+          "conflict": {
+            "n": 10,
+            "mean": 27.2187,
+            "p50": 29.9179,
+            "p95": 34.8538,
+            "ms": [
+              34.8538,
+              30.6503,
+              28.3702,
+              14.9975,
+              30.8966,
+              30.2621,
+              32.043,
+              25.3191,
+              29.5737,
+              15.2209
+            ]
+          },
+          "claimed": {
+            "n": 10,
+            "mean": 12.9716,
+            "p50": 12.159400000000002,
+            "p95": 17.3845,
+            "ms": [
+              15.348,
+              11.89,
+              12.4288,
+              10.4537,
+              17.3845,
+              17.3356,
+              10.4294,
+              13.1138,
+              10.6444,
+              10.688
+            ]
+          },
+          "reader": {
+            "n": 30,
+            "mean": 10.5438,
+            "p50": 8.7805,
+            "p95": 25.3512,
+            "ms": [
+              15.4081,
+              16.0666,
+              16.3546,
+              6.007,
+              11.2306,
+              11.6887,
+              5.8454,
+              9.8984,
+              5.8162,
+              8.5948,
+              8.6733,
+              8.5062,
+              14.8861,
+              5.7865,
+              5.8441,
+              8.8877,
+              14.1964,
+              4.8201,
+              7.5302,
+              11.4788,
+              9.5051,
+              6.0472,
+              29.1329,
+              25.3512,
+              8.2086,
+              10.8448,
+              5.9649,
+              9.1803,
+              7.3091,
+              7.2511
+            ]
+          }
+        }
+      },
+      "events_after": 1016
+    },
+    {
+      "size": 10000,
+      "audit": {
+        "workspace": "lab",
+        "tasks": 10000,
+        "events": 10006,
+        "anchor": "5bf093b1f35620d5c8ed44895b11aae97250eadcecf56a2e28ef41aa747b62d5",
+        "binding": null,
+        "strict": false,
+        "schema_version": 3,
+        "index_ready": true,
+        "manifest": "none"
+      },
+      "space": {
+        "database_bytes": 22175744,
+        "search_index_bytes": 18153472,
+        "page_size": 4096,
+        "free_bytes": 0
+      },
+      "seed_batch_s": 2.643380499968771,
+      "cold_processes": [
+        {
+          "seconds": 0.016501399979460984,
+          "pid": 54104,
+          "rss": 35897344,
+          "peak_rss": 36417536,
+          "read_ops": 392
+        },
+        {
+          "seconds": 0.015511800011154264,
+          "pid": 51336,
+          "rss": 35835904,
+          "peak_rss": 36421632,
+          "read_ops": 392
+        },
+        {
+          "seconds": 0.013141200004611164,
+          "pid": 51756,
+          "rss": 35860480,
+          "peak_rss": 36368384,
+          "read_ops": 392
+        },
+        {
+          "seconds": 0.016716499987524003,
+          "pid": 33764,
+          "rss": 35852288,
+          "peak_rss": 36421632,
+          "read_ops": 392
+        },
+        {
+          "seconds": 0.011367200000677258,
+          "pid": 20416,
+          "rss": 35893248,
+          "peak_rss": 36417536,
+          "read_ops": 392
+        },
+        {
+          "seconds": 0.010964399960357696,
+          "pid": 51676,
+          "rss": 35889152,
+          "peak_rss": 36376576,
+          "read_ops": 392
+        },
+        {
+          "seconds": 0.012305599986575544,
+          "pid": 46896,
+          "rss": 35856384,
+          "peak_rss": 36417536,
+          "read_ops": 392
+        },
+        {
+          "seconds": 0.01239349995739758,
+          "pid": 51160,
+          "rss": 35889152,
+          "peak_rss": 36368384,
+          "read_ops": 392
+        },
+        {
+          "seconds": 0.01473609998356551,
+          "pid": 8732,
+          "rss": 35868672,
+          "peak_rss": 36372480,
+          "read_ops": 392
+        },
+        {
+          "seconds": 0.015032899973448366,
+          "pid": 26652,
+          "rss": 35848192,
+          "peak_rss": 36421632,
+          "read_ops": 392
+        }
+      ],
+      "cold_bootstrap": {
+        "n": 10,
+        "mean": 13.8671,
+        "p50": 13.938649999999999,
+        "p95": 16.7165,
+        "ms": [
+          16.5014,
+          15.5118,
+          13.1412,
+          16.7165,
+          11.3672,
+          10.9644,
+          12.3056,
+          12.3935,
+          14.7361,
+          15.0329
+        ]
+      },
+      "warm": {
+        "bootstrap": {
+          "timing": {
+            "n": 30,
+            "mean": 4.0311,
+            "p50": 3.8304,
+            "p95": 5.2875,
+            "ms": [
+              3.7045,
+              3.6393,
+              3.6167,
+              3.8254,
+              3.1322,
+              3.7673,
+              3.2322,
+              3.1685,
+              4.0432,
+              3.4665,
+              3.3358,
+              2.9586,
+              3.5293,
+              4.9541,
+              4.777,
+              5.2875,
+              3.9854,
+              4.3688,
+              3.8354,
+              4.3013,
+              3.658,
+              5.1971,
+              4.7243,
+              4.2885,
+              3.7877,
+              4.9908,
+              4.3176,
+              3.4659,
+              4.128,
+              5.4463
+            ]
+          },
+          "probe": {
+            "sql_statements": 16,
+            "sql_selects": 14,
+            "json_parses": 12,
+            "events_read": 12,
+            "vm_100_steps": 13,
+            "process_reads": 13,
+            "rss_after": 45834240,
+            "peak_rss": 50634752,
+            "query_plan": [
+              "SEARCH latest USING INDEX events_by_workspace (workspace=? AND seq<?)",
+              "CORRELATED SCALAR SUBQUERY 1",
+              "SEARCH later USING COVERING INDEX sqlite_autoindex_events_1 (workspace=? AND task_id=? AND revision>?)",
+              "CORRELATED SCALAR SUBQUERY 2",
+              "SEARCH state USING INDEX sqlite_autoindex_events_1 (workspace=? AND task_id=? AND revision<?)",
+              "CORRELATED SCALAR SUBQUERY 3",
+              "SEARCH history USING INDEX sqlite_autoindex_events_1 (workspace=? AND task_id=? AND revision<?)"
+            ]
+          },
+          "result_sha256": "33277554ee61011d8dff7b880c1ed27a4d1652eb83f2556f990acdaa670fe7b6"
+        },
+        "miss": {
+          "timing": {
+            "n": 30,
+            "mean": 54.2517,
+            "p50": 52.222350000000006,
+            "p95": 66.598,
+            "ms": [
+              52.1176,
+              49.7618,
+              58.9105,
+              57.0373,
+              42.9682,
+              50.5051,
+              44.5445,
+              52.3271,
+              42.5456,
+              44.3054,
+              57.5774,
+              57.1752,
+              51.4525,
+              54.5978,
+              50.5701,
+              51.0865,
+              51.8725,
+              58.2718,
+              66.8954,
+              65.0086,
+              62.6154,
+              60.8635,
+              65.2431,
+              46.3231,
+              66.598,
+              61.2701,
+              51.2378,
+              49.2349,
+              53.4201,
+              51.2146
+            ]
+          },
+          "probe": {
+            "sql_statements": 4,
+            "sql_selects": 2,
+            "json_parses": 0,
+            "events_read": 0,
+            "vm_100_steps": 7304,
+            "process_reads": 949,
+            "rss_after": 46256128,
+            "peak_rss": 50634752,
+            "query_plan": [
+              "SEARCH latest USING INDEX events_by_workspace (workspace=? AND seq<?)",
+              "CORRELATED SCALAR SUBQUERY 1",
+              "SEARCH later USING COVERING INDEX sqlite_autoindex_events_1 (workspace=? AND task_id=? AND revision>?)",
+              "CORRELATED SCALAR SUBQUERY 2",
+              "SEARCH state USING INDEX sqlite_autoindex_events_1 (workspace=? AND task_id=? AND revision<?)",
+              "CORRELATED SCALAR SUBQUERY 3",
+              "SEARCH history USING INDEX sqlite_autoindex_events_1 (workspace=? AND task_id=? AND revision<?)"
+            ]
+          },
+          "result_sha256": "cae08095fd9f268385c21d6f9c97dcf7d84515da58bcda6832fff380c949f46c"
+        },
+        "handoff_1x1": {
+          "timing": {
+            "n": 30,
+            "mean": 2.6379,
+            "p50": 2.6071,
+            "p95": 3.0069,
+            "ms": [
+              2.8126,
+              2.7465,
+              2.5895,
+              2.6194,
+              2.8647,
+              2.7596,
+              2.5251,
+              2.6094,
+              2.5749,
+              2.5512,
+              2.4648,
+              2.4801,
+              2.8088,
+              2.4351,
+              2.6048,
+              2.7306,
+              2.7019,
+              2.3928,
+              2.6935,
+              2.4829,
+              2.6348,
+              2.5158,
+              2.7541,
+              2.854,
+              2.4025,
+              3.0908,
+              3.0069,
+              2.5488,
+              2.4473,
+              2.4349
+            ]
+          },
+          "probe": {
+            "sql_statements": 3,
+            "sql_selects": 1,
+            "json_parses": 3,
+            "events_read": 3,
+            "vm_100_steps": 1,
+            "process_reads": 11,
+            "rss_after": 46268416,
+            "peak_rss": 50634752
+          },
+          "result_sha256": "0e1da7701dbe1620216bf49f71125b71a83864236f425be097783638660fb176"
+        },
+        "handoff_16x1": {
+          "timing": {
+            "n": 30,
+            "mean": 3.2502,
+            "p50": 3.20845,
+            "p95": 3.8084,
+            "ms": [
+              3.6627,
+              2.9929,
+              2.9427,
+              2.9855,
+              3.2718,
+              3.0131,
+              3.0015,
+              2.8088,
+              2.9066,
+              2.9652,
+              3.0902,
+              3.1863,
+              3.3249,
+              3.4549,
+              3.4124,
+              3.384,
+              3.2205,
+              3.1583,
+              3.8672,
+              3.6658,
+              3.1782,
+              3.0848,
+              3.8084,
+              2.9951,
+              3.256,
+              3.2481,
+              3.4128,
+              3.5952,
+              3.1964,
+              3.4143
+            ]
+          },
+          "probe": {
+            "sql_statements": 3,
+            "sql_selects": 1,
+            "json_parses": 3,
+            "events_read": 3,
+            "vm_100_steps": 1,
+            "process_reads": 12,
+            "rss_after": 46301184,
+            "peak_rss": 50634752
+          },
+          "result_sha256": "41f528e628a1392660ed49d6e0c9626096af83a3dbabed65978c3a1d4bb51dc2"
+        },
+        "handoff_2x8": {
+          "timing": {
+            "n": 30,
+            "mean": 3.3293,
+            "p50": 3.25365,
+            "p95": 3.9696,
+            "ms": [
+              3.3901,
+              3.3153,
+              3.3305,
+              3.9696,
+              3.8009,
+              3.6211,
+              3.3814,
+              3.0512,
+              2.9828,
+              3.25,
+              3.2229,
+              3.2215,
+              3.5195,
+              3.3845,
+              3.1983,
+              3.1251,
+              3.251,
+              3.3632,
+              3.317,
+              3.2563,
+              4.7189,
+              3.1595,
+              3.2837,
+              2.9623,
+              2.9819,
+              2.9331,
+              3.1563,
+              3.3754,
+              3.1324,
+              3.2241
+            ]
+          },
+          "probe": {
+            "sql_statements": 3,
+            "sql_selects": 1,
+            "json_parses": 3,
+            "events_read": 3,
+            "vm_100_steps": 1,
+            "process_reads": 13,
+            "rss_after": 46419968,
+            "peak_rss": 50634752
+          },
+          "result_sha256": "49aabdc0334738102cf37401d0331a7191b6431dcbbdbaf130ca5fb8f3ad3156"
+        }
+      },
+      "profile_10_bootstrap": [
+        {
+          "name": "~:0 <method 'execute' of 'sqlite3.Connection' objects>",
+          "calls": 150,
+          "own_ms": 14.52,
+          "total_ms": 14.52
+        },
+        {
+          "name": "~:0 <method 'close' of 'sqlite3.Connection' objects>",
+          "calls": 10,
+          "own_ms": 12.146,
+          "total_ms": 12.146
+        },
+        {
+          "name": "~:0 <built-in method _sqlite3.connect>",
+          "calls": 10,
+          "own_ms": 1.856,
+          "total_ms": 2.065
+        },
+        {
+          "name": "store.py:1029 bootstrap",
+          "calls": 10,
+          "own_ms": 0.976,
+          "total_ms": 36.092
+        },
+        {
+          "name": "store.py:323 _replay",
+          "calls": 120,
+          "own_ms": 0.816,
+          "total_ms": 5.581
+        },
+        {
+          "name": "encoder.py:205 iterencode",
+          "calls": 120,
+          "own_ms": 0.788,
+          "total_ms": 0.788
+        },
+        {
+          "name": "store.py:289 _decode",
+          "calls": 120,
+          "own_ms": 0.513,
+          "total_ms": 3.155
+        },
+        {
+          "name": "store.py:60 _apply",
+          "calls": 120,
+          "own_ms": 0.39,
+          "total_ms": 0.557
+        }
+      ],
+      "contention": {
+        "rounds": 10,
+        "clients": [
+          {
+            "actor": "client-0",
+            "pid": 12072,
+            "rows": [
+              [
+                "conflict",
+                0.028625399980228394
+              ],
+              [
+                "conflict",
+                0.030148199992254376
+              ],
+              [
+                "claimed",
+                0.008070900046732277
+              ],
+              [
+                "conflict",
+                0.012588999990839511
+              ],
+              [
+                "conflict",
+                0.016018200025428087
+              ],
+              [
+                "conflict",
+                0.014745799999218434
+              ],
+              [
+                "claimed",
+                0.021121000056155026
+              ],
+              [
+                "conflict",
+                0.012420999992173165
+              ],
+              [
+                "conflict",
+                0.033841900003608316
+              ],
+              [
+                "conflict",
+                0.012960599968209863
+              ]
+            ]
+          },
+          {
+            "actor": "client-1",
+            "pid": 37144,
+            "rows": [
+              [
+                "claimed",
+                0.017073099967092276
+              ],
+              [
+                "claimed",
+                0.0194906999822706
+              ],
+              [
+                "conflict",
+                0.014950699987821281
+              ],
+              [
+                "claimed",
+                0.01256689999718219
+              ],
+              [
+                "claimed",
+                0.009805399982724339
+              ],
+              [
+                "claimed",
+                0.009726600022986531
+              ],
+              [
+                "conflict",
+                0.026929099985864013
+              ],
+              [
+                "claimed",
+                0.008320799970533699
+              ],
+              [
+                "claimed",
+                0.017818799999076873
+              ],
+              [
+                "claimed",
+                0.00944230001186952
+              ]
+            ]
+          },
+          {
+            "actor": "client-2",
+            "pid": 36516,
+            "rows": [
+              [
+                "reader_rev1",
+                0.005064600030891597
+              ],
+              [
+                "reader_rev1",
+                0.006067900045309216
+              ],
+              [
+                "reader_rev1",
+                0.007617999974172562
+              ],
+              [
+                "reader_rev2",
+                0.01600569998845458
+              ],
+              [
+                "reader_rev1",
+                0.007850299996789545
+              ],
+              [
+                "reader_rev1",
+                0.007867899956181645
+              ],
+              [
+                "reader_rev2",
+                0.028770199976861477
+              ],
+              [
+                "reader_rev1",
+                0.006312199984677136
+              ],
+              [
+                "reader_rev1",
+                0.005646799982059747
+              ],
+              [
+                "reader_rev1",
+                0.008020100009161979
+              ]
+            ]
+          },
+          {
+            "actor": "client-3",
+            "pid": 51480,
+            "rows": [
+              [
+                "reader_rev1",
+                0.014713399985339493
+              ],
+              [
+                "reader_rev1",
+                0.0062138999928720295
+              ],
+              [
+                "reader_rev1",
+                0.007914500019978732
+              ],
+              [
+                "reader_rev1",
+                0.004911100026220083
+              ],
+              [
+                "reader_rev1",
+                0.012286299956031144
+              ],
+              [
+                "reader_rev1",
+                0.007054299989249557
+              ],
+              [
+                "reader_rev2",
+                0.04749409999931231
+              ],
+              [
+                "reader_rev1",
+                0.006792199972551316
+              ],
+              [
+                "reader_rev1",
+                0.004933700023684651
+              ],
+              [
+                "reader_rev1",
+                0.009841400024015456
+              ]
+            ]
+          },
+          {
+            "actor": "client-4",
+            "pid": 39028,
+            "rows": [
+              [
+                "reader_rev1",
+                0.0047784000053070486
+              ],
+              [
+                "reader_rev1",
+                0.008494499954394996
+              ],
+              [
+                "reader_rev1",
+                0.007334799971431494
+              ],
+              [
+                "reader_rev2",
+                0.01329299999633804
+              ],
+              [
+                "reader_rev1",
+                0.007797800004482269
+              ],
+              [
+                "reader_rev1",
+                0.007120500027667731
+              ],
+              [
+                "reader_rev1",
+                0.018836600007489324
+              ],
+              [
+                "reader_rev1",
+                0.006676899967715144
+              ],
+              [
+                "reader_rev1",
+                0.004603500012308359
+              ],
+              [
+                "reader_rev1",
+                0.009011699992697686
+              ]
+            ]
+          }
+        ],
+        "latency": {
+          "conflict": {
+            "n": 10,
+            "mean": 20.323,
+            "p50": 15.484449999999999,
+            "p95": 33.8419,
+            "ms": [
+              28.6254,
+              30.1482,
+              14.9507,
+              12.589,
+              16.0182,
+              14.7458,
+              26.9291,
+              12.421,
+              33.8419,
+              12.9606
+            ]
+          },
+          "claimed": {
+            "n": 10,
+            "mean": 13.3437,
+            "p50": 11.186150000000001,
+            "p95": 21.121,
+            "ms": [
+              17.0731,
+              19.4907,
+              8.0709,
+              12.5669,
+              9.8054,
+              9.7266,
+              21.121,
+              8.3208,
+              17.8188,
+              9.4423
+            ]
+          },
+          "reader": {
+            "n": 30,
+            "mean": 10.3109,
+            "p50": 7.7079,
+            "p95": 28.7702,
+            "ms": [
+              5.0646,
+              14.7134,
+              4.7784,
+              6.0679,
+              6.2139,
+              8.4945,
+              7.618,
+              7.9145,
+              7.3348,
+              16.0057,
+              4.9111,
+              13.293,
+              7.8503,
+              12.2863,
+              7.7978,
+              7.8679,
+              7.0543,
+              7.1205,
+              28.7702,
+              47.4941,
+              18.8366,
+              6.3122,
+              6.7922,
+              6.6769,
+              5.6468,
+              4.9337,
+              4.6035,
+              8.0201,
+              9.8414,
+              9.0117
+            ]
+          }
+        }
+      },
+      "events_after": 10016
+    }
+  ],
+  "complete": true
+}
