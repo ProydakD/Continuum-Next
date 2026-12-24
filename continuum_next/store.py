@@ -610,9 +610,9 @@ class Store:
         with self._tx() as conn:
             return self._handoff(conn, task_id, workspace, revision, signals)[0]
 
-    def _handoff(self, conn, task_id, workspace, revision, signals):
+    def _handoff(self, conn, task_id, workspace, revision, signals, *, projection=None):
         task, ledger = self._read(conn, task_id, workspace, revision)
-        pending, notices = self._pending(conn, workspace, signals)
+        pending, notices = self._pending(conn, workspace, signals) if projection is None else projection
         if task_id in pending:
             impact.mark(ledger, pending[task_id], "watch", task["revision"], pending=True)
         packet = ledger.packet(task)
@@ -630,6 +630,69 @@ class Store:
                         if measured := monitored.get((obs["source"], env)):
                             obs["measured"] = measured
         return packet, pending
+
+    def recommend(self, task_id: str, workspace: str = "lab", *, version: str, conditions: str,
+                  max_seconds: int | None = None, max_cost: int | None = None, max_risk: int | None = None,
+                  retry_failed: list[str] | None = None, strict: bool = False,
+                  objective: str = "score", compare_history: bool = False,
+                  direct_confirmation: bool = False, policy: dict | None = None,
+                  revision: int | None = None, watch_digest: str | None = None,
+                  snapshot: str | None = None, offset: int = 0) -> dict:
+        """Прочитать только явно связанные задачи. Не запускать опыт и не менять журнал."""
+        from . import planning
+        from .lineage import origin_guard
+
+        workspace = self._validate_workspace(workspace)
+        options = dict(version=version, conditions=conditions, max_seconds=max_seconds, max_cost=max_cost,
+                       max_risk=max_risk, retry_failed=retry_failed, objective=objective,
+                       compare_history=compare_history, strict=applicability.flag(strict) or self.strict)
+        direct = applicability.flag(direct_confirmation, "direct_confirmation")
+        if objective != "note_rank" and not direct and policy is None:
+            if snapshot is not None or type(offset) is not int or offset:
+                raise ValueError("snapshot and offset require an extended recommendation")
+            return planning.recommend(self.pinned_handoff(task_id, workspace, revision, watch_digest), **options)
+
+        version = options["version"] = require_text(version, "version", 128)
+        conditions = options["conditions"] = require_text(conditions, "conditions", 500)
+        ids = planning.policy_task_ids(policy, workspace=workspace, task_id=task_id, version=version,
+                                       conditions=conditions) if policy is not None else []
+        if watch_digest is not None and revision is None:
+            raise ValueError("pin the task revision with watch_digest")
+        if self.watch:
+            self.watch.check_profile()
+            if revision is not None and watch_digest is None:
+                raise ValueError("extended recommendations require a live revision and watch_digest")
+        signals = self._observe()
+        with self._tx() as conn:
+            # Одна транзакция, один план пересмотра и один набор сигналов для всех методов.
+            projection = self._pending(conn, workspace, signals)
+            pending, notices = projection
+            packet, _ = self._handoff(conn, task_id, workspace, None, signals, projection=projection)
+            if revision is not None:
+                self._check_revision(packet["task"], revision)
+            if watch_digest is not None and (not notices or notices["digest"] != watch_digest):
+                raise ConflictError("watch preview changed; start with page one")
+            history = [self._handoff(conn, key, workspace, None, signals, projection=projection)[0]
+                       for key in ids]
+            guard = origin_guard(self, conn, version=version, conditions=conditions, strict=True,
+                                 signals=signals, pending=pending)
+            origins = []
+            for record in [packet, *history]:
+                if record["task"].get("rule", {}).get("origin"):
+                    rows = applicability.evaluate(record, version=version, conditions=conditions,
+                                                  strict=True, signals=signals)
+                    origins.extend(guard(record, rows))
+                    if any("origin_issue" in row for row in rows.values()):
+                        record["profile_issue"] = "origin_unavailable"
+            packet["planning_basis"] = _digest([workspace, conn.binding, origins, signals,
+                                                self.watch.profile_digest if self.watch else None])
+        result = planning.recommend(packet, **options, direct_confirmation=direct, policy=policy,
+                                    history=history, snapshot=snapshot, offset=offset)
+        if self.watch:
+            self.watch.check_profile()
+            if signals != self._observe():
+                raise ConflictError("watch changed during recommendation; start with page one")
+        return result
 
     def _packet(self, conn: sqlite3.Connection, workspace: str, key: str, pending: dict | None = None) -> dict:
         task, ledger = self._read(conn, key, workspace)

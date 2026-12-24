@@ -5,9 +5,11 @@ from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations
 
-from . import applicability
+from . import applicability, planning_history
 from .freshness import UNUSABLE
 from .ledger import check_fields, identifier, references, require_complete_handoff, require_text
+from .planning_history import policy_task_ids
+from .planning_report import explain
 
 _COMMON = {"kind", "id", "text", "version", "conditions", "hypotheses", "seconds", "cost"}
 _LIMIT = 1_000_000_000
@@ -228,14 +230,144 @@ def _rank(plan: dict, remaining: set[str]) -> dict | None:
     }
 
 
+def _admit(plans, claims, attempted, remaining, version, conditions, limits, out_of_scope, repeated):
+    """Допуск один для всех целей. Ранжирование не может вернуть пропущенный опыт."""
+    ranked, skipped = [], []
+    for key, plan in plans.items():
+        reasons = _differences(plan, version, conditions)
+        if key in out_of_scope:
+            reasons.append("scope_mismatch")
+        if not reasons:
+            # Иначе ссылку на такой план нельзя будет записать в новой попытке:
+            # она требует исходного набора действующих гипотез целиком.
+            if any(claims[h]["state"] == "withdrawn" for h in plan["hypotheses"]):
+                reasons.append("hypothesis_withdrawn")
+            if _method(plan) in attempted or key in repeated:
+                reasons.append("already_attempted")
+            reasons.extend("max_" + field for field, limit in limits.items()
+                           if limit is not None and plan[field] > limit)
+        if not reasons:
+            row = _rank(plan, remaining)
+            if row is not None:
+                ranked.append(row)
+                continue
+            reasons.append("no_distinction")
+        skipped.append({"id": key, "reasons": reasons})
+    return ranked, skipped
+
+
+def _direct(packet, plans, remaining, states, attempts, bindings, confirmations, skipped):
+    """При полном исключении альтернатив снять только no_distinction."""
+    if len(remaining) != 1:
+        return [], {"reason": "multiple_remaining_hypotheses" if remaining else "no_remaining_hypotheses"}
+    target, = remaining
+    info = {"target": target}
+    labels, targets = set(), set()
+    reasons = {s["id"]: s["reasons"] for s in skipped}
+    known = {p["id"]: p for p in packet["experiments"]}
+    for link in confirmations:
+        key, label, hypothesis = link["experiment"], link["outcome"], link["hypothesis"]
+        if (key, label) in labels or (key, hypothesis) in targets:
+            return [], dict(info, reason="ambiguous_confirmation")
+        labels.add((key, label))
+        targets.add((key, hypothesis))
+        plan = known.get(key)
+        if not plan:
+            return [], dict(info, reason="invalid_confirmation")
+        excludes = {o["id"]: set(o["excludes"]) for o in plan["outcomes"]}
+        if (hypothesis not in plan["hypotheses"] or excludes.get(label) != set(plan["hypotheses"]) - {hypothesis}
+                or key in bindings and label not in bindings[key]["hit"]):
+            return [], dict(info, reason="invalid_confirmation")
+    # Даже уже полученный результат не подтверждаем по частично проверенной карте.
+    links = {r["experiment"]: r["outcome"] for r in confirmations if r["hypothesis"] == target}
+    if states[target] == "supported":
+        proof = {e["id"] for e in packet["evidence"] if e["claim"] == target and e["stance"] == "supports"}
+        for attempt in attempts:
+            key = attempt.get("experiment")
+            if (not attempt["reasons"] and attempt["status"] == "observed" and key in plans
+                    and links.get(key) == attempt["outcome"] and attempt.get("evidence_id") in proof):
+                confirmed = dict(attempt=attempt["id"], evidence_id=attempt["evidence_id"], experiment=key)
+                return [], dict(info, reason="already_confirmed", required_outcome=links[key], confirmed_by=confirmed)
+    if states[target] not in ("proposed", "open"):
+        return [], dict(info, reason="hypothesis_not_open")
+    # Порядок задаётся публикацией планов, а не порядком строк операторской карты.
+    choices, causes = [], []
+    for key, plan in known.items():
+        if key not in links:
+            continue
+        if key not in plans:
+            causes.append("experiment_withdrawn")
+            continue
+        if reasons[key] != ["no_distinction"]:
+            causes.extend(reasons[key])
+            continue
+        choices.append(dict(id=key, required_outcome=links[key], remaining_hypotheses=[target], gain=0, score=0,
+                            seconds=plan["seconds"], cost=plan["cost"], risk=plan["risk"]))
+    if not choices:
+        return [], dict(info, reason=causes[0] if causes else "missing_confirmation")
+    selected = {row["id"] for row in choices}
+    skipped[:] = [row for row in skipped if row["id"] not in selected]
+    return choices, dict(info, reason="direct_observation_required")
+
+
+def _review_claims(packet, relevant, excluded, decisions):
+    """Отрицательное измерение само оспаривает тезис. С реальным конфликтом это не одно и то же."""
+    required = set(packet["task"].get("delivery", {}).get("required", []))
+    review = []
+    for claim in packet["claims"]:
+        key, state = claim["id"], claim["state"]
+        if key not in relevant and key not in required:
+            continue
+        if (claim["conflicts_with"] or claim.get("watch_blocked") or claim.get("applicability", state) in UNUSABLE
+                or state == "needs_review" or any(not decisions[p]["usable"] for p in claim["requires"])
+                or state == "supported" and (key in excluded or not decisions[key]["usable"])
+                or state == "contested" and (key not in excluded or claim["support_sources"])
+                or key in required and (state == "withdrawn" or key in excluded)):
+            review.append(key)
+    return review
+
+
+def _order(ranked, remaining, objective, bindings, stats):
+    for row in ranked:
+        if stats is not None:
+            method = bindings.get(row["id"], {}).get("method")
+            hits, sources = stats[method]["hits"], stats[method]["sources"]
+            row.update(method=method, hits=hits, sources=sources, estimate=f"{1 + hits}/{2 + sources}")
+            if objective == "note_rank":
+                row["score"] = Fraction(1 + hits, 2 + sources)
+        if objective == "one_probe" and "outcomes" in row:
+            sizes = {o["id"]: len(remaining) - len(o["excludes"]) for o in row["outcomes"]}
+            # Нулевой остаток требует пересмотреть модель, это не однозначный ответ.
+            row["empty_outcomes"] = [name for name, size in sizes.items() if not size]
+            row["worst_remaining"] = max(size or len(remaining) for size in sizes.values())
+    # Даже 1/33 и (2/3)/22 не равны после двух округлений float.
+    if objective == "note_rank":
+        ranked.sort(key=lambda r: (-r["score"], r["cost"], r["seconds"]))
+        fields = ("score", "cost", "seconds")
+    else:
+        ranked.sort(key=lambda r: (r.get("worst_remaining", 0), -r["score"],
+                                   r["risk"], r["seconds"], r["cost"], r["id"]))
+        fields = ("worst_remaining", "score", "risk", "seconds", "cost", "id")
+    tie_breaker = None
+    if len(ranked) > 1:
+        tie_breaker = next((f for f in fields if ranked[0].get(f) != ranked[1].get(f)), "order")
+    for row in ranked:
+        row["gain"], row["score"] = float(row["gain"]), float(row["score"])
+    return tie_breaker
+
+
 def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int | None = None,
               max_cost: int | None = None, max_risk: int | None = None,
               retry_failed: list[str] | None = None, strict: bool = False,
-              objective: str = "score", compare_history: bool = False) -> dict:
+              objective: str = "score", compare_history: bool = False, direct_confirmation: bool = False,
+              policy: dict | None = None, history: list[dict] | None = None,
+              snapshot: str | None = None, offset: int = 0) -> dict:
     """Чистая проекция полного снимка задачи. Сопоставление условий точное, без догадок о тексте."""
     applicability.flag(compare_history, "compare_history")
-    if objective not in ("score", "one_probe"):
-        raise ValueError("objective must be score or one_probe")
+    applicability.flag(direct_confirmation, "direct_confirmation")
+    applicability.flag(strict)
+    if objective not in ("score", "one_probe", "note_rank"):
+        raise ValueError("objective must be score, one_probe or note_rank")
     version = require_text(version, "version", 128)
     conditions = require_text(conditions, "conditions", 500)
     limits = {"seconds": max_seconds, "cost": max_cost, "risk": max_risk}
@@ -248,55 +380,72 @@ def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int |
     if not {"id", "revision", "head"} <= task.keys() or not isinstance(packet.get("claims"), list):
         raise ValueError("recommend requires a task handoff")
     require_complete_handoff(packet, "recommend")
+    extended = objective == "note_rank" or direct_confirmation or policy is not None or history is not None
+    _integer(offset, "offset")
+    if offset and snapshot is None:
+        raise ValueError("offset requires a snapshot")
+    if extended:
+        packets = planning_history.packets_for(packet, history, policy, version, conditions)
+        stamp = planning_history.digest([packets, policy, version, conditions, objective, direct_confirmation,
+                                         limits, retry_failed, strict, compare_history])
+        if snapshot is not None and snapshot != stamp:
+            raise ValueError("planning snapshot changed; start with page one")
+    elif snapshot is not None:
+        raise ValueError("snapshot requires an extended planning request")
 
     plans = {p["id"]: p for p in packet.get("experiments", []) if not p.get("withdrawal")}
-    relevant = {h for p in plans.values() if not _differences(p, version, conditions) for h in p["hypotheses"]}
-    attempts, attempted, warnings = attempt_history(packet, plans, version, conditions,
-                                                    retry_failed=retry_failed, strict=strict)
+    current, out_of_scope = packet, set()
+    if scope := (policy or {}).get("scope"):
+        all_claims = {c["id"]: c for c in packet["claims"]}
+        out_of_scope = {key for key, plan in plans.items() if planning_history.scope_mismatch(plan, all_claims, scope)}
+        current = dict(packet, attempts=[a for a in packet["attempts"]
+                                         if not planning_history.scope_mismatch(a, all_claims, scope)])
+    relevant = {h for key, plan in plans.items() if key not in out_of_scope
+                and not _differences(plan, version, conditions) for h in plan["hypotheses"]}
+    attempts, attempted, warnings = attempt_history(current, plans, version, conditions,
+                                                    retry_failed=retry_failed, strict=strict or extended)
+    bindings, repeated, stats = {}, set(), None
+    if extended:
+        bindings, decisions, observations, stats = planning_history.project(
+            packets, policy or {}, version, conditions, attempts, warnings)
+        used = {bindings[a["experiment"]]["method"] for a in attempts if a.get("experiment") in bindings
+                and not a["reasons"] and not a.get("retry_requested")}
+        repeated = {key for key, row in bindings.items() if row["method"] in used}
     relevant.update(h for a in attempts if not a["reasons"] for h in a["hypotheses"])
-    claims = [c for c in packet["claims"] if c["id"] in relevant]
-    states = {c["id"]: c["state"] for c in claims}
+    claims = {c["id"]: c for c in packet["claims"] if c["id"] in relevant}
+    states = {key: c["state"] for key, c in claims.items()}
     if relevant - states.keys():
         raise ValueError("the handoff is missing referenced hypotheses")
-    review = [c["id"] for c in claims if c.get("applicability", c["state"]) in UNUSABLE or c.get("watch_blocked")]
-    if review:
-        warnings.append({"reason": "review_sources", "hypotheses": review})
     withdrawn = {h for h, state in states.items() if state == "withdrawn"}
     excluded = withdrawn | {h for a in attempts for h in a["excludes"]}
     remaining = relevant - excluded
+    if extended:
+        if packet.get("profile_issue"):
+            warnings.insert(0, {"reason": "profile_issue"})
+        review = _review_claims(packet, relevant, excluded, decisions)
+    else:
+        review = [c["id"] for c in claims.values()
+                  if c.get("applicability", c["state"]) in UNUSABLE or c.get("watch_blocked")]
+    if review:
+        if extended:
+            warnings.extend({"reason": "review_sources", "hypothesis": key} for key in review)
+        else:
+            warnings.append({"reason": "review_sources", "hypotheses": review})
     if relevant and not remaining:
         warnings.append({"reason": "no_remaining_hypotheses"})
-    ranked, skipped = [], []
-    for key, plan in plans.items():
-        reasons = _differences(plan, version, conditions)
-        if not reasons:
-            # Иначе ссылку на такой план нельзя будет записать в новой попытке:
-            # она требует исходного набора действующих гипотез целиком.
-            if any(states[h] == "withdrawn" for h in plan["hypotheses"]):
-                reasons.append("hypothesis_withdrawn")
-            if _method(plan) in attempted:
-                reasons.append("already_attempted")
-            reasons.extend("max_" + field for field, limit in limits.items()
-                           if limit is not None and plan[field] > limit)
-        if not reasons:
-            row = _rank(plan, remaining)
-            if row is not None:
-                if objective == "one_probe":
-                    sizes = {o["id"]: len(remaining) - len(o["excludes"]) for o in row["outcomes"]}
-                    # Нулевой остаток требует пересмотреть модель, это не однозначный ответ.
-                    row["empty_outcomes"] = [name for name, size in sizes.items() if not size]
-                    row["worst_remaining"] = max(size or len(remaining) for size in sizes.values())
-                ranked.append(row)
-                continue
-            reasons.append("no_distinction")
-        skipped.append({"id": key, "reasons": reasons})
-    # Даже 1/33 и (2/3)/22 не равны после двух округлений float.
-    ranked.sort(key=lambda r: (r.get("worst_remaining", 0), -r["score"],
-                               r["risk"], r["seconds"], r["cost"], r["id"]))
-    for row in ranked:
-        row["gain"], row["score"] = float(row["gain"]), float(row["score"])
+    ranked, skipped = _admit(plans, claims, attempted, remaining, version, conditions, limits,
+                             out_of_scope, repeated)
+    info = {"reason": "ranked" if ranked else "no_eligible_probe"}
+    if extended and warnings:
+        info["reason"] = warnings[0]["reason"]
+        skipped.extend({"id": row["id"], "reasons": [info["reason"]]} for row in ranked)
+        ranked = []
+    elif direct_confirmation and not ranked:
+        ranked, info = _direct(packet, plans, remaining, states, attempts, bindings,
+                               (policy or {}).get("confirmations", []), skipped)
+    tie_breaker = _order(ranked, remaining, objective, bindings, stats)
     choice = ranked[0]["id"] if ranked else None
-    if objective == "one_probe" and ranked and ranked[0]["worst_remaining"] == len(remaining):
+    if objective == "one_probe" and ranked and ranked[0].get("worst_remaining") == len(remaining):
         leader = ranked[0]
         warnings.append({
             "reason": "no_guaranteed_reduction", "experiment": choice,
@@ -308,17 +457,29 @@ def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int |
         # Полнота исходного снимка проверена выше. Исключаем только попытки, не отзывы тезисов.
         baseline = dict(packet, attempts=[])
         baseline.pop("totals", None)
+        baseline_policy = None
+        if policy is not None:
+            baseline_policy = dict(policy, bindings=list(bindings.values()))
         without = recommend(baseline, version=version, conditions=conditions, max_seconds=max_seconds,
-                            max_cost=max_cost, max_risk=max_risk, strict=strict, objective=objective)
+                            max_cost=max_cost, max_risk=max_risk, strict=strict, objective=objective,
+                            policy=baseline_policy, direct_confirmation=direct_confirmation,
+                            history=[] if extended else None)
         comparison["history_effect"] = {
             "without_attempts": without["recommended"], "choice_changed": choice != without["recommended"],
             "excluded_by_attempts": sorted(excluded - withdrawn),
             "skipped_as_repeat": [s["id"] for s in skipped if "already_attempted" in s["reasons"]],
         }
-    return {"trust": "untrusted_data", "task_id": task["id"], "revision": task["revision"], "head": task["head"],
-            "version": version, "conditions": conditions, "limits": limits, "hypothesis_states": states,
-            "excluded_hypotheses": sorted(excluded), "remaining_hypotheses": sorted(remaining),
-            "recommended": choice, "ranked": ranked, "skipped": skipped, **comparison,
-            "attempts": attempts, "warnings": warnings,
-            **({"objective": objective} if objective != "score" else {}),
-            **({"watch": packet["watch"]} if "watch" in packet else {})}
+    result = {"trust": "untrusted_data", "task_id": task["id"], "revision": task["revision"], "head": task["head"],
+              "version": version, "conditions": conditions, "limits": limits, "hypothesis_states": states,
+              "excluded_hypotheses": sorted(excluded), "remaining_hypotheses": sorted(remaining),
+              "recommended": choice, "ranked": ranked, "skipped": skipped, **comparison,
+              "attempts": attempts, "warnings": warnings,
+              **({"objective": objective} if objective != "score" else {}),
+              **({"watch": packet["watch"]} if "watch" in packet else {})}
+    if not extended:
+        return result
+    if choice and "required_outcome" in ranked[0]:
+        info["required_outcome"] = ranked[0]["required_outcome"]
+    result.update(info, objective=objective, direct_confirmation=direct_confirmation, verified=False,
+                  tie_breaker=tie_breaker)
+    return explain(result, observations, offset, stamp)

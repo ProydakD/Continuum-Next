@@ -139,7 +139,28 @@ def render_context(result: dict) -> str:
     return "\n".join(lines)
 
 
+def _render_choice(result: dict) -> str:
+    lines = [f"Проверки · {result['version']} · {result['conditions']} · ревизия {result['revision']}",
+             "Первый выбор: " + (result["recommended"] or "нет подходящих проверок"),
+             f"Причина: {result['reason']}. Это совет, не результат и не разрешение на запуск."]
+    if result.get("target"):
+        lines.append(f"Цель: {result['target']} · требуемый исход: {result.get('required_outcome') or 'не задан'}")
+    for row in result["ranked"]:
+        lines.append(f"{row['id']} · {row['hits']} успехов, источников: {row['sources']} · "
+                     f"оценка {row['estimate']} · {row['seconds']} с · цена {row['cost']} · риск {row['risk']}/5")
+    for row in result["skipped"]:
+        lines.append(f"Пропущено {row['id']}: " + ", ".join(row["reasons"]))
+    for warning in result["warnings"]:
+        lines.append("Проверьте основание: " + warning["reason"])
+    if result.get("next_offset") is not None:
+        lines.append(f"Продолжение: --snapshot {result['snapshot']} --offset {result['next_offset']}")
+    lines.append("Ход расчёта и ссылки на наблюдения: --json.")
+    return "\n".join(lines)
+
+
 def render_recommendation(result: dict) -> str:
+    if "snapshot" in result:
+        return _render_choice(result)
     lines = [f"Проверки · {result['version']} · {result['conditions']} · ревизия {result['revision']}",
              "Остались гипотезы: " + (", ".join(result["remaining_hypotheses"]) or "нет"),
              "Первый выбор: " + (result["recommended"] or "нет подходящих проверок"),

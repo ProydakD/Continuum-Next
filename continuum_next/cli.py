@@ -13,7 +13,6 @@ from .compact import compact_context
 from .demo import demo
 from .ledger import unique_fields
 from .memory import ProjectStore
-from .planning import recommend
 from .projects import bind_archive, resolve_project
 from .store import DEFAULT_DB, ConflictError, IntegrityError, Store, storage_busy
 
@@ -119,8 +118,14 @@ def parser() -> argparse.ArgumentParser:
     plan.add_argument("--version", required=True)
     plan.add_argument("--conditions", required=True)
     plan.add_argument("--compare-history", action="store_true", help="сравнить выбор с расчётом без попыток")
-    plan.add_argument("--objective", choices=("score", "one_probe"), default="score",
-                      help="отдача на затраты или минимум гипотез в худшем случае за одну проверку")
+    plan.add_argument("--objective", choices=("score", "one_probe", "note_rank"), default="score",
+                      help="отдача, худший остаток за пробу или успехи на независимых источниках")
+    plan.add_argument("--policy", type=Path, help="явная карта методов и исходов оператора (локальный JSON)")
+    plan.add_argument("--direct-confirmation", action="store_true",
+                      help="запросить прямое наблюдение последней гипотезы; не запускает проверку")
+    plan.add_argument("--watch-digest", help="вместе с --at закрепить текущую сверку watch")
+    plan.add_argument("--snapshot", help="отпечаток расширенной рекомендации для продолжения")
+    plan.add_argument("--offset", type=int, default=0, help="next_offset предыдущей страницы")
     plan.add_argument("--retry-failed", action="append", metavar="ATTEMPT_ID",
                       help="пересчитать выбор после устранения блокера failed, можно повторять")
     for field in ("cost", "risk", "seconds"):
@@ -405,10 +410,22 @@ def execute(args: argparse.Namespace) -> dict | None:
         return {"report": str(args.output.resolve()), "task_id": args.task,
                 "revision": packet["task"]["revision"], "head": packet["task"]["head"]}
     if cmd == "recommend":
-        return recommend(store.handoff(args.task, ws, args.at), version=args.version, conditions=args.conditions,
-                         max_cost=args.max_cost, max_risk=args.max_risk, max_seconds=args.max_seconds,
-                         retry_failed=args.retry_failed, strict=store.strict,
-                         objective=args.objective, compare_history=args.compare_history)
+        policy = None
+        if args.policy is not None:
+            if not args.policy.is_file() or args.policy.stat().st_size > 2 * 1024 * 1024:
+                raise ValueError("ожидается локальная карта методов до 2 МиБ")
+            try:
+                policy = json.loads(args.policy.read_bytes(), object_pairs_hook=unique_fields)
+            except RecursionError as exc:
+                raise ValueError("превышена глубина вложенности карты методов") from exc
+            if not isinstance(policy, dict):
+                raise ValueError("--policy: ожидается JSON-объект")
+        return store.recommend(args.task, ws, version=args.version, conditions=args.conditions,
+                               max_cost=args.max_cost, max_risk=args.max_risk, max_seconds=args.max_seconds,
+                               retry_failed=args.retry_failed, revision=args.at, watch_digest=args.watch_digest,
+                               objective=args.objective, compare_history=args.compare_history,
+                               direct_confirmation=args.direct_confirmation, policy=policy,
+                               snapshot=args.snapshot, offset=args.offset)
     if cmd == "check-history":
         return store.check_history(args.task, args.history, ws, revision=args.at)
     if cmd == "export-history":

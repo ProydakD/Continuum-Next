@@ -14,7 +14,6 @@ from . import __version__
 from .compact import compact_context
 from .ledger import canonical
 from .memory import ProjectStore
-from .planning import recommend
 from .store import ConflictError, IntegrityError, Store, storage_busy
 from .suggestions import save_suggestions, suggest
 
@@ -131,6 +130,30 @@ class Binding(Entry):
     conditions: Short
     project_version: Version
     claim: Id
+
+
+class MethodBinding(Entry):
+    task_id: Id
+    experiment: Id
+    method: Id
+    hit: Ids
+    miss: Ids
+
+
+class Confirmation(Entry):
+    experiment: Id
+    outcome: Id
+    hypothesis: Id
+
+
+class PlanningPolicy(Entry):
+    workspace: Version
+    task_id: Id
+    scope: Short
+    version: Version
+    conditions: Short
+    bindings: Annotated[list[MethodBinding], Field(max_length=1024)] = Field(default_factory=list)
+    confirmations: Annotated[list[Confirmation], Field(max_length=128)] = Field(default_factory=list)
 
 
 class Batch(Entry):
@@ -515,19 +538,26 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                             revision: Revision | None = None, max_seconds: Amount | None = None,
                             max_cost: Amount | None = None, max_risk: Risk | None = None,
                             watch_digest: Digest | None = None, retry_failed: Ids | None = None,
-                            objective: Literal["score", "one_probe"] = "score", compare_history: StrictBool = False,
-                            strict: StrictBool = False,
+                            objective: Literal["score", "one_probe", "note_rank"] = "score",
+                            compare_history: StrictBool = False, strict: StrictBool = False,
+                            direct_confirmation: StrictBool = False, policy: PlanningPolicy | None = None,
+                            snapshot: Digest | None = None, offset: Offset = 0,
                             review_scope: Short | None = None) -> dict[str, Any]:
-        """Rank tests, not permission to run. Pin revision + watch_digest for live, revision alone for history.
+        """Rank tests, never run or approve them. Pin revision + watch_digest for a live view.
         Set objective=one_probe to minimize the worst remaining candidates after one check.
+        For note_rank supply the operator's scoped method bindings; direct_confirmation is independent
+        and needs an explicit experiment/outcome mapping. Both require a live snapshot, not history.
+        To continue, send snapshot and offset=next_offset with identical options.
         compare_history also ranks without attempts on the same snapshot, not an earlier revision.
         For a what-if ranking after reviewing retry_when, list the resolved failed attempt IDs in retry_failed."""
         view = store.with_review_scope(review_scope)
-        packet = view.pinned_handoff(task_id, workspace, revision, watch_digest)
-        result = recommend(packet, version=version, conditions=conditions,
-                           max_seconds=max_seconds, max_cost=max_cost, max_risk=max_risk,
-                           retry_failed=retry_failed, strict=strict or view.strict, objective=objective,
-                           compare_history=compare_history)
+        result = view.recommend(task_id, workspace, version=version, conditions=conditions,
+                                revision=revision, watch_digest=watch_digest,
+                                max_seconds=max_seconds, max_cost=max_cost, max_risk=max_risk,
+                                retry_failed=retry_failed, strict=strict, objective=objective,
+                                compare_history=compare_history, direct_confirmation=direct_confirmation,
+                                policy=policy.model_dump(exclude_unset=True) if policy is not None else None,
+                                snapshot=snapshot, offset=offset)
         if len(canonical(result).encode()) > 24576:
             raise ValueError("recommendation too large; use local recommend or page through continuum_handoff")
         return result
