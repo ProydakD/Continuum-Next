@@ -10,6 +10,8 @@ from .store import ConflictError, Store
 from .watch import Watch, _git
 
 MANIFEST = "continuum.contracts.json"
+# В requires клиента входят schema и по одному основанию на каждый другой модуль.
+_MAX_GROUP_MODULES = 16
 
 
 def _checkout(root: Path) -> dict:
@@ -40,14 +42,23 @@ def preview(root: Path, targets: list[dict], *, contract: str = "openapi.json", 
         analysis = propose(root, target, version=version, conditions=conditions)
         groups[name] = group = {"analysis": analysis, "module": target["module"]}
         projection = analysis["projection"]
-        if not projection or analysis.get("requires_resolution_check"):
+        if not projection:
+            continue
+        # accept повторяет этот же просмотр до открытия профиля и БД.
+        modules = projection["files"]
+        missing_entry = group["module"] not in modules
+        if missing_entry or len(modules) > _MAX_GROUP_MODULES:
+            reason = "entry_module_missing" if missing_entry else "module_limit_exceeded"
+            group["issue"] = dict(reason=reason, group=name, modules=len(modules), limit=_MAX_GROUP_MODULES)
+            continue
+        if analysis.get("requires_resolution_check"):
             continue
         fragment = dict(operation=projection["operation"], property=projection["property"],
                         assertion="nonnegative_integer")
         source = f"{contract}#{digest(fragment)}"
         group["source"] = source
         sources[source] = dict(kind="openapi", source=source, path=contract, conditions=conditions, **fragment)
-        for path, sha in projection["files"].items():
+        for path, sha in modules.items():
             if files.setdefault(path, sha) != sha or path == source:
                 raise ConflictError("input changed while analysing modules")
     if files.keys() & sources.keys():
@@ -77,8 +88,6 @@ def _register(store, conn, report, name, group):
     entry = group["module"]
     # Все модули цепочки — обязательные предпосылки, не взаимозаменяемые свидетельства.
     modules = sorted(path for path in projection["files"] if path != entry)
-    if entry not in projection["files"] or len(modules) > 15:
-        raise ValueError("entry module missing or dependency chain too large")
     sources = {"schema": group["source"], **{f"module.{i}": path for i, path in enumerate(modules)}}
     policy = store._delivery_policy(["client"])
     policy["sources"] = {**sources, "client": entry}
@@ -128,7 +137,9 @@ def accept(root: Path, targets: list[dict], *, db_path: Path, digest: str, actor
     root = root.resolve(strict=True)
     report = preview(root, targets, contract=contract, workspace=workspace, version=version, conditions=conditions)
     if report["digest"] != digest or not report["ready"]:
-        raise ConflictError("contract preview changed or incomplete; review again")
+        issues = [group["issue"] for group in report["groups"].values() if "issue" in group]
+        detail = ": " + canonical(issues) if issues else ""
+        raise ConflictError("contract preview changed or incomplete; review again" + detail)
     path = root / MANIFEST
     if path.is_symlink() or path.resolve().parent != root:
         raise ValueError("expected a local manifest")

@@ -221,8 +221,6 @@ def _bounds(node: dict, legacy: bool) -> _Bounds:
 
     low, left = endpoint("minimum")
     high, right = endpoint("maximum")
-    if low is not None and high is not None and (low > high or low == high and (left or right)):
-        raise _Unknown("empty_domain")
     return _Bounds(low, high, left, right)
 
 
@@ -280,13 +278,20 @@ def _test(node: dict, assertion: str, legacy: bool, premises: list) -> tuple[str
         negative = any(value < 0 for kind, value in values if kind in _NUMERIC)
         zero = ("integer", Decimal(0)) in values
     else:
+        low = bounds.minimum
+        # Как и в _enum, границы ограничивают только числа. У number остаётся
+        # либо интервал, либо единственная точка, либо ничего.
+        if "number" in types:
+            if low is not None and bounds.maximum is not None and low >= bounds.maximum:
+                types -= _NUMERIC
+                if bounds.permits(low):
+                    types.add(_scalar(low))
+        elif "integer" in types and not bounds.has_integer():
+            types.remove("integer")
+        if not types:
+            raise _Unknown("empty_domain")
         if assertion == "enum":
             return "enum_missing", None
-        low = bounds.minimum
-        if "number" in types and low is not None and low == bounds.maximum:
-            types = types - _NUMERIC | {_scalar(low)}
-        if "integer" in types and "number" not in types and not bounds.has_integer():
-            raise _Unknown("empty_domain")
         negative = low is None or low < -1 or low == -1 and not bounds.exclude_min
         zero = bounds.permits(Decimal(0))
     if assertion == "required":

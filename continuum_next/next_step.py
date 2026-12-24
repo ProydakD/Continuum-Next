@@ -7,6 +7,7 @@ import re
 
 from . import impact, search_index
 from .applicability import evaluate, flag
+from .freshness import UNUSABLE
 from .ledger import canonical, require_text
 from .lineage import origin_guard
 from .planning import attempt_history
@@ -20,9 +21,35 @@ def _digest(obj):
     return sha256(canonical(obj).encode()).hexdigest()
 
 
+def _warning_observation(claim, row, evidence):
+    """Ссылаемся только на единственную причину в конечном узле пути."""
+    reason = row["reasons"][0]
+    if reason in ("stale", "contested") and claim["conflicts_with"]:
+        # У конфликта альтернатив нет одного локального основания.
+        return None
+
+    def explains(obs):
+        state = obs.get("applicability")
+        counter = obs["stance"] == "contradicts"
+        if reason == "stale":
+            # В Ledger устаревший контрпример блокирует даже свежую поддержку.
+            return state == "stale" and (counter or not claim["support_sources"])
+        if reason == "invalidated":
+            return state == "invalidated" and not counter
+        if reason == "contested":
+            return counter and state not in UNUSABLE
+        if reason == "watch_unconfirmed":
+            return not counter and obs.get("watch_issue")
+        return row["issues"].get(obs["id"]) == reason
+
+    matches = [obs for obs in evidence if not obs["withdrawal"] and explains(obs)]
+    return matches[0] if len(matches) == 1 else None
+
+
 def _claims(packet, rows):
     task = packet["task"]
     sources = defaultdict(list)
+    causes = {}
     for obs in packet["evidence"]:
         sources[obs["claim"]].append(obs)
     for claim in packet["claims"]:
@@ -41,9 +68,13 @@ def _claims(packet, rows):
             item = dict(claim=key, action=action, reasons=row["reasons"], path=row["example_path"])
             if "origin_issue" in row:
                 item["origin_issue"] = row["origin_issue"]
-            elif nearest := sources[row["example_path"][-1]]:
-                obs = nearest[-1]
-                item["basis"] = dict(id=obs["id"], source=obs["source"], revision=obs["revision"])
+            else:
+                # В журнале предпосылки всегда идут раньше зависимых выводов.
+                terminal = row["example_path"][-1]
+                if key == terminal:
+                    causes[key] = _warning_observation(claim, row, sources[key])
+                if obs := causes.get(terminal):
+                    item["basis"] = dict(id=obs["id"], source=obs["source"], revision=obs["revision"])
             yield "warnings", item
     for key in task.get("delivery", {}).get("required", []):
         if key not in rows:
@@ -190,15 +221,20 @@ def next_step(store, workspace, *, query: str, version: str, conditions: str, ma
             return store._packet(conn, workspace, key, pending)
 
         top, omitted, encoder = search_index.step_matches(
-            conn, workspace, read, query=query, version=version, case_sensitive=case_sensitive,
-            full_scan=full_scan, refresh=set(pending) | impact.scoped_tasks(conn, workspace),
-            encoder_dir=store.encoder_dir)
+            conn, workspace, read, query=query, version=version, conditions=conditions, signals=signals,
+            case_sensitive=case_sensitive, full_scan=full_scan,
+            refresh=set(pending) | impact.scoped_tasks(conn, workspace), encoder_dir=store.encoder_dir)
         if encoder:
             result["encoder"] = encoder
         if top:
             packet = read(top[0])
             store._restrict_context(conn, packet, signals)
-            rows = evaluate(packet, version=version, conditions=conditions, strict=True, signals=signals)
+            _, evidence = search_index.step_evidence(packet, query, case_sensitive)
+            addressed = defaultdict(set)
+            for obs in evidence:
+                addressed[obs["claim"]].add(obs["id"])
+            rows = evaluate(packet, version=version, conditions=conditions, strict=True, signals=signals,
+                            addressed=addressed)
             guard = origin_guard(store, conn, version=version, conditions=conditions,
                                  strict=True, signals=signals, pending=pending)
             guard(packet, rows)

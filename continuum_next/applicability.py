@@ -73,7 +73,8 @@ def observation_target(task, claim, obs, measured, *, version, conditions, stric
 
 
 def evaluate(packet: dict, *, version: str | None = None, conditions: str | None = None,
-             strict: bool = False, signals=(), legacy_selection: bool = False) -> dict:
+             strict: bool = False, signals=(), legacy_selection: bool = False,
+             addressed: dict[str, set[str]] | None = None) -> dict:
     """Объединение подтверждений, пересечение обязательных предпосылок в порядке DAG.
 
     Сохраняем пары, а не два множества: (prod,v1) и (dev,v2) не покрывают (prod,v2).
@@ -114,7 +115,9 @@ def evaluate(packet: dict, *, version: str | None = None, conditions: str | None
                                                strict=strict, legacy_selection=legacy_selection)
             if issue:
                 issues[obs["id"]] = issue
-            else:
+            elif addressed is None or key not in addressed or obs["id"] in addressed[key]:
+                # Для адресного тезиса соседний источник не заменяет запрошенный.
+                # Остальные узлы DAG и причины отказов оцениваем на том же снимке.
                 candidates[obs["id"]] = target
         targets = set(candidates.values())
         if not targets and version and not complete and not evidence[key] and task.get("version") != version:

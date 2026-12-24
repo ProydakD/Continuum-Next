@@ -119,6 +119,12 @@ def explicit_name(query: str) -> bool:
                 or any(_name_parts(name) for name in _NAME.findall(query)))
 
 
+def single_name(query: str) -> bool:
+    """Запрос целиком адресует один идентификатор, а не вопрос с упоминанием кода."""
+    return bool(_CODE.fullmatch(query) or (_NAME.fullmatch(query) and _name_parts(query))
+                or (query.startswith(".") and _WORD.fullmatch(query[1:])))
+
+
 def attempt_keys(row: dict, *, tokens=_keys) -> set[str]:
     source = row.get("source", "")
     return tokens(row["id"], row["text"], row.get("result", ""), row.get("retry_when", ""), source) | (
@@ -253,6 +259,7 @@ class Query:
             if len(slots) == 1:
                 self.terms[alias] = (next(iter(slots)), 2)
         self.explicit_names: set[str] = set()
+        self._variants: set[str] = set()
         if query and semantic is not False:
             # Нормализуем только вариант имени, не исходный адрес источника или границы строк.
             if len(query) <= 128:
@@ -262,15 +269,18 @@ class Query:
                     self._expand_name(token)
         if not focus and not self.terms and not (query and require_match):
             raise ValueError("context needs search terms or a task_id")
-        self.require_match = require_match
+        # Имя с владельцем — адрес даже в обычном context. Не склеиваем
+        # владельца и метод из разных упоминаний, полей или строк.
+        self.qualified = query if query and ("." in query or ":" in query) and _CODE.fullmatch(query) else None
+        self.require_match = require_match or self.qualified is not None
         self.suffix = None
-        if require_match:
+        if self.require_match:
             self._prepare_match(text)
             if active_groups and (alias := _alias(text)) in self.terms:
                 # Короткий синоним (например, db) тоже может быть целым запросом.
                 self._anchors.add(self.terms[alias][0])
         self.vectors = None
-        if encoder_dir is not None and semantic is not False:
+        if encoder_dir is not None and semantic is not False and not (query and single_name(query)):
             from .embeddings import Similarities
 
             self.vectors = Similarities(encoder_dir, text, full_scan)
@@ -285,6 +295,7 @@ class Query:
             # Только целое составное имя, не его отдельные части или синонимы.
             self.explicit_names.add(name)
             self.explicit_names.update(forms)
+            self._variants.update(forms.keys() - {name})
         for term, weight in forms.items():
             previous = self.terms.get(term)
             if previous is None or (previous[0] == slot and previous[1] < weight):
@@ -300,6 +311,8 @@ class Query:
             return  # Одного расширения мало, даже если его нашли в имени файла.
         if (code := "code:" + lower) in self.terms:
             self._anchors.add(self.terms[code][0])
+        if self.qualified:
+            return  # Только целый код, его явный алиас или вариант написания.
         if "/" in lower or "\\" in lower:
             # В свободном тексте индекс не хранит порядок каталогов. Требуем
             # и компоненты, и имя файла целиком, даже если его основа — стоп-слово.
@@ -317,13 +330,10 @@ class Query:
                              if key.startswith(("word:", "code:")) and key in self.terms}
             self._minimum = max(2, len(self._content))
             return
-        if ("." in lower or ":" in lower) and _CODE.fullmatch(lower):
-            parts = re.split(r"[.:]+", lower)
-            self._content = {self.terms[key][0] for part in parts if (key := _alias(part)) in self.terms}
-            self._minimum = max(2, len(self._content))
-            return
         self._anchors.update(self.terms["code:" + code][0] for code in _CODE.findall(lower))
         self._anchors.update(self.terms[key][0] for key in self.explicit_names if key in self.terms)
+        if self.explicit_names and single_name(text):
+            return  # В строгом режиме read summary не заменяет явный метод read_summary.
         if " " in (phrase := re.sub(r"[ \t\u00a0]+", " ", text)):
             self._anchors.add(_alias(phrase))  # Например, refresh token → refreshToken.
         words = set(_WORD.findall(lower)) - _FUNCTION_WORDS
@@ -346,7 +356,43 @@ class Query:
 
         return _keys(_CODE.sub(drop, " ".join(parts)))
 
+    def check_variant(self, keys: set[str]) -> bool:
+        return bool(self.qualified and "code:" + self.qualified.casefold() not in keys
+                    and not self._variants.isdisjoint(keys))
+
+    def _qualified_tokens(self, *fields: str) -> set[str]:
+        # В индексе v7 есть целые коды и варианты частей, но нет привязки
+        # camelCase к владельцу. Для варианта сверяем исходное упоминание.
+        expected = re.split(r"([.:]+)", self.qualified)
+        for field in fields:
+            for code in _CODE.findall(field):
+                actual = re.split(r"([.:]+)", code)
+                if len(actual) == len(expected) and all(
+                        a.casefold() == b.casefold() or (_identifier_forms(a) and _name_parts(a) == _name_parts(b))
+                        for a, b in zip(expected, actual)):
+                    return {"code:" + self.qualified.casefold()}
+        return set()
+
+    def named_evidence(self, packet: dict) -> list[dict]:
+        """Для имени замера или тезиса не заимствуем среду соседнего источника."""
+        observations = packet["evidence"]
+
+        def mentioned(*fields):
+            if self.qualified:
+                return self._qualified_tokens(*fields)
+            return not self.explicit_names.isdisjoint(_keys(*fields))
+
+        direct = [obs for obs in observations if mentioned(obs["id"], obs["source"], obs["text"])]
+        if direct:
+            return direct
+        claims = {row["id"] for row in packet["claims"]
+                  if mentioned(row["id"], row["text"], row.get("scope", ""), row.get("test", ""))}
+        return [obs for obs in observations if obs["claim"] in claims] if claims else observations
+
     def matches(self, keys: set[str], similarity: float | None, packet: dict | None = None) -> bool:
+        if self.qualified and packet is not None and self.check_variant(keys):
+            if "code:" + self.qualified.casefold() in document(packet, tokens=self._qualified_tokens)[0]:
+                return True
         if similarity is not None:  # Уже прошла порог Similarities для всего пространства.
             return True
         if not self.require_match:

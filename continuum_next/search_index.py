@@ -10,10 +10,11 @@ from heapq import nlargest
 from pathlib import Path
 
 from . import rules
+from .applicability import measured_sources, observation_target, project_version
 from .context import _match, assemble
 from .freshness import IDENTITY, UNUSABLE
 from .ledger import canonical
-from .search import Query, document, explicit_name, source_spellings, source_token
+from .search import Query, document, explicit_name, single_name, source_spellings, source_token
 
 Read = Callable[[str], dict]
 _TRACKED = ("events", "search_snapshots", "search_terms")
@@ -222,7 +223,7 @@ def _snapshot(conn: sqlite3.Connection, workspace: str, task_id: str) -> dict:
 
 def _ranked(conn: sqlite3.Connection, workspace: str, query: Query, focus: dict | None,
             version: str | None, limit: int, read: Read, after: str | None,
-            refresh: set[str]) -> tuple[list[str], int]:
+            refresh: set[str], *, step_rank: Callable | None = None) -> tuple[list[str], int]:
     """Читаем первые limit снимков и точные источники; изменчивые проекции сопоставляем напрямую."""
     links = set()
     if focus:
@@ -267,6 +268,7 @@ def _ranked(conn: sqlite3.Connection, workspace: str, query: Query, focus: dict 
             same = version is not None and version == task.get("version")
             hits[key] = (found, found & titles, same, task["updated_seq"])
 
+    step_scores = {}
     if query.require_match:
         # Отбор до границы страницы, limit и подсчёта пропусков. Фокус
         # и прямые связи добавлены по адресу, а не по сходству с текстом.
@@ -275,15 +277,23 @@ def _ranked(conn: sqlite3.Connection, workspace: str, query: Query, focus: dict 
             if not links.isdisjoint(found):
                 continue
             packet = None
-            if query.suffix and (key in refresh or conn.execute(
+            if query.check_variant(found) or (query.suffix and (key in refresh or conn.execute(
                     "SELECT 1 FROM search_terms INDEXED BY search_by_task "
                     "WHERE workspace=? AND task_id=? AND token GLOB ? LIMIT 1",
-                    (workspace, key, "code:*" + query.suffix)).fetchone()):
+                    (workspace, key, "code:*" + query.suffix)).fetchone())):
                 packet = read(key)
             if not query.matches(found, scores.get(key), packet):
                 del hits[key]
+            elif step_rank:
+                target = step_rank(packet or read(key))
+                if target is None:
+                    del hits[key]
+                else:
+                    step_scores[key] = target
 
     def rank(key: str):
+        if step_rank:
+            return step_scores[key]
         found, title, same, seq = hits[key]
         if focus and key == focus["id"]:
             relation = "focus"
@@ -311,10 +321,66 @@ def _ranked(conn: sqlite3.Connection, workspace: str, query: Query, focus: dict 
     return top, count - len(top)
 
 
-def step_matches(conn, workspace, read, *, query, version, case_sensitive, full_scan, refresh,
+def step_evidence(packet, query, case_sensitive, *, terms=None):
+    """Один и тот же адрес для ранжирования и проверки выбранного тезиса."""
+    if "/" in query or "\\" in query:
+        forms = source_spellings(query, case_sensitive)
+        matches = []
+        for obs in packet["evidence"]:
+            name = obs["source"]
+            if name in forms:
+                matches.append((forms[name], obs))
+            elif not case_sensitive and name.casefold() in forms:
+                matches.append((0, obs))
+        best = max((level for level, _ in matches), default=-1)
+        return best, [obs for level, obs in matches if level == best]
+    if single_name(query):
+        direct = [obs for obs in packet["evidence"] if obs["source"] == query]
+        if direct:
+            return 1, direct
+        terms = terms or Query(query, None, True, require_match=True)
+        return 0, terms.named_evidence(packet)
+    return 0, []
+
+
+def _target_rank(packet, evidence, measured, version, conditions):
+    """Адрес и координаты замера, не разрешение на использование вывода."""
+    task = packet["task"]
+    claims = {row["id"]: row for row in packet["claims"]}
+    live = [obs for obs in evidence if not obs["withdrawal"] and not claims[obs["claim"]]["withdrawal"]]
+    if evidence and not live and any(row["state"] == "supported" for row in claims.values()):
+        # Отозванный адрес не должен приводить к use по соседнему основанию.
+        return None
+    same = False
+    # При отсутствии действующих оснований оставляем адрес самого предупреждения.
+    # Свежее опровержение той же пары не прячем за старым положительным выводом.
+    for obs in live or evidence:
+        target, _ = observation_target(task, claims[obs["claim"]], obs, measured,
+                                       version=version, conditions=conditions, strict=True)
+        if target is not None:
+            return True, True
+        same |= project_version(task, obs) == version
+    return False, same if evidence else task.get("version") == version
+
+
+def step_matches(conn, workspace, read, *, query, version, conditions, signals, case_sensitive, full_scan, refresh,
                  encoder_dir=None, limit=1):
     """Поиск без ID для next_step. Не строим и не обрезаем полные карточки до выбора задачи."""
     indexed = not full_scan and _ready(conn, workspace)
+    measured = measured_sources(signals)
+    terms = None
+
+    def address_rank(packet):
+        task = packet["task"]
+        if task.get("rule", {}).get("retired"):
+            return None
+        level, observations = step_evidence(packet, query, case_sensitive, terms=terms)
+        if level < 0:  # В индексе те же термы могут принадлежать попытке или ID.
+            return None
+        target = _target_rank(packet, observations, measured, version, conditions)
+        if target is not None:
+            return level, target, task["updated_seq"]
+
     if "/" in query or "\\" in query:
         forms = source_spellings(query, case_sensitive)
         if indexed:
@@ -328,25 +394,18 @@ def step_matches(conn, workspace, read, *, query, version, case_sensitive, full_
         else:
             ids = _task_ids(conn, workspace)
 
-        def rank(packet):
-            # В индексе те же термы могут принадлежать попытке или ID.
-            best = -1
-            for obs in packet["evidence"]:
-                name = obs["source"]
-                if name in forms:
-                    best = max(best, forms[name])
-                elif not case_sensitive and name.casefold() in forms:
-                    best = max(best, 0)
-            task = packet["task"]
-            if best >= 0 and not task.get("rule", {}).get("retired"):
-                return best, task.get("version") == version, task["updated_seq"]
+        rank = address_rank
         encoder = None
     else:
-        terms = Query(query, None, True, encoder_dir=None if explicit_name(query) else encoder_dir,
+        explicit = explicit_name(query)
+        terms = Query(query, None, True, encoder_dir=None if explicit else encoder_dir,
                       full_scan=full_scan, require_match=True)
         encoder = terms.vectors.info if terms.vectors else None
+
+        step_rank = address_rank if single_name(query) else None
         if indexed:
-            top, omitted = _ranked(conn, workspace, terms, None, version, limit, read, None, refresh)
+            top, omitted = _ranked(conn, workspace, terms, None, version, limit, read, None, refresh,
+                                   step_rank=step_rank)
             return top, omitted, encoder
         ids = _task_ids(conn, workspace)
         if terms.vectors:
@@ -354,7 +413,8 @@ def step_matches(conn, workspace, read, *, query, version, case_sensitive, full_
 
         def rank(packet):
             match = _match(packet, None, terms, version)
-            return match[0] if match else None
+            if match:
+                return step_rank(packet) if step_rank else match[0]
 
     scores = {key: score for key in ids if (score := rank(read(key))) is not None}
     top = nlargest(limit, scores, key=scores.get)

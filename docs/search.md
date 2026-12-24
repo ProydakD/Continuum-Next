@@ -27,6 +27,13 @@ python @cn --json context "cart.item" --concepts examples/search-concepts.json
 
 ## Точный источник и слабые совпадения
 
+С 2.6.1 для явного имени `AuditEngine.readSummary` ищется одно упоминание
+владельца и метода (подходит и `AuditEngine.read_summary`). Из пары
+`AuditEngine.writeSummary` и `HistoryEngine.readSummary` такое совпадение
+не собирается. Это проверяется до ограничения выдачи, в том числе в
+`context --require-match`. Выбор задачи по версии и среде для передачи
+описан в [next-step](cn-next/next-step.md).
+
 ```powershell
 python @cn --strict --json context "trading/lots/readReserve.ts" --version v9 --conditions unit --for-use --require-match --require-origin
 ```

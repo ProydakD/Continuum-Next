@@ -38,7 +38,8 @@ def search(store, mode, item, full_scan):
         with store._tx() as db:
             ids, _, _ = search_index.step_matches(
                 db, workspace, lambda key: store._packet(db, workspace, key), query=query,
-                version=item["version"], full_scan=full_scan, case_sensitive=item["case_sensitive"],
+                version=item["version"], conditions=item["conditions"], signals=(),
+                full_scan=full_scan, case_sensitive=item["case_sensitive"],
                 encoder_dir=store.encoder_dir, refresh=set(), limit=5)
         if ids[:1] != ([page["task"]["task_id"]] if page["task"] else []):
             raise ValueError("first result differs from the step shortlist")

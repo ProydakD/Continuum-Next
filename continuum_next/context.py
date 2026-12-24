@@ -39,7 +39,7 @@ def _match(packet: dict, focus: dict | None, terms: Query, version: str | None):
     similarity = terms.vectors.packet_score(packet) if terms.vectors else None
     if relation == "search":
         check_suffix = terms.suffix and any(k.startswith("code:") and k.endswith(terms.suffix) for k in keys)
-        if not terms.matches(keys, similarity, packet if check_suffix else None):
+        if not terms.matches(keys, similarity, packet if check_suffix or terms.check_variant(keys) else None):
             return None
     if version is None:
         fit = "unspecified"

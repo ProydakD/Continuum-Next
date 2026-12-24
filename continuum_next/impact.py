@@ -152,7 +152,7 @@ def _reviews(store, conn: sqlite3.Connection, workspace: str, *, all_scopes: boo
     for row in rows:
         body = store._decode(row)["payload"]
         scope = body.get("review_scope", {"kind": "project"})
-        if all_scopes or (scope == (conn.binding or {}).get("target", {"kind": "project"})
+        if all_scopes or (review_scope.same_target(scope, (conn.binding or {}).get("target", {"kind": "project"}))
                           if conn.planning else review_scope.applies(conn, scope)):
             yield body
 
