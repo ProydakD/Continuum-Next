@@ -44,12 +44,36 @@ def verify_data(data):
     return len(sums)
 
 
-def preregistration(data):
+def registration_hash(data, original=None):
+    published = data / "prereg.json"
+    projection = data / "prereg.projection.json"
+    if not projection.is_file():
+        if original is not None:
+            require(sha(original) == sha(published), "different registration")
+        return sha(published)
+    record = read(projection)
+    require(record["redacted"] == ["/api/owner_hold"] and record["published_sha256"] == sha(published),
+            "unexpected registration projection")
+    if original is not None:
+        require(sha(original) == record["source_sha256"], "wrong original registration")
+        source, copy = read(original), read(published)
+        source["api"].pop("owner_hold")
+        copy["api"].pop("owner_hold")
+        require(same(source, copy), "study settings changed")
+    return record["source_sha256"]
+
+
+def preregistration(data, original=None):
     code = Path(__file__).resolve().parents[1]
     sealed = read(data / "prereg.json")
     extra = read(data / "clarifications.json")
-    require(extra["base"] == sha(data / "prereg.json")
+    locks = data / "assignments/locks"
+    packet = read(locks / "outcome-packet.json")
+    require(extra["base"] == registration_hash(data, original)
             and sealed["snapshot"] == sha(data / "snapshot.json"), "registration chain")
+    require(packet["prereg"] == extra["base"]
+            and packet["manifest"] == sha(data / "clarifications.json"), "review chain")
+    verify_files(data, packet["published"])
     verify_files(code, sealed["code"])
     verify_files(code / "measurement", extra["measurement"])
     verify_files(data / "checks/power", sealed["power"])
@@ -63,8 +87,13 @@ def preregistration(data):
         require(cfg["selector"] == sha(pilot / selectors[study]), f"selector {study}")
         label = "primary" if study in ("III", "VI") else "stats"
         require(cfg["check_rows"] == sha(pilot / (label + ".jsonl")), f"pilot {study}")
-        lock = read(data / "assignments/locks" / (study + "-assignments.json"))
+        path = locks / (study + "-assignments.json")
+        lock = read(path)
         require(lock["prereg"] == extra["base"], f"allocation {study}")
+        if study in ("I", "II", "IV", "V"):
+            result = read(locks / (study + "-outcomes.json"))
+            require(result["assignments"] == sha(path) and result["prereg"] == extra["base"],
+                    f"outcomes {study}")
     return sealed
 
 
@@ -139,17 +168,31 @@ def model_links(data, calls):
             require(call["receipt_sha256"] == row["receipt"]
                     and call["response_sha256"] == row["response"]
                     and call["usage"] == row["result"]["usage"], "VI call detached from receipt")
-    actual = {c["assignment_id"]: c for c in calls.values() if c["group"].startswith("journey-")}
+    journey_links(data / "journey/model", calls.values())
+
+
+def journey_links(folder, calls):
+    phases = ("observe", "probe", "patch")
+    actual = unique((c for c in calls if c["group"].startswith("journey-")), "assignment_id")
+    proofs = {phase: unique(read(folder / (phase + ".proof.json")), "assignment_id")
+              for phase in phases}
     seen = set()
-    for trial in read(data / "journey/model/score.json"):
+    for trial in read(folder / "score.json"):
+        require(tuple(s["phase"] for s in trial["sessions"]) == phases, "unexpected session order")
         for session in trial["sessions"]:
             key = session["assignment_id"]
             call = actual[key]
+            phase = session["phase"]
+            # В замороженном формате journey это SHA ответа, а не обёртки транспорта.
             require(key not in seen and session["body_sha256"] == call["body_sha256"]
+                    and proofs[phase].pop(key, None) == session
+                    and session["receipt_sha256"] == call["response_sha256"]
+                    and session["requested"] == session["returned"] == call["model"]
+                    and session["effort"] == call["effort"]
                     and trial["role"] == call["role"] and trial["branch"] == call["branch"]
-                    and call["group"] == "journey-" + session["phase"], "journey receipt mismatch")
+                    and call["group"] == "journey-" + phase, "journey receipt mismatch")
             seen.add(key)
-    require(seen == actual.keys(), "missing journey session")
+    require(seen == actual.keys() and not any(proofs.values()), "missing journey session")
 
 
 def accounting(data, sealed):
@@ -174,6 +217,9 @@ def accounting(data, sealed):
 
 
 def same(left, right):
+    # Две фиксированные затравки bootstrap — кортеж в памяти, массив в JSON.
+    if isinstance(left, tuple):
+        left = list(left)
     if type(left) is not type(right):
         return False
     if isinstance(left, dict):

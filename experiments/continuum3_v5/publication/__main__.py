@@ -55,10 +55,12 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("verify", "recount", "deep"), nargs="?", default="verify")
     parser.add_argument("--data", type=Path, default=Path("artifacts/continuum3-v5"))
+    parser.add_argument("--original-prereg", type=Path,
+                        help="Дополнительно сверить с локальной закрытой prereg.json без печати её полей")
     args = parser.parse_args()
     base = args.data.resolve()
     result = {"files": audit.verify_data(base)}
-    sealed = audit.preregistration(base)
+    sealed = audit.preregistration(base, args.original_prereg)
     result["protocol"] = sealed["protocol"]
     for study in ("III", "VI"):
         bound = audit.read(base / "assignments/locks" / (study + "-assignments.json"))

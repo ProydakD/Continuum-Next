@@ -35,6 +35,24 @@ class ProjectionTests(TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate"):
             audit.unique(rows + rows, "key")
 
+    def test_registration_projection_can_only_hide_balance_note(self):
+        private = self.root / "private"
+        private.write_bytes(routes.encode(dict(api=dict(owner_hold="private"), trials=11)))
+        public = self.root / "prereg.json"
+        public.write_bytes(routes.encode(dict(api=dict(owner_hold="omitted"), trials=11)))
+        projection = self.root / "prereg.projection.json"
+        record = dict(source_sha256=audit.sha(private), published_sha256=audit.sha(public),
+                      redacted=["/api/owner_hold"])
+        projection.write_bytes(routes.encode(record))
+        self.assertEqual(audit.registration_hash(self.root, private), audit.sha(private))
+        public.write_bytes(routes.encode(dict(api=dict(owner_hold="omitted"), trials=10)))
+        with self.assertRaisesRegex(ValueError, "projection"):
+            audit.registration_hash(self.root)
+        record["published_sha256"] = audit.sha(public)
+        projection.write_bytes(routes.encode(record))
+        with self.assertRaisesRegex(ValueError, "study settings changed"):
+            audit.registration_hash(self.root, private)
+
     def test_mirror_order_is_preserved(self):
         models = {"primary": "A", "replication": "B"}
         meta = dict(series="III", models=models, columns=[[r, str(i)] for r in models for i in range(9)],
@@ -86,3 +104,34 @@ class ProjectionTests(TestCase):
         self.assertTrue(audit.same([1.0], [1.0 + 1e-14]))
         self.assertFalse(audit.same([1.0], [1.01]))
         self.assertFalse(audit.same(1, True))
+
+    def test_seed_pair_survives_json_but_not_reordering(self):
+        record = {"bootstrap": {"seeds": (23, 24)}}
+        saved = json.loads(json.dumps(record))
+        self.assertTrue(audit.same(record, saved))
+        saved["bootstrap"]["seeds"].reverse()
+        self.assertFalse(audit.same(record, saved))
+
+    def test_journey_requires_original_responses_in_session_order(self):
+        sessions = []
+        calls = []
+        for phase in ("observe", "probe", "patch"):
+            proof = dict(phase=phase, assignment_id=phase, receipt_sha256="answer-" + phase,
+                         body_sha256="input-" + phase, requested="A", returned="A", effort="xhigh")
+            (self.root / (phase + ".proof.json")).write_bytes(routes.encode([proof]))
+            sessions.append(proof)
+            calls.append(dict(group="journey-" + phase, assignment_id=phase,
+                              response_sha256=proof["receipt_sha256"], receipt_sha256="wrapper",
+                              body_sha256=proof["body_sha256"], role="primary", branch="SQL",
+                              effort="xhigh", model="A"))
+        score = [dict(role="primary", branch="SQL", sessions=sessions)]
+        path = self.root / "score.json"
+        path.write_bytes(routes.encode(score))
+        audit.journey_links(self.root, reversed(calls))
+        calls[1]["response_sha256"] = calls[0]["response_sha256"]
+        with self.assertRaisesRegex(ValueError, "receipt"):
+            audit.journey_links(self.root, calls)
+        sessions.reverse()
+        path.write_bytes(routes.encode(score))
+        with self.assertRaisesRegex(ValueError, "session order"):
+            audit.journey_links(self.root, calls)

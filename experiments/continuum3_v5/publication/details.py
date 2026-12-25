@@ -174,7 +174,7 @@ def architecture(data):
         events.update(project["op_counts"])
     return dict(profiles=slices, objects_once=sum(r["objects"] for r in projects.values()),
                 logical_changes_once=sum(r["logical_changes"] for r in projects.values()),
-                operations_once=events)
+                operations_once=dict(events))
 
 
 def calculate(data, study):
