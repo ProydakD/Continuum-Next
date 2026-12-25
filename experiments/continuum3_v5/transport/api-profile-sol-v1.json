@@ -1,0 +1,12 @@
+{
+  "protocol": "continuum.transfer/5",
+  "agents": {"model": "gpt-6.3-astra", "reasoning_effort": "xhigh", "fork_turns": "none"},
+  "readers": [
+    {"role": "primary", "model": "gpt-6.3-astra", "reasoning": {"effort": "xhigh"}},
+    {"role": "replication", "model": "gpt-6.2-sol", "reasoning": {"effort": "xhigh"}}
+  ],
+  "transport": {"endpoint": "/v1/responses", "store": false, "truncation": "disabled"},
+  "dispatch": "coordinator_only",
+  "stopping_rule": "complete_preregistered_assignments",
+  "on_unavailable": "preserve_pending_no_downgrade"
+}

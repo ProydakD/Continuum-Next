@@ -1,0 +1,17 @@
+{
+  "verified_utc": "2026-12-25",
+  "source": "https://developers.openai.com/api/docs/pricing",
+  "tier": "default",
+  "unit": "USD per 1000000 tokens",
+  "ordinary_context_through": 272000,
+  "long_input_multiplier": "2",
+  "long_output_multiplier": "1.5",
+  "models": {
+    "gpt-6.3-astra": {
+      "input": "8", "output": "40", "cached": "0.4", "write_30m": "10", "write_12h": "20"
+    },
+    "gpt-6.2-sol": {
+      "input": "2", "output": "10", "cached": "0.1", "write_30m": "2.50", "write_12h": "5"
+    }
+  }
+}

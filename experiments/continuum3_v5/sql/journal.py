@@ -1,0 +1,237 @@
+"""Снимки и инкрементальная выдача без импорта движка, стенда или судьи."""
+
+from __future__ import annotations
+
+from collections import OrderedDict
+from collections.abc import Iterable
+import json
+from pathlib import Path
+import sqlite3
+
+from .storage import FILTERS, audit, chain, encode_event, head, initialize
+
+
+# ID узла = ревизия его первой публикации. Все рёбра направлены назад.
+# UNION (не UNION ALL) обходит общее основание ромба ровно один раз.
+_DESCENDANTS = """
+WITH RECURSIVE descendants(node) AS (
+    VALUES(?)
+    UNION
+    SELECT child FROM edges JOIN descendants ON parent = node WHERE child <= ?
+)
+"""
+_SUPPORT = """
+WITH RECURSIVE ancestors(node) AS (
+    VALUES(?)
+    UNION
+    SELECT parent FROM edges JOIN ancestors ON child = node
+)
+SELECT a.node, o.rev, e.id FROM ancestors a
+LEFT JOIN observations o ON o.node=a.node AND o.version=? AND o.conditions=?
+    AND o.rev<=? AND (o.withdrawn IS NULL OR o.withdrawn>?)
+LEFT JOIN events e ON e.rev=o.rev
+"""
+
+
+class Journal:
+    """События подтверждаются после COMMIT. Один файл задаёт одну ветвь."""
+
+    _wal_pages = 4096
+    _cache_limit = 128
+
+    def __init__(self, path: str | Path):
+        db = sqlite3.connect(path, isolation_level=None)
+        try:
+            initialize(db, self._wal_pages)
+        except BaseException:
+            db.close()
+            raise
+        self._db = db
+        self._cache = OrderedDict()
+        self._snapshot = None
+
+    def __enter__(self) -> Journal:
+        return self
+
+    def __exit__(self, *exc) -> None:
+        self.close()
+
+    def close(self) -> None:
+        self._cache.clear()
+        self._db.close()
+
+    def _head(self) -> tuple[int, bytes]:
+        current = head(self._db)
+        if current != self._snapshot:  # изменение другим соединением
+            self._cache.clear()
+            self._snapshot = current
+        return current
+
+    def _invalidate(self, node: int, rev: int) -> None:
+        if self._cache:
+            affected = {n for (n,) in self._db.execute(
+                _DESCENDANTS + "SELECT node FROM descendants", (node, rev)
+            )}
+            for key in list(self._cache):
+                if key[0] in affected:
+                    del self._cache[key]
+
+    def _put(self, event: dict, rev: int) -> None:
+        db = self._db
+        scope, key, *coordinates = (event[k] for k in FILTERS)
+        parents = event.get("requires", [])
+        row = db.execute("SELECT birth FROM nodes WHERE scope=? AND key=?", (scope, key)).fetchone()
+        if row:
+            node = row[0]
+            original = db.execute("SELECT body FROM events WHERE rev=?", row).fetchone()[0]
+            if parents != json.loads(original).get("requires", []):
+                raise ValueError("changed prerequisites")
+            self._invalidate(node, rev)
+        else:
+            node = rev
+            db.execute("INSERT INTO nodes VALUES(?,?,?)", (node, scope, key))
+            for parent in parents:
+                row = db.execute("SELECT birth FROM nodes WHERE scope=? AND key=? AND birth<?",
+                                 (scope, parent, rev)).fetchone()
+                if not row:
+                    raise ValueError("unknown prerequisite")
+                db.execute("INSERT INTO edges VALUES(?,?)", (node, row[0]))
+        db.execute("INSERT INTO observations VALUES(?,?,?,?,?,?,NULL)", (rev, node, *coordinates))
+
+    def _withdraw(self, event: dict, rev: int) -> None:
+        row = self._db.execute(
+            "SELECT o.rev, o.node FROM observations o JOIN events e USING(rev) "
+            "WHERE e.id=? AND o.withdrawn IS NULL", (event["target"],)
+        ).fetchone()
+        if not row:
+            raise ValueError("no active observation")
+        self._db.execute("UPDATE observations SET withdrawn=? WHERE rev=?", (rev, row[0]))
+        self._invalidate(row[1], rev)
+
+    def _commit(self) -> None:
+        self._db.execute("COMMIT")
+
+    def apply(self, event: dict) -> dict:
+        return self.apply_batch((event,))[0]
+
+    def apply_batch(self, events: Iterable[dict]) -> list[dict]:
+        """Одна транзакция на пакет. В основном сравнении пакет всегда единичный."""
+        db = self._db
+        receipts = []
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            rev, digest = self._head()
+            for event in events:
+                body = encode_event(event)
+                old = db.execute("SELECT rev, body FROM events WHERE id=?", (event["id"],)).fetchone()
+                if old:
+                    if old[1] != body:
+                        raise ValueError("event ID reused")
+                    receipts.append({"rev": old[0], "repeated": True})
+                    continue
+                rev += 1
+                digest = chain(digest, body)
+                db.execute("INSERT INTO events VALUES(?,?,?,?)", (rev, event["id"], body, digest))
+                if event["op"] == "put":
+                    self._put(event, rev)
+                else:
+                    self._withdraw(event, rev)
+                receipts.append({"rev": rev, "repeated": False})
+            self._commit()
+            self._snapshot = rev, digest
+        return receipts
+
+    def _history(self, request: dict, rev: int) -> list[dict]:
+        terms = ["o.rev<=?"]
+        params = [rev]
+        for field in FILTERS:
+            if field in request:
+                terms.append(f"{field}=?")
+                params.append(request[field])
+        if request["op"] == "facts":
+            terms.append("(withdrawn IS NULL OR withdrawn>?)")
+            params.append(rev)
+        rows = self._db.execute(
+            "SELECT o.rev, e.body, o.withdrawn FROM observations o "
+            "JOIN nodes n ON n.birth=o.node JOIN events e ON e.rev=o.rev "
+            "WHERE " + " AND ".join(terms) + " ORDER BY o.rev", params
+        )
+        return [{"event": json.loads(body), "rev": r, "withdrawn": w if w and w <= rev else None}
+                for r, body, w in rows]
+
+    def _evaluate(self, node: int, version: str, conditions: str, rev: int) -> tuple:
+        basis = []
+        blocked = False
+        for ancestor, observation, event_id in self._db.execute(
+            _SUPPORT, (node, version, conditions, rev, rev)
+        ):
+            if observation is not None:
+                basis.append((observation, event_id))
+            elif ancestor == node:
+                active = self._db.execute(
+                    "SELECT 1 FROM observations WHERE node=? AND rev<=? "
+                    "AND (withdrawn IS NULL OR withdrawn>?) LIMIT 1", (node, rev, rev)
+                ).fetchone()
+                return ("context" if active else "withdrawn"), ()
+            else:
+                blocked = True
+        if blocked:
+            return "prerequisite", ()
+        return None, tuple(sorted(basis))
+
+    def _select(self, request: dict, key: str, rev: int, current: bool) -> dict:
+        row = self._db.execute("SELECT birth FROM nodes WHERE scope=? AND key=? AND birth<=?",
+                               (request["scope"], key, rev)).fetchone()
+        if row is None:
+            return {"key": key, "action": "exclude", "reason": "missing", "basis": []}
+        index = row[0], request["version"], request["conditions"]
+        if current and index in self._cache:
+            self._cache.move_to_end(index)
+            reason, basis = self._cache[index]
+        else:
+            reason, basis = self._evaluate(*index, rev)
+            if current and self._cache_limit:
+                self._cache[index] = reason, basis
+                if len(self._cache) > self._cache_limit:
+                    self._cache.popitem(last=False)
+        return {"key": key, "action": "recheck" if reason else "use", "reason": reason,
+                "basis": [{"id": event_id, "rev": r} for r, event_id in basis]}
+
+    def query(self, request: dict) -> dict:
+        op = request["op"]
+        with self._db as db:
+            db.execute("BEGIN")
+            latest, _ = self._head()
+            rev = request.get("at", latest)
+            after = request.get("after", 0)
+            if not 0 <= after <= rev <= latest or request.get("cursor", latest) != latest:
+                return {"rev": latest, "error": "stale_cursor"}
+            if op == "audit":
+                if rev != latest:
+                    raise ValueError("audit requires current head")
+                audit(db)
+                return {"rev": latest, "ok": True}
+            if op == "changes":
+                limit = request.get("limit", 20)
+                if type(limit) is not int or not 1 <= limit <= 100:
+                    raise ValueError("invalid limit")
+                end = min(rev, after + limit)
+                rows = db.execute("SELECT body FROM events WHERE rev>? AND rev<=? ORDER BY rev",
+                                  (after, end))
+                return {"rev": rev, "events": [json.loads(body) for (body,) in rows],
+                        "next": end if end < rev else None}
+            if op in ("history", "facts"):
+                return {"rev": rev, "rows": self._history(request, rev)}
+            if op == "select":
+                return {"rev": rev, "rows": [
+                    self._select(request, key, rev, rev == latest) for key in request["keys"]
+                ]}
+            if op == "impact":
+                row = db.execute("SELECT birth FROM nodes WHERE scope=? AND key=? AND birth<=?",
+                                 (request["scope"], request["key"], rev)).fetchone()
+                if row is None:
+                    return {"rev": rev, "keys": []}
+                keys = db.execute(_DESCENDANTS + "SELECT key FROM descendants JOIN nodes "
+                                  "ON birth=node WHERE birth<>? ORDER BY key", (row[0], rev, row[0]))
+                return {"rev": rev, "keys": [key for (key,) in keys]}
+            raise ValueError("unknown query")
