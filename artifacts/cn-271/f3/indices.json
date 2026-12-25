@@ -1,0 +1,31 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "%LAB%\\candidate\\tests",
+    "-p",
+    "test_271_identity*.py",
+    "-v",
+    "-k",
+    "test_equal_text",
+    "-k",
+    "test_retry_",
+    "-k",
+    "test_partial_map_",
+    "-k",
+    "test_unplanned",
+    "-k",
+    "test_shared_"
+  ],
+  "cwd": "%LAB%\\candidate",
+  "utc": "2026-12-24T15:56:52.868418+00:00",
+  "duration": 0.2916405200958252,
+  "code": 0,
+  "expected": 0
+}

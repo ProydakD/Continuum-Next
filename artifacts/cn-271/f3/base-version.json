@@ -1,0 +1,15 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-c",
+    "import sys,continuum_next as cn, hashlib; from pathlib import Path; print(sys.version,cn.__version__,cn.__file__); print(hashlib.sha256(Path(\"continuum_next/planning.py\").read_bytes()).hexdigest())"
+  ],
+  "cwd": "%LAB%\\base",
+  "utc": "2026-12-24T15:55:00.849273+00:00",
+  "duration": 0.2704148292541504,
+  "code": 0,
+  "expected": 0
+}

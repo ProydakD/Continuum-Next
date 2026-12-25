@@ -1,0 +1,16 @@
+{
+  "cwd": "$Q\\unpacked",
+  "args": [
+    "$Q\\env\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "$KIT\\check_271.py",
+    "--repo",
+    ".",
+    "--stage",
+    "after"
+  ],
+  "exit": 0
+}

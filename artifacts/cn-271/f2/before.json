@@ -1,0 +1,21 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "%LAB%\\candidate\\tests",
+    "-p",
+    "test_271_direct*.py",
+    "-v"
+  ],
+  "cwd": "%LAB%\\base",
+  "utc": "2026-12-24T15:54:06.971251+00:00",
+  "duration": 13.87605357170105,
+  "code": 1,
+  "expected": 1
+}

@@ -1,0 +1,21 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_270_planning.py",
+    "-v"
+  ],
+  "cwd": "%LAB%\\candidate",
+  "utc": "2026-12-24T15:57:06.324844+00:00",
+  "duration": 0.3199343681335449,
+  "code": 0,
+  "expected": null
+}

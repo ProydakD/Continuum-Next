@@ -1,0 +1,36 @@
+test_legacy_branch_invalidation_still_applies_but_later_branch_does_not (test_261_scope.BranchLifetime.test_legacy_branch_invalidation_still_applies_but_later_branch_does_not) ... ok
+test_same_reflog_bytes_and_inode_do_not_merge_two_lifetimes (test_261_scope.BranchLifetime.test_same_reflog_bytes_and_inode_do_not_merge_two_lifetimes) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.068s
+
+OK
+test_same_direct_rows_and_confirmation_on_three_interfaces (test_271_direct.DirectInterfaces.test_same_direct_rows_and_confirmation_on_three_interfaces) ... skipped 'optional mcp extra not installed'
+test_direct_rows_across_pages_and_changed_parameters (test_271_direct.DirectRows.test_direct_rows_across_pages_and_changed_parameters) ... ok
+test_each_plan_keeps_its_own_list_and_order (test_271_direct.DirectRows.test_each_plan_keeps_its_own_list_and_order) ... ok
+test_fact_without_attempt_can_support_delivery_but_does_not_confirm_a_probe (test_271_direct.DirectRows.test_fact_without_attempt_can_support_delivery_but_does_not_confirm_a_probe) ... ok
+test_reader_uses_the_selected_plan_but_not_its_expected_outcome (test_271_direct.DirectRows.test_reader_uses_the_selected_plan_but_not_its_expected_outcome) ... ok
+test_truncated_attempt_is_atomic_and_full_plan_records_actual_measurement (test_271_direct.DirectRows.test_truncated_attempt_is_atomic_and_full_plan_records_actual_measurement) ... ok
+test_same_conflict_through_store_cli_and_stdio (test_271_history.HistoryTransport.test_same_conflict_through_store_cli_and_stdio) ... skipped 'optional mcp extra not installed'
+test_alias_does_not_remove_other_methods_or_clean_votes_in_other_tasks (test_271_history.ObservationTransfer.test_alias_does_not_remove_other_methods_or_clean_votes_in_other_tasks) ... ok
+test_blocking_conflicts_keep_priority_over_observation_conflict (test_271_history.ObservationTransfer.test_blocking_conflicts_keep_priority_over_observation_conflict) ... ok
+test_conflict_requires_valid_measurement_but_not_a_vote_label (test_271_history.ObservationTransfer.test_conflict_requires_valid_measurement_but_not_a_vote_label) ... ok
+test_counterexample_after_first_page_invalidates_earlier_votes (test_271_history.ObservationTransfer.test_counterexample_after_first_page_invalidates_earlier_votes) ... ok
+test_different_labels_and_order_with_equal_exclusions_are_not_a_conflict (test_271_history.ObservationTransfer.test_different_labels_and_order_with_equal_exclusions_are_not_a_conflict) ... ok
+test_measurement_checks_precede_conflict_detection (test_271_history.ObservationTransfer.test_measurement_checks_precede_conflict_detection) ... ok
+test_no_majority_vote_and_recovery_only_on_new_snapshot (test_271_history.ObservationTransfer.test_no_majority_vote_and_recovery_only_on_new_snapshot) ... ok
+test_aliases_block_repeats_even_across_incomparable_hypotheses (test_271_identity.MethodIdentity.test_aliases_block_repeats_even_across_incomparable_hypotheses) ... ok
+test_aliases_compare_outcomes_only_within_the_same_hypothesis_set (test_271_identity.MethodIdentity.test_aliases_compare_outcomes_only_within_the_same_hypothesis_set) ... ok
+test_already_attempted_does_not_hide_unmeasured_direct_target (test_271_identity.MethodIdentity.test_already_attempted_does_not_hide_unmeasured_direct_target) ... ok
+test_ambiguous_intermediate_observation_cannot_merge_explicit_methods (test_271_identity.MethodIdentity.test_ambiguous_intermediate_observation_cannot_merge_explicit_methods) ... ok
+test_equal_text_distinct_methods_and_legacy_comparison (test_271_identity.MethodIdentity.test_equal_text_distinct_methods_and_legacy_comparison) ... ok
+test_partial_map_is_pairwise_not_a_transitive_union (test_271_identity.MethodIdentity.test_partial_map_is_pairwise_not_a_transitive_union) ... ok
+test_retry_releases_only_requested_failure_not_a_separate_blocker (test_271_identity.MethodIdentity.test_retry_releases_only_requested_failure_not_a_separate_blocker) ... ok
+test_shared_local_ids_and_text_do_not_create_cross_task_methods (test_271_identity.MethodIdentity.test_shared_local_ids_and_text_do_not_create_cross_task_methods) ... ok
+test_unmapped_extended_calls_keep_pre_filter_conflicts (test_271_identity.MethodIdentity.test_unmapped_extended_calls_keep_pre_filter_conflicts) ... ok
+test_unplanned_attempt_uses_its_own_text_and_hypotheses (test_271_identity.MethodIdentity.test_unplanned_attempt_uses_its_own_text_and_hypotheses) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 2.269s
+
+OK (skipped=2)

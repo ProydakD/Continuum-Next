@@ -1,0 +1,13 @@
+{
+  "args": [
+    "git",
+    "apply",
+    "--whitespace=error",
+    "%REPO%\\artifacts\\cn-271\\f3\\planning.patch"
+  ],
+  "cwd": "%REPO%\\artifacts\\cn-271\\f3\\tmp26tx9_dt",
+  "utc": "2026-12-24T15:58:53.773043+00:00",
+  "duration": 0.07725358009338379,
+  "code": 0,
+  "expected": 0
+}

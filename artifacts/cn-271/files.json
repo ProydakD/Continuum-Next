@@ -1,0 +1,57 @@
+{
+  "base": "7940fff141ddd054cd996d32508b098edc7d7456",
+  "files": {
+    "pyproject.toml": {
+      "old": "d18eb6112c695feb9ca57482a03fc6d1077c4ef426b1d37ec6d9c6029b1df95d",
+      "new": "67709d60b028c1605b5d671d5aad2db1cd286d1a0f7082fcf8a1a1258d0a033f"
+    },
+    "README.md": {
+      "old": "753e4eb02308b0bccf88e0088d3abbc4358fa89269272c75dc6265e31dd0f435",
+      "new": "1a957237f8758cb39c5e8769e6ab4e899e54c2b46eebfc90cddab0b51b1677eb"
+    },
+    "CHANGELOG.md": {
+      "old": "a61aea93871aa749cc6f694a3b96b5885c9f0f118edcf98bfa2c939177a53412",
+      "new": "2339e8219d3585b4431d6b39394dc05dc11b6100f01c267ac128fd93722db01a"
+    },
+    "continuum_next/__init__.py": {
+      "old": "e97d06a38fae6ff5087709e122f0189019c0892738179e720c5add76bfcca041",
+      "new": "7fbb3626b2be18cc535a2cf0c7d0074f8c08caf06c494abe62617b311c290263"
+    },
+    "continuum_next/planning.py": {
+      "old": "f8bff7de18e373b938969eb605b3d17fbdeab19092fc657287b76cfe51706b04",
+      "new": "0cc3f89b6528d3a4fef14674426559eb7de716dc34275fd50d9f10e4b3654837"
+    },
+    "continuum_next/planning_history.py": {
+      "old": "05c863278da73b8eed05bd45811b89689462a60e49462a59ab1e9961d1deca7b",
+      "new": "d3fd39c66ffecd84829b8eccdcb853a36c6c6360e20aa5340b19bb5c1b616ede"
+    },
+    "docs/planning.md": {
+      "old": "afb78f008d8f9e6fef1942208f6144584627b8ded1203b317e9323a129a5e01a",
+      "new": "d001327f4e2003d21ef68a4f7934221004d7fd4c9cf9842988773d7230cb0bed"
+    },
+    "docs/planning-experience.md": {
+      "old": "421c43926f33d947fcb8967e644cec540b94a9934b00797e511d5b0ae9768ec2",
+      "new": "8e634ee67c4239a9950b09b085a6111ac471cd19a06ca77d9a750e9a0ca3c399"
+    },
+    "examples/planning_session.py": {
+      "old": "f0ed58c5a324e693934c18177558f600e5e1e9b821cd726ba652d497f98e7209",
+      "new": "cefc47d3f4b43f5f3b39be08255d2b3f5d78c8345d2a084bb8bc674c7f14d76c"
+    },
+    "tests/test_271_direct.py": {
+      "old": null,
+      "new": "0fa0ba0aa879ec421aed1700c4c745649d4e62c717a24a81e5103afcf4b32497"
+    },
+    "tests/test_271_history.py": {
+      "old": null,
+      "new": "f9ac61ed5a4cc5f84e303c8238af40193d59683ca6e26d24453851fe8fbe1db5"
+    },
+    "tests/test_271_identity.py": {
+      "old": null,
+      "new": "d2eab6f9387a3662821bc55470e25e75b30775a8880ee347e61e6cbef4c55f89"
+    }
+  },
+  "base_zip": "b732e46df5ea5f8b173cbd6f999240a7c69ffd988108610cee356b6a08fa05c6",
+  "modified_zip": "26d13cbce1cc548628435a1f4e311646726bb4deede11879c37c8114288d0e19",
+  "patch": "8b3f80105bd0b38da5487bd24f0f5228f4c0e6bdec0396ab28add3395af3b319",
+  "wheel": "4a227eb80250cb07536a7900edd0c31f30c25c8c96c54f58c1202552e6a2de5a"
+}

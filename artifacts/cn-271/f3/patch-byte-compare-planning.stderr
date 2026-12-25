@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from pathlib import Path; import sys,hashlib; expected,actual=(Path(n).read_bytes() for n in sys.argv[1:]); print(hashlib.sha256(actual).hexdigest()); assert expected==actual
+                                                                                                                                                                  ^^^^^^^^^^^^^^^^
+AssertionError

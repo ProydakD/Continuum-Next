@@ -1,0 +1,14 @@
+{
+  "args": [
+    "tar",
+    "-xf",
+    "%LAB%\\src.tar",
+    "-C",
+    "%LAB%\\transaction"
+  ],
+  "cwd": "%REPO%",
+  "utc": "2026-12-24T16:02:40.286358+00:00",
+  "duration": 3.1928954124450684,
+  "code": 0,
+  "expected": 0
+}

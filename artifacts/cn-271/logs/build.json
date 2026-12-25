@@ -1,0 +1,17 @@
+{
+  "args": [
+    "uv",
+    "build",
+    "--wheel",
+    "--python",
+    "%LAB%\\v\\Scripts\\python.exe",
+    "--no-build-isolation",
+    "--out-dir",
+    "%REPO%\\artifacts\\cn-271\\wheel"
+  ],
+  "cwd": "%LAB%\\build271",
+  "utc": "2026-12-24T15:58:55.455142+00:00",
+  "duration": 1.135005235671997,
+  "code": 0,
+  "expected": 0
+}

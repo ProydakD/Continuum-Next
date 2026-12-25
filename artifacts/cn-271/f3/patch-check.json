@@ -1,0 +1,14 @@
+{
+  "args": [
+    "git",
+    "apply",
+    "--check",
+    "--whitespace=error",
+    "%REPO%\\artifacts\\cn-271\\f3\\planning.patch"
+  ],
+  "cwd": "%LAB%\\base",
+  "utc": "2026-12-24T15:58:53.724639+00:00",
+  "duration": 0.04571652412414551,
+  "code": 0,
+  "expected": 0
+}

@@ -1,0 +1,16 @@
+{
+  "cwd": "$BASE",
+  "args": [
+    "$Q\\ref\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "$KIT\\check_compat.py",
+    "--repo",
+    ".",
+    "--expect",
+    "2.7.0"
+  ],
+  "exit": 0
+}

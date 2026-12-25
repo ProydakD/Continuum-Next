@@ -1,0 +1,214 @@
+test_same_conflict_through_store_cli_and_stdio (__main__.HistoryTransport.test_same_conflict_through_store_cli_and_stdio) ... 
+  test_same_conflict_through_store_cli_and_stdio (__main__.HistoryTransport.test_same_conflict_through_store_cli_and_stdio) (objective='score') ... FAIL
+  test_same_conflict_through_store_cli_and_stdio (__main__.HistoryTransport.test_same_conflict_through_store_cli_and_stdio) (objective='one_probe') ... FAIL
+  test_same_conflict_through_store_cli_and_stdio (__main__.HistoryTransport.test_same_conflict_through_store_cli_and_stdio) (objective='note_rank') ... FAIL
+test_alias_does_not_remove_other_methods_or_clean_votes_in_other_tasks (__main__.ObservationTransfer.test_alias_does_not_remove_other_methods_or_clean_votes_in_other_tasks) ... FAIL
+test_blocking_conflicts_keep_priority_over_observation_conflict (__main__.ObservationTransfer.test_blocking_conflicts_keep_priority_over_observation_conflict) ... 
+  test_blocking_conflicts_keep_priority_over_observation_conflict (__main__.ObservationTransfer.test_blocking_conflicts_keep_priority_over_observation_conflict) (reason='source_conflict') ... FAIL
+  test_blocking_conflicts_keep_priority_over_observation_conflict (__main__.ObservationTransfer.test_blocking_conflicts_keep_priority_over_observation_conflict) (reason='conflicting_evidence') ... FAIL
+test_blocking_conflicts_keep_priority_over_observation_conflict (__main__.ObservationTransfer.test_blocking_conflicts_keep_priority_over_observation_conflict) ... FAIL
+test_conflict_requires_valid_measurement_but_not_a_vote_label (__main__.ObservationTransfer.test_conflict_requires_valid_measurement_but_not_a_vote_label) ... FAIL
+test_counterexample_after_first_page_invalidates_earlier_votes (__main__.ObservationTransfer.test_counterexample_after_first_page_invalidates_earlier_votes) ... FAIL
+test_different_labels_and_order_with_equal_exclusions_are_not_a_conflict (__main__.ObservationTransfer.test_different_labels_and_order_with_equal_exclusions_are_not_a_conflict) ... ok
+test_measurement_checks_precede_conflict_detection (__main__.ObservationTransfer.test_measurement_checks_precede_conflict_detection) ... ok
+test_no_majority_vote_and_recovery_only_on_new_snapshot (__main__.ObservationTransfer.test_no_majority_vote_and_recovery_only_on_new_snapshot) ... 
+  test_no_majority_vote_and_recovery_only_on_new_snapshot (__main__.ObservationTransfer.test_no_majority_vote_and_recovery_only_on_new_snapshot) (objective='score') ... FAIL
+  test_no_majority_vote_and_recovery_only_on_new_snapshot (__main__.ObservationTransfer.test_no_majority_vote_and_recovery_only_on_new_snapshot) (objective='one_probe') ... FAIL
+  test_no_majority_vote_and_recovery_only_on_new_snapshot (__main__.ObservationTransfer.test_no_majority_vote_and_recovery_only_on_new_snapshot) (objective='note_rank') ... FAIL
+
+======================================================================
+FAIL: test_same_conflict_through_store_cli_and_stdio (__main__.HistoryTransport.test_same_conflict_through_store_cli_and_stdio) (objective='score')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_271_history.py", line 197, in test_same_conflict_through_store_cli_and_stdio
+AssertionError: Lists differ: ['counted', 'counted', 'counted'] != ['conflicting_observations', 'conflicting_obs[34 chars]ons']
+
+First differing element 0:
+'counted'
+'conflicting_observations'
+
+- ['counted', 'counted', 'counted']
++ ['conflicting_observations',
++  'conflicting_observations',
++  'conflicting_observations']
+
+======================================================================
+FAIL: test_same_conflict_through_store_cli_and_stdio (__main__.HistoryTransport.test_same_conflict_through_store_cli_and_stdio) (objective='one_probe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_271_history.py", line 197, in test_same_conflict_through_store_cli_and_stdio
+AssertionError: Lists differ: ['counted', 'counted', 'counted'] != ['conflicting_observations', 'conflicting_obs[34 chars]ons']
+
+First differing element 0:
+'counted'
+'conflicting_observations'
+
+- ['counted', 'counted', 'counted']
++ ['conflicting_observations',
++  'conflicting_observations',
++  'conflicting_observations']
+
+======================================================================
+FAIL: test_same_conflict_through_store_cli_and_stdio (__main__.HistoryTransport.test_same_conflict_through_store_cli_and_stdio) (objective='note_rank')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_271_history.py", line 197, in test_same_conflict_through_store_cli_and_stdio
+AssertionError: Lists differ: ['counted', 'counted', 'counted'] != ['conflicting_observations', 'conflicting_obs[34 chars]ons']
+
+First differing element 0:
+'counted'
+'conflicting_observations'
+
+- ['counted', 'counted', 'counted']
++ ['conflicting_observations',
++  'conflicting_observations',
++  'conflicting_observations']
+
+======================================================================
+FAIL: test_alias_does_not_remove_other_methods_or_clean_votes_in_other_tasks (__main__.ObservationTransfer.test_alias_does_not_remove_other_methods_or_clean_votes_in_other_tasks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_271_history.py", line 67, in test_alias_does_not_remove_other_methods_or_clean_votes_in_other_tasks
+AssertionError: Lists differ: ['duplicate_source', 'duplicate_source', 'counted', 'counted', [16 chars]ted'] != ['duplicate_source', 'counted', 'counted', 'conflicting_observa[41 chars]ted']
+
+First differing element 1:
+'duplicate_source'
+'counted'
+
+  ['duplicate_source',
+-  'duplicate_source',
+   'counted',
+   'counted',
+-  'counted',
++  'conflicting_observations',
++  'conflicting_observations',
+   'counted']
+
+======================================================================
+FAIL: test_blocking_conflicts_keep_priority_over_observation_conflict (__main__.ObservationTransfer.test_blocking_conflicts_keep_priority_over_observation_conflict) (reason='source_conflict')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_271_history.py", line 130, in test_blocking_conflicts_keep_priority_over_observation_conflict
+AssertionError: Tuples differ: (None, 'conflicting_observations') != (None, 'source_conflict')
+
+First differing element 1:
+'conflicting_observations'
+'source_conflict'
+
+- (None, 'conflicting_observations')
++ (None, 'source_conflict')
+
+======================================================================
+FAIL: test_blocking_conflicts_keep_priority_over_observation_conflict (__main__.ObservationTransfer.test_blocking_conflicts_keep_priority_over_observation_conflict) (reason='conflicting_evidence')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_271_history.py", line 130, in test_blocking_conflicts_keep_priority_over_observation_conflict
+AssertionError: Tuples differ: (None, 'conflicting_observations') != (None, 'conflicting_evidence')
+
+First differing element 1:
+'conflicting_observations'
+'conflicting_evidence'
+
+- (None, 'conflicting_observations')
+?                     --- - -- ^ ^
+
++ (None, 'conflicting_evidence')
+?                        ^^ ^^
+
+
+======================================================================
+FAIL: test_blocking_conflicts_keep_priority_over_observation_conflict (__main__.ObservationTransfer.test_blocking_conflicts_keep_priority_over_observation_conflict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_271_history.py", line 137, in test_blocking_conflicts_keep_priority_over_observation_conflict
+AssertionError: Lists differ: ['source_conflict', 'counted', 'source_conflict'] != ['source_conflict', 'conflicting_observations', 'source_conflict']
+
+First differing element 1:
+'counted'
+'conflicting_observations'
+
+- ['source_conflict', 'counted', 'source_conflict']
+?                        -   ^
+
++ ['source_conflict', 'conflicting_observations', 'source_conflict']
+?                         ++++ +++++++ ^^^^^^^^
+
+
+======================================================================
+FAIL: test_conflict_requires_valid_measurement_but_not_a_vote_label (__main__.ObservationTransfer.test_conflict_requires_valid_measurement_but_not_a_vote_label)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_271_history.py", line 116, in test_conflict_requires_valid_measurement_but_not_a_vote_label
+AssertionError: Lists differ: ['conflicting_observations', 'missing_evidence'] != ['counted', 'missing_evidence']
+
+First differing element 0:
+'conflicting_observations'
+'counted'
+
+- ['conflicting_observations', 'missing_evidence']
++ ['counted', 'missing_evidence']
+
+======================================================================
+FAIL: test_counterexample_after_first_page_invalidates_earlier_votes (__main__.ObservationTransfer.test_counterexample_after_first_page_invalidates_earlier_votes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_271_history.py", line 148, in test_counterexample_after_first_page_invalidates_earlier_votes
+AssertionError: Tuples differ: (90, 91, '91/93') != (0, 0, '1/2')
+
+First differing element 0:
+90
+0
+
+- (90, 91, '91/93')
++ (0, 0, '1/2')
+
+======================================================================
+FAIL: test_no_majority_vote_and_recovery_only_on_new_snapshot (__main__.ObservationTransfer.test_no_majority_vote_and_recovery_only_on_new_snapshot) (objective='score')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_271_history.py", line 37, in test_no_majority_vote_and_recovery_only_on_new_snapshot
+AssertionError: Tuples differ: (2, 3, '3/5') != (0, 0, '1/2')
+
+First differing element 0:
+2
+0
+
+- (2, 3, '3/5')
++ (0, 0, '1/2')
+
+======================================================================
+FAIL: test_no_majority_vote_and_recovery_only_on_new_snapshot (__main__.ObservationTransfer.test_no_majority_vote_and_recovery_only_on_new_snapshot) (objective='one_probe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_271_history.py", line 37, in test_no_majority_vote_and_recovery_only_on_new_snapshot
+AssertionError: Tuples differ: (2, 3, '3/5') != (0, 0, '1/2')
+
+First differing element 0:
+2
+0
+
+- (2, 3, '3/5')
++ (0, 0, '1/2')
+
+======================================================================
+FAIL: test_no_majority_vote_and_recovery_only_on_new_snapshot (__main__.ObservationTransfer.test_no_majority_vote_and_recovery_only_on_new_snapshot) (objective='note_rank')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_271_history.py", line 36, in test_no_majority_vote_and_recovery_only_on_new_snapshot
+AssertionError: Tuples differ: ('read-b', []) != ('read-a', [])
+
+First differing element 0:
+'read-b'
+'read-a'
+
+- ('read-b', [])
+?        ^
+
++ ('read-a', [])
+?        ^
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 6.926s
+
+FAILED (failures=12)

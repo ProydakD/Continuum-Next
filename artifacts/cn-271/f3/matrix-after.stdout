@@ -1,0 +1,17 @@
+{
+  "version": "2.7.1",
+  "python": "3.13.9",
+  "files": {
+    "continuum_next/planning.py": "0cc3f89b6528d3a4fef14674426559eb7de716dc34275fd50d9f10e4b3654837",
+    "continuum_next/planning_history.py": "d3fd39c66ffecd84829b8eccdcb853a36c6c6360e20aa5340b19bb5c1b616ede",
+    "tests/test_270_planning.py": "b2e529bd62974cdfef74a9b942f6bb559320a58489be6f939fa4d95c4cb187b7"
+  },
+  "repeats": {
+    "cases": 8640,
+    "mismatches": 0
+  },
+  "conflicts": {
+    "cases": 2560,
+    "mismatches": 0
+  }
+}

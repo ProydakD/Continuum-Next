@@ -1,0 +1,15 @@
+{
+  "args": [
+    "git",
+    "-c",
+    "core.autocrlf=false",
+    "apply",
+    "--whitespace=error-all",
+    "%REPO%\\artifacts\\cn-271\\DIFF_FILE.patch"
+  ],
+  "cwd": "%LAB%\\transaction",
+  "utc": "2026-12-24T16:03:24.417738+00:00",
+  "duration": 0.03533124923706055,
+  "code": 0,
+  "expected": 0
+}

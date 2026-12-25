@@ -1,0 +1,201 @@
+test_aliases_block_repeats_even_across_incomparable_hypotheses (test_271_identity.MethodIdentity.test_aliases_block_repeats_even_across_incomparable_hypotheses) ... ok
+test_aliases_compare_outcomes_only_within_the_same_hypothesis_set (test_271_identity.MethodIdentity.test_aliases_compare_outcomes_only_within_the_same_hypothesis_set) ... FAIL
+test_already_attempted_does_not_hide_unmeasured_direct_target (test_271_identity.MethodIdentity.test_already_attempted_does_not_hide_unmeasured_direct_target) ... 
+  test_already_attempted_does_not_hide_unmeasured_direct_target (test_271_identity.MethodIdentity.test_already_attempted_does_not_hide_unmeasured_direct_target) (objective='score') ... FAIL
+  test_already_attempted_does_not_hide_unmeasured_direct_target (test_271_identity.MethodIdentity.test_already_attempted_does_not_hide_unmeasured_direct_target) (objective='one_probe') ... FAIL
+  test_already_attempted_does_not_hide_unmeasured_direct_target (test_271_identity.MethodIdentity.test_already_attempted_does_not_hide_unmeasured_direct_target) (objective='note_rank') ... FAIL
+test_ambiguous_intermediate_observation_cannot_merge_explicit_methods (test_271_identity.MethodIdentity.test_ambiguous_intermediate_observation_cannot_merge_explicit_methods) ... FAIL
+test_equal_text_distinct_methods_and_legacy_comparison (test_271_identity.MethodIdentity.test_equal_text_distinct_methods_and_legacy_comparison) ... 
+  test_equal_text_distinct_methods_and_legacy_comparison (test_271_identity.MethodIdentity.test_equal_text_distinct_methods_and_legacy_comparison) (objective='score') ... FAIL
+  test_equal_text_distinct_methods_and_legacy_comparison (test_271_identity.MethodIdentity.test_equal_text_distinct_methods_and_legacy_comparison) (objective='one_probe') ... FAIL
+  test_equal_text_distinct_methods_and_legacy_comparison (test_271_identity.MethodIdentity.test_equal_text_distinct_methods_and_legacy_comparison) (objective='note_rank') ... FAIL
+test_partial_map_is_pairwise_not_a_transitive_union (test_271_identity.MethodIdentity.test_partial_map_is_pairwise_not_a_transitive_union) ... 
+  test_partial_map_is_pairwise_not_a_transitive_union (test_271_identity.MethodIdentity.test_partial_map_is_pairwise_not_a_transitive_union) (attempted='a') ... FAIL
+  test_partial_map_is_pairwise_not_a_transitive_union (test_271_identity.MethodIdentity.test_partial_map_is_pairwise_not_a_transitive_union) (attempted='c') ... FAIL
+test_retry_releases_only_requested_failure_not_a_separate_blocker (test_271_identity.MethodIdentity.test_retry_releases_only_requested_failure_not_a_separate_blocker) ... FAIL
+test_shared_local_ids_and_text_do_not_create_cross_task_methods (test_271_identity.MethodIdentity.test_shared_local_ids_and_text_do_not_create_cross_task_methods) ... ok
+test_unplanned_attempt_uses_its_own_text_and_hypotheses (test_271_identity.MethodIdentity.test_unplanned_attempt_uses_its_own_text_and_hypotheses) ... ok
+
+======================================================================
+FAIL: test_aliases_compare_outcomes_only_within_the_same_hypothesis_set (test_271_identity.MethodIdentity.test_aliases_compare_outcomes_only_within_the_same_hypothesis_set)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%LAB%\candidate\tests\test_271_identity.py", line 75, in test_aliases_compare_outcomes_only_within_the_same_hypothesis_set
+    self.assertEqual(result["reason"], CONFLICT)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'no_eligible_probe' != 'conflicting_observations'
+- no_eligible_probe
++ conflicting_observations
+
+
+======================================================================
+FAIL: test_already_attempted_does_not_hide_unmeasured_direct_target (test_271_identity.MethodIdentity.test_already_attempted_does_not_hide_unmeasured_direct_target) (objective='score')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%LAB%\candidate\tests\test_271_identity.py", line 55, in test_already_attempted_does_not_hide_unmeasured_direct_target
+    self.assertEqual((result["reason"], result["recommended"], result.get("required_outcome")),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ("direct_observation_required", "read-c", "x"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('already_attempted', None, None) != ('direct_observation_required', 'read-c', 'x')
+
+First differing element 0:
+'already_attempted'
+'direct_observation_required'
+
+- ('already_attempted', None, None)
++ ('direct_observation_required', 'read-c', 'x')
+
+======================================================================
+FAIL: test_already_attempted_does_not_hide_unmeasured_direct_target (test_271_identity.MethodIdentity.test_already_attempted_does_not_hide_unmeasured_direct_target) (objective='one_probe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%LAB%\candidate\tests\test_271_identity.py", line 55, in test_already_attempted_does_not_hide_unmeasured_direct_target
+    self.assertEqual((result["reason"], result["recommended"], result.get("required_outcome")),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ("direct_observation_required", "read-c", "x"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('already_attempted', None, None) != ('direct_observation_required', 'read-c', 'x')
+
+First differing element 0:
+'already_attempted'
+'direct_observation_required'
+
+- ('already_attempted', None, None)
++ ('direct_observation_required', 'read-c', 'x')
+
+======================================================================
+FAIL: test_already_attempted_does_not_hide_unmeasured_direct_target (test_271_identity.MethodIdentity.test_already_attempted_does_not_hide_unmeasured_direct_target) (objective='note_rank')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%LAB%\candidate\tests\test_271_identity.py", line 55, in test_already_attempted_does_not_hide_unmeasured_direct_target
+    self.assertEqual((result["reason"], result["recommended"], result.get("required_outcome")),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ("direct_observation_required", "read-c", "x"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('already_attempted', None, None) != ('direct_observation_required', 'read-c', 'x')
+
+First differing element 0:
+'already_attempted'
+'direct_observation_required'
+
+- ('already_attempted', None, None)
++ ('direct_observation_required', 'read-c', 'x')
+
+======================================================================
+FAIL: test_ambiguous_intermediate_observation_cannot_merge_explicit_methods (test_271_identity.MethodIdentity.test_ambiguous_intermediate_observation_cannot_merge_explicit_methods)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%LAB%\candidate\tests\test_271_identity.py", line 115, in test_ambiguous_intermediate_observation_cannot_merge_explicit_methods
+    self.assertEqual(result["excluded_hypotheses"], ["a"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['a']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'a'
+
+- []
++ ['a']
+
+======================================================================
+FAIL: test_equal_text_distinct_methods_and_legacy_comparison (test_271_identity.MethodIdentity.test_equal_text_distinct_methods_and_legacy_comparison) (objective='score')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%LAB%\candidate\tests\test_271_identity.py", line 37, in test_equal_text_distinct_methods_and_legacy_comparison
+    self.assertEqual(repeats(result), ["read-a"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['read-a', 'read-b', 'read-c'] != ['read-a']
+
+First list contains 2 additional elements.
+First extra element 1:
+'read-b'
+
+- ['read-a', 'read-b', 'read-c']
++ ['read-a']
+
+======================================================================
+FAIL: test_equal_text_distinct_methods_and_legacy_comparison (test_271_identity.MethodIdentity.test_equal_text_distinct_methods_and_legacy_comparison) (objective='one_probe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%LAB%\candidate\tests\test_271_identity.py", line 37, in test_equal_text_distinct_methods_and_legacy_comparison
+    self.assertEqual(repeats(result), ["read-a"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['read-a', 'read-b', 'read-c'] != ['read-a']
+
+First list contains 2 additional elements.
+First extra element 1:
+'read-b'
+
+- ['read-a', 'read-b', 'read-c']
++ ['read-a']
+
+======================================================================
+FAIL: test_equal_text_distinct_methods_and_legacy_comparison (test_271_identity.MethodIdentity.test_equal_text_distinct_methods_and_legacy_comparison) (objective='note_rank')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%LAB%\candidate\tests\test_271_identity.py", line 37, in test_equal_text_distinct_methods_and_legacy_comparison
+    self.assertEqual(repeats(result), ["read-a"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['read-a', 'read-b', 'read-c'] != ['read-a']
+
+First list contains 2 additional elements.
+First extra element 1:
+'read-b'
+
+- ['read-a', 'read-b', 'read-c']
++ ['read-a']
+
+======================================================================
+FAIL: test_partial_map_is_pairwise_not_a_transitive_union (test_271_identity.MethodIdentity.test_partial_map_is_pairwise_not_a_transitive_union) (attempted='a')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%LAB%\candidate\tests\test_271_identity.py", line 102, in test_partial_map_is_pairwise_not_a_transitive_union
+    self.assertEqual(repeats(result), blocked)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['read-a', 'read-b', 'read-c'] != ['read-a', 'read-b']
+
+First list contains 1 additional elements.
+First extra element 2:
+'read-c'
+
+- ['read-a', 'read-b', 'read-c']
+?                    ----------
+
++ ['read-a', 'read-b']
+
+======================================================================
+FAIL: test_partial_map_is_pairwise_not_a_transitive_union (test_271_identity.MethodIdentity.test_partial_map_is_pairwise_not_a_transitive_union) (attempted='c')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%LAB%\candidate\tests\test_271_identity.py", line 102, in test_partial_map_is_pairwise_not_a_transitive_union
+    self.assertEqual(repeats(result), blocked)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['read-a', 'read-b', 'read-c'] != ['read-b', 'read-c']
+
+First differing element 0:
+'read-a'
+'read-b'
+
+First list contains 1 additional elements.
+First extra element 2:
+'read-c'
+
+- ['read-a', 'read-b', 'read-c']
+?  ----------
+
++ ['read-b', 'read-c']
+
+======================================================================
+FAIL: test_retry_releases_only_requested_failure_not_a_separate_blocker (test_271_identity.MethodIdentity.test_retry_releases_only_requested_failure_not_a_separate_blocker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%LAB%\candidate\tests\test_271_identity.py", line 125, in test_retry_releases_only_requested_failure_not_a_separate_blocker
+    self.assertEqual(result["recommended"], "read-a")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'read-a'
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.025s
+
+FAILED (failures=11)

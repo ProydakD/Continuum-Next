@@ -1,0 +1,21 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_271_direct*.py",
+    "-v"
+  ],
+  "cwd": "%USERPROFILE%\\AppData\\Local\\Temp\\F2-replay-kk5neril",
+  "utc": "2026-12-24T16:00:09.384009+00:00",
+  "duration": 9.828553199768066,
+  "code": 0,
+  "expected": 0
+}

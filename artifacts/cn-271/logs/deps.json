@@ -1,0 +1,24 @@
+{
+  "args": [
+    "uv",
+    "pip",
+    "install",
+    "--python",
+    "%LAB%\\v\\Scripts\\python.exe",
+    "mcp==2.3.0",
+    "httpx>=0.27,<1",
+    "python-dotenv>=1,<2",
+    "tree-sitter==0.25.2",
+    "tree-sitter-javascript==0.25.0",
+    "tree-sitter-typescript==0.23.2",
+    "setuptools>=68",
+    "wheel",
+    "numpy",
+    "tiktoken"
+  ],
+  "cwd": "%REPO%",
+  "utc": "2026-12-24T15:50:52.143145+00:00",
+  "duration": 8.73219084739685,
+  "code": 0,
+  "expected": null
+}

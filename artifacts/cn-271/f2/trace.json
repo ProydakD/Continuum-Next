@@ -1,0 +1,15 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "%REPO%\\artifacts\\cn-271\\f2\\trace.py",
+    "%REPO%\\artifacts\\cn-271\\f2\\wire"
+  ],
+  "cwd": "%LAB%\\candidate",
+  "utc": "2026-12-24T15:57:25.369093+00:00",
+  "duration": 12.409892082214355,
+  "code": 0,
+  "expected": 0
+}

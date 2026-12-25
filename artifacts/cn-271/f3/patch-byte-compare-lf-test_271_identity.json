@@ -1,0 +1,17 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-c",
+    "from pathlib import Path; import sys,hashlib; expected,actual=(Path(n).read_bytes() for n in sys.argv[1:]); print(hashlib.sha256(actual).hexdigest()); assert expected==actual",
+    "%LAB%\\candidate\\tests\\test_271_identity.py",
+    "%REPO%\\artifacts\\cn-271\\f3\\tmpwzohs77x\\tests\\test_271_identity.py"
+  ],
+  "cwd": "%REPO%\\artifacts\\cn-271\\f3\\tmpwzohs77x",
+  "utc": "2026-12-24T15:59:07.439371+00:00",
+  "duration": 0.08330941200256348,
+  "code": 0,
+  "expected": 0
+}

@@ -1,0 +1,351 @@
+diff --git a/continuum_next/planning.py b/continuum_next/planning.py
+--- a/continuum_next/planning.py
++++ b/continuum_next/planning.py
+@@ -301,7 +301,8 @@
+         if reasons[key] != ["no_distinction"]:
+             causes.extend(reasons[key])
+             continue
+-        choices.append(dict(id=key, required_outcome=links[key], remaining_hypotheses=[target], gain=0, score=0,
++        choices.append(dict(id=key, required_outcome=links[key], hypotheses=plan["hypotheses"],
++                            remaining_hypotheses=[target], gain=0, score=0,
+                             seconds=plan["seconds"], cost=plan["cost"], risk=plan["risk"]))
+     if not choices:
+         return [], dict(info, reason=causes[0] if causes else "missing_confirmation")
+diff --git a/docs/planning.md b/docs/planning.md
+--- a/docs/planning.md
++++ b/docs/planning.md
+@@ -43,7 +43,7 @@
+ Публикуйте `experiment` и `attempt` обычным [пакетом записей](protocol.md). Обязательные поля обоих видов: `kind`, новый `id`, описание подхода `text` (1–1500 знаков), версия исследуемого объекта `version` (1–128), условия `conditions` (1–500), массив разных ID действующих гипотез `hypotheses`, длительность `seconds` и цена `cost`. Согласуйте единицу цены внутри задачи. Числа целые, от 0 до 1 000 000 000, если не указано иначе.
+ 
+ - **План** (`experiment`): 2–16 гипотез, оценка времени от 1 с, `risk` от 0 до 5. В `outcomes` заранее перечислите 2–16 объектов с уникальными ID исходов, например `{"id":"missing","excludes":["dedup","cache","writer"]}`. Исключать можно только перечисленные в плане гипотезы, без повторов. Допустим пустой список: такой исход ничего не исключает. Каждая гипотеза должна быть возможна хотя бы при одном исходе.
+-- **Отчёт** (`attempt`): 1–16 гипотез, фактическое время и цена, `status`, наблюдаемый `result` (1–1500), ссылка на первичные данные `source` и основание для повтора `retry_when` (по 1–500). Если указан `experiment`, передайте версию, условия и **весь** набор гипотез этого плана, даже при сбое. Используйте `ranked[].hypotheses`, а не сокращённый `remaining_hypotheses`.
++- **Отчёт** (`attempt`): 1–16 гипотез, фактическое время и цена, `status`, наблюдаемый `result` (1–1500), ссылка на первичные данные `source` и основание для повтора `retry_when` (по 1–500). Если указан `experiment`, передайте версию, условия и **весь** набор гипотез этого плана, даже при сбое. Выберите строку `ranked[]` с `id == recommended` и возьмите из неё `id` для `experiment` и `hypotheses` для одноимённого поля. С 2.7.1 это работает и при [прямом запросе](planning-experience.md#как-записать-прямой-замер). Сокращённый `remaining_hypotheses` для записи не подходит: при несовпадении набора отклоняется весь пакет.
+ 
+ | `status` | Смысл и дополнительные поля | Влияние на подбор |
+ |---|---|---|
+@@ -72,7 +72,7 @@
+ ## Чтение результата
+ 
+ 1. Сравнение версии и условий точное, с учётом регистра, без крайних пробелов. `attempts` показывает результат, затраты, источник и условие повтора. При смене версии или условий (`version_changed`, `conditions_changed`) опубликуйте подходящий план с новым ID. Свободный текст `retry_when` оценивает человек, а не программа.
+-2. При неизменных условиях уже испробованный метод не предлагается снова (`already_attempted`). Метод определяют по тексту плана и множеству ID гипотез; без плана — по самой попытке. Перефразирования не распознаются. При разных списках исключений в наблюдениях одного метода система отмечает `conflicting_observations` и не применяет ни один из этих списков. Разберите первичные данные и при наличии оснований отзовите ошибочную запись.
++2. При неизменных условиях уже испробованный метод не предлагается снова (`already_attempted`). Без карты метод определяют по тексту плана и множеству ID гипотез; без плана — по самой попытке. Перефразирования не распознаются. Если оператор [привязал оба плана](planning-experience.md#кто-определяет-связь), с 2.7.1 сравниваются их `method`. При разных множествах исключений в сопоставимых наблюдениях одного метода система отмечает `conflicting_observations` и не применяет ни одно из этих множеств. Разберите первичные данные и при наличии оснований отзовите ошибочную запись.
+ 3. Отозванная попытка больше не влияет на подбор. Отзыв плана отключает связанные отчёты (`experiment_withdrawn`). Если отозвана гипотеза, прежний план нельзя исполнить с тем же набором ID: нужен новый (`hypothesis_withdrawn`). История доступна по прежней ревизии.
+ 4. Лимиты на **одну проверку** включают границу, не вычитают прошлые траты. `skipped` показывает причины пропуска, в том числе `no_distinction`, когда различать нечего. `recommended: null` означает отсутствие подходящего плана. Если исключены все гипотезы, проверьте предпосылки: `no_remaining_hypotheses` не доказывает правильность исключений.
+ 
+diff --git a/docs/planning-experience.md b/docs/planning-experience.md
+--- a/docs/planning-experience.md
++++ b/docs/planning-experience.md
+@@ -1,6 +1,6 @@
+ # Выбор проверки по опыту и запрос прямого измерения
+ 
+-В 2.7.0 обе возможности **выключены по умолчанию**. [Обычные вызовы](planning.md)
++С 2.7.0 обе возможности **выключены по умолчанию**. [Обычные вызовы](planning.md)
+ `score` и `one_probe` без новых аргументов читают одну задачу и возвращают прежний
+ ответ. `objective="note_rank"` меняет порядок. `direct_confirmation=true` может
+ вернуть одну из проверок, которые больше не различают гипотезы. Передача
+@@ -129,6 +129,38 @@
+ Сценарии, включая изменение внутри сдачи:
+ [передача](../tests/test_270_delivery.py), [интерфейсы](../tests/test_270_interfaces.py).
+ 
++## Как записать прямой замер
++
++При `reason=direct_observation_required` выберите в `ranked` строку с
++`id == recommended`. С 2.7.1 **каждая** строка `ranked` содержит исходный
++список `hypotheses` своего плана в порядке публикации. Например, для `test.west`
++в демонстрации это `["north", "south", "west"]`, хотя в
++`remaining_hypotheses` остался только `["west"]`. У разных проверок одной
++цели наборы и порядок могут отличаться. Не объединяйте их.
++
++Исполнитель отдельно решает, разрешена ли проверка. В демонстрации он
++получает аренду, заново запрашивает совет и читает локальный файл
++разрешённого канала. Из ответа он берёт `id` для `attempt.experiment` и
++`hypotheses` для `attempt.hypotheses`. Из **замера** — фактический `outcome`;
++`required_outcome` лишь указывает, какой результат подтвердил бы цель.
++Если файл содержит `0`, результат — `off`, а не ожидаемый `on`. При таймауте
++запишите `failed` без `outcome`.
++
++| Интерфейс | Где взять строку | Как сохранить замер, не отдавая аренду |
++|---|---|---|
++| Python | `db.recommend(..., direct_confirmation=True, policy=policy)["ranked"]` | `db.checkpoint_task(..., expected_revision=rev, entries=[proof, trial], release=False)` |
++| CLI JSON | `--json`, команда `recommend ... --direct-confirmation --policy policy.json`, поле `ranked` | `save TASK --rev REV --entries pair.json --keep --result "Замер" --next "Сверить"` |
++| MCP | `continuum_recommend` с `direct_confirmation: true` и объектом `policy`, поле `structured_content["ranked"]` | `continuum_checkpoint_task` с `expected_revision`, `result`, `next_step`, `entries` и `release: false` |
++
++Для записи укажите владельца аренды (в CLI и при запуске сервера — `--actor`).
++В [пакете](planning.md#что-записывать) сначала идёт `evidence`, затем
++`attempt` с тем же `source` и ссылкой `evidence_id` на эту запись. Усечённый
++набор гипотез отклоняет весь пакет. На свежем снимке положительный замер
++даёт `already_confirmed` и `confirmed_by` с ID опыта, попытки и свидетельства.
++Сбой, отрицательный результат или устаревшее основание этого не дают.
++Свежего факта без связанной попытки может хватить для `finish_task`,
++но он не подтверждает выполнение конкретной проверки.
++
+ ## Кто определяет связь
+ 
+ Оператор, а не планировщик, задаёт точные `workspace`, `task_id`, `scope`,
+@@ -153,6 +185,12 @@
+   задачам. Совпадение ID и текста не связывает задачи. Явная другая область у
+   любого тезиса опыта исключает его. Если в журнале нет метки области,
+   ответственность за соответствие несёт оператор. Чужая рабочая область недоступна.
++- Внутри задачи с 2.7.1 у двух привязанных планов сравниваются `method`, а
++  не подписи. Разные ID методов допускают одинаковый текст; один ID запрещает
++  повтор под другой подписью даже при другом наборе гипотез. Если хотя бы
++  одной привязки нет, для запрета повтора попарно сравниваются текст и
++  множество гипотез. Непривязанный план не объединяет два разных явных
++  метода. Для свободной попытки используются её собственные текст и гипотезы.
+ - У каждой пары задача/опыт одна строка, `hit` и `miss` вместе содержат от 1
+   до 16 различных объявленных исходов. Остальные не дают голоса. Нужен
+   `observed` с исходом и `evidence_id` на конкретное действующее измерение
+@@ -162,10 +200,22 @@
+   `inconclusive` и внеплановое `refuted` не являются оценками метода.
+   Текст `result` не классифицируется. Отозванное, устаревшее, неподтверждённое
+   или конфликтующее измерение не добавляет успехов или источников.
++- Перед подсчётом голосов в каждой задаче отдельно сравниваются пригодные
++  наблюдения одного метода на одном множестве гипотез в тех же условиях и
++  версии. Разные метки при одинаковых множествах исключений не конфликтуют.
++  Несовместимые исключения в **текущей** задаче останавливают рекомендацию.
++  В **прошлой** только спорные строки получают `used=false` и
++  `reason=conflicting_observations`, если нет более приоритетного конфликта
++  источника или свидетельств. Ссылки на них остаются в `observations`;
++  другие методы той же задачи и чистые голоса того же метода из других задач
++  сохраняются. После отзыва ошибочной попытки и основания запросите новый
++  снимок, даже если ревизия текущей задачи не менялась.
+ - Один голос на пару метод/источник. Идентификатор источника — явно выданный
+   оператором `source`, не число записей или разных хешей файла. Одинаковые
+-  повторы дают один голос. Противоположные голоса требуют пересмотра, а не
+-  замещения «последним». Независимость разных ID нельзя вывести из строк;
++  повторы дают один голос. Разные источники в разных задачах могут законно
++  дать `hit` и `miss`. Противоположные голоса одного источника по одному методу
++  (`source_conflict`) и конфликт свидетельств по тезису (`conflicting_evidence`)
++  по-прежнему требуют пересмотра. Независимость разных ID нельзя вывести из строк;
+   оператор должен исключить псевдонимы одного измерителя.
+ - Сначала общий допуск, включая повторы и лимиты. Затем `note_rank` сравнивает
+   точные дроби `(1 + hits)/(2 + sources)` по убыванию: `2/3` выше `3/5`.
+diff --git a/examples/planning_session.py b/examples/planning_session.py
+--- a/examples/planning_session.py
++++ b/examples/planning_session.py
+@@ -65,10 +65,15 @@
+     return uid, prior, policy
+ 
+ 
+-def measure(root: Path, sensor: str, *, archive=False, suffix=""):
++def measure(root: Path, sensor: str, *, archive=False, suffix="", plan=None):
+     """Реальная локальная проверка одного заранее известного канала, не исполнение записи."""
+     if sensor not in SENSORS or (archive and sensor != "south"):
+         raise ValueError("unexpected channel")
++    if plan is None:
++        # Начальные замеры по планам стенда, до запроса прямой проверки.
++        plan = next(p for p in experiments() if p["id"] == f"test.{sensor}")
++    if plan["id"] != f"test.{sensor}":
++        raise ValueError("unexpected experiment for this channel")
+     source = "archive" if archive else sensor
+     sample = (root / source).read_bytes()
+     if sample not in (b"0", b"1"):
+@@ -79,8 +84,8 @@
+                  text="Контрольный замер", stance="supports" if positive else "contradicts",
+                  sha256=sha256(sample).hexdigest(), conditions=TARGET["conditions"],
+                  project_version=TARGET["version"])
+-    trial = dict(kind="attempt", id=f"trial.{sensor}{suffix}", experiment=f"test.{sensor}",
+-                 text="Измерение сигнала", hypotheses=list(SENSORS), seconds=1, cost=1,
++    trial = dict(kind="attempt", id=f"trial.{sensor}{suffix}", experiment=plan["id"],
++                 text="Измерение сигнала", hypotheses=plan["hypotheses"], seconds=1, cost=1,
+                  source=source, status="observed", result=result, outcome=result,
+                  retry_when="Новая серия", evidence_id=proof["id"], **TARGET)
+     return [proof, trial]
+@@ -100,6 +105,13 @@
+     return json.loads(completed.stdout)
+ 
+ 
++def request_west(store, uid, options):
++    advice = store.recommend(uid, **options, direct_confirmation=True)
++    if advice["reason"] != "direct_observation_required" or advice["recommended"] != "test.west":
++        raise RuntimeError(advice["reason"])
++    return advice
++
++
+ def demo(root: Path):
+     uid, prior, policy = prepare(root)
+     store = journal(root)
+@@ -109,9 +121,7 @@
+     after = store.recommend(uid, **options)
+     revision = record(store, uid, 3, measure(root, "north") + measure(root, "south"))
+     normal = store.recommend(uid, **TARGET)
+-    advice = store.recommend(uid, **options, direct_confirmation=True)
+-    if advice["reason"] != "direct_observation_required" or advice["recommended"] != "test.west":
+-        raise RuntimeError(advice["reason"])
++    advice = request_west(store, uid, options)
+     try:
+         store.finish_task(uid, "Готово", conclusions=["west"], expected_revision=revision, **TARGET)
+     except ConflictError:
+@@ -157,7 +167,10 @@
+     else:
+         store = journal(args.root, "technician")
+         lease = store.claim_task(args.task_id, expected_revision=args.revision)
+-        entries = measure(args.root, "west")
++        # После передачи аренды получаем новый ответ. Карта не задаёт путь и не подменяет замер.
++        policy = json.loads((args.root / "policy.json").read_bytes())
++        advice = request_west(store, args.task_id, dict(objective="note_rank", policy=policy, **TARGET))
++        entries = measure(args.root, "west", plan=advice["ranked"][0])
+         revision = record(store, args.task_id, lease["revision"], entries)
+         result = dict(revision=revision, outcome=entries[-1]["outcome"])
+     print(json.dumps(result, ensure_ascii=False))
+diff --git a/tests/test_271_direct.py b/tests/test_271_direct.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_271_direct.py
+@@ -0,0 +1,156 @@
++"""В прямом ответе должен быть исходный план для записи, а не только остаток."""
++import asyncio
++import importlib.util
++import json
++import sys
++import unittest
++from unittest.mock import patch
++
++from continuum_next import ConflictError
++from continuum_next.ledger import canonical
++from examples import planning_session as ex
++from test_270_interfaces import InterfaceFixture
++from test_cn_delivery import snapshot
++
++
++OBJECTIVES = ("score", "one_probe", "note_rank")
++
++
++class DirectRows(InterfaceFixture, unittest.TestCase):
++    def setUp(self):
++        plans = list(ex.experiments())
++        west = next(p for p in plans if p["id"] == "test.west")
++        # Два разных набора и порядка: ни список датчиков, ни объединение не подходят.
++        plans.append(dict(west, id="other.west", cost=4, hypotheses=["south", "west", "north"]))
++        west["hypotheses"] = ["west", "north"]
++        west["outcomes"] = [dict(id="on", excludes=["north"]), dict(id="off", excludes=["west"])]
++        with patch.object(ex, "experiments", return_value=plans):
++            super().setUp()
++        policy = self.options["policy"]
++        policy["confirmations"].insert(0, dict(experiment="other.west", hypothesis="west", outcome="on"))
++        self.policy_file.write_text(json.dumps(policy), encoding="utf-8")
++        self.options.update(direct_confirmation=True)
++        self.rev = ex.record(self.db, self.key, 3, ex.measure(self.root, "north") + ex.measure(self.root, "south"))
++
++    def test_each_plan_keeps_its_own_list_and_order(self):
++        before = snapshot(self.db.path)
++        for objective in OBJECTIVES:
++            with self.subTest(objective=objective):
++                answer = self.db.recommend(self.key, **dict(self.options, objective=objective))
++                self.assertEqual(answer["reason"], "direct_observation_required")
++                self.assertEqual((answer["target"], answer["recommended"], answer["required_outcome"]),
++                                 ("west", "test.west", "on"))
++                self.assertFalse(answer["verified"])
++                self.assertEqual([(r["id"], r.get("hypotheses"), r["remaining_hypotheses"])
++                                  for r in answer["ranked"]],
++                                 [("test.west", ["west", "north"], ["west"]),
++                                  ("other.west", ["south", "west", "north"], ["west"])])
++        self.assertEqual(snapshot(self.db.path), before)
++
++    def test_direct_rows_across_pages_and_changed_parameters(self):
++        template = next(p for p in ex.experiments() if p["id"] == "test.west")
++        policy = self.options["policy"]
++        keys = [f"extra.west.{i:03d}" for i in range(120)]
++        rev = self.rev
++        for start in range(0, len(keys), 16):
++            batch = [dict(template, id=key, cost=5) for key in keys[start:start + 16]]
++            rev = ex.record(self.db, self.key, rev, batch)
++        policy["confirmations"].extend(dict(experiment=k, outcome="on", hypothesis="west") for k in keys)
++        first = self.db.recommend(self.key, **self.options)
++        self.assertLess(len(first["ranked"]), first["totals"]["ranked"])
++        rows = []
++        page = first
++        while True:
++            self.assertLessEqual(len(canonical(page).encode()), 24576)
++            rows.extend(page["ranked"])
++            if page["next_offset"] is None:
++                break
++            self.assertGreater(page["next_offset"], page["offset"])
++            page = self.db.recommend(self.key, **self.options, snapshot=first["snapshot"], offset=page["next_offset"])
++        self.assertEqual([r["id"] for r in rows], ["test.west", "other.west", *keys])
++        for row in rows[2:]:
++            self.assertEqual(row["hypotheses"], template["hypotheses"])
++            self.assertEqual(row["remaining_hypotheses"], ["west"])
++        resume = dict(self.options, snapshot=first["snapshot"], offset=first["next_offset"])
++        changed = dict(policy, confirmations=policy["confirmations"][:-1])
++        for options in (dict(resume, max_cost=5), dict(resume, policy=changed)):
++            with self.assertRaisesRegex(ValueError, "snapshot"):
++                self.db.recommend(self.key, **options)
++
++    def test_truncated_attempt_is_atomic_and_full_plan_records_actual_measurement(self):
++        answer = self.db.recommend(self.key, **self.options)
++        row = answer["ranked"][0]
++        self.assertIn("hypotheses", row)
++        proof, trial = ex.measure(self.root, answer["target"], plan=row)
++        self.assertEqual((trial["experiment"], trial["hypotheses"]), (row["id"], row["hypotheses"]))
++        before = snapshot(self.db.path)
++        audit = self.db.audit(diagnostics=True)
++        with self.assertRaisesRegex(ValueError, "hypotheses must match"):
++            ex.record(self.db, self.key, self.rev, [proof, dict(trial, hypotheses=row["remaining_hypotheses"])])
++        self.assertEqual(self.db.get_task(self.key)["revision"], self.rev)
++        self.assertEqual(self.db.audit(diagnostics=True), audit)
++        self.assertEqual(snapshot(self.db.path), before)
++        with self.assertRaises(ConflictError):
++            self.db.finish_task(self.key, "Готово", conclusions=["west"], expected_revision=self.rev, **ex.TARGET)
++        self.assertEqual(snapshot(self.db.path), before)
++        rev = ex.record(self.db, self.key, self.rev, [proof, trial])
++        confirmed = self.db.recommend(self.key, **self.options)
++        self.assertEqual(confirmed["reason"], "already_confirmed")
++        self.assertEqual(confirmed["confirmed_by"],
++                         dict(attempt=trial["id"], evidence_id=proof["id"], experiment=row["id"]))
++        self.assertFalse(confirmed["verified"])
++        self.assertEqual(self.db.finish_task(self.key, "Готово", conclusions=["west"],
++                                             expected_revision=rev, **ex.TARGET)["completion"], "verified")
++
++    def test_reader_uses_the_selected_plan_but_not_its_expected_outcome(self):
++        (self.root / "west").write_bytes(b"0")
++        released = self.db.checkpoint_task(self.key, "Измерить", "Передача", expected_revision=self.rev)
++        measured = ex.independent_reader(self.root, self.key, released["revision"])
++        self.assertEqual(measured["outcome"], "off")
++        trial = self.db.handoff(self.key)["attempts"][-1]
++        self.assertEqual((trial["experiment"], trial["hypotheses"]), ("test.west", ["west", "north"]))
++        self.assertNotEqual(self.db.recommend(self.key, **self.options)["reason"], "already_confirmed")
++
++    def test_fact_without_attempt_can_support_delivery_but_does_not_confirm_a_probe(self):
++        proof, _ = ex.measure(self.root, "west")
++        rev = ex.record(self.db, self.key, self.rev, [proof])
++        answer = self.db.recommend(self.key, **self.options)
++        self.assertEqual(answer["reason"], "hypothesis_not_open")
++        self.assertNotIn("confirmed_by", answer)
++        done = self.db.finish_task(self.key, "Готово", conclusions=["west"], expected_revision=rev, **ex.TARGET)
++        self.assertEqual(done["completion"], "verified")
++
++
++@unittest.skipUnless(importlib.util.find_spec("mcp"), "optional mcp extra not installed")
++class DirectInterfaces(InterfaceFixture, unittest.IsolatedAsyncioTestCase):
++    async def test_same_direct_rows_and_confirmation_on_three_interfaces(self):
++        from mcp import Client, StdioServerParameters
++
++        rev = ex.record(self.db, self.key, 3, ex.measure(self.root, "north") + ex.measure(self.root, "south"))
++        params = StdioServerParameters(command=sys.executable, args=[*self.argv, "serve"])
++        async with Client(params, mode="legacy", read_timeout_seconds=45) as client:
++            for reason in ("direct_observation_required", "already_confirmed"):
++                before = snapshot(self.db.path)
++                for objective in OBJECTIVES:
++                    options = dict(self.options, objective=objective, direct_confirmation=True)
++                    expected = self.db.recommend(self.key, **options)
++                    cli = await asyncio.to_thread(self.cli, options)
++                    self.assertEqual(cli.returncode, 0, cli.stderr)
++                    self.assertEqual(json.loads(cli.stdout), expected)
++                    reply = await client.call_tool("continuum_recommend", dict(task_id=self.key, **options))
++                    self.assertFalse(reply.is_error, str(reply.content)[:500])
++                    answer = reply.structured_content
++                    self.assertEqual(answer, expected)
++                    self.assertLessEqual(len(canonical(answer).encode()), 24576)
++                    self.assertEqual(answer["reason"], reason)
++                    self.assertFalse(answer["verified"])
++                    if reason == "direct_observation_required":
++                        self.assertEqual(answer["recommended"], "test.west")
++                        self.assertEqual(answer["ranked"][0].get("hypotheses"), ["north", "south", "west"])
++                    else:
++                        self.assertEqual(answer["confirmed_by"],
++                                         dict(attempt="trial.west", evidence_id="sample.west", experiment="test.west"))
++                self.assertEqual(snapshot(self.db.path), before)
++                if reason == "direct_observation_required":
++                    entries = ex.measure(self.root, answer["target"], plan=answer["ranked"][0])
++                    ex.record(self.db, self.key, rev, entries)

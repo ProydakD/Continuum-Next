@@ -1,0 +1,12 @@
+{
+  "cwd": "$Q",
+  "args": [
+    "uv",
+    "venv",
+    "--offline",
+    "--python",
+    "$PYTHON",
+    "$Q\\env"
+  ],
+  "exit": 0
+}

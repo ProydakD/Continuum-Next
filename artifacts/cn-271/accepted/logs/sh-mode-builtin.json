@@ -1,0 +1,12 @@
+{
+  "args": [
+    "C:/Program Files/Git/usr/bin/sh.exe",
+    "-c",
+    "test -x ./ROLLBACK.sh && IFS= read -r line < ./ROLLBACK.sh && echo \"executable $line\""
+  ],
+  "cwd": "%REPO%\\artifacts\\cn-271\\accepted",
+  "utc": "2026-12-24T16:41:42.368925+00:00",
+  "duration": 0.11466455459594727,
+  "code": 0,
+  "expected": 0
+}

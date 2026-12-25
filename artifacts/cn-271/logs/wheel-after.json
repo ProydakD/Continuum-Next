@@ -1,0 +1,19 @@
+{
+  "args": [
+    "%LAB%\\install\\env\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "%REPO%\\.work\\CN271-T4\\check_271.py",
+    "--repo",
+    "%LAB%\\unpacked",
+    "--stage",
+    "after"
+  ],
+  "cwd": "%LAB%\\install",
+  "utc": "2026-12-24T15:58:57.688132+00:00",
+  "duration": 2.907780170440674,
+  "code": 0,
+  "expected": 0
+}

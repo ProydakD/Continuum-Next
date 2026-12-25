@@ -1,0 +1,18 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "%REPO%\\.work\\CN271-T4\\reviews\\270\\review_270.py",
+    "--repo",
+    ".",
+    "--product-only",
+    "--check"
+  ],
+  "cwd": "%LAB%\\transaction",
+  "utc": "2026-12-24T16:02:44.554704+00:00",
+  "duration": 0.9695489406585693,
+  "code": 0,
+  "expected": 0
+}

@@ -1,0 +1,22 @@
+{
+  "checks": {
+    "direct_hypotheses": true,
+    "history_conflict": true,
+    "method_identity": true,
+    "methods_note_rank": true,
+    "methods_one_probe": true,
+    "methods_score": true,
+    "transfer_controls": true,
+    "version": true
+  },
+  "differences": [
+    "history_conflict",
+    "direct_hypotheses",
+    "method_identity"
+  ],
+  "errors": [],
+  "expected_version": "2.7.0",
+  "ok": true,
+  "stage": "before",
+  "version": "2.7.0"
+}

@@ -1,0 +1,21 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "%REPO%\\.work\\CN271-T4\\reviews\\270\\verify.py",
+    "--stage",
+    "after",
+    "--repo",
+    ".",
+    "--out",
+    "%REPO%\\artifacts\\cn-271\\accepted\\legacy.json"
+  ],
+  "cwd": "%LAB%\\rc2",
+  "utc": "2026-12-24T16:09:32.632901+00:00",
+  "duration": 120.93505048751831,
+  "code": 0,
+  "expected": 0
+}

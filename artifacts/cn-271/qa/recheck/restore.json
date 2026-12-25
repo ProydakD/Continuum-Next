@@ -1,0 +1,14 @@
+{
+  "cwd": "$Q\\runs",
+  "args": [
+    "$Q\\ref\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "$QA\\matrix.py",
+    "restore",
+    "$Q\\runs"
+  ],
+  "exit": 0
+}

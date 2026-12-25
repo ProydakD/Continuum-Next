@@ -1,0 +1,1936 @@
+{
+  "seed": 27061224,
+  "assignments": 28800,
+  "methods": [
+    "readPart",
+    "readParts",
+    "readPort"
+  ],
+  "description": "Same 24 disclosed P3 projects. All 6 relabellings of cost/delay pairs, including identity. Paired descriptive totals, no new independent projects.",
+  "identity": {
+    "all": {
+      "solvable": 2160,
+      "N1": 1843,
+      "RESET": 1812,
+      "wins": 184,
+      "losses": 153,
+      "ties": 1823,
+      "delta_pp": 1.4352
+    },
+    "1-40": {
+      "solvable": 864,
+      "N1": 718,
+      "RESET": 635,
+      "wins": 142,
+      "losses": 59,
+      "ties": 663,
+      "delta_pp": 9.6065
+    },
+    "1-20": {
+      "solvable": 432,
+      "N1": 354,
+      "RESET": 320,
+      "wins": 59,
+      "losses": 25,
+      "ties": 348,
+      "delta_pp": 7.8704
+    },
+    "21-40": {
+      "solvable": 432,
+      "N1": 364,
+      "RESET": 315,
+      "wins": 83,
+      "losses": 34,
+      "ties": 315,
+      "delta_pp": 11.3426
+    },
+    "41-100": {
+      "solvable": 1296,
+      "N1": 1125,
+      "RESET": 1177,
+      "wins": 42,
+      "losses": 94,
+      "ties": 1160,
+      "delta_pp": -4.0123
+    },
+    "41-60": {
+      "solvable": 432,
+      "N1": 366,
+      "RESET": 378,
+      "wins": 23,
+      "losses": 35,
+      "ties": 374,
+      "delta_pp": -2.7778
+    },
+    "61-80": {
+      "solvable": 432,
+      "N1": 379,
+      "RESET": 403,
+      "wins": 7,
+      "losses": 31,
+      "ties": 394,
+      "delta_pp": -5.5556
+    },
+    "81-100": {
+      "solvable": 432,
+      "N1": 380,
+      "RESET": 396,
+      "wins": 12,
+      "losses": 28,
+      "ties": 392,
+      "delta_pp": -3.7037
+    }
+  },
+  "all_six": {
+    "all": {
+      "solvable": 12960,
+      "N1": 11159,
+      "RESET": 10794,
+      "wins": 1273,
+      "losses": 908,
+      "ties": 10779,
+      "delta_pp": 2.8164
+    },
+    "1-40": {
+      "solvable": 5184,
+      "N1": 4433,
+      "RESET": 4296,
+      "wins": 471,
+      "losses": 334,
+      "ties": 4379,
+      "delta_pp": 2.6427
+    },
+    "1-20": {
+      "solvable": 2592,
+      "N1": 2209,
+      "RESET": 2142,
+      "wins": 217,
+      "losses": 150,
+      "ties": 2225,
+      "delta_pp": 2.5849
+    },
+    "21-40": {
+      "solvable": 2592,
+      "N1": 2224,
+      "RESET": 2154,
+      "wins": 254,
+      "losses": 184,
+      "ties": 2154,
+      "delta_pp": 2.7006
+    },
+    "41-100": {
+      "solvable": 7776,
+      "N1": 6726,
+      "RESET": 6498,
+      "wins": 802,
+      "losses": 574,
+      "ties": 6400,
+      "delta_pp": 2.9321
+    },
+    "41-60": {
+      "solvable": 2592,
+      "N1": 2206,
+      "RESET": 2160,
+      "wins": 253,
+      "losses": 207,
+      "ties": 2132,
+      "delta_pp": 1.7747
+    },
+    "61-80": {
+      "solvable": 2592,
+      "N1": 2270,
+      "RESET": 2178,
+      "wins": 276,
+      "losses": 184,
+      "ties": 2132,
+      "delta_pp": 3.5494
+    },
+    "81-100": {
+      "solvable": 2592,
+      "N1": 2250,
+      "RESET": 2160,
+      "wins": 273,
+      "losses": 183,
+      "ties": 2136,
+      "delta_pp": 3.4722
+    }
+  },
+  "per_project": {
+    "holdout-01": {
+      "all": {
+        "solvable": 540,
+        "N1": 464,
+        "RESET": 448,
+        "wins": 51,
+        "losses": 35,
+        "ties": 454,
+        "delta_pp": 2.963
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 171,
+        "RESET": 178,
+        "wins": 13,
+        "losses": 20,
+        "ties": 183,
+        "delta_pp": -3.2407
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 84,
+        "RESET": 86,
+        "wins": 6,
+        "losses": 8,
+        "ties": 94,
+        "delta_pp": -1.8519
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 87,
+        "RESET": 92,
+        "wins": 7,
+        "losses": 12,
+        "ties": 89,
+        "delta_pp": -4.6296
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 293,
+        "RESET": 270,
+        "wins": 38,
+        "losses": 15,
+        "ties": 271,
+        "delta_pp": 7.0988
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 97,
+        "RESET": 86,
+        "wins": 12,
+        "losses": 1,
+        "ties": 95,
+        "delta_pp": 10.1852
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 100,
+        "RESET": 92,
+        "wins": 14,
+        "losses": 6,
+        "ties": 88,
+        "delta_pp": 7.4074
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 96,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 8,
+        "ties": 88,
+        "delta_pp": 3.7037
+      }
+    },
+    "holdout-02": {
+      "all": {
+        "solvable": 540,
+        "N1": 459,
+        "RESET": 436,
+        "wins": 52,
+        "losses": 29,
+        "ties": 459,
+        "delta_pp": 4.2593
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 182,
+        "RESET": 172,
+        "wins": 18,
+        "losses": 8,
+        "ties": 190,
+        "delta_pp": 4.6296
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 96,
+        "RESET": 86,
+        "wins": 10,
+        "losses": 0,
+        "ties": 98,
+        "delta_pp": 9.2593
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 86,
+        "RESET": 86,
+        "wins": 8,
+        "losses": 8,
+        "ties": 92,
+        "delta_pp": 0.0
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 277,
+        "RESET": 264,
+        "wins": 34,
+        "losses": 21,
+        "ties": 269,
+        "delta_pp": 4.0123
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 89,
+        "RESET": 86,
+        "wins": 10,
+        "losses": 7,
+        "ties": 91,
+        "delta_pp": 2.7778
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 100,
+        "RESET": 92,
+        "wins": 14,
+        "losses": 6,
+        "ties": 88,
+        "delta_pp": 7.4074
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 88,
+        "RESET": 86,
+        "wins": 10,
+        "losses": 8,
+        "ties": 90,
+        "delta_pp": 1.8519
+      }
+    },
+    "holdout-03": {
+      "all": {
+        "solvable": 540,
+        "N1": 467,
+        "RESET": 448,
+        "wins": 51,
+        "losses": 32,
+        "ties": 457,
+        "delta_pp": 3.5185
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 189,
+        "RESET": 184,
+        "wins": 21,
+        "losses": 16,
+        "ties": 179,
+        "delta_pp": 2.3148
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 92,
+        "RESET": 92,
+        "wins": 9,
+        "losses": 9,
+        "ties": 90,
+        "delta_pp": 0.0
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 97,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 7,
+        "ties": 89,
+        "delta_pp": 4.6296
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 278,
+        "RESET": 264,
+        "wins": 30,
+        "losses": 16,
+        "ties": 278,
+        "delta_pp": 4.321
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 88,
+        "RESET": 86,
+        "wins": 8,
+        "losses": 6,
+        "ties": 94,
+        "delta_pp": 1.8519
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 94,
+        "RESET": 92,
+        "wins": 10,
+        "losses": 8,
+        "ties": 90,
+        "delta_pp": 1.8519
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 96,
+        "RESET": 86,
+        "wins": 12,
+        "losses": 2,
+        "ties": 94,
+        "delta_pp": 9.2593
+      }
+    },
+    "holdout-04": {
+      "all": {
+        "solvable": 540,
+        "N1": 467,
+        "RESET": 460,
+        "wins": 54,
+        "losses": 47,
+        "ties": 439,
+        "delta_pp": 1.2963
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 193,
+        "RESET": 184,
+        "wins": 22,
+        "losses": 13,
+        "ties": 181,
+        "delta_pp": 4.1667
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 98,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 6,
+        "ties": 90,
+        "delta_pp": 5.5556
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 95,
+        "RESET": 92,
+        "wins": 10,
+        "losses": 7,
+        "ties": 91,
+        "delta_pp": 2.7778
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 274,
+        "RESET": 276,
+        "wins": 32,
+        "losses": 34,
+        "ties": 258,
+        "delta_pp": -0.6173
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 82,
+        "RESET": 92,
+        "wins": 8,
+        "losses": 18,
+        "ties": 82,
+        "delta_pp": -9.2593
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 92,
+        "RESET": 92,
+        "wins": 10,
+        "losses": 10,
+        "ties": 88,
+        "delta_pp": 0.0
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 100,
+        "RESET": 92,
+        "wins": 14,
+        "losses": 6,
+        "ties": 88,
+        "delta_pp": 7.4074
+      }
+    },
+    "holdout-05": {
+      "all": {
+        "solvable": 540,
+        "N1": 476,
+        "RESET": 454,
+        "wins": 56,
+        "losses": 34,
+        "ties": 450,
+        "delta_pp": 4.0741
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 181,
+        "RESET": 184,
+        "wins": 18,
+        "losses": 21,
+        "ties": 177,
+        "delta_pp": -1.3889
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 88,
+        "RESET": 92,
+        "wins": 8,
+        "losses": 12,
+        "ties": 88,
+        "delta_pp": -3.7037
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 93,
+        "RESET": 92,
+        "wins": 10,
+        "losses": 9,
+        "ties": 89,
+        "delta_pp": 0.9259
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 295,
+        "RESET": 270,
+        "wins": 38,
+        "losses": 13,
+        "ties": 273,
+        "delta_pp": 7.716
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 97,
+        "RESET": 86,
+        "wins": 12,
+        "losses": 1,
+        "ties": 95,
+        "delta_pp": 10.1852
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 98,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 6,
+        "ties": 90,
+        "delta_pp": 5.5556
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 100,
+        "RESET": 92,
+        "wins": 14,
+        "losses": 6,
+        "ties": 88,
+        "delta_pp": 7.4074
+      }
+    },
+    "holdout-06": {
+      "all": {
+        "solvable": 540,
+        "N1": 480,
+        "RESET": 448,
+        "wins": 60,
+        "losses": 28,
+        "ties": 452,
+        "delta_pp": 5.9259
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 186,
+        "RESET": 178,
+        "wins": 20,
+        "losses": 12,
+        "ties": 184,
+        "delta_pp": 3.7037
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 94,
+        "RESET": 86,
+        "wins": 10,
+        "losses": 2,
+        "ties": 96,
+        "delta_pp": 7.4074
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 92,
+        "RESET": 92,
+        "wins": 10,
+        "losses": 10,
+        "ties": 88,
+        "delta_pp": 0.0
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 294,
+        "RESET": 270,
+        "wins": 40,
+        "losses": 16,
+        "ties": 268,
+        "delta_pp": 7.4074
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 94,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 10,
+        "ties": 86,
+        "delta_pp": 1.8519
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 100,
+        "RESET": 86,
+        "wins": 14,
+        "losses": 0,
+        "ties": 94,
+        "delta_pp": 12.963
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 100,
+        "RESET": 92,
+        "wins": 14,
+        "losses": 6,
+        "ties": 88,
+        "delta_pp": 7.4074
+      }
+    },
+    "holdout-07": {
+      "all": {
+        "solvable": 540,
+        "N1": 461,
+        "RESET": 442,
+        "wins": 51,
+        "losses": 32,
+        "ties": 457,
+        "delta_pp": 3.5185
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 178,
+        "RESET": 178,
+        "wins": 18,
+        "losses": 18,
+        "ties": 180,
+        "delta_pp": 0.0
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 80,
+        "RESET": 86,
+        "wins": 6,
+        "losses": 12,
+        "ties": 90,
+        "delta_pp": -5.5556
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 98,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 6,
+        "ties": 90,
+        "delta_pp": 5.5556
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 283,
+        "RESET": 264,
+        "wins": 33,
+        "losses": 14,
+        "ties": 277,
+        "delta_pp": 5.8642
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 92,
+        "RESET": 92,
+        "wins": 9,
+        "losses": 9,
+        "ties": 90,
+        "delta_pp": 0.0
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 100,
+        "RESET": 86,
+        "wins": 14,
+        "losses": 0,
+        "ties": 94,
+        "delta_pp": 12.963
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 91,
+        "RESET": 86,
+        "wins": 10,
+        "losses": 5,
+        "ties": 93,
+        "delta_pp": 4.6296
+      }
+    },
+    "holdout-08": {
+      "all": {
+        "solvable": 540,
+        "N1": 483,
+        "RESET": 460,
+        "wins": 56,
+        "losses": 33,
+        "ties": 451,
+        "delta_pp": 4.2593
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 192,
+        "RESET": 184,
+        "wins": 20,
+        "losses": 12,
+        "ties": 184,
+        "delta_pp": 3.7037
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 94,
+        "RESET": 92,
+        "wins": 8,
+        "losses": 6,
+        "ties": 94,
+        "delta_pp": 1.8519
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 98,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 6,
+        "ties": 90,
+        "delta_pp": 5.5556
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 291,
+        "RESET": 276,
+        "wins": 36,
+        "losses": 21,
+        "ties": 267,
+        "delta_pp": 4.6296
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 98,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 6,
+        "ties": 90,
+        "delta_pp": 5.5556
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 100,
+        "RESET": 92,
+        "wins": 14,
+        "losses": 6,
+        "ties": 88,
+        "delta_pp": 7.4074
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 93,
+        "RESET": 92,
+        "wins": 10,
+        "losses": 9,
+        "ties": 89,
+        "delta_pp": 0.9259
+      }
+    },
+    "holdout-09": {
+      "all": {
+        "solvable": 540,
+        "N1": 475,
+        "RESET": 448,
+        "wins": 59,
+        "losses": 32,
+        "ties": 449,
+        "delta_pp": 5.0
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 196,
+        "RESET": 178,
+        "wins": 24,
+        "losses": 6,
+        "ties": 186,
+        "delta_pp": 8.3333
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 98,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 6,
+        "ties": 90,
+        "delta_pp": 5.5556
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 98,
+        "RESET": 86,
+        "wins": 12,
+        "losses": 0,
+        "ties": 96,
+        "delta_pp": 11.1111
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 279,
+        "RESET": 270,
+        "wins": 35,
+        "losses": 26,
+        "ties": 263,
+        "delta_pp": 2.7778
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 87,
+        "RESET": 92,
+        "wins": 9,
+        "losses": 14,
+        "ties": 85,
+        "delta_pp": -4.6296
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 100,
+        "RESET": 92,
+        "wins": 14,
+        "losses": 6,
+        "ties": 88,
+        "delta_pp": 7.4074
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 92,
+        "RESET": 86,
+        "wins": 12,
+        "losses": 6,
+        "ties": 90,
+        "delta_pp": 5.5556
+      }
+    },
+    "holdout-10": {
+      "all": {
+        "solvable": 540,
+        "N1": 458,
+        "RESET": 448,
+        "wins": 54,
+        "losses": 44,
+        "ties": 442,
+        "delta_pp": 1.8519
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 180,
+        "RESET": 178,
+        "wins": 20,
+        "losses": 18,
+        "ties": 178,
+        "delta_pp": 0.9259
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 92,
+        "RESET": 92,
+        "wins": 10,
+        "losses": 10,
+        "ties": 88,
+        "delta_pp": 0.0
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 88,
+        "RESET": 86,
+        "wins": 10,
+        "losses": 8,
+        "ties": 90,
+        "delta_pp": 1.8519
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 278,
+        "RESET": 270,
+        "wins": 34,
+        "losses": 26,
+        "ties": 264,
+        "delta_pp": 2.4691
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 100,
+        "RESET": 92,
+        "wins": 14,
+        "losses": 6,
+        "ties": 88,
+        "delta_pp": 7.4074
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 84,
+        "RESET": 86,
+        "wins": 8,
+        "losses": 10,
+        "ties": 90,
+        "delta_pp": -1.8519
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 94,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 10,
+        "ties": 86,
+        "delta_pp": 1.8519
+      }
+    },
+    "holdout-11": {
+      "all": {
+        "solvable": 540,
+        "N1": 428,
+        "RESET": 454,
+        "wins": 41,
+        "losses": 67,
+        "ties": 432,
+        "delta_pp": -4.8148
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 180,
+        "RESET": 178,
+        "wins": 20,
+        "losses": 18,
+        "ties": 178,
+        "delta_pp": 0.9259
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 92,
+        "RESET": 86,
+        "wins": 10,
+        "losses": 4,
+        "ties": 94,
+        "delta_pp": 5.5556
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 88,
+        "RESET": 92,
+        "wins": 10,
+        "losses": 14,
+        "ties": 84,
+        "delta_pp": -3.7037
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 248,
+        "RESET": 276,
+        "wins": 21,
+        "losses": 49,
+        "ties": 254,
+        "delta_pp": -8.642
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 85,
+        "RESET": 92,
+        "wins": 8,
+        "losses": 15,
+        "ties": 85,
+        "delta_pp": -6.4815
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 85,
+        "RESET": 92,
+        "wins": 7,
+        "losses": 14,
+        "ties": 87,
+        "delta_pp": -6.4815
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 78,
+        "RESET": 92,
+        "wins": 6,
+        "losses": 20,
+        "ties": 82,
+        "delta_pp": -12.963
+      }
+    },
+    "holdout-12": {
+      "all": {
+        "solvable": 540,
+        "N1": 478,
+        "RESET": 448,
+        "wins": 58,
+        "losses": 28,
+        "ties": 454,
+        "delta_pp": 5.5556
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 190,
+        "RESET": 178,
+        "wins": 22,
+        "losses": 10,
+        "ties": 184,
+        "delta_pp": 5.5556
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 92,
+        "RESET": 92,
+        "wins": 10,
+        "losses": 10,
+        "ties": 88,
+        "delta_pp": 0.0
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 98,
+        "RESET": 86,
+        "wins": 12,
+        "losses": 0,
+        "ties": 96,
+        "delta_pp": 11.1111
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 288,
+        "RESET": 270,
+        "wins": 36,
+        "losses": 18,
+        "ties": 270,
+        "delta_pp": 5.5556
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 100,
+        "RESET": 92,
+        "wins": 14,
+        "losses": 6,
+        "ties": 88,
+        "delta_pp": 7.4074
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 90,
+        "RESET": 92,
+        "wins": 10,
+        "losses": 12,
+        "ties": 86,
+        "delta_pp": -1.8519
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 98,
+        "RESET": 86,
+        "wins": 12,
+        "losses": 0,
+        "ties": 96,
+        "delta_pp": 11.1111
+      }
+    },
+    "holdout-13": {
+      "all": {
+        "solvable": 540,
+        "N1": 484,
+        "RESET": 442,
+        "wins": 63,
+        "losses": 21,
+        "ties": 456,
+        "delta_pp": 7.7778
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 194,
+        "RESET": 172,
+        "wins": 25,
+        "losses": 3,
+        "ties": 188,
+        "delta_pp": 10.1852
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 98,
+        "RESET": 86,
+        "wins": 12,
+        "losses": 0,
+        "ties": 96,
+        "delta_pp": 11.1111
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 96,
+        "RESET": 86,
+        "wins": 13,
+        "losses": 3,
+        "ties": 92,
+        "delta_pp": 9.2593
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 290,
+        "RESET": 270,
+        "wins": 38,
+        "losses": 18,
+        "ties": 268,
+        "delta_pp": 6.1728
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 96,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 8,
+        "ties": 88,
+        "delta_pp": 3.7037
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 94,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 10,
+        "ties": 86,
+        "delta_pp": 1.8519
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 100,
+        "RESET": 86,
+        "wins": 14,
+        "losses": 0,
+        "ties": 94,
+        "delta_pp": 12.963
+      }
+    },
+    "holdout-14": {
+      "all": {
+        "solvable": 540,
+        "N1": 468,
+        "RESET": 448,
+        "wins": 52,
+        "losses": 32,
+        "ties": 456,
+        "delta_pp": 3.7037
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 183,
+        "RESET": 178,
+        "wins": 19,
+        "losses": 14,
+        "ties": 183,
+        "delta_pp": 2.3148
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 92,
+        "RESET": 86,
+        "wins": 9,
+        "losses": 3,
+        "ties": 96,
+        "delta_pp": 5.5556
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 91,
+        "RESET": 92,
+        "wins": 10,
+        "losses": 11,
+        "ties": 87,
+        "delta_pp": -0.9259
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 285,
+        "RESET": 270,
+        "wins": 33,
+        "losses": 18,
+        "ties": 273,
+        "delta_pp": 4.6296
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 94,
+        "RESET": 86,
+        "wins": 10,
+        "losses": 2,
+        "ties": 96,
+        "delta_pp": 7.4074
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 97,
+        "RESET": 92,
+        "wins": 11,
+        "losses": 6,
+        "ties": 91,
+        "delta_pp": 4.6296
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 94,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 10,
+        "ties": 86,
+        "delta_pp": 1.8519
+      }
+    },
+    "holdout-15": {
+      "all": {
+        "solvable": 540,
+        "N1": 470,
+        "RESET": 436,
+        "wins": 57,
+        "losses": 23,
+        "ties": 460,
+        "delta_pp": 6.2963
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 190,
+        "RESET": 172,
+        "wins": 23,
+        "losses": 5,
+        "ties": 188,
+        "delta_pp": 8.3333
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 96,
+        "RESET": 86,
+        "wins": 11,
+        "losses": 1,
+        "ties": 96,
+        "delta_pp": 9.2593
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 94,
+        "RESET": 86,
+        "wins": 12,
+        "losses": 4,
+        "ties": 92,
+        "delta_pp": 7.4074
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 280,
+        "RESET": 264,
+        "wins": 34,
+        "losses": 18,
+        "ties": 272,
+        "delta_pp": 4.9383
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 96,
+        "RESET": 86,
+        "wins": 12,
+        "losses": 2,
+        "ties": 94,
+        "delta_pp": 9.2593
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 94,
+        "RESET": 86,
+        "wins": 12,
+        "losses": 4,
+        "ties": 92,
+        "delta_pp": 7.4074
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 90,
+        "RESET": 92,
+        "wins": 10,
+        "losses": 12,
+        "ties": 86,
+        "delta_pp": -1.8519
+      }
+    },
+    "holdout-16": {
+      "all": {
+        "solvable": 540,
+        "N1": 482,
+        "RESET": 460,
+        "wins": 58,
+        "losses": 36,
+        "ties": 446,
+        "delta_pp": 4.0741
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 187,
+        "RESET": 184,
+        "wins": 20,
+        "losses": 17,
+        "ties": 179,
+        "delta_pp": 1.3889
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 90,
+        "RESET": 92,
+        "wins": 8,
+        "losses": 10,
+        "ties": 90,
+        "delta_pp": -1.8519
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 97,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 7,
+        "ties": 89,
+        "delta_pp": 4.6296
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 295,
+        "RESET": 276,
+        "wins": 38,
+        "losses": 19,
+        "ties": 267,
+        "delta_pp": 5.8642
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 99,
+        "RESET": 92,
+        "wins": 14,
+        "losses": 7,
+        "ties": 87,
+        "delta_pp": 6.4815
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 98,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 6,
+        "ties": 90,
+        "delta_pp": 5.5556
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 98,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 6,
+        "ties": 90,
+        "delta_pp": 5.5556
+      }
+    },
+    "holdout-17": {
+      "all": {
+        "solvable": 540,
+        "N1": 448,
+        "RESET": 460,
+        "wins": 50,
+        "losses": 62,
+        "ties": 428,
+        "delta_pp": -2.2222
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 180,
+        "RESET": 184,
+        "wins": 20,
+        "losses": 24,
+        "ties": 172,
+        "delta_pp": -1.8519
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 86,
+        "RESET": 92,
+        "wins": 8,
+        "losses": 14,
+        "ties": 86,
+        "delta_pp": -5.5556
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 94,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 10,
+        "ties": 86,
+        "delta_pp": 1.8519
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 268,
+        "RESET": 276,
+        "wins": 30,
+        "losses": 38,
+        "ties": 256,
+        "delta_pp": -2.4691
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 82,
+        "RESET": 92,
+        "wins": 8,
+        "losses": 18,
+        "ties": 82,
+        "delta_pp": -9.2593
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 98,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 6,
+        "ties": 90,
+        "delta_pp": 5.5556
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 88,
+        "RESET": 92,
+        "wins": 10,
+        "losses": 14,
+        "ties": 84,
+        "delta_pp": -3.7037
+      }
+    },
+    "holdout-18": {
+      "all": {
+        "solvable": 540,
+        "N1": 461,
+        "RESET": 442,
+        "wins": 52,
+        "losses": 33,
+        "ties": 455,
+        "delta_pp": 3.5185
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 184,
+        "RESET": 172,
+        "wins": 20,
+        "losses": 8,
+        "ties": 188,
+        "delta_pp": 5.5556
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 94,
+        "RESET": 86,
+        "wins": 10,
+        "losses": 2,
+        "ties": 96,
+        "delta_pp": 7.4074
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 90,
+        "RESET": 86,
+        "wins": 10,
+        "losses": 6,
+        "ties": 92,
+        "delta_pp": 3.7037
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 277,
+        "RESET": 270,
+        "wins": 32,
+        "losses": 25,
+        "ties": 267,
+        "delta_pp": 2.1605
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 88,
+        "RESET": 92,
+        "wins": 10,
+        "losses": 14,
+        "ties": 84,
+        "delta_pp": -3.7037
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 92,
+        "RESET": 86,
+        "wins": 10,
+        "losses": 4,
+        "ties": 94,
+        "delta_pp": 5.5556
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 97,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 7,
+        "ties": 89,
+        "delta_pp": 4.6296
+      }
+    },
+    "holdout-19": {
+      "all": {
+        "solvable": 540,
+        "N1": 460,
+        "RESET": 460,
+        "wins": 52,
+        "losses": 52,
+        "ties": 436,
+        "delta_pp": 0.0
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 184,
+        "RESET": 184,
+        "wins": 20,
+        "losses": 20,
+        "ties": 176,
+        "delta_pp": 0.0
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 90,
+        "RESET": 92,
+        "wins": 8,
+        "losses": 10,
+        "ties": 90,
+        "delta_pp": -1.8519
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 94,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 10,
+        "ties": 86,
+        "delta_pp": 1.8519
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 276,
+        "RESET": 276,
+        "wins": 32,
+        "losses": 32,
+        "ties": 260,
+        "delta_pp": 0.0
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 95,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 9,
+        "ties": 87,
+        "delta_pp": 2.7778
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 86,
+        "RESET": 92,
+        "wins": 8,
+        "losses": 14,
+        "ties": 86,
+        "delta_pp": -5.5556
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 95,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 9,
+        "ties": 87,
+        "delta_pp": 2.7778
+      }
+    },
+    "holdout-20": {
+      "all": {
+        "solvable": 540,
+        "N1": 459,
+        "RESET": 454,
+        "wins": 49,
+        "losses": 44,
+        "ties": 447,
+        "delta_pp": 0.9259
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 181,
+        "RESET": 184,
+        "wins": 18,
+        "losses": 21,
+        "ties": 177,
+        "delta_pp": -1.3889
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 92,
+        "RESET": 92,
+        "wins": 8,
+        "losses": 8,
+        "ties": 92,
+        "delta_pp": 0.0
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 89,
+        "RESET": 92,
+        "wins": 10,
+        "losses": 13,
+        "ties": 85,
+        "delta_pp": -2.7778
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 278,
+        "RESET": 270,
+        "wins": 31,
+        "losses": 23,
+        "ties": 270,
+        "delta_pp": 2.4691
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 93,
+        "RESET": 92,
+        "wins": 10,
+        "losses": 9,
+        "ties": 89,
+        "delta_pp": 0.9259
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 94,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 10,
+        "ties": 86,
+        "delta_pp": 1.8519
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 91,
+        "RESET": 86,
+        "wins": 9,
+        "losses": 4,
+        "ties": 95,
+        "delta_pp": 4.6296
+      }
+    },
+    "holdout-21": {
+      "all": {
+        "solvable": 540,
+        "N1": 460,
+        "RESET": 448,
+        "wins": 51,
+        "losses": 39,
+        "ties": 450,
+        "delta_pp": 2.2222
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 180,
+        "RESET": 178,
+        "wins": 18,
+        "losses": 16,
+        "ties": 182,
+        "delta_pp": 0.9259
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 95,
+        "RESET": 86,
+        "wins": 10,
+        "losses": 1,
+        "ties": 97,
+        "delta_pp": 8.3333
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 85,
+        "RESET": 92,
+        "wins": 8,
+        "losses": 15,
+        "ties": 85,
+        "delta_pp": -6.4815
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 280,
+        "RESET": 270,
+        "wins": 33,
+        "losses": 23,
+        "ties": 268,
+        "delta_pp": 3.0864
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 90,
+        "RESET": 86,
+        "wins": 10,
+        "losses": 6,
+        "ties": 92,
+        "delta_pp": 3.7037
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 92,
+        "RESET": 92,
+        "wins": 11,
+        "losses": 11,
+        "ties": 86,
+        "delta_pp": 0.0
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 98,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 6,
+        "ties": 90,
+        "delta_pp": 5.5556
+      }
+    },
+    "holdout-22": {
+      "all": {
+        "solvable": 540,
+        "N1": 449,
+        "RESET": 448,
+        "wins": 44,
+        "losses": 43,
+        "ties": 453,
+        "delta_pp": 0.1852
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 180,
+        "RESET": 172,
+        "wins": 14,
+        "losses": 6,
+        "ties": 196,
+        "delta_pp": 3.7037
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 84,
+        "RESET": 86,
+        "wins": 2,
+        "losses": 4,
+        "ties": 102,
+        "delta_pp": -1.8519
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 96,
+        "RESET": 86,
+        "wins": 12,
+        "losses": 2,
+        "ties": 94,
+        "delta_pp": 9.2593
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 269,
+        "RESET": 276,
+        "wins": 30,
+        "losses": 37,
+        "ties": 257,
+        "delta_pp": -2.1605
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 85,
+        "RESET": 92,
+        "wins": 8,
+        "losses": 15,
+        "ties": 85,
+        "delta_pp": -6.4815
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 100,
+        "RESET": 92,
+        "wins": 14,
+        "losses": 6,
+        "ties": 88,
+        "delta_pp": 7.4074
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 84,
+        "RESET": 92,
+        "wins": 8,
+        "losses": 16,
+        "ties": 84,
+        "delta_pp": -7.4074
+      }
+    },
+    "holdout-23": {
+      "all": {
+        "solvable": 540,
+        "N1": 465,
+        "RESET": 442,
+        "wins": 54,
+        "losses": 31,
+        "ties": 455,
+        "delta_pp": 4.2593
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 189,
+        "RESET": 178,
+        "wins": 22,
+        "losses": 11,
+        "ties": 183,
+        "delta_pp": 5.0926
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 98,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 6,
+        "ties": 90,
+        "delta_pp": 5.5556
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 91,
+        "RESET": 86,
+        "wins": 10,
+        "losses": 5,
+        "ties": 93,
+        "delta_pp": 4.6296
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 276,
+        "RESET": 264,
+        "wins": 32,
+        "losses": 20,
+        "ties": 272,
+        "delta_pp": 3.7037
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 93,
+        "RESET": 86,
+        "wins": 10,
+        "losses": 3,
+        "ties": 95,
+        "delta_pp": 6.4815
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 94,
+        "RESET": 92,
+        "wins": 12,
+        "losses": 10,
+        "ties": 86,
+        "delta_pp": 1.8519
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 89,
+        "RESET": 86,
+        "wins": 10,
+        "losses": 7,
+        "ties": 91,
+        "delta_pp": 2.7778
+      }
+    },
+    "holdout-24": {
+      "all": {
+        "solvable": 540,
+        "N1": 457,
+        "RESET": 460,
+        "wins": 48,
+        "losses": 51,
+        "ties": 441,
+        "delta_pp": -0.5556
+      },
+      "1-40": {
+        "solvable": 216,
+        "N1": 183,
+        "RESET": 184,
+        "wins": 16,
+        "losses": 17,
+        "ties": 183,
+        "delta_pp": -0.463
+      },
+      "1-20": {
+        "solvable": 108,
+        "N1": 94,
+        "RESET": 92,
+        "wins": 8,
+        "losses": 6,
+        "ties": 94,
+        "delta_pp": 1.8519
+      },
+      "21-40": {
+        "solvable": 108,
+        "N1": 89,
+        "RESET": 92,
+        "wins": 8,
+        "losses": 11,
+        "ties": 89,
+        "delta_pp": -2.7778
+      },
+      "41-100": {
+        "solvable": 324,
+        "N1": 274,
+        "RESET": 276,
+        "wins": 32,
+        "losses": 34,
+        "ties": 258,
+        "delta_pp": -0.6173
+      },
+      "41-60": {
+        "solvable": 108,
+        "N1": 86,
+        "RESET": 92,
+        "wins": 9,
+        "losses": 15,
+        "ties": 84,
+        "delta_pp": -5.5556
+      },
+      "61-80": {
+        "solvable": 108,
+        "N1": 88,
+        "RESET": 92,
+        "wins": 9,
+        "losses": 13,
+        "ties": 86,
+        "delta_pp": -3.7037
+      },
+      "81-100": {
+        "solvable": 108,
+        "N1": 100,
+        "RESET": 92,
+        "wins": 14,
+        "losses": 6,
+        "ties": 88,
+        "delta_pp": 7.4074
+      }
+    }
+  }
+}

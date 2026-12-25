@@ -1,0 +1,16 @@
+{
+  "args": [
+    "uv",
+    "pip",
+    "install",
+    "--python",
+    "%LAB%\\install\\env\\Scripts\\python.exe",
+    "%REPO%\\artifacts\\cn-271\\wheel\\continuum_next-2.7.1-py3-none-any.whl[mcp,ast,pilot]",
+    "httpx==0.28.1"
+  ],
+  "cwd": "%LAB%\\install",
+  "utc": "2026-12-24T15:58:56.668953+00:00",
+  "duration": 0.7434568405151367,
+  "code": 0,
+  "expected": 0
+}

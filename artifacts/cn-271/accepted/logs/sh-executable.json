@@ -1,0 +1,12 @@
+{
+  "args": [
+    "C:/Program Files/Git/usr/bin/sh.exe",
+    "-c",
+    "test -x ./ROLLBACK.sh && echo executable && file ./ROLLBACK.sh"
+  ],
+  "cwd": "%REPO%\\artifacts\\cn-271\\accepted",
+  "utc": "2026-12-24T16:41:18.257622+00:00",
+  "duration": 0.1478257179260254,
+  "code": 127,
+  "expected": null
+}

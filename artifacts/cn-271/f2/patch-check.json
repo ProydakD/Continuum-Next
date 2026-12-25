@@ -1,0 +1,13 @@
+{
+  "args": [
+    "git",
+    "apply",
+    "--check",
+    "%REPO%\\artifacts\\cn-271\\f2\\direct.patch"
+  ],
+  "cwd": "%USERPROFILE%\\AppData\\Local\\Temp\\F2-replay-7t2gg50s",
+  "utc": "2026-12-24T15:59:27.026345+00:00",
+  "duration": 0.06491231918334961,
+  "code": 0,
+  "expected": 0
+}

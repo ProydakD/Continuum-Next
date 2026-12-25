@@ -1,0 +1,9 @@
+{
+  "cwd": "patch-test",
+  "argv": [
+    "git",
+    "apply",
+    "--whitespace=error-all",
+    "$F1/f1.patch"
+  ]
+}

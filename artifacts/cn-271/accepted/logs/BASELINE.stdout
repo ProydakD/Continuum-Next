@@ -1,0 +1,218 @@
+{
+  "version": "2.7.0",
+  "python": "3.13.9",
+  "probes": {
+    "history_conflict": {
+      "before": {
+        "recommended": "scan.a",
+        "reason": "ranked",
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "1/2"
+        },
+        "observations": []
+      },
+      "local": {
+        "recommended": null,
+        "reason": "conflicting_observations",
+        "estimates": {},
+        "observations": [
+          {
+            "attempt": "at0",
+            "used": false,
+            "reason": "conflicting_observations",
+            "vote": null
+          },
+          {
+            "attempt": "at1",
+            "used": false,
+            "reason": "conflicting_observations",
+            "vote": null
+          },
+          {
+            "attempt": "at2",
+            "used": false,
+            "reason": "conflicting_observations",
+            "vote": null
+          }
+        ]
+      },
+      "transferred": {
+        "recommended": "scan.b",
+        "reason": "ranked",
+        "estimates": {
+          "scan.b": "3/5",
+          "scan.a": "1/2"
+        },
+        "observations": [
+          {
+            "attempt": "at0",
+            "used": true,
+            "reason": "counted",
+            "vote": "hit"
+          },
+          {
+            "attempt": "at1",
+            "used": true,
+            "reason": "counted",
+            "vote": "hit"
+          },
+          {
+            "attempt": "at2",
+            "used": true,
+            "reason": "counted",
+            "vote": "miss"
+          }
+        ]
+      },
+      "withdrawn_control": {
+        "recommended": "scan.b",
+        "reason": "ranked",
+        "estimates": {
+          "scan.b": "3/4",
+          "scan.a": "1/2"
+        },
+        "observations": [
+          {
+            "attempt": "at0",
+            "used": true,
+            "reason": "counted",
+            "vote": "hit"
+          },
+          {
+            "attempt": "at1",
+            "used": true,
+            "reason": "counted",
+            "vote": "hit"
+          },
+          {
+            "attempt": "at2",
+            "used": false,
+            "reason": "attempt_withdrawn",
+            "vote": null
+          }
+        ]
+      },
+      "ok": false
+    },
+    "direct_hypotheses": {
+      "reason": "direct_observation_required",
+      "recommended": "test.west",
+      "skipped": [
+        {
+          "id": "test.north",
+          "reasons": [
+            "already_attempted"
+          ]
+        },
+        {
+          "id": "test.south",
+          "reasons": [
+            "already_attempted"
+          ]
+        }
+      ],
+      "remaining": [
+        "west"
+      ],
+      "methods": [
+        "read.north",
+        "read.south",
+        "read.west"
+      ],
+      "measured": [
+        "test.north",
+        "test.south"
+      ],
+      "normal_row": {
+        "id": "test.north",
+        "seconds": 2,
+        "cost": 1,
+        "risk": 1,
+        "hypotheses": [
+          "north",
+          "south",
+          "west"
+        ],
+        "remaining_hypotheses": [
+          "north",
+          "south",
+          "west"
+        ],
+        "separated_pairs": 2,
+        "gain": 2.0,
+        "score": 0.5,
+        "method": "read.north",
+        "hits": 0,
+        "sources": 0,
+        "estimate": "1/2"
+      },
+      "direct_row": {
+        "id": "test.west",
+        "required_outcome": "on",
+        "remaining_hypotheses": [
+          "west"
+        ],
+        "gain": 0.0,
+        "score": 0.5,
+        "seconds": 2,
+        "cost": 3,
+        "risk": 1,
+        "method": "read.west",
+        "hits": 0,
+        "sources": 0,
+        "estimate": "1/2"
+      },
+      "handoff_hypotheses": [
+        "north",
+        "south",
+        "west"
+      ],
+      "reduced_list_error": "version, conditions and hypotheses must match the experiment",
+      "after_full_list": "already_confirmed",
+      "ok": false
+    },
+    "method_identity": {
+      "reason": "already_attempted",
+      "recommended": null,
+      "skipped": [
+        {
+          "id": "test.north",
+          "reasons": [
+            "already_attempted"
+          ]
+        },
+        {
+          "id": "test.south",
+          "reasons": [
+            "already_attempted"
+          ]
+        },
+        {
+          "id": "test.west",
+          "reasons": [
+            "already_attempted"
+          ]
+        }
+      ],
+      "remaining": [
+        "west"
+      ],
+      "methods": [
+        "read.north",
+        "read.south",
+        "read.west"
+      ],
+      "measured": [
+        "test.north",
+        "test.south"
+      ],
+      "ok": false
+    }
+  },
+  "differences": [
+    "history_conflict",
+    "direct_hypotheses",
+    "method_identity"
+  ]
+}

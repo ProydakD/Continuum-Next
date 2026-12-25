@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "%LAB%\transaction_final.py", line 82, in <module>
+    m={'base':'7940fff141ddd054cd996d32508b098edc7d7456','files':expected,'base_zip':sha(a/'BASELINE.zip'),'modified_zip':sha(a/'MODIFIED_FILE.zip'),'patch':sha(patch),'wheel':sha(next((a/'wheel').glob('*.whl')))}
+                                                                                                                                                                                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration

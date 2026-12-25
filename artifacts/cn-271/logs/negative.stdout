@@ -1,0 +1,31 @@
+{
+  "checks": {
+    "direct_hypotheses": false,
+    "history_conflict": false,
+    "method_identity": false,
+    "methods_note_rank": false,
+    "methods_one_probe": false,
+    "methods_score": false,
+    "transfer_controls": false,
+    "version": false
+  },
+  "differences": [
+    "history_conflict",
+    "direct_hypotheses",
+    "method_identity"
+  ],
+  "errors": [
+    "version: ValueError: wrong version",
+    "history_conflict: ValueError: original probe still fails",
+    "direct_hypotheses: ValueError: original probe still fails",
+    "method_identity: ValueError: original probe still fails",
+    "transfer_controls: ValueError: alias conflict leaked or suppressed independent observations",
+    "methods_score: ValueError: equal text hid a distinct method in ordinary ranking",
+    "methods_one_probe: ValueError: equal text hid a distinct method in ordinary ranking",
+    "methods_note_rank: ValueError: equal text hid a distinct method in ordinary ranking"
+  ],
+  "expected_version": "2.7.1",
+  "ok": false,
+  "stage": "after",
+  "version": "2.7.0"
+}

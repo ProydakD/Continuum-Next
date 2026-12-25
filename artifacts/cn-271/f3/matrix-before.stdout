@@ -1,0 +1,61 @@
+{
+  "version": "2.7.0",
+  "python": "3.13.9",
+  "files": {
+    "continuum_next/planning.py": "f8bff7de18e373b938969eb605b3d17fbdeab19092fc657287b76cfe51706b04",
+    "continuum_next/planning_history.py": "05c863278da73b8eed05bd45811b89689462a60e49462a59ab1e9961d1deca7b",
+    "tests/test_270_planning.py": "b2e529bd62974cdfef74a9b942f6bb559320a58489be6f939fa4d95c4cb187b7"
+  },
+  "repeats": {
+    "cases": 8640,
+    "mismatches": 1296,
+    "first_difference": {
+      "inputs": [
+        "XXX",
+        [
+          null,
+          "u",
+          "v"
+        ],
+        [
+          "absent",
+          "absent",
+          "failed"
+        ]
+      ],
+      "expected": [
+        "read-a",
+        "read-c"
+      ],
+      "actual": [
+        "read-a",
+        "read-b",
+        "read-c"
+      ]
+    }
+  },
+  "conflicts": {
+    "cases": 2560,
+    "mismatches": 828,
+    "first_difference": {
+      "inputs": [
+        "XXY",
+        [
+          null,
+          "u",
+          "u"
+        ],
+        [
+          "a",
+          "a",
+          "b"
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "actual": []
+    }
+  }
+}

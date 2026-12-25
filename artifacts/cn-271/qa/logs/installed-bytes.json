@@ -1,0 +1,13 @@
+{
+  "cwd": "$Q",
+  "args": [
+    "$Q\\env\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "$QA\\verify_install.py",
+    "$WHEEL"
+  ],
+  "exit": 0
+}

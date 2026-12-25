@@ -1,0 +1,15 @@
+[
+  "%LAB%\\v\\Scripts\\python.exe",
+  "-B",
+  "-X",
+  "utf8",
+  "-m",
+  "experiments.cn_trials",
+  "run",
+  "--run",
+  "%LAB%\\p3-271\\public",
+  "--private",
+  "%LAB%\\p3-271\\private",
+  "--fix261",
+  "%LAB%\\p3-271\\fix261"
+]

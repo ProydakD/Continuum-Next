@@ -1,0 +1,19 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "%REPO%\\.work\\CN271-T4\\check_compat.py",
+    "--repo",
+    ".",
+    "--expect",
+    "2.7.1"
+  ],
+  "cwd": "%LAB%\\candidate",
+  "utc": "2026-12-24T15:58:57.688016+00:00",
+  "duration": 1.6017260551452637,
+  "code": 0,
+  "expected": 0
+}

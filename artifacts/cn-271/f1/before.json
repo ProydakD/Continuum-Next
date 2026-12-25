@@ -1,0 +1,24 @@
+{
+  "python": "3.13.9",
+  "system": "Windows",
+  "argv": [
+    "python",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "-c",
+    "import sys,unittest; sys.path[:0]=['.', 'tests']; exec(compile(sys.stdin.buffer.read(), 'tests/test_271_history.py', 'exec')); unittest.main(verbosity=2)"
+  ],
+  "stdin": "candidate/tests/test_271_history.py",
+  "cwd": "base",
+  "sha256": {
+    "continuum_next/__init__.py": "e97d06a38fae6ff5087709e122f0189019c0892738179e720c5add76bfcca041",
+    "continuum_next/planning.py": "f8bff7de18e373b938969eb605b3d17fbdeab19092fc657287b76cfe51706b04",
+    "continuum_next/planning_history.py": "05c863278da73b8eed05bd45811b89689462a60e49462a59ab1e9961d1deca7b",
+    "examples/planning_session.py": "f0ed58c5a324e693934c18177558f600e5e1e9b821cd726ba652d497f98e7209",
+    "tests/test_270_interfaces.py": "b6de292b46daa3ffd0ad1a4fd401bbd1dfd015e314dbfde642db2b09a4efefc2",
+    "tests/test_270_planning.py": "b2e529bd62974cdfef74a9b942f6bb559320a58489be6f939fa4d95c4cb187b7",
+    "tests/test_271_history.py": "8573f6d10c924c6040054363eb08b322b2489b5237f86ffc659b67cda2609550"
+  }
+}

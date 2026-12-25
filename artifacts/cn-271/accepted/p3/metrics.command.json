@@ -1,0 +1,11 @@
+[
+  "%LAB%\\v\\Scripts\\python.exe",
+  "-B",
+  "-X",
+  "utf8",
+  "-m",
+  "experiments.cn_trials.metrics",
+  "%LAB%\\p3-rc2\\public",
+  "--out",
+  "%LAB%\\p3-rc2\\public\\metrics.json"
+]

@@ -1,0 +1,13 @@
+test_same_direct_rows_and_confirmation_on_three_interfaces (test_271_direct.DirectInterfaces.test_same_direct_rows_and_confirmation_on_three_interfaces) ... Executing <Task pending name='Task-2' coro=<DirectInterfaces.test_same_direct_rows_and_confirmation_on_three_interfaces() running at %LAB%\candidate\tests\test_271_direct.py:131> cb=[_run_until_complete_cb() at %USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py:181] created at %USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py:100> took 3.377 seconds
+Executing <Task pending name='Task-2' coro=<DirectInterfaces.test_same_direct_rows_and_confirmation_on_three_interfaces() running at %LAB%\candidate\tests\test_271_direct.py:137> wait_for=<Future pending cb=[_chain_future.<locals>._call_check_cancel() at %USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\futures.py:384, Task.task_wakeup()] created at %USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py:459> cb=[_run_until_complete_cb() at %USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py:181, <1 more>, WorkerThread.stop()] created at %USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py:100> took 0.236 seconds
+ok
+test_direct_rows_across_pages_and_changed_parameters (test_271_direct.DirectRows.test_direct_rows_across_pages_and_changed_parameters) ... ok
+test_each_plan_keeps_its_own_list_and_order (test_271_direct.DirectRows.test_each_plan_keeps_its_own_list_and_order) ... ok
+test_fact_without_attempt_can_support_delivery_but_does_not_confirm_a_probe (test_271_direct.DirectRows.test_fact_without_attempt_can_support_delivery_but_does_not_confirm_a_probe) ... ok
+test_reader_uses_the_selected_plan_but_not_its_expected_outcome (test_271_direct.DirectRows.test_reader_uses_the_selected_plan_but_not_its_expected_outcome) ... ok
+test_truncated_attempt_is_atomic_and_full_plan_records_actual_measurement (test_271_direct.DirectRows.test_truncated_attempt_is_atomic_and_full_plan_records_actual_measurement) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 12.710s
+
+OK

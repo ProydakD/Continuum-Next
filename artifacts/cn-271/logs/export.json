@@ -1,0 +1,15 @@
+{
+  "args": [
+    "git",
+    "archive",
+    "--format=tar",
+    "-o",
+    "%LAB%\\src.tar",
+    "7940fff141ddd054cd996d32508b098edc7d7456"
+  ],
+  "cwd": "%REPO%",
+  "utc": "2026-12-24T15:50:39.206120+00:00",
+  "duration": 3.3926825523376465,
+  "code": 0,
+  "expected": 0
+}

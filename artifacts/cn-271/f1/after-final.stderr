@@ -1,0 +1,13 @@
+test_same_conflict_through_store_cli_and_stdio (__main__.HistoryTransport.test_same_conflict_through_store_cli_and_stdio) ... ok
+test_alias_does_not_remove_other_methods_or_clean_votes_in_other_tasks (__main__.ObservationTransfer.test_alias_does_not_remove_other_methods_or_clean_votes_in_other_tasks) ... ok
+test_blocking_conflicts_keep_priority_over_observation_conflict (__main__.ObservationTransfer.test_blocking_conflicts_keep_priority_over_observation_conflict) ... ok
+test_conflict_requires_valid_measurement_but_not_a_vote_label (__main__.ObservationTransfer.test_conflict_requires_valid_measurement_but_not_a_vote_label) ... ok
+test_counterexample_after_first_page_invalidates_earlier_votes (__main__.ObservationTransfer.test_counterexample_after_first_page_invalidates_earlier_votes) ... ok
+test_different_labels_and_order_with_equal_exclusions_are_not_a_conflict (__main__.ObservationTransfer.test_different_labels_and_order_with_equal_exclusions_are_not_a_conflict) ... ok
+test_measurement_checks_precede_conflict_detection (__main__.ObservationTransfer.test_measurement_checks_precede_conflict_detection) ... ok
+test_no_majority_vote_and_recovery_only_on_new_snapshot (__main__.ObservationTransfer.test_no_majority_vote_and_recovery_only_on_new_snapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 6.926s
+
+OK

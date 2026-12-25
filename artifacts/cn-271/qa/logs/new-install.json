@@ -1,0 +1,14 @@
+{
+  "cwd": "$Q",
+  "args": [
+    "uv",
+    "pip",
+    "install",
+    "--offline",
+    "--python",
+    "$Q\\env\\Scripts\\python.exe",
+    "$WHEEL[ast,mcp,pilot]",
+    "httpx==0.28.1"
+  ],
+  "exit": 0
+}

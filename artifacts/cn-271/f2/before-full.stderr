@@ -1,0 +1,172 @@
+test_same_direct_rows_and_confirmation_on_three_interfaces (test_271_direct.DirectInterfaces.test_same_direct_rows_and_confirmation_on_three_interfaces) ... Executing <Task pending name='Task-2' coro=<DirectInterfaces.test_same_direct_rows_and_confirmation_on_three_interfaces() running at %LAB%\candidate\tests\test_271_direct.py:131> cb=[_run_until_complete_cb() at %USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py:181] created at %USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py:100> took 3.419 seconds
+Executing <Task pending name='Task-2' coro=<DirectInterfaces.test_same_direct_rows_and_confirmation_on_three_interfaces() running at %LAB%\candidate\tests\test_271_direct.py:131> wait_for=<Future pending cb=[Task.task_wakeup()] created at %USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py:459> cb=[_run_until_complete_cb() at %USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py:181, <1 more>, WorkerThread.stop()] created at %USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py:100> took 0.225 seconds
+ERROR
+test_direct_rows_across_pages_and_changed_parameters (test_271_direct.DirectRows.test_direct_rows_across_pages_and_changed_parameters) ... FAIL
+test_each_plan_keeps_its_own_list_and_order (test_271_direct.DirectRows.test_each_plan_keeps_its_own_list_and_order) ... 
+  test_each_plan_keeps_its_own_list_and_order (test_271_direct.DirectRows.test_each_plan_keeps_its_own_list_and_order) (objective='score') ... FAIL
+  test_each_plan_keeps_its_own_list_and_order (test_271_direct.DirectRows.test_each_plan_keeps_its_own_list_and_order) (objective='one_probe') ... FAIL
+  test_each_plan_keeps_its_own_list_and_order (test_271_direct.DirectRows.test_each_plan_keeps_its_own_list_and_order) (objective='note_rank') ... FAIL
+test_fact_without_attempt_can_support_delivery_but_does_not_confirm_a_probe (test_271_direct.DirectRows.test_fact_without_attempt_can_support_delivery_but_does_not_confirm_a_probe) ... ok
+test_reader_uses_the_selected_plan_but_not_its_expected_outcome (test_271_direct.DirectRows.test_reader_uses_the_selected_plan_but_not_its_expected_outcome) ... ERROR
+test_truncated_attempt_is_atomic_and_full_plan_records_actual_measurement (test_271_direct.DirectRows.test_truncated_attempt_is_atomic_and_full_plan_records_actual_measurement) ... FAIL
+
+======================================================================
+ERROR: test_same_direct_rows_and_confirmation_on_three_interfaces (test_271_direct.DirectInterfaces.test_same_direct_rows_and_confirmation_on_three_interfaces)
+----------------------------------------------------------------------
+  + Exception Group Traceback (most recent call last):
+  |   File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+  |     return self._loop.run_until_complete(task)
+  |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  |   File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+  |     return future.result()
+  |            ~~~~~~~~~~~~~^^
+  |   File "%LAB%\candidate\tests\test_271_direct.py", line 131, in test_same_direct_rows_and_confirmation_on_three_interfaces
+  |     async with Client(params, mode="legacy", read_timeout_seconds=45) as client:
+  |                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "%LAB%\v\Lib\site-packages\mcp\client\client.py", line 480, in __aexit__
+  |     await self._exit_stack.__aexit__(exc_type, exc_val, exc_tb)
+  |   File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 768, in __aexit__
+  |     raise exc
+  |   File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 751, in __aexit__
+  |     cb_suppress = await cb(*exc_details)
+  |                   ^^^^^^^^^^^^^^^^^^^^^^
+  |   File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "%LAB%\v\Lib\site-packages\mcp\client\stdio.py", line 201, in stdio_client
+  |     async with anyio.create_task_group() as tg:
+  |                ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "%LAB%\v\Lib\site-packages\anyio\_backends\_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "%LAB%\v\Lib\site-packages\mcp\client\stdio.py", line 205, in stdio_client
+    |     yield read_stream, write_stream
+    |   File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 751, in __aexit__
+    |     cb_suppress = await cb(*exc_details)
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+    |   File "%LAB%\v\Lib\site-packages\mcp\client\session.py", line 514, in __aexit__
+    |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "%LAB%\v\Lib\site-packages\anyio\_backends\_asyncio.py", line 871, in __aexit__
+    |     raise BaseExceptionGroup(
+    |         "unhandled errors in a TaskGroup", self._exceptions
+    |     ) from None
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "%LAB%\candidate\tests\test_271_direct.py", line 149, in test_same_direct_rows_and_confirmation_on_three_interfaces
+      |     self.assertEqual(answer["ranked"][0].get("hypotheses"), ["north", "south", "west"])
+      |     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      | AssertionError: None != ['north', 'south', 'west']
+      +------------------------------------
+
+======================================================================
+ERROR: test_reader_uses_the_selected_plan_but_not_its_expected_outcome (test_271_direct.DirectRows.test_reader_uses_the_selected_plan_but_not_its_expected_outcome)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%LAB%\candidate\tests\test_271_direct.py", line 108, in test_reader_uses_the_selected_plan_but_not_its_expected_outcome
+    measured = ex.independent_reader(self.root, self.key, released["revision"])
+  File "%LAB%\base\examples\planning_session.py", line 96, in independent_reader
+    completed = subprocess.run(
+        [sys.executable, "-B", "-X", "utf8", "-m", "examples.planning_session",
+         "read-west", str(root), uid, str(revision)],
+        capture_output=True, check=True, timeout=30)
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['%LAB%\\v\\Scripts\\python.exe', '-B', '-X', 'utf8', '-m', 'examples.planning_session', 'read-west', '%USERPROFILE%\\AppData\\Local\\Temp\\tmp6aocrb7i\\station', 'ac8608c53e6148e68f83fa00fdc00211', '5']' returned non-zero exit status 1.
+
+======================================================================
+FAIL: test_direct_rows_across_pages_and_changed_parameters (test_271_direct.DirectRows.test_direct_rows_across_pages_and_changed_parameters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%LAB%\candidate\tests\test_271_direct.py", line 60, in test_direct_rows_across_pages_and_changed_parameters
+    self.assertLess(len(first["ranked"]), first["totals"]["ranked"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 122 not less than 122
+
+======================================================================
+FAIL: test_each_plan_keeps_its_own_list_and_order (test_271_direct.DirectRows.test_each_plan_keeps_its_own_list_and_order) (objective='score')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%LAB%\candidate\tests\test_271_direct.py", line 44, in test_each_plan_keeps_its_own_list_and_order
+    self.assertEqual([(r["id"], r.get("hypotheses"), r["remaining_hypotheses"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      for r in answer["ranked"]],
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [("test.west", ["west", "north"], ["west"]),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      ("other.west", ["south", "west", "north"], ["west"])])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('test.west', None, ['west']), ('other.west', None, ['west'])] != [('test.west', ['west', 'north'], ['west']), ('other.wes[37 chars]t'])]
+
+First differing element 0:
+('test.west', None, ['west'])
+('test.west', ['west', 'north'], ['west'])
+
+- [('test.west', None, ['west']), ('other.west', None, ['west'])]
++ [('test.west', ['west', 'north'], ['west']),
++  ('other.west', ['south', 'west', 'north'], ['west'])]
+
+======================================================================
+FAIL: test_each_plan_keeps_its_own_list_and_order (test_271_direct.DirectRows.test_each_plan_keeps_its_own_list_and_order) (objective='one_probe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%LAB%\candidate\tests\test_271_direct.py", line 44, in test_each_plan_keeps_its_own_list_and_order
+    self.assertEqual([(r["id"], r.get("hypotheses"), r["remaining_hypotheses"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      for r in answer["ranked"]],
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [("test.west", ["west", "north"], ["west"]),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      ("other.west", ["south", "west", "north"], ["west"])])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('test.west', None, ['west']), ('other.west', None, ['west'])] != [('test.west', ['west', 'north'], ['west']), ('other.wes[37 chars]t'])]
+
+First differing element 0:
+('test.west', None, ['west'])
+('test.west', ['west', 'north'], ['west'])
+
+- [('test.west', None, ['west']), ('other.west', None, ['west'])]
++ [('test.west', ['west', 'north'], ['west']),
++  ('other.west', ['south', 'west', 'north'], ['west'])]
+
+======================================================================
+FAIL: test_each_plan_keeps_its_own_list_and_order (test_271_direct.DirectRows.test_each_plan_keeps_its_own_list_and_order) (objective='note_rank')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%LAB%\candidate\tests\test_271_direct.py", line 44, in test_each_plan_keeps_its_own_list_and_order
+    self.assertEqual([(r["id"], r.get("hypotheses"), r["remaining_hypotheses"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      for r in answer["ranked"]],
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [("test.west", ["west", "north"], ["west"]),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      ("other.west", ["south", "west", "north"], ["west"])])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('test.west', None, ['west']), ('other.west', None, ['west'])] != [('test.west', ['west', 'north'], ['west']), ('other.wes[37 chars]t'])]
+
+First differing element 0:
+('test.west', None, ['west'])
+('test.west', ['west', 'north'], ['west'])
+
+- [('test.west', None, ['west']), ('other.west', None, ['west'])]
++ [('test.west', ['west', 'north'], ['west']),
++  ('other.west', ['south', 'west', 'north'], ['west'])]
+
+======================================================================
+FAIL: test_truncated_attempt_is_atomic_and_full_plan_records_actual_measurement (test_271_direct.DirectRows.test_truncated_attempt_is_atomic_and_full_plan_records_actual_measurement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%LAB%\candidate\tests\test_271_direct.py", line 83, in test_truncated_attempt_is_atomic_and_full_plan_records_actual_measurement
+    self.assertIn("hypotheses", row)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'hypotheses' not found in {'id': 'test.west', 'required_outcome': 'on', 'remaining_hypotheses': ['west'], 'gain': 0.0, 'score': 0.5, 'seconds': 2, 'cost': 3, 'risk': 1, 'method': 'read.west', 'hits': 0, 'sources': 0, 'estimate': '1/2'}
+
+----------------------------------------------------------------------
+Ran 6 tests in 10.225s
+
+FAILED (failures=5, errors=2)

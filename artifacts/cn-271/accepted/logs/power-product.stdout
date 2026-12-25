@@ -1,0 +1,103 @@
+{
+  "checks": {
+    "direct_hypotheses": true,
+    "history_conflict": true,
+    "method_identity": true,
+    "methods_note_rank": true,
+    "methods_one_probe": true,
+    "methods_score": true,
+    "transfer_controls": true,
+    "version": true
+  },
+  "differences": [
+    "history_conflict",
+    "direct_hypotheses",
+    "method_identity"
+  ],
+  "errors": [],
+  "expected_version": "2.7.0",
+  "ok": true,
+  "stage": "before",
+  "version": "2.7.0"
+}
+{
+  "checks": {
+    "direct_hypotheses": true,
+    "history_conflict": true,
+    "method_identity": true,
+    "methods_note_rank": true,
+    "methods_one_probe": true,
+    "methods_score": true,
+    "transfer_controls": true,
+    "version": true
+  },
+  "differences": [],
+  "errors": [],
+  "expected_version": "2.7.1",
+  "ok": true,
+  "stage": "after",
+  "version": "2.7.1"
+}
+{
+  "versions": [
+    "2.7.0",
+    "2.7.1"
+  ],
+  "snapshots": 160,
+  "comparisons": 1280,
+  "differences": [],
+  "seed": 261270,
+  "candidate": "wheel",
+  "digests": [
+    "7488ee0059e488053416ed01bf5fd86e9da19e278efbeeba9505fa4eccfcd67d",
+    "7488ee0059e488053416ed01bf5fd86e9da19e278efbeeba9505fa4eccfcd67d"
+  ]
+}
+Continuum Next 2.7.1 | Python 3.13.9 | review exit 0
+differences = [] skipped = []
+openapi | correct 140/140 | verified 110 | blocked 30
+whole_file_control | correct 40/140 | verified 10 | blocked 130
+OK after | Проверены сценарии комплекта. Штатные и новые тесты выполняются отдельно.
+{"empty": "test.north", "with_history": "test.south", "current_unchanged": true, "baseline": null, "remaining": ["west"], "requested": "test.west", "reason": "direct_observation_required", "verified": false, "premature_finish": "blocked", "measured": {"revision": 7, "outcome": "on"}, "proof": {"attempt": "trial.west", "evidence_id": "sample.west", "experiment": "test.west"}, "completion": "verified", "audit": {"workspace": "lab", "tasks": 2, "events": 12, "anchor": "2b7160bd52068c04b32411e415e9506d90a614c05e612e3154739a13659c3454"}}
+RESTORED 2.7.0 b732e46df5ea5f8b173cbd6f999240a7c69ffd988108610cee356b6a08fa05c6
+{
+  "checks": {
+    "direct_hypotheses": true,
+    "history_conflict": true,
+    "method_identity": true,
+    "methods_note_rank": true,
+    "methods_one_probe": true,
+    "methods_score": true,
+    "transfer_controls": true,
+    "version": true
+  },
+  "differences": [
+    "history_conflict",
+    "direct_hypotheses",
+    "method_identity"
+  ],
+  "errors": [],
+  "expected_version": "2.7.0",
+  "ok": true,
+  "stage": "before",
+  "version": "2.7.0"
+}
+{
+  "checks": {
+    "direct_hypotheses": true,
+    "history_conflict": true,
+    "method_identity": true,
+    "methods_note_rank": true,
+    "methods_one_probe": true,
+    "methods_score": true,
+    "transfer_controls": true,
+    "version": true
+  },
+  "differences": [],
+  "errors": [],
+  "expected_version": "2.7.1",
+  "ok": true,
+  "stage": "after",
+  "version": "2.7.1"
+}
+PASS standalone product, rollback and re-apply

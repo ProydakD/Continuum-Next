@@ -1,0 +1,14 @@
+{
+  "cwd": "$Q",
+  "args": [
+    "$Q\\ref\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "-c",
+    "import sys, platform, pathlib, importlib.metadata as m, continuum_next as cn; print(platform.platform(),sys.version); print(cn.__file__,cn.__version__,m.version('continuum-next')); assert pathlib.Path(cn.__file__).is_relative_to(pathlib.Path(sys.prefix)); assert cn.__version__==m.version('continuum-next')==sys.argv[1]",
+    "2.7.0"
+  ],
+  "exit": 0
+}

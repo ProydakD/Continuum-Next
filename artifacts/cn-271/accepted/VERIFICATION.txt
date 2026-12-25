@@ -1,0 +1,812 @@
+2.7.1 RC2 | F1 planning_history.conflict_groups / project, F2 _direct.ranked[].hypotheses, F3 _admit / _bound_repeats, attempt_history
+BASELINE=2 (history_conflict, direct_hypotheses, method_identity); MODIFIED=0; ROLLBACK=2. Same input; BASELINE and ROLLBACK byte-identical.
+Original git tree and bytes preserved. %REPO% = checkout root; %LAB% = independent work area. Each literal capture follows its byte count. CLI path prefixes portable; no stdin.
+b732e46df5ea5f8b173cbd6f999240a7c69ffd988108610cee356b6a08fa05c6  BASELINE.zip
+932e5c845dd0259ec9acdd543abd5e66d1fe9d9102d552161737917be7bd5c6f  MODIFIED_FILE.zip
+0072a7cb704144cc5e208e89243e88a76899541369afbcce71d79d4f3c98b5bd  DIFF_FILE.patch
+f90745f65f90228539a002bc0b02ae0210980cdaa3ab7d0035e00771543c7f3b  ROLLBACK.sh
+29308d1f5b6f7a0feaa8c9ce1a0fbc6376d470ab0e9f52bc21cec04ecaaef57c  files.json
+2faa27ab8ac085021c7fffbe9ba5d6967bea0b1ad7d2aa64f9d2c0ea8a840811  core.json
+b02116bd003b87ae827ecd5eef245e7fdbc6b0057bd49fd7328a9d66416aa136  wheel/continuum_next-2.7.1-py3-none-any.whl
+reapplied zip 932e5c845dd0259ec9acdd543abd5e66d1fe9d9102d552161737917be7bd5c6f
+restored zip b732e46df5ea5f8b173cbd6f999240a7c69ffd988108610cee356b6a08fa05c6
+unchanged input review_270.py 5749b259fcaf6f49b31fb63130942ce8893ee42c64245a3978cf18deee050703
+original and modified member hashes:
+{
+  "base": "7940fff141ddd054cd996d32508b098edc7d7456",
+  "files": {
+    "pyproject.toml": {
+      "old": "d18eb6112c695feb9ca57482a03fc6d1077c4ef426b1d37ec6d9c6029b1df95d",
+      "new": "67709d60b028c1605b5d671d5aad2db1cd286d1a0f7082fcf8a1a1258d0a033f"
+    },
+    "README.md": {
+      "old": "753e4eb02308b0bccf88e0088d3abbc4358fa89269272c75dc6265e31dd0f435",
+      "new": "1a957237f8758cb39c5e8769e6ab4e899e54c2b46eebfc90cddab0b51b1677eb"
+    },
+    "CHANGELOG.md": {
+      "old": "a61aea93871aa749cc6f694a3b96b5885c9f0f118edcf98bfa2c939177a53412",
+      "new": "2339e8219d3585b4431d6b39394dc05dc11b6100f01c267ac128fd93722db01a"
+    },
+    "continuum_next/__init__.py": {
+      "old": "e97d06a38fae6ff5087709e122f0189019c0892738179e720c5add76bfcca041",
+      "new": "7fbb3626b2be18cc535a2cf0c7d0074f8c08caf06c494abe62617b311c290263"
+    },
+    "continuum_next/planning.py": {
+      "old": "f8bff7de18e373b938969eb605b3d17fbdeab19092fc657287b76cfe51706b04",
+      "new": "141d7db059bf0c8b8c4d6a5e954bf1e5b9b992d4a65e559b766d5e5a6bb818c2"
+    },
+    "continuum_next/planning_history.py": {
+      "old": "05c863278da73b8eed05bd45811b89689462a60e49462a59ab1e9961d1deca7b",
+      "new": "d3fd39c66ffecd84829b8eccdcb853a36c6c6360e20aa5340b19bb5c1b616ede"
+    },
+    "docs/planning.md": {
+      "old": "afb78f008d8f9e6fef1942208f6144584627b8ded1203b317e9323a129a5e01a",
+      "new": "d001327f4e2003d21ef68a4f7934221004d7fd4c9cf9842988773d7230cb0bed"
+    },
+    "docs/planning-experience.md": {
+      "old": "421c43926f33d947fcb8967e644cec540b94a9934b00797e511d5b0ae9768ec2",
+      "new": "8e634ee67c4239a9950b09b085a6111ac471cd19a06ca77d9a750e9a0ca3c399"
+    },
+    "examples/planning_session.py": {
+      "old": "f0ed58c5a324e693934c18177558f600e5e1e9b821cd726ba652d497f98e7209",
+      "new": "cefc47d3f4b43f5f3b39be08255d2b3f5d78c8345d2a084bb8bc674c7f14d76c"
+    },
+    "tests/test_271_direct.py": {
+      "old": null,
+      "new": "0fa0ba0aa879ec421aed1700c4c745649d4e62c717a24a81e5103afcf4b32497"
+    },
+    "tests/test_271_history.py": {
+      "old": null,
+      "new": "f9ac61ed5a4cc5f84e303c8238af40193d59683ca6e26d24453851fe8fbe1db5"
+    },
+    "tests/test_271_identity.py": {
+      "old": null,
+      "new": "6d0bfcfa0c208b05698fa3b6ff1feb34354349cf21f46b087ad46a7201b72974"
+    }
+  },
+  "base_zip": "b732e46df5ea5f8b173cbd6f999240a7c69ffd988108610cee356b6a08fa05c6",
+  "modified_zip": "932e5c845dd0259ec9acdd543abd5e66d1fe9d9102d552161737917be7bd5c6f",
+  "patch": "0072a7cb704144cc5e208e89243e88a76899541369afbcce71d79d4f3c98b5bd",
+  "wheel": "b02116bd003b87ae827ecd5eef245e7fdbc6b0057bd49fd7328a9d66416aa136"
+}
+
+=== BASELINE ===
+cwd: %LAB%\tx-rc2
+command: %LAB%\v\Scripts\python.exe -B -X utf8 %REPO%\.work\CN271-T4\reviews\270\review_270.py --repo . --product-only --check
+exit: 2
+stdout literal bytes=4920 sha256=783e22be986c24c76cca68e12973588c04844e2caaa20cf2cfd87c1a659993cc
+{
+  "version": "2.7.0",
+  "python": "3.13.9",
+  "probes": {
+    "history_conflict": {
+      "before": {
+        "recommended": "scan.a",
+        "reason": "ranked",
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "1/2"
+        },
+        "observations": []
+      },
+      "local": {
+        "recommended": null,
+        "reason": "conflicting_observations",
+        "estimates": {},
+        "observations": [
+          {
+            "attempt": "at0",
+            "used": false,
+            "reason": "conflicting_observations",
+            "vote": null
+          },
+          {
+            "attempt": "at1",
+            "used": false,
+            "reason": "conflicting_observations",
+            "vote": null
+          },
+          {
+            "attempt": "at2",
+            "used": false,
+            "reason": "conflicting_observations",
+            "vote": null
+          }
+        ]
+      },
+      "transferred": {
+        "recommended": "scan.b",
+        "reason": "ranked",
+        "estimates": {
+          "scan.b": "3/5",
+          "scan.a": "1/2"
+        },
+        "observations": [
+          {
+            "attempt": "at0",
+            "used": true,
+            "reason": "counted",
+            "vote": "hit"
+          },
+          {
+            "attempt": "at1",
+            "used": true,
+            "reason": "counted",
+            "vote": "hit"
+          },
+          {
+            "attempt": "at2",
+            "used": true,
+            "reason": "counted",
+            "vote": "miss"
+          }
+        ]
+      },
+      "withdrawn_control": {
+        "recommended": "scan.b",
+        "reason": "ranked",
+        "estimates": {
+          "scan.b": "3/4",
+          "scan.a": "1/2"
+        },
+        "observations": [
+          {
+            "attempt": "at0",
+            "used": true,
+            "reason": "counted",
+            "vote": "hit"
+          },
+          {
+            "attempt": "at1",
+            "used": true,
+            "reason": "counted",
+            "vote": "hit"
+          },
+          {
+            "attempt": "at2",
+            "used": false,
+            "reason": "attempt_withdrawn",
+            "vote": null
+          }
+        ]
+      },
+      "ok": false
+    },
+    "direct_hypotheses": {
+      "reason": "direct_observation_required",
+      "recommended": "test.west",
+      "skipped": [
+        {
+          "id": "test.north",
+          "reasons": [
+            "already_attempted"
+          ]
+        },
+        {
+          "id": "test.south",
+          "reasons": [
+            "already_attempted"
+          ]
+        }
+      ],
+      "remaining": [
+        "west"
+      ],
+      "methods": [
+        "read.north",
+        "read.south",
+        "read.west"
+      ],
+      "measured": [
+        "test.north",
+        "test.south"
+      ],
+      "normal_row": {
+        "id": "test.north",
+        "seconds": 2,
+        "cost": 1,
+        "risk": 1,
+        "hypotheses": [
+          "north",
+          "south",
+          "west"
+        ],
+        "remaining_hypotheses": [
+          "north",
+          "south",
+          "west"
+        ],
+        "separated_pairs": 2,
+        "gain": 2.0,
+        "score": 0.5,
+        "method": "read.north",
+        "hits": 0,
+        "sources": 0,
+        "estimate": "1/2"
+      },
+      "direct_row": {
+        "id": "test.west",
+        "required_outcome": "on",
+        "remaining_hypotheses": [
+          "west"
+        ],
+        "gain": 0.0,
+        "score": 0.5,
+        "seconds": 2,
+        "cost": 3,
+        "risk": 1,
+        "method": "read.west",
+        "hits": 0,
+        "sources": 0,
+        "estimate": "1/2"
+      },
+      "handoff_hypotheses": [
+        "north",
+        "south",
+        "west"
+      ],
+      "reduced_list_error": "version, conditions and hypotheses must match the experiment",
+      "after_full_list": "already_confirmed",
+      "ok": false
+    },
+    "method_identity": {
+      "reason": "already_attempted",
+      "recommended": null,
+      "skipped": [
+        {
+          "id": "test.north",
+          "reasons": [
+            "already_attempted"
+          ]
+        },
+        {
+          "id": "test.south",
+          "reasons": [
+            "already_attempted"
+          ]
+        },
+        {
+          "id": "test.west",
+          "reasons": [
+            "already_attempted"
+          ]
+        }
+      ],
+      "remaining": [
+        "west"
+      ],
+      "methods": [
+        "read.north",
+        "read.south",
+        "read.west"
+      ],
+      "measured": [
+        "test.north",
+        "test.south"
+      ],
+      "ok": false
+    }
+  },
+  "differences": [
+    "history_conflict",
+    "direct_hypotheses",
+    "method_identity"
+  ]
+}
+
+stderr literal bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+=== apply ===
+cwd: %LAB%\tx-rc2
+command: git -c core.autocrlf=false apply --whitespace=error-all %REPO%\artifacts\cn-271\accepted\DIFF_FILE.patch
+exit: 0
+stdout literal bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+stderr literal bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+=== MODIFIED ===
+cwd: %LAB%\tx-rc2
+command: %LAB%\v\Scripts\python.exe -B -X utf8 %REPO%\.work\CN271-T4\reviews\270\review_270.py --repo . --product-only --check
+exit: 0
+stdout literal bytes=4878 sha256=bd2a5bfcce2dd7aa16093b54c207bbccab372e568a3584422cc7d2b523755531
+{
+  "version": "2.7.1",
+  "python": "3.13.9",
+  "probes": {
+    "history_conflict": {
+      "before": {
+        "recommended": "scan.a",
+        "reason": "ranked",
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "1/2"
+        },
+        "observations": []
+      },
+      "local": {
+        "recommended": null,
+        "reason": "conflicting_observations",
+        "estimates": {},
+        "observations": [
+          {
+            "attempt": "at0",
+            "used": false,
+            "reason": "conflicting_observations",
+            "vote": null
+          },
+          {
+            "attempt": "at1",
+            "used": false,
+            "reason": "conflicting_observations",
+            "vote": null
+          },
+          {
+            "attempt": "at2",
+            "used": false,
+            "reason": "conflicting_observations",
+            "vote": null
+          }
+        ]
+      },
+      "transferred": {
+        "recommended": "scan.a",
+        "reason": "ranked",
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "1/2"
+        },
+        "observations": [
+          {
+            "attempt": "at0",
+            "used": false,
+            "reason": "conflicting_observations",
+            "vote": null
+          },
+          {
+            "attempt": "at1",
+            "used": false,
+            "reason": "conflicting_observations",
+            "vote": null
+          },
+          {
+            "attempt": "at2",
+            "used": false,
+            "reason": "conflicting_observations",
+            "vote": null
+          }
+        ]
+      },
+      "withdrawn_control": {
+        "recommended": "scan.b",
+        "reason": "ranked",
+        "estimates": {
+          "scan.b": "3/4",
+          "scan.a": "1/2"
+        },
+        "observations": [
+          {
+            "attempt": "at0",
+            "used": true,
+            "reason": "counted",
+            "vote": "hit"
+          },
+          {
+            "attempt": "at1",
+            "used": true,
+            "reason": "counted",
+            "vote": "hit"
+          },
+          {
+            "attempt": "at2",
+            "used": false,
+            "reason": "attempt_withdrawn",
+            "vote": null
+          }
+        ]
+      },
+      "ok": true
+    },
+    "direct_hypotheses": {
+      "reason": "direct_observation_required",
+      "recommended": "test.west",
+      "skipped": [
+        {
+          "id": "test.north",
+          "reasons": [
+            "already_attempted"
+          ]
+        },
+        {
+          "id": "test.south",
+          "reasons": [
+            "already_attempted"
+          ]
+        }
+      ],
+      "remaining": [
+        "west"
+      ],
+      "methods": [
+        "read.north",
+        "read.south",
+        "read.west"
+      ],
+      "measured": [
+        "test.north",
+        "test.south"
+      ],
+      "normal_row": {
+        "id": "test.north",
+        "seconds": 2,
+        "cost": 1,
+        "risk": 1,
+        "hypotheses": [
+          "north",
+          "south",
+          "west"
+        ],
+        "remaining_hypotheses": [
+          "north",
+          "south",
+          "west"
+        ],
+        "separated_pairs": 2,
+        "gain": 2.0,
+        "score": 0.5,
+        "method": "read.north",
+        "hits": 0,
+        "sources": 0,
+        "estimate": "1/2"
+      },
+      "direct_row": {
+        "id": "test.west",
+        "required_outcome": "on",
+        "hypotheses": [
+          "north",
+          "south",
+          "west"
+        ],
+        "remaining_hypotheses": [
+          "west"
+        ],
+        "gain": 0.0,
+        "score": 0.5,
+        "seconds": 2,
+        "cost": 3,
+        "risk": 1,
+        "method": "read.west",
+        "hits": 0,
+        "sources": 0,
+        "estimate": "1/2"
+      },
+      "handoff_hypotheses": [
+        "north",
+        "south",
+        "west"
+      ],
+      "reduced_list_error": "version, conditions and hypotheses must match the experiment",
+      "after_full_list": "already_confirmed",
+      "ok": true
+    },
+    "method_identity": {
+      "reason": "direct_observation_required",
+      "recommended": "test.west",
+      "skipped": [
+        {
+          "id": "test.north",
+          "reasons": [
+            "already_attempted"
+          ]
+        },
+        {
+          "id": "test.south",
+          "reasons": [
+            "already_attempted"
+          ]
+        }
+      ],
+      "remaining": [
+        "west"
+      ],
+      "methods": [
+        "read.north",
+        "read.south",
+        "read.west"
+      ],
+      "measured": [
+        "test.north",
+        "test.south"
+      ],
+      "ok": true
+    }
+  },
+  "differences": []
+}
+
+stderr literal bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+=== rollback-tree ===
+cwd: %LAB%
+command: "C:\Program Files\Git\usr\bin\sh.exe" %REPO%\artifacts\cn-271\accepted\ROLLBACK.sh %LAB%\tx-rc2
+exit: 0
+stdout literal bytes=81 sha256=84f977b46591a7e6992da6b1f0f7b47397feb2281031410e1d0b5996e4af5aca
+RESTORED 2.7.0 b732e46df5ea5f8b173cbd6f999240a7c69ffd988108610cee356b6a08fa05c6
+
+stderr literal bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+=== ROLLBACK ===
+cwd: %LAB%\tx-rc2
+command: %LAB%\v\Scripts\python.exe -B -X utf8 %REPO%\.work\CN271-T4\reviews\270\review_270.py --repo . --product-only --check
+exit: 2
+stdout literal bytes=4920 sha256=783e22be986c24c76cca68e12973588c04844e2caaa20cf2cfd87c1a659993cc
+{
+  "version": "2.7.0",
+  "python": "3.13.9",
+  "probes": {
+    "history_conflict": {
+      "before": {
+        "recommended": "scan.a",
+        "reason": "ranked",
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "1/2"
+        },
+        "observations": []
+      },
+      "local": {
+        "recommended": null,
+        "reason": "conflicting_observations",
+        "estimates": {},
+        "observations": [
+          {
+            "attempt": "at0",
+            "used": false,
+            "reason": "conflicting_observations",
+            "vote": null
+          },
+          {
+            "attempt": "at1",
+            "used": false,
+            "reason": "conflicting_observations",
+            "vote": null
+          },
+          {
+            "attempt": "at2",
+            "used": false,
+            "reason": "conflicting_observations",
+            "vote": null
+          }
+        ]
+      },
+      "transferred": {
+        "recommended": "scan.b",
+        "reason": "ranked",
+        "estimates": {
+          "scan.b": "3/5",
+          "scan.a": "1/2"
+        },
+        "observations": [
+          {
+            "attempt": "at0",
+            "used": true,
+            "reason": "counted",
+            "vote": "hit"
+          },
+          {
+            "attempt": "at1",
+            "used": true,
+            "reason": "counted",
+            "vote": "hit"
+          },
+          {
+            "attempt": "at2",
+            "used": true,
+            "reason": "counted",
+            "vote": "miss"
+          }
+        ]
+      },
+      "withdrawn_control": {
+        "recommended": "scan.b",
+        "reason": "ranked",
+        "estimates": {
+          "scan.b": "3/4",
+          "scan.a": "1/2"
+        },
+        "observations": [
+          {
+            "attempt": "at0",
+            "used": true,
+            "reason": "counted",
+            "vote": "hit"
+          },
+          {
+            "attempt": "at1",
+            "used": true,
+            "reason": "counted",
+            "vote": "hit"
+          },
+          {
+            "attempt": "at2",
+            "used": false,
+            "reason": "attempt_withdrawn",
+            "vote": null
+          }
+        ]
+      },
+      "ok": false
+    },
+    "direct_hypotheses": {
+      "reason": "direct_observation_required",
+      "recommended": "test.west",
+      "skipped": [
+        {
+          "id": "test.north",
+          "reasons": [
+            "already_attempted"
+          ]
+        },
+        {
+          "id": "test.south",
+          "reasons": [
+            "already_attempted"
+          ]
+        }
+      ],
+      "remaining": [
+        "west"
+      ],
+      "methods": [
+        "read.north",
+        "read.south",
+        "read.west"
+      ],
+      "measured": [
+        "test.north",
+        "test.south"
+      ],
+      "normal_row": {
+        "id": "test.north",
+        "seconds": 2,
+        "cost": 1,
+        "risk": 1,
+        "hypotheses": [
+          "north",
+          "south",
+          "west"
+        ],
+        "remaining_hypotheses": [
+          "north",
+          "south",
+          "west"
+        ],
+        "separated_pairs": 2,
+        "gain": 2.0,
+        "score": 0.5,
+        "method": "read.north",
+        "hits": 0,
+        "sources": 0,
+        "estimate": "1/2"
+      },
+      "direct_row": {
+        "id": "test.west",
+        "required_outcome": "on",
+        "remaining_hypotheses": [
+          "west"
+        ],
+        "gain": 0.0,
+        "score": 0.5,
+        "seconds": 2,
+        "cost": 3,
+        "risk": 1,
+        "method": "read.west",
+        "hits": 0,
+        "sources": 0,
+        "estimate": "1/2"
+      },
+      "handoff_hypotheses": [
+        "north",
+        "south",
+        "west"
+      ],
+      "reduced_list_error": "version, conditions and hypotheses must match the experiment",
+      "after_full_list": "already_confirmed",
+      "ok": false
+    },
+    "method_identity": {
+      "reason": "already_attempted",
+      "recommended": null,
+      "skipped": [
+        {
+          "id": "test.north",
+          "reasons": [
+            "already_attempted"
+          ]
+        },
+        {
+          "id": "test.south",
+          "reasons": [
+            "already_attempted"
+          ]
+        },
+        {
+          "id": "test.west",
+          "reasons": [
+            "already_attempted"
+          ]
+        }
+      ],
+      "remaining": [
+        "west"
+      ],
+      "methods": [
+        "read.north",
+        "read.south",
+        "read.west"
+      ],
+      "measured": [
+        "test.north",
+        "test.south"
+      ],
+      "ok": false
+    }
+  },
+  "differences": [
+    "history_conflict",
+    "direct_hypotheses",
+    "method_identity"
+  ]
+}
+
+stderr literal bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+=== rollback-zip ===
+cwd: %LAB%
+command: "C:\Program Files\Git\usr\bin\sh.exe" %REPO%\artifacts\cn-271\accepted\ROLLBACK.sh %LAB%\rc2-copy.zip
+exit: 0
+stdout literal bytes=81 sha256=84f977b46591a7e6992da6b1f0f7b47397feb2281031410e1d0b5996e4af5aca
+RESTORED 2.7.0 b732e46df5ea5f8b173cbd6f999240a7c69ffd988108610cee356b6a08fa05c6
+
+stderr literal bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+=== reapply ===
+cwd: %LAB%\tx-rc2
+command: git -c core.autocrlf=false apply --whitespace=error-all %REPO%\artifacts\cn-271\accepted\DIFF_FILE.patch
+exit: 0
+stdout literal bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+stderr literal bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+=== clean-after ===
+cwd: %LAB%\tx-rc2
+command: %LAB%\v\Scripts\python.exe -I -B -X utf8 %REPO%\.work\CN271-T4\check_271.py --repo . --stage after
+exit: 0
+stdout literal bytes=394 sha256=d221fd9ae30da077e6acd934f56b6e22279c8c5ca36df96b558244b4268383e0
+{
+  "checks": {
+    "direct_hypotheses": true,
+    "history_conflict": true,
+    "method_identity": true,
+    "methods_note_rank": true,
+    "methods_one_probe": true,
+    "methods_score": true,
+    "transfer_controls": true,
+    "version": true
+  },
+  "differences": [],
+  "errors": [],
+  "expected_version": "2.7.1",
+  "ok": true,
+  "stage": "after",
+  "version": "2.7.1"
+}
+
+stderr literal bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+

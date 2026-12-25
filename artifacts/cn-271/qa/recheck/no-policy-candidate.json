@@ -1,0 +1,14 @@
+{
+  "cwd": "$Q",
+  "args": [
+    "$Q\\env\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "$QA\\no_policy.py",
+    "compare",
+    "$Q\\control"
+  ],
+  "exit": 0
+}

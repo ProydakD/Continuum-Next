@@ -1,0 +1,14 @@
+{
+  "args": [
+    "git",
+    "-c",
+    "core.autocrlf=false",
+    "apply",
+    "%REPO%\\artifacts\\cn-271\\f2\\direct.patch"
+  ],
+  "cwd": "%USERPROFILE%\\AppData\\Local\\Temp\\F2-replay-kk5neril",
+  "utc": "2026-12-24T16:00:09.334410+00:00",
+  "duration": 0.04659104347229004,
+  "code": 0,
+  "expected": 0
+}

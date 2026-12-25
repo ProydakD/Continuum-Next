@@ -1,0 +1,15 @@
+test_same_conflict_through_store_cli_and_stdio (__main__.HistoryTransport.test_same_conflict_through_store_cli_and_stdio) ... Executing <Task pending name='Task-2' coro=<HistoryTransport.test_same_conflict_through_store_cli_and_stdio() running at tests/test_271_history.py:171> cb=[_run_until_complete_cb() at %USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py:181] created at %USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py:100> took 2.431 seconds
+Executing <Task pending name='Task-2' coro=<HistoryTransport.test_same_conflict_through_store_cli_and_stdio() running at tests/test_271_history.py:176> wait_for=<Future pending cb=[_chain_future.<locals>._call_check_cancel() at %USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\futures.py:384, Task.task_wakeup()] created at %USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py:459> cb=[_run_until_complete_cb() at %USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py:181, <1 more>, WorkerThread.stop()] created at %USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py:100> took 0.187 seconds
+ok
+test_alias_does_not_remove_other_methods_or_clean_votes_in_other_tasks (__main__.ObservationTransfer.test_alias_does_not_remove_other_methods_or_clean_votes_in_other_tasks) ... ok
+test_blocking_conflicts_keep_priority_over_observation_conflict (__main__.ObservationTransfer.test_blocking_conflicts_keep_priority_over_observation_conflict) ... ok
+test_conflict_requires_valid_measurement_but_not_a_vote_label (__main__.ObservationTransfer.test_conflict_requires_valid_measurement_but_not_a_vote_label) ... ok
+test_counterexample_after_first_page_invalidates_earlier_votes (__main__.ObservationTransfer.test_counterexample_after_first_page_invalidates_earlier_votes) ... ok
+test_different_labels_and_order_with_equal_exclusions_are_not_a_conflict (__main__.ObservationTransfer.test_different_labels_and_order_with_equal_exclusions_are_not_a_conflict) ... ok
+test_measurement_checks_precede_conflict_detection (__main__.ObservationTransfer.test_measurement_checks_precede_conflict_detection) ... ok
+test_no_majority_vote_and_recovery_only_on_new_snapshot (__main__.ObservationTransfer.test_no_majority_vote_and_recovery_only_on_new_snapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 7.263s
+
+OK

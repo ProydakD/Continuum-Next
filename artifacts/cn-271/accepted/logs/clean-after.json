@@ -1,0 +1,19 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "%REPO%\\.work\\CN271-T4\\check_271.py",
+    "--repo",
+    ".",
+    "--stage",
+    "after"
+  ],
+  "cwd": "%LAB%\\tx-rc2",
+  "utc": "2026-12-24T16:10:36.169823+00:00",
+  "duration": 14.946166753768921,
+  "code": 0,
+  "expected": 0
+}

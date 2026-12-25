@@ -1,0 +1,6 @@
+prepare OK
+run OK
+metrics OK
+Counter({'assigned': 72000, 'changed_plan_hash': 72000, 'changed_snapshot_hash': 72000}) 90
+sensitivity OK
+{'solvable': 2160, 'N1': 1843, 'RESET': 1812, 'wins': 184, 'losses': 153, 'ties': 1823, 'delta_pp': 1.4352} {'solvable': 12960, 'N1': 11159, 'RESET': 10794, 'wins': 1273, 'losses': 908, 'ties': 10779, 'delta_pp': 2.8164}

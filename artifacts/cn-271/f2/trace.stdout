@@ -1,0 +1,12 @@
+3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)] 2.7.1
+continuum_next/planning.py 0cc3f89b6528d3a4fef14674426559eb7de716dc34275fd50d9f10e4b3654837
+continuum_next/planning_history.py d3fd39c66ffecd84829b8eccdcb853a36c6c6360e20aa5340b19bb5c1b616ede
+examples/planning_session.py cefc47d3f4b43f5f3b39be08255d2b3f5d78c8345d2a084bb8bc674c7f14d76c
+direct_observation_required-score 2637 f91e24541652d8e41152c71f9823860ca6d9eab044bd14edd2535004875e55f8 {'id': 'test.west', 'required_outcome': 'on', 'hypotheses': ['north', 'south', 'west'], 'remaining_hypotheses': ['west'], 'gain': 0.0, 'score': 0.0, 'seconds': 2, 'cost': 3, 'risk': 1, 'method': 'read.west', 'hits': 0, 'sources': 0, 'estimate': '1/2'}
+direct_observation_required-one_probe 2641 87a72f3fc6bb477d670454d402a8dc4eee208fa73ff1ba65e6c4b60947a72f11 {'id': 'test.west', 'required_outcome': 'on', 'hypotheses': ['north', 'south', 'west'], 'remaining_hypotheses': ['west'], 'gain': 0.0, 'score': 0.0, 'seconds': 2, 'cost': 3, 'risk': 1, 'method': 'read.west', 'hits': 0, 'sources': 0, 'estimate': '1/2'}
+direct_observation_required-note_rank 2641 5dcdb64ff9f7b297cf5b035a20d6bf3bc69121c71eafaf05256b7301ca75df66 {'id': 'test.west', 'required_outcome': 'on', 'hypotheses': ['north', 'south', 'west'], 'remaining_hypotheses': ['west'], 'gain': 0.0, 'score': 0.5, 'seconds': 2, 'cost': 3, 'risk': 1, 'method': 'read.west', 'hits': 0, 'sources': 0, 'estimate': '1/2'}
+truncated {'revision': 4, 'events': 7, 'anchor': 'be45fef336e778fcb0a7f0bfd043081a212e08b74c918abaf00329569a4a92a8', 'index_ready': True} unchanged
+already_confirmed-score 3152 a4a826f0904a5ca6045b5ccce9c58e5c1d2751679438e74ad8ce3e08be3f9343 {'attempt': 'trial.west', 'evidence_id': 'sample.west', 'experiment': 'test.west'}
+already_confirmed-one_probe 3156 b5480cdbea5b6ce56541436230a6c206075aeb77df6ca4102bd2da835c208014 {'attempt': 'trial.west', 'evidence_id': 'sample.west', 'experiment': 'test.west'}
+already_confirmed-note_rank 3156 f02655514b4677524d77769a74bbdf74a5a7f87822402862e4f862c541a16bef {'attempt': 'trial.west', 'evidence_id': 'sample.west', 'experiment': 'test.west'}
+stale source changed; review impact before accepting conclusions {'revision': 5, 'events': 8, 'anchor': '6665f47e3e1213a9a54cc22f6ab78b236edc73c672dcf2d74ab002eca72ad941', 'index_ready': True}

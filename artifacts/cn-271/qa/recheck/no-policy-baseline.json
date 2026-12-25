@@ -1,0 +1,14 @@
+{
+  "cwd": "$Q",
+  "args": [
+    "$Q\\ref\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "$QA\\no_policy.py",
+    "seed",
+    "$Q\\control"
+  ],
+  "exit": 0
+}

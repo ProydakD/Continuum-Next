@@ -1,0 +1,21 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_271_identity.py",
+    "-v"
+  ],
+  "cwd": "%LAB%\\rc2",
+  "utc": "2026-12-24T16:09:12.231501+00:00",
+  "duration": 0.5613327026367188,
+  "code": 1,
+  "expected": 1
+}

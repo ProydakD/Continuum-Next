@@ -1,0 +1,14 @@
+{
+  "cwd": "$Q",
+  "args": [
+    "uv",
+    "pip",
+    "install",
+    "--offline",
+    "--python",
+    "$Q\\ref\\Scripts\\python.exe",
+    "$BASE\\artifacts\\cn-270\\continuum_next-2.7.0-py3-none-any.whl[ast,mcp,pilot]",
+    "httpx==0.28.1"
+  ],
+  "exit": 0
+}

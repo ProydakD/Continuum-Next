@@ -1,0 +1,21 @@
+{
+  "args": [
+    "%LAB%\\install\\env\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "%REPO%\\.work\\CN271-T4\\check_compat.py",
+    "--repo",
+    "%LAB%\\candidate",
+    "--expect",
+    "2.7.1",
+    "--wheel",
+    "%REPO%\\artifacts\\cn-271\\wheel\\continuum_next-2.7.1-py3-none-any.whl"
+  ],
+  "cwd": "%LAB%\\install",
+  "utc": "2026-12-24T15:58:57.688707+00:00",
+  "duration": 1.6036572456359863,
+  "code": 0,
+  "expected": 0
+}

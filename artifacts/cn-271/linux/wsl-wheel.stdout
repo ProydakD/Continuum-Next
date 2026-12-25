@@ -1,0 +1,10 @@
+command: -I -c import sys,continuum_next as c,mcp;from importlib.metadata import version;from pathlib import Path;print(sys.version,c.__version__,version('mcp'));assert c.__version__=='2.7.1' and Path(c.__file__).is_relative_to(sys.prefix)
+3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0] 2.7.1 2.3.0
+exit: 0
+command: -m unittest discover -v -s tests -p test_271*.py
+exit: 0
+command: -m unittest discover -v -s tests -p test_261_scope.py
+exit: 0
+command: -m examples.planning_session demo
+{"empty": "test.north", "with_history": "test.south", "current_unchanged": true, "baseline": null, "remaining": ["west"], "requested": "test.west", "reason": "direct_observation_required", "verified": false, "premature_finish": "blocked", "measured": {"revision": 7, "outcome": "on"}, "proof": {"attempt": "trial.west", "evidence_id": "sample.west", "experiment": "test.west"}, "completion": "verified", "audit": {"workspace": "lab", "tasks": 2, "events": 12, "anchor": "3faab82861cd59d3b829cb70b5c7bae03ddcedff2d9ac004c64ca08bf54a19b5"}}
+exit: 0

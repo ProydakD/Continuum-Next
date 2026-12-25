@@ -1,0 +1,21 @@
+[
+  "%LAB%\\v\\Scripts\\python.exe",
+  "-B",
+  "-X",
+  "utf8",
+  "-m",
+  "experiments.cn_trials",
+  "prepare",
+  "--series",
+  "holdout",
+  "--seed",
+  "27061224",
+  "--jobs",
+  "6",
+  "--run",
+  "%LAB%\\p3-rc2\\public",
+  "--private",
+  "%LAB%\\p3-rc2\\private",
+  "--fix261",
+  "%LAB%\\p3-rc2\\fix261"
+]

@@ -1,0 +1,15 @@
+{
+  "args": [
+    "git",
+    "-c",
+    "core.autocrlf=false",
+    "apply",
+    "--whitespace=error",
+    "%REPO%\\artifacts\\cn-271\\f3\\planning.patch"
+  ],
+  "cwd": "%REPO%\\artifacts\\cn-271\\f3\\tmpwzohs77x",
+  "utc": "2026-12-24T15:59:07.317266+00:00",
+  "duration": 0.03479909896850586,
+  "code": 0,
+  "expected": 0
+}

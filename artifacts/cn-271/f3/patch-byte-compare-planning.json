@@ -1,0 +1,17 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-c",
+    "from pathlib import Path; import sys,hashlib; expected,actual=(Path(n).read_bytes() for n in sys.argv[1:]); print(hashlib.sha256(actual).hexdigest()); assert expected==actual",
+    "%LAB%\\candidate\\continuum_next\\planning.py",
+    "%REPO%\\artifacts\\cn-271\\f3\\tmp26tx9_dt\\continuum_next\\planning.py"
+  ],
+  "cwd": "%REPO%\\artifacts\\cn-271\\f3\\tmp26tx9_dt",
+  "utc": "2026-12-24T15:58:53.850737+00:00",
+  "duration": 0.09764289855957031,
+  "code": 1,
+  "expected": 0
+}

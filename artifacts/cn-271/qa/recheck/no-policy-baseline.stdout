@@ -1,0 +1,221 @@
+{
+  "version": "2.7.0",
+  "answers": {
+    "score.direct=False.compare=False": {
+      "sha256": "9ea70db76aafe1e6efe2d1726e3e715189e5a3905b028ae14b727c4d5d8a988d",
+      "reason": null,
+      "recommended": null,
+      "remaining": [
+        "jade",
+        "lime",
+        "plum"
+      ],
+      "attempts": {
+        "a": [
+          "conflicting_observations"
+        ],
+        "b": [
+          "conflicting_observations"
+        ]
+      }
+    },
+    "score.direct=False.compare=True": {
+      "sha256": "b511d87939d90a6996d7167c1bf0b0751da7ddf21ac9281371e943d4aed7c2d8",
+      "reason": null,
+      "recommended": null,
+      "remaining": [
+        "jade",
+        "lime",
+        "plum"
+      ],
+      "attempts": {
+        "a": [
+          "conflicting_observations"
+        ],
+        "b": [
+          "conflicting_observations"
+        ]
+      }
+    },
+    "score.direct=True.compare=False": {
+      "sha256": "0ce27b55dd3f7f5190cce7b9ea173c28c0b0d622fe4f235c010dddb5bd7f1aa8",
+      "reason": "conflicting_observations",
+      "recommended": null,
+      "remaining": [
+        "jade",
+        "lime",
+        "plum"
+      ],
+      "attempts": {
+        "a": [
+          "conflicting_observations"
+        ],
+        "b": [
+          "conflicting_observations"
+        ]
+      }
+    },
+    "score.direct=True.compare=True": {
+      "sha256": "faa18dab49b56f778a1eee3321b33f9a0de562f173ebe96c20a4b9f902c1fc9e",
+      "reason": "conflicting_observations",
+      "recommended": null,
+      "remaining": [
+        "jade",
+        "lime",
+        "plum"
+      ],
+      "attempts": {
+        "a": [
+          "conflicting_observations"
+        ],
+        "b": [
+          "conflicting_observations"
+        ]
+      }
+    },
+    "one_probe.direct=False.compare=False": {
+      "sha256": "1db0d0c37e30f7302da1af51c55679898831df1444b0d18b25f726a84e419ca6",
+      "reason": null,
+      "recommended": null,
+      "remaining": [
+        "jade",
+        "lime",
+        "plum"
+      ],
+      "attempts": {
+        "a": [
+          "conflicting_observations"
+        ],
+        "b": [
+          "conflicting_observations"
+        ]
+      }
+    },
+    "one_probe.direct=False.compare=True": {
+      "sha256": "a7438b1adef03f67562cd755a65947555d7b42365b3d8917c31cea69bdaa3fcb",
+      "reason": null,
+      "recommended": null,
+      "remaining": [
+        "jade",
+        "lime",
+        "plum"
+      ],
+      "attempts": {
+        "a": [
+          "conflicting_observations"
+        ],
+        "b": [
+          "conflicting_observations"
+        ]
+      }
+    },
+    "one_probe.direct=True.compare=False": {
+      "sha256": "8d47f1ed9d83b9c47a21b236fe7de3437cc57cfecee81645ecf0e8305cf70b6c",
+      "reason": "conflicting_observations",
+      "recommended": null,
+      "remaining": [
+        "jade",
+        "lime",
+        "plum"
+      ],
+      "attempts": {
+        "a": [
+          "conflicting_observations"
+        ],
+        "b": [
+          "conflicting_observations"
+        ]
+      }
+    },
+    "one_probe.direct=True.compare=True": {
+      "sha256": "470636c4cecd42b30efa6af9b91dace5467083001723e1e409c361f6b44ddf3b",
+      "reason": "conflicting_observations",
+      "recommended": null,
+      "remaining": [
+        "jade",
+        "lime",
+        "plum"
+      ],
+      "attempts": {
+        "a": [
+          "conflicting_observations"
+        ],
+        "b": [
+          "conflicting_observations"
+        ]
+      }
+    },
+    "note_rank.direct=False.compare=False": {
+      "sha256": "01d75c11571ab1e115f9540ed638e2900671cb0a9de84cd9fd85cb101b209a6d",
+      "reason": "conflicting_observations",
+      "recommended": null,
+      "remaining": [
+        "jade",
+        "lime",
+        "plum"
+      ],
+      "attempts": {
+        "a": [
+          "conflicting_observations"
+        ],
+        "b": [
+          "conflicting_observations"
+        ]
+      }
+    },
+    "note_rank.direct=False.compare=True": {
+      "sha256": "d7a61031dd3edec511a153555a79555f51d8c14e856f0723696b5330fc17e9e5",
+      "reason": "conflicting_observations",
+      "recommended": null,
+      "remaining": [
+        "jade",
+        "lime",
+        "plum"
+      ],
+      "attempts": {
+        "a": [
+          "conflicting_observations"
+        ],
+        "b": [
+          "conflicting_observations"
+        ]
+      }
+    },
+    "note_rank.direct=True.compare=False": {
+      "sha256": "cbd4ad03e208e29fb0b61197fddec39c378f9f3d7d222e1e4153ce5edd62e8f5",
+      "reason": "conflicting_observations",
+      "recommended": null,
+      "remaining": [
+        "jade",
+        "lime",
+        "plum"
+      ],
+      "attempts": {
+        "a": [
+          "conflicting_observations"
+        ],
+        "b": [
+          "conflicting_observations"
+        ]
+      }
+    },
+    "note_rank.direct=True.compare=True": {
+      "sha256": "361deb105a0991f0184cb71c9ab63a9461322f023c8ff92177a13c1eb74d7d07",
+      "reason": "conflicting_observations",
+      "recommended": null,
+      "remaining": [
+        "jade",
+        "lime",
+        "plum"
+      ],
+      "attempts": {
+        "a": [
+          "conflicting_observations"
+        ],
+        "b": [
+          "conflicting_observations"
+        ]
+      }
+    }
+  }
+}

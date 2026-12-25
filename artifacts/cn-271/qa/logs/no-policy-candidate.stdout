@@ -1,0 +1,279 @@
+{
+  "version": "2.7.1",
+  "comparisons": 12,
+  "mismatches": 8,
+  "diff": {
+    "score.direct=True.compare=False": {
+      "expected": {
+        "attempts": {
+          "a": [
+            "conflicting_observations"
+          ],
+          "b": [
+            "conflicting_observations"
+          ]
+        },
+        "reason": "conflicting_observations",
+        "recommended": null,
+        "remaining": [
+          "jade",
+          "lime",
+          "plum"
+        ],
+        "sha256": "f2d7cd825f9d040b6b7b13918f3fce70337d8c7fe1071766c31eb6ee7ca26b3c"
+      },
+      "actual": {
+        "sha256": "9243d797da84c04e0ebb2b97d436a6d365f0e495efb3ea4e5bcd59873102b2d3",
+        "reason": "review_attempt_source",
+        "recommended": null,
+        "remaining": [
+          "plum"
+        ],
+        "attempts": {
+          "a": [],
+          "b": [
+            "missing_evidence"
+          ]
+        }
+      }
+    },
+    "score.direct=True.compare=True": {
+      "expected": {
+        "attempts": {
+          "a": [
+            "conflicting_observations"
+          ],
+          "b": [
+            "conflicting_observations"
+          ]
+        },
+        "reason": "conflicting_observations",
+        "recommended": null,
+        "remaining": [
+          "jade",
+          "lime",
+          "plum"
+        ],
+        "sha256": "337dbcc402e6ca06d33a70af812eaeb31ffd62afd82eb33d3d89578255a03312"
+      },
+      "actual": {
+        "sha256": "a83794ce08463307a38c8472d84f3c5c4161ef6e98073a95fbe27bb0e8ed5208",
+        "reason": "review_attempt_source",
+        "recommended": null,
+        "remaining": [
+          "plum"
+        ],
+        "attempts": {
+          "a": [],
+          "b": [
+            "missing_evidence"
+          ]
+        }
+      }
+    },
+    "one_probe.direct=True.compare=False": {
+      "expected": {
+        "attempts": {
+          "a": [
+            "conflicting_observations"
+          ],
+          "b": [
+            "conflicting_observations"
+          ]
+        },
+        "reason": "conflicting_observations",
+        "recommended": null,
+        "remaining": [
+          "jade",
+          "lime",
+          "plum"
+        ],
+        "sha256": "de9f3b54b1996ce18547740127611aeca9ae560fa02ad8985e374c4764dc2020"
+      },
+      "actual": {
+        "sha256": "9460ec9008ba9f969b80783718ce87a91a20aa9e22f9f50e59a9201b77e435e2",
+        "reason": "review_attempt_source",
+        "recommended": null,
+        "remaining": [
+          "plum"
+        ],
+        "attempts": {
+          "a": [],
+          "b": [
+            "missing_evidence"
+          ]
+        }
+      }
+    },
+    "one_probe.direct=True.compare=True": {
+      "expected": {
+        "attempts": {
+          "a": [
+            "conflicting_observations"
+          ],
+          "b": [
+            "conflicting_observations"
+          ]
+        },
+        "reason": "conflicting_observations",
+        "recommended": null,
+        "remaining": [
+          "jade",
+          "lime",
+          "plum"
+        ],
+        "sha256": "d78f8cd519d89c08127d7cf3931d9c55fc2c61996410364e4c64ee950c3a93b1"
+      },
+      "actual": {
+        "sha256": "e8c4d76170b19308508f00f4e7a67e7d0521fd8aa630802726f8154614979c79",
+        "reason": "review_attempt_source",
+        "recommended": null,
+        "remaining": [
+          "plum"
+        ],
+        "attempts": {
+          "a": [],
+          "b": [
+            "missing_evidence"
+          ]
+        }
+      }
+    },
+    "note_rank.direct=False.compare=False": {
+      "expected": {
+        "attempts": {
+          "a": [
+            "conflicting_observations"
+          ],
+          "b": [
+            "conflicting_observations"
+          ]
+        },
+        "reason": "conflicting_observations",
+        "recommended": null,
+        "remaining": [
+          "jade",
+          "lime",
+          "plum"
+        ],
+        "sha256": "fc50df69aeef14cd6c1286821af71e62727c08a0750e74dc05d766efda9e37e8"
+      },
+      "actual": {
+        "sha256": "d6fa46402084af8974f9b5bf94827b39a26854e8e2a67ae050e7336907709f3d",
+        "reason": "review_attempt_source",
+        "recommended": null,
+        "remaining": [
+          "plum"
+        ],
+        "attempts": {
+          "a": [],
+          "b": [
+            "missing_evidence"
+          ]
+        }
+      }
+    },
+    "note_rank.direct=False.compare=True": {
+      "expected": {
+        "attempts": {
+          "a": [
+            "conflicting_observations"
+          ],
+          "b": [
+            "conflicting_observations"
+          ]
+        },
+        "reason": "conflicting_observations",
+        "recommended": null,
+        "remaining": [
+          "jade",
+          "lime",
+          "plum"
+        ],
+        "sha256": "bf9b86a5f0f2c3cdea82ff483ca3c0b02249a4d82a418478efff548e0f507d4d"
+      },
+      "actual": {
+        "sha256": "fefa9edaeb1ce53ffb5e8b9b6b5548b49777167fea2bc964a70d725233d2b056",
+        "reason": "review_attempt_source",
+        "recommended": null,
+        "remaining": [
+          "plum"
+        ],
+        "attempts": {
+          "a": [],
+          "b": [
+            "missing_evidence"
+          ]
+        }
+      }
+    },
+    "note_rank.direct=True.compare=False": {
+      "expected": {
+        "attempts": {
+          "a": [
+            "conflicting_observations"
+          ],
+          "b": [
+            "conflicting_observations"
+          ]
+        },
+        "reason": "conflicting_observations",
+        "recommended": null,
+        "remaining": [
+          "jade",
+          "lime",
+          "plum"
+        ],
+        "sha256": "b4728e54aee6370594e028478985975b1b256780903b7c65fb8d0ffb874c336c"
+      },
+      "actual": {
+        "sha256": "85ce2cae34368c241729cd9506ad6e5a30df89958e447997818507d3963ddb9c",
+        "reason": "review_attempt_source",
+        "recommended": null,
+        "remaining": [
+          "plum"
+        ],
+        "attempts": {
+          "a": [],
+          "b": [
+            "missing_evidence"
+          ]
+        }
+      }
+    },
+    "note_rank.direct=True.compare=True": {
+      "expected": {
+        "attempts": {
+          "a": [
+            "conflicting_observations"
+          ],
+          "b": [
+            "conflicting_observations"
+          ]
+        },
+        "reason": "conflicting_observations",
+        "recommended": null,
+        "remaining": [
+          "jade",
+          "lime",
+          "plum"
+        ],
+        "sha256": "9b3e89e3df3682a7fec00e56162f6cc894d8be8a79185df8eb88db5e61816512"
+      },
+      "actual": {
+        "sha256": "7a1366584f8f1ff30b7ff0ce7297d4003da10329db48677891505b17e4733267",
+        "reason": "review_attempt_source",
+        "recommended": null,
+        "remaining": [
+          "plum"
+        ],
+        "attempts": {
+          "a": [],
+          "b": [
+            "missing_evidence"
+          ]
+        }
+      }
+    }
+  }
+}

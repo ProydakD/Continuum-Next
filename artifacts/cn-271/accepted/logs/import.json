@@ -1,0 +1,14 @@
+{
+  "args": [
+    "%LAB%\\install-rc2\\env\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-c",
+    "import continuum_next as m,sys; from pathlib import Path; print(m.__file__,m.__version__);assert m.__version__==\"2.7.1\" and Path(m.__file__).is_relative_to(Path(sys.prefix))"
+  ],
+  "cwd": "%LAB%\\install-rc2",
+  "utc": "2026-12-24T16:09:32.037570+00:00",
+  "duration": 0.5651140213012695,
+  "code": 0,
+  "expected": 0
+}

@@ -1,0 +1,12 @@
+{
+  "cwd": "$Q",
+  "args": [
+    "uv",
+    "pip",
+    "list",
+    "--offline",
+    "--python",
+    "$Q\\ref\\Scripts\\python.exe"
+  ],
+  "exit": 0
+}

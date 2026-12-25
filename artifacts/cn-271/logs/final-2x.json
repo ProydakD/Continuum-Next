@@ -1,0 +1,21 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_2[67]*.py",
+    "-v"
+  ],
+  "cwd": "%LAB%\\transaction",
+  "utc": "2026-12-24T16:03:26.277569+00:00",
+  "duration": 52.76015663146973,
+  "code": 0,
+  "expected": 0
+}
