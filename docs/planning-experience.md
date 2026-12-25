@@ -23,15 +23,17 @@
 python -B -X utf8 -m examples.planning_session demo
 ```
 
-Без истории выбран `test.north`. Замер только в другой задаче меняет выбор
-на `test.south` без изменения головы основной. После двух отрицательных
+Без истории выбран `test.north`. При калибровке датчик south сработал на
+`bench`, но не на `stage`. В задаче калибровки нужен локальный пересмотр
+(`calibration_review=review_attempt_source`). В основной задаче на `bench`
+выбран `test.south` с оценкой `2/3` без изменения её журнала. После двух отрицательных
 результатов для обычного `score` нет различающей проверки. При явном запросе
 нужен `test.west`, исход `on`. Первая сдача отклоняется. После нового
 `sample.west` и связанного `trial.west` сдача получает `completion=verified`.
 
 ### CLI
 
-Эти команды создают новый каталог с двумя задачами, одной записью калибровки,
+Эти команды создают новый каталог с двумя задачами, двумя замерами калибровки,
 `policy.json` и локальным `watch.json`. Для Python и MCP ниже используйте
 **тот же** каталог до изменения файла `archive`.
 
@@ -42,6 +44,7 @@ $cli = @('-B','-X','utf8','-m','continuum_next','--json','--db',"$env:BENCH\benc
 $plan = @('recommend',$ids.task_id,'--version','v1','--conditions','bench','--policy',"$env:BENCH\policy.json",'--objective','note_rank','--direct-confirmation','--compare-history')
 $answer = python @cli @plan | ConvertFrom-Json
 $answer.recommended
+$answer.ranked[0].estimate
 $answer.history_effect
 ```
 
@@ -59,7 +62,7 @@ key = policy["task_id"]
 options = dict(version="v1", conditions="bench", policy=policy,
                objective="note_rank", direct_confirmation=True, compare_history=True)
 answer = db.recommend(key, **options)
-print(answer["recommended"], answer["history_effect"]["without_attempts"])
+print(answer["recommended"], answer["ranked"][0]["estimate"], answer["history_effect"]["without_attempts"])
 while answer["next_offset"] is not None:
     answer = db.recommend(key, **options, snapshot=answer["snapshot"], offset=answer["next_offset"])
     print(answer["observations"])
@@ -103,10 +106,39 @@ async def main():
         reply = await client.call_tool("continuum_recommend", args)
         if reply.is_error:
             raise RuntimeError("Не удалось получить текущий снимок")
-        print(reply.structured_content["recommended"], reply.structured_content["snapshot"])
+        answer = reply.structured_content
+        print(answer["recommended"], answer["ranked"][0]["estimate"], answer["snapshot"])
 
 asyncio.run(main())
 ```
+
+### Как различаются конфликт и другой контекст
+
+Во всех трёх интерфейсах с 2.7.2 **только для явно связанного метода из другой
+задачи** проверяется, применимы ли свидетельства противоположного знака к цели.
+В 2.7.1 уже наличие обоих знаков в журнале мешало переносу. Теперь каждый
+действующий факт по тому же тезису проверяется отдельно, даже без попытки
+или вне карты. Отзыв попытки не отзывает свидетельство. Отдельный факт
+может заблокировать голос, но не даёт нового голоса.
+
+Например, для цели `v2/bench` факт из `v1/bench` и факт из `v2/stage`
+не образуют общего контрпримера. Версия проекта берётся из
+`evidence.project_version` либо наследуется от задачи, но не от основного
+вывода правила для его предпосылки. Условия берутся из записи или
+`verification.conditions`. Номер прибора `evidence.version` не меняет версию
+проекта. При [полном основании](applicability.md) возможна повторная сверка
+на новой версии, поэтому старой версии самой по себе недостаточно.
+Если хотя бы один противоположный факт подходит или его нельзя уверенно
+отделить (нет координаты, `git:unresolved`, противоречивая привязка),
+сохраняется `conflicting_evidence`.
+
+Правило симметрично: один зачтённый промах даёт `1/3` вместо `2/3` за попадание.
+Попытка с другой версией или средой остаётся в `observations` с `used=false`
+и `version_changed` или `conditions_changed`. При той же карте `score` и
+`one_probe` показывают оценки, но не выбирают по ним. Даже зачтённый голос
+не меняет глобальное `contested`, счётчики или локальный пересмотр в прошлой
+задаче. У текущей задачи он не заменяет предпосылки, прямое наблюдение
+или собственные основания для строгих `select` и `finish_task`.
 
 ### Отказ при изменении основания
 

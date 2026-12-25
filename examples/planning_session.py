@@ -38,9 +38,10 @@ def experiments():
 def prepare(root: Path):
     root.mkdir(exist_ok=False)
     sources = []
-    for key, value in zip((*SENSORS, "archive"), (b"0", b"0", b"1", b"1"), strict=True):
+    for key, value in zip((*SENSORS, "archive", "stage"), (b"0", b"0", b"1", b"1", b"0"), strict=True):
         (root / key).write_bytes(value)
-        sources.append(dict(kind="file", path=key, source=key, conditions=TARGET["conditions"]))
+        env = "stage" if key == "stage" else TARGET["conditions"]
+        sources.append(dict(kind="file", path=key, source=key, conditions=env))
     watch = dict(workspace="lab", sources=sources)
     (root / "watch.json").write_text(json.dumps(watch), encoding="utf-8")
     store = journal(root)
@@ -65,6 +66,15 @@ def prepare(root: Path):
     return uid, prior, policy
 
 
+def _sample(root, sensor, source, conditions, suffix):
+    sample = (root / source).read_bytes()
+    if sample not in (b"0", b"1"):
+        raise ValueError("unexpected sensor format")
+    return dict(kind="evidence", id=f"sample.{sensor}{suffix}", source=source, claim=sensor,
+                text="Контрольный замер", stance="supports" if sample == b"1" else "contradicts",
+                sha256=sha256(sample).hexdigest(), conditions=conditions, project_version=TARGET["version"])
+
+
 def measure(root: Path, sensor: str, *, archive=False, suffix="", plan=None):
     """Реальная локальная проверка одного заранее известного канала, не исполнение записи."""
     if sensor not in SENSORS or (archive and sensor != "south"):
@@ -75,20 +85,18 @@ def measure(root: Path, sensor: str, *, archive=False, suffix="", plan=None):
     if plan["id"] != f"test.{sensor}":
         raise ValueError("unexpected experiment for this channel")
     source = "archive" if archive else sensor
-    sample = (root / source).read_bytes()
-    if sample not in (b"0", b"1"):
-        raise ValueError("unexpected sensor format")
-    positive = sample == b"1"
-    result = "on" if positive else "off"
-    proof = dict(kind="evidence", id=f"sample.{sensor}{suffix}", source=source, claim=sensor,
-                 text="Контрольный замер", stance="supports" if positive else "contradicts",
-                 sha256=sha256(sample).hexdigest(), conditions=TARGET["conditions"],
-                 project_version=TARGET["version"])
+    proof = _sample(root, sensor, source, TARGET["conditions"], suffix)
+    result = "on" if proof["stance"] == "supports" else "off"
     trial = dict(kind="attempt", id=f"trial.{sensor}{suffix}", experiment=plan["id"],
                  text="Измерение сигнала", hypotheses=plan["hypotheses"], seconds=1, cost=1,
                  source=source, status="observed", result=result, outcome=result,
                  retry_when="Новая серия", evidence_id=proof["id"], **TARGET)
     return [proof, trial]
+
+
+def calibration(root):
+    # В другой среде сигнал отсутствует. Это самостоятельный факт, а не ещё одна попытка.
+    return [*measure(root, "south", archive=True), _sample(root, "south", "stage", "stage", ".stage")]
 
 
 def record(store: Store, uid, revision, entries, *, release=False):
@@ -117,8 +125,9 @@ def demo(root: Path):
     store = journal(root)
     options = dict(objective="note_rank", policy=policy, **TARGET)
     before = store.recommend(uid, **options)
-    record(store, prior, 3, measure(root, "south", archive=True), release=True)
+    record(store, prior, 3, calibration(root), release=True)
     after = store.recommend(uid, **options)
+    local = store.recommend(prior, objective="note_rank", **TARGET)
     revision = record(store, uid, 3, measure(root, "north") + measure(root, "south"))
     normal = store.recommend(uid, **TARGET)
     advice = request_west(store, uid, options)
@@ -139,6 +148,7 @@ def demo(root: Path):
     closed = reader.finish_task(uid, "Сигнал обнаружен", conclusions=["west"],
                                 expected_revision=measured["revision"], **TARGET)
     return dict(empty=before["recommended"], with_history=after["recommended"],
+                estimate=after["ranked"][0]["estimate"], calibration_review=local["reason"],
                 current_unchanged=after["head"] == before["head"], baseline=normal["recommended"],
                 remaining=advice["remaining_hypotheses"], requested=advice["recommended"],
                 reason=advice["reason"], verified=advice["verified"], premature_finish="blocked",
@@ -162,7 +172,7 @@ def main():
     elif args.action == "prepare":
         uid, prior, _ = prepare(args.root)
         store = journal(args.root)
-        record(store, prior, 3, measure(args.root, "south", archive=True), release=True)
+        record(store, prior, 3, calibration(args.root), release=True)
         result = dict(task_id=uid, prior=prior, directory=str(args.root.resolve()))
     else:
         store = journal(args.root, "technician")

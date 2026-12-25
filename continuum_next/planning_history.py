@@ -167,7 +167,48 @@ def conflict_groups(observed, plans, bindings):
                 yield disputed
 
 
-def _measurement_issue(item, attempt, excluded, obs, claim, decisions, measured):
+def _separate_signs(item, claims, evidence, measured, version, conditions):
+    """Знаки, все действующие свидетельства которых заведомо вне целевого среза."""
+    task = item["task"]
+    # Попытка не задаёт координаты факта, но противоречивая ссылка не позволяет
+    # уверенно его отделить. Учитываем и попытки за пределами карты.
+    ambiguous = set()
+    for attempt in item["attempts"]:
+        obs = evidence.get(attempt.get("evidence_id"))
+        if not obs or attempt.get("withdrawal"):
+            continue
+        env = obs.get("conditions") or obs.get("verification", {}).get("conditions")
+        if (attempt["source"] != obs["source"] or attempt["conditions"] != env
+                or attempt["version"] != applicability.project_version(task, obs)):
+            ambiguous.add(obs["id"])
+
+    separate, blocked = set(), set()
+    for obs in evidence.values():
+        claim = claims[obs["claim"]]
+        if (not claim["support_sources"] or not claim["counter_sources"]
+                or obs["withdrawal"] or obs.get("applicability") in UNUSABLE):
+            continue
+        key = obs["claim"], obs["stance"]
+        check = obs.get("verification", {})
+        revision = applicability.project_version(task, obs)
+        if (not revision or revision == "git:unresolved" or obs["id"] in ambiguous
+                or obs.get("binding_conflict") or obs.get("watch_issue")
+                or any(k in obs and k in check and obs[k] != check[k] for k in ("conditions", "source", *IDENTITY))):
+            blocked.add(key)
+            continue
+        # Непригодность сама по себе не доказывает различие. В частности,
+        # complete_basis допускает повторную сверку в новой версии проекта.
+        _, issue = applicability.observation_target(
+            task, claim, obs, measured, version=version, conditions=conditions, strict=True)
+        if issue in ("conditions_different", "version_different"):
+            separate.add(key)
+        else:
+            blocked.add(key)
+
+    return separate - blocked
+
+
+def _measurement_issue(item, attempt, excluded, obs, claim, decisions, measured, separate):
     """Проверить именно привязанное измерение, в том числе отрицательное."""
     if not obs:
         return "missing_evidence"
@@ -188,7 +229,9 @@ def _measurement_issue(item, attempt, excluded, obs, claim, decisions, measured)
         return issue
     if any(target not in decisions[parent]["targets"] for parent in claim["requires"]):
         return "prerequisite"
-    if claim["conflicts_with"] or (claim["support_sources"] and claim["counter_sources"]):
+    opposite = "supports" if obs["stance"] == "contradicts" else "contradicts"
+    if claim["conflicts_with"] or (claim["support_sources"] and claim["counter_sources"]
+                                   and (obs["claim"], opposite) not in separate):
         return "conflicting_evidence"
     # Одно отрицательное свидетельство не опровергает группу сразу.
     if "experiment" not in attempt and len(attempt["hypotheses"]) != 1:
@@ -245,10 +288,13 @@ def project(packets, policy, version, conditions, reports, warnings):
         measured = applicability.measured_sources(signals)
         decisions = applicability.evaluate(item, version=version, conditions=conditions, strict=True, signals=signals)
         if item is packets[0]:
+            separate = set()
             current_decisions = decisions
             methods = {current[key]["method"] for key, p in plans.items() if key in current
                        and not p.get("withdrawal") and p["version"] == version and p["conditions"] == conditions
                        and not scope_mismatch(p, claims, policy.get("scope"))}
+        else:
+            separate = _separate_signs(item, claims, evidence, measured, version, conditions)
         observed = []
         for order, attempt in enumerate(item["attempts"]):
             key = attempt.get("experiment")
@@ -261,7 +307,7 @@ def project(packets, policy, version, conditions, reports, warnings):
                 excluded = (next(o["excludes"] for o in plan["outcomes"] if o["id"] == attempt["outcome"])
                             if plan else attempt["hypotheses"])
                 reason = _measurement_issue(item, attempt, excluded, obs, claims[obs["claim"]] if obs else None,
-                                            decisions, measured)
+                                            decisions, measured, separate if method in methods else ())
             if reason == "conflicting_evidence" and method in methods:
                 warnings.append({"reason": reason, "method": method, "attempt": attempt["id"]})
             if item is packets[0] and attempt["id"] in local:
