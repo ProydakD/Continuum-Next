@@ -136,7 +136,38 @@ def scope_mismatch(plan, claims, scope):
     return scope is not None and any(claims[h].get("scope", scope) != scope for h in plan["hypotheses"])
 
 
-def _measurement_issue(item, attempt, plan, obs, claim, decisions, measured):
+def legacy_method(plan: dict) -> tuple:
+    return plan["text"], frozenset(plan["hypotheses"])
+
+
+def conflict_groups(observed, plans, bindings):
+    """Несовместимые исключения в одной задаче, только для пригодных observed."""
+    by_method, by_text = defaultdict(list), defaultdict(list)
+    for report in observed:
+        key = report["experiment"]
+        text, hypotheses = legacy_method(plans[key])
+        target = report["version"], report["conditions"], hypotheses
+        if key in bindings:
+            by_method[target, bindings[key]["method"]].append(report)
+        by_text[target, text].append(report)
+
+    for group in by_method.values():
+        if len({frozenset(r["excludes"]) for r in group}) > 1:
+            yield group
+    for group in by_text.values():
+        # По тексту сравниваем лишь пары хотя бы с одной непривязанной стороной.
+        # Не склеиваем два явных метода транзитивно через третью запись.
+        unbound = {frozenset(r["excludes"]) for r in group if r["experiment"] not in bindings}
+        if len(unbound) > 1:
+            yield group
+        elif unbound:
+            disputed = [r for r in group if r["experiment"] not in bindings
+                        or frozenset(r["excludes"]) not in unbound]
+            if any(r["experiment"] in bindings for r in disputed):
+                yield disputed
+
+
+def _measurement_issue(item, attempt, excluded, obs, claim, decisions, measured):
     """Проверить именно привязанное измерение, в том числе отрицательное."""
     if not obs:
         return "missing_evidence"
@@ -144,7 +175,8 @@ def _measurement_issue(item, attempt, plan, obs, claim, decisions, measured):
         return "evidence_withdrawn"
     if obs["source"] != attempt["source"] or obs["claim"] not in attempt["hypotheses"]:
         return "evidence_mismatch"
-    if (attempt.get("source_state") in UNUSABLE or attempt.get("watch_issue")
+    if (attempt.get("source_state") in UNUSABLE or attempt.get("source_state") == "withdrawn"
+            or attempt.get("watch_issue") or attempt.get("source_issue")
             or obs.get("watch_issue") or obs.get("binding_conflict")
             or obs.get("applicability") in UNUSABLE or claim.get("watch_blocked")):
         return "needs_revalidation"
@@ -158,13 +190,9 @@ def _measurement_issue(item, attempt, plan, obs, claim, decisions, measured):
         return "prerequisite"
     if claim["conflicts_with"] or (claim["support_sources"] and claim["counter_sources"]):
         return "conflicting_evidence"
-    if plan:
-        excluded = next(o["excludes"] for o in plan["outcomes"] if o["id"] == attempt["outcome"])
-    else:
-        # Одно отрицательное свидетельство не опровергает группу сразу.
-        if len(attempt["hypotheses"]) != 1:
-            return "evidence_mismatch"
-        excluded = attempt["hypotheses"]
+    # Одно отрицательное свидетельство не опровергает группу сразу.
+    if "experiment" not in attempt and len(attempt["hypotheses"]) != 1:
+        return "evidence_mismatch"
     if (obs["claim"] in excluded) != (obs["stance"] == "contradicts"):
         return "stance_mismatch"
     # Опровержение одного тезиса не доказывает остальных исключений в исходе.
@@ -203,7 +231,7 @@ def project(packets, policy, version, conditions, reports, warnings):
         bindings[row["task_id"]][row["experiment"]] = row
     current = bindings[packets[0]["task"]["id"]]
     local = {row["id"]: row for row in reports}
-    votes, observations = defaultdict(list), []
+    votes, observations, local_conflicts = defaultdict(list), [], []
     for item in packets:
         task = item["task"]
         mapping = bindings[task["id"]]
@@ -221,6 +249,7 @@ def project(packets, policy, version, conditions, reports, warnings):
             methods = {current[key]["method"] for key, p in plans.items() if key in current
                        and not p.get("withdrawal") and p["version"] == version and p["conditions"] == conditions
                        and not scope_mismatch(p, claims, policy.get("scope"))}
+        observed = []
         for order, attempt in enumerate(item["attempts"]):
             key = attempt.get("experiment")
             plan = plans.get(key)
@@ -229,7 +258,9 @@ def project(packets, policy, version, conditions, reports, warnings):
             method = binding["method"] if binding else None
             reason = _attempt_issue(item, attempt, plan, claims, policy.get("scope"), version, conditions)
             if reason is None:
-                reason = _measurement_issue(item, attempt, plan, obs, claims[obs["claim"]] if obs else None,
+                excluded = (next(o["excludes"] for o in plan["outcomes"] if o["id"] == attempt["outcome"])
+                            if plan else attempt["hypotheses"])
+                reason = _measurement_issue(item, attempt, excluded, obs, claims[obs["claim"]] if obs else None,
                                             decisions, measured)
             if reason == "conflicting_evidence" and method in methods:
                 warnings.append({"reason": reason, "method": method, "attempt": attempt["id"]})
@@ -241,8 +272,6 @@ def project(packets, policy, version, conditions, reports, warnings):
                     report["reasons"].append(reason)
                     report["excludes"] = []
                     warnings.append({"reason": "review_attempt_source", "attempt": report["id"], "issue": reason})
-            if not reason and method not in methods:
-                reason = "unbound_method"
             row = dict(task_id=task["id"], task_revision=task["revision"], order=order,
                        attempt=attempt["id"], revision=attempt["revision"], experiment=key,
                        method=method, status=attempt["status"], source_digest=digest(attempt["source"]),
@@ -252,6 +281,11 @@ def project(packets, policy, version, conditions, reports, warnings):
                 identity = {k: obs.get(k, check.get(k)) for k in IDENTITY if k in obs or k in check}
                 if identity:
                     row["measurement_digest"] = digest(identity)
+            if not reason and attempt["status"] == "observed":
+                # Исход может противоречить другому, даже когда карта не даёт ему голоса.
+                observed.append(dict(attempt, excludes=excluded, observation=row))
+            if not reason and method not in methods:
+                reason = "unbound_method"
             if not reason:
                 row["vote"] = next((name for name in ("hit", "miss") if attempt["outcome"] in binding[name]), None)
                 if row["vote"]:
@@ -261,18 +295,42 @@ def project(packets, policy, version, conditions, reports, warnings):
             row["reason"] = reason
             observations.append(row)
 
+        for group in conflict_groups(observed, plans, mapping):
+            if item is packets[0]:
+                local_conflicts.append({"reason": "conflicting_observations", "experiment": group[0]["experiment"]})
+            for entry in group:
+                entry["observation"]["reason"] = "conflicting_observations"
+                if item is packets[0]:
+                    local[entry["id"]].update(reasons=["conflicting_observations"], excludes=[])
+
+    stats = _count_votes(votes, warnings)
+    warnings.extend(local_conflicts)
+    return current, current_decisions, observations, stats
+
+
+def _count_votes(votes, warnings):
     stats = defaultdict(lambda: {"hits": 0, "sources": 0})
     for (method, _), group in votes.items():
+        # Противоположные голоса одного источника требуют отказа даже при
+        # наложении однозадачного конфликта. Фильтруем до дедупликации и счёта.
         if len({r["vote"] for r in group}) > 1:
             for row in group:
                 row["reason"] = "source_conflict"
             warnings.append({"reason": "source_conflict", "method": method,
                              "source_digest": group[0]["source_digest"]})
             continue
+        eligible = []
+        for row in group:
+            if row["reason"]:
+                row.pop("vote")
+            else:
+                eligible.append(row)
+        if not eligible:
+            continue
         # Одинаковые повторы не превращают один источник в несколько независимых голосов.
-        for row in group[:-1]:
+        for row in eligible[:-1]:
             row["reason"] = "duplicate_source"
-        group[-1].update(used=True, reason="counted")
+        eligible[-1].update(used=True, reason="counted")
         stats[method]["sources"] += 1
-        stats[method]["hits"] += int(group[-1]["vote"] == "hit")
-    return current, current_decisions, observations, stats
+        stats[method]["hits"] += int(eligible[-1]["vote"] == "hit")
+    return stats

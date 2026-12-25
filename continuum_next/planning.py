@@ -110,12 +110,9 @@ def _differences(row: dict, version: str | None, conditions: str | None) -> list
     return reasons
 
 
-def _method(row: dict) -> tuple:
-    return row["text"], frozenset(row["hypotheses"])
-
-
 def attempt_history(packet: dict, plans: dict, version: str | None, conditions: str | None, *,
-                    retry_failed: list[str] | None = None, strict: bool = False, signals=None) -> tuple[list, set, list]:
+                    retry_failed: list[str] | None = None, strict: bool = False, signals=None,
+                    defer_conflicts: bool = False) -> tuple[list, set, list]:
     """Единый разбор до ограничения размера справки. Не смешивать опыты в разных условиях."""
     evidence = {obs["id"]: obs for obs in packet.get("evidence", [])}
     claims = {c["id"]: c for c in packet["claims"]}
@@ -130,7 +127,7 @@ def attempt_history(packet: dict, plans: dict, version: str | None, conditions: 
 
     attempts, warnings = [], []
     attempted = set()
-    observed = {}
+    observed = []
     pending = set()
     if retry_failed is not None:
         if not isinstance(retry_failed, list) or not 1 <= len(retry_failed) <= 16:
@@ -180,13 +177,12 @@ def attempt_history(packet: dict, plans: dict, version: str | None, conditions: 
         # Один подход может быть опубликован под разными ID. Для плановой
         # попытки берём описание метода из плана, а не из свободного отчёта.
         plan = plans[row["experiment"]] if "experiment" in row else row
-        method = _method(plan)
         if row["id"] in pending and row["status"] == "failed":
             # Не вычитаем метод из множества: другая попытка по нему всё ещё может запрещать повтор.
             report["retry_requested"] = True
             pending.remove(row["id"])
         else:
-            attempted.add(method)
+            attempted.add(planning_history.legacy_method(plan))
         if row["status"] == "refuted":
             report["excludes"] = row["hypotheses"]
         elif row["status"] == "observed":
@@ -194,18 +190,18 @@ def attempt_history(packet: dict, plans: dict, version: str | None, conditions: 
             if row.get("outcome") not in effects:
                 raise ValueError("the handoff is missing a declared outcome")
             report["excludes"] = effects[row["outcome"]]
-            observed.setdefault((method, row["version"], row["conditions"]), []).append(report)
+            if not defer_conflicts:
+                observed.append(report)
 
     if pending:
         raise ValueError("retry_failed requires current failed attempts for this version and conditions")
-    # Не объединяем несовместимые выводы одного и того же опыта.
-    for reports in observed.values():
-        if len({frozenset(r["excludes"]) for r in reports}) > 1:
-            warnings.append({"reason": "conflicting_observations", "experiment": reports[0]["experiment"],
-                             "attempts": [r["id"] for r in reports]})
-            for report in reports:
-                report["reasons"].append("conflicting_observations")
-                report["excludes"] = []
+    # В расширенном режиме project сначала проверит основания всех задач.
+    for reports in planning_history.conflict_groups(observed, plans, {}):
+        warnings.append({"reason": "conflicting_observations", "experiment": reports[0]["experiment"],
+                         "attempts": [r["id"] for r in reports]})
+        for report in reports:
+            report["reasons"].append("conflicting_observations")
+            report["excludes"] = []
     return attempts, attempted, warnings
 
 
@@ -230,7 +226,22 @@ def _rank(plan: dict, remaining: set[str]) -> dict | None:
     }
 
 
-def _admit(plans, claims, attempted, remaining, version, conditions, limits, out_of_scope, repeated):
+def _bound_repeats(plans, attempts, bindings):
+    """Явный метод сравниваем по тексту только с попытками без привязки."""
+    used, unbound = set(), set()
+    for attempt in attempts:
+        if attempt["reasons"] or attempt.get("retry_requested"):
+            continue
+        key = attempt.get("experiment")
+        if key in bindings:
+            used.add(bindings[key]["method"])
+        else:
+            unbound.add(planning_history.legacy_method(plans.get(key, attempt)))
+    return {key: link["method"] in used or planning_history.legacy_method(plans[key]) in unbound
+            for key, link in bindings.items() if key in plans}
+
+
+def _admit(plans, claims, attempted, remaining, version, conditions, limits, out_of_scope, bound_repeats):
     """Допуск один для всех целей. Ранжирование не может вернуть пропущенный опыт."""
     ranked, skipped = [], []
     for key, plan in plans.items():
@@ -242,7 +253,7 @@ def _admit(plans, claims, attempted, remaining, version, conditions, limits, out
             # она требует исходного набора действующих гипотез целиком.
             if any(claims[h]["state"] == "withdrawn" for h in plan["hypotheses"]):
                 reasons.append("hypothesis_withdrawn")
-            if _method(plan) in attempted or key in repeated:
+            if bound_repeats.get(key, planning_history.legacy_method(plan) in attempted):
                 reasons.append("already_attempted")
             reasons.extend("max_" + field for field, limit in limits.items()
                            if limit is not None and plan[field] > limit)
@@ -301,7 +312,8 @@ def _direct(packet, plans, remaining, states, attempts, bindings, confirmations,
         if reasons[key] != ["no_distinction"]:
             causes.extend(reasons[key])
             continue
-        choices.append(dict(id=key, required_outcome=links[key], remaining_hypotheses=[target], gain=0, score=0,
+        choices.append(dict(id=key, required_outcome=links[key], hypotheses=plan["hypotheses"],
+                            remaining_hypotheses=[target], gain=0, score=0,
                             seconds=plan["seconds"], cost=plan["cost"], risk=plan["risk"]))
     if not choices:
         return [], dict(info, reason=causes[0] if causes else "missing_confirmation")
@@ -402,15 +414,15 @@ def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int |
                                          if not planning_history.scope_mismatch(a, all_claims, scope)])
     relevant = {h for key, plan in plans.items() if key not in out_of_scope
                 and not _differences(plan, version, conditions) for h in plan["hypotheses"]}
-    attempts, attempted, warnings = attempt_history(current, plans, version, conditions,
-                                                    retry_failed=retry_failed, strict=strict or extended)
-    bindings, repeated, stats = {}, set(), None
+    # Без карты сохраняем исходный порядок локальной диагностики, в том числе
+    # для note_rank и явной прямой проверки. Для переноса сначала сверяем основания.
+    mapped = bool(policy and policy.get("bindings"))
+    attempts, attempted, warnings = attempt_history(current, plans, version, conditions, retry_failed=retry_failed,
+                                                    strict=strict or extended, defer_conflicts=mapped)
+    bindings, stats = {}, None
     if extended:
         bindings, decisions, observations, stats = planning_history.project(
             packets, policy or {}, version, conditions, attempts, warnings)
-        used = {bindings[a["experiment"]]["method"] for a in attempts if a.get("experiment") in bindings
-                and not a["reasons"] and not a.get("retry_requested")}
-        repeated = {key for key, row in bindings.items() if row["method"] in used}
     relevant.update(h for a in attempts if not a["reasons"] for h in a["hypotheses"])
     claims = {c["id"]: c for c in packet["claims"] if c["id"] in relevant}
     states = {key: c["state"] for key, c in claims.items()}
@@ -433,8 +445,9 @@ def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int |
             warnings.append({"reason": "review_sources", "hypotheses": review})
     if relevant and not remaining:
         warnings.append({"reason": "no_remaining_hypotheses"})
+    bound_repeats = _bound_repeats(plans, attempts, bindings) if bindings else {}
     ranked, skipped = _admit(plans, claims, attempted, remaining, version, conditions, limits,
-                             out_of_scope, repeated)
+                             out_of_scope, bound_repeats)
     info = {"reason": "ranked" if ranked else "no_eligible_probe"}
     if extended and warnings:
         info["reason"] = warnings[0]["reason"]

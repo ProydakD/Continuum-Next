@@ -65,10 +65,15 @@ def prepare(root: Path):
     return uid, prior, policy
 
 
-def measure(root: Path, sensor: str, *, archive=False, suffix=""):
+def measure(root: Path, sensor: str, *, archive=False, suffix="", plan=None):
     """Реальная локальная проверка одного заранее известного канала, не исполнение записи."""
     if sensor not in SENSORS or (archive and sensor != "south"):
         raise ValueError("unexpected channel")
+    if plan is None:
+        # Начальные замеры по планам стенда, до запроса прямой проверки.
+        plan = next(p for p in experiments() if p["id"] == f"test.{sensor}")
+    if plan["id"] != f"test.{sensor}":
+        raise ValueError("unexpected experiment for this channel")
     source = "archive" if archive else sensor
     sample = (root / source).read_bytes()
     if sample not in (b"0", b"1"):
@@ -79,8 +84,8 @@ def measure(root: Path, sensor: str, *, archive=False, suffix=""):
                  text="Контрольный замер", stance="supports" if positive else "contradicts",
                  sha256=sha256(sample).hexdigest(), conditions=TARGET["conditions"],
                  project_version=TARGET["version"])
-    trial = dict(kind="attempt", id=f"trial.{sensor}{suffix}", experiment=f"test.{sensor}",
-                 text="Измерение сигнала", hypotheses=list(SENSORS), seconds=1, cost=1,
+    trial = dict(kind="attempt", id=f"trial.{sensor}{suffix}", experiment=plan["id"],
+                 text="Измерение сигнала", hypotheses=plan["hypotheses"], seconds=1, cost=1,
                  source=source, status="observed", result=result, outcome=result,
                  retry_when="Новая серия", evidence_id=proof["id"], **TARGET)
     return [proof, trial]
@@ -100,6 +105,13 @@ def independent_reader(root: Path, uid, revision):
     return json.loads(completed.stdout)
 
 
+def request_west(store, uid, options):
+    advice = store.recommend(uid, **options, direct_confirmation=True)
+    if advice["reason"] != "direct_observation_required" or advice["recommended"] != "test.west":
+        raise RuntimeError(advice["reason"])
+    return advice
+
+
 def demo(root: Path):
     uid, prior, policy = prepare(root)
     store = journal(root)
@@ -109,9 +121,7 @@ def demo(root: Path):
     after = store.recommend(uid, **options)
     revision = record(store, uid, 3, measure(root, "north") + measure(root, "south"))
     normal = store.recommend(uid, **TARGET)
-    advice = store.recommend(uid, **options, direct_confirmation=True)
-    if advice["reason"] != "direct_observation_required" or advice["recommended"] != "test.west":
-        raise RuntimeError(advice["reason"])
+    advice = request_west(store, uid, options)
     try:
         store.finish_task(uid, "Готово", conclusions=["west"], expected_revision=revision, **TARGET)
     except ConflictError:
@@ -157,7 +167,10 @@ def main():
     else:
         store = journal(args.root, "technician")
         lease = store.claim_task(args.task_id, expected_revision=args.revision)
-        entries = measure(args.root, "west")
+        # После передачи аренды получаем новый ответ. Карта не задаёт путь и не подменяет замер.
+        policy = json.loads((args.root / "policy.json").read_bytes())
+        advice = request_west(store, args.task_id, dict(objective="note_rank", policy=policy, **TARGET))
+        entries = measure(args.root, "west", plan=advice["ranked"][0])
         revision = record(store, args.task_id, lease["revision"], entries)
         result = dict(revision=revision, outcome=entries[-1]["outcome"])
     print(json.dumps(result, ensure_ascii=False))
