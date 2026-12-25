@@ -1,0 +1,23 @@
+{
+  "archive": {
+    "bytes": 14631286,
+    "member_digest": "b7105d2c2f32ce75996a2c1e2ef3d6253112f8d24ab3808068ae9744b6e58abf",
+    "members": 1102,
+    "name": "%LOCALAPPDATA%/CN271-T4-results/4034ab883bf86f38/private/replay-deps-win-amd64-cp313.zip",
+    "original_bytes": 47544805,
+    "sha256": "8458c04e4ce9407b46f8dae09fd0edce42431c81fe02e4dff1039e4d166b86ae"
+  },
+  "distributions": [
+    "certifi-2026.11.20",
+    "charset_normalizer-3.5.3",
+    "idna-3.22",
+    "numpy-2.5.5",
+    "regex-2026.12.23",
+    "requests-2.34.2",
+    "tiktoken-0.14.0",
+    "urllib3-2.8.1"
+  ],
+  "scope": "local-only; offline recount; NOT a release dependency",
+  "system": "win-amd64",
+  "version": "3.13.9"
+}

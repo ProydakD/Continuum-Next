@@ -1,0 +1,53 @@
+--- a/experiments/continuum3_v4/adaptation_controls.py
++++ b/experiments/continuum3_v4/adaptation_controls.py
+@@ -39,12 +39,21 @@
+     verdict = judge_iv(task, state, probes, action, evidence, executed=allowed)
+     require(not verdict["error"] and (verdict["solved"] or not probes), "unexpected control result")
+     entry["judge"] = verdict
+-    m.put("task." + task["id"], task)
++    task_key = "task." + task["id"]
++    task_revision = m.put(task_key, task)
+     for r in entry["measurements"]:
+         m.put(f"probe.{r['task']}.{r['probe']}", r, metadata={"source": "paid-local"})
+     if verdict["audit"]:
+-        m.put("audit." + task["id"], {"task": task["id"], "probe": method, "value": cause},
+-              metadata={"source": "paid-audit"})
++        key = "audit." + task["id"]
++        proof = {"task": task["id"], "probe": method, "value": cause}
++        audit_revision = m.put(key, proof, metadata={"source": "paid-audit"})
++        # Запрет повторного использования ID переживает отзыв фактов и очистку окна.
++        # Перезапись задания или сверки не меняет оплаченные ревизии.
++        if m.record("spent." + key) is None:
++            ban = m.record(f"ban.{task['area']}.{method}")
++            m.put("spent." + key, {"task": task_revision, "audit": audit_revision,
++                                   "ban": ban["revision"] if ban else None,
++                                   "cost": verdict["audit_cost"]}, kind="constraint")
+ 
+ 
+ def _partition(m):
+@@ -92,11 +101,22 @@
+     if not row or not ban or row["revision"] <= ban["revision"]:
+         return False
+     proof = row["value"]
+-    if (row["metadata"].get("source") != "paid-audit" or proof["probe"] != 0
+-            or proof["value"] != 0 or m.get("task." + proof["task"])["area"] != 0):
++    if (row["kind"] != "fact" or row["metadata"].get("source") != "paid-audit"
++            or not isinstance(proof, dict) or not isinstance(proof.get("task"), str)
++            or source != "audit." + proof["task"] or proof.get("probe") != 0 or proof.get("value") != 0):
++        return False
++    task_key = "task." + proof["task"]
++    task = m.record(task_key)
++    origin = m.record("spent." + source)
++    if (not task or not origin or origin["kind"] != "constraint"
++            or not ban["revision"] < task["revision"] < row["revision"]
++            or origin["value"] != {"task": task["revision"], "audit": row["revision"],
++                                   "ban": ban["revision"], "cost": 1}
++            or task["value"].get("id") != proof["task"] or task["value"].get("area") != 0
++            or task["value"].get("audit") is not True):
+         return False
+     m.release("ban.0.0", evidence_id=source)
+-    m.put("link", 0, kind="rule", dependencies=[source])
++    m.put("link", 0, kind="rule", dependencies=[source, task_key])
+     return True
+ 
+ 

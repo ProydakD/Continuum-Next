@@ -1,0 +1,113 @@
+{
+  "command_seconds_nonadditive": {
+    "clean-all": 1235.2806475162506,
+    "clean-runtime": 5.630007028579712,
+    "clean-tests": 37.00685405731201,
+    "deterministic-recount": 884.6667296886444,
+    "final-live": 2656.0982189178467,
+    "final-prepare": 28.273221969604492,
+    "final-recount": 159.5513322353363,
+    "final-report": 938.6626327037811,
+    "final-run": 505.32478427886963
+  },
+  "developer": {
+    "continuations": 8,
+    "first_delegation_utc": "2026-12-24T15:51:33Z",
+    "roles": 15,
+    "tokens": null,
+    "usd": null
+  },
+  "invoice_usd": null,
+  "local": {
+    "I": {
+      "bytes": 214297365,
+      "cpu_ns": 409375000000,
+      "n": 128,
+      "requests": 0,
+      "tokens": null,
+      "usd": null,
+      "wall_ns": 928464740300,
+      "worker_peak_bytes": 38486016
+    },
+    "III": {
+      "bytes": 568697127,
+      "cpu_ns": 580468750000,
+      "n": 24,
+      "requests": 0,
+      "tokens": null,
+      "usd": null,
+      "wall_ns": 972277249600,
+      "worker_peak_bytes": 58593280
+    },
+    "IV": {
+      "bytes": 365807948,
+      "cpu_ns": 661250000000,
+      "n": 384,
+      "requests": 0,
+      "tokens": null,
+      "usd": null,
+      "wall_ns": 706488402800,
+      "worker_peak_bytes": 61796352
+    },
+    "V": {
+      "bytes": 310762143,
+      "cpu_ns": 231468750000,
+      "n": 320,
+      "requests": 0,
+      "tokens": null,
+      "usd": null,
+      "wall_ns": 776434399400,
+      "worker_peak_bytes": 61796352
+    }
+  },
+  "local_workers_sum": {
+    "bytes": 1459564583,
+    "cpu_ns": 1882562500000,
+    "requests": 0,
+    "wall_ns": 3383664792100
+  },
+  "pilot_evaluation_probe_units": 111,
+  "pilot_status": {
+    "completed": 108,
+    "incomplete": 92
+  },
+  "pilot_tokens_and_attempts": {
+    "cached_tokens": 0,
+    "elapsed_ns": 2640705432000,
+    "input_tokens": 112301,
+    "output_cap_hits": 92,
+    "output_tokens": 531394,
+    "reasoning_tokens": 529652,
+    "requests": 200
+  },
+  "pilot_usd_tariff": "2.47549875",
+  "synthetic": {
+    "I": 34176,
+    "III": 101325,
+    "IV": 4229507,
+    "V": 33280
+  },
+  "synthetic_components": {
+    "I": {
+      "fresh_recoveries": 128,
+      "perturbations": 16768,
+      "primary": 17280
+    },
+    "III": {
+      "own": 58272,
+      "prefix_once": 18309,
+      "snapshots": 14363,
+      "transfers": 10381
+    },
+    "IV": {
+      "probes": 3836291,
+      "reconciliations": 393216
+    },
+    "V": {
+      "probes": 24320,
+      "source_holders": 8960
+    }
+  },
+  "synthetic_repurchased_views_V": 6720,
+  "synthetic_total": 4398288
+}

@@ -1,0 +1,48 @@
+{
+  "checks": [
+    "closed-status",
+    "final-recount",
+    "final-report",
+    "clean-all",
+    "clean-contrasts",
+    "clean-sensitivity",
+    "receipts-verified"
+  ],
+  "identical": {
+    "audit": {
+      "audit.json": "3c3a8c9b829084a3060db4f87dc7354b6feadb73116f6e82061aea1b8304277d",
+      "pilot.json": "57fe37a0a485ce8c3a1365bc51ffdf1cc61cdefe2511f6a77a3658918ce5410b"
+    },
+    "tables": {
+      "III/aggregate.json": "ac6c08f2208703dcdaf2b3e3f977fcb1c75b9ea6471e4ed25fd4ec44d36f7122",
+      "III/checkpoints.csv": "cb7bc3feeebf05aae7449794d1556059669a5d4b665ef212f1f625d3f058e661",
+      "III/cost.svg": "475620b7835e1bb024233236e56b7a820aadf570c9f5195125c1d9fce3fe62f6",
+      "III/curves.csv": "b0db2570661018990dda0f18e422ddc79c82ba1cb4379d17bdc64c87089d5e8f",
+      "III/payback.csv": "831e9ce3421d01ad3dfdb20a54b5dbaa91f77ab19abd6aee32c26272463388ca",
+      "III/profiles.csv": "3d320b1dd49886e89bebecc4a79c5e1f43bde49cb62b0b4e57c32307df338465",
+      "III/project-curves.csv": "b4f3e3fdcbea078227102940f2c88fcc8dc6845956dbc652ec431be042910895",
+      "III/quality.svg": "1760d38dee005c4ae96dc59299fe86ffa98a716b32b62dd79c1dcb26650d786b",
+      "III/snapshots.csv": "118940dce34de7fca1d07c3eac4b98bd706df662dc8e5ae4d78f8db31914f2fc",
+      "III/starts.csv": "e56eedc52b1d6cc97bbeabde9eab6f1d22a75a0858801917a0e515b63515a84f",
+      "III/transfer.csv": "c2bbfe71ef41961854ea0099cfa4144fceed9fa30b48658a1fecf1a4f0f23924",
+      "IV/adaptation-cells.csv": "7ea86acab8b1f4604ef647966cfeb7eb95b8d92808ba3ab88f28f0ad7a810a3c",
+      "IV/adaptation-cumulative.csv": "e7b5169ca6d277f6dae8455d1d1704d96685ae81c2899bc2b49c4ef5ee0e1621",
+      "IV/adaptation-primary.csv": "0e8a8a2b3cf1372b91b5444dc05792d9a0a49426b2908af0e8d758d2dd45d433",
+      "IV/adaptation-recovery.csv": "1029c9b015bdebfcbf74c7a095e2effe4374a8c0c065899b411f5732c2853c36",
+      "IV/adaptation-signals.csv": "7b026627e06269c60524ca4d942fe394ec70b3a09f67bf7e9cb4bc97d5aeedc0",
+      "IV/adaptation-summary.json": "410f74656874fa49c23951968a76ca6d903ff4ec232f014555f8c68e020330d7",
+      "V/transfer.csv": "32dd2b122929a99da932a16f360676068d51d8b594af033b5b0c9de66bf25b09",
+      "V/transfer.json": "f2487fbad5aa22e8e5d600a0acabd93d5ebbd2f1b85ed9ec066fa5ad1cb6d27f",
+      "effects.csv": "49f06b7507f37b786ddc2e5be50ea9e3a26d0001cb441de13608f3d0752b9f6f",
+      "effects.json": "a38bfbfd25b5d2023e768557baf499874737021a1f5d85a6b60b078c0eccfdbd",
+      "pilot-summary.json": "a911c685dd13f874055e238958126e62ef1523f8d641ef6f17348ceba9692c2c",
+      "projects.csv": "b262fa4021d9cad937ee0427ec835515bc544af01ce33959d7dc7691ae3c1b02",
+      "resources.json": "b9d544665d7af6f9876623de39af2621443ccde6501b3d612bc2b96f36f4aa52",
+      "synthesis.csv": "1da956d2273a2a9b00549d1937ac8a56b97c32226fb918d221ad5e5f1e8e37c3",
+      "synthesis.json": "ab93d32f03aab8994fa4a0866e917a9b2bb8a89870d42b7c13c311abf3cd54a8"
+    }
+  },
+  "model_slots": 200,
+  "raw_recount_projects": 856,
+  "repeated_charges": 0
+}

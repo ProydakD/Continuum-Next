@@ -1,0 +1,13 @@
+test_audits_only_for_frequencies_current_proof_for_conditionals (experiments.continuum3_v4.test_adaptation.TestPolicy.test_audits_only_for_frequencies_current_proof_for_conditionals) ... ok
+test_equal_prior_reprice_without_updating_history (experiments.continuum3_v4.test_adaptation.TestPolicy.test_equal_prior_reprice_without_updating_history) ... ok
+test_tv_strict_boundary_and_selective_rebuild (experiments.continuum3_v4.test_adaptation.TestPolicy.test_tv_strict_boundary_and_selective_rebuild) ... ok
+test_unaffordable_second_probe_and_paid_audit_do_not_rescue_miss (experiments.continuum3_v4.test_adaptation.TestPolicy.test_unaffordable_second_probe_and_paid_audit_do_not_rescue_miss) ... ok
+test_window_counts_assignments_not_local_hits_or_audits (experiments.continuum3_v4.test_adaptation.TestPolicy.test_window_counts_assignments_not_local_hits_or_audits) ... ok
+test_full_open_recount_and_rejection_of_resealed_damage (experiments.continuum3_v4.test_adaptation.TestRun.test_full_open_recount_and_rejection_of_resealed_damage) ... ok
+test_real_store_forks_revocation_and_return (experiments.continuum3_v4.test_adaptation.TestRun.test_real_store_forks_revocation_and_return) ... ok
+test_false_absent_pre_post_and_boundary (experiments.continuum3_v4.test_adaptation.TestSignals.test_false_absent_pre_post_and_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 5.094s
+
+OK

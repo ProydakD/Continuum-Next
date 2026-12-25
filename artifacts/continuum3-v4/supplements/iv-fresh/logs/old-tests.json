@@ -1,0 +1,17 @@
+{
+  "args": [
+    "%LAB%\\minenv\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "-v",
+    "experiments.continuum3_v4.test_adaptation"
+  ],
+  "cwd": "%LAB%\\iv-fresh\\rollback",
+  "utc": "2026-12-24T17:41:13.678517+00:00",
+  "duration": 9.378496885299683,
+  "code": 0,
+  "expected": 0
+}

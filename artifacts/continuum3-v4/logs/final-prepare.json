@@ -1,0 +1,18 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-c",
+    "import secrets,sys; from pathlib import Path; from experiments.continuum3_v4.suite import prepare,wire; print(wire(prepare(Path(sys.argv[1]), Path(sys.argv[2]), \"final\", sys.argv[3], 1+secrets.randbits(96))).decode())",
+    "%LAB%\\final",
+    "%LAB%\\private\\final",
+    "4034ab883bf86f384cff6ab453f98103f190ba5fe90b4b1a313b28c28ad4edab"
+  ],
+  "cwd": "%LAB%\\seal1",
+  "utc": "2026-12-24T16:38:06.452118+00:00",
+  "duration": 28.273221969604492,
+  "code": 0,
+  "expected": 0
+}

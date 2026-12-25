@@ -1,0 +1,16 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "%REPO%\\artifacts\\continuum3-v4\\journey\\recount.py"
+  ],
+  "cwd": "%REPO%",
+  "utc": "2026-12-24T16:46:53.671318+00:00",
+  "duration": 0.28897905349731445,
+  "code": 0,
+  "expected": 0
+}

@@ -1,0 +1,258 @@
+{
+  "accounting": {
+    "maximum": 37,
+    "median": 37.0,
+    "minimum": 37
+  },
+  "assignments": 260,
+  "cost_by_group": {
+    "A": {
+      "FULL": {
+        "median_elapsed_ns": 5188978000.0,
+        "outcomes": {
+          "completed": 25,
+          "incomplete": 1
+        },
+        "slots": 26,
+        "usd": "0.15900750"
+      },
+      "H0": {
+        "median_elapsed_ns": 23648237700,
+        "outcomes": {
+          "incomplete": 13
+        },
+        "slots": 13,
+        "usd": "0.2419365"
+      },
+      "NOISE": {
+        "median_elapsed_ns": 21984338600,
+        "outcomes": {
+          "completed": 2,
+          "incomplete": 11
+        },
+        "slots": 13,
+        "usd": "0.23731875"
+      },
+      "ONE": {
+        "median_elapsed_ns": 3439208300.0,
+        "outcomes": {
+          "completed": 26
+        },
+        "slots": 26,
+        "usd": "0.08664000"
+      },
+      "TXT": {
+        "median_elapsed_ns": 6104365950.0,
+        "outcomes": {
+          "completed": 23,
+          "incomplete": 3
+        },
+        "slots": 26,
+        "usd": "0.16848150"
+      }
+    },
+    "B": {
+      "FULL": {
+        "median_elapsed_ns": 12911483750.0,
+        "outcomes": {
+          "completed": 19,
+          "incomplete": 7
+        },
+        "slots": 26,
+        "usd": "0.3587280"
+      },
+      "H0": {
+        "median_elapsed_ns": 19584729000,
+        "outcomes": {
+          "incomplete": 13
+        },
+        "slots": 13,
+        "usd": "0.242814"
+      },
+      "NOISE": {
+        "median_elapsed_ns": 19476860000,
+        "outcomes": {
+          "completed": 1,
+          "incomplete": 12
+        },
+        "slots": 13,
+        "usd": "0.2313975"
+      },
+      "ONE": {
+        "median_elapsed_ns": 19197222700.0,
+        "outcomes": {
+          "incomplete": 18
+        },
+        "slots": 18,
+        "usd": "0.33656850"
+      },
+      "TXT": {
+        "median_elapsed_ns": 14932629500.0,
+        "outcomes": {
+          "completed": 12,
+          "incomplete": 14
+        },
+        "slots": 26,
+        "usd": "0.41260650"
+      }
+    }
+  },
+  "differences": {
+    "input_tokens": {
+      "maximum": 0,
+      "median": 0.0,
+      "minimum": 0
+    },
+    "mirror_input_tokens": {
+      "maximum": 0,
+      "median": 0.0,
+      "minimum": 0
+    },
+    "mirror_prompt_bytes": {
+      "maximum": 0,
+      "median": 0.0,
+      "minimum": 0
+    },
+    "mirror_prompt_tokens": {
+      "maximum": 0,
+      "median": 0.0,
+      "minimum": 0
+    },
+    "prompt_bytes": {
+      "maximum": 0,
+      "median": 0.0,
+      "minimum": 0
+    },
+    "prompt_tokens": {
+      "maximum": 0,
+      "median": 0.0,
+      "minimum": 0
+    }
+  },
+  "journal_rule_equal": 52,
+  "order_blocks": [
+    {
+      "branches": {
+        "FULL": 12,
+        "H0": 6,
+        "NOISE": 6,
+        "ONE": 13,
+        "TXT": 13
+      },
+      "groups": {
+        "A": 50
+      },
+      "start": 1,
+      "statuses": {
+        "completed": 35,
+        "incomplete": 15
+      },
+      "stop": 50
+    },
+    {
+      "branches": {
+        "FULL": 13,
+        "H0": 7,
+        "NOISE": 7,
+        "ONE": 12,
+        "TXT": 11
+      },
+      "groups": {
+        "A": 50
+      },
+      "start": 51,
+      "statuses": {
+        "completed": 37,
+        "incomplete": 13
+      },
+      "stop": 100
+    },
+    {
+      "branches": {
+        "FULL": 13,
+        "H0": 7,
+        "NOISE": 7,
+        "ONE": 8,
+        "TXT": 15
+      },
+      "groups": {
+        "A": 4,
+        "B": 46
+      },
+      "start": 101,
+      "statuses": {
+        "completed": 15,
+        "incomplete": 35
+      },
+      "stop": 150
+    },
+    {
+      "branches": {
+        "FULL": 14,
+        "H0": 6,
+        "NOISE": 6,
+        "ONE": 11,
+        "TXT": 13
+      },
+      "groups": {
+        "B": 50
+      },
+      "start": 151,
+      "statuses": {
+        "completed": 21,
+        "incomplete": 29
+      },
+      "stop": 200
+    }
+  ],
+  "physical_calls": 200,
+  "status_by_cap": {
+    "completed": {
+      "at_cap": 0,
+      "output_tokens": {
+        "maximum": 4023,
+        "median": 1004.0,
+        "minimum": 317
+      },
+      "present": 108,
+      "slots": 108,
+      "usd": "0.74322450"
+    },
+    "incomplete": {
+      "at_cap": 92,
+      "output_tokens": {
+        "maximum": 4096,
+        "median": 4096.0,
+        "minimum": 4096
+      },
+      "present": 1,
+      "slots": 92,
+      "usd": "1.73227425"
+    }
+  },
+  "storage": {
+    "journal_bytes": {
+      "maximum": 1106,
+      "median": 1106.0,
+      "minimum": 1106
+    },
+    "journal_ns": {
+      "maximum": 339700,
+      "median": 136600.0,
+      "minimum": 82200
+    },
+    "store_bytes": {
+      "maximum": 82161,
+      "median": 82161.0,
+      "minimum": 82161
+    },
+    "store_ns": {
+      "maximum": 249474200,
+      "median": 200820650.0,
+      "minimum": 151285100
+    }
+  },
+  "store_raw_equal": 0,
+  "three_memory_builds_per_project": 78,
+  "usd": "2.47549875"
+}

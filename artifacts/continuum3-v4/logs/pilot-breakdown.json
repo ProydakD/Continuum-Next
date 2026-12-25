@@ -1,0 +1,19 @@
+{
+  "args": [
+    "%LAB%\\minenv\\Scripts\\python.exe",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "%REPO%\\artifacts\\continuum3-v4\\supplements\\pilot_detail.py",
+    "%LAB%\\restored\\run",
+    "%LAB%\\final-audit",
+    "%REPO%\\artifacts\\continuum3-v4\\supplements\\II"
+  ],
+  "cwd": "%REPO%",
+  "utc": "2026-12-24T17:27:33.402446+00:00",
+  "duration": 0.555574893951416,
+  "code": 0,
+  "expected": 0
+}

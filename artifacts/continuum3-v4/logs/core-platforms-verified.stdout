@@ -1,0 +1,34 @@
+{
+  "distinct_tests": 740,
+  "exceptions": {
+    "test_261_scope.BranchLifetime.test_same_reflog_bytes_and_inode_do_not_merge_two_lifetimes": {
+      "linux": "ok",
+      "linux_before_extras": "ok",
+      "windows": "skipped 'Linux stat birth time'"
+    },
+    "test_270_local_pilot.PilotRegistration.test_product_reader_isolated_recount_and_corruption": {
+      "linux": "ok",
+      "linux_before_extras": "skipped 'local replay requires Node 24'",
+      "windows": "ok"
+    },
+    "test_global_memory.GlobalMemory.test_invalid_multilingual_group_does_not_hide_active_recall": {
+      "linux": "ok",
+      "linux_before_extras": "skipped 'optional numpy not installed'",
+      "windows": "ok"
+    },
+    "test_global_memory.GlobalMemory.test_transient_extended_path_during_first_directory_creation": {
+      "linux": "skipped 'Windows extended paths'",
+      "linux_before_extras": "skipped 'Windows extended paths'",
+      "windows": "ok"
+    },
+    "test_mempalace_interop.InteropTests.test_isolated_palace_matches_full_mcp_records": {
+      "linux": "skipped 'для проверки реального формата нужен Python с MemPalace и ChromaDB'",
+      "linux_before_extras": "skipped 'для проверки реального формата нужен Python с MemPalace и ChromaDB'",
+      "windows": "skipped 'для проверки реального формата нужен Python с MemPalace и ChromaDB'"
+    }
+  },
+  "passed_linux": 738,
+  "passed_on_both": 737,
+  "passed_on_either": 739,
+  "passed_win": 738
+}

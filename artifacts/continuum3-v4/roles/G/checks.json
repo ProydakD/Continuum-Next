@@ -1,0 +1,134 @@
+{
+  "checks": [
+    {
+      "direction": "I",
+      "families": [
+        "route",
+        "tariff"
+      ],
+      "phase": "open",
+      "private_jsonl_sha256": "da81391a0b29eac4e4a8d0bb70d8bc738ecd58b8b9f4dd5e369fdbd9ff0faeeb",
+      "public_jsonl_sha256": "9b78393f0b5884d2de0466b31ae9dd39def788aaf66f6d3acafff15b85295206",
+      "seed": 41224,
+      "valid": 26
+    },
+    {
+      "direction": "II",
+      "families": [
+        "direct",
+        "serial"
+      ],
+      "phase": "open",
+      "private_jsonl_sha256": "4fc757b02716dc1e7ca56706a3cb120f838f665efd0b23c6122e045972025445",
+      "public_jsonl_sha256": "d5c27fbee6dfe07e6c5f6496eea05d75bafc21f21573aca76f00fd53cbdfc0b6",
+      "seed": 41224,
+      "valid": 26
+    },
+    {
+      "direction": "III",
+      "families": [
+        "plain"
+      ],
+      "phase": "open",
+      "private_jsonl_sha256": "cc1809a763fc8256a261515ae48e2edcab32671097595b6e0896ce3c84c37700",
+      "public_jsonl_sha256": "a51d2a2bb4aa971e3e7da556856e732914ab2829e6681f9cd5237375c452320b",
+      "seed": 41224,
+      "valid": 26
+    },
+    {
+      "direction": "IV",
+      "families": [
+        "iid"
+      ],
+      "phase": "open",
+      "private_jsonl_sha256": "e8e59b32625de2afab77c23ad884d6f3d375651c69ddfe724db1a1ef479448ad",
+      "public_jsonl_sha256": "c88e31b3e20e3ae2820e666d73580f3453af39ebee428cabb2455215672a67ae",
+      "seed": 41224,
+      "valid": 26
+    },
+    {
+      "direction": "V",
+      "families": [
+        "net"
+      ],
+      "phase": "open",
+      "private_jsonl_sha256": "b2f95ce040af9962b7c1de20e3db7ecbd4994df1882b57c06f554daf3ff089a6",
+      "public_jsonl_sha256": "8227f35540c93bc0f3fccd4c14d13514cd37f10e0fa8ae3f8c7e2fc7fc8a46d9",
+      "seed": 41224,
+      "valid": 26
+    },
+    {
+      "direction": "I",
+      "families": [
+        "rebate",
+        "zigzag"
+      ],
+      "phase": "check",
+      "private_jsonl_sha256": "5af785b2cb604670c6c3efec6d730da0f7848b138aa749823a1d8cc61c93ed36",
+      "public_jsonl_sha256": "654de50d6290c8d48d47a9dfe8f247e20f68928df346c22d889153fc6416a0cb",
+      "seed": 53224,
+      "valid": 26
+    },
+    {
+      "direction": "II",
+      "families": [
+        "depot",
+        "ring"
+      ],
+      "phase": "check",
+      "private_jsonl_sha256": "95a37467b414ad9e2e809fc0c677a84f81c2239de70cd0ffdd78f0e8cc998634",
+      "public_jsonl_sha256": "a7f4ce63b9e6a7750663aabb2719348201b3470489290fc597155804dbef0060",
+      "seed": 53224,
+      "valid": 26
+    },
+    {
+      "direction": "III",
+      "families": [
+        "capped"
+      ],
+      "phase": "check",
+      "private_jsonl_sha256": "8de3e0cc5e71df3a66fa1c0638977b3bb3c291c0862e64f108448d0ba6c9aba8",
+      "public_jsonl_sha256": "83c86fdee3faca4c6f89f4cb56fa9d1d726453f71b61b30db7dcaceb70a58884",
+      "seed": 53224,
+      "valid": 26
+    },
+    {
+      "direction": "IV",
+      "families": [
+        "pairs"
+      ],
+      "phase": "check",
+      "private_jsonl_sha256": "55ab9cfcc1e797196fd5156d40aa71aa065dc3ddb12dbed326451698d7028f71",
+      "public_jsonl_sha256": "dd086fb98963150ce9fd31c049e88e79cdd0e65086c0d2602cbdc5ca012a660f",
+      "seed": 53224,
+      "valid": 26
+    },
+    {
+      "direction": "V",
+      "families": [
+        "split"
+      ],
+      "phase": "check",
+      "private_jsonl_sha256": "5490fe1d1ba542c86cc11ce4ecd2afd22d630bec541a4a9cbe177f7e12368601",
+      "public_jsonl_sha256": "cb11c34d8b1ec684f62478689d80e0ddabbeda3d3b1a7781b7de913ad728c48a",
+      "seed": 53224,
+      "valid": 26
+    }
+  ],
+  "python": "3.13.9",
+  "sha256": {
+    "WORLDS.md": "856d16021bc94f827e58ecdd74f37028805bf22411d2d1f242ecd6b24bf0789e",
+    "judge.py": "a2ff9cefe850e848f780d6e5588f840db6f5b17e67b038c37d7fb5ef1fda75ef",
+    "judge_audit.py": "a120f19ff69a5a23d1d59985e3ca31fed78885856eb255a0e37092cdc9499a44",
+    "judge_events.py": "2242861ae3558c97891478b78da1bcbd124edc6757f4b8794bd9f8ba8abcd061",
+    "judge_i.py": "78d35f680f5a03edd0b09412f1a975d5f42791da39055a1d175de05a30eead7b",
+    "judge_ii.py": "1a23dd0624c5ada9213dac4773bc76491a172c736011f36bba3cf2a631a8f2b6",
+    "judge_v.py": "669429a1dd05ef6f18c5a3abf9ef1e9e8fe764247695b50bebc982cb298717bf",
+    "test_worlds.py": "0416f81e8e7d87c6214547e05e47349e28d506c10c563e55248ae1ae7e687bb3",
+    "worlds.py": "4410820961d5847cd07c938408250fe4f3a0567e2e99b30a723e9deff02711b8",
+    "worlds_probes.py": "6d948271af0fa82163070c21a242425d2be55892b323ad75cb4e17ad472ec498",
+    "worlds_streams.py": "dcc63ab7a515e0913d025c4a606fa730152556d9bca62644ba745b67c547c339",
+    "worlds_transfer.py": "a2ba8f683d3a4e89a4c9cd2fa9c624a907225dc148206c5462da9afe0c71319f"
+  },
+  "unique_projects": 260
+}

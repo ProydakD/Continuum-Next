@@ -1,0 +1,17 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "experiments.continuum3_v4.trajectory_open",
+    "sync",
+    "%LAB%\\ao1\\trials\\III"
+  ],
+  "cwd": "%LAB%\\pre1",
+  "utc": "2026-12-24T16:22:14.753431+00:00",
+  "duration": 5.65348482131958,
+  "code": 0,
+  "expected": 0
+}

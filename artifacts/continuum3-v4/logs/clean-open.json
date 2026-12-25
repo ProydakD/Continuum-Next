@@ -1,0 +1,29 @@
+{
+  "args": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "%REPO%\\artifacts\\continuum3-v4\\delivery\\preflight.ps1",
+    "-Python",
+    "%LAB%\\minenv\\Scripts\\python.exe",
+    "-Source",
+    "%LAB%\\restored\\src",
+    "-Run",
+    "%LAB%\\runtime-open",
+    "-Vault",
+    "%LAB%\\private\\runtime-open",
+    "-Phase",
+    "open",
+    "-Tokenizer",
+    "%LAB%\\restored\\token-cache",
+    "-Jobs",
+    "5"
+  ],
+  "cwd": "%REPO%",
+  "utc": "2026-12-24T17:05:46.691108+00:00",
+  "duration": 91.91045498847961,
+  "code": 0,
+  "expected": 0
+}

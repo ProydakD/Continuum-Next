@@ -1,0 +1,82 @@
+{
+  "kind": "open_controls_only",
+  "I": {
+    "grid_points": 27,
+    "functions": 8,
+    "hypotheses": {
+      "empty": 8,
+      "C": 4,
+      "B": 4,
+      "BC": 2,
+      "A": 4,
+      "AC": 2,
+      "AB": 2,
+      "ABC": 1
+    },
+    "examples": [
+      [
+        7,
+        7
+      ],
+      [
+        7,
+        5
+      ]
+    ],
+    "sum_of_quotes": 19,
+    "quote_after_merge": 17,
+    "classes_on_three_points": {
+      "(1, 1, 1)": [
+        "max(a,max(b,c))"
+      ],
+      "(1, 1, 2)": [
+        "max(a,+(b,c))"
+      ],
+      "(1, 2, 1)": [
+        "max(b,+(a,c))"
+      ],
+      "(1, 2, 2)": [
+        "+(c,max(a,b))"
+      ],
+      "(2, 1, 1)": [
+        "max(c,+(a,b))"
+      ],
+      "(2, 1, 2)": [
+        "+(b,max(a,c))"
+      ],
+      "(2, 2, 1)": [
+        "+(a,max(b,c))"
+      ],
+      "(2, 2, 2)": [
+        "+(a,+(b,c))"
+      ]
+    }
+  },
+  "II": {
+    "routes": 8,
+    "orders_checked": 16,
+    "design_scores": 260,
+    "design_max_unique_calls": 208,
+    "actual_model_calls": 0
+  },
+  "III": {
+    "open_first": 1,
+    "open_sustained": 4,
+    "assignments_if_24_projects": 49152
+  },
+  "IV": {
+    "cells": 8,
+    "changed": 7,
+    "assignments_per_project": 4096
+  },
+  "V": {
+    "display": 6,
+    "three_reservations": 4,
+    "two_reservations": 5,
+    "unverified_delta_alternatives": [
+      "accept",
+      "reject"
+    ],
+    "unverified_delta_decision": "recheck"
+  }
+}

@@ -1,0 +1,419 @@
+[
+  {
+    "commands": "artifacts/cn-271/f3/README.ru.md",
+    "confirmed": {
+      "fork_turns": "unknown",
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "developer_usd": null,
+    "evidence": "artifacts/cn-271/f3",
+    "inputs": "TEAM, FIX-2.7.1, review and candidate copy",
+    "isolation": "new agent, shared filesystem, protocol boundaries",
+    "issued_utc": "2026-12-24T15:51:33Z",
+    "notes": "dispatch returned canonical task_name only",
+    "platform_uuid": "unknown",
+    "report_sha256": "328cb304366918304a65880c697bd2fba3be3e6a7a1a4e8a144d85953a0ac05d",
+    "requested": {
+      "fork_turns": "none",
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "result": "F3 + F2 integration",
+    "role": "F3",
+    "session_id": "/root/f3",
+    "snapshot": "7940fff141ddd054cd996d32508b098edc7d7456",
+    "status": "complete",
+    "task": "F3, F2 _direct; new tests+matrix",
+    "write_scope": "identity: planning.py, test_271_identity*.py"
+  },
+  {
+    "commands": "artifacts/cn-271/f1/README.md",
+    "confirmed": {
+      "fork_turns": "unknown",
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "developer_usd": null,
+    "evidence": "artifacts/cn-271/f1",
+    "inputs": "TEAM, FIX-2.7.1, review and candidate copy",
+    "isolation": "new agent, shared filesystem, protocol boundaries",
+    "issued_utc": "2026-12-24T15:51:44Z",
+    "notes": "dispatch returned canonical task_name only",
+    "platform_uuid": "unknown",
+    "report_sha256": "670bd5e53f2429ee159dddb0bd3f3a2b8d2eb6f090a1d078c77c5813f466228c",
+    "requested": {
+      "fork_turns": "none",
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "result": "F1 historical eligibility",
+    "role": "F1",
+    "session_id": "/root/f1",
+    "snapshot": "7940fff141ddd054cd996d32508b098edc7d7456",
+    "status": "complete",
+    "task": "F1 historical/local and interface controls",
+    "write_scope": "planning_history.py, test_271_history*.py"
+  },
+  {
+    "commands": "artifacts/cn-271/f2/README.md",
+    "confirmed": {
+      "fork_turns": "unknown",
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "developer_usd": null,
+    "evidence": "artifacts/cn-271/f2",
+    "inputs": "TEAM, FIX-2.7.1, review and candidate copy",
+    "isolation": "new agent, shared filesystem, protocol boundaries",
+    "issued_utc": "2026-12-24T15:51:56Z",
+    "notes": "dispatch returned canonical task_name only",
+    "platform_uuid": "unknown",
+    "report_sha256": "b76c63895053655b4108ed4e1df4cf85148315aa274ad6aaf37c670c98753578",
+    "requested": {
+      "fork_turns": "none",
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "result": "F2 round-trip",
+    "role": "F2",
+    "session_id": "/root/f2",
+    "snapshot": "7940fff141ddd054cd996d32508b098edc7d7456",
+    "status": "complete",
+    "task": "F2 direct record and stdio",
+    "write_scope": "planning*.md, example, test_271_direct*.py"
+  },
+  {
+    "commands": "artifacts/continuum3-v4/roles/G/README.md",
+    "confirmed": {
+      "fork_turns": "unknown",
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "continuations": [
+      {
+        "cause": "S: V conditional archive graph",
+        "evidence": "artifacts/continuum3-v4/roles/G/pressure.md",
+        "session_id": "/root/g",
+        "sha256": "1ab72fd196da0a4113143502d77cc32c68b8875dae330ad80c49cd11e6a8a867",
+        "utc": "2026-12-24T16:26:08Z"
+      }
+    ],
+    "developer_usd": null,
+    "evidence": "artifacts/continuum3-v4/roles/G",
+    "inputs": "TEAM, Transfer4 protocols and open contracts",
+    "isolation": "new agent, shared filesystem, protocol boundaries",
+    "issued_utc": "2026-12-24T15:53:13Z",
+    "notes": "dispatch returned canonical task_name only",
+    "platform_uuid": "unknown",
+    "report_sha256": "6e32ea23f8655095f256cc6d97866c541b93fa0d43b4ee300c49a4fad65d75a8",
+    "requested": {
+      "fork_turns": "none",
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "result": "world generation, balance and leakage tests",
+    "role": "G",
+    "session_id": "/root/g",
+    "snapshot": "7940fff141ddd054cd996d32508b098edc7d7456",
+    "status": "complete",
+    "task": "I-V generator, controls",
+    "write_scope": "worlds*, WORLDS.md"
+  },
+  {
+    "commands": "artifacts/continuum3-v4/roles/O/README.md",
+    "confirmed": {
+      "fork_turns": "unknown",
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "continuations": [
+      {
+        "cause": "S: V independent pressure witnesses",
+        "evidence": "artifacts/continuum3-v4/roles/O/pressure.md",
+        "session_id": "/root/o",
+        "sha256": "56cc64c9023007834b0b37e5d53ab3d883b68c84e3a6ea350159b71ebda80e2d",
+        "utc": "2026-12-24T16:26:19Z"
+      }
+    ],
+    "developer_usd": null,
+    "evidence": "artifacts/continuum3-v4/roles/O",
+    "inputs": "TEAM, Transfer4 protocols and open contracts",
+    "isolation": "new agent, shared filesystem, protocol boundaries",
+    "issued_utc": "2026-12-24T15:53:24Z",
+    "notes": "dispatch returned canonical task_name only",
+    "platform_uuid": "unknown",
+    "report_sha256": "8889606454c82485a00a3b0ab46384270713a4b50eec8bea22cc469d67d477fc",
+    "requested": {
+      "fork_turns": "none",
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "result": "independent truth and negative tests",
+    "role": "O",
+    "session_id": "/root/o",
+    "snapshot": "7940fff141ddd054cd996d32508b098edc7d7456",
+    "status": "complete",
+    "task": "independent truth and subsets",
+    "write_scope": "judge*, JUDGE.md"
+  },
+  {
+    "commands": "artifacts/continuum3-v4/roles/B/README.md",
+    "confirmed": {
+      "fork_turns": "unknown",
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "developer_usd": null,
+    "evidence": "artifacts/continuum3-v4/roles/B",
+    "inputs": "TEAM, Transfer4 protocols and open contracts",
+    "isolation": "new agent, shared filesystem, protocol boundaries",
+    "issued_utc": "2026-12-24T15:53:35Z",
+    "notes": "dispatch returned canonical task_name only",
+    "platform_uuid": "unknown",
+    "report_sha256": "adae76879141f6f9f488ea09343552cb063df497664f9731bda1f195067ccee1",
+    "requested": {
+      "fork_turns": "none",
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "result": "solver/filters without Store",
+    "role": "B",
+    "session_id": "/root/b",
+    "snapshot": "7940fff141ddd054cd996d32508b098edc7d7456",
+    "status": "complete",
+    "task": "strong controls",
+    "write_scope": "solver*, SOLVER.md"
+  },
+  {
+    "commands": "artifacts/continuum3-v4/roles/M/README.md",
+    "confirmed": {
+      "fork_turns": "unknown",
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "developer_usd": null,
+    "evidence": "artifacts/continuum3-v4/roles/M",
+    "inputs": "TEAM, Transfer4 protocols and open contracts",
+    "isolation": "new agent, shared filesystem, protocol boundaries",
+    "issued_utc": "2026-12-24T15:53:47Z",
+    "notes": "dispatch returned canonical task_name only",
+    "platform_uuid": "unknown",
+    "report_sha256": "a3efd8311be71327f6dcd2838a2d882696e7301732054bd8fe90f6de7448d615",
+    "requested": {
+      "fork_turns": "none",
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "result": "Store and rule lifecycle",
+    "role": "M",
+    "session_id": "/root/m",
+    "snapshot": "7940fff141ddd054cd996d32508b098edc7d7456",
+    "status": "complete",
+    "task": "real Store & dependencies",
+    "write_scope": "memory*, MEMORY.md"
+  },
+  {
+    "commands": "artifacts/continuum3-v4/roles/L/README.md",
+    "confirmed": {
+      "fork_turns": "unknown",
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "continuations": [
+      {
+        "cause": "S: incomplete correctness",
+        "evidence": "artifacts/continuum3-v4/roles/L/coverage-recheck.md",
+        "session_id": "/root/l",
+        "sha256": "1355aa2db560d2427fcccbac89a98898a36ba35700b1eeb6bda07965957b549e",
+        "utc": "2026-12-24T16:26:45Z"
+      }
+    ],
+    "developer_usd": null,
+    "evidence": "artifacts/continuum3-v4/roles/L",
+    "inputs": "TEAM, Transfer4 protocols and open contracts",
+    "isolation": "new agent, shared filesystem, protocol boundaries",
+    "issued_utc": "2026-12-24T15:54:00Z",
+    "notes": "dispatch returned canonical task_name only",
+    "platform_uuid": "unknown",
+    "report_sha256": "e583183e87fa2ca89941c2da6bd33cfc81d7fea6efab427e894be759482cd9a7",
+    "requested": {
+      "fork_turns": "none",
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "result": "offline pilot and interrupted ledger",
+    "role": "L",
+    "session_id": "/root/l",
+    "snapshot": "7940fff141ddd054cd996d32508b098edc7d7456",
+    "status": "complete",
+    "task": "offline plan & transport state machine",
+    "write_scope": "pilot*, PILOT.md"
+  },
+  {
+    "commands": "artifacts/cn-271/qa/README.ru.md",
+    "confirmed": {
+      "fork_turns": "unknown",
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "continuations": [
+      {
+        "cause": "same 12 no-map differential witnesses after RC1 rejected",
+        "session_id": "/root/qa",
+        "utc": "2026-12-24T16:09:51Z",
+        "wheel": "b02116bd003b87ae827ecd5eef245e7fdbc6b0057bd49fd7328a9d66416aa136"
+      }
+    ],
+    "developer_usd": null,
+    "evidence": "artifacts/cn-271/qa",
+    "inputs": "TEAM, FIX, wheels 2.7.0 / RC1 then RC2",
+    "isolation": "new agent, shared filesystem, protocol boundaries",
+    "issued_utc": "2026-12-24T16:00:53Z",
+    "notes": "dispatch returned canonical task_name only",
+    "platform_uuid": "unknown",
+    "report_sha256": "ca226b40cbb99f8ebe749b14fe6847b7edee742aabfd05f1c3c44c606ce091a6",
+    "requested": {
+      "fork_turns": "none",
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "result": "RC1 CHANGES_REQUIRED; RC2 PASS",
+    "role": "QA",
+    "session_id": "/root/qa",
+    "snapshot": "7940fff141ddd054cd996d32508b098edc7d7456",
+    "status": "complete",
+    "task": "Independent expectations, profiles, CLI/MCP, old clients, differentials",
+    "write_scope": "isolated installed copies + cn-271/qa"
+  },
+  {
+    "commands": "artifacts/continuum3-v4/roles/T/README.md",
+    "confirmed": {
+      "fork_turns": "unknown",
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "continuations": [
+      {
+        "cause": "S: equal-sized removal",
+        "evidence": "artifacts/continuum3-v4/roles/T/slot-check.ru.md",
+        "session_id": "/root/t",
+        "sha256": "e892db3833f2dd408c02ebbccf8ac1faa6ddf21b24f00d92bee288eca164e1db",
+        "utc": "2026-12-24T16:26:36Z"
+      }
+    ],
+    "developer_usd": null,
+    "evidence": "artifacts/continuum3-v4/roles/T",
+    "inputs": "TEAM, Transfer4 protocols, open G/O/B/M contracts; no final",
+    "isolation": "new agent, shared filesystem, protocol boundaries",
+    "issued_utc": "2026-12-24T16:02:04Z",
+    "notes": "dispatch returned canonical task_name only",
+    "platform_uuid": "unknown",
+    "report_sha256": "4bfc9ad18d93264a610432617f6b353f4ddba4f427c8b97e9295b80a40c1286d",
+    "requested": {
+      "fork_turns": "none",
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "result": "III open development and controls",
+    "role": "T",
+    "session_id": "/root/t",
+    "snapshot": "7940fff141ddd054cd996d32508b098edc7d7456",
+    "status": "complete",
+    "task": "III trajectories, snapshots, transfer, recovery",
+    "write_scope": "trajectory*, tests/docs, roles/T"
+  },
+  {
+    "commands": "artifacts/continuum3-v4/roles/A/README.md",
+    "confirmed": {
+      "fork_turns": "unknown",
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "developer_usd": null,
+    "evidence": "artifacts/continuum3-v4/roles/A",
+    "inputs": "TEAM, Transfer4 protocols, open G/O/B/M contracts; no final",
+    "isolation": "new agent, shared filesystem, protocol boundaries",
+    "issued_utc": "2026-12-24T16:04:14Z",
+    "notes": "dispatch returned canonical task_name only",
+    "platform_uuid": "unknown",
+    "report_sha256": "3603f7f58d6c0bd03aefb2b60391f3925f3a56da8daf24be1c7626e4fd3fb96f",
+    "requested": {
+      "fork_turns": "none",
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "result": "IV tuning and controls",
+    "role": "A",
+    "session_id": "/root/a",
+    "snapshot": "7940fff141ddd054cd996d32508b098edc7d7456",
+    "status": "complete",
+    "task": "IV factorial, policies, controls",
+    "write_scope": "adaptation*, tests/docs, roles/A"
+  },
+  {
+    "commands": "artifacts/continuum3-v4/roles/X/README.md",
+    "confirmed": {
+      "fork_turns": "unknown",
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "continuations": [
+      {
+        "cause": "S: V conditional routing and decision",
+        "evidence": "artifacts/continuum3-v4/roles/X/family-v2/README.md",
+        "session_id": "/root/x",
+        "sha256": "fb7bfe2f75c9863f91fd216d3d273c0f1895adeee268e3bf95988f54716ec196",
+        "utc": "2026-12-24T16:26:28Z"
+      }
+    ],
+    "developer_usd": null,
+    "evidence": "artifacts/continuum3-v4/roles/X",
+    "inputs": "TEAM, Transfer4 protocols, open G/O/B/M contracts; no final",
+    "isolation": "new agent, shared filesystem, protocol boundaries",
+    "issued_utc": "2026-12-24T16:05:43Z",
+    "notes": "dispatch returned canonical task_name only",
+    "platform_uuid": "unknown",
+    "report_sha256": "f4bd489bcb8f66f3eb0ee8c5c583ced91e939ffa1887c64cbe54bd4d88de04d5",
+    "requested": {
+      "fork_turns": "none",
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "result": "V open diagnostics",
+    "role": "X",
+    "session_id": "/root/x",
+    "snapshot": "7940fff141ddd054cd996d32508b098edc7d7456",
+    "status": "complete",
+    "task": "V fresh domains, donors, local proof",
+    "write_scope": "transfer*, tests/docs, roles/X"
+  },
+  {
+    "commands": "artifacts/continuum3-v4/roles/S/README.md",
+    "confirmed": {
+      "fork_turns": "unknown",
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "developer_usd": null,
+    "evidence": "artifacts/continuum3-v4/roles/S",
+    "inputs": "TEAM, Transfer4 protocols, accepted pre1, ao1 and ac1 open checks; no network or private final",
+    "isolation": "new agent, shared filesystem, protocol boundaries",
+    "issued_utc": "2026-12-24T16:22:44Z",
+    "notes": "dispatch returned canonical task_name only",
+    "platform_uuid": "unknown",
+    "report_sha256": "d88687edaf2e2c40a18dcf1d55f6f831cbf68930a8cffa44a12f849b67b4155d",
+    "requested": {
+      "fork_turns": "none",
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "result": "S1-S5 in pre1: addressed pre-freeze and rechecked open+check",
+    "role": "S",
+    "session_id": "/root/s",
+    "snapshot": "2.7.1 / pre1 a225582a59c131ab9da2a92e92f424b0e918beabb3793300eb8acbfa7039d367",
+    "status": "complete",
+    "task": "Pre-freeze independent method and sensitivity review",
+    "write_scope": "roles/S + private scratch"
+  }
+]

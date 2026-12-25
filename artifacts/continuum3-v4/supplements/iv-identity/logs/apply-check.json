@@ -1,0 +1,16 @@
+{
+  "args": [
+    "git",
+    "-c",
+    "core.autocrlf=false",
+    "apply",
+    "--whitespace=error-all",
+    "--check",
+    "%REPO%\\artifacts\\continuum3-v4\\supplements\\iv-identity\\DIFF_FILE.patch"
+  ],
+  "cwd": "%LAB%\\iv-identity\\rollback",
+  "utc": "2026-12-24T17:46:34.585061+00:00",
+  "duration": 0.09371423721313477,
+  "code": 0,
+  "expected": 0
+}

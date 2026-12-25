@@ -1,0 +1,17 @@
+{
+  "args": [
+    "uv",
+    "--no-config",
+    "--no-python-downloads",
+    "--offline",
+    "venv",
+    "--python",
+    "%USERPROFILE%\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "%LAB%\\interop-v"
+  ],
+  "cwd": "%LAB%\\interop-doc-check",
+  "utc": "2026-12-24T17:53:21.843412+00:00",
+  "duration": 0.11317014694213867,
+  "code": 0,
+  "expected": 0
+}

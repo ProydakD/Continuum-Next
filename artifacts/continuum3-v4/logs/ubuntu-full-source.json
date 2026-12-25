@@ -1,0 +1,23 @@
+{
+  "args": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "--exec",
+    "python3",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "%REPO%/artifacts/continuum3-v4/supplements/core_linux.py",
+    "%LAB%/src.tar",
+    "%REPO%/artifacts/cn-271/accepted/DIFF_FILE.patch",
+    "%REPO%/artifacts/cn-271/accepted/files.json",
+    "%USERPROFILE%/AppData/Local/CN271-T4-results/4034ab883bf86f38/private/linux-312-wheels-flat.zip"
+  ],
+  "cwd": "%REPO%",
+  "utc": "2026-12-24T17:21:41.161528+00:00",
+  "duration": 142.4304654598236,
+  "code": 0,
+  "expected": null
+}

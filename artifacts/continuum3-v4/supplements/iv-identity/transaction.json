@@ -1,0 +1,123 @@
+{
+  "modified": "86771a65d4ba1a92a6ebfc635c71fdf53b0263365903124c1e21cf41ba3e3324",
+  "pristine": "60d74cdea1bae05a3edbd11e96a49af81eee26eb0f90a1102a19d50cdb019727",
+  "same_input": "28eea3b482ac70dce85dffd1d463bd8e32278c094ef04bec983df230350d4e67",
+  "verdicts": {
+    "BASELINE": {
+      "charged": 2160,
+      "code": 1,
+      "condition_errors": {
+        "alias": 6,
+        "pay_same_id": 6,
+        "reissue": 6,
+        "reissue_task": 6,
+        "rename": 6,
+        "replace_audit": 6,
+        "replace_task": 6,
+        "retired_after": 6,
+        "retired_before": 6
+      },
+      "fail": 54,
+      "passed": 24,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "47b46aafa2b18aca26cce9d5f6bd99108a4ca9acdd140fd52e7053ea7270d6d4"
+    },
+    "INTERIM": {
+      "charged": 2160,
+      "code": 1,
+      "condition_errors": {
+        "retired_before": 6
+      },
+      "fail": 6,
+      "passed": 72,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "9335a82817fa816c401251f74f97e0eee076ff3dd919b6e7f0c9c601adfd9497"
+    },
+    "MODIFIED": {
+      "charged": 2160,
+      "code": 0,
+      "condition_errors": {},
+      "fail": 0,
+      "passed": 78,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "a91642df7a81f02d3fd26950f9ff538989570249cc5d82703c815231eab67aab"
+    },
+    "ROLLBACK": {
+      "charged": 2160,
+      "code": 1,
+      "condition_errors": {
+        "alias": 6,
+        "pay_same_id": 6,
+        "reissue": 6,
+        "reissue_task": 6,
+        "rename": 6,
+        "replace_audit": 6,
+        "replace_task": 6,
+        "retired_after": 6,
+        "retired_before": 6
+      },
+      "fail": 54,
+      "passed": 24,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "47b46aafa2b18aca26cce9d5f6bd99108a4ca9acdd140fd52e7053ea7270d6d4"
+    },
+    "apply": {
+      "code": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "apply-check": {
+      "code": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "old-conditions": {
+      "code": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "d1f0bf22ca1c9a606ae23d372778d4f98e27618d4979a67433735493115c2663"
+    },
+    "old-tests": {
+      "code": 0,
+      "stderr": "a8e8e4ce4f43a2ddf774fa58a11358b1ec110aac08e3352686de40b8d9e78674",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reapply": {
+      "charged": 2160,
+      "code": 0,
+      "condition_errors": {},
+      "fail": 0,
+      "passed": 78,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "a91642df7a81f02d3fd26950f9ff538989570249cc5d82703c815231eab67aab"
+    },
+    "reapply-patch": {
+      "code": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reapply-test": {
+      "charged": 2160,
+      "code": 0,
+      "condition_errors": {},
+      "fail": 0,
+      "passed": 78,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "a91642df7a81f02d3fd26950f9ff538989570249cc5d82703c815231eab67aab"
+    },
+    "refuse-unexpected": {
+      "code": 1,
+      "stderr": "2b132dca5755b190ecd7eef6dd55380520f1c5533cacc2aef12e8c2643880f8a",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "restore": {
+      "code": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "0faad13223690eb2055b6ac0e7ed3a5a45f7b4b2b1597d2715c83bea34b7fe0d"
+    },
+    "restore-confirm": {
+      "code": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "0faad13223690eb2055b6ac0e7ed3a5a45f7b4b2b1597d2715c83bea34b7fe0d"
+    }
+  }
+}

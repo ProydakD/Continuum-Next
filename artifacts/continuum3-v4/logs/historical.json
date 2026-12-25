@@ -1,0 +1,17 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "-S",
+    "%REPO%\\.work\\CN271-T4\\reviews\\transfer3\\verify_baseline.py",
+    "."
+  ],
+  "cwd": "%LAB%\\base",
+  "utc": "2026-12-24T15:51:17.055374+00:00",
+  "duration": 8.574768304824829,
+  "code": 0,
+  "expected": 0
+}

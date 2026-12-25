@@ -1,0 +1,104 @@
+{
+  "attempts": 200,
+  "by_branch": {
+    "FULL": {
+      "cached_tokens": 0,
+      "completed": 44,
+      "elapsed_ns": 535253397000,
+      "incomplete": 8,
+      "input_tokens": 38714,
+      "output_tokens": 108600,
+      "reasoning_tokens": 107896,
+      "slots": 52,
+      "usd": "0.51773550"
+    },
+    "H0": {
+      "cached_tokens": 0,
+      "elapsed_ns": 549466587500,
+      "incomplete": 26,
+      "input_tokens": 7358,
+      "output_tokens": 106496,
+      "reasoning_tokens": 106496,
+      "slots": 26,
+      "usd": "0.4847505"
+    },
+    "NOISE": {
+      "cached_tokens": 0,
+      "completed": 3,
+      "elapsed_ns": 507466707600,
+      "incomplete": 23,
+      "input_tokens": 19357,
+      "output_tokens": 100933,
+      "reasoning_tokens": 100885,
+      "slots": 26,
+      "usd": "0.46871625"
+    },
+    "ONE": {
+      "cached_tokens": 0,
+      "completed": 26,
+      "elapsed_ns": 448828463100,
+      "incomplete": 18,
+      "input_tokens": 13280,
+      "output_tokens": 91833,
+      "reasoning_tokens": 91417,
+      "slots": 44,
+      "usd": "0.42320850"
+    },
+    "TXT": {
+      "cached_tokens": 0,
+      "completed": 35,
+      "elapsed_ns": 599690276800,
+      "incomplete": 17,
+      "input_tokens": 33592,
+      "output_tokens": 123532,
+      "reasoning_tokens": 122958,
+      "slots": 52,
+      "usd": "0.58108800"
+    }
+  },
+  "by_group": {
+    "A": {
+      "cached_tokens": 0,
+      "completed": 76,
+      "elapsed_ns": 1071553733700,
+      "incomplete": 28,
+      "input_tokens": 52403,
+      "output_tokens": 189796,
+      "reasoning_tokens": 188566,
+      "slots": 104,
+      "usd": "0.89338425"
+    },
+    "B": {
+      "cached_tokens": 0,
+      "completed": 32,
+      "elapsed_ns": 1569151698300,
+      "incomplete": 64,
+      "input_tokens": 59898,
+      "output_tokens": 341598,
+      "reasoning_tokens": 341086,
+      "slots": 96,
+      "usd": "1.58211450"
+    }
+  },
+  "head": "03218cbe654bfe23b6966719d586a7fded75bf4309b74b3e167b8ace09e0efb7",
+  "invoice_usd": null,
+  "known_receipts": 200,
+  "known_usd": "2.47549875",
+  "median_seconds": 13.304831700000001,
+  "status": {
+    "completed": 108,
+    "incomplete": 92
+  },
+  "total_usd": "2.47549875",
+  "unattempted": 0,
+  "unknown_charge": null,
+  "usage": {
+    "cached_tokens": 0,
+    "elapsed_ns": 2640705432000,
+    "input_tokens": 112301,
+    "output_cap_hits": 92,
+    "output_tokens": 531394,
+    "reasoning_tokens": 529652,
+    "requests": 200
+  }
+}

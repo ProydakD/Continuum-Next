@@ -1,0 +1,17 @@
+{
+  "args": [
+    "uv",
+    "--no-config",
+    "--no-python-downloads",
+    "--offline",
+    "pip",
+    "freeze",
+    "--python",
+    "%LAB%\\interop-v\\Scripts\\python.exe"
+  ],
+  "cwd": "%LAB%\\interop-doc-check",
+  "utc": "2026-12-24T18:00:09.693277+00:00",
+  "duration": 0.0768730640411377,
+  "code": 0,
+  "expected": 0
+}

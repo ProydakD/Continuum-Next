@@ -1,0 +1,5 @@
+error: the argument '--only-binary <ONLY_BINARY>' cannot be used with '--no-build'
+
+Usage: uv pip install --only-binary <ONLY_BINARY> --python <PYTHON> --link-mode <LINK_MODE> --default-index <DEFAULT_INDEX> <PACKAGE|--requirements <REQUIREMENTS>|--editable <EDITABLE>|--group <GROUP>>
+
+For more information, try '--help'.

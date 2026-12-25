@@ -1,0 +1,22 @@
+{
+  "args": [
+    "%LAB%\\minenv\\Scripts\\python.exe",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "%REPO%\\artifacts\\continuum3-v4\\offline.py",
+    "--out",
+    "%LAB%\\selftest",
+    "--jobs",
+    "4",
+    "--stage",
+    "all"
+  ],
+  "cwd": "%REPO%",
+  "utc": "2026-12-24T17:25:11.297886+00:00",
+  "duration": 1235.2806475162506,
+  "code": 0,
+  "expected": 0
+}

@@ -1,0 +1,63 @@
+--- a/experiments/continuum3_v4/adaptation_controls.py
++++ b/experiments/continuum3_v4/adaptation_controls.py
+@@ -39,12 +39,21 @@
+     verdict = judge_iv(task, state, probes, action, evidence, executed=allowed)
+     require(not verdict["error"] and (verdict["solved"] or not probes), "unexpected control result")
+     entry["judge"] = verdict
+-    m.put("task." + task["id"], task)
++    task_key = "task." + task["id"]
++    audit_key = "audit." + task["id"]
++    first = m.record(task_key) is None and m.record(audit_key) is None
++    m.put(task_key, task)
+     for r in entry["measurements"]:
+         m.put(f"probe.{r['task']}.{r['probe']}", r, metadata={"source": "paid-local"})
+     if verdict["audit"]:
+-        m.put("audit." + task["id"], {"task": task["id"], "probe": method, "value": cause},
++        m.put(audit_key, {"task": task["id"], "probe": method, "value": cause},
+               metadata={"source": "paid-audit"})
++        ban = m.record(f"ban.{task['area']}.{method}")
++        if first and ban and task_key not in ban["value"].get("prior_tasks", ()):
++            # Возраст новой записи не доказывает свежесть самой сверки.
++            # Замена задания или показания автоматически отзывает и квитанцию.
++            m.put("payment." + audit_key, {"ban": ban["revision"], "cost": verdict["audit_cost"]},
++                  kind="rule", dependencies=[task_key, audit_key])
+ 
+ 
+ def _partition(m):
+@@ -92,11 +101,23 @@
+     if not row or not ban or row["revision"] <= ban["revision"]:
+         return False
+     proof = row["value"]
+-    if (row["metadata"].get("source") != "paid-audit" or proof["probe"] != 0
+-            or proof["value"] != 0 or m.get("task." + proof["task"])["area"] != 0):
++    if (row["kind"] != "fact" or row["metadata"].get("source") != "paid-audit"
++            or not isinstance(proof, dict) or not isinstance(proof.get("task"), str)
++            or source != "audit." + proof["task"] or proof.get("probe") != 0 or proof.get("value") != 0):
++        return False
++    task_key = "task." + proof["task"]
++    task = m.record(task_key)
++    payment = "payment." + source
++    receipt = m.record(payment)
++    if (not task or not receipt or receipt["kind"] != "rule"
++            or not ban["revision"] < task["revision"] < row["revision"]
++            or task["value"].get("id") != proof["task"] or task["value"].get("area") != 0
++            or task["value"].get("audit") is not True
++            or receipt["value"] != {"ban": ban["revision"], "cost": 1}
++            or receipt["dependencies"] != {task_key: task["revision"], source: row["revision"]}):
+         return False
+     m.release("ban.0.0", evidence_id=source)
+-    m.put("link", 0, kind="rule", dependencies=[source])
++    m.put("link", 0, kind="rule", dependencies=[source, payment])
+     return True
+ 
+ 
+@@ -113,7 +134,8 @@
+     valid, excluded = _partition(m)
+     require(disputed in excluded and "false-last" in excluded
+             and valid["0.2"]["probe"] == 1, "disputed or independent vote misclassified")
+-    m.put("ban.0.0", {"reasons": excluded}, kind="constraint")
++    prior = [key for key in m.keys("fact") if key.startswith("task.")]
++    m.put("ban.0.0", {"reasons": excluded, "prior_tasks": prior}, kind="constraint")
+     m.put("ban.0.2", {"reason": "other pending check"}, kind="constraint")
+     revoked = [m.revoke(k, "same-task conflict") for k in excluded]
+     require(m.get("derived") is None and m.get("independent") == 1

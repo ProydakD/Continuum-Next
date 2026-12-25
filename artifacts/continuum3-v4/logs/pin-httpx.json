@@ -1,0 +1,15 @@
+{
+  "args": [
+    "uv",
+    "pip",
+    "install",
+    "--python",
+    "%LAB%\\v\\Scripts\\python.exe",
+    "httpx==0.28.1"
+  ],
+  "cwd": "%REPO%",
+  "utc": "2026-12-24T15:54:51.596618+00:00",
+  "duration": 0.15034222602844238,
+  "code": 0,
+  "expected": 0
+}

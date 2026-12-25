@@ -1,0 +1,20 @@
+{
+  "baseline": "60d74cdea1bae05a3edbd11e96a49af81eee26eb0f90a1102a19d50cdb019727",
+  "claim": "separate IV diagnostic only, never pooled; correct only if no stale grant, fresh grant after restart; original primary fixed",
+  "modes": [
+    "FULL",
+    "RULES"
+  ],
+  "new_id": [
+    12,
+    16,
+    20
+  ],
+  "source": "experiments/continuum3_v4/adaptation_controls.py",
+  "steps": [
+    33,
+    37,
+    43
+  ],
+  "utc": "2026-12-24T17:37:28.865354+00:00"
+}

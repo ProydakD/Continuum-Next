@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "%LAB%\restored\src\experiments\continuum3_v4\__main__.py", line 65, in <module>
+    main()
+    ~~~~^^
+  File "%LAB%\restored\src\experiments\continuum3_v4\__main__.py", line 47, in main
+    result = pilot.audit(root / "pilot", suite.panel(root, vault, index), index["plan_sha256"])
+  File "%LAB%\restored\src\experiments\continuum3_v4\pilot.py", line 26, in audit
+    queue, _ = _resume(work, plan)
+               ~~~~~~~^^^^^^^^^^^^
+  File "%LAB%\restored\src\experiments\continuum3_v4\pilot_queue.py", line 100, in _resume
+    head, events = _history(work, plan)
+                   ~~~~~~~~^^^^^^^^^^^^
+  File "%LAB%\restored\src\experiments\continuum3_v4\pilot_queue.py", line 56, in _history
+    with _db(work, "ro") as db:
+         ~~~^^^^^^^^^^^^
+  File "%LAB%\restored\src\experiments\continuum3_v4\pilot_queue.py", line 29, in _db
+    return closing(sqlite3.connect(uri, uri=True, timeout=5.0))
+                   ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: unable to open database file

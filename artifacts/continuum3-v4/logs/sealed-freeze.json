@@ -1,0 +1,20 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "experiments.continuum3_v4",
+    "freeze",
+    "--phase",
+    "final",
+    "--out",
+    "%REPO%\\artifacts\\continuum3-v4\\prereg.json"
+  ],
+  "cwd": "%LAB%\\seal1",
+  "utc": "2026-12-24T16:37:51.981436+00:00",
+  "duration": 0.9099869728088379,
+  "code": 0,
+  "expected": 0
+}

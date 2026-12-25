@@ -1,0 +1,26 @@
+passed=24 failed=54 exit=1
+passed=78 failed=0 exit=0
+RULES unchanged blocked
+RULES same-key blocked
+RULES new-key blocked
+RULES new-audit release
+FULL unchanged blocked
+FULL same-key blocked
+FULL new-key blocked
+FULL new-audit release
+RULES replay-entire-pair blocked
+RULES replace-task blocked
+RULES replace-audit blocked
+RULES new-audit release
+RULES retired-after-ban blocked
+RULES retired-before-ban blocked
+FULL replay-entire-pair blocked
+FULL replace-task blocked
+FULL replace-audit blocked
+FULL new-audit release
+FULL retired-after-ban blocked
+FULL retired-before-ban blocked
+checks.json 4604ccd7d324c6105f93141ec3430042e6d577ceeeb89e15bbbae2efb573dd0b
+Restored 60d74cdea1bae05a3edbd11e96a49af81eee26eb0f90a1102a19d50cdb019727
+passed=24 failed=54 exit=1
+passed=78 failed=0 exit=0

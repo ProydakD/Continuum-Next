@@ -1,0 +1,24 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "experiments.continuum3_v4",
+    "recount",
+    "--root",
+    "%LAB%\\final",
+    "--vault",
+    "%LAB%\\private\\final",
+    "--out",
+    "%LAB%\\final-audit",
+    "--jobs",
+    "7"
+  ],
+  "cwd": "%LAB%\\seal1",
+  "utc": "2026-12-24T17:24:19.094046+00:00",
+  "duration": 159.5513322353363,
+  "code": 0,
+  "expected": 0
+}

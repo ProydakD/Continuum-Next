@@ -1,0 +1,22 @@
+{
+  "args": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "--exec",
+    "python3",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "%REPO%/artifacts/continuum3-v4/supplements/dbstat.py",
+    "%USERPROFILE%/AppData/Local/CN271-T4-results/4034ab883bf86f38/private/engine-states.zip",
+    "34e89fa01c12f0246922a5584d8e07771bc3d4c4c3240b03b898a98c0359bae7"
+  ],
+  "cwd": "%REPO%",
+  "utc": "2026-12-24T16:55:41.237873+00:00",
+  "duration": 2.4887609481811523,
+  "code": 1,
+  "expected": 0
+}

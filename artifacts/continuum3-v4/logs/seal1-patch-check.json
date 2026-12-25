@@ -1,0 +1,16 @@
+{
+  "args": [
+    "git",
+    "-c",
+    "core.autocrlf=false",
+    "apply",
+    "--whitespace=error-all",
+    "--check",
+    "%REPO%\\artifacts\\continuum3-v4\\delivery\\research.patch"
+  ],
+  "cwd": "%LAB%\\seal1",
+  "utc": "2026-12-24T16:35:15.519598+00:00",
+  "duration": 0.0996098518371582,
+  "code": 0,
+  "expected": 0
+}

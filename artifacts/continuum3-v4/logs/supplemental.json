@@ -1,0 +1,17 @@
+{
+  "args": [
+    "%LAB%\\minenv\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "%REPO%\\artifacts\\continuum3-v4\\supplements\\sensitivity.py",
+    "%LAB%\\restored\\run",
+    "%LAB%\\restored\\local-results"
+  ],
+  "cwd": "%REPO%",
+  "utc": "2026-12-24T17:08:08.081271+00:00",
+  "duration": 9.69861626625061,
+  "code": 0,
+  "expected": 0
+}

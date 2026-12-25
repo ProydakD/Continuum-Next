@@ -1,0 +1,108 @@
+{
+  "modified": "5ca5a7c6d3ce64506785cf587e8c05e4010255799b5b2b150a828daf4be7e862",
+  "pristine": "60d74cdea1bae05a3edbd11e96a49af81eee26eb0f90a1102a19d50cdb019727",
+  "same_input": "88ab39a28051eda4631afae29f8358c47bb3450c63c079d9d90749dc1a5c9eba",
+  "verdicts": {
+    "BASELINE": {
+      "charged": 740,
+      "code": 1,
+      "condition_errors": {
+        "alias": 6,
+        "pay_same_id": 6,
+        "reissue": 6,
+        "reissue_task": 6,
+        "rename": 6,
+        "replace_audit": 6,
+        "replace_task": 6
+      },
+      "fail": 42,
+      "passed": 24,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "fa500719c9b54861fe0e5d61512cea0517936842ddc7c6c9aa88dff2240e4050"
+    },
+    "MODIFIED": {
+      "charged": 740,
+      "code": 0,
+      "condition_errors": {},
+      "fail": 0,
+      "passed": 66,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "6f05e2e16913d2202b9a17dfe6ef837b05c9c28bd305a33f7a4940142d569361"
+    },
+    "ROLLBACK": {
+      "charged": 740,
+      "code": 1,
+      "condition_errors": {
+        "alias": 6,
+        "pay_same_id": 6,
+        "reissue": 6,
+        "reissue_task": 6,
+        "rename": 6,
+        "replace_audit": 6,
+        "replace_task": 6
+      },
+      "fail": 42,
+      "passed": 24,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "fa500719c9b54861fe0e5d61512cea0517936842ddc7c6c9aa88dff2240e4050"
+    },
+    "apply": {
+      "code": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "apply-check": {
+      "code": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "old-conditions": {
+      "code": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "d1f0bf22ca1c9a606ae23d372778d4f98e27618d4979a67433735493115c2663"
+    },
+    "old-tests": {
+      "code": 0,
+      "stderr": "9ce7e69d43e67ad8de73a06b6baeb0fe21fdab63e86cd4bf9504a79267b7e8ac",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reapply": {
+      "charged": 740,
+      "code": 0,
+      "condition_errors": {},
+      "fail": 0,
+      "passed": 66,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "6f05e2e16913d2202b9a17dfe6ef837b05c9c28bd305a33f7a4940142d569361"
+    },
+    "reapply-patch": {
+      "code": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reapply-test": {
+      "charged": 740,
+      "code": 0,
+      "condition_errors": {},
+      "fail": 0,
+      "passed": 66,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "6f05e2e16913d2202b9a17dfe6ef837b05c9c28bd305a33f7a4940142d569361"
+    },
+    "refuse-unexpected": {
+      "code": 1,
+      "stderr": "2b132dca5755b190ecd7eef6dd55380520f1c5533cacc2aef12e8c2643880f8a",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "restore": {
+      "code": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "0faad13223690eb2055b6ac0e7ed3a5a45f7b4b2b1597d2715c83bea34b7fe0d"
+    },
+    "restore-confirm": {
+      "code": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "0faad13223690eb2055b6ac0e7ed3a5a45f7b4b2b1597d2715c83bea34b7fe0d"
+    }
+  }
+}

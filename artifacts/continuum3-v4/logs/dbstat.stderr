@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "%REPO%/artifacts/continuum3-v4/supplements/dbstat.py", line 49, in <module>
+    print(json.dumps(stats(Path(sys.argv[1]), sys.argv[2]), sort_keys=True))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "%REPO%/artifacts/continuum3-v4/supplements/dbstat.py", line 25, in stats
+    raise ValueError("sidecar present; a single immutable file is not a snapshot")
+ValueError: sidecar present; a single immutable file is not a snapshot

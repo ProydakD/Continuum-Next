@@ -1,0 +1,21 @@
+{
+  "args": [
+    "%LAB%\\interop-v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mempalace*.py",
+    "-v"
+  ],
+  "cwd": "%LAB%\\interop-doc-check\\payload",
+  "utc": "2026-12-24T18:19:19.417146+00:00",
+  "duration": 25.031983613967896,
+  "code": 1,
+  "expected": 0
+}

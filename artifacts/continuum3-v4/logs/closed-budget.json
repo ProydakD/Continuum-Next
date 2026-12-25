@@ -1,0 +1,20 @@
+{
+  "args": [
+    "%LAB%\\minenv\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "experiments.continuum3_v4",
+    "budget",
+    "--root",
+    "%LAB%\\restored\\run",
+    "--vault",
+    "%LAB%\\restored\\vault"
+  ],
+  "cwd": "%LAB%\\restored\\src",
+  "utc": "2026-12-24T17:25:59.810876+00:00",
+  "duration": 2.7985057830810547,
+  "code": 0,
+  "expected": 0
+}

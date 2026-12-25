@@ -1,0 +1,31 @@
+{
+  "cwd": "Continuum-Next",
+  "repository": "ProydakD/Continuum-Next",
+  "branch": "main",
+  "initial_status": "## main...origin/main",
+  "head": "7940fff141ddd054cd996d32508b098edc7d7456",
+  "git": "2.47.1.windows.1",
+  "env": {
+    "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": 20,
+    "node": "v24.15.0",
+    "powershell": "5.1.26100.10248",
+    "physical_bytes": 68408958976,
+    "free_gib_pre": 148.35
+  },
+  "slots": 9,
+  "developer_usd": null,
+  "reader_budget": {
+    "model": "gpt-5.4-mini-2026-03-17",
+    "effort": "xhigh",
+    "requests": 208,
+    "input_tokens": 4000000,
+    "output_tokens": 851968,
+    "seconds": 25000,
+    "usd": 9
+  },
+  "codex_reader_excluded": "no file isolation; response-only independent API transport",
+  "controls": "logs",
+  "developer_elapsed": "wall clock only; overlapping durations are not summed"
+}

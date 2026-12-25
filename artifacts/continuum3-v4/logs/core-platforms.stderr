@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "%REPO%\artifacts\continuum3-v4\supplements\platforms.py", line 37, in <module>
+    main()
+    ~~~~^^
+  File "%REPO%\artifacts\continuum3-v4\supplements\platforms.py", line 20, in main
+    win = results(CANDIDATE / "logs", "final-full")
+  File "%REPO%\artifacts\continuum3-v4\supplements\platforms.py", line 15, in results
+    raise ValueError(f"{name}: {len(rows)} test entries, exit {status}")
+ValueError: final-full: 732 test entries, exit 0

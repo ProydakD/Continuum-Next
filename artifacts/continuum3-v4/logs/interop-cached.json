@@ -1,0 +1,27 @@
+{
+  "args": [
+    "uv",
+    "--no-config",
+    "--no-python-downloads",
+    "--offline",
+    "pip",
+    "install",
+    "--only-binary=:all:",
+    "--no-build",
+    "--python",
+    "%LAB%\\interop-v\\Scripts\\python.exe",
+    "--link-mode",
+    "copy",
+    "--default-index",
+    "https://pypi.org/simple",
+    "mempalace==3.12.0",
+    "chromadb==1.5.9",
+    "tokenizers==0.22.2",
+    "onnxruntime==1.32.0"
+  ],
+  "cwd": "%LAB%\\interop-doc-check",
+  "utc": "2026-12-24T17:53:21.957831+00:00",
+  "duration": 0.05777573585510254,
+  "code": 2,
+  "expected": null
+}

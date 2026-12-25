@@ -1,0 +1,17 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "%REPO%\\artifacts\\continuum3-v4\\supplements\\contrasts.py",
+    "%LAB%\\restored\\run"
+  ],
+  "cwd": "%REPO%",
+  "utc": "2026-12-24T17:03:43.967955+00:00",
+  "duration": 5.072100877761841,
+  "code": 0,
+  "expected": 0
+}

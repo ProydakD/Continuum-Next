@@ -1,0 +1,15 @@
+Входы и исходники соответствуют снимку 365d2af.
+Общие первые 24 задачи, замеров 2319
+shared none {'tasks': 192, 'solved': 192, 'refused': 0, 'initial': 300, 'meters': 1009, 'probes': 409, 'calibration': 300, 'restoration': 0}
+shared guard {'tasks': 192, 'solved': 168, 'refused': 24, 'initial': 300, 'meters': 1014, 'probes': 366, 'calibration': 300, 'restoration': 48}
+shared full {'tasks': 192, 'solved': 168, 'refused': 24, 'initial': 216, 'meters': 781, 'probes': 217, 'calibration': 300, 'restoration': 48}
+Экономия full относительно guard при одинаковых действиях 22.98%
+С учётом общего префикса 6.99%
+own none {'tasks': 768, 'solved': 768, 'refused': 0, 'initial': 972, 'meters': 3328, 'probes': 1384, 'calibration': 972, 'restoration': 0}
+own guard {'tasks': 768, 'solved': 672, 'refused': 96, 'initial': 972, 'meters': 3264, 'probes': 1224, 'calibration': 972, 'restoration': 96}
+own full {'tasks': 768, 'solved': 672, 'refused': 96, 'initial': 816, 'meters': 2855, 'probes': 971, 'calibration': 972, 'restoration': 96}
+Экономия full относительно guard при одинаковых действиях 12.53%
+Программное построение и исполнение плана без LLM {'solved': 12, 'selective_recheck': 12}
+Предложенный следующий тест. (Номер полезной пары с 1, всего пар) {(4, 13): 3, (1, 13): 5, (3, 13): 4}
+Полезных первых проб у программного контроля {'вся выдача': 12, 'только точная пара': 12, 'без опыта': 6}
+OK. Все строки контрольного вывода совпали.

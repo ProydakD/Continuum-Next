@@ -1,0 +1,20 @@
+test_busy_or_unrecognized_snapshot_and_alias_rejected (test_mempalace_import.ExportTests.test_busy_or_unrecognized_snapshot_and_alias_rejected) ... ok
+test_declared_chunk_count_and_order_survive_sqlite_grouping (test_mempalace_import.ExportTests.test_declared_chunk_count_and_order_survive_sqlite_grouping) ... ok
+test_fail_closed_on_uncheckpointed_file_and_gaps (test_mempalace_import.ExportTests.test_fail_closed_on_uncheckpointed_file_and_gaps) ... ok
+test_reassemble_without_modifying_input_or_leaking_other_wings (test_mempalace_import.ExportTests.test_reassemble_without_modifying_input_or_leaking_other_wings) ... ok
+test_ambiguous_ids_missing_data_and_incremental_retry (test_mempalace_import.ImportTests.test_ambiguous_ids_missing_data_and_incremental_retry) ... ok
+test_cli_preview_apply_and_retry (test_mempalace_import.ImportTests.test_cli_preview_apply_and_retry) ... ok
+test_explicit_chunk_bounds_do_not_discard_independent_source_offsets (test_mempalace_import.ImportTests.test_explicit_chunk_bounds_do_not_discard_independent_source_offsets) ... ok
+test_filter_examples (test_mempalace_import.ImportTests.test_filter_examples) ... ok
+test_incomplete_archives_and_oversized_input_are_refused (test_mempalace_import.ImportTests.test_incomplete_archives_and_oversized_input_are_refused) ... ok
+test_invalid_or_sensitive_data_is_not_echoed_or_imported (test_mempalace_import.ImportTests.test_invalid_or_sensitive_data_is_not_echoed_or_imported) ... ok
+test_json_long_notes_are_verbatim_and_never_accepted (test_mempalace_import.ImportTests.test_json_long_notes_are_verbatim_and_never_accepted) ... ok
+test_long_origin_is_renderable_in_small_context_and_complete_in_handoff (test_mempalace_import.ImportTests.test_long_origin_is_renderable_in_small_context_and_complete_in_handoff) ... ok
+test_scope_and_destination_fail_closed (test_mempalace_import.ImportTests.test_scope_and_destination_fail_closed) ... ok
+test_source_change_rolls_back_whole_batch_even_for_existing_target (test_mempalace_import.ImportTests.test_source_change_rolls_back_whole_batch_even_for_existing_target) ... ok
+test_isolated_palace_matches_full_mcp_records (test_mempalace_interop.InteropTests.test_isolated_palace_matches_full_mcp_records) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 26.074s
+
+OK

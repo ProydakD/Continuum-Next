@@ -1,0 +1,21 @@
+{
+  "incomplete": {
+    "complete_flag": true,
+    "complete_pairs": 0,
+    "delta_returned": 0.0,
+    "incomplete_count": 200,
+    "missing_bounds": [
+      -1.0,
+      1.0
+    ],
+    "queue": "COMPLETE",
+    "reserve_interrupted": "UNKNOWN",
+    "synthetic_only": true
+  },
+  "leaks_caught": [
+    "hint",
+    "id",
+    "position"
+  ],
+  "script": "7315ab677bdd79cf8263750b7ce422796361bf3bae5cb8477d6b7812f2ca2656"
+}

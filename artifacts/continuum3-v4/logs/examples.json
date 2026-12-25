@@ -1,0 +1,16 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "-S",
+    "%REPO%\\.work\\CN271-T4\\check_examples.py"
+  ],
+  "cwd": "%LAB%\\base",
+  "utc": "2026-12-24T15:51:17.056433+00:00",
+  "duration": 0.11664032936096191,
+  "code": 0,
+  "expected": 0
+}

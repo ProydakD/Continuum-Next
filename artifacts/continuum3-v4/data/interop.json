@@ -1,0 +1,20 @@
+{
+  "archive": {
+    "bytes": 93149071,
+    "member_digest": "068f5b24193af56a3c7558fa28df06af81a26ecd3c361c07039b9e1ee2e10f80",
+    "members": 7496,
+    "name": "%LOCALAPPDATA%/CN271-T4-results/4034ab883bf86f38/private/interop-313-win.zip",
+    "original_bytes": 308230230,
+    "sha256": "5f7e2f539e9e9b5e5cb1fc82098308e76817732e8f55ad3e8b65b9139a9a9e14"
+  },
+  "fixture": {
+    "examples/mempalace.jsonl": "2c84e0bff8f7d114373e085e827b2df10de57491eed19a4b696c7362f9dab394",
+    "tests/test_mempalace_import.py": "54c9030cf39e38beec9d76ac02d50f1a3c7ae11b3d6c3d6795d8d9dbbf15703e",
+    "tests/test_mempalace_interop.py": "55c95af878560c65218be6df77112e348808f9e80514cb954bf10a645d952618",
+    "tools/export_mempalace.py": "187f671bb98cd22f9c35eba0eecb42b9731aa3c471edbc1efa92a636d4eb603b"
+  },
+  "installed_versions": "e6b0a7e4ca40ec884771e64094241d8c85c1ff4aefa0844659ae9fb77a4a8c19",
+  "runtime": "cp313",
+  "system": "win-amd64",
+  "wheel": "b02116bd003b87ae827ecd5eef245e7fdbc6b0057bd49fd7328a9d66416aa136"
+}

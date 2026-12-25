@@ -1,0 +1,16 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-c",
+    "from experiments.continuum3_v4.journey import *; print({k:d[\"cost\"] for k,d in execute(Path(sys.argv[1]))[\"branches\"].items()})",
+    "%LAB%\\j271"
+  ],
+  "cwd": "%LAB%\\lab",
+  "utc": "2026-12-24T16:16:54.682685+00:00",
+  "duration": 40.727638959884644,
+  "code": 0,
+  "expected": 0
+}

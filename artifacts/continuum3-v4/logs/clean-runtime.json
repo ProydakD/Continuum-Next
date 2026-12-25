@@ -1,0 +1,18 @@
+{
+  "args": [
+    "%USERPROFILE%\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "%REPO%\\artifacts\\continuum3-v4\\create_env.py",
+    "--out",
+    "%LAB%\\minenv"
+  ],
+  "cwd": "%REPO%",
+  "utc": "2026-12-24T17:05:27.074396+00:00",
+  "duration": 5.630007028579712,
+  "code": 0,
+  "expected": 0
+}

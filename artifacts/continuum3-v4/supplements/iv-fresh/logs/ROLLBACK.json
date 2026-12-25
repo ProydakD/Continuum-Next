@@ -1,0 +1,15 @@
+{
+  "args": [
+    "%LAB%\\minenv\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "%REPO%\\artifacts\\continuum3-v4\\supplements\\iv-fresh\\matrix.py"
+  ],
+  "cwd": "%LAB%\\iv-fresh\\rollback",
+  "utc": "2026-12-24T17:40:30.610896+00:00",
+  "duration": 19.195873260498047,
+  "code": 1,
+  "expected": 1
+}

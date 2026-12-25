@@ -1,0 +1,36 @@
+{
+  "bundle": {
+    "bytes": 24315400,
+    "member_digest": "cb9d9688c8ecac9048df7a8db06b2b08c3057abea93a24ed6459e5e0dff3c075",
+    "members": 778,
+    "name": "%LOCALAPPDATA%/CN271-T4-results/4034ab883bf86f38/release-271.zip",
+    "original_bytes": 26764869,
+    "sha256": "92351554f9403e14e03bac5f75a0db388351418f8b79152a4b21e9a49020d152"
+  },
+  "candidate": {
+    "bytes": 387833,
+    "member_digest": "0669c5b3ee4613f7a21c10d63974a502eee67592dc9c52e2ab296914d647bf79",
+    "members": 15,
+    "name": "%LOCALAPPDATA%/CN271-T4-results/4034ab883bf86f38/candidate-271.zip",
+    "original_bytes": 534117,
+    "sha256": "e87ff2b220c5a72764682cd39b133b75929fe182118a36c9822162504d3b0880"
+  },
+  "manifest": {
+    "bytes": 70606,
+    "name": "artifacts/cn-271/SHA256SUMS",
+    "sha256": "dedcc9f88916d9a4b7684fdbe58039bb9cc5d6881adc3c3482eb6aa314de3611"
+  },
+  "verified": {
+    "P3": 72000,
+    "files": 777,
+    "modules": 50,
+    "patch": "0072a7cb704144cc5e208e89243e88a76899541369afbcce71d79d4f3c98b5bd",
+    "transaction": [
+      2,
+      0,
+      2
+    ],
+    "version": "2.7.1",
+    "wheel": "b02116bd003b87ae827ecd5eef245e7fdbc6b0057bd49fd7328a9d66416aa136"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "experiments/continuum3_v3",
+    "-t",
+    ".",
+    "-v"
+  ],
+  "cwd": "%LAB%\\transfer3",
+  "utc": "2026-12-24T15:54:51.776645+00:00",
+  "duration": 28.591153144836426,
+  "code": 0,
+  "expected": 0
+}

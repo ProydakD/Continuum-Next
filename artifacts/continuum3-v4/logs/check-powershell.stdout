@@ -1,0 +1,37 @@
+command: prepare --phase check
+{"assignments":"2235d0e1e356c9eef6221b999d15db809d645378ce36da68352e3f550a74b7a5","estimate":{"input_tokens":643885,"output_tokens":811008,"requests":198,"seconds":23760,"usd":5.17},"plan_sha256":"82ef6ba530901d4146cb89195ec076761523a556b7df917e95c204e1a769be66","prepared":36,"prereg":"a185282f5be0d0b36b9387549f674e4bee0cbcfac8ca301b777d751dbc8059bb"}
+exit: 0
+command: verify
+{"assignments":"2235d0e1e356c9eef6221b999d15db809d645378ce36da68352e3f550a74b7a5","pilot":{"assignments":260,"balance":{"domains":{"A:delivery":7,"A:returns":6,"B:delivery":6,"B:returns":7},"groups":{"A":13,"B":13},"positions":{"A":[[0,0],[1,1],[11,11],[4,4],[9,9],[8,8],[6,6],[12,12],[10,10],[2,2],[3,3],[5,5],[7,7]],"B":[[8,3,6,0,8],[9,12,2,7,9],[6,11,0,4,6],[2,8,7,10,2],[0,9,4,1,0],[7,6,10,5,7],[4,2,1,3,4],[10,0,5,12,10],[1,7,3,11,1],[5,4,12,8,5],[3,10,11,9,3],[12,1,8,6,12],[11,5,9,2,11]]}},"estimate":{"input_tokens":643885,"output_tokens":811008,"requests":198,"seconds":23760,"usd":5.17},"local_assignments":104,"plan_sha256":"82ef6ba530901d4146cb89195ec076761523a556b7df917e95c204e1a769be66","sensitivity":{"alpha":0.05,"effect":0.1,"projects":26,"two_sided":[{"discordance":0.1,"power":0.03985931226989223},{"discordance":0.3,"power":0.07438446460965173},{"discordance":0.5,"power":0.06442315002258665}]},"slots":198,"status":{"attempts":0,"cached_tokens":0,"head":"82ef6ba530901d4146cb89195ec076761523a556b7df917e95c204e1a769be66","http_status":null,"input_tokens":0,"limits":null,"output_tokens":0,"pending":198,"plan_sha256":"82ef6ba530901d4146cb89195ec076761523a556b7df917e95c204e1a769be66","reasoning_tokens":0,"received":0,"seconds":0.0,"state":"READY","transport":"api","unknown_charge":false,"usd":0.0},"tokenizer":{"encoding":"o200k_base","sha256":"446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d","version":"0.14.0"},"valid":true},"projects":36}
+exit: 0
+command: dry-run
+{"assignments":260,"balance":{"domains":{"A:delivery":7,"A:returns":6,"B:delivery":6,"B:returns":7},"groups":{"A":13,"B":13},"positions":{"A":[[0,0],[1,1],[11,11],[4,4],[9,9],[8,8],[6,6],[12,12],[10,10],[2,2],[3,3],[5,5],[7,7]],"B":[[8,3,6,0,8],[9,12,2,7,9],[6,11,0,4,6],[2,8,7,10,2],[0,9,4,1,0],[7,6,10,5,7],[4,2,1,3,4],[10,0,5,12,10],[1,7,3,11,1],[5,4,12,8,5],[3,10,11,9,3],[12,1,8,6,12],[11,5,9,2,11]]}},"estimate":{"input_tokens":643885,"output_tokens":811008,"requests":198,"seconds":23760,"usd":5.17},"local_assignments":104,"plan_sha256":"82ef6ba530901d4146cb89195ec076761523a556b7df917e95c204e1a769be66","sensitivity":{"alpha":0.05,"effect":0.1,"projects":26,"two_sided":[{"discordance":0.1,"power":0.03985931226989223},{"discordance":0.3,"power":0.07438446460965173},{"discordance":0.5,"power":0.06442315002258665}]},"slots":198,"status":{"attempts":0,"cached_tokens":0,"head":"82ef6ba530901d4146cb89195ec076761523a556b7df917e95c204e1a769be66","http_status":null,"input_tokens":0,"limits":null,"output_tokens":0,"pending":198,"plan_sha256":"82ef6ba530901d4146cb89195ec076761523a556b7df917e95c204e1a769be66","reasoning_tokens":0,"received":0,"seconds":0.0,"state":"READY","transport":"api","unknown_charge":false,"usd":0.0},"tokenizer":{"encoding":"o200k_base","sha256":"446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d","version":"0.14.0"},"valid":true}
+exit: 0
+command: budget
+{"estimate":{"input_tokens":643885,"output_tokens":811008,"requests":198,"seconds":23760,"usd":5.17},"limits":{"input_tokens":4000000,"output_tokens":851968,"requests":208,"seconds":25000,"usd":9},"plan_sha256":"82ef6ba530901d4146cb89195ec076761523a556b7df917e95c204e1a769be66"}
+exit: 0
+command: run --take 2
+1/2 I:0 sealed
+2/2 I:1 sealed
+{"local":{"I":2,"III":0,"IV":0,"V":0},"model":{"attempts":0,"cached_tokens":0,"head":"82ef6ba530901d4146cb89195ec076761523a556b7df917e95c204e1a769be66","http_status":null,"input_tokens":0,"limits":null,"output_tokens":0,"pending":198,"plan_sha256":"82ef6ba530901d4146cb89195ec076761523a556b7df917e95c204e1a769be66","reasoning_tokens":0,"received":0,"seconds":0.0,"state":"READY","transport":"api","unknown_charge":false,"usd":0.0},"phase":"check","targets":{"I":2,"II":26,"III":2,"IV":2,"V":4},"unfinished":[]}
+exit: 0
+command: status
+{"local":{"I":2,"III":0,"IV":0,"V":0},"model":{"attempts":0,"cached_tokens":0,"head":"82ef6ba530901d4146cb89195ec076761523a556b7df917e95c204e1a769be66","http_status":null,"input_tokens":0,"limits":null,"output_tokens":0,"pending":198,"plan_sha256":"82ef6ba530901d4146cb89195ec076761523a556b7df917e95c204e1a769be66","reasoning_tokens":0,"received":0,"seconds":0.0,"state":"READY","transport":"api","unknown_charge":false,"usd":0.0},"phase":"check","targets":{"I":2,"II":26,"III":2,"IV":2,"V":4},"unfinished":[]}
+exit: 0
+command: resume
+1/8 IV:1 sealed
+2/8 IV:0 sealed
+3/8 V:0 sealed
+4/8 V:1 sealed
+5/8 V:2 sealed
+6/8 V:3 sealed
+7/8 III:1 sealed
+8/8 III:0 sealed
+{"local":{"I":2,"III":2,"IV":2,"V":4},"model":{"attempts":0,"cached_tokens":0,"head":"82ef6ba530901d4146cb89195ec076761523a556b7df917e95c204e1a769be66","http_status":null,"input_tokens":0,"limits":null,"output_tokens":0,"pending":198,"plan_sha256":"82ef6ba530901d4146cb89195ec076761523a556b7df917e95c204e1a769be66","reasoning_tokens":0,"received":0,"seconds":0.0,"state":"READY","transport":"api","unknown_charge":false,"usd":0.0},"phase":"check","targets":{"I":2,"II":26,"III":2,"IV":2,"V":4},"unfinished":[]}
+exit: 0
+command: recount --out %LAB%\check-audit
+{"pilot":{"attempts":0,"cached_tokens":0,"head":"82ef6ba530901d4146cb89195ec076761523a556b7df917e95c204e1a769be66","http_status":null,"input_tokens":0,"limits":null,"output_tokens":0,"pending":198,"plan_sha256":"82ef6ba530901d4146cb89195ec076761523a556b7df917e95c204e1a769be66","reasoning_tokens":0,"received":0,"seconds":0.0,"state":"READY","transport":"api","unknown_charge":false,"usd":0.0},"trials":10,"verified":"fedd8ef47d5012ce2907e8066cbed54581d11b04f4b97c169b3041b846ad27f5"}
+exit: 0
+command: report --audit %LAB%\check-audit --out %LAB%\check-tables
+{"table":"297b11885ceb72a6f00871865c49137f67e3606223cc53b5db24a51c9227da15","verdicts":{"I":"данных недостаточно","II":"данных недостаточно","III":"данных недостаточно","IV":"данных недостаточно","V":"данных недостаточно"}}
+exit: 0

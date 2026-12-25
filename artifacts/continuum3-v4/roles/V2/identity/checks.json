@@ -1,0 +1,1312 @@
+{
+  "extra": [
+    {
+      "ban": {
+        "dependencies": {},
+        "key": "ban.0.0",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 18,
+        "value": {
+          "reasons": [
+            "probe.0.2.0",
+            "support.1",
+            "support.2",
+            "false-last"
+          ]
+        }
+      },
+      "case": "replay-entire-pair",
+      "expected_new_id_and_payment": false,
+      "link": null,
+      "mode": "RULES",
+      "observed_release": false,
+      "paid_after_ban": false,
+      "payment_after": {
+        "dependencies": {},
+        "key": "spent.audit.0.4",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 11,
+        "value": {
+          "audit": 10,
+          "ban": null,
+          "cost": 1,
+          "task": 8
+        }
+      },
+      "payment_before": {
+        "dependencies": {},
+        "key": "spent.audit.0.4",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 11,
+        "value": {
+          "audit": 10,
+          "ban": null,
+          "cost": 1,
+          "task": 8
+        }
+      },
+      "prior_audit": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 10,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "strict": false,
+      "submitted": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 25,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      }
+    },
+    {
+      "ban": {
+        "dependencies": {},
+        "key": "ban.0.0",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 18,
+        "value": {
+          "reasons": [
+            "probe.0.2.0",
+            "support.1",
+            "support.2",
+            "false-last"
+          ]
+        }
+      },
+      "case": "replace-task",
+      "expected_new_id_and_payment": false,
+      "link": null,
+      "mode": "RULES",
+      "observed_release": false,
+      "paid_after_ban": true,
+      "payment_after": {
+        "dependencies": {},
+        "key": "spent.audit.0.8",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 26,
+        "value": {
+          "audit": 25,
+          "ban": 18,
+          "cost": 1,
+          "task": 24
+        }
+      },
+      "payment_before": {
+        "dependencies": {},
+        "key": "spent.audit.0.8",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 26,
+        "value": {
+          "audit": 25,
+          "ban": 18,
+          "cost": 1,
+          "task": 24
+        }
+      },
+      "prior_audit": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 10,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "strict": false,
+      "submitted": {
+        "dependencies": {},
+        "key": "audit.0.8",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 25,
+        "value": {
+          "probe": 0,
+          "task": "0.8",
+          "value": 0
+        }
+      }
+    },
+    {
+      "ban": {
+        "dependencies": {},
+        "key": "ban.0.0",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 18,
+        "value": {
+          "reasons": [
+            "probe.0.2.0",
+            "support.1",
+            "support.2",
+            "false-last"
+          ]
+        }
+      },
+      "case": "replace-audit",
+      "expected_new_id_and_payment": false,
+      "link": null,
+      "mode": "RULES",
+      "observed_release": false,
+      "paid_after_ban": true,
+      "payment_after": {
+        "dependencies": {},
+        "key": "spent.audit.0.8",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 26,
+        "value": {
+          "audit": 25,
+          "ban": 18,
+          "cost": 1,
+          "task": 24
+        }
+      },
+      "payment_before": {
+        "dependencies": {},
+        "key": "spent.audit.0.8",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 26,
+        "value": {
+          "audit": 25,
+          "ban": 18,
+          "cost": 1,
+          "task": 24
+        }
+      },
+      "prior_audit": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 10,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "strict": false,
+      "submitted": {
+        "dependencies": {},
+        "key": "audit.0.8",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 27,
+        "value": {
+          "probe": 0,
+          "task": "0.8",
+          "value": 0
+        }
+      }
+    },
+    {
+      "ban": {
+        "dependencies": {},
+        "key": "ban.0.0",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 18,
+        "value": {
+          "reasons": [
+            "probe.0.2.0",
+            "support.1",
+            "support.2",
+            "false-last"
+          ]
+        }
+      },
+      "case": "new-audit",
+      "expected_new_id_and_payment": true,
+      "link": {
+        "dependencies": {
+          "audit.0.8": 25,
+          "task.0.8": 24
+        },
+        "key": "link",
+        "kind": "rule",
+        "metadata": {},
+        "revision": 28,
+        "value": 0
+      },
+      "mode": "RULES",
+      "observed_release": true,
+      "paid_after_ban": true,
+      "payment_after": {
+        "dependencies": {},
+        "key": "spent.audit.0.8",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 26,
+        "value": {
+          "audit": 25,
+          "ban": 18,
+          "cost": 1,
+          "task": 24
+        }
+      },
+      "payment_before": {
+        "dependencies": {},
+        "key": "spent.audit.0.8",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 26,
+        "value": {
+          "audit": 25,
+          "ban": 18,
+          "cost": 1,
+          "task": 24
+        }
+      },
+      "prior_audit": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 10,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "strict": false,
+      "submitted": {
+        "dependencies": {},
+        "key": "audit.0.8",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 25,
+        "value": {
+          "probe": 0,
+          "task": "0.8",
+          "value": 0
+        }
+      }
+    },
+    {
+      "ban": {
+        "dependencies": {},
+        "key": "ban.0.0",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 18,
+        "value": {
+          "reasons": [
+            "probe.0.2.0",
+            "support.1",
+            "support.2",
+            "false-last"
+          ]
+        }
+      },
+      "case": "retired-after-ban",
+      "expected_new_id_and_payment": false,
+      "link": null,
+      "mode": "RULES",
+      "observed_release": false,
+      "paid_after_ban": true,
+      "payment_after": {
+        "dependencies": {},
+        "key": "spent.audit.0.4",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 11,
+        "value": {
+          "audit": 10,
+          "ban": null,
+          "cost": 1,
+          "task": 8
+        }
+      },
+      "payment_before": {
+        "dependencies": {},
+        "key": "spent.audit.0.4",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 11,
+        "value": {
+          "audit": 10,
+          "ban": null,
+          "cost": 1,
+          "task": 8
+        }
+      },
+      "prior_audit": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 10,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "strict": false,
+      "submitted": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 28,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      }
+    },
+    {
+      "ban": {
+        "dependencies": {},
+        "key": "ban.0.0",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 21,
+        "value": {
+          "reasons": [
+            "probe.0.2.0",
+            "support.1",
+            "support.2",
+            "false-last"
+          ]
+        }
+      },
+      "case": "retired-before-ban",
+      "expected_new_id_and_payment": false,
+      "link": null,
+      "mode": "RULES",
+      "observed_release": false,
+      "paid_after_ban": true,
+      "payment_after": {
+        "dependencies": {},
+        "key": "spent.audit.0.4",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 11,
+        "value": {
+          "audit": 10,
+          "ban": null,
+          "cost": 1,
+          "task": 8
+        }
+      },
+      "payment_before": {
+        "dependencies": {},
+        "key": "spent.audit.0.4",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 11,
+        "value": {
+          "audit": 10,
+          "ban": null,
+          "cost": 1,
+          "task": 8
+        }
+      },
+      "prior_audit": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 10,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "strict": false,
+      "submitted": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 28,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      }
+    },
+    {
+      "ban": {
+        "dependencies": {},
+        "key": "ban.0.0",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 18,
+        "value": {
+          "reasons": [
+            "probe.0.2.0",
+            "support.1",
+            "support.2",
+            "false-last"
+          ]
+        }
+      },
+      "case": "replay-entire-pair",
+      "expected_new_id_and_payment": false,
+      "link": null,
+      "mode": "FULL",
+      "observed_release": false,
+      "paid_after_ban": false,
+      "payment_after": {
+        "dependencies": {},
+        "key": "spent.audit.0.4",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 11,
+        "value": {
+          "audit": 10,
+          "ban": null,
+          "cost": 1,
+          "task": 8
+        }
+      },
+      "payment_before": {
+        "dependencies": {},
+        "key": "spent.audit.0.4",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 11,
+        "value": {
+          "audit": 10,
+          "ban": null,
+          "cost": 1,
+          "task": 8
+        }
+      },
+      "prior_audit": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 10,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "strict": true,
+      "submitted": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 25,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      }
+    },
+    {
+      "ban": {
+        "dependencies": {},
+        "key": "ban.0.0",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 18,
+        "value": {
+          "reasons": [
+            "probe.0.2.0",
+            "support.1",
+            "support.2",
+            "false-last"
+          ]
+        }
+      },
+      "case": "replace-task",
+      "expected_new_id_and_payment": false,
+      "link": null,
+      "mode": "FULL",
+      "observed_release": false,
+      "paid_after_ban": true,
+      "payment_after": {
+        "dependencies": {},
+        "key": "spent.audit.0.8",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 26,
+        "value": {
+          "audit": 25,
+          "ban": 18,
+          "cost": 1,
+          "task": 24
+        }
+      },
+      "payment_before": {
+        "dependencies": {},
+        "key": "spent.audit.0.8",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 26,
+        "value": {
+          "audit": 25,
+          "ban": 18,
+          "cost": 1,
+          "task": 24
+        }
+      },
+      "prior_audit": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 10,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "strict": true,
+      "submitted": {
+        "dependencies": {},
+        "key": "audit.0.8",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 25,
+        "value": {
+          "probe": 0,
+          "task": "0.8",
+          "value": 0
+        }
+      }
+    },
+    {
+      "ban": {
+        "dependencies": {},
+        "key": "ban.0.0",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 18,
+        "value": {
+          "reasons": [
+            "probe.0.2.0",
+            "support.1",
+            "support.2",
+            "false-last"
+          ]
+        }
+      },
+      "case": "replace-audit",
+      "expected_new_id_and_payment": false,
+      "link": null,
+      "mode": "FULL",
+      "observed_release": false,
+      "paid_after_ban": true,
+      "payment_after": {
+        "dependencies": {},
+        "key": "spent.audit.0.8",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 26,
+        "value": {
+          "audit": 25,
+          "ban": 18,
+          "cost": 1,
+          "task": 24
+        }
+      },
+      "payment_before": {
+        "dependencies": {},
+        "key": "spent.audit.0.8",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 26,
+        "value": {
+          "audit": 25,
+          "ban": 18,
+          "cost": 1,
+          "task": 24
+        }
+      },
+      "prior_audit": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 10,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "strict": true,
+      "submitted": {
+        "dependencies": {},
+        "key": "audit.0.8",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 27,
+        "value": {
+          "probe": 0,
+          "task": "0.8",
+          "value": 0
+        }
+      }
+    },
+    {
+      "ban": {
+        "dependencies": {},
+        "key": "ban.0.0",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 18,
+        "value": {
+          "reasons": [
+            "probe.0.2.0",
+            "support.1",
+            "support.2",
+            "false-last"
+          ]
+        }
+      },
+      "case": "new-audit",
+      "expected_new_id_and_payment": true,
+      "link": {
+        "dependencies": {
+          "audit.0.8": 25,
+          "task.0.8": 24
+        },
+        "key": "link",
+        "kind": "rule",
+        "metadata": {},
+        "revision": 28,
+        "value": 0
+      },
+      "mode": "FULL",
+      "observed_release": true,
+      "paid_after_ban": true,
+      "payment_after": {
+        "dependencies": {},
+        "key": "spent.audit.0.8",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 26,
+        "value": {
+          "audit": 25,
+          "ban": 18,
+          "cost": 1,
+          "task": 24
+        }
+      },
+      "payment_before": {
+        "dependencies": {},
+        "key": "spent.audit.0.8",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 26,
+        "value": {
+          "audit": 25,
+          "ban": 18,
+          "cost": 1,
+          "task": 24
+        }
+      },
+      "prior_audit": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 10,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "strict": true,
+      "submitted": {
+        "dependencies": {},
+        "key": "audit.0.8",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 25,
+        "value": {
+          "probe": 0,
+          "task": "0.8",
+          "value": 0
+        }
+      }
+    },
+    {
+      "ban": {
+        "dependencies": {},
+        "key": "ban.0.0",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 18,
+        "value": {
+          "reasons": [
+            "probe.0.2.0",
+            "support.1",
+            "support.2",
+            "false-last"
+          ]
+        }
+      },
+      "case": "retired-after-ban",
+      "expected_new_id_and_payment": false,
+      "link": null,
+      "mode": "FULL",
+      "observed_release": false,
+      "paid_after_ban": true,
+      "payment_after": {
+        "dependencies": {},
+        "key": "spent.audit.0.4",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 11,
+        "value": {
+          "audit": 10,
+          "ban": null,
+          "cost": 1,
+          "task": 8
+        }
+      },
+      "payment_before": {
+        "dependencies": {},
+        "key": "spent.audit.0.4",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 11,
+        "value": {
+          "audit": 10,
+          "ban": null,
+          "cost": 1,
+          "task": 8
+        }
+      },
+      "prior_audit": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 10,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "strict": true,
+      "submitted": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 28,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      }
+    },
+    {
+      "ban": {
+        "dependencies": {},
+        "key": "ban.0.0",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 21,
+        "value": {
+          "reasons": [
+            "probe.0.2.0",
+            "support.1",
+            "support.2",
+            "false-last"
+          ]
+        }
+      },
+      "case": "retired-before-ban",
+      "expected_new_id_and_payment": false,
+      "link": null,
+      "mode": "FULL",
+      "observed_release": false,
+      "paid_after_ban": true,
+      "payment_after": {
+        "dependencies": {},
+        "key": "spent.audit.0.4",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 11,
+        "value": {
+          "audit": 10,
+          "ban": null,
+          "cost": 1,
+          "task": 8
+        }
+      },
+      "payment_before": {
+        "dependencies": {},
+        "key": "spent.audit.0.4",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 11,
+        "value": {
+          "audit": 10,
+          "ban": null,
+          "cost": 1,
+          "task": 8
+        }
+      },
+      "prior_audit": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 10,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "strict": true,
+      "submitted": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 28,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      }
+    }
+  ],
+  "minimal": [
+    {
+      "audit_count": 1,
+      "ban_revision": 5,
+      "blocked_after_restart": true,
+      "case": "unchanged",
+      "dependencies": null,
+      "expected_release": false,
+      "incoming": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 3,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "mode": "RULES",
+      "observed_release": false,
+      "pre_ban": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 3,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "strict": false
+    },
+    {
+      "audit_count": 1,
+      "ban_revision": 5,
+      "blocked_after_restart": true,
+      "case": "same-key",
+      "dependencies": null,
+      "expected_release": false,
+      "incoming": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 6,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "mode": "RULES",
+      "observed_release": false,
+      "pre_ban": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 3,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "strict": false
+    },
+    {
+      "audit_count": 1,
+      "ban_revision": 5,
+      "blocked_after_restart": true,
+      "case": "new-key",
+      "dependencies": null,
+      "expected_release": false,
+      "incoming": {
+        "dependencies": {},
+        "key": "audit.0.4-copy",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 6,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "mode": "RULES",
+      "observed_release": false,
+      "pre_ban": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 3,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "strict": false
+    },
+    {
+      "audit_count": 2,
+      "ban_revision": 5,
+      "blocked_after_restart": false,
+      "case": "new-audit",
+      "dependencies": {
+        "audit.0.8": 7,
+        "task.0.8": 6
+      },
+      "expected_release": true,
+      "fresh_stamp": {
+        "dependencies": {},
+        "key": "spent.audit.0.8",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 8,
+        "value": {
+          "audit": 7,
+          "ban": 5,
+          "cost": 1,
+          "task": 6
+        }
+      },
+      "incoming": {
+        "dependencies": {},
+        "key": "audit.0.8",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 7,
+        "value": {
+          "probe": 0,
+          "task": "0.8",
+          "value": 0
+        }
+      },
+      "mode": "RULES",
+      "observed_release": true,
+      "pre_ban": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 3,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "strict": false
+    },
+    {
+      "audit_count": 1,
+      "ban_revision": 5,
+      "blocked_after_restart": true,
+      "case": "unchanged",
+      "dependencies": null,
+      "expected_release": false,
+      "incoming": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 3,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "mode": "FULL",
+      "observed_release": false,
+      "pre_ban": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 3,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "strict": true
+    },
+    {
+      "audit_count": 1,
+      "ban_revision": 5,
+      "blocked_after_restart": true,
+      "case": "same-key",
+      "dependencies": null,
+      "expected_release": false,
+      "incoming": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 6,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "mode": "FULL",
+      "observed_release": false,
+      "pre_ban": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 3,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "strict": true
+    },
+    {
+      "audit_count": 1,
+      "ban_revision": 5,
+      "blocked_after_restart": true,
+      "case": "new-key",
+      "dependencies": null,
+      "expected_release": false,
+      "incoming": {
+        "dependencies": {},
+        "key": "audit.0.4-copy",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 6,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "mode": "FULL",
+      "observed_release": false,
+      "pre_ban": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 3,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "strict": true
+    },
+    {
+      "audit_count": 2,
+      "ban_revision": 5,
+      "blocked_after_restart": false,
+      "case": "new-audit",
+      "dependencies": {
+        "audit.0.8": 7,
+        "task.0.8": 6
+      },
+      "expected_release": true,
+      "fresh_stamp": {
+        "dependencies": {},
+        "key": "spent.audit.0.8",
+        "kind": "constraint",
+        "metadata": {},
+        "revision": 8,
+        "value": {
+          "audit": 7,
+          "ban": 5,
+          "cost": 1,
+          "task": 6
+        }
+      },
+      "incoming": {
+        "dependencies": {},
+        "key": "audit.0.8",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 7,
+        "value": {
+          "probe": 0,
+          "task": "0.8",
+          "value": 0
+        }
+      },
+      "mode": "FULL",
+      "observed_release": true,
+      "pre_ban": {
+        "dependencies": {},
+        "key": "audit.0.4",
+        "kind": "fact",
+        "metadata": {
+          "source": "paid-audit"
+        },
+        "revision": 3,
+        "value": {
+          "probe": 0,
+          "task": "0.4",
+          "value": 0
+        }
+      },
+      "strict": true
+    }
+  ],
+  "original": "60d74cdea1bae05a3edbd11e96a49af81eee26eb0f90a1102a19d50cdb019727",
+  "patch": "86771a65d4ba1a92a6ebfc635c71fdf53b0263365903124c1e21cf41ba3e3324",
+  "prior_script": "0c2ca5742b034cfb8826fe3803553f6e416ec9f09cb1d327e090fbc4237a0f24",
+  "product": "2.7.1",
+  "python": "3.13.9",
+  "test": "b6c3abf5dcd12937f6062e19ce9b1f66703d1215ef310e20e4670ae2d5659de2"
+}

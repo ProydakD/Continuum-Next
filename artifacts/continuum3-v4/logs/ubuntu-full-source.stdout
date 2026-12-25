@@ -1,0 +1,8 @@
+Source archive: 2f92871fd30c81246e450934cdb673c2df0872438f2f8b28591de9ae96fe0ecc release: 0072a7cb704144cc5e208e89243e88a76899541369afbcce71d79d4f3c98b5bd deps: e41f194be9cd572d86141f642ba7dbedff6480189c0cf4daa31f10c5537d0ce1
+command: -c import sys,continuum_next as c,mcp,shutil;from importlib.metadata import version;print(sys.version,c.__version__,version('mcp'),shutil.which('node'));assert c.__version__=='2.7.1'
+3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0] 2.7.1 2.3.0 None
+exit: 0
+command: -m unittest discover -s tests -v
+test-1-B0 ok use:units:guaranteed use:units:guaranteed use:units:guaranteed
+stdio: A -> B -> C, 28 tools, 9 events, blocked contested conclusion
+exit: 0

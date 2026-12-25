@@ -1,0 +1,74 @@
+{
+  "development_author_review": {
+    "bytes": 63269555,
+    "member_digest": "70184d195cfd9098bfb3fa32c3fb913d297f56d6ead444f3fc97b5631298bd2c",
+    "members": 4357,
+    "name": "%LOCALAPPDATA%/CN271-T4-results/4034ab883bf86f38/private/pre-review.zip",
+    "original_bytes": 253100381,
+    "sha256": "b9ad24046d5ae8a3db64cfcb6c227cf1235ac2bb7b8aae8ee75c53f86299fe27"
+  },
+  "final_judge": {
+    "bytes": 1260100,
+    "member_digest": "8ac1d6553355334d588240a3bed9e5da32053970ab1488e321b737022c9948aa",
+    "members": 884,
+    "name": "%LOCALAPPDATA%/CN271-T4-results/4034ab883bf86f38/private/final-judge.zip",
+    "original_bytes": 23567794,
+    "sha256": "f58e91740c518384aed2ed72a380640298ae12810cebff9dc112b975b50bd6b5"
+  },
+  "local_controls": {
+    "bytes": 133834,
+    "member_digest": "850bbde9d1e971ba7e12db5b066f5c7cd2f4dccdc3cc0064053d5a997f7a63bd",
+    "members": 107,
+    "name": "artifacts/continuum3-v4/data/local-controls.zip",
+    "original_bytes": 326554,
+    "sha256": "90780922d888d5b7fbf15c12559fbb5b118625b959143b1a3f048dcfe25ae204"
+  },
+  "open_primary": {
+    "bytes": 31011245,
+    "member_digest": "ec9ccf5d0fbdd01f91d881b13dcd73e2c523d33a8bc34b5fbc0a7a1f797ccddd",
+    "members": 2049,
+    "name": "%LOCALAPPDATA%/CN271-T4-results/4034ab883bf86f38/open-check.zip",
+    "original_bytes": 128912636,
+    "sha256": "470ef03978f4080fa3e3b9ed88617e71153e6f605cba846ce640c6488743a862"
+  },
+  "pilot_requests": {
+    "bytes": 225189,
+    "member_digest": "316ed2e6cf90db31f1b7319764d9bd6b513d0b78ea362defab951dd28a2e3bad",
+    "members": 200,
+    "name": "artifacts/continuum3-v4/data/requests.zip",
+    "original_bytes": 450244,
+    "sha256": "8ddd444a8da46ff106644f634a28e448959f1522f91458b220a100ad1ff8c154"
+  },
+  "profile_logs": {
+    "bytes": 161190,
+    "member_digest": "b40d7f7bf66ed06224d23c73a27d3d9c5a56a961409d74cfcdbd7770e086f190",
+    "members": 170,
+    "name": "%LOCALAPPDATA%/CN271-T4-results/4034ab883bf86f38/private/product-command-logs.zip",
+    "original_bytes": 632955,
+    "sha256": "201e604fcc3cb5174a4774e51e2cefe4dcc2389b607d89c4685e4cd12fff3350"
+  },
+  "public_inputs": {
+    "bytes": 1442510,
+    "member_digest": "7d47693853f63af86197ae17d350c74750cd57ba2d6e5165fc7485386f71765d",
+    "members": 882,
+    "name": "%LOCALAPPDATA%/CN271-T4-results/4034ab883bf86f38/final-inputs.zip",
+    "original_bytes": 35879002,
+    "sha256": "54738163d40a601237072033ba9d851654f3eae2b6f50a73268714469a090e9a"
+  },
+  "tokenizer_offline": {
+    "bytes": 1707559,
+    "member_digest": "418367823476d79ffe7c39b383d5b53aa67796400fef33d7f119958a800280c6",
+    "members": 1,
+    "name": "%LOCALAPPDATA%/CN271-T4-results/4034ab883bf86f38/private/encoding-cache.zip",
+    "original_bytes": 3613922,
+    "sha256": "aa3a27fb40adbffd5da6c280287cc30834829e9a141e4f4e5b65f75889f42498"
+  },
+  "vault_open": {
+    "bytes": 29347,
+    "member_digest": "54663fb71366a1c53e826df4e7d4512c4dafad88caf1c764c21c4298335c6b2b",
+    "members": 76,
+    "name": "%LOCALAPPDATA%/CN271-T4-results/4034ab883bf86f38/private/open-check-truth.zip",
+    "original_bytes": 296518,
+    "sha256": "6c5ab8ed90a82830b4d853ae3e344acd779fd8b3b5f2dfd6e31ec7643e0d3046"
+  }
+}

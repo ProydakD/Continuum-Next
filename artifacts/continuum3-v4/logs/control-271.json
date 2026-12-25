@@ -1,0 +1,16 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-c",
+    "from experiments.continuum3_v4.adaptation_controls import *; import sys; print(controls(Path(sys.argv[1])))",
+    "%LAB%\\iv-control-271"
+  ],
+  "cwd": "%LAB%\\lab",
+  "utc": "2026-12-24T16:17:35.411725+00:00",
+  "duration": 1.881225347518921,
+  "code": 0,
+  "expected": 0
+}

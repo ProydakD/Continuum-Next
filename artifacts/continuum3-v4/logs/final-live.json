@@ -1,0 +1,26 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "experiments.continuum3_v4",
+    "live",
+    "--root",
+    "%LAB%\\final",
+    "--vault",
+    "%LAB%\\private\\final",
+    "--pin",
+    "4034ab883bf86f384cff6ab453f98103f190ba5fe90b4b1a313b28c28ad4edab",
+    "--plan-sha256",
+    "99c077b2eefe1fb4c7883d7d6cd81bc865294259c55184a038397f43a83d86f1",
+    "--env-file",
+    "%REPO%\\.env"
+  ],
+  "cwd": "%LAB%\\seal1",
+  "utc": "2026-12-24T16:39:06.792730+00:00",
+  "duration": 2656.0982189178467,
+  "code": 0,
+  "expected": 0
+}

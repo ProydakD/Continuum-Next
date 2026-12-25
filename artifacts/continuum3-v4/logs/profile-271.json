@@ -1,0 +1,16 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-c",
+    "from experiments.continuum3_v4.adaptation_open import *; import sys; print(profile(Path(sys.argv[1])))",
+    "%LAB%\\iv-profile-271"
+  ],
+  "cwd": "%LAB%\\lab",
+  "utc": "2026-12-24T16:17:37.294739+00:00",
+  "duration": 38.66348314285278,
+  "code": 0,
+  "expected": 0
+}

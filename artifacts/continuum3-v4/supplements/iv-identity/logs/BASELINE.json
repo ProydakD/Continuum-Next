@@ -1,0 +1,15 @@
+{
+  "args": [
+    "%LAB%\\minenv\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "%REPO%\\artifacts\\continuum3-v4\\supplements\\iv-identity\\matrix.py"
+  ],
+  "cwd": "%LAB%\\iv-identity\\baseline",
+  "utc": "2026-12-24T17:44:35.015907+00:00",
+  "duration": 14.877418279647827,
+  "code": 1,
+  "expected": 1
+}

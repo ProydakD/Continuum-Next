@@ -1,0 +1,15 @@
+{
+  "args": [
+    "%LAB%\\interop-v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-c",
+    "import sys, importlib.metadata as m, continuum_next as cn; print(sys.version); print(cn.__file__,cn.__version__);print(m.version(\"mempalace\"),m.version(\"chromadb\"));assert cn.__version__==\"2.7.1\""
+  ],
+  "cwd": "%LAB%\\interop-doc-check\\payload",
+  "utc": "2026-12-24T18:19:18.865027+00:00",
+  "duration": 0.5503835678100586,
+  "code": 0,
+  "expected": 0
+}

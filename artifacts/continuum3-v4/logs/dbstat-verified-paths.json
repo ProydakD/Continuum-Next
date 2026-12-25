@@ -1,0 +1,20 @@
+{
+  "args": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "--exec",
+    "python3",
+    "-I",
+    "-B",
+    "-c",
+    "import sys;from subprocess import check_output as call;[print(call([\"wslpath\",\"-u\",p]).decode().strip())for p in sys.argv[1:]]",
+    "%REPO%\\artifacts\\continuum3-v4\\supplements\\dbstat.py",
+    "%USERPROFILE%\\AppData\\Local\\CN271-T4-results\\4034ab883bf86f38\\private\\engine-states.zip"
+  ],
+  "cwd": "%REPO%",
+  "utc": "2026-12-24T16:56:04.314620+00:00",
+  "duration": 2.383896589279175,
+  "code": 0,
+  "expected": 0
+}

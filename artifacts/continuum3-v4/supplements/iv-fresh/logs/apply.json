@@ -1,0 +1,15 @@
+{
+  "args": [
+    "git",
+    "-c",
+    "core.autocrlf=false",
+    "apply",
+    "--whitespace=error-all",
+    "%REPO%\\artifacts\\continuum3-v4\\supplements\\iv-fresh\\DIFF_FILE.patch"
+  ],
+  "cwd": "%LAB%\\iv-fresh\\rollback",
+  "utc": "2026-12-24T17:40:28.125545+00:00",
+  "duration": 0.08820772171020508,
+  "code": 0,
+  "expected": 0
+}

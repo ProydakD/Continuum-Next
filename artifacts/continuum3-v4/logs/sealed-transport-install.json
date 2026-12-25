@@ -1,0 +1,15 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-c",
+    "import httpx, dotenv; from experiments.continuum3_v4 import reader; client=httpx.Client(transport=httpx.HTTPTransport(retries=0,trust_env=False),trust_env=False,follow_redirects=False);client.close();print(\"transport created, no network\",httpx.__version__)"
+  ],
+  "cwd": "%LAB%\\seal1",
+  "utc": "2026-12-24T16:37:21.417808+00:00",
+  "duration": 2.1365084648132324,
+  "code": 0,
+  "expected": 0
+}

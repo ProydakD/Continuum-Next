@@ -1,0 +1,22 @@
+{
+  "args": [
+    "%LAB%\\v\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "experiments.continuum3_v4",
+    "resume",
+    "--root",
+    "%LAB%\\ac1",
+    "--vault",
+    "%LAB%\\private\\ac1",
+    "--jobs",
+    "5"
+  ],
+  "cwd": "%LAB%\\pre1",
+  "utc": "2026-12-24T16:22:56.590600+00:00",
+  "duration": 30.68668532371521,
+  "code": 0,
+  "expected": 0
+}

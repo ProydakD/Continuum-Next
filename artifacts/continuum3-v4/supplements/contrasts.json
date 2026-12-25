@@ -1,0 +1,754 @@
+{
+  "IV_0": {
+    "examples": {
+      "loss": {
+        "branches": {
+          "ADAPT": {
+            "cost": 3,
+            "expected": 1,
+            "extra_stop": true,
+            "order": [
+              0,
+              2,
+              1
+            ],
+            "probes": [
+              {
+                "allowed": true,
+                "cost": 2,
+                "observation": {
+                  "probe": 0,
+                  "task": "q933",
+                  "value": null
+                },
+                "probe": 0
+              },
+              {
+                "allowed": true,
+                "cost": 1,
+                "observation": {
+                  "probe": 2,
+                  "task": "q933",
+                  "value": null
+                },
+                "probe": 2
+              }
+            ],
+            "solved": false,
+            "votes": [
+              256,
+              244,
+              116
+            ]
+          },
+          "WINDOW32": {
+            "cost": 4,
+            "expected": 1,
+            "extra_stop": false,
+            "order": [
+              2,
+              1,
+              0
+            ],
+            "probes": [
+              {
+                "allowed": true,
+                "cost": 1,
+                "observation": {
+                  "probe": 2,
+                  "task": "q933",
+                  "value": null
+                },
+                "probe": 2
+              },
+              {
+                "allowed": true,
+                "cost": 3,
+                "observation": {
+                  "probe": 1,
+                  "task": "q933",
+                  "value": 0
+                },
+                "probe": 1
+              }
+            ],
+            "solved": true,
+            "votes": [
+              153,
+              258,
+              205
+            ]
+          }
+        },
+        "cell": "100",
+        "input": {
+          "area": 0,
+          "audit": false,
+          "budget": 4,
+          "costs": [
+            2,
+            3,
+            1
+          ],
+          "durations": [
+            5,
+            2,
+            7
+          ],
+          "id": "q933"
+        },
+        "input_hash": "44a0e3a94dedc2e3125d6cd8680587cc3074aa50c7f9a5688e072fb6f05a89d1",
+        "step": 66,
+        "task": "q933"
+      },
+      "win": {
+        "branches": {
+          "ADAPT": {
+            "cost": 3,
+            "expected": 0,
+            "extra_stop": false,
+            "order": [
+              2,
+              0,
+              1
+            ],
+            "probes": [
+              {
+                "allowed": true,
+                "cost": 1,
+                "observation": {
+                  "probe": 2,
+                  "task": "q933",
+                  "value": null
+                },
+                "probe": 2
+              },
+              {
+                "allowed": true,
+                "cost": 2,
+                "observation": {
+                  "probe": 0,
+                  "task": "q933",
+                  "value": 0
+                },
+                "probe": 0
+              }
+            ],
+            "solved": true,
+            "votes": [
+              650,
+              940,
+              1490
+            ]
+          },
+          "WINDOW32": {
+            "cost": 4,
+            "expected": 0,
+            "extra_stop": true,
+            "order": [
+              2,
+              1,
+              0
+            ],
+            "probes": [
+              {
+                "allowed": true,
+                "cost": 1,
+                "observation": {
+                  "probe": 2,
+                  "task": "q933",
+                  "value": null
+                },
+                "probe": 2
+              },
+              {
+                "allowed": true,
+                "cost": 3,
+                "observation": {
+                  "probe": 1,
+                  "task": "q933",
+                  "value": null
+                },
+                "probe": 1
+              }
+            ],
+            "solved": false,
+            "votes": [
+              137,
+              258,
+              221
+            ]
+          }
+        },
+        "cell": "010",
+        "input": {
+          "area": 0,
+          "audit": false,
+          "budget": 4,
+          "costs": [
+            2,
+            3,
+            1
+          ],
+          "durations": [
+            5,
+            2,
+            7
+          ],
+          "id": "q933"
+        },
+        "input_hash": "44a0e3a94dedc2e3125d6cd8680587cc3074aa50c7f9a5688e072fb6f05a89d1",
+        "step": 66,
+        "task": "q933"
+      }
+    },
+    "project": "wd376922a1f3bf69c3de85380",
+    "s": 63,
+    "transitions": {
+      "loss": 9,
+      "tie": 185,
+      "win": 30
+    }
+  },
+  "V": {
+    "counts": {
+      "equal_commitments_INDEX": 1600,
+      "equal_commitments_RULES": 1600,
+      "equal_local_inputs_DONOR": 1600,
+      "equal_local_inputs_EMPTY": 1600,
+      "equal_local_inputs_INDEX": 1600,
+      "equal_local_inputs_RULES": 1600,
+      "equal_seven_event_payloads_INDEX": 1600,
+      "equal_seven_event_payloads_RULES": 1600,
+      "exceptions_grounded_against_forecast": 320,
+      "projects": 320,
+      "targets_with_five_ports_for_eight_laws": 320
+    },
+    "example": {
+      "cases": {
+        "compatible": {
+          "donor": {
+            "decision": {
+              "action": "stop",
+              "action_input_hash": "cae823413c52a322b53585e8e2f169ba555a7a0e08a4762c4b37f1719c15f66f",
+              "available": null,
+              "basis": {
+                "probe": "p673",
+                "quality": "absent",
+                "scope": "r139",
+                "task": "q266",
+                "value": null,
+                "version": 2
+              },
+              "local_bit": null,
+              "rejected": false
+            },
+            "observation": {
+              "probe": "p673",
+              "quality": "absent",
+              "scope": "r139",
+              "task": "q266",
+              "value": null,
+              "version": 2
+            },
+            "proposal": {
+              "basis": [
+                "e766",
+                "e668",
+                "e131"
+              ],
+              "forecast": 0,
+              "probe": "p673",
+              "roles": [
+                {
+                  "band": 1,
+                  "span": 10
+                },
+                {
+                  "band": 2,
+                  "span": 20
+                },
+                {
+                  "band": 3,
+                  "span": 30
+                }
+              ],
+              "votes": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "full": {
+            "decision": {
+              "action": "accept",
+              "action_input_hash": "23c37ddc541b4d67f3578e2477785f508fd844abf89308c30b980305ec07acf6",
+              "available": 31,
+              "basis": {
+                "probe": "p594",
+                "quality": "full",
+                "scope": "r139",
+                "task": "q266",
+                "value": 43,
+                "version": 2
+              },
+              "local_bit": 1,
+              "rejected": false
+            },
+            "observation": {
+              "probe": "p594",
+              "quality": "full",
+              "scope": "r139",
+              "task": "q266",
+              "value": 43,
+              "version": 2
+            },
+            "proposal": {
+              "basis": [
+                "e327",
+                "e465",
+                "e281"
+              ],
+              "forecast": 1,
+              "probe": "p594",
+              "roles": [
+                {
+                  "band": 1,
+                  "span": 10
+                },
+                {
+                  "band": 2,
+                  "span": 20
+                },
+                {
+                  "band": 3,
+                  "span": 30
+                }
+              ],
+              "votes": [
+                0,
+                0,
+                1,
+                0,
+                0
+              ]
+            }
+          },
+          "local": {
+            "domain": "west_shipping",
+            "enabled": true,
+            "family": "batch",
+            "focus": 30,
+            "id": "q266",
+            "limit": 31,
+            "mechanism": "merge",
+            "probes": [
+              {
+                "cost": 1,
+                "id": "p594",
+                "port": 2
+              },
+              {
+                "cost": 1,
+                "id": "p535",
+                "port": 4
+              },
+              {
+                "cost": 1,
+                "id": "p673",
+                "port": 1
+              },
+              {
+                "cost": 1,
+                "id": "p727",
+                "port": 0
+              },
+              {
+                "cost": 1,
+                "id": "p547",
+                "port": 3
+              }
+            ],
+            "reserve": 66,
+            "rows": [
+              {
+                "left": 11,
+                "right": 27,
+                "span": 10
+              },
+              {
+                "left": 21,
+                "right": 22,
+                "span": 30
+              },
+              {
+                "left": 16,
+                "right": 22,
+                "span": 20
+              }
+            ],
+            "scope": "r139",
+            "unit": "boxes",
+            "version": 2
+          },
+          "task": "q266"
+        },
+        "exception": {
+          "donor": {
+            "decision": {
+              "action": "stop",
+              "action_input_hash": "e76bac787feed9b099ba373b046798a0e78ef4519c3305dff999691646469f6a",
+              "available": null,
+              "basis": {
+                "probe": "p152",
+                "quality": "absent",
+                "scope": "r607",
+                "task": "q112",
+                "value": null,
+                "version": 2
+              },
+              "local_bit": null,
+              "rejected": false
+            },
+            "observation": {
+              "probe": "p152",
+              "quality": "absent",
+              "scope": "r607",
+              "task": "q112",
+              "value": null,
+              "version": 2
+            },
+            "proposal": {
+              "basis": [
+                "e766",
+                "e668",
+                "e131"
+              ],
+              "forecast": 0,
+              "probe": "p152",
+              "roles": [
+                {
+                  "band": 1,
+                  "span": 10
+                },
+                {
+                  "band": 2,
+                  "span": 20
+                },
+                {
+                  "band": 3,
+                  "span": 30
+                }
+              ],
+              "votes": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "full": {
+            "decision": {
+              "action": "reject",
+              "action_input_hash": "cd766090c9d9631d787e7d134776b28632643018e008bdb8c021c2e00febac4a",
+              "available": 0,
+              "basis": {
+                "probe": "p121",
+                "quality": "full",
+                "scope": "r607",
+                "task": "q112",
+                "value": 22,
+                "version": 2
+              },
+              "local_bit": 0,
+              "rejected": true
+            },
+            "observation": {
+              "probe": "p121",
+              "quality": "full",
+              "scope": "r607",
+              "task": "q112",
+              "value": 22,
+              "version": 2
+            },
+            "proposal": {
+              "basis": [
+                "e327",
+                "e465",
+                "e281"
+              ],
+              "forecast": 1,
+              "probe": "p121",
+              "roles": [
+                {
+                  "band": 1,
+                  "span": 10
+                },
+                {
+                  "band": 2,
+                  "span": 20
+                },
+                {
+                  "band": 3,
+                  "span": 30
+                }
+              ],
+              "votes": [
+                0,
+                0,
+                1,
+                0,
+                0
+              ]
+            }
+          },
+          "local": {
+            "domain": "west_shipping",
+            "enabled": true,
+            "family": "batch",
+            "focus": 30,
+            "id": "q112",
+            "limit": 31,
+            "mechanism": "merge",
+            "probes": [
+              {
+                "cost": 1,
+                "id": "p114",
+                "port": 0
+              },
+              {
+                "cost": 1,
+                "id": "p152",
+                "port": 1
+              },
+              {
+                "cost": 1,
+                "id": "p482",
+                "port": 3
+              },
+              {
+                "cost": 1,
+                "id": "p656",
+                "port": 4
+              },
+              {
+                "cost": 1,
+                "id": "p121",
+                "port": 2
+              }
+            ],
+            "reserve": 66,
+            "rows": [
+              {
+                "left": 16,
+                "right": 22,
+                "span": 20
+              },
+              {
+                "left": 21,
+                "right": 22,
+                "span": 30
+              },
+              {
+                "left": 11,
+                "right": 27,
+                "span": 10
+              }
+            ],
+            "scope": "r607",
+            "unit": "boxes",
+            "version": 2
+          },
+          "task": "q112"
+        },
+        "other": {
+          "donor": {
+            "decision": {
+              "action": "stop",
+              "action_input_hash": "da84410c586793f79fcf1e87859e0ae4ca760af4c07060b3924185e8b692cadb",
+              "available": null,
+              "basis": {
+                "probe": "p214",
+                "quality": "absent",
+                "scope": "r239",
+                "task": "q990",
+                "value": null,
+                "version": 2
+              },
+              "local_bit": null,
+              "rejected": false
+            },
+            "observation": {
+              "probe": "p214",
+              "quality": "absent",
+              "scope": "r239",
+              "task": "q990",
+              "value": null,
+              "version": 2
+            },
+            "proposal": {
+              "basis": [
+                "e766",
+                "e668",
+                "e131"
+              ],
+              "forecast": 0,
+              "probe": "p214",
+              "roles": [
+                {
+                  "band": 1,
+                  "span": 10
+                },
+                {
+                  "band": 2,
+                  "span": 20
+                },
+                {
+                  "band": 3,
+                  "span": 30
+                }
+              ],
+              "votes": [
+                0,
+                0,
+                1,
+                0,
+                0
+              ]
+            }
+          },
+          "full": {
+            "decision": {
+              "action": "reject",
+              "action_input_hash": "b76e235e0ef0e607951ceb2ced0d2f4e5fe3cc8e4183fc777c6f6dec9d282119",
+              "available": 24,
+              "basis": {
+                "probe": "p251",
+                "quality": "full",
+                "scope": "r239",
+                "task": "q990",
+                "value": 27,
+                "version": 2
+              },
+              "local_bit": 1,
+              "rejected": false
+            },
+            "observation": {
+              "probe": "p251",
+              "quality": "full",
+              "scope": "r239",
+              "task": "q990",
+              "value": 27,
+              "version": 2
+            },
+            "proposal": {
+              "basis": [
+                "e327",
+                "e465",
+                "e281"
+              ],
+              "forecast": 1,
+              "probe": "p251",
+              "roles": [
+                {
+                  "band": 1,
+                  "span": 10
+                },
+                {
+                  "band": 2,
+                  "span": 20
+                },
+                {
+                  "band": 3,
+                  "span": 30
+                }
+              ],
+              "votes": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "local": {
+            "domain": "west_shipping",
+            "enabled": true,
+            "family": "batch",
+            "focus": 30,
+            "id": "q990",
+            "limit": 16,
+            "mechanism": "priority",
+            "probes": [
+              {
+                "cost": 1,
+                "id": "p231",
+                "port": 4
+              },
+              {
+                "cost": 1,
+                "id": "p251",
+                "port": 1
+              },
+              {
+                "cost": 1,
+                "id": "p214",
+                "port": 2
+              },
+              {
+                "cost": 1,
+                "id": "p186",
+                "port": 0
+              },
+              {
+                "cost": 1,
+                "id": "p685",
+                "port": 3
+              }
+            ],
+            "reserve": 33,
+            "rows": [
+              {
+                "left": 21,
+                "right": 22,
+                "span": 20
+              },
+              {
+                "left": 11,
+                "right": 27,
+                "span": 30
+              },
+              {
+                "left": 30,
+                "right": 16,
+                "span": 10
+              }
+            ],
+            "scope": "r239",
+            "unit": "boxes",
+            "version": 2
+          },
+          "task": "q990"
+        }
+      },
+      "contrast_hash": "0fc2818d6298d0c2b5933643cce8586ee64fcf772ef64686a90df92e817e68c7",
+      "ports": {
+        "000": 2,
+        "001": 4,
+        "010": 3,
+        "011": 0,
+        "100": 0,
+        "101": 2,
+        "110": 1,
+        "111": 3
+      },
+      "project": "we5c73aef18b3f200d2f0c8d7"
+    }
+  }
+}

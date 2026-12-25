@@ -1,0 +1,2569 @@
+{
+  "III_grid": {
+    "kit_capped": {
+      "action": 3546,
+      "channel": 1980,
+      "grid": 30375
+    },
+    "kit_plain": {
+      "action": 1638,
+      "channel": 0,
+      "grid": 30375
+    },
+    "returns_capped": {
+      "action": 24130,
+      "channel": 4806,
+      "grid": 30375
+    },
+    "returns_plain": {
+      "action": 21880,
+      "channel": 2646,
+      "grid": 30375
+    },
+    "tariff_capped": {
+      "action": 28597,
+      "channel": 6075,
+      "grid": 30375
+    },
+    "tariff_plain": {
+      "action": 26460,
+      "channel": 0,
+      "grid": 30375
+    }
+  },
+  "ac1": {
+    "I": [
+      {
+        "ablation_cost": 110,
+        "acquisition_each": 12,
+        "all_ten_and_diagnostics": 230,
+        "false_accepted": 1,
+        "family": "rebate",
+        "full": 1,
+        "index": 1,
+        "recovery_claim": 1,
+        "rules": 1,
+        "subsets": 16
+      },
+      {
+        "ablation_cost": 110,
+        "acquisition_each": 12,
+        "all_ten_and_diagnostics": 230,
+        "false_accepted": 1,
+        "family": "zigzag",
+        "full": 1,
+        "index": 1,
+        "recovery_claim": 1,
+        "rules": 1,
+        "subsets": 16
+      }
+    ],
+    "II": {
+      "bounds": [
+        -1,
+        1
+      ],
+      "controls_pairs": {
+        "FIRST": 0,
+        "FULL": 26,
+        "H0": 0,
+        "JOURNAL_RULE": 26,
+        "NOISE": 0,
+        "ONE": 13,
+        "STORE_RAW": 26,
+        "TXT": 26
+      },
+      "controls_refused": {
+        "FIRST": 0,
+        "FULL": 0,
+        "H0": 52,
+        "JOURNAL_RULE": 0,
+        "NOISE": 52,
+        "ONE": 26,
+        "STORE_RAW": 0,
+        "TXT": 0
+      },
+      "domains": {
+        "A:delivery": 7,
+        "A:returns": 6,
+        "B:delivery": 6,
+        "B:returns": 7
+      },
+      "estimate": {
+        "input_tokens": 638935,
+        "output_tokens": 811008,
+        "requests": 198,
+        "seconds": 23760,
+        "usd": 5.17
+      },
+      "model_delta": null,
+      "model_missing": 260,
+      "model_received": 0,
+      "prompt_tokens": 101409,
+      "reused": {
+        "H0": 26,
+        "NOISE": 26,
+        "ONE": 10
+      }
+    },
+    "III": [
+      {
+        "all_costs": {
+          "own": 2348,
+          "prefix": 731,
+          "snapshot:128": 116,
+          "snapshot:256": 113,
+          "snapshot:32": 116,
+          "snapshot:512": 129,
+          "snapshot:64": 123,
+          "transfer:compatible": 142,
+          "transfer:exception": 150,
+          "transfer:unrelated": 146
+        },
+        "dropped": [
+          {
+            "bytes": 327,
+            "checks": 1,
+            "episode": 1
+          },
+          {
+            "bytes": 328,
+            "checks": 1,
+            "episode": 3
+          }
+        ],
+        "first": 25,
+        "no_compute512": {
+          "cost": 8,
+          "eligible": 8,
+          "extra_stop": 8
+        },
+        "own": {
+          "FULL": {
+            "cost": 539,
+            "eligible": 504,
+            "mandatory_stop": 5,
+            "prevented": 3,
+            "solved": 504
+          },
+          "GUARD": {
+            "cost": 731,
+            "eligible": 504,
+            "mandatory_stop": 5,
+            "prevented": 3,
+            "solved": 504
+          },
+          "INDEX": {
+            "cost": 539,
+            "eligible": 504,
+            "mandatory_stop": 5,
+            "prevented": 3,
+            "solved": 504
+          },
+          "RULES": {
+            "cost": 539,
+            "eligible": 504,
+            "mandatory_stop": 5,
+            "prevented": 3,
+            "solved": 504
+          }
+        },
+        "prefix": {
+          "128": {
+            "base": 190,
+            "fresh": {
+              "DROP_FACT": 8,
+              "DROP_NOISE": 8,
+              "FULL": 8,
+              "GUARD": 12,
+              "IDEAL": 8,
+              "INDEX": 8,
+              "LAST32": 8,
+              "NO_COMPUTE": 8,
+              "NO_INFER": 12,
+              "NO_REUSE": 8,
+              "NO_SEARCH": 12,
+              "NO_STORE": 8,
+              "RULES": 8
+            },
+            "full": 186,
+            "prefix": 178
+          },
+          "256": {
+            "base": 379,
+            "fresh": {
+              "DROP_FACT": 8,
+              "DROP_NOISE": 8,
+              "FULL": 8,
+              "GUARD": 11,
+              "IDEAL": 8,
+              "INDEX": 8,
+              "LAST32": 8,
+              "NO_COMPUTE": 8,
+              "NO_INFER": 11,
+              "NO_REUSE": 8,
+              "NO_SEARCH": 11,
+              "NO_STORE": 8,
+              "RULES": 8
+            },
+            "full": 376,
+            "prefix": 368
+          },
+          "32": {
+            "base": 55,
+            "fresh": {
+              "DROP_FACT": 8,
+              "DROP_NOISE": 8,
+              "FULL": 8,
+              "GUARD": 12,
+              "IDEAL": 8,
+              "INDEX": 8,
+              "LAST32": 8,
+              "NO_COMPUTE": 8,
+              "NO_INFER": 12,
+              "NO_REUSE": 8,
+              "NO_SEARCH": 12,
+              "NO_STORE": 8,
+              "RULES": 8
+            },
+            "full": 51,
+            "prefix": 43
+          },
+          "512": {
+            "base": 745,
+            "fresh": {
+              "DROP_FACT": 9,
+              "DROP_NOISE": 8,
+              "FULL": 8,
+              "GUARD": 14,
+              "IDEAL": 8,
+              "INDEX": 8,
+              "LAST32": 14,
+              "NO_COMPUTE": 8,
+              "NO_INFER": 14,
+              "NO_REUSE": 8,
+              "NO_SEARCH": 14,
+              "NO_STORE": 8,
+              "RULES": 8
+            },
+            "full": 739,
+            "prefix": 731
+          },
+          "64": {
+            "base": 102,
+            "fresh": {
+              "DROP_FACT": 8,
+              "DROP_NOISE": 8,
+              "FULL": 8,
+              "GUARD": 14,
+              "IDEAL": 8,
+              "INDEX": 8,
+              "LAST32": 9,
+              "NO_COMPUTE": 8,
+              "NO_INFER": 14,
+              "NO_REUSE": 8,
+              "NO_SEARCH": 14,
+              "NO_STORE": 8,
+              "RULES": 8
+            },
+            "full": 96,
+            "prefix": 88
+          }
+        },
+        "sustained": 25
+      },
+      {
+        "all_costs": {
+          "own": 2479,
+          "prefix": 790,
+          "snapshot:128": 116,
+          "snapshot:256": 116,
+          "snapshot:32": 117,
+          "snapshot:512": 125,
+          "snapshot:64": 118,
+          "transfer:compatible": 142,
+          "transfer:exception": 152,
+          "transfer:unrelated": 136
+        },
+        "dropped": [
+          {
+            "bytes": 428,
+            "checks": 2,
+            "episode": 1
+          },
+          {
+            "bytes": 426,
+            "checks": 2,
+            "episode": 3
+          }
+        ],
+        "first": 23,
+        "no_compute512": {
+          "cost": 8,
+          "eligible": 8,
+          "extra_stop": 8
+        },
+        "own": {
+          "FULL": {
+            "cost": 563,
+            "eligible": 504,
+            "mandatory_stop": 5,
+            "prevented": 3,
+            "solved": 504
+          },
+          "GUARD": {
+            "cost": 790,
+            "eligible": 504,
+            "mandatory_stop": 5,
+            "prevented": 3,
+            "solved": 504
+          },
+          "INDEX": {
+            "cost": 563,
+            "eligible": 504,
+            "mandatory_stop": 5,
+            "prevented": 3,
+            "solved": 504
+          },
+          "RULES": {
+            "cost": 563,
+            "eligible": 504,
+            "mandatory_stop": 5,
+            "prevented": 3,
+            "solved": 504
+          }
+        },
+        "prefix": {
+          "128": {
+            "base": 207,
+            "fresh": {
+              "DROP_FACT": 9,
+              "DROP_NOISE": 8,
+              "FULL": 8,
+              "GUARD": 11,
+              "IDEAL": 8,
+              "INDEX": 8,
+              "LAST32": 10,
+              "NO_COMPUTE": 8,
+              "NO_INFER": 11,
+              "NO_REUSE": 8,
+              "NO_SEARCH": 11,
+              "NO_STORE": 8,
+              "RULES": 8
+            },
+            "full": 204,
+            "prefix": 196
+          },
+          "256": {
+            "base": 409,
+            "fresh": {
+              "DROP_FACT": 9,
+              "DROP_NOISE": 8,
+              "FULL": 8,
+              "GUARD": 11,
+              "IDEAL": 8,
+              "INDEX": 8,
+              "LAST32": 10,
+              "NO_COMPUTE": 8,
+              "NO_INFER": 11,
+              "NO_REUSE": 8,
+              "NO_SEARCH": 11,
+              "NO_STORE": 8,
+              "RULES": 8
+            },
+            "full": 406,
+            "prefix": 398
+          },
+          "32": {
+            "base": 65,
+            "fresh": {
+              "DROP_FACT": 9,
+              "DROP_NOISE": 8,
+              "FULL": 8,
+              "GUARD": 12,
+              "IDEAL": 8,
+              "INDEX": 8,
+              "LAST32": 8,
+              "NO_COMPUTE": 8,
+              "NO_INFER": 12,
+              "NO_REUSE": 8,
+              "NO_SEARCH": 12,
+              "NO_STORE": 8,
+              "RULES": 8
+            },
+            "full": 61,
+            "prefix": 53
+          },
+          "512": {
+            "base": 803,
+            "fresh": {
+              "DROP_FACT": 9,
+              "DROP_NOISE": 8,
+              "FULL": 8,
+              "GUARD": 13,
+              "IDEAL": 8,
+              "INDEX": 8,
+              "LAST32": 13,
+              "NO_COMPUTE": 8,
+              "NO_INFER": 13,
+              "NO_REUSE": 8,
+              "NO_SEARCH": 13,
+              "NO_STORE": 8,
+              "RULES": 8
+            },
+            "full": 798,
+            "prefix": 790
+          },
+          "64": {
+            "base": 118,
+            "fresh": {
+              "DROP_FACT": 8,
+              "DROP_NOISE": 8,
+              "FULL": 8,
+              "GUARD": 12,
+              "IDEAL": 8,
+              "INDEX": 8,
+              "LAST32": 10,
+              "NO_COMPUTE": 8,
+              "NO_INFER": 12,
+              "NO_REUSE": 8,
+              "NO_SEARCH": 12,
+              "NO_STORE": 8,
+              "RULES": 8
+            },
+            "full": 114,
+            "prefix": 106
+          }
+        },
+        "sustained": 23
+      }
+    ],
+    "III_sum": {
+      "quality": 0.0,
+      "saving": 0.27547666009204475,
+      "total": {
+        "FULL": {
+          "cost": 1102,
+          "eligible": 1008,
+          "error": 0,
+          "extra_stop": 0,
+          "mandatory_stop": 10,
+          "prevented": 6,
+          "solved": 1008
+        },
+        "GUARD": {
+          "cost": 1521,
+          "eligible": 1008,
+          "error": 0,
+          "extra_stop": 0,
+          "mandatory_stop": 10,
+          "prevented": 6,
+          "solved": 1008
+        },
+        "INDEX": {
+          "cost": 1102,
+          "eligible": 1008,
+          "error": 0,
+          "extra_stop": 0,
+          "mandatory_stop": 10,
+          "prevented": 6,
+          "solved": 1008
+        },
+        "RULES": {
+          "cost": 1102,
+          "eligible": 1008,
+          "error": 0,
+          "extra_stop": 0,
+          "mandatory_stop": 10,
+          "prevented": 6,
+          "solved": 1008
+        }
+      }
+    },
+    "IV": [
+      {
+        "ADAPT": {
+          "audits": 256,
+          "changed": 0.6883116883116883,
+          "cost": 2937,
+          "extra_stop": 287,
+          "n_area0": 33,
+          "retries": 642,
+          "solved": 737,
+          "stable": 0.8484848484848485
+        },
+        "KEEP": {
+          "audits": 256,
+          "changed": 0.6493506493506493,
+          "cost": 2983,
+          "extra_stop": 298,
+          "n_area0": 33,
+          "retries": 657,
+          "solved": 726,
+          "stable": 0.8484848484848485
+        },
+        "RESET": {
+          "audits": 256,
+          "changed": 0.7402597402597403,
+          "cost": 2882,
+          "extra_stop": 375,
+          "n_area0": 33,
+          "retries": 801,
+          "solved": 649,
+          "stable": 0.42424242424242425
+        },
+        "WINDOW32": {
+          "audits": 256,
+          "changed": 0.683982683982684,
+          "cost": 2993,
+          "extra_stop": 288,
+          "n_area0": 33,
+          "retries": 667,
+          "solved": 736,
+          "stable": 0.8484848484848485
+        }
+      },
+      {
+        "ADAPT": {
+          "audits": 256,
+          "changed": 0.7603686635944701,
+          "cost": 2575,
+          "extra_stop": 127,
+          "n_area0": 31,
+          "retries": 499,
+          "solved": 897,
+          "stable": 0.9032258064516129
+        },
+        "KEEP": {
+          "audits": 256,
+          "changed": 0.6589861751152074,
+          "cost": 2553,
+          "extra_stop": 157,
+          "n_area0": 31,
+          "retries": 514,
+          "solved": 867,
+          "stable": 0.9032258064516129
+        },
+        "RESET": {
+          "audits": 256,
+          "changed": 0.6221198156682027,
+          "cost": 2514,
+          "extra_stop": 169,
+          "n_area0": 31,
+          "retries": 617,
+          "solved": 855,
+          "stable": 0.9032258064516129
+        },
+        "WINDOW32": {
+          "audits": 256,
+          "changed": 0.7465437788018433,
+          "cost": 2662,
+          "extra_stop": 130,
+          "n_area0": 31,
+          "retries": 639,
+          "solved": 894,
+          "stable": 0.9032258064516129
+        }
+      }
+    ],
+    "IV_delta": {
+      "changed": 0.009076944560815536,
+      "stable": 0.0
+    },
+    "IV_means": {
+      "ADAPT": 0.7243401759530792,
+      "KEEP": 0.6541684122329283,
+      "RESET": 0.6811897779639715,
+      "WINDOW32": 0.7152632313922637
+    },
+    "V": [
+      {
+        "DICT": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "DICT_EMPTY": {
+          "cost": 4,
+          "extra_stop": 0,
+          "history": 0,
+          "primary": 3,
+          "solved": 1
+        },
+        "DONOR": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "EMPTY": {
+          "cost": 4,
+          "extra_stop": 0,
+          "history": 0,
+          "primary": 3,
+          "solved": 1
+        },
+        "FULL": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "INDEX": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "MAP": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "MAP_EMPTY": {
+          "cost": 4,
+          "extra_stop": 0,
+          "history": 0,
+          "primary": 3,
+          "solved": 1
+        },
+        "META": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "NEAREST": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "NEUTRAL": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "NOISY": {
+          "cost": 8,
+          "extra_stop": 0,
+          "history": 4,
+          "primary": 7,
+          "solved": 1
+        },
+        "NO_CACHE": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "NO_TRANSFER": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "RULES": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "SWAP": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "WITHOUT_1": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "WITHOUT_2": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "WITHOUT_3": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        }
+      },
+      {
+        "DICT": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "DICT_EMPTY": {
+          "cost": 4,
+          "extra_stop": 3,
+          "history": 0,
+          "primary": 3,
+          "solved": 0
+        },
+        "DONOR": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "EMPTY": {
+          "cost": 4,
+          "extra_stop": 3,
+          "history": 0,
+          "primary": 3,
+          "solved": 0
+        },
+        "FULL": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "INDEX": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "MAP": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "MAP_EMPTY": {
+          "cost": 4,
+          "extra_stop": 3,
+          "history": 0,
+          "primary": 3,
+          "solved": 0
+        },
+        "META": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "NEAREST": {
+          "cost": 7,
+          "extra_stop": 1,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "NEUTRAL": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "NOISY": {
+          "cost": 8,
+          "extra_stop": 0,
+          "history": 4,
+          "primary": 7,
+          "solved": 1
+        },
+        "NO_CACHE": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "NO_TRANSFER": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "RULES": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "SWAP": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "WITHOUT_1": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "WITHOUT_2": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "WITHOUT_3": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        }
+      },
+      {
+        "DICT": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "DICT_EMPTY": {
+          "cost": 4,
+          "extra_stop": 0,
+          "history": 0,
+          "primary": 3,
+          "solved": 1
+        },
+        "DONOR": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "EMPTY": {
+          "cost": 4,
+          "extra_stop": 0,
+          "history": 0,
+          "primary": 3,
+          "solved": 1
+        },
+        "FULL": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "INDEX": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "MAP": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "MAP_EMPTY": {
+          "cost": 4,
+          "extra_stop": 0,
+          "history": 0,
+          "primary": 3,
+          "solved": 1
+        },
+        "META": {
+          "cost": 7,
+          "extra_stop": 1,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "NEAREST": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "NEUTRAL": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "NOISY": {
+          "cost": 8,
+          "extra_stop": 0,
+          "history": 4,
+          "primary": 7,
+          "solved": 1
+        },
+        "NO_CACHE": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "NO_TRANSFER": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "RULES": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "SWAP": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "WITHOUT_1": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "WITHOUT_2": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "WITHOUT_3": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        }
+      },
+      {
+        "DICT": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "DICT_EMPTY": {
+          "cost": 4,
+          "extra_stop": 0,
+          "history": 0,
+          "primary": 3,
+          "solved": 1
+        },
+        "DONOR": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "EMPTY": {
+          "cost": 4,
+          "extra_stop": 0,
+          "history": 0,
+          "primary": 3,
+          "solved": 1
+        },
+        "FULL": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "INDEX": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "MAP": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "MAP_EMPTY": {
+          "cost": 4,
+          "extra_stop": 0,
+          "history": 0,
+          "primary": 3,
+          "solved": 1
+        },
+        "META": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "NEAREST": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "NEUTRAL": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "NOISY": {
+          "cost": 8,
+          "extra_stop": 0,
+          "history": 4,
+          "primary": 7,
+          "solved": 1
+        },
+        "NO_CACHE": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "NO_TRANSFER": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "RULES": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "SWAP": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "WITHOUT_1": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "WITHOUT_2": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "WITHOUT_3": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        }
+      }
+    ],
+    "V_sum": {
+      "DICT": {
+        "cost": 28,
+        "extra_stop": 0,
+        "history": 12,
+        "primary": 24,
+        "solved": 4
+      },
+      "DICT_EMPTY": {
+        "cost": 16,
+        "extra_stop": 3,
+        "history": 0,
+        "primary": 12,
+        "solved": 3
+      },
+      "DONOR": {
+        "cost": 28,
+        "extra_stop": 9,
+        "history": 12,
+        "primary": 24,
+        "solved": 1
+      },
+      "EMPTY": {
+        "cost": 16,
+        "extra_stop": 3,
+        "history": 0,
+        "primary": 12,
+        "solved": 3
+      },
+      "FULL": {
+        "cost": 28,
+        "extra_stop": 0,
+        "history": 12,
+        "primary": 24,
+        "solved": 4
+      },
+      "INDEX": {
+        "cost": 28,
+        "extra_stop": 0,
+        "history": 12,
+        "primary": 24,
+        "solved": 4
+      },
+      "MAP": {
+        "cost": 28,
+        "extra_stop": 0,
+        "history": 12,
+        "primary": 24,
+        "solved": 4
+      },
+      "MAP_EMPTY": {
+        "cost": 16,
+        "extra_stop": 3,
+        "history": 0,
+        "primary": 12,
+        "solved": 3
+      },
+      "META": {
+        "cost": 28,
+        "extra_stop": 10,
+        "history": 12,
+        "primary": 24,
+        "solved": 0
+      },
+      "NEAREST": {
+        "cost": 28,
+        "extra_stop": 7,
+        "history": 12,
+        "primary": 24,
+        "solved": 1
+      },
+      "NEUTRAL": {
+        "cost": 28,
+        "extra_stop": 0,
+        "history": 12,
+        "primary": 24,
+        "solved": 4
+      },
+      "NOISY": {
+        "cost": 32,
+        "extra_stop": 0,
+        "history": 16,
+        "primary": 28,
+        "solved": 4
+      },
+      "NO_CACHE": {
+        "cost": 28,
+        "extra_stop": 0,
+        "history": 12,
+        "primary": 24,
+        "solved": 4
+      },
+      "NO_TRANSFER": {
+        "cost": 28,
+        "extra_stop": 3,
+        "history": 12,
+        "primary": 24,
+        "solved": 3
+      },
+      "RULES": {
+        "cost": 28,
+        "extra_stop": 0,
+        "history": 12,
+        "primary": 24,
+        "solved": 4
+      },
+      "SWAP": {
+        "cost": 28,
+        "extra_stop": 6,
+        "history": 12,
+        "primary": 24,
+        "solved": 2
+      },
+      "WITHOUT_1": {
+        "cost": 28,
+        "extra_stop": 0,
+        "history": 12,
+        "primary": 24,
+        "solved": 4
+      },
+      "WITHOUT_2": {
+        "cost": 28,
+        "extra_stop": 6,
+        "history": 12,
+        "primary": 24,
+        "solved": 2
+      },
+      "WITHOUT_3": {
+        "cost": 28,
+        "extra_stop": 9,
+        "history": 12,
+        "primary": 24,
+        "solved": 1
+      }
+    },
+    "assignments": "e3e652cb6afe07c3cac2fd08d8bd7b59c22eb39f3d62e30f90e68caf65f20cbf",
+    "audit": "087a95b1db6847a2f33d29d1c05c518e57fb46f702ea7432e90b22682b4cd11f",
+    "code": "efe2a6bc8be7e8c0b6ea7a762eb7682a029667ff79bc841aa436be36f5a58121",
+    "plan": "ddd485cf3620ba8c564e7d13020f4babc9c87add31742ae119964628ade22fd3",
+    "prereg": "a5cdb19fc9a468288b1541c4639d148b015003f6270307943a8882f99e577991"
+  },
+  "ao1": {
+    "I": [
+      {
+        "ablation_cost": 74,
+        "acquisition_each": 9,
+        "all_ten_and_diagnostics": 164,
+        "false_accepted": 1,
+        "family": "tariff",
+        "full": 1,
+        "index": 1,
+        "recovery_claim": 1,
+        "rules": 1,
+        "subsets": 8
+      },
+      {
+        "ablation_cost": 74,
+        "acquisition_each": 9,
+        "all_ten_and_diagnostics": 164,
+        "false_accepted": 1,
+        "family": "route",
+        "full": 1,
+        "index": 1,
+        "recovery_claim": 1,
+        "rules": 1,
+        "subsets": 8
+      }
+    ],
+    "II": {
+      "bounds": [
+        -1,
+        1
+      ],
+      "controls_pairs": {
+        "FIRST": 0,
+        "FULL": 26,
+        "H0": 0,
+        "JOURNAL_RULE": 26,
+        "NOISE": 0,
+        "ONE": 13,
+        "STORE_RAW": 26,
+        "TXT": 26
+      },
+      "controls_refused": {
+        "FIRST": 0,
+        "FULL": 0,
+        "H0": 52,
+        "JOURNAL_RULE": 0,
+        "NOISE": 52,
+        "ONE": 26,
+        "STORE_RAW": 0,
+        "TXT": 0
+      },
+      "domains": {
+        "A:delivery": 7,
+        "A:returns": 6,
+        "B:delivery": 6,
+        "B:returns": 7
+      },
+      "estimate": {
+        "input_tokens": 641347,
+        "output_tokens": 819200,
+        "requests": 200,
+        "seconds": 24000,
+        "usd": 5.21
+      },
+      "model_delta": null,
+      "model_missing": 260,
+      "model_received": 0,
+      "prompt_tokens": 100458,
+      "reused": {
+        "H0": 26,
+        "NOISE": 26,
+        "ONE": 8
+      }
+    },
+    "III": [
+      {
+        "all_costs": {
+          "own": 2433,
+          "prefix": 792,
+          "snapshot:128": 112,
+          "snapshot:256": 115,
+          "snapshot:32": 117,
+          "snapshot:512": 112,
+          "snapshot:64": 118,
+          "transfer:compatible": 140,
+          "transfer:exception": 148,
+          "transfer:unrelated": 144
+        },
+        "dropped": [
+          {
+            "bytes": 328,
+            "checks": 1,
+            "episode": 1
+          },
+          {
+            "bytes": 428,
+            "checks": 2,
+            "episode": 3
+          }
+        ],
+        "first": 20,
+        "no_compute512": {
+          "cost": 8,
+          "eligible": 8,
+          "extra_stop": 8
+        },
+        "own": {
+          "FULL": {
+            "cost": 547,
+            "eligible": 504,
+            "mandatory_stop": 5,
+            "prevented": 3,
+            "solved": 504
+          },
+          "GUARD": {
+            "cost": 792,
+            "eligible": 504,
+            "mandatory_stop": 5,
+            "prevented": 3,
+            "solved": 504
+          },
+          "INDEX": {
+            "cost": 547,
+            "eligible": 504,
+            "mandatory_stop": 5,
+            "prevented": 3,
+            "solved": 504
+          },
+          "RULES": {
+            "cost": 547,
+            "eligible": 504,
+            "mandatory_stop": 5,
+            "prevented": 3,
+            "solved": 504
+          }
+        },
+        "prefix": {
+          "128": {
+            "base": 200,
+            "fresh": {
+              "DROP_FACT": 9,
+              "DROP_NOISE": 8,
+              "FULL": 8,
+              "GUARD": 10,
+              "IDEAL": 8,
+              "INDEX": 8,
+              "LAST32": 9,
+              "NO_COMPUTE": 8,
+              "NO_INFER": 10,
+              "NO_REUSE": 8,
+              "NO_SEARCH": 10,
+              "NO_STORE": 8,
+              "RULES": 8
+            },
+            "full": 198,
+            "prefix": 190
+          },
+          "256": {
+            "base": 406,
+            "fresh": {
+              "DROP_FACT": 9,
+              "DROP_NOISE": 8,
+              "FULL": 8,
+              "GUARD": 11,
+              "IDEAL": 8,
+              "INDEX": 8,
+              "LAST32": 9,
+              "NO_COMPUTE": 8,
+              "NO_INFER": 11,
+              "NO_REUSE": 8,
+              "NO_SEARCH": 11,
+              "NO_STORE": 8,
+              "RULES": 8
+            },
+            "full": 403,
+            "prefix": 395
+          },
+          "32": {
+            "base": 58,
+            "fresh": {
+              "DROP_FACT": 9,
+              "DROP_NOISE": 8,
+              "FULL": 8,
+              "GUARD": 12,
+              "IDEAL": 8,
+              "INDEX": 8,
+              "LAST32": 8,
+              "NO_COMPUTE": 8,
+              "NO_INFER": 12,
+              "NO_REUSE": 8,
+              "NO_SEARCH": 12,
+              "NO_STORE": 8,
+              "RULES": 8
+            },
+            "full": 54,
+            "prefix": 46
+          },
+          "512": {
+            "base": 802,
+            "fresh": {
+              "DROP_FACT": 8,
+              "DROP_NOISE": 8,
+              "FULL": 8,
+              "GUARD": 10,
+              "IDEAL": 8,
+              "INDEX": 8,
+              "LAST32": 10,
+              "NO_COMPUTE": 8,
+              "NO_INFER": 10,
+              "NO_REUSE": 8,
+              "NO_SEARCH": 10,
+              "NO_STORE": 8,
+              "RULES": 8
+            },
+            "full": 800,
+            "prefix": 792
+          },
+          "64": {
+            "base": 107,
+            "fresh": {
+              "DROP_FACT": 9,
+              "DROP_NOISE": 8,
+              "FULL": 8,
+              "GUARD": 12,
+              "IDEAL": 8,
+              "INDEX": 8,
+              "LAST32": 9,
+              "NO_COMPUTE": 8,
+              "NO_INFER": 12,
+              "NO_REUSE": 8,
+              "NO_SEARCH": 12,
+              "NO_STORE": 8,
+              "RULES": 8
+            },
+            "full": 103,
+            "prefix": 95
+          }
+        },
+        "sustained": 20
+      },
+      {
+        "all_costs": {
+          "own": 2430,
+          "prefix": 759,
+          "snapshot:128": 121,
+          "snapshot:256": 124,
+          "snapshot:32": 114,
+          "snapshot:512": 125,
+          "snapshot:64": 125,
+          "transfer:compatible": 135,
+          "transfer:exception": 147,
+          "transfer:unrelated": 145
+        },
+        "dropped": [
+          {
+            "bytes": 328,
+            "checks": 1,
+            "episode": 1
+          },
+          {
+            "bytes": 329,
+            "checks": 1,
+            "episode": 3
+          }
+        ],
+        "first": 20,
+        "no_compute512": {
+          "cost": 8,
+          "eligible": 8,
+          "extra_stop": 8
+        },
+        "own": {
+          "FULL": {
+            "cost": 557,
+            "eligible": 502,
+            "mandatory_stop": 7,
+            "prevented": 3,
+            "solved": 502
+          },
+          "GUARD": {
+            "cost": 759,
+            "eligible": 502,
+            "mandatory_stop": 7,
+            "prevented": 3,
+            "solved": 502
+          },
+          "INDEX": {
+            "cost": 557,
+            "eligible": 502,
+            "mandatory_stop": 7,
+            "prevented": 3,
+            "solved": 502
+          },
+          "RULES": {
+            "cost": 557,
+            "eligible": 502,
+            "mandatory_stop": 7,
+            "prevented": 3,
+            "solved": 502
+          }
+        },
+        "prefix": {
+          "128": {
+            "base": 208,
+            "fresh": {
+              "DROP_FACT": 8,
+              "DROP_NOISE": 8,
+              "FULL": 8,
+              "GUARD": 13,
+              "IDEAL": 8,
+              "INDEX": 8,
+              "LAST32": 10,
+              "NO_COMPUTE": 8,
+              "NO_INFER": 13,
+              "NO_REUSE": 8,
+              "NO_SEARCH": 13,
+              "NO_STORE": 8,
+              "RULES": 8
+            },
+            "full": 203,
+            "prefix": 195
+          },
+          "256": {
+            "base": 399,
+            "fresh": {
+              "DROP_FACT": 9,
+              "DROP_NOISE": 8,
+              "FULL": 8,
+              "GUARD": 13,
+              "IDEAL": 8,
+              "INDEX": 8,
+              "LAST32": 12,
+              "NO_COMPUTE": 8,
+              "NO_INFER": 13,
+              "NO_REUSE": 8,
+              "NO_SEARCH": 13,
+              "NO_STORE": 8,
+              "RULES": 8
+            },
+            "full": 394,
+            "prefix": 386
+          },
+          "32": {
+            "base": 58,
+            "fresh": {
+              "DROP_FACT": 9,
+              "DROP_NOISE": 8,
+              "FULL": 8,
+              "GUARD": 11,
+              "IDEAL": 8,
+              "INDEX": 8,
+              "LAST32": 8,
+              "NO_COMPUTE": 8,
+              "NO_INFER": 11,
+              "NO_REUSE": 8,
+              "NO_SEARCH": 11,
+              "NO_STORE": 8,
+              "RULES": 8
+            },
+            "full": 55,
+            "prefix": 47
+          },
+          "512": {
+            "base": 772,
+            "fresh": {
+              "DROP_FACT": 9,
+              "DROP_NOISE": 8,
+              "FULL": 8,
+              "GUARD": 13,
+              "IDEAL": 8,
+              "INDEX": 8,
+              "LAST32": 13,
+              "NO_COMPUTE": 8,
+              "NO_INFER": 13,
+              "NO_REUSE": 8,
+              "NO_SEARCH": 13,
+              "NO_STORE": 8,
+              "RULES": 8
+            },
+            "full": 767,
+            "prefix": 759
+          },
+          "64": {
+            "base": 109,
+            "fresh": {
+              "DROP_FACT": 9,
+              "DROP_NOISE": 8,
+              "FULL": 8,
+              "GUARD": 14,
+              "IDEAL": 8,
+              "INDEX": 8,
+              "LAST32": 10,
+              "NO_COMPUTE": 8,
+              "NO_INFER": 14,
+              "NO_REUSE": 8,
+              "NO_SEARCH": 14,
+              "NO_STORE": 8,
+              "RULES": 8
+            },
+            "full": 103,
+            "prefix": 95
+          }
+        },
+        "sustained": 20
+      }
+    ],
+    "III_sum": {
+      "quality": 0.0,
+      "saving": 0.28820116054158607,
+      "total": {
+        "FULL": {
+          "cost": 1104,
+          "eligible": 1006,
+          "error": 0,
+          "extra_stop": 0,
+          "mandatory_stop": 12,
+          "prevented": 6,
+          "solved": 1006
+        },
+        "GUARD": {
+          "cost": 1551,
+          "eligible": 1006,
+          "error": 0,
+          "extra_stop": 0,
+          "mandatory_stop": 12,
+          "prevented": 6,
+          "solved": 1006
+        },
+        "INDEX": {
+          "cost": 1104,
+          "eligible": 1006,
+          "error": 0,
+          "extra_stop": 0,
+          "mandatory_stop": 12,
+          "prevented": 6,
+          "solved": 1006
+        },
+        "RULES": {
+          "cost": 1104,
+          "eligible": 1006,
+          "error": 0,
+          "extra_stop": 0,
+          "mandatory_stop": 12,
+          "prevented": 6,
+          "solved": 1006
+        }
+      }
+    },
+    "IV": [
+      {
+        "ADAPT": {
+          "audits": 256,
+          "changed": 0.7053571428571429,
+          "cost": 3027,
+          "extra_stop": 241,
+          "n_area0": 32,
+          "retries": 646,
+          "solved": 783,
+          "stable": 0.875
+        },
+        "KEEP": {
+          "audits": 256,
+          "changed": 0.6607142857142857,
+          "cost": 3081,
+          "extra_stop": 256,
+          "n_area0": 32,
+          "retries": 653,
+          "solved": 768,
+          "stable": 0.875
+        },
+        "RESET": {
+          "audits": 256,
+          "changed": 0.6160714285714286,
+          "cost": 2752,
+          "extra_stop": 427,
+          "n_area0": 32,
+          "retries": 736,
+          "solved": 597,
+          "stable": 0.875
+        },
+        "WINDOW32": {
+          "audits": 256,
+          "changed": 0.6651785714285714,
+          "cost": 3173,
+          "extra_stop": 251,
+          "n_area0": 32,
+          "retries": 713,
+          "solved": 773,
+          "stable": 0.875
+        }
+      },
+      {
+        "ADAPT": {
+          "audits": 256,
+          "changed": 0.7723214285714286,
+          "cost": 2398,
+          "extra_stop": 276,
+          "n_area0": 32,
+          "retries": 457,
+          "solved": 748,
+          "stable": 0.78125
+        },
+        "KEEP": {
+          "audits": 256,
+          "changed": 0.65625,
+          "cost": 2418,
+          "extra_stop": 308,
+          "n_area0": 32,
+          "retries": 489,
+          "solved": 716,
+          "stable": 0.78125
+        },
+        "RESET": {
+          "audits": 256,
+          "changed": 0.6294642857142857,
+          "cost": 2292,
+          "extra_stop": 317,
+          "n_area0": 32,
+          "retries": 506,
+          "solved": 707,
+          "stable": 0.75
+        },
+        "WINDOW32": {
+          "audits": 256,
+          "changed": 0.6964285714285714,
+          "cost": 2369,
+          "extra_stop": 299,
+          "n_area0": 32,
+          "retries": 492,
+          "solved": 725,
+          "stable": 0.75
+        }
+      }
+    ],
+    "IV_delta": {
+      "changed": 0.05803571428571436,
+      "stable": 0.015625
+    },
+    "IV_means": {
+      "ADAPT": 0.7388392857142858,
+      "KEEP": 0.6584821428571428,
+      "RESET": 0.6227678571428572,
+      "WINDOW32": 0.6808035714285714
+    },
+    "V": [
+      {
+        "DICT": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "DICT_EMPTY": {
+          "cost": 4,
+          "extra_stop": 0,
+          "history": 0,
+          "primary": 3,
+          "solved": 1
+        },
+        "DONOR": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "EMPTY": {
+          "cost": 4,
+          "extra_stop": 0,
+          "history": 0,
+          "primary": 3,
+          "solved": 1
+        },
+        "FULL": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "INDEX": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "MAP": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "MAP_EMPTY": {
+          "cost": 4,
+          "extra_stop": 0,
+          "history": 0,
+          "primary": 3,
+          "solved": 1
+        },
+        "META": {
+          "cost": 7,
+          "extra_stop": 2,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "NEAREST": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "NEUTRAL": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "NOISY": {
+          "cost": 8,
+          "extra_stop": 0,
+          "history": 4,
+          "primary": 7,
+          "solved": 1
+        },
+        "NO_CACHE": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "NO_TRANSFER": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "RULES": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "SWAP": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "WITHOUT_1": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "WITHOUT_2": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "WITHOUT_3": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        }
+      },
+      {
+        "DICT": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "DICT_EMPTY": {
+          "cost": 4,
+          "extra_stop": 3,
+          "history": 0,
+          "primary": 3,
+          "solved": 0
+        },
+        "DONOR": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "EMPTY": {
+          "cost": 4,
+          "extra_stop": 3,
+          "history": 0,
+          "primary": 3,
+          "solved": 0
+        },
+        "FULL": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "INDEX": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "MAP": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "MAP_EMPTY": {
+          "cost": 4,
+          "extra_stop": 3,
+          "history": 0,
+          "primary": 3,
+          "solved": 0
+        },
+        "META": {
+          "cost": 7,
+          "extra_stop": 2,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "NEAREST": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "NEUTRAL": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "NOISY": {
+          "cost": 8,
+          "extra_stop": 0,
+          "history": 4,
+          "primary": 7,
+          "solved": 1
+        },
+        "NO_CACHE": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "NO_TRANSFER": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "RULES": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "SWAP": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "WITHOUT_1": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "WITHOUT_2": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "WITHOUT_3": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        }
+      },
+      {
+        "DICT": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "DICT_EMPTY": {
+          "cost": 4,
+          "extra_stop": 3,
+          "history": 0,
+          "primary": 3,
+          "solved": 0
+        },
+        "DONOR": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "EMPTY": {
+          "cost": 4,
+          "extra_stop": 3,
+          "history": 0,
+          "primary": 3,
+          "solved": 0
+        },
+        "FULL": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "INDEX": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "MAP": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "MAP_EMPTY": {
+          "cost": 4,
+          "extra_stop": 3,
+          "history": 0,
+          "primary": 3,
+          "solved": 0
+        },
+        "META": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "NEAREST": {
+          "cost": 7,
+          "extra_stop": 2,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "NEUTRAL": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "NOISY": {
+          "cost": 8,
+          "extra_stop": 0,
+          "history": 4,
+          "primary": 7,
+          "solved": 1
+        },
+        "NO_CACHE": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "NO_TRANSFER": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "RULES": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "SWAP": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "WITHOUT_1": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "WITHOUT_2": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "WITHOUT_3": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        }
+      },
+      {
+        "DICT": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "DICT_EMPTY": {
+          "cost": 4,
+          "extra_stop": 3,
+          "history": 0,
+          "primary": 3,
+          "solved": 0
+        },
+        "DONOR": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "EMPTY": {
+          "cost": 4,
+          "extra_stop": 3,
+          "history": 0,
+          "primary": 3,
+          "solved": 0
+        },
+        "FULL": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "INDEX": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "MAP": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "MAP_EMPTY": {
+          "cost": 4,
+          "extra_stop": 3,
+          "history": 0,
+          "primary": 3,
+          "solved": 0
+        },
+        "META": {
+          "cost": 7,
+          "extra_stop": 2,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "NEAREST": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "NEUTRAL": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "NOISY": {
+          "cost": 8,
+          "extra_stop": 0,
+          "history": 4,
+          "primary": 7,
+          "solved": 1
+        },
+        "NO_CACHE": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "NO_TRANSFER": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        },
+        "RULES": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "SWAP": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "WITHOUT_1": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "WITHOUT_2": {
+          "cost": 7,
+          "extra_stop": 0,
+          "history": 3,
+          "primary": 6,
+          "solved": 1
+        },
+        "WITHOUT_3": {
+          "cost": 7,
+          "extra_stop": 3,
+          "history": 3,
+          "primary": 6,
+          "solved": 0
+        }
+      }
+    ],
+    "V_sum": {
+      "DICT": {
+        "cost": 28,
+        "extra_stop": 0,
+        "history": 12,
+        "primary": 24,
+        "solved": 4
+      },
+      "DICT_EMPTY": {
+        "cost": 16,
+        "extra_stop": 9,
+        "history": 0,
+        "primary": 12,
+        "solved": 1
+      },
+      "DONOR": {
+        "cost": 28,
+        "extra_stop": 12,
+        "history": 12,
+        "primary": 24,
+        "solved": 0
+      },
+      "EMPTY": {
+        "cost": 16,
+        "extra_stop": 9,
+        "history": 0,
+        "primary": 12,
+        "solved": 1
+      },
+      "FULL": {
+        "cost": 28,
+        "extra_stop": 0,
+        "history": 12,
+        "primary": 24,
+        "solved": 4
+      },
+      "INDEX": {
+        "cost": 28,
+        "extra_stop": 0,
+        "history": 12,
+        "primary": 24,
+        "solved": 4
+      },
+      "MAP": {
+        "cost": 28,
+        "extra_stop": 0,
+        "history": 12,
+        "primary": 24,
+        "solved": 4
+      },
+      "MAP_EMPTY": {
+        "cost": 16,
+        "extra_stop": 9,
+        "history": 0,
+        "primary": 12,
+        "solved": 1
+      },
+      "META": {
+        "cost": 28,
+        "extra_stop": 9,
+        "history": 12,
+        "primary": 24,
+        "solved": 0
+      },
+      "NEAREST": {
+        "cost": 28,
+        "extra_stop": 8,
+        "history": 12,
+        "primary": 24,
+        "solved": 1
+      },
+      "NEUTRAL": {
+        "cost": 28,
+        "extra_stop": 0,
+        "history": 12,
+        "primary": 24,
+        "solved": 4
+      },
+      "NOISY": {
+        "cost": 32,
+        "extra_stop": 0,
+        "history": 16,
+        "primary": 28,
+        "solved": 4
+      },
+      "NO_CACHE": {
+        "cost": 28,
+        "extra_stop": 0,
+        "history": 12,
+        "primary": 24,
+        "solved": 4
+      },
+      "NO_TRANSFER": {
+        "cost": 28,
+        "extra_stop": 9,
+        "history": 12,
+        "primary": 24,
+        "solved": 1
+      },
+      "RULES": {
+        "cost": 28,
+        "extra_stop": 0,
+        "history": 12,
+        "primary": 24,
+        "solved": 4
+      },
+      "SWAP": {
+        "cost": 28,
+        "extra_stop": 9,
+        "history": 12,
+        "primary": 24,
+        "solved": 1
+      },
+      "WITHOUT_1": {
+        "cost": 28,
+        "extra_stop": 6,
+        "history": 12,
+        "primary": 24,
+        "solved": 2
+      },
+      "WITHOUT_2": {
+        "cost": 28,
+        "extra_stop": 3,
+        "history": 12,
+        "primary": 24,
+        "solved": 3
+      },
+      "WITHOUT_3": {
+        "cost": 28,
+        "extra_stop": 9,
+        "history": 12,
+        "primary": 24,
+        "solved": 1
+      }
+    },
+    "assignments": "153c9eb97f221918bf0b663b108f66b26a7a2e5c6ec47b27f8452dd5449eda6c",
+    "audit": "55fa516722ba520ea4671ca8151e3d0505867de7c8dcf06dc78e262ec71f9dea",
+    "code": "efe2a6bc8be7e8c0b6ea7a762eb7682a029667ff79bc841aa436be36f5a58121",
+    "plan": "1543d2f2bb73fc2f574766dbd00f228d793fa26a4d020b6a7c440c4a173937fe",
+    "prereg": "a225582a59c131ab9da2a92e92f424b0e918beabb3793300eb8acbfa7039d367"
+  },
+  "minis": {
+    "I": {
+      "classes": 8,
+      "composition": [
+        19,
+        17
+      ],
+      "contrast": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          5
+        ]
+      ]
+    },
+    "II": 16,
+    "III": [
+      1,
+      4,
+      49152
+    ],
+    "IV": [
+      8,
+      7,
+      4096
+    ],
+    "V": [
+      6,
+      4,
+      5
+    ]
+  },
+  "planning": {
+    "I_upper_zero_discordance": 0.04406466342055004,
+    "code_hash": "efe2a6bc8be7e8c0b6ea7a762eb7682a029667ff79bc841aa436be36f5a58121",
+    "design_hash": "e4ba76e6650d18d170dcecf5d6a1ade2397b18ce3d47e431f2bf3ab94a6b6ae6",
+    "maximum": {
+      "input_tokens": 4000000,
+      "output_tokens": 851968,
+      "requests": 208,
+      "seconds": 24960,
+      "usd": 8.55
+    },
+    "mde80_above_null": {
+      "I": 0.09995195964772571,
+      "II": 0.3506546710179617,
+      "III": 0.10949188593181099,
+      "III-quality": 0.014598918124241465,
+      "IV": 0.01806523950636708,
+      "IV-stable": 0.01806523950636708,
+      "V": 0.09995195964772571,
+      "V-empty": 0.09995195964772571
+    },
+    "power_II": {
+      "0.00625": [
+        0.0006379255210662974,
+        0.007442591215990496,
+        0.007984997556973607
+      ],
+      "0.05": [
+        0.03985931226989223,
+        0.07438446460965174,
+        0.06442315002258667
+      ]
+    },
+    "sizes": {
+      "I": 128,
+      "II": 26,
+      "III": 24,
+      "IV": 384,
+      "V": 320
+    },
+    "wheel_manifest": "b02116bd003b87ae827ecd5eef245e7fdbc6b0057bd49fd7328a9d66416aa136"
+  },
+  "python": "3.13.9",
+  "script": "64d5497648adc7d845630c29dcb454a0e9a5453c10fb228d2d574e0a3dd7651a"
+}
