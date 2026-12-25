@@ -1,0 +1,32 @@
+{
+  "cmd": [
+    "$W\\env\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "$K\\review271\\run.py",
+    "$W\\base",
+    "--studies",
+    "--tests"
+  ],
+  "cwd": "$W\\base",
+  "end": "2026-12-25T04:23:47.766697+00:00",
+  "exit": 0,
+  "expected": 0,
+  "start": "2026-12-25T04:17:44.878174+00:00",
+  "streams": {
+    "err": {
+      "bytes": 9207,
+      "original_sha256": "9df56fefc13abaf7c4e4227495ede3e51aa81f7bee5c621ee683bc972f9713c6",
+      "paths_masked": true,
+      "published_sha256": "c314da85e0d7ceb853930cd391080382b4d920a55c966d829723174c588ec2d8"
+    },
+    "out": {
+      "bytes": 664,
+      "original_sha256": "ed4e3255419b650cbacc345d29f858408b07651086c404dc9a5870ced9544d76",
+      "paths_masked": false,
+      "published_sha256": "ed4e3255419b650cbacc345d29f858408b07651086c404dc9a5870ced9544d76"
+    }
+  }
+}

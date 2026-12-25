@@ -1,0 +1,121 @@
+{
+  "version": "2.7.2",
+  "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+  "clock": "perf_counter_ns",
+  "warmup": 1,
+  "projections": [
+    {
+      "attempts": 500,
+      "facts": 1000,
+      "total_records": 1508,
+      "counted": 500,
+      "observation_target_calls": 2000,
+      "projection": {
+        "median_ms": 46.771,
+        "sample_ms": [
+          48.647,
+          42.249,
+          49.146,
+          40.056,
+          46.771
+        ]
+      },
+      "recommend": {
+        "median_ms": 47.889,
+        "sample_ms": [
+          58.528,
+          54.71,
+          47.889,
+          46.953,
+          46.742
+        ]
+      },
+      "page_bytes": 24240
+    },
+    {
+      "attempts": 2000,
+      "facts": 4000,
+      "total_records": 6008,
+      "counted": 2000,
+      "observation_target_calls": 8000,
+      "projection": {
+        "median_ms": 131.4,
+        "sample_ms": [
+          233.542,
+          155.073,
+          131.4,
+          122.82,
+          119.292
+        ]
+      },
+      "recommend": {
+        "median_ms": 180.672,
+        "sample_ms": [
+          178.401,
+          180.672,
+          184.03,
+          185.083,
+          176.156
+        ]
+      },
+      "page_bytes": 24306
+    },
+    {
+      "attempts": 8000,
+      "facts": 16000,
+      "total_records": 24008,
+      "counted": 8000,
+      "observation_target_calls": 32000,
+      "projection": {
+        "median_ms": 513.276,
+        "sample_ms": [
+          411.676,
+          525.157,
+          513.276,
+          532.711,
+          476.392
+        ]
+      },
+      "recommend": {
+        "median_ms": 723.835,
+        "sample_ms": [
+          723.835,
+          682.176,
+          702.103,
+          884.191,
+          959.387
+        ]
+      },
+      "page_bytes": 24306
+    }
+  ],
+  "sqlite": [
+    {
+      "attempts": 8,
+      "queries": {
+        "BEGIN": 1,
+        "SELECT": 2,
+        "COMMIT": 1
+      },
+      "ms": 18.726
+    },
+    {
+      "attempts": 64,
+      "queries": {
+        "BEGIN": 1,
+        "SELECT": 2,
+        "COMMIT": 1
+      },
+      "ms": 26.693
+    },
+    {
+      "attempts": 256,
+      "queries": {
+        "BEGIN": 1,
+        "SELECT": 2,
+        "COMMIT": 1
+      },
+      "ms": 65.667
+    }
+  ]
+}

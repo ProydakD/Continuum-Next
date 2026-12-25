@@ -1,0 +1,53 @@
+{
+  "baseline": 5571,
+  "patched": 5573,
+  "restored_exact": true,
+  "reapplied_exact": true,
+  "matched_archive_subset": 58,
+  "base": "c67462d3e02ca9efed7d9715e5b045335ae43884",
+  "base_zip": "db493e24073a0cdcbecf31106d2b11f58c753dc659c4bd3493271f2d66cf584d",
+  "files": {
+    "CHANGELOG.md": {
+      "new": "3420ea52e7038600f13519b5bc3a60994b5cb300b23515e0aa74797f215baf3b",
+      "old": "2339e8219d3585b4431d6b39394dc05dc11b6100f01c267ac128fd93722db01a"
+    },
+    "README.md": {
+      "new": "50945521242888da183e585e25f2d9da5758ee1578dd503784a94bdf8fa1166c",
+      "old": "1a957237f8758cb39c5e8769e6ab4e899e54c2b46eebfc90cddab0b51b1677eb"
+    },
+    "continuum_next/__init__.py": {
+      "new": "1fd95fadbf4452e2729871f78e0bc2c8328913faf380c201c2dd5006e6641cc8",
+      "old": "7fbb3626b2be18cc535a2cf0c7d0074f8c08caf06c494abe62617b311c290263"
+    },
+    "continuum_next/planning_history.py": {
+      "new": "d72940b2ccda724589cd150b3144f535210da55bfc8167da91a787cefb225809",
+      "old": "d3fd39c66ffecd84829b8eccdcb853a36c6c6360e20aa5340b19bb5c1b616ede"
+    },
+    "docs/planning-experience.md": {
+      "new": "e956eb8d44b5f682b7f93732b71f2ade7a55878a8ad37a3a92d8680b2d24584a",
+      "old": "8e634ee67c4239a9950b09b085a6111ac471cd19a06ca77d9a750e9a0ca3c399"
+    },
+    "docs/planning.md": {
+      "new": "00ef403019511fa33a05e47ab01cad483c6667d06875899b64c61954f9a786ae",
+      "old": "d001327f4e2003d21ef68a4f7934221004d7fd4c9cf9842988773d7230cb0bed"
+    },
+    "examples/planning_session.py": {
+      "new": "fbcb7b55b4d3d92975eb329adb423f8d2b5c4d3b648ccfad606141d1ca4d47d3",
+      "old": "cefc47d3f4b43f5f3b39be08255d2b3f5d78c8345d2a084bb8bc674c7f14d76c"
+    },
+    "pyproject.toml": {
+      "new": "0bf229f3ffae9c2854d60d665e17fcc793c2868c5ac96198d51e81670a37a3fc",
+      "old": "67709d60b028c1605b5d671d5aad2db1cd286d1a0f7082fcf8a1a1258d0a033f"
+    },
+    "tests/test_272_history.py": {
+      "new": "590ce2e36cad9985d7bef5151e497d53570b4bacf575f16abc3d688af9f6155e",
+      "old": null
+    },
+    "tests/test_272_interfaces.py": {
+      "new": "fe96eabb11f70e56a0ea42bc272f2de833ff84cdcc0c2309a60ad7eec41db3b4",
+      "old": null
+    }
+  },
+  "modified_zip": "64f530a2c9c08de732662d2e54046a54a025feb3ade186198a2c7673b5f60d6a",
+  "patch": "1154dfb6b2afb3535c5fdfb6107cf1c9800e65449b2deda66a3bb14cd9802fa0"
+}

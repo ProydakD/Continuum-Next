@@ -1,0 +1,33 @@
+{
+  "cmd": [
+    "$W\\env\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "build",
+    "--no-isolation",
+    "--wheel",
+    "--outdir",
+    "$W\\rc4\\deliver\\wheel"
+  ],
+  "cwd": "$W\\rc4\\build",
+  "end": "2026-12-25T04:27:52.313489+00:00",
+  "exit": 0,
+  "expected": 0,
+  "start": "2026-12-25T04:27:49.180649+00:00",
+  "streams": {
+    "err": {
+      "bytes": 187,
+      "original_sha256": "dc8f606a2d5fa9a5c0bed7290c5df1a567c969f21eec2006bd58656579b53ef0",
+      "paths_masked": false,
+      "published_sha256": "dc8f606a2d5fa9a5c0bed7290c5df1a567c969f21eec2006bd58656579b53ef0"
+    },
+    "out": {
+      "bytes": 12106,
+      "original_sha256": "fd98f393f44e4d2f03b5e4ee8989ba935ca472efde50045a2e47bc794c18cc04",
+      "paths_masked": true,
+      "published_sha256": "f026c01d2c5ce85f291a969bf3786545c7a8b877056c92a7a9d56f6579cca0fd"
+    }
+  }
+}

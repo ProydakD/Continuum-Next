@@ -1,0 +1,51 @@
+{
+  "cmd": [
+    "docker",
+    "run",
+    "--rm",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user",
+    "65534:65534",
+    "--tmpfs",
+    "/tmp:rw,nosuid,nodev",
+    "-v",
+    "$W\\rc4\\source:/suite:ro",
+    "-w",
+    "/suite",
+    "python@sha256:e7eb637a371cde6969075753238611dfda78dc9eeea4b5790708ebf4f1addee7",
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_261_scope.py",
+    "-v"
+  ],
+  "cwd": "$W",
+  "end": "2026-12-25T04:29:52.652383+00:00",
+  "exit": 0,
+  "expected": 0,
+  "start": "2026-12-25T04:29:50.254557+00:00",
+  "streams": {
+    "err": {
+      "bytes": 440,
+      "original_sha256": "80562d909efbe7b2c3e719f22f3e8e0fe5770262f3de04b27780b5b028ed005b",
+      "paths_masked": false,
+      "published_sha256": "80562d909efbe7b2c3e719f22f3e8e0fe5770262f3de04b27780b5b028ed005b"
+    },
+    "out": {
+      "bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paths_masked": false,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

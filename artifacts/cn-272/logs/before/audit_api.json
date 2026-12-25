@@ -1,0 +1,30 @@
+{
+  "cmd": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "$K\\tools\\audit_api.py"
+  ],
+  "cwd": "$W",
+  "end": "2026-12-25T04:15:44.655529+00:00",
+  "exit": 0,
+  "expected": 0,
+  "start": "2026-12-25T04:15:44.493002+00:00",
+  "streams": {
+    "err": {
+      "bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paths_masked": false,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "out": {
+      "bytes": 573,
+      "original_sha256": "ab85826b9f73fe0acf80ac0a6c366d5f7c5c494bd7f7fdb8674f54a51bceba95",
+      "paths_masked": false,
+      "published_sha256": "ab85826b9f73fe0acf80ac0a6c366d5f7c5c494bd7f7fdb8674f54a51bceba95"
+    }
+  }
+}

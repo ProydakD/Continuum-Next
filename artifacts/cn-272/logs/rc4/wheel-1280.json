@@ -1,0 +1,36 @@
+{
+  "cmd": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "$K\\tools\\regression.py",
+    "--repo",
+    "$W\\rc4\\source",
+    "--expect",
+    "2.7.2",
+    "--tree",
+    "$W\\rc4\\wheel-tree"
+  ],
+  "cwd": "$W\\rc4\\source",
+  "end": "2026-12-25T04:28:53.151415+00:00",
+  "exit": 0,
+  "expected": 0,
+  "start": "2026-12-25T04:28:33.368945+00:00",
+  "streams": {
+    "err": {
+      "bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paths_masked": false,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "out": {
+      "bytes": 391,
+      "original_sha256": "3307bb0d4c03521c0ad04794e264cf5d31065778e2899225e8984559a591282b",
+      "paths_masked": false,
+      "published_sha256": "3307bb0d4c03521c0ad04794e264cf5d31065778e2899225e8984559a591282b"
+    }
+  }
+}

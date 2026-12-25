@@ -1,0 +1,17 @@
+{
+  "expected": "2.7.2",
+  "version": "2.7.2",
+  "mode": "source",
+  "baseline": "2.7.1 accepted",
+  "F1_F2_F3": true,
+  "objectives": [
+    "score",
+    "one_probe",
+    "note_rank"
+  ],
+  "transfer_controls": true,
+  "snapshots": 160,
+  "old_calls": 1280,
+  "reference_digest": "7488ee0059e488053416ed01bf5fd86e9da19e278efbeeba9505fa4eccfcd67d",
+  "differences": []
+}

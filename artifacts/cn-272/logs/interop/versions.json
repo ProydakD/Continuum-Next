@@ -1,0 +1,28 @@
+{
+  "cmd": [
+    "$W\\interop-env\\Scripts\\python.exe",
+    "-m",
+    "pip",
+    "freeze",
+    "--all"
+  ],
+  "cwd": "$W",
+  "end": "2026-12-25T04:35:37.346212+00:00",
+  "exit": 0,
+  "expected": 0,
+  "start": "2026-12-25T04:35:36.208160+00:00",
+  "streams": {
+    "err": {
+      "bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paths_masked": false,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "out": {
+      "bytes": 1721,
+      "original_sha256": "64af96f2fab06480dedf8e970ebf48a7b90e604d5365fbcbc6e30cf996ceb609",
+      "paths_masked": false,
+      "published_sha256": "64af96f2fab06480dedf8e970ebf48a7b90e604d5365fbcbc6e30cf996ceb609"
+    }
+  }
+}

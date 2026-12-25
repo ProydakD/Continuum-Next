@@ -1,0 +1,35 @@
+{
+  "candidate": {
+    "test_exact_source.ExactSourceTests.test_attempt_alone_is_not_an_exact_evidence_source": "ERROR",
+    "test_exact_source.ExactSourceTests.test_exact_source_precedes_cutoff_without_reading_all_same_basenames": "ERROR",
+    "test_exact_source.ExactSourceTests.test_retired_rule_only_by_focus": "ERROR",
+    "test_exact_source.ExactSourceTests.test_reverse_order_missing_and_rebuilt_index_and_literal_paths": "ERROR",
+    "test_exact_source.ExactSourceTests.test_scoped_review_changes_action_not_rank": "ERROR",
+    "test_exact_source.ExactSourceTests.test_version_then_recency_across_pages_focus_and_links": "ERROR",
+    "test_global_mcp.GlobalMCP.test_real_sessions_without_mempalace": "ERROR",
+    "test_global_memory.GlobalMemory.test_explicit_alias_and_rejection_of_cycles_and_own_data": "ERROR",
+    "test_global_memory.GlobalMemory.test_pinned_watch_blocks_stale_claim_and_untrusted_file_is_ignored": "ERROR",
+    "test_recall_modes.RecallModes.test_brief_keeps_origin_warning_before_optional_instructions": "ERROR",
+    "test_applicability.Applicability.test_strict_binding_no_watch": "FAIL",
+    "test_global_memory.GlobalMemory.test_folder_without_marker_is_its_own_workspace": "FAIL",
+    "test_global_memory.GlobalMemory.test_reads_do_not_create_empty_db_and_sessions_observe_first_write": "FAIL",
+    "test_global_memory.GlobalMemory.test_rejects_replaced_root_and_unsafe_binding": "FAIL"
+  },
+  "baseline": {
+    "test_exact_source.ExactSourceTests.test_attempt_alone_is_not_an_exact_evidence_source": "ERROR",
+    "test_exact_source.ExactSourceTests.test_exact_source_precedes_cutoff_without_reading_all_same_basenames": "ERROR",
+    "test_exact_source.ExactSourceTests.test_retired_rule_only_by_focus": "ERROR",
+    "test_exact_source.ExactSourceTests.test_reverse_order_missing_and_rebuilt_index_and_literal_paths": "ERROR",
+    "test_exact_source.ExactSourceTests.test_scoped_review_changes_action_not_rank": "ERROR",
+    "test_exact_source.ExactSourceTests.test_version_then_recency_across_pages_focus_and_links": "ERROR",
+    "test_global_mcp.GlobalMCP.test_real_sessions_without_mempalace": "ERROR",
+    "test_global_memory.GlobalMemory.test_explicit_alias_and_rejection_of_cycles_and_own_data": "ERROR",
+    "test_global_memory.GlobalMemory.test_pinned_watch_blocks_stale_claim_and_untrusted_file_is_ignored": "ERROR",
+    "test_recall_modes.RecallModes.test_brief_keeps_origin_warning_before_optional_instructions": "ERROR",
+    "test_applicability.Applicability.test_strict_binding_no_watch": "FAIL",
+    "test_global_memory.GlobalMemory.test_folder_without_marker_is_its_own_workspace": "FAIL",
+    "test_global_memory.GlobalMemory.test_reads_do_not_create_empty_db_and_sessions_observe_first_write": "FAIL",
+    "test_global_memory.GlobalMemory.test_rejects_replaced_root_and_unsafe_binding": "FAIL"
+  },
+  "same": true
+}

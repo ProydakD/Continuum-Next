@@ -1,0 +1,34 @@
+{
+  "cmd": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "$K\\tools\\regression.py",
+    "--repo",
+    "$W\\base",
+    "--expect",
+    "2.7.1"
+  ],
+  "cwd": "$W\\base",
+  "end": "2026-12-25T04:17:05.378667+00:00",
+  "exit": 0,
+  "expected": 0,
+  "start": "2026-12-25T04:16:59.262056+00:00",
+  "streams": {
+    "err": {
+      "bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paths_masked": false,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "out": {
+      "bytes": 387,
+      "original_sha256": "199f9d898cb6c48d6d5aeb6f3844524257df0396203770e131423625f2c315d4",
+      "paths_masked": false,
+      "published_sha256": "199f9d898cb6c48d6d5aeb6f3844524257df0396203770e131423625f2c315d4"
+    }
+  }
+}

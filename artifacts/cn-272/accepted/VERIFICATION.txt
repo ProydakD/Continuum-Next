@@ -1,0 +1,1861 @@
+Continuum Next 2.7.2 | CN272, measured 2026-12-25 UTC.
+Base git commit c67462d3e02ca9efed7d9715e5b045335ae43884; product 6d36dfa9293d495aede29a0e634b3e2f33cb194d.
+R=checkout, $K=$R/.work/CN272-T5 (external immutable kit), $W=$R/.work/t5, python=3.13.9.
+Input: same 14 scenarios from check_272.py; no stdin. Original stdout/stderr are length-framed UTF-8 bytes.
+Symbol: continuum_next/planning_history.py, project -> _separate_signs -> _measurement_issue.
+Scope: cross-task mapped method only, without overriding other conflicts or local review.
+For v2/bench + v2/stage, other_env: no recommendation -> scan.b (2/3 > 1/2) -> none -> scan.b.
+target_miss: none -> scan.a (1/2 > 1/3) -> none -> scan.a. Strict delivery requires a local observation.
+Hashes (SHA-256):
+f032cc3443f497c9fb0274fbc4c2941f023360d63842177f706ab70225c67e8d  $K/tools/check_272.py
+db493e24073a0cdcbecf31106d2b11f58c753dc659c4bd3493271f2d66cf584d  BASELINE.zip
+1154dfb6b2afb3535c5fdfb6107cf1c9800e65449b2deda66a3bb14cd9802fa0  DIFF_FILE.patch
+94ff219119b2ccffa09e928ce0ec3e4a4d310032a1ca7f26ff8e9c7f31b92ba0  files.json
+64f530a2c9c08de732662d2e54046a54a025feb3ade186198a2c7673b5f60d6a  MODIFIED_FILE.zip
+4c7497d872f4060bdc38b8029efb3ce6934c4cec183eabab7b65288122c2ac70  ROLLBACK.sh
+81f3416dfbc100ee74d0981fe076eb6785ee235078cb62a0f35bfb7cc7b6c8ca  roundtrip.json
+59b05fc3922d02ac58be38e0426da4c409baf29576ddc74dda4a97926eafbeb3  wheel/continuum_next-2.7.2-py3-none-any.whl
+2e6105c02c6e5fbfc35f749ffeeae7b21adde2c62224ce455c06b5259061f90d  wheel.json
+{
+  "base": "c67462d3e02ca9efed7d9715e5b045335ae43884",
+  "base_zip": "db493e24073a0cdcbecf31106d2b11f58c753dc659c4bd3493271f2d66cf584d",
+  "files": {
+    "CHANGELOG.md": {
+      "new": "3420ea52e7038600f13519b5bc3a60994b5cb300b23515e0aa74797f215baf3b",
+      "old": "2339e8219d3585b4431d6b39394dc05dc11b6100f01c267ac128fd93722db01a"
+    },
+    "README.md": {
+      "new": "50945521242888da183e585e25f2d9da5758ee1578dd503784a94bdf8fa1166c",
+      "old": "1a957237f8758cb39c5e8769e6ab4e899e54c2b46eebfc90cddab0b51b1677eb"
+    },
+    "continuum_next/__init__.py": {
+      "new": "1fd95fadbf4452e2729871f78e0bc2c8328913faf380c201c2dd5006e6641cc8",
+      "old": "7fbb3626b2be18cc535a2cf0c7d0074f8c08caf06c494abe62617b311c290263"
+    },
+    "continuum_next/planning_history.py": {
+      "new": "d72940b2ccda724589cd150b3144f535210da55bfc8167da91a787cefb225809",
+      "old": "d3fd39c66ffecd84829b8eccdcb853a36c6c6360e20aa5340b19bb5c1b616ede"
+    },
+    "docs/planning-experience.md": {
+      "new": "e956eb8d44b5f682b7f93732b71f2ade7a55878a8ad37a3a92d8680b2d24584a",
+      "old": "8e634ee67c4239a9950b09b085a6111ac471cd19a06ca77d9a750e9a0ca3c399"
+    },
+    "docs/planning.md": {
+      "new": "00ef403019511fa33a05e47ab01cad483c6667d06875899b64c61954f9a786ae",
+      "old": "d001327f4e2003d21ef68a4f7934221004d7fd4c9cf9842988773d7230cb0bed"
+    },
+    "examples/planning_session.py": {
+      "new": "fbcb7b55b4d3d92975eb329adb423f8d2b5c4d3b648ccfad606141d1ca4d47d3",
+      "old": "cefc47d3f4b43f5f3b39be08255d2b3f5d78c8345d2a084bb8bc674c7f14d76c"
+    },
+    "pyproject.toml": {
+      "new": "0bf229f3ffae9c2854d60d665e17fcc793c2868c5ac96198d51e81670a37a3fc",
+      "old": "67709d60b028c1605b5d671d5aad2db1cd286d1a0f7082fcf8a1a1258d0a033f"
+    },
+    "tests/test_272_history.py": {
+      "new": "590ce2e36cad9985d7bef5151e497d53570b4bacf575f16abc3d688af9f6155e",
+      "old": null
+    },
+    "tests/test_272_interfaces.py": {
+      "new": "fe96eabb11f70e56a0ea42bc272f2de833ff84cdcc0c2309a60ad7eec41db3b4",
+      "old": null
+    }
+  },
+  "modified_zip": "64f530a2c9c08de732662d2e54046a54a025feb3ade186198a2c7673b5f60d6a",
+  "patch": "1154dfb6b2afb3535c5fdfb6107cf1c9800e65449b2deda66a3bb14cd9802fa0"
+}
+{
+  "baseline": "db493e24073a0cdcbecf31106d2b11f58c753dc659c4bd3493271f2d66cf584d",
+  "baseline_stdout": "1257bee7b61f31f9f211ad42bb65b462186b52ccd1fcdb012beb6678d525715c",
+  "candidate": "64f530a2c9c08de732662d2e54046a54a025feb3ade186198a2c7673b5f60d6a",
+  "modified_stdout": "2db265ac2a5b8cfbfe334543c8b61131676840cbe57ed1bd99ae181b24c9c19e",
+  "reapplied": "64f530a2c9c08de732662d2e54046a54a025feb3ade186198a2c7673b5f60d6a",
+  "restored": "db493e24073a0cdcbecf31106d2b11f58c753dc659c4bd3493271f2d66cf584d",
+  "separate_rollback_zip": "db493e24073a0cdcbecf31106d2b11f58c753dc659c4bd3493271f2d66cf584d"
+}
+
+@@ BASELINE
+command = ["python", "-I", "-S", "-B", "-X", "utf8", "$K\\tools\\check_272.py", "--repo", ".", "--stage", "after"]
+cwd = $W\base
+exit = 1 (expected 1)
+2026-12-25T04:27:52.532855+00:00 .. 2026-12-25T04:27:57.101104+00:00
+stdout: 8739 bytes, SHA-256=1257bee7b61f31f9f211ad42bb65b462186b52ccd1fcdb012beb6678d525715c
+{
+  "cases": {
+    "both_different": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "expected": "hit",
+      "ok": false
+    },
+    "conditions_missing": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "different_meter_same_target": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "inherited_task_version": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "mixed_counterevidence": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true
+    },
+    "other_env": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "expected": "hit",
+      "ok": false
+    },
+    "other_version": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "expected": "hit",
+      "ok": false
+    },
+    "reverse_order": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "expected": "hit",
+      "ok": false
+    },
+    "same": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "same_standalone": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "standalone_env": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "expected": "hit",
+      "ok": false
+    },
+    "standalone_version": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "expected": "hit",
+      "ok": false
+    },
+    "target_miss": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "expected": "miss",
+      "ok": false
+    },
+    "unresolved_project_version": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    }
+  },
+  "errors": [
+    "version mismatch",
+    "other_env: ValueError: note_rank: expected scan.b",
+    "other_version: ValueError: note_rank: expected scan.b",
+    "both_different: ValueError: note_rank: expected scan.b",
+    "reverse_order: ValueError: note_rank: expected scan.b",
+    "standalone_env: ValueError: note_rank: expected scan.b",
+    "standalone_version: ValueError: note_rank: expected scan.b",
+    "target_miss: ValueError: note_rank: expected scan.a"
+  ],
+  "expected_version": "2.7.2",
+  "ok": false,
+  "stage": "after",
+  "version": "2.7.1"
+}
+stderr: 0 bytes, SHA-256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+@@ clean-check
+command = ["git", "-c", "core.autocrlf=false", "apply", "--whitespace=error", "--check", "$W\\rc4\\deliver\\DIFF_FILE.patch"]
+cwd = $W\rc4\source
+exit = 0 (expected 0)
+2026-12-25T04:27:48.928597+00:00 .. 2026-12-25T04:27:48.997493+00:00
+stdout: 0 bytes, SHA-256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+stderr: 0 bytes, SHA-256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+@@ clean-apply
+command = ["git", "-c", "core.autocrlf=false", "apply", "--whitespace=error", "$W\\rc4\\deliver\\DIFF_FILE.patch"]
+cwd = $W\rc4\source
+exit = 0 (expected 0)
+2026-12-25T04:27:48.998748+00:00 .. 2026-12-25T04:27:49.082067+00:00
+stdout: 0 bytes, SHA-256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+stderr: 0 bytes, SHA-256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+@@ MODIFIED
+command = ["python", "-I", "-S", "-B", "-X", "utf8", "$K\\tools\\check_272.py", "--repo", ".", "--stage", "after"]
+cwd = $W\rc4\source
+exit = 0 (expected 0)
+2026-12-25T04:27:57.103223+00:00 .. 2026-12-25T04:28:02.908456+00:00
+stdout: 11514 bytes, SHA-256=2db265ac2a5b8cfbfe334543c8b61131676840cbe57ed1bd99ae181b24c9c19e
+{
+  "cases": {
+    "both_different": {
+      "actual": {
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "2/3"
+        },
+        "observations": {
+          "trial3": [
+            "counted",
+            true
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "ranked",
+        "recommended": "scan.b"
+      },
+      "delivery_rejected": true,
+      "expected": "hit",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "conditions_missing": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "different_meter_same_target": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "inherited_task_version": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "mixed_counterevidence": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true
+    },
+    "other_env": {
+      "actual": {
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "2/3"
+        },
+        "observations": {
+          "trial3": [
+            "counted",
+            true
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "ranked",
+        "recommended": "scan.b"
+      },
+      "delivery_rejected": true,
+      "expected": "hit",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "other_version": {
+      "actual": {
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "2/3"
+        },
+        "observations": {
+          "trial3": [
+            "counted",
+            true
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "ranked",
+        "recommended": "scan.b"
+      },
+      "delivery_rejected": true,
+      "expected": "hit",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "reverse_order": {
+      "actual": {
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "2/3"
+        },
+        "observations": {
+          "trial3": [
+            "counted",
+            true
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "ranked",
+        "recommended": "scan.b"
+      },
+      "delivery_rejected": true,
+      "expected": "hit",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "same": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "same_standalone": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "standalone_env": {
+      "actual": {
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "2/3"
+        },
+        "observations": {
+          "trial3": [
+            "counted",
+            true
+          ]
+        },
+        "reason": "ranked",
+        "recommended": "scan.b"
+      },
+      "delivery_rejected": true,
+      "expected": "hit",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "standalone_version": {
+      "actual": {
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "2/3"
+        },
+        "observations": {
+          "trial3": [
+            "counted",
+            true
+          ]
+        },
+        "reason": "ranked",
+        "recommended": "scan.b"
+      },
+      "delivery_rejected": true,
+      "expected": "hit",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "target_miss": {
+      "actual": {
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "1/3"
+        },
+        "observations": {
+          "trial3": [
+            "counted",
+            true
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "ranked",
+        "recommended": "scan.a"
+      },
+      "delivery_rejected": true,
+      "expected": "miss",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "unresolved_project_version": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    }
+  },
+  "errors": [],
+  "expected_version": "2.7.2",
+  "ok": true,
+  "stage": "after",
+  "version": "2.7.2"
+}
+stderr: 0 bytes, SHA-256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+@@ rollback-tree
+command = ["C:\\Program Files\\Git\\bin\\sh.exe", "$W/rc4/deliver/ROLLBACK.sh", "$W/rc4/restored"]
+cwd = $W
+exit = 0 (expected 0)
+2026-12-25T04:28:02.909869+00:00 .. 2026-12-25T04:28:04.022058+00:00
+stdout: 60 bytes, SHA-256=be484d0b1a7100ccad489c366b564c3d75d45cf309876688fa6cbe5766c18757
+restored c67462d3e02ca9efed7d9715e5b045335ae43884 files 10
+stderr: 0 bytes, SHA-256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+@@ ROLLBACK
+command = ["python", "-I", "-S", "-B", "-X", "utf8", "$K\\tools\\check_272.py", "--repo", ".", "--stage", "after"]
+cwd = $W\rc4\restored
+exit = 1 (expected 1)
+2026-12-25T04:28:04.027841+00:00 .. 2026-12-25T04:28:08.473253+00:00
+stdout: 8739 bytes, SHA-256=1257bee7b61f31f9f211ad42bb65b462186b52ccd1fcdb012beb6678d525715c
+{
+  "cases": {
+    "both_different": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "expected": "hit",
+      "ok": false
+    },
+    "conditions_missing": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "different_meter_same_target": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "inherited_task_version": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "mixed_counterevidence": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true
+    },
+    "other_env": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "expected": "hit",
+      "ok": false
+    },
+    "other_version": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "expected": "hit",
+      "ok": false
+    },
+    "reverse_order": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "expected": "hit",
+      "ok": false
+    },
+    "same": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "same_standalone": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "standalone_env": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "expected": "hit",
+      "ok": false
+    },
+    "standalone_version": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "expected": "hit",
+      "ok": false
+    },
+    "target_miss": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "expected": "miss",
+      "ok": false
+    },
+    "unresolved_project_version": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    }
+  },
+  "errors": [
+    "version mismatch",
+    "other_env: ValueError: note_rank: expected scan.b",
+    "other_version: ValueError: note_rank: expected scan.b",
+    "both_different: ValueError: note_rank: expected scan.b",
+    "reverse_order: ValueError: note_rank: expected scan.b",
+    "standalone_env: ValueError: note_rank: expected scan.b",
+    "standalone_version: ValueError: note_rank: expected scan.b",
+    "target_miss: ValueError: note_rank: expected scan.a"
+  ],
+  "expected_version": "2.7.2",
+  "ok": false,
+  "stage": "after",
+  "version": "2.7.1"
+}
+stderr: 0 bytes, SHA-256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+@@ reapply-check
+command = ["git", "-c", "core.autocrlf=false", "apply", "--whitespace=error", "--check", "$W\\rc4\\deliver\\DIFF_FILE.patch"]
+cwd = $W\rc4\restored
+exit = 0 (expected 0)
+2026-12-25T04:28:08.566209+00:00 .. 2026-12-25T04:28:08.643473+00:00
+stdout: 0 bytes, SHA-256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+stderr: 0 bytes, SHA-256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+@@ reapply-apply
+command = ["git", "-c", "core.autocrlf=false", "apply", "--whitespace=error", "$W\\rc4\\deliver\\DIFF_FILE.patch"]
+cwd = $W\rc4\restored
+exit = 0 (expected 0)
+2026-12-25T04:28:08.644575+00:00 .. 2026-12-25T04:28:08.714197+00:00
+stdout: 0 bytes, SHA-256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+stderr: 0 bytes, SHA-256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+@@ REAPPLIED
+command = ["python", "-I", "-S", "-B", "-X", "utf8", "$K\\tools\\check_272.py", "--repo", ".", "--stage", "after"]
+cwd = $W\rc4\restored
+exit = 0 (expected 0)
+2026-12-25T04:28:08.768527+00:00 .. 2026-12-25T04:28:15.288077+00:00
+stdout: 11514 bytes, SHA-256=2db265ac2a5b8cfbfe334543c8b61131676840cbe57ed1bd99ae181b24c9c19e
+{
+  "cases": {
+    "both_different": {
+      "actual": {
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "2/3"
+        },
+        "observations": {
+          "trial3": [
+            "counted",
+            true
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "ranked",
+        "recommended": "scan.b"
+      },
+      "delivery_rejected": true,
+      "expected": "hit",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "conditions_missing": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "different_meter_same_target": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "inherited_task_version": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "mixed_counterevidence": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true
+    },
+    "other_env": {
+      "actual": {
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "2/3"
+        },
+        "observations": {
+          "trial3": [
+            "counted",
+            true
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "ranked",
+        "recommended": "scan.b"
+      },
+      "delivery_rejected": true,
+      "expected": "hit",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "other_version": {
+      "actual": {
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "2/3"
+        },
+        "observations": {
+          "trial3": [
+            "counted",
+            true
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "ranked",
+        "recommended": "scan.b"
+      },
+      "delivery_rejected": true,
+      "expected": "hit",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "reverse_order": {
+      "actual": {
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "2/3"
+        },
+        "observations": {
+          "trial3": [
+            "counted",
+            true
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "ranked",
+        "recommended": "scan.b"
+      },
+      "delivery_rejected": true,
+      "expected": "hit",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "same": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "same_standalone": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "standalone_env": {
+      "actual": {
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "2/3"
+        },
+        "observations": {
+          "trial3": [
+            "counted",
+            true
+          ]
+        },
+        "reason": "ranked",
+        "recommended": "scan.b"
+      },
+      "delivery_rejected": true,
+      "expected": "hit",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "standalone_version": {
+      "actual": {
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "2/3"
+        },
+        "observations": {
+          "trial3": [
+            "counted",
+            true
+          ]
+        },
+        "reason": "ranked",
+        "recommended": "scan.b"
+      },
+      "delivery_rejected": true,
+      "expected": "hit",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "target_miss": {
+      "actual": {
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "1/3"
+        },
+        "observations": {
+          "trial3": [
+            "counted",
+            true
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "ranked",
+        "recommended": "scan.a"
+      },
+      "delivery_rejected": true,
+      "expected": "miss",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "unresolved_project_version": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    }
+  },
+  "errors": [],
+  "expected_version": "2.7.2",
+  "ok": true,
+  "stage": "after",
+  "version": "2.7.2"
+}
+stderr: 0 bytes, SHA-256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+@@ rollback-zip
+command = ["C:\\Program Files\\Git\\bin\\sh.exe", "$W/rc4/deliver/ROLLBACK.sh", "$W/rc4/duplicate.zip"]
+cwd = $W
+exit = 0 (expected 0)
+2026-12-25T04:28:15.292138+00:00 .. 2026-12-25T04:28:16.035121+00:00
+stdout: 60 bytes, SHA-256=be484d0b1a7100ccad489c366b564c3d75d45cf309876688fa6cbe5766c18757
+restored c67462d3e02ca9efed7d9715e5b045335ae43884 files 10
+stderr: 0 bytes, SHA-256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855

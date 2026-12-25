@@ -1,0 +1,7 @@
+* -text
+*.out -diff
+*.err -diff
+*.stdout -diff
+*.stderr -diff
+*.patch -diff
+VERIFICATION.txt -diff

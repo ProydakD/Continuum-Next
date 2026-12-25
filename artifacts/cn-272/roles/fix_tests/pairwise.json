@@ -1,0 +1,8014 @@
+{
+  "version": "2.7.1",
+  "total": 248,
+  "mismatches": 124,
+  "first_diff": {
+    "case": "other_env/hit=True/0",
+    "expected": [
+      {
+        "try-main": [
+          true,
+          "counted",
+          "hit"
+        ]
+      },
+      "read-b",
+      "ranked",
+      [
+        1,
+        1,
+        "2/3"
+      ]
+    ],
+    "observed": [
+      {
+        "try-main": [
+          false,
+          "conflicting_evidence",
+          null
+        ]
+      },
+      null,
+      "conflicting_evidence",
+      null
+    ],
+    "match": false
+  },
+  "reasons": {
+    "conflicting_evidence": 124
+  },
+  "expected": {
+    "ranked": 160,
+    "conflicting_evidence": 88
+  },
+  "cases": [
+    {
+      "case": "other_env/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "other_env/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "other_version/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "other_version/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "same/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "same/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "same_source_local_veto/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "same_source_local_veto/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "same_instrument_and_source/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "same_instrument_and_source/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "same_instrument_and_source/hit=True/2",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "same_instrument_and_source/hit=True/3",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "same_instrument_and_source/hit=True/4",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "same_instrument_and_source/hit=True/5",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "other_instrument_only/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "other_instrument_only/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "unknown_project/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "unknown_project/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "both_different/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "both_different/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "two_slices/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "two_slices/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "two_slices/hit=True/2",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "two_slices/hit=True/3",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "two_slices/hit=True/4",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "two_slices/hit=True/5",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "local_veto/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "local_veto/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "local_veto/hit=True/2",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "local_veto/hit=True/3",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "local_veto/hit=True/4",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "local_veto/hit=True/5",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "different_instrument_and_local_veto/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "different_instrument_and_local_veto/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "different_instrument_and_local_veto/hit=True/2",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "different_instrument_and_local_veto/hit=True/3",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "different_instrument_and_local_veto/hit=True/4",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "different_instrument_and_local_veto/hit=True/5",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "different_claim/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "different_claim/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "different_claim/hit=True/2",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "different_claim/hit=True/3",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "different_claim/hit=True/4",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "different_claim/hit=True/5",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_primary/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "duplicate_source",
+            "hit"
+          ],
+          "try-repeat": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_primary/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "duplicate_source",
+            "hit"
+          ],
+          "try-repeat": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_primary/hit=True/2",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "duplicate_source",
+            "hit"
+          ],
+          "try-repeat": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_primary/hit=True/3",
+      "expected": [
+        {
+          "try-repeat": [
+            false,
+            "duplicate_source",
+            "hit"
+          ],
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_primary/hit=True/4",
+      "expected": [
+        {
+          "try-repeat": [
+            false,
+            "duplicate_source",
+            "hit"
+          ],
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_primary/hit=True/5",
+      "expected": [
+        {
+          "try-repeat": [
+            false,
+            "duplicate_source",
+            "hit"
+          ],
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_second/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ],
+          "try-repeat": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          2,
+          2,
+          "3/4"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_second/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ],
+          "try-repeat": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          2,
+          2,
+          "3/4"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_second/hit=True/2",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ],
+          "try-repeat": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          2,
+          2,
+          "3/4"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_second/hit=True/3",
+      "expected": [
+        {
+          "try-repeat": [
+            true,
+            "counted",
+            "hit"
+          ],
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          2,
+          2,
+          "3/4"
+        ]
+      ],
+      "observed": [
+        {
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_second/hit=True/4",
+      "expected": [
+        {
+          "try-repeat": [
+            true,
+            "counted",
+            "hit"
+          ],
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          2,
+          2,
+          "3/4"
+        ]
+      ],
+      "observed": [
+        {
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_second/hit=True/5",
+      "expected": [
+        {
+          "try-repeat": [
+            true,
+            "counted",
+            "hit"
+          ],
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          2,
+          2,
+          "3/4"
+        ]
+      ],
+      "observed": [
+        {
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "inherited/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "inherited/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "inherited_old/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "inherited_old/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "rule_prerequisite/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "rule_prerequisite/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "missing_conditions/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "missing_conditions/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "missing_conditions/hit=True/2",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "missing_conditions/hit=True/3",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "missing_conditions/hit=True/4",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "missing_conditions/hit=True/5",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "checked_stage/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "checked_stage/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "checked_bench/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "checked_bench/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "unbound_build:2_bench_None/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "unbound_build:2_bench_None/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "unbound_build:2_bench_try-outside/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "unbound_build:2_bench_try-outside/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "unbound_build:2_bench_obs-outside/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "unbound_build:2_bench_obs-outside/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "unbound_build:1_bench_None/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "unbound_build:1_bench_None/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "unbound_build:1_bench_try-outside/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "unbound_build:1_bench_try-outside/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "unbound_build:1_bench_obs-outside/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "unbound_build:1_bench_obs-outside/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "unbound_build:2_stage_None/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "unbound_build:2_stage_None/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "unbound_build:2_stage_try-outside/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "unbound_build:2_stage_try-outside/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "unbound_build:2_stage_obs-outside/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "unbound_build:2_stage_obs-outside/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "withdrawn_fact/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "withdrawn_fact/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "withdrawn_fact/hit=True/2",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "withdrawn_fact/hit=True/3",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "withdrawn_fact/hit=True/4",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "withdrawn_fact/hit=True/5",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "complete_old/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "complete_old/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "complete_stage/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "complete_stage/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "valid_chain/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "valid_chain/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "valid_chain/hit=True/2",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "valid_chain/hit=True/3",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "valid_chain/hit=True/4",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "valid_chain/hit=True/5",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "hit"
+          ]
+        },
+        "read-b",
+        "ranked",
+        [
+          1,
+          1,
+          "2/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "split_chain/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "split_chain/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "split_chain/hit=True/2",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "split_chain/hit=True/3",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "split_chain/hit=True/4",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "split_chain/hit=True/5",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "contested_chain/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "contested_chain/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "contested_chain/hit=True/2",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "contested_chain/hit=True/3",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "contested_chain/hit=True/4",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "contested_chain/hit=True/5",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "alternative/hit=True/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "alternative/hit=True/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "alternative/hit=True/2",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "alternative/hit=True/3",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "alternative/hit=True/4",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "alternative/hit=True/5",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "other_env/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "other_env/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "other_version/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "other_version/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "same/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "same/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "same_source_local_veto/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "same_source_local_veto/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "same_instrument_and_source/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "same_instrument_and_source/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "same_instrument_and_source/hit=False/2",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "same_instrument_and_source/hit=False/3",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "same_instrument_and_source/hit=False/4",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "same_instrument_and_source/hit=False/5",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "other_instrument_only/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "other_instrument_only/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "unknown_project/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "unknown_project/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "both_different/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "both_different/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "two_slices/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "two_slices/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "two_slices/hit=False/2",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "two_slices/hit=False/3",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "two_slices/hit=False/4",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "two_slices/hit=False/5",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "local_veto/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "local_veto/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "local_veto/hit=False/2",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "local_veto/hit=False/3",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "local_veto/hit=False/4",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "local_veto/hit=False/5",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "different_instrument_and_local_veto/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "different_instrument_and_local_veto/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "different_instrument_and_local_veto/hit=False/2",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "different_instrument_and_local_veto/hit=False/3",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "different_instrument_and_local_veto/hit=False/4",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "different_instrument_and_local_veto/hit=False/5",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "different_claim/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "different_claim/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "different_claim/hit=False/2",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "different_claim/hit=False/3",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "different_claim/hit=False/4",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "different_claim/hit=False/5",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_primary/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "duplicate_source",
+            "miss"
+          ],
+          "try-repeat": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_primary/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "duplicate_source",
+            "miss"
+          ],
+          "try-repeat": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_primary/hit=False/2",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "duplicate_source",
+            "miss"
+          ],
+          "try-repeat": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_primary/hit=False/3",
+      "expected": [
+        {
+          "try-repeat": [
+            false,
+            "duplicate_source",
+            "miss"
+          ],
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_primary/hit=False/4",
+      "expected": [
+        {
+          "try-repeat": [
+            false,
+            "duplicate_source",
+            "miss"
+          ],
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_primary/hit=False/5",
+      "expected": [
+        {
+          "try-repeat": [
+            false,
+            "duplicate_source",
+            "miss"
+          ],
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_second/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ],
+          "try-repeat": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          2,
+          "1/4"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_second/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ],
+          "try-repeat": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          2,
+          "1/4"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_second/hit=False/2",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ],
+          "try-repeat": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          2,
+          "1/4"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_second/hit=False/3",
+      "expected": [
+        {
+          "try-repeat": [
+            true,
+            "counted",
+            "miss"
+          ],
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          2,
+          "1/4"
+        ]
+      ],
+      "observed": [
+        {
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_second/hit=False/4",
+      "expected": [
+        {
+          "try-repeat": [
+            true,
+            "counted",
+            "miss"
+          ],
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          2,
+          "1/4"
+        ]
+      ],
+      "observed": [
+        {
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "repeat_second/hit=False/5",
+      "expected": [
+        {
+          "try-repeat": [
+            true,
+            "counted",
+            "miss"
+          ],
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          2,
+          "1/4"
+        ]
+      ],
+      "observed": [
+        {
+          "try-repeat": [
+            false,
+            "conflicting_evidence",
+            null
+          ],
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "inherited/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "inherited/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "inherited_old/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "inherited_old/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "rule_prerequisite/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "rule_prerequisite/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "missing_conditions/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "missing_conditions/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "missing_conditions/hit=False/2",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "missing_conditions/hit=False/3",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "missing_conditions/hit=False/4",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "missing_conditions/hit=False/5",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "checked_stage/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "checked_stage/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "checked_bench/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "checked_bench/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "unbound_build:2_bench_None/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "unbound_build:2_bench_None/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "unbound_build:2_bench_try-outside/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "unbound_build:2_bench_try-outside/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "unbound_build:2_bench_obs-outside/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "unbound_build:2_bench_obs-outside/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "unbound_build:1_bench_None/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "unbound_build:1_bench_None/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "unbound_build:1_bench_try-outside/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "unbound_build:1_bench_try-outside/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "unbound_build:1_bench_obs-outside/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "unbound_build:1_bench_obs-outside/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "unbound_build:2_stage_None/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "unbound_build:2_stage_None/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "unbound_build:2_stage_try-outside/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "unbound_build:2_stage_try-outside/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "unbound_build:2_stage_obs-outside/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "unbound_build:2_stage_obs-outside/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "withdrawn_fact/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "withdrawn_fact/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "withdrawn_fact/hit=False/2",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "withdrawn_fact/hit=False/3",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "withdrawn_fact/hit=False/4",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "withdrawn_fact/hit=False/5",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "complete_old/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "complete_old/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "complete_stage/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "complete_stage/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "valid_chain/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "valid_chain/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "valid_chain/hit=False/2",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "valid_chain/hit=False/3",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "valid_chain/hit=False/4",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "valid_chain/hit=False/5",
+      "expected": [
+        {
+          "try-main": [
+            true,
+            "counted",
+            "miss"
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          1,
+          "1/3"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": false
+    },
+    {
+      "case": "split_chain/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "split_chain/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "split_chain/hit=False/2",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "split_chain/hit=False/3",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "split_chain/hit=False/4",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "split_chain/hit=False/5",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "prerequisite",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "contested_chain/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "contested_chain/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "contested_chain/hit=False/2",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "contested_chain/hit=False/3",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "contested_chain/hit=False/4",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "contested_chain/hit=False/5",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "needs_revalidation",
+            null
+          ]
+        },
+        "read-a",
+        "ranked",
+        [
+          0,
+          0,
+          "1/2"
+        ]
+      ],
+      "match": true
+    },
+    {
+      "case": "alternative/hit=False/0",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "alternative/hit=False/1",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "alternative/hit=False/2",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "alternative/hit=False/3",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "alternative/hit=False/4",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    },
+    {
+      "case": "alternative/hit=False/5",
+      "expected": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "observed": [
+        {
+          "try-main": [
+            false,
+            "conflicting_evidence",
+            null
+          ]
+        },
+        null,
+        "conflicting_evidence",
+        null
+      ],
+      "match": true
+    }
+  ]
+}

@@ -1,0 +1,491 @@
+{
+  "cases": {
+    "both_different": {
+      "actual": {
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "2/3"
+        },
+        "observations": {
+          "trial3": [
+            "counted",
+            true
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "ranked",
+        "recommended": "scan.b"
+      },
+      "delivery_rejected": true,
+      "expected": "hit",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "conditions_missing": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "different_meter_same_target": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "inherited_task_version": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "mixed_counterevidence": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true
+    },
+    "other_env": {
+      "actual": {
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "2/3"
+        },
+        "observations": {
+          "trial3": [
+            "counted",
+            true
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "ranked",
+        "recommended": "scan.b"
+      },
+      "delivery_rejected": true,
+      "expected": "hit",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "other_version": {
+      "actual": {
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "2/3"
+        },
+        "observations": {
+          "trial3": [
+            "counted",
+            true
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "ranked",
+        "recommended": "scan.b"
+      },
+      "delivery_rejected": true,
+      "expected": "hit",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "reverse_order": {
+      "actual": {
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "2/3"
+        },
+        "observations": {
+          "trial3": [
+            "counted",
+            true
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "ranked",
+        "recommended": "scan.b"
+      },
+      "delivery_rejected": true,
+      "expected": "hit",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conditions_changed",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "same": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "same_standalone": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "standalone_env": {
+      "actual": {
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "2/3"
+        },
+        "observations": {
+          "trial3": [
+            "counted",
+            true
+          ]
+        },
+        "reason": "ranked",
+        "recommended": "scan.b"
+      },
+      "delivery_rejected": true,
+      "expected": "hit",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "standalone_version": {
+      "actual": {
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "2/3"
+        },
+        "observations": {
+          "trial3": [
+            "counted",
+            true
+          ]
+        },
+        "reason": "ranked",
+        "recommended": "scan.b"
+      },
+      "delivery_rejected": true,
+      "expected": "hit",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "target_miss": {
+      "actual": {
+        "estimates": {
+          "scan.a": "1/2",
+          "scan.b": "1/3"
+        },
+        "observations": {
+          "trial3": [
+            "counted",
+            true
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "ranked",
+        "recommended": "scan.a"
+      },
+      "delivery_rejected": true,
+      "expected": "miss",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ],
+          "trial4": [
+            "version_changed",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    },
+    "unresolved_project_version": {
+      "actual": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "conflicting_evidence",
+        "recommended": null
+      },
+      "delivery_rejected": true,
+      "expected": "conflicting_evidence",
+      "local": {
+        "estimates": {},
+        "observations": {
+          "trial3": [
+            "conflicting_evidence",
+            false
+          ]
+        },
+        "reason": "review_attempt_source",
+        "recommended": null
+      },
+      "local_delivery": "verified",
+      "ok": true,
+      "withdrawal_ok": true
+    }
+  },
+  "errors": [],
+  "expected_version": "2.7.2",
+  "ok": true,
+  "stage": "after",
+  "version": "2.7.2"
+}

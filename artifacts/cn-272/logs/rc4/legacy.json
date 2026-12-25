@@ -1,0 +1,33 @@
+{
+  "cmd": [
+    "$W\\env\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "$K\\review271\\reviews\\270\\verify.py",
+    "--stage",
+    "after",
+    "--repo",
+    "$W\\rc4\\source"
+  ],
+  "cwd": "$W\\rc4\\source",
+  "end": "2026-12-25T04:30:44.634218+00:00",
+  "exit": 0,
+  "expected": 0,
+  "start": "2026-12-25T04:28:53.153005+00:00",
+  "streams": {
+    "err": {
+      "bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paths_masked": false,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "out": {
+      "bytes": 354,
+      "original_sha256": "5c4ac88f129782d0c7bb9c3506ac91e3848f7ea5e204cfec624a49b719bb7ed5",
+      "paths_masked": false,
+      "published_sha256": "5c4ac88f129782d0c7bb9c3506ac91e3848f7ea5e204cfec624a49b719bb7ed5"
+    }
+  }
+}

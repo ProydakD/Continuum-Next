@@ -1,0 +1,35 @@
+{
+  "cmd": [
+    "$W\\env\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_2[67]*.py",
+    "-v"
+  ],
+  "cwd": "$W\\rc4\\source",
+  "end": "2026-12-25T04:32:55.606714+00:00",
+  "exit": 0,
+  "expected": 0,
+  "start": "2026-12-25T04:31:05.215389+00:00",
+  "streams": {
+    "err": {
+      "bytes": 24973,
+      "original_sha256": "d7ed0674e3dcf9e2d9f65581eaec8cbdc4cb08244b8255a2b641fa7cf81779f5",
+      "paths_masked": true,
+      "published_sha256": "ec91fb882b082b0f718cb267cd08c65e7a9c46c12c7fcd836b3595d3d515929e"
+    },
+    "out": {
+      "bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paths_masked": false,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

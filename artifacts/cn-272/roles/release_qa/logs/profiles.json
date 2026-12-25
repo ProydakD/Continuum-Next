@@ -1,0 +1,362 @@
+{
+  "clean": {
+    "step": "clean",
+    "version": "2.7.2",
+    "import": "$W\\release_qa\\r4\\venv\\Lib\\site-packages\\continuum_next\\__init__.py"
+  },
+  "original": {
+    "step": "original",
+    "version": "2.7.1",
+    "import": "$W\\release_qa\\r4\\venv\\Lib\\site-packages\\continuum_next\\__init__.py",
+    "before": "8cc8baaf5a019862d586c683b69d1f479e6a4877a16f9845bc0f149e2e33b42a",
+    "schema": {
+      "schema_version": 19,
+      "user_version": 3
+    },
+    "server": [
+      "$W\\release_qa\\r4\\venv\\Scripts\\continuum-next.exe",
+      "--db",
+      "$W\\release_qa\\r4\\profiles\\original.db",
+      "--actor",
+      "reviewer",
+      "--strict",
+      "serve"
+    ],
+    "goals": {
+      "note_rank": {
+        "first": {
+          "recommended": null,
+          "reason": "conflicting_evidence",
+          "estimates": {}
+        },
+        "pages": [
+          {
+            "bytes": 24213,
+            "offset": 0,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "f41585bb1d427456adf0b64513aaf8ffe6d297be20802decee46fd3d280e44be"
+          },
+          {
+            "bytes": 10773,
+            "offset": 114,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "c7c5e7b76127e26c5bbb943a7ce69d4ad2c3569c3868ce1e1f3a7d596648171f"
+          }
+        ]
+      },
+      "score": {
+        "first": {
+          "recommended": null,
+          "reason": "conflicting_evidence",
+          "estimates": {}
+        },
+        "pages": [
+          {
+            "bytes": 24209,
+            "offset": 0,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "cb46356e2a430caec91c203db8c41e14995b1d8a445a82de290f6c6301b21297"
+          },
+          {
+            "bytes": 10769,
+            "offset": 114,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "76faf8faab64f635d79d1c392735e9b3a6fe0f9815398b40bc817dd6d710f9d5"
+          }
+        ]
+      },
+      "one_probe": {
+        "first": {
+          "recommended": null,
+          "reason": "conflicting_evidence",
+          "estimates": {}
+        },
+        "pages": [
+          {
+            "bytes": 24213,
+            "offset": 0,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "ad0bb150a4ac63715c10484197488d8cda1df165794ccbad464f7bd074e75c2a"
+          },
+          {
+            "bytes": 10773,
+            "offset": 114,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "08e50a591d0f2233c0f3a7a5026651fbf43229431957c0b42224c9f27772cb77"
+          }
+        ]
+      }
+    },
+    "read_only_and_strict_rejection": true,
+    "after": "8cc8baaf5a019862d586c683b69d1f479e6a4877a16f9845bc0f149e2e33b42a"
+  },
+  "upgrade": {
+    "step": "upgrade",
+    "version": "2.7.2",
+    "import": "$W\\release_qa\\r4\\venv\\Lib\\site-packages\\continuum_next\\__init__.py",
+    "before": "8cc8baaf5a019862d586c683b69d1f479e6a4877a16f9845bc0f149e2e33b42a",
+    "schema": {
+      "schema_version": 19,
+      "user_version": 3
+    },
+    "server": [
+      "$W\\release_qa\\r4\\venv\\Scripts\\continuum-next.exe",
+      "--db",
+      "$W\\release_qa\\r4\\profiles\\upgrade.db",
+      "--actor",
+      "reviewer",
+      "--strict",
+      "serve"
+    ],
+    "goals": {
+      "note_rank": {
+        "first": {
+          "recommended": "scan.b",
+          "reason": "ranked",
+          "estimates": {
+            "scan.b": "2/3",
+            "scan.a": "1/2"
+          }
+        },
+        "pages": [
+          {
+            "bytes": 24457,
+            "offset": 0,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "6f8ea93fa900c01744d59eb89b4256211532ddead8c5f4cd4638a4a4a81a5cfa"
+          },
+          {
+            "bytes": 6601,
+            "offset": 59,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "5dac1629551e5c87db99f1eaacb40e768ffb13f883c1708640c569a995dda097"
+          }
+        ]
+      },
+      "score": {
+        "first": {
+          "recommended": "scan.a",
+          "reason": "ranked",
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          }
+        },
+        "pages": [
+          {
+            "bytes": 24454,
+            "offset": 0,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "f6a1e388f3879329d881df9c825ced82b55885d28e3705b0ea47c663a92f8d1b"
+          },
+          {
+            "bytes": 6598,
+            "offset": 59,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "32ba1baa77e712c2349c897d460246749ff1acb503542a9364b9d5b6283f2c4e"
+          }
+        ]
+      },
+      "one_probe": {
+        "first": {
+          "recommended": "scan.a",
+          "reason": "ranked",
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          }
+        },
+        "pages": [
+          {
+            "bytes": 24538,
+            "offset": 0,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "f213653b6e24cbcaab1ea9e10b10f98ecb2ea9ae66838901cc5723ae3caa4f2c"
+          },
+          {
+            "bytes": 6602,
+            "offset": 59,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "cdfba2e2a362182ed88284ae9449c22e398f1f4fd6b623e1ee7b05955d0fbd89"
+          }
+        ]
+      }
+    },
+    "read_only_and_strict_rejection": true,
+    "new_task": "f1d3ba813e56488bb21e840fb09ad246",
+    "after": "0673848632571cecd728aacd46fbefa396f5d72d89df36a5d2f7e85fd6a24c38"
+  },
+  "backup": {
+    "step": "backup",
+    "version": "2.7.1",
+    "import": "$W\\release_qa\\r4\\venv\\Lib\\site-packages\\continuum_next\\__init__.py",
+    "before": "8cc8baaf5a019862d586c683b69d1f479e6a4877a16f9845bc0f149e2e33b42a",
+    "schema": {
+      "schema_version": 19,
+      "user_version": 3
+    },
+    "server": [
+      "$W\\release_qa\\r4\\venv\\Scripts\\continuum-next.exe",
+      "--db",
+      "$W\\release_qa\\r4\\profiles\\backup.db",
+      "--actor",
+      "reviewer",
+      "--strict",
+      "serve"
+    ],
+    "goals": {
+      "note_rank": {
+        "first": {
+          "recommended": null,
+          "reason": "conflicting_evidence",
+          "estimates": {}
+        },
+        "pages": [
+          {
+            "bytes": 24213,
+            "offset": 0,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "f41585bb1d427456adf0b64513aaf8ffe6d297be20802decee46fd3d280e44be"
+          },
+          {
+            "bytes": 10773,
+            "offset": 114,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "c7c5e7b76127e26c5bbb943a7ce69d4ad2c3569c3868ce1e1f3a7d596648171f"
+          }
+        ]
+      },
+      "score": {
+        "first": {
+          "recommended": null,
+          "reason": "conflicting_evidence",
+          "estimates": {}
+        },
+        "pages": [
+          {
+            "bytes": 24209,
+            "offset": 0,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "cb46356e2a430caec91c203db8c41e14995b1d8a445a82de290f6c6301b21297"
+          },
+          {
+            "bytes": 10769,
+            "offset": 114,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "76faf8faab64f635d79d1c392735e9b3a6fe0f9815398b40bc817dd6d710f9d5"
+          }
+        ]
+      },
+      "one_probe": {
+        "first": {
+          "recommended": null,
+          "reason": "conflicting_evidence",
+          "estimates": {}
+        },
+        "pages": [
+          {
+            "bytes": 24213,
+            "offset": 0,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "ad0bb150a4ac63715c10484197488d8cda1df165794ccbad464f7bd074e75c2a"
+          },
+          {
+            "bytes": 10773,
+            "offset": 114,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "08e50a591d0f2233c0f3a7a5026651fbf43229431957c0b42224c9f27772cb77"
+          }
+        ]
+      }
+    },
+    "read_only_and_strict_rejection": true,
+    "after": "8cc8baaf5a019862d586c683b69d1f479e6a4877a16f9845bc0f149e2e33b42a"
+  },
+  "after_write": {
+    "step": "after_write",
+    "version": "2.7.1",
+    "import": "$W\\release_qa\\r4\\venv\\Lib\\site-packages\\continuum_next\\__init__.py",
+    "before": "0673848632571cecd728aacd46fbefa396f5d72d89df36a5d2f7e85fd6a24c38",
+    "schema": {
+      "schema_version": 19,
+      "user_version": 3
+    },
+    "server": [
+      "$W\\release_qa\\r4\\venv\\Scripts\\continuum-next.exe",
+      "--db",
+      "$W\\release_qa\\r4\\profiles\\after_write.db",
+      "--actor",
+      "reviewer",
+      "--strict",
+      "serve"
+    ],
+    "goals": {
+      "note_rank": {
+        "first": {
+          "recommended": null,
+          "reason": "conflicting_evidence",
+          "estimates": {}
+        },
+        "pages": [
+          {
+            "bytes": 24213,
+            "offset": 0,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "f41585bb1d427456adf0b64513aaf8ffe6d297be20802decee46fd3d280e44be"
+          },
+          {
+            "bytes": 10773,
+            "offset": 114,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "c7c5e7b76127e26c5bbb943a7ce69d4ad2c3569c3868ce1e1f3a7d596648171f"
+          }
+        ]
+      },
+      "score": {
+        "first": {
+          "recommended": null,
+          "reason": "conflicting_evidence",
+          "estimates": {}
+        },
+        "pages": [
+          {
+            "bytes": 24209,
+            "offset": 0,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "cb46356e2a430caec91c203db8c41e14995b1d8a445a82de290f6c6301b21297"
+          },
+          {
+            "bytes": 10769,
+            "offset": 114,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "76faf8faab64f635d79d1c392735e9b3a6fe0f9815398b40bc817dd6d710f9d5"
+          }
+        ]
+      },
+      "one_probe": {
+        "first": {
+          "recommended": null,
+          "reason": "conflicting_evidence",
+          "estimates": {}
+        },
+        "pages": [
+          {
+            "bytes": 24213,
+            "offset": 0,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "ad0bb150a4ac63715c10484197488d8cda1df165794ccbad464f7bd074e75c2a"
+          },
+          {
+            "bytes": 10773,
+            "offset": 114,
+            "api_equals_mcp_equals_cli": true,
+            "canonical_sha256": "08e50a591d0f2233c0f3a7a5026651fbf43229431957c0b42224c9f27772cb77"
+          }
+        ]
+      }
+    },
+    "read_only_and_strict_rejection": true,
+    "new_task": "f1d3ba813e56488bb21e840fb09ad246",
+    "after": "0673848632571cecd728aacd46fbefa396f5d72d89df36a5d2f7e85fd6a24c38"
+  }
+}

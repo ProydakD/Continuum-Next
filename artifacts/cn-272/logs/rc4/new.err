@@ -1,0 +1,14 @@
+test_foreign_counterexample_cannot_override_outcome_validation (test_272_history.HistoricalEvidence.test_foreign_counterexample_cannot_override_outcome_validation) ... ok
+test_foreign_counterexample_cannot_repair_the_incoming_measurement (test_272_history.HistoricalEvidence.test_foreign_counterexample_cannot_repair_the_incoming_measurement) ... ok
+test_only_mapped_history_is_relaxed_not_local_or_global_state (test_272_history.HistoricalEvidence.test_only_mapped_history_is_relaxed_not_local_or_global_state) ... ok
+test_pairwise_reference (test_272_history.HistoricalEvidence.test_pairwise_reference) ... ok
+test_source_and_observation_conflicts_survive_the_slice (test_272_history.HistoricalEvidence.test_source_and_observation_conflicts_survive_the_slice) ... ok
+test_only_a_live_local_measurement_can_authorize_delivery (test_272_interfaces.HistoricalDelivery.test_only_a_live_local_measurement_can_authorize_delivery) ... ok
+test_history_pages_and_invalidation (test_272_interfaces.HistoricalTransports.test_history_pages_and_invalidation) ... Executing <Task pending name='Task-2' coro=<HistoricalTransports.test_history_pages_and_invalidation() running at $W\rc4\source\tests\test_272_interfaces.py:121> cb=[_run_until_complete_cb() at $HOME\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py:181] created at $HOME\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py:100> took 2.609 seconds
+Executing <Task pending name='Task-2' coro=<HistoricalTransports.test_history_pages_and_invalidation() running at $W\rc4\source\tests\test_272_interfaces.py:124> wait_for=<Future pending cb=[_chain_future.<locals>._call_check_cancel() at $HOME\AppData\Local\Programs\Python\Python313\Lib\asyncio\futures.py:384, Task.task_wakeup()] created at $HOME\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py:459> cb=[_run_until_complete_cb() at $HOME\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py:181, <1 more>, WorkerThread.stop()] created at $HOME\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py:100> took 0.206 seconds
+ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 17.923s
+
+OK

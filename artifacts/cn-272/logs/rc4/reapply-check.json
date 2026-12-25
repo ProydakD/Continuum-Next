@@ -1,0 +1,30 @@
+{
+  "cmd": [
+    "git",
+    "-c",
+    "core.autocrlf=false",
+    "apply",
+    "--whitespace=error",
+    "--check",
+    "$W\\rc4\\deliver\\DIFF_FILE.patch"
+  ],
+  "cwd": "$W\\rc4\\restored",
+  "end": "2026-12-25T04:28:08.643473+00:00",
+  "exit": 0,
+  "expected": 0,
+  "start": "2026-12-25T04:28:08.566209+00:00",
+  "streams": {
+    "err": {
+      "bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paths_masked": false,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "out": {
+      "bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paths_masked": false,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "cmd": [
+    "$W\\interop-env\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_mempalace_interop.py",
+    "-v"
+  ],
+  "cwd": "$W\\rc4\\source",
+  "end": "2026-12-25T04:36:04.280515+00:00",
+  "exit": 0,
+  "expected": 0,
+  "start": "2026-12-25T04:35:51.486486+00:00",
+  "streams": {
+    "err": {
+      "bytes": 241,
+      "original_sha256": "1bad55afaf23eaeff2ef36a17635b5a70d8bbf38dbfe6c5b1334b7ee82ff393c",
+      "paths_masked": false,
+      "published_sha256": "1bad55afaf23eaeff2ef36a17635b5a70d8bbf38dbfe6c5b1334b7ee82ff393c"
+    },
+    "out": {
+      "bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paths_masked": false,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

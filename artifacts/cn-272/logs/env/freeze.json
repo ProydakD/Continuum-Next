@@ -1,0 +1,28 @@
+{
+  "cmd": [
+    "$W\\env\\Scripts\\python.exe",
+    "-m",
+    "pip",
+    "freeze",
+    "--all"
+  ],
+  "cwd": "$W",
+  "end": "2026-12-25T04:16:45.899674+00:00",
+  "exit": 0,
+  "expected": 0,
+  "start": "2026-12-25T04:16:44.745499+00:00",
+  "streams": {
+    "err": {
+      "bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paths_masked": false,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "out": {
+      "bytes": 869,
+      "original_sha256": "d83340098e51839fa5f371c14ed35d0b3a0cc471a6b629f9cfdd961e80a4e7d7",
+      "paths_masked": false,
+      "published_sha256": "d83340098e51839fa5f371c14ed35d0b3a0cc471a6b629f9cfdd961e80a4e7d7"
+    }
+  }
+}

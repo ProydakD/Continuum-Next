@@ -1,0 +1,30 @@
+{
+  "cmd": [
+    "python",
+    "-I",
+    "-S",
+    "-B",
+    "-X",
+    "utf8",
+    "$K\\verify_bundle.py"
+  ],
+  "cwd": "$W",
+  "end": "2026-12-25T04:15:32.782777+00:00",
+  "exit": 0,
+  "expected": 0,
+  "start": "2026-12-25T04:15:31.918885+00:00",
+  "streams": {
+    "err": {
+      "bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paths_masked": false,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "out": {
+      "bytes": 372,
+      "original_sha256": "25285641c0621e225b7805dc37e2f0f601c4e9974fee4d8f0b4dfd1f8be96f44",
+      "paths_masked": false,
+      "published_sha256": "25285641c0621e225b7805dc37e2f0f601c4e9974fee4d8f0b4dfd1f8be96f44"
+    }
+  }
+}

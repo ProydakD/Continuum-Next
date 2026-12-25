@@ -1,0 +1,36 @@
+{
+  "cmd": [
+    "$W\\env\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "$W\\p3_recheck.py",
+    "--repo",
+    "$W\\base",
+    "--wheel",
+    "$W\\base\\artifacts\\cn-271\\accepted\\wheel\\continuum_next-2.7.1-py3-none-any.whl",
+    "--version",
+    "2.7.1",
+    "--out",
+    "$W\\p3-base"
+  ],
+  "cwd": "$W",
+  "end": "2026-12-25T04:23:30.305779+00:00",
+  "exit": 0,
+  "expected": 0,
+  "start": "2026-12-25T04:20:37.069662+00:00",
+  "streams": {
+    "err": {
+      "bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paths_masked": false,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "out": {
+      "bytes": 151,
+      "original_sha256": "16625febebaf49f2846f36af9d0df3c4d31941ea6718f489eb4d7627ded1ce8d",
+      "paths_masked": false,
+      "published_sha256": "16625febebaf49f2846f36af9d0df3c4d31941ea6718f489eb4d7627ded1ce8d"
+    }
+  }
+}

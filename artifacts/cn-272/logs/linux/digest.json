@@ -1,0 +1,29 @@
+{
+  "cmd": [
+    "docker",
+    "image",
+    "inspect",
+    "--format",
+    "{{index .RepoDigests 0}}",
+    "python:3.13-slim-bookworm"
+  ],
+  "cwd": "$W",
+  "end": "2026-12-25T04:29:50.247672+00:00",
+  "exit": 0,
+  "expected": 0,
+  "start": "2026-12-25T04:29:49.943870+00:00",
+  "streams": {
+    "err": {
+      "bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "paths_masked": false,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "out": {
+      "bytes": 79,
+      "original_sha256": "ae3bb5271eb1fecaaed6ab84bf37f7578a62aa3972f43b7f0825abe965b9f8c7",
+      "paths_masked": false,
+      "published_sha256": "ae3bb5271eb1fecaaed6ab84bf37f7578a62aa3972f43b7f0825abe965b9f8c7"
+    }
+  }
+}
