@@ -1,0 +1,49 @@
+{
+  "active": 0,
+  "approved": "2026-12-25T07:08:15.643498+00:00",
+  "at": "2026-12-25T07:17:13.122793+00:00",
+  "by_model_usd": {
+    "gpt-6.2-sol": "1.1500391",
+    "gpt-6.3-astra": "4.3515956"
+  },
+  "calls": 180,
+  "exit_before_round4": 1,
+  "files": {
+    "actions.jsonl": "356a10e21b14374199e7e02a8ecfc4cfdb1bb74c73f216a431e131beeeeb64d4",
+    "calls.jsonl": "840fcd974a513b82c6547e44cbdbbd84b01b1f700cfc3f15f93409c0e3a6a153",
+    "pending.jsonl": "9fea422d55daf002c67659b2e9fba8e0935bcd870d409aadf60f720efd36f51c"
+  },
+  "first_submissions": 0,
+  "gates": {
+    "primary": "owner_hold",
+    "replication": "owner_hold"
+  },
+  "grade_started": false,
+  "judgment": "No submitted patches or opened hidden trials",
+  "latest": "2026-12-25T07:16:22.694652+00:00",
+  "only": "VI-final",
+  "pending": 60,
+  "plan_sha256": "5689a6797df6072c76b0021404b9a80f4b6b5fd8485a40d0db432ce6307f625a",
+  "pre_run": "00840be5b4b2259c2c300d2bcff600cdaf5768f1",
+  "prior_packet": "61918e65515fb0605ac6290a92cbea5e776bb95f690af299357c6fe773ca2ebf",
+  "roles": {
+    "primary": {
+      "in_flight": 0,
+      "pending": 30,
+      "sent": 90,
+      "terminal": 90,
+      "total": 120
+    },
+    "replication": {
+      "in_flight": 0,
+      "pending": 30,
+      "sent": 90,
+      "terminal": 90,
+      "total": 120
+    }
+  },
+  "rounds": 3,
+  "series": "T5-vi-final-v1",
+  "supplemental_cost_usd": "5.5016347",
+  "workers": 1
+}

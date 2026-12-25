@@ -1,0 +1,157 @@
+{
+  "actions": {
+    "edit": 32,
+    "read": 125,
+    "test": 23
+  },
+  "active": 0,
+  "additional": {
+    "by_model": {
+      "gpt-6.2-sol": {
+        "cached": 192611,
+        "input": 608316,
+        "output": 10952,
+        "reasoning": 8159,
+        "responses": 90,
+        "usd": "1.1500391",
+        "write_12h": 0,
+        "write_30m": 379696
+      },
+      "gpt-6.3-astra": {
+        "cached": 194309,
+        "input": 606610,
+        "output": 5474,
+        "reasoning": 2640,
+        "responses": 90,
+        "usd": "4.3515956",
+        "write_12h": 0,
+        "write_30m": 378252
+      }
+    },
+    "total": {
+      "cached": 386920,
+      "input": 1214926,
+      "output": 16426,
+      "reasoning": 10799,
+      "responses": 180,
+      "usd": "5.5016347",
+      "write_30m": 757948
+    }
+  },
+  "chains": 60,
+  "cumulative": {
+    "by_model": {
+      "gpt-6.2-sol": {
+        "cached": 304659,
+        "input": 6406980,
+        "output": 736617,
+        "reasoning": 428801,
+        "responses": 6504,
+        "usd": "19.8152179",
+        "write_30m": 427880
+      },
+      "gpt-6.3-astra": {
+        "cached": 297816,
+        "input": 6292704,
+        "output": 716156,
+        "reasoning": 415182,
+        "responses": 6502,
+        "usd": "77.5557604",
+        "write_30m": 415645
+      }
+    },
+    "total": {
+      "cached": 602475,
+      "input": 12699684,
+      "output": 1452773,
+      "reasoning": 843983,
+      "responses": 13006,
+      "usd": "97.3709783",
+      "write_30m": 843525
+    }
+  },
+  "duplicate_dispatches": 0,
+  "duplicate_receipts": 0,
+  "duplicate_responses": 0,
+  "finished_last": "2026-12-25T07:16:22.694652+00:00",
+  "gaps": 179,
+  "grade_started": false,
+  "labels_with_edits": 32,
+  "max_in_flight": 1,
+  "minimum_gap_us": 2350,
+  "order_sha256": "95b24df69ef834a7d3299f3245d312c4011aea0e61178a0b01e075bfe40bcf30",
+  "pending": 60,
+  "prior": {
+    "by_model": {
+      "gpt-6.2-sol": {
+        "cached": 112048,
+        "input": 5798664,
+        "output": 725665,
+        "reasoning": 420642,
+        "responses": 6414,
+        "usd": "18.6651788",
+        "write_12h": 0,
+        "write_30m": 48184
+      },
+      "gpt-6.3-astra": {
+        "cached": 103507,
+        "input": 5686094,
+        "output": 710682,
+        "reasoning": 412542,
+        "responses": 6412,
+        "usd": "73.2041648",
+        "write_12h": 0,
+        "write_30m": 37393
+      }
+    },
+    "total": {
+      "cached": 215555,
+      "input": 11484758,
+      "output": 1436347,
+      "reasoning": 833184,
+      "responses": 12826,
+      "usd": "91.8693436",
+      "write_30m": 85577
+    }
+  },
+  "prior_packet_sha256": "61918e65515fb0605ac6290a92cbea5e776bb95f690af299357c6fe773ca2ebf",
+  "rounds": [
+    {
+      "cached": 0,
+      "input": 32932,
+      "max_input": 698,
+      "output": 1160,
+      "reasoning": 0,
+      "responses": 60,
+      "usd": "0.188620",
+      "write_12h": 0,
+      "write_30m": 0
+    },
+    {
+      "cached": 39764,
+      "input": 224252,
+      "max_input": 9525,
+      "output": 4298,
+      "reasoning": 2375,
+      "responses": 60,
+      "usd": "1.2118865",
+      "write_12h": 0,
+      "write_30m": 162542
+    },
+    {
+      "cached": 347156,
+      "input": 957742,
+      "max_input": 51935,
+      "output": 10968,
+      "reasoning": 8424,
+      "responses": 60,
+      "usd": "4.1011282",
+      "write_12h": 0,
+      "write_30m": 595406
+    }
+  ],
+  "sent_first": "2026-12-25T07:08:17.936750+00:00",
+  "series": "T5-vi-final-v1",
+  "state_sha256": "f83e06720d1d09dcd87f38baf9d176a61699e75c956e23eac22a474805a363eb",
+  "submissions": 0
+}

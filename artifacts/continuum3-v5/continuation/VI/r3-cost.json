@@ -1,0 +1,50 @@
+{
+  "VI_final": {
+    "by_model": {
+      "gpt-6.2-sol": "1.1500391",
+      "gpt-6.3-astra": "4.3515956"
+    },
+    "calls": 180,
+    "received": {
+      "gpt-6.2-sol": 90,
+      "gpt-6.3-astra": 90
+    },
+    "tokens": {
+      "gpt-6.2-sol/cache_write": 379696,
+      "gpt-6.2-sol/cached": 192611,
+      "gpt-6.2-sol/input": 608316,
+      "gpt-6.2-sol/output": 10952,
+      "gpt-6.2-sol/reasoning": 8159,
+      "gpt-6.3-astra/cache_write": 378252,
+      "gpt-6.3-astra/cached": 194309,
+      "gpt-6.3-astra/input": 606610,
+      "gpt-6.3-astra/output": 5474,
+      "gpt-6.3-astra/reasoning": 2640
+    },
+    "usd": "5.5016347"
+  },
+  "cumulative": {
+    "by_model": {
+      "gpt-6.2-sol": "19.8152179",
+      "gpt-6.3-astra": "77.5557604"
+    },
+    "calls": 13006,
+    "received": {
+      "gpt-6.2-sol": 6504,
+      "gpt-6.3-astra": 6502
+    },
+    "tokens": {
+      "gpt-6.2-sol/cache_write": 427880,
+      "gpt-6.2-sol/cached": 304659,
+      "gpt-6.2-sol/input": 6406980,
+      "gpt-6.2-sol/output": 736617,
+      "gpt-6.2-sol/reasoning": 428801,
+      "gpt-6.3-astra/cache_write": 415645,
+      "gpt-6.3-astra/cached": 297816,
+      "gpt-6.3-astra/input": 6292704,
+      "gpt-6.3-astra/output": 716156,
+      "gpt-6.3-astra/reasoning": 415182
+    },
+    "usd": "97.3709783"
+  }
+}

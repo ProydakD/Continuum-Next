@@ -69,6 +69,16 @@ def main():
     if args.command in ("recount", "deep"):
         result["usage"] = audit.accounting(base, sealed)
         result["final"] = audit.panels(base, sealed)
+    if (base / "continuation/VI").is_dir():
+        from .vi_checkpoint import verify, verify_activity
+        if args.command == "verify":
+            result["VI"]["continuation"] = verify_activity(base)
+        else:
+            extra = verify(base)
+            result["VI"]["continuation"] = extra["activity"]
+            result["VI"]["usage_added"] = extra["usage"]["VI_final"]
+            result["usage_at_first_pause"] = result["usage"]
+            result["usage"] = extra["usage"]["cumulative"]
     if args.command == "deep":
         result["round_trip"] = validate_streams(base)
         result["supplement"] = detailed_checks(base)
