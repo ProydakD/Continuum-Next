@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<R>\.work\t5\draft1\experiments\continuum3_v5\publication\__main__.py", line 77, in <module>
+    main()
+    ~~~~^^
+  File "<R>\.work\t5\draft1\experiments\continuum3_v5\publication\__main__.py", line 68, in main
+    result["usage"] = audit.accounting(base, sealed)
+                      ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<R>\.work\t5\draft1\experiments\continuum3_v5\publication\audit.py", line 181, in accounting
+    model_links(data, calls)
+    ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "<R>\.work\t5\draft1\experiments\continuum3_v5\publication\audit.py", line 133, in model_links
+    from ..development.analysis import replay
+  File "<R>\.work\t5\draft1\experiments\continuum3_v5\development\analysis.py", line 10, in <module>
+    from .experiment import ARMS, frozen, groups, key, read, save, sha
+  File "<R>\.work\t5\draft1\experiments\continuum3_v5\development\experiment.py", line 12, in <module>
+    from .history import digest, projection, wire
+  File "<R>\.work\t5\draft1\experiments\continuum3_v5\development\history.py", line 9, in <module>
+    from .. import memory, sql
+  File "<R>\.work\t5\draft1\experiments\continuum3_v5\memory\__init__.py", line 3, in <module>
+    from .journal import Journal
+  File "<R>\.work\t5\draft1\experiments\continuum3_v5\memory\journal.py", line 15, in <module>
+    from continuum_next import IntegrityError, Store, __version__
+ModuleNotFoundError: No module named 'continuum_next'

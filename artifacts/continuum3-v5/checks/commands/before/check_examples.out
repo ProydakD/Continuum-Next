@@ -1,0 +1,71 @@
+{
+  "kind": "open examples only",
+  "I": {
+    "single": {
+      "always": 5,
+      "off": 7,
+      "pause": 8
+    },
+    "global": {
+      "always": 8,
+      "off": 4,
+      "pause": 5
+    }
+  },
+  "II": {
+    "incorrect_observations": [
+      1,
+      0
+    ],
+    "indistinguishable": [
+      4,
+      4
+    ],
+    "informative": [
+      7,
+      10
+    ],
+    "target": [
+      12,
+      13
+    ]
+  },
+  "III": {
+    "balanced_cells": 130,
+    "examples": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "xor": [
+      1,
+      0
+    ],
+    "retrospective": {
+      "ONE_A_FULL_B": 20,
+      "FULL": 19,
+      "projects": 26
+    }
+  },
+  "IV": {
+    "available": [
+      5,
+      4,
+      5,
+      4
+    ],
+    "one_probe_ceiling": 0.5,
+    "two_probe_cost": {
+      "L": 1.5,
+      "R": 1.5
+    }
+  },
+  "V": {
+    "geometric_saving": 0.15147186257614298
+  },
+  "VI": {
+    "family_weighted": 0.10000000000000003,
+    "pooled": 0.14285714285714285
+  }
+}

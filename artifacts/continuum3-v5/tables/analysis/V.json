@@ -1,0 +1,84 @@
+{
+  "study": "V",
+  "model": null,
+  "contrasts": {
+    "V": [
+      "FULL",
+      "SQL"
+    ]
+  },
+  "descriptive": false,
+  "sha256": "fb369437bc1d12cbfebbfeb64da593c3b31409e79a57550329618797e022930f",
+  "clusters": 72,
+  "weight_per_cluster": 0.013888888888888888,
+  "metrics": {
+    "V": {
+      "goal": 0.15,
+      "tail": 0.0025,
+      "n_clusters": 72,
+      "a": {
+        "arm": "FULL",
+        "raw_sum": 331454.90274,
+        "assigned": 31320,
+        "completed": 31320,
+        "completion": 1.0,
+        "cluster_mean_completion": 1.0,
+        "completion_weight_assumed_equal_in_clusters": false,
+        "raw_per_assigned": 10.582851300766283,
+        "raw_accuracy_if_completed": null,
+        "mean_of_clusters": 10.524437600146298,
+        "missing": {}
+      },
+      "b": {
+        "arm": "SQL",
+        "raw_sum": 83162.16551,
+        "assigned": 31320,
+        "completed": 31320,
+        "completion": 1.0,
+        "cluster_mean_completion": 1.0,
+        "completion_weight_assumed_equal_in_clusters": false,
+        "raw_per_assigned": 2.655241555236271,
+        "raw_accuracy_if_completed": null,
+        "mean_of_clusters": 3.0553526643929767,
+        "missing": {}
+      },
+      "interval": [
+        -2.916193959667282,
+        -2.2940887729337387
+      ],
+      "effect": -2.56159836308027,
+      "decision": "excluded",
+      "different_clusters": 72,
+      "bootstrap": {
+        "seeds": [
+          5272501,
+          5272502
+        ],
+        "attempts": [
+          {
+            "draws_per_seed": 50000,
+            "intervals": [
+              [
+                -2.914656077759585,
+                -2.2940887729337387
+              ],
+              [
+                -2.916193959667282,
+                -2.2984877868142095
+              ]
+            ]
+          }
+        ],
+        "envelope": [
+          -2.916193959667282,
+          -2.2940887729337387
+        ],
+        "status": "stable"
+      },
+      "method": "studentized_log_paired_bootstrap",
+      "harm_supported": true
+    }
+  },
+  "statistical_targets_met": false,
+  "requires_external_safety_and_design_checks": true
+}

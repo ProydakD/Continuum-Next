@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<R>\.work\t5\journey\src\journey\__main__.py", line 32, in <module>
+    main()
+    ~~~~^^
+  File "<R>\.work\t5\journey\src\journey\__main__.py", line 28, in main
+    replay(args.output.resolve(), [p for p in inputs if p], args.role)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<R>\.work\t5\journey\src\journey\models.py", line 73, in replay
+    histories[key] = _observe(root, answers[key], events, row)
+                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<R>\.work\t5\journey\src\journey\models.py", line 23, in _observe
+    accepted, history, _ = transfer(row["branch"], Path(tmp), events, answer)
+                           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<R>\.work\t5\journey\src\journey\handoff.py", line 83, in transfer
+    result = worker("handoff", [branch], root)
+  File "<R>\.work\t5\journey\src\journey\common.py", line 71, in worker
+    check(result["pid"] == pid and result["parent"] == os.getpid(), "worker identity")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<R>\.work\t5\journey\src\journey\common.py", line 21, in check
+    raise ValueError(reason)
+ValueError: worker identity

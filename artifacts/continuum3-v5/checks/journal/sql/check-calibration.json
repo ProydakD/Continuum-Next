@@ -1,0 +1,157 @@
+{
+  "started": "2026-12-25T04:28:16.209454+00:00",
+  "finished": "2026-12-25T04:29:00.430067+00:00",
+  "split": "check",
+  "seed": 272005,
+  "repeats": 3,
+  "panels": {
+    "128": {
+      "sha256": "3802ce95d4e4f9913e52c520ae35c960b04adb39eba555b56b81febc7904ed9c",
+      "ops": {
+        "put": 110,
+        "select": 67,
+        "withdraw": 18,
+        "impact": 3,
+        "facts": 2,
+        "changes": 5,
+        "reopen": 1,
+        "audit": 1
+      }
+    },
+    "512": {
+      "sha256": "9e80bae2dca082bba58ed64e10cc2d157412e8322f221aad208b98914287b359",
+      "ops": {
+        "put": 441,
+        "select": 141,
+        "withdraw": 71,
+        "impact": 13,
+        "facts": 8,
+        "changes": 17,
+        "reopen": 1,
+        "audit": 1
+      }
+    },
+    "4096": {
+      "sha256": "fcfb1d96d052e481deb9acbe116bd2cecc01d52213ccd326cbc70841bf70a2d2",
+      "ops": {
+        "put": 3527,
+        "select": 2158,
+        "withdraw": 569,
+        "impact": 110,
+        "facts": 64,
+        "changes": 129,
+        "reopen": 1,
+        "audit": 1
+      }
+    }
+  },
+  "python": "3.13.9",
+  "sqlite": "3.50.4",
+  "os": "Windows-11-10.0.26300-SP0",
+  "synchronous": "FULL",
+  "journal_mode": "WAL",
+  "runs": [
+    {
+      "size": 512,
+      "repeat": 1,
+      "cache": 128,
+      "wal_pages": 4096,
+      "elapsed_ns": 1373159100,
+      "cpu_ns": 546875000,
+      "closed_db_bytes": 249856,
+      "replies_sha256": "70c8f6c42bb1943a3f9a59f527b28c6f2d94e5bacf763ec4a2a58548c6637c60"
+    },
+    {
+      "size": 4096,
+      "repeat": 1,
+      "cache": 128,
+      "wal_pages": 4096,
+      "elapsed_ns": 10568655000,
+      "cpu_ns": 4031250000,
+      "closed_db_bytes": 1626112,
+      "replies_sha256": "8d21eddee06d6e21a6a9da86a843cba5292329a4f4d1feba657f73f1692d04cf"
+    },
+    {
+      "size": 128,
+      "repeat": 1,
+      "cache": 128,
+      "wal_pages": 4096,
+      "elapsed_ns": 311028400,
+      "cpu_ns": 125000000,
+      "closed_db_bytes": 77824,
+      "replies_sha256": "85bb9f3d8e77d849873185de178f410dabac41054b0a967c9187391eff7b195a"
+    },
+    {
+      "size": 4096,
+      "repeat": 2,
+      "cache": 128,
+      "wal_pages": 4096,
+      "elapsed_ns": 14430695400,
+      "cpu_ns": 4203125000,
+      "closed_db_bytes": 1626112,
+      "replies_sha256": "8d21eddee06d6e21a6a9da86a843cba5292329a4f4d1feba657f73f1692d04cf"
+    },
+    {
+      "size": 512,
+      "repeat": 2,
+      "cache": 128,
+      "wal_pages": 4096,
+      "elapsed_ns": 2280497800,
+      "cpu_ns": 593750000,
+      "closed_db_bytes": 249856,
+      "replies_sha256": "70c8f6c42bb1943a3f9a59f527b28c6f2d94e5bacf763ec4a2a58548c6637c60"
+    },
+    {
+      "size": 128,
+      "repeat": 2,
+      "cache": 128,
+      "wal_pages": 4096,
+      "elapsed_ns": 491422600,
+      "cpu_ns": 171875000,
+      "closed_db_bytes": 77824,
+      "replies_sha256": "85bb9f3d8e77d849873185de178f410dabac41054b0a967c9187391eff7b195a"
+    },
+    {
+      "size": 512,
+      "repeat": 3,
+      "cache": 128,
+      "wal_pages": 4096,
+      "elapsed_ns": 1551580200,
+      "cpu_ns": 562500000,
+      "closed_db_bytes": 249856,
+      "replies_sha256": "70c8f6c42bb1943a3f9a59f527b28c6f2d94e5bacf763ec4a2a58548c6637c60"
+    },
+    {
+      "size": 4096,
+      "repeat": 3,
+      "cache": 128,
+      "wal_pages": 4096,
+      "elapsed_ns": 11480619100,
+      "cpu_ns": 4203125000,
+      "closed_db_bytes": 1626112,
+      "replies_sha256": "8d21eddee06d6e21a6a9da86a843cba5292329a4f4d1feba657f73f1692d04cf"
+    },
+    {
+      "size": 128,
+      "repeat": 3,
+      "cache": 128,
+      "wal_pages": 4096,
+      "elapsed_ns": 1147224400,
+      "cpu_ns": 125000000,
+      "closed_db_bytes": 77824,
+      "replies_sha256": "85bb9f3d8e77d849873185de178f410dabac41054b0a967c9187391eff7b195a"
+    }
+  ],
+  "ranking": [
+    {
+      "cache": 128,
+      "wal_pages": 4096,
+      "median_ns": [
+        491422600,
+        1551580200,
+        11480619100
+      ],
+      "geomean_ns_per_write_in_flow": 3194858.2541609057
+    }
+  ]
+}

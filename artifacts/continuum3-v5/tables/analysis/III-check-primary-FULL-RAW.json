@@ -1,0 +1,90 @@
+{
+  "study": "III",
+  "model": "gpt-6.3-astra",
+  "contrasts": {
+    "III": [
+      "FULL",
+      "RAW"
+    ]
+  },
+  "descriptive": true,
+  "sha256": "eb42af744ed5f82a53a1232af8eff28e4afe8d15bca8248f2b857b882a542988",
+  "clusters": 4,
+  "weight_per_cluster": 0.25,
+  "metrics": {
+    "III": {
+      "goal": 0.05,
+      "tail": 0.025,
+      "n_clusters": 4,
+      "a": {
+        "arm": "FULL",
+        "raw_sum": 193,
+        "assigned": 568,
+        "completed": 193,
+        "completion": 0.3397887323943662,
+        "cluster_mean_completion": 0.317948717948718,
+        "completion_weight_assumed_equal_in_clusters": false,
+        "raw_per_assigned": 0.3397887323943662,
+        "raw_accuracy_if_completed": 1.0,
+        "mean_of_clusters": 0.317948717948718,
+        "missing": {
+          "prepared+prepared": 375
+        }
+      },
+      "b": {
+        "arm": "RAW",
+        "raw_sum": 193,
+        "assigned": 568,
+        "completed": 193,
+        "completion": 0.3397887323943662,
+        "cluster_mean_completion": 0.317948717948718,
+        "completion_weight_assumed_equal_in_clusters": false,
+        "raw_per_assigned": 0.3397887323943662,
+        "raw_accuracy_if_completed": 1.0,
+        "mean_of_clusters": 0.317948717948718,
+        "missing": {
+          "prepared+prepared": 375
+        }
+      },
+      "interval": [
+        -0.6633902285494884,
+        0.6633902285494884
+      ],
+      "effect": 0.0,
+      "decision": "inconclusive",
+      "different_clusters": 0,
+      "bootstrap": {
+        "seeds": [
+          5272501,
+          5272502
+        ],
+        "attempts": [
+          {
+            "draws_per_seed": 50000,
+            "intervals": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        ],
+        "envelope": null,
+        "status": "unstable_or_degenerate"
+      },
+      "method": "bounded_pair_e_inversion",
+      "missing_extremes": [
+        -0.6820512820512821,
+        0.6820512820512821
+      ],
+      "ceiling_at_observed_baseline": 0.6820512820512821,
+      "harm_supported": false
+    }
+  },
+  "statistical_targets_met": null,
+  "requires_external_safety_and_design_checks": true
+}

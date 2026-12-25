@@ -1,0 +1,90 @@
+{
+    "os":  {
+               "Caption":  "Майкрософт Windows 11 Pro",
+               "Version":  "10.0.26300",
+               "BuildNumber":  "26300",
+               "TotalVisibleMemorySize":  66805624,
+               "FreePhysicalMemory":  26496632
+           },
+    "process_groups":  [
+                           {
+                               "type":  "other",
+                               "count":  459,
+                               "bytes":  25558048768
+                           },
+                           {
+                               "type":  "codex",
+                               "count":  5,
+                               "bytes":  2016370688
+                           },
+                           {
+                               "type":  "com.docker.backend",
+                               "count":  2,
+                               "bytes":  277417984
+                           },
+                           {
+                               "type":  "java",
+                               "count":  2,
+                               "bytes":  133574656
+                           },
+                           {
+                               "type":  "node",
+                               "count":  35,
+                               "bytes":  2208845824
+                           },
+                           {
+                               "type":  "python",
+                               "count":  17,
+                               "bytes":  1592668160
+                           },
+                           {
+                               "type":  "vmmemWSL",
+                               "count":  1,
+                               "bytes":  1788792832
+                           },
+                           {
+                               "type":  "webstorm64",
+                               "count":  1,
+                               "bytes":  3859578880
+                           },
+                           {
+                               "type":  "wslhost",
+                               "count":  4,
+                               "bytes":  49987584
+                           }
+                       ],
+    "docker":  "Docker Desktop 6.18.58.1-microsoft-standard-WSL2 29.9.3 20 33499746304 overlayfs",
+    "disk":  [
+                 {
+                     "MediaType":  "SSD",
+                     "BusType":  "NVMe",
+                     "Size":  512110190592,
+                     "HealthStatus":  "Healthy"
+                 },
+                 {
+                     "MediaType":  "Unspecified",
+                     "BusType":  "USB",
+                     "Size":  30765219840,
+                     "HealthStatus":  "Healthy"
+                 },
+                 {
+                     "MediaType":  "SSD",
+                     "BusType":  "NVMe",
+                     "Size":  1024209543168,
+                     "HealthStatus":  "Healthy"
+                 },
+                 {
+                     "MediaType":  "Unspecified",
+                     "BusType":  "USB",
+                     "Size":  62537072640,
+                     "HealthStatus":  "Healthy"
+                 }
+             ],
+    "power":  "GUID схемы питания: 381b4222-f694-41f0-9685-ff5bb260df2e  (Сбалансированная)",
+    "cpu":  {
+                "Name":  "13th Gen Intel(R) Core(TM) i7-13650HX",
+                "NumberOfCores":  14,
+                "NumberOfLogicalProcessors":  20,
+                "LoadPercentage":  1
+            }
+}

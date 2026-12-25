@@ -1,0 +1,86 @@
+{
+  "study": "VI",
+  "model": "gpt-6.2-sol",
+  "contrasts": {
+    "VI": [
+      "FULL",
+      "SQL"
+    ]
+  },
+  "descriptive": true,
+  "sha256": "084fbe6d99bfa1acfb7c2115d60e9500efc74096be688ce40d86541e40f421e2",
+  "clusters": 1,
+  "weight_per_cluster": 1.0,
+  "metrics": {
+    "VI": {
+      "goal": 0.05,
+      "tail": 0.025,
+      "n_clusters": 1,
+      "a": {
+        "arm": "FULL",
+        "raw_sum": 1,
+        "assigned": 1,
+        "completed": 1,
+        "completion": 1.0,
+        "cluster_mean_completion": 1.0,
+        "completion_weight_assumed_equal_in_clusters": false,
+        "raw_per_assigned": 1.0,
+        "raw_accuracy_if_completed": 1.0,
+        "mean_of_clusters": 1.0,
+        "missing": {}
+      },
+      "b": {
+        "arm": "SQL",
+        "raw_sum": 1,
+        "assigned": 1,
+        "completed": 1,
+        "completion": 1.0,
+        "cluster_mean_completion": 1.0,
+        "completion_weight_assumed_equal_in_clusters": false,
+        "raw_per_assigned": 1.0,
+        "raw_accuracy_if_completed": 1.0,
+        "mean_of_clusters": 1.0,
+        "missing": {}
+      },
+      "interval": [
+        -0.986573755125697,
+        0.986573755125697
+      ],
+      "effect": 0.0,
+      "decision": "inconclusive",
+      "different_clusters": 0,
+      "bootstrap": {
+        "seeds": [
+          5272501,
+          5272502
+        ],
+        "attempts": [
+          {
+            "draws_per_seed": 50000,
+            "intervals": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        ],
+        "envelope": null,
+        "status": "unstable_or_degenerate"
+      },
+      "method": "bounded_pair_e_inversion",
+      "missing_extremes": [
+        0.0,
+        0.0
+      ],
+      "ceiling_at_observed_baseline": 0.0,
+      "harm_supported": false
+    }
+  },
+  "statistical_targets_met": null,
+  "requires_external_safety_and_design_checks": true
+}

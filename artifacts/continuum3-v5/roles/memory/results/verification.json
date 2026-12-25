@@ -1,0 +1,52 @@
+{
+  "started": "2026-12-25T04:37:35.545282+00:00",
+  "wheel": "continuum_next-2.7.2-py3-none-any.whl",
+  "sha256": "59b05fc3922d02ac58be38e0426da4c409baf29576ddc74dda4a97926eafbeb3",
+  "modules": 50,
+  "version": "2.7.2",
+  "package": {
+    "__init__.py": "b743af82cdff40ca0912583d4efc51c9326372979a55125d2caac7d1f2afb2aa",
+    "crash.py": "98dc204e990749008ddc6cd67028200f53dac6852d78157f6467f0472bf3cf2e",
+    "history.py": "344f89c469a0feccdc9d587bab476a3b59a2823488009560d07e86196c4cae66",
+    "journal.py": "5df381e9e4a0e7afc9ec57d19999ea045506d40cd4a29f7cb1cb30924d46a213",
+    "probe.py": "40fe9899fed2634ad5ba79c784ed7ed954b27a4108fb551db2f2ba99f7603fc5",
+    "README.md": "63d8692f190a5c9255d77754fc70e006b0aa7820b5c89632a7e7daad2a99507c",
+    "test_memory.py": "7704c9c85c348abdbf8da701537320f6c27de9eea7dae92102e315e2d12ed173"
+  },
+  "checks": [
+    {
+      "cmd": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "-v",
+        "memory.test_memory"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_audit_does_not_trust_in_memory_map (memory.test_memory.JournalTests.test_audit_does_not_trust_in_memory_map) ... ok\ntest_bulk_history_preserves_logical_ids_without_inventing_snapshots (memory.test_memory.JournalTests.test_bulk_history_preserves_logical_ids_without_inventing_snapshots) ... ok\ntest_exit_at_native_commit (memory.test_memory.JournalTests.test_exit_at_native_commit) ... ok\ntest_pagination_scopes_and_history (memory.test_memory.JournalTests.test_pagination_scopes_and_history) ... ok\ntest_rejects_bad_links_and_id_collision_without_revision (memory.test_memory.JournalTests.test_rejects_bad_links_and_id_collision_without_revision) ... ok\ntest_strict_context_dependency_and_alternative (memory.test_memory.JournalTests.test_strict_context_dependency_and_alternative) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 3.643s\n\nOK\n",
+      "finished": "2026-12-25T04:37:39.774215+00:00"
+    },
+    {
+      "cmd": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "memory.probe",
+        "results/rc4-open.json",
+        "../sql/results/dev-128.jsonl",
+        "../sql/results/check-128.jsonl"
+      ],
+      "exit": 0,
+      "stdout": "dev-128.jsonl {'rev': 128, 'ok': True} 5178605900 0.009817217409805214\ncheck-128.jsonl {'rev': 128, 'ok': True} 5650799500 0.008872602894510768\n",
+      "stderr": "",
+      "finished": "2026-12-25T04:37:51.850706+00:00"
+    }
+  ],
+  "probe_sha256": "9eba80c7db1ecfce44ff0e525553bffdefea5a1a6ab0e01b0e4f770140a709da"
+}

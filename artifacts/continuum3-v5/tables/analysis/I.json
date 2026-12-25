@@ -1,0 +1,161 @@
+{
+  "study": "I",
+  "model": null,
+  "contrasts": {
+    "I": [
+      "LINK",
+      "LAST"
+    ],
+    "I_guard": [
+      "LINK",
+      "LAST"
+    ]
+  },
+  "descriptive": false,
+  "sha256": "6a3ebc92306d58662e474a72ff18ba3d3459bd9f9ea3145614b561b0cae9c838",
+  "clusters": 512,
+  "weight_per_cluster": 0.001953125,
+  "metrics": {
+    "I": {
+      "goal": 0.03,
+      "tail": 0.0025,
+      "n_clusters": 512,
+      "a": {
+        "arm": "LINK",
+        "raw_sum": 808081,
+        "assigned": 638976,
+        "completed": 638976,
+        "completion": 1.0,
+        "cluster_mean_completion": 1.0,
+        "completion_weight_assumed_equal_in_clusters": false,
+        "raw_per_assigned": 1.2646500025040064,
+        "raw_accuracy_if_completed": null,
+        "mean_of_clusters": 1.2647534510797716,
+        "missing": {}
+      },
+      "b": {
+        "arm": "LAST",
+        "raw_sum": 821846,
+        "assigned": 638976,
+        "completed": 638976,
+        "completion": 1.0,
+        "cluster_mean_completion": 1.0,
+        "completion_weight_assumed_equal_in_clusters": false,
+        "raw_per_assigned": 1.2861922826522436,
+        "raw_accuracy_if_completed": null,
+        "mean_of_clusters": 1.2865230365224898,
+        "missing": {}
+      },
+      "interval": [
+        -0.0034844872016417208,
+        0.03625124729263494
+      ],
+      "effect": 0.016921255838186933,
+      "decision": "inconclusive",
+      "different_clusters": 512,
+      "bootstrap": {
+        "seeds": [
+          5272501,
+          5272502
+        ],
+        "attempts": [
+          {
+            "draws_per_seed": 50000,
+            "intervals": [
+              [
+                0.016509537832073318,
+                0.017337427150046603
+              ],
+              [
+                0.01651027675427441,
+                0.01734019689175803
+              ]
+            ]
+          }
+        ],
+        "envelope": [
+          0.016509537832073318,
+          0.01734019689175803
+        ],
+        "status": "stable"
+      },
+      "method": "bounded_pair_e_inversion",
+      "missing_extremes": [
+        0.016921255838186933,
+        0.016921255838186933
+      ],
+      "ceiling_at_observed_baseline": 0.22271115898318472,
+      "harm_supported": false
+    },
+    "I_guard": {
+      "goal": -0.02,
+      "tail": 0.0025,
+      "n_clusters": 512,
+      "a": {
+        "arm": "LINK",
+        "raw_sum": 106496,
+        "assigned": 106496,
+        "completed": 106496,
+        "completion": 1.0,
+        "cluster_mean_completion": 1.0,
+        "completion_weight_assumed_equal_in_clusters": false,
+        "raw_per_assigned": 1.0,
+        "raw_accuracy_if_completed": 1.0,
+        "mean_of_clusters": 1.0,
+        "missing": {}
+      },
+      "b": {
+        "arm": "LAST",
+        "raw_sum": 106496,
+        "assigned": 106496,
+        "completed": 106496,
+        "completion": 1.0,
+        "cluster_mean_completion": 1.0,
+        "completion_weight_assumed_equal_in_clusters": false,
+        "raw_per_assigned": 1.0,
+        "raw_accuracy_if_completed": 1.0,
+        "mean_of_clusters": 1.0,
+        "missing": {}
+      },
+      "interval": [
+        -0.011647307022528253,
+        0.011647307022528253
+      ],
+      "effect": 0.0,
+      "decision": "meets",
+      "different_clusters": 0,
+      "bootstrap": {
+        "seeds": [
+          5272501,
+          5272502
+        ],
+        "attempts": [
+          {
+            "draws_per_seed": 50000,
+            "intervals": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        ],
+        "envelope": null,
+        "status": "unstable_or_degenerate"
+      },
+      "method": "bounded_pair_e_inversion",
+      "missing_extremes": [
+        0.0,
+        0.0
+      ],
+      "ceiling_at_observed_baseline": 0.0,
+      "harm_supported": false
+    }
+  },
+  "statistical_targets_met": false,
+  "requires_external_safety_and_design_checks": true
+}

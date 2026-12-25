@@ -1,0 +1,107 @@
+{
+  "index": "bd08250e07ca8cc895e10bd0bc51d365ff05abec831e3f25bd88a43bef6d14ff",
+  "items": [
+    {
+      "archived_initial_issue": false,
+      "case": "vi-001",
+      "chronology": "prefix < issue < integration",
+      "edited_badges_before_first_comment": 0,
+      "family": "vf-01",
+      "prefix_len": 3,
+      "provenance": "b1e7e9f2487dee231f5a6107e874e1d07bbb7fd788d86694a48b5eb660312e55",
+      "split": "dev",
+      "task_sha256": "b640292a70081fea3f64b661cd2b295471378ba27193cb145c30a77f4c9f1bd9"
+    },
+    {
+      "archived_initial_issue": false,
+      "case": "vi-002",
+      "chronology": "prefix < issue < integration",
+      "edited_badges_before_first_comment": 0,
+      "family": "vf-02",
+      "prefix_len": 4,
+      "provenance": "ed9fba404a11fe659429e8ce5d7ed49c77298882933b2761bf4abe0f27ab78cd",
+      "split": "check",
+      "task_sha256": "dd7cf59540419686db3ea19bf4c14f04e1609567b7e692f1c673f15a887fb4dc"
+    },
+    {
+      "archived_initial_issue": false,
+      "case": "vi-005",
+      "chronology": "prefix < issue < integration",
+      "edited_badges_before_first_comment": 0,
+      "family": "vf-05",
+      "prefix_len": 4,
+      "provenance": "17f95ed8ce0395275360402388a5fe6d052bdbeb6068e46490b8966e7a761fed",
+      "split": "final",
+      "task_sha256": "c68deac642878a4e0256a6dd7ad093e803bb17f8e81bb828ffb4f0cf46467ae4"
+    },
+    {
+      "archived_initial_issue": false,
+      "case": "vi-003",
+      "chronology": "prefix < issue < integration",
+      "edited_badges_before_first_comment": 0,
+      "family": "vf-03",
+      "prefix_len": 4,
+      "provenance": "a20412501fe843974fd016010cffe8e0913a4db3ec037eb864e5ee6332394e51",
+      "split": "final",
+      "task_sha256": "eace4ca909a9a796125e65a407f7417363c6324e3d12c6820cdc8e2f5ae0b10b"
+    },
+    {
+      "archived_initial_issue": false,
+      "case": "vi-004",
+      "chronology": "prefix < issue < integration",
+      "edited_badges_before_first_comment": 0,
+      "family": "vf-04",
+      "prefix_len": 4,
+      "provenance": "2508dc330edda708cf47652a2cafd400dfa37bd72e8b24808b46e6cc067fe53a",
+      "split": "final",
+      "task_sha256": "e094911ed1a3c01fb03c2f32a70a114122baebb8be9a8921142cb8a00905fc03"
+    },
+    {
+      "archived_initial_issue": false,
+      "case": "vi-006",
+      "chronology": "prefix < issue < integration",
+      "edited_badges_before_first_comment": 0,
+      "family": "vf-06",
+      "prefix_len": 4,
+      "provenance": "58b67bf8f4963dab40dee46a9a019c2d6932023cf79be35af8f0493ce3f39337",
+      "split": "final",
+      "task_sha256": "599a4d4efaf2ee1e3a1cd7d7cd9ecbe696c39d94cc469091b377ff9fb10f011d"
+    },
+    {
+      "archived_initial_issue": false,
+      "case": "vi-007",
+      "chronology": "prefix < issue < integration",
+      "edited_badges_before_first_comment": 0,
+      "family": "vf-07",
+      "prefix_len": 4,
+      "provenance": "ca638de057a680ca5f1d693b6dace0b0683abe536790fac1b30e58f4d890421a",
+      "split": "final",
+      "task_sha256": "004e657daf8c56a95a8b50a4e652c2b2905f97ebbd6f1987e6df8d9dfbd3b2b4"
+    },
+    {
+      "archived_initial_issue": false,
+      "case": "vi-008",
+      "chronology": "prefix < issue < integration",
+      "edited_badges_before_first_comment": 0,
+      "family": "vf-08",
+      "prefix_len": 4,
+      "provenance": "83c4d45e632037a088b1ada2057a1bd0c76bfc6a8e6ab8347bcc056a766414f6",
+      "split": "final",
+      "task_sha256": "e1cad57bbc0b20dd88c87721f10d281fcd55ffadd18a5a82ddcac9f2b0741dbd"
+    }
+  ],
+  "pin": "f98a703c9acc09753890506e5c5a7c8324b7059e6da2bfefc56bd7b216f1653f",
+  "utc": "2026-12-25T05:19:07.436354+00:00",
+  "verified": {
+    "dev_files_checked": 1,
+    "families": {
+      "check": 1,
+      "dev": 1,
+      "final": 6
+    },
+    "prefix_events": 31,
+    "private_tasks_checked": 8,
+    "screened_groups": 46,
+    "tasks": 8
+  }
+}

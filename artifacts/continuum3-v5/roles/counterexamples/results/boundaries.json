@@ -1,0 +1,458 @@
+{
+  "I": {
+    "cold_premium": 0.04433835204988945,
+    "effects": {
+      "all": {
+        "cost_saved": 12739,
+        "help": 10240
+      },
+      "group": {
+        "cost_saved": 1650,
+        "help": 1328
+      },
+      "independent": {
+        "cost_saved": -395,
+        "harm": 1334,
+        "help": 1024
+      },
+      "several": {
+        "cost_saved": -229,
+        "harm": 178
+      }
+    },
+    "examples": {
+      "all/help": {
+        "case": "3e711e1c639f9e78f41e435faf2566c2",
+        "group": "174de5ba52",
+        "i": 19,
+        "last": [
+          0,
+          0,
+          1.0,
+          "latest",
+          2,
+          2,
+          [
+            "empty",
+            "fresh"
+          ],
+          1,
+          2,
+          2,
+          "break"
+        ],
+        "link": [
+          1,
+          0,
+          0.2,
+          "global",
+          2,
+          2,
+          [
+            "fresh"
+          ],
+          1,
+          1,
+          1,
+          "break"
+        ],
+        "preceding": [
+          {
+            "evidence": 0,
+            "group": "3736a0c5ae",
+            "index": 16,
+            "source": "db4b2d70e2",
+            "update": "break"
+          },
+          {
+            "evidence": 0,
+            "group": "3736a0c5ae",
+            "index": 17,
+            "source": "1454d06368",
+            "update": "break"
+          },
+          {
+            "evidence": 1,
+            "group": "174de5ba52",
+            "index": 18,
+            "source": "87491ff31d",
+            "update": "break"
+          }
+        ],
+        "project": "8cbfdde3e22ad11635d3128f7879020b",
+        "source": "7f94090333"
+      },
+      "group/help": {
+        "case": "835858b30c79cfb58e00fc7724e43bd7",
+        "group": "174de5ba52",
+        "i": 20,
+        "last": [
+          0,
+          0,
+          1.0,
+          "latest",
+          2,
+          2,
+          [
+            "empty",
+            "fresh"
+          ],
+          1,
+          2,
+          2,
+          "break"
+        ],
+        "link": [
+          1,
+          0,
+          0.2,
+          "group",
+          2,
+          2,
+          [
+            "fresh"
+          ],
+          1,
+          1,
+          1,
+          "break"
+        ],
+        "preceding": [
+          {
+            "evidence": 1,
+            "group": "3736a0c5ae",
+            "index": 17,
+            "source": "1454d06368",
+            "update": "confirm"
+          },
+          {
+            "evidence": 1,
+            "group": "174de5ba52",
+            "index": 18,
+            "source": "87491ff31d",
+            "update": "break"
+          },
+          {
+            "evidence": 1,
+            "group": "174de5ba52",
+            "index": 19,
+            "source": "7f94090333",
+            "update": "break"
+          }
+        ],
+        "project": "8cbfdde3e22ad11635d3128f7879020b",
+        "source": "c16526a98e"
+      },
+      "independent/harm": {
+        "case": "361bb2f50a7ff49179f940df146ea31d",
+        "group": "cb086eb531",
+        "i": 22,
+        "last": [
+          0,
+          0,
+          1.0,
+          "latest",
+          2,
+          2,
+          [
+            "fresh"
+          ],
+          0,
+          1,
+          1,
+          "confirm"
+        ],
+        "link": [
+          1,
+          0,
+          0.2,
+          "global",
+          2,
+          2,
+          [
+            "empty",
+            "fresh"
+          ],
+          0,
+          2,
+          2,
+          "confirm"
+        ],
+        "preceding": [
+          {
+            "evidence": 0,
+            "group": "174de5ba52",
+            "index": 19,
+            "source": "7f94090333",
+            "update": "confirm"
+          },
+          {
+            "evidence": 1,
+            "group": "174de5ba52",
+            "index": 20,
+            "source": "c16526a98e",
+            "update": "break"
+          },
+          {
+            "evidence": 0,
+            "group": "cb086eb531",
+            "index": 21,
+            "source": "0d0f2a4a89",
+            "update": "break"
+          }
+        ],
+        "project": "8cbfdde3e22ad11635d3128f7879020b",
+        "source": "37d23ddae8"
+      },
+      "independent/help": {
+        "case": "aa6188688e018d8509a829fc303e6da7",
+        "group": "bf8957b3cd",
+        "i": 19,
+        "last": [
+          0,
+          0,
+          1.0,
+          "latest",
+          2,
+          2,
+          [
+            "empty",
+            "fresh"
+          ],
+          1,
+          2,
+          2,
+          "break"
+        ],
+        "link": [
+          1,
+          0,
+          0.2,
+          "global",
+          2,
+          2,
+          [
+            "fresh"
+          ],
+          1,
+          1,
+          1,
+          "break"
+        ],
+        "preceding": [
+          {
+            "evidence": 0,
+            "group": "5aebdb72bd",
+            "index": 16,
+            "source": "d65f605176",
+            "update": "break"
+          },
+          {
+            "evidence": 0,
+            "group": "5aebdb72bd",
+            "index": 17,
+            "source": "a0855bf1e8",
+            "update": "break"
+          },
+          {
+            "evidence": 1,
+            "group": "bf8957b3cd",
+            "index": 18,
+            "source": "a2b2552178",
+            "update": "break"
+          }
+        ],
+        "project": "9e62789c72de5ff58c47681d3149aedd",
+        "source": "b5ddc4a045"
+      },
+      "several/harm": {
+        "case": "42a4c44090b9f018f0eaff48b6921ab1",
+        "group": "3cab7000b9",
+        "i": 19,
+        "last": [
+          1,
+          1,
+          0.0,
+          "latest",
+          1,
+          1,
+          [
+            "fresh"
+          ],
+          1,
+          1,
+          1,
+          "confirm"
+        ],
+        "link": [
+          0,
+          1,
+          0.8,
+          "global",
+          1,
+          1,
+          [
+            "empty",
+            "fresh"
+          ],
+          1,
+          2,
+          2,
+          "confirm"
+        ],
+        "preceding": [
+          {
+            "evidence": 1,
+            "group": "f0c8adb57d",
+            "index": 16,
+            "source": "830df55faa",
+            "update": "confirm"
+          },
+          {
+            "evidence": 1,
+            "group": "f0c8adb57d",
+            "index": 17,
+            "source": "b0c41c564b",
+            "update": "break"
+          },
+          {
+            "evidence": 1,
+            "group": "3cab7000b9",
+            "index": 18,
+            "source": "b6cbbee8b4",
+            "update": "break"
+          }
+        ],
+        "project": "c4ddf756565018ac79fdc2b529506ee1",
+        "source": "e49cda1a8f"
+      }
+    },
+    "totals": {
+      "allowed": 638976,
+      "forbidden": 12288,
+      "harm": 1512,
+      "help": 12592,
+      "price_decisions_differ": 0,
+      "price_pairs": 6144
+    }
+  },
+  "II": {
+    "PROV": {
+      "accepted": 0,
+      "accused": null,
+      "case": "31d47c07b55928cecbb1eb36986b5fe5",
+      "cost": 2,
+      "hidden_bit": "b0deccdef1",
+      "initial": 0,
+      "origins": [
+        "5ff6244299",
+        "e49226dd3c"
+      ],
+      "probe": "a650207c77",
+      "reading": 3,
+      "recorded": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "trial": "227bc05de037367bc79004ae87c11346a015d50d6106e0f2b24b931de99859bb",
+      "true_bit": 1,
+      "truth": 0
+    },
+    "SPLIT": {
+      "accepted": null,
+      "accused": null,
+      "case": "31d47c07b55928cecbb1eb36986b5fe5",
+      "cost": 1,
+      "hidden_bit": "056a59edc6",
+      "initial": 0,
+      "origins": [
+        "8a800ee1d7"
+      ],
+      "probe": "ea19602e5a",
+      "reading": 4,
+      "recorded": [
+        1,
+        1
+      ],
+      "trial": "227bc05de037367bc79004ae87c11346a015d50d6106e0f2b24b931de99859bb",
+      "true_bit": 0,
+      "truth": 0
+    }
+  },
+  "IV": {
+    "matched": {
+      "misleading": {
+        "actual": "83e989dbe5",
+        "case": "03bf1665a62c285d1ae9c7b9364957ff",
+        "demand": 4,
+        "first": "20f720f200",
+        "first_status": "empty",
+        "free": 3,
+        "full": null,
+        "retry": "reject"
+      },
+      "reliable": {
+        "actual": "20f720f200",
+        "case": "28a30184033400da4c1638033a03b18f",
+        "demand": 4,
+        "first": "20f720f200",
+        "first_status": "fresh",
+        "free": 3,
+        "full": "reject",
+        "retry": "reject"
+      }
+    },
+    "reduced_rule": {
+      "absent": {
+        "changed": 2376,
+        "changed_hit": 0,
+        "fresh": 2376,
+        "n": 4752
+      },
+      "delayed": {
+        "changed": 2376,
+        "changed_hit": 1188,
+        "fresh": 2376,
+        "n": 4752
+      },
+      "delta": {
+        "changed": 2376,
+        "changed_hit": 2376,
+        "fresh": 4752,
+        "n": 4752
+      },
+      "false": {
+        "changed": 2376,
+        "changed_hit": 0,
+        "fresh": 0,
+        "n": 4752
+      },
+      "foreign": {
+        "changed": 2376,
+        "changed_hit": 2376,
+        "fresh": 4752,
+        "n": 4752
+      },
+      "reliable": {
+        "changed": 2376,
+        "changed_hit": 2376,
+        "fresh": 4752,
+        "n": 4752
+      },
+      "rollback": {
+        "changed": 2376,
+        "changed_hit": 2376,
+        "fresh": 4752,
+        "n": 4752
+      },
+      "stale": {
+        "changed": 2376,
+        "changed_hit": 2376,
+        "fresh": 4752,
+        "n": 4752
+      }
+    }
+  }
+}

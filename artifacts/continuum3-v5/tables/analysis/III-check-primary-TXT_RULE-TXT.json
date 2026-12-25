@@ -1,0 +1,91 @@
+{
+  "study": "III",
+  "model": "gpt-6.3-astra",
+  "contrasts": {
+    "III": [
+      "TXT_RULE",
+      "TXT"
+    ]
+  },
+  "descriptive": true,
+  "sha256": "49d7d12d6b334242d78d253ee201776713df69d8989272aeb508009fc1d082ab",
+  "clusters": 4,
+  "weight_per_cluster": 0.25,
+  "metrics": {
+    "III": {
+      "goal": 0.05,
+      "tail": 0.025,
+      "n_clusters": 4,
+      "a": {
+        "arm": "TXT_RULE",
+        "raw_sum": 193,
+        "assigned": 568,
+        "completed": 193,
+        "completion": 0.3397887323943662,
+        "cluster_mean_completion": 0.317948717948718,
+        "completion_weight_assumed_equal_in_clusters": false,
+        "raw_per_assigned": 0.3397887323943662,
+        "raw_accuracy_if_completed": 1.0,
+        "mean_of_clusters": 0.317948717948718,
+        "missing": {
+          "prepared+prepared": 375
+        }
+      },
+      "b": {
+        "arm": "TXT",
+        "raw_sum": 568,
+        "assigned": 568,
+        "completed": 568,
+        "completion": 1.0,
+        "cluster_mean_completion": 1.0,
+        "completion_weight_assumed_equal_in_clusters": false,
+        "raw_per_assigned": 1.0,
+        "raw_accuracy_if_completed": 1.0,
+        "mean_of_clusters": 1.0,
+        "missing": {}
+      },
+      "interval": [
+        -0.8930930007836437,
+        0.4338274579833197
+      ],
+      "effect": -0.6820512820512821,
+      "decision": "inconclusive",
+      "different_clusters": 4,
+      "bootstrap": {
+        "seeds": [
+          5272501,
+          5272502
+        ],
+        "attempts": [
+          {
+            "draws_per_seed": 50000,
+            "intervals": [
+              [
+                -0.6963141025641026,
+                -0.666826923076923
+              ],
+              [
+                -0.6963141025641026,
+                -0.666826923076923
+              ]
+            ]
+          }
+        ],
+        "envelope": [
+          -0.6963141025641026,
+          -0.666826923076923
+        ],
+        "status": "stable"
+      },
+      "method": "bounded_pair_e_inversion",
+      "missing_extremes": [
+        -0.6820512820512821,
+        0.0
+      ],
+      "ceiling_at_observed_baseline": 0.0,
+      "harm_supported": false
+    }
+  },
+  "statistical_targets_met": null,
+  "requires_external_safety_and_design_checks": true
+}

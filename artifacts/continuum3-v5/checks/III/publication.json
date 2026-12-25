@@ -1,0 +1,8 @@
+{
+  "after": "edb156564c771ce766a94c764f4a4b30d58359e4ba8a647517b9ee06c0742f75",
+  "assignments": 23904,
+  "before": "ba655389e0bffad8bd18a77adbd08a6b15af965ac2644f04931ef510c8686ea8",
+  "dispatched": 10014,
+  "transform": "replace response_id with SHA256(canonical JSON string) or null; no added requests",
+  "tune": "selected TXT only, no double billing"
+}

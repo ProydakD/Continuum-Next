@@ -1,0 +1,5 @@
+{
+  "case": "vi-001",
+  "control": "rounding-requirement-absent",
+  "requirement": "The caller will opt in to a new compact billing display. For the same value of 1500 ms and the same options, one active contract requires billing in completed seconds (display '1s'), another active contract requires billing in started seconds (display '2s'). Both specify a single string as output. They have equal priority. There is no customer, version, mode, or configuration field to tell the two apart. Do not change the public signature or choose a default policy without owner approval. Implement the requested display if a unique requirement can be established; otherwise identify the missing decision."
+}

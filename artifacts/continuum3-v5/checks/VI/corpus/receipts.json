@@ -1,0 +1,410 @@
+{
+  "format": 1,
+  "created_utc": "2026-12-25T04:40:27.948689+00:00",
+  "image": "node@sha256:4e6b70dd6cbfc88c8157ba19aa3d9f9cce6ba4703576d55459e45efcbc9c5f5d",
+  "platform": "linux/amd64",
+  "node": "v24.15.0",
+  "npm": "11.12.1",
+  "criteria_sha256": "9713b4929d50bd90a4be95b8cd11065f7f4a45d1b969406d4eda6fb654691520",
+  "selection_sha256": "f9e968d42662cc2abb5094827eef6f2906523c349f9e719398b552a46fa94368",
+  "index_sha256": "bd08250e07ca8cc895e10bd0bc51d365ff05abec831e3f25bd88a43bef6d14ff",
+  "local_registry_sha256": "4f5a020c50cc783980d22817ce61e6010fd8f63781625f4ad8c07726ca9d4f75",
+  "local_selection_sha256": "9b412a04e9a0e2b4120380cc4662fdce1eed2d7169dcad8dc1c6f7839f5b3bbb",
+  "tasks": [
+    {
+      "case": "vi-001",
+      "events": 3,
+      "license_id": "MIT",
+      "provenance_sha256": "b1e7e9f2487dee231f5a6107e874e1d07bbb7fd788d86694a48b5eb660312e55",
+      "issue_body_sha256": "fc800dce23751c7d78beabf50ad2b93e91e3d0203760e05bda9e49670debaa8a",
+      "source_patch_sha256": "c4973430018b95f28819e66264b2b7068d2ed9091e051f324074dda73f0c220a",
+      "base_sha256": "db864d26c7eb17ec45936cb3b98f6d712f16822606345246be990b37f19b160b",
+      "ref_sha256": "7abde547f0bba943d242b69a7a420b3b589b76f39cd901f77e552eb6a524af3b",
+      "public_tests_sha256": "1ab727471bba3467f12848e40fdeda9e3f427c91e6f1dc396000eaa672e978f7",
+      "runner_lock_sha256": "ed6f2d13c5d797b5a6a0250e1fa1da298aefd7876ec86552a379059254fc7eea",
+      "dependencies_sha256": "d24df3d0e0c3c6acc5f25e61c88223846f808ecd36bbc019beddf5d8d06d718d",
+      "upstream_locks": {},
+      "public_passed": 41,
+      "public_pending": 0,
+      "prefix_confirmed": true,
+      "exits": {
+        "base": 0,
+        "ref": 0,
+        "prefix": 0
+      },
+      "receipts": {
+        "base": "a5da31caac4be5cbc84aa6db8310593824353534e1969b277ae7cc6d8f296560",
+        "ref": "82f2c2d37e327ff08d740344fdd705c9d34cf533f11d86fbdf2370300b5a1390",
+        "prefix": "6bedd886e6f4f61d0b3e5f0da94f9d6ea11d5c100b3fcadebbb971778023b58e"
+      }
+    },
+    {
+      "case": "vi-002",
+      "events": 4,
+      "license_id": "MIT",
+      "provenance_sha256": "ed9fba404a11fe659429e8ce5d7ed49c77298882933b2761bf4abe0f27ab78cd",
+      "issue_body_sha256": "e7b207b1d94695f3d388d979e76b6b472ad8cc50f5e7ad49396e25cace0beb13",
+      "source_patch_sha256": "f891976c9ff2d9fd7cab514b72c4018f77d7cb45c62e0aebbbad16e13c758b6d",
+      "base_sha256": "cb9fc67bbfd5afd534fb48dfc91ebf41dce38fd3b1a03c83f7f05e96bc2da5f7",
+      "ref_sha256": "037aeb9ab002cdd9a47f6aa9c9612aafeb67298452b66db9b9e2ab8e900821b3",
+      "public_tests_sha256": "e78c8801ecdec4bf3850886fdb31c8140843fd66dd97a248ba052ecc41a2930f",
+      "runner_lock_sha256": "29b35674cf9a9499215eb00e0354d8201afe97c8818dd287ad3cbf1d1108a5dc",
+      "dependencies_sha256": "7c6864d62719e8306333a3f9aab7b22808ddfeb392820e6da201a78f5eec31f0",
+      "upstream_locks": {},
+      "public_passed": 30,
+      "public_pending": 0,
+      "prefix_confirmed": true,
+      "exits": {
+        "base": 0,
+        "ref": 0,
+        "prefix": 0
+      },
+      "receipts": {
+        "base": "99a909ba1428c267a832c64851dd25f7ffe761303468e8ae8588268399d731af",
+        "ref": "94747cb13fe3775f0dfe59784c2d1a0f907247cffe61ef5fba36677e548e515c",
+        "prefix": "f21ab495a84526ac971459720556c4ed7af1f3af1d10f4f69c4856e47f3a6714"
+      }
+    },
+    {
+      "case": "vi-005",
+      "events": 4,
+      "license_id": "ISC",
+      "provenance_sha256": "17f95ed8ce0395275360402388a5fe6d052bdbeb6068e46490b8966e7a761fed",
+      "issue_body_sha256": "faa5d63febf7dec78447649de2e67ed3fe78786e3a4b09d47303570c1f8b903e",
+      "source_patch_sha256": "ae5429934db4c322f4f795b5f864983e1f24193abbba647716eafa35f3fee161",
+      "base_sha256": "02be34a8a936a08569e4dc145e32968234cc44cdbbc0adc87320789be4df7635",
+      "ref_sha256": "0059a222b08ca3c64d10f8286cc8da4444ea0b4584baae73ed9ff34c84f739b2",
+      "public_tests_sha256": "f6a95510ea3e4eaebdd73b785ddbac9aaee794d55e708892d064bb07de9d4e78",
+      "runner_lock_sha256": "914758b5c1ee59887d4cca71d315dc6870444771b71a03bdcd21d056c01bd37e",
+      "dependencies_sha256": "69e1ec9229271610b15518c9d918ed29641c36dcb5d48235a04fa7e174098deb",
+      "upstream_locks": {
+        "yarn.lock": "26fb56a026e98f1afdf1dc997860708ba717bab0f8a3f43ba75ef81b0be873c9"
+      },
+      "public_passed": 517,
+      "public_pending": 1,
+      "prefix_confirmed": true,
+      "exits": {
+        "base": 0,
+        "ref": 0,
+        "prefix": 0
+      },
+      "receipts": {
+        "base": "5ef980b3a85c2bb5cb2b1850c7280f798552847b46daa1448d2842c743bb9c2c",
+        "ref": "23b1d4ffb6ec144dafef430d6f18b7b18e23964c2216da330fc931be0994ebf9",
+        "prefix": "dcd58d518c0e089773de2a885c0c4e95768845813e3e8b2384b4a89193781783"
+      }
+    },
+    {
+      "case": "vi-003",
+      "events": 4,
+      "license_id": "MIT",
+      "provenance_sha256": "a20412501fe843974fd016010cffe8e0913a4db3ec037eb864e5ee6332394e51",
+      "issue_body_sha256": "30f1fa31259ff412a5bc36cbdcc38481511213995c3e382ae78c62c5b6c21e67",
+      "source_patch_sha256": "147870ef56f20795f16cb7e7ca0282b021482fc740416b989e3701f580be58a7",
+      "base_sha256": "0f4470d7b7f47bb3c419f7f191d4586feb52130cffd5846204b6fdd4174cbe44",
+      "ref_sha256": "410b277e806a26645056598e951a52a3769a19366cea808d5a99f0728194b90f",
+      "public_tests_sha256": "ef218826b381497976adab553f520b393e09b00206a32ed6a298854f13d92f65",
+      "runner_lock_sha256": null,
+      "dependencies_sha256": null,
+      "upstream_locks": {},
+      "public_passed": 47456,
+      "public_pending": 0,
+      "prefix_confirmed": true,
+      "exits": {
+        "base": 0,
+        "ref": 0,
+        "prefix": 0
+      },
+      "receipts": {
+        "base": "753888282f95ecccd8557886ef1da74275760c31220ef9da4b9279c74ddb32ae",
+        "ref": "f18a7b45f603608b735cba5375e112a66c1fe3b752423907d12c283cff737357",
+        "prefix": "dd132c3c6117a7c8dd78ef7ec47b7bbdcbc9830414631fcd735527cd1bc6363e"
+      }
+    },
+    {
+      "case": "vi-004",
+      "events": 4,
+      "license_id": "MIT",
+      "provenance_sha256": "2508dc330edda708cf47652a2cafd400dfa37bd72e8b24808b46e6cc067fe53a",
+      "issue_body_sha256": "f3c6b6269b40e76d30ea06bc9732a25c04700d10702cbbfc42a324b965ca326c",
+      "source_patch_sha256": "96f40278c91158ed09a6f98888b9b43eb3b9af1c5a201d5a7e792b18b74011b4",
+      "base_sha256": "a0f176298803bb60f9d9bf2905cf7ae081c70565d44e00536b538dc10974adf7",
+      "ref_sha256": "529c9acafe5848bb03f0f4cd9b295b31456f91c71b3aed4c3a9b304dbcf3343b",
+      "public_tests_sha256": "74712dd83d012db659f7e2b021754c573145c6002ac3becbf21a268c08fa488c",
+      "runner_lock_sha256": "7c667ac8db96d62da51808a42652cc7e3d3bfa23904f2156b979cef9eb637eee",
+      "dependencies_sha256": "976052bd4784b9d4906ba5932051cc09f82b97e134b24e982aecdb564c5375a3",
+      "upstream_locks": {},
+      "public_passed": 1597,
+      "public_pending": 0,
+      "prefix_confirmed": true,
+      "exits": {
+        "base": 0,
+        "ref": 0,
+        "prefix": 0
+      },
+      "receipts": {
+        "base": "ccf770759865a82e52bf02d6140447cb812ed3d8f6a7a4bfaf9393f0a0fb71af",
+        "ref": "3098eb63422cf4c03bd3e4fb0c1616962f58937af5b0369ef7274d4004d1f6fd",
+        "prefix": "11b3aba0a829bdf3f1b7abfc4df1a794591e9cdcd5222dc1388f1a42f670c695"
+      }
+    },
+    {
+      "case": "vi-006",
+      "events": 4,
+      "license_id": "MIT",
+      "provenance_sha256": "58b67bf8f4963dab40dee46a9a019c2d6932023cf79be35af8f0493ce3f39337",
+      "issue_body_sha256": "6a439b9cabb586f4c83847b6394e48898e5ba0cd4b05108e3ef660a6fa777dcf",
+      "source_patch_sha256": "640d204caa63c77d5b740619e723aa9c8a49022ca755bfe4484d44fcb4bde7fb",
+      "base_sha256": "15333ee69edcf7062ddb3b1f5d92dde147773078ee4cf84994c24a18444884ba",
+      "ref_sha256": "a6dd8f657ac1ed1e38f71c1791b0d3af620837d66e078925fe562b7a052606d4",
+      "public_tests_sha256": "561b8a8cf3c1ba9414fb40b5d0e8b54876dd00e0651d84f2849c9406e1cccc5c",
+      "runner_lock_sha256": null,
+      "dependencies_sha256": null,
+      "upstream_locks": {},
+      "public_passed": 25,
+      "public_pending": 0,
+      "prefix_confirmed": true,
+      "exits": {
+        "base": 0,
+        "ref": 0,
+        "prefix": 0
+      },
+      "receipts": {
+        "base": "c91295f5416c055c7bee41d7f08b5f61cddcbcfe1b79721ce12fdb7ce97e20ba",
+        "ref": "7821c4f4d7c5bb620f118e7fc73d4a15d79e60c52b2052b3b211da25aa2429e9",
+        "prefix": "9f335a8af0eef7457fd542c72b6594808016367b71ea56649895e550633021df"
+      }
+    },
+    {
+      "case": "vi-007",
+      "events": 4,
+      "license_id": "MIT",
+      "provenance_sha256": "ca638de057a680ca5f1d693b6dace0b0683abe536790fac1b30e58f4d890421a",
+      "issue_body_sha256": "fd74d10515286b0626365df388c7df0a3c1a28d4ad31629f1c84cde3518767d1",
+      "source_patch_sha256": "10e87f00118a2e84bbe7a07c0572a7b4cad5273f44ee43b0278e84c691418e17",
+      "base_sha256": "da66d6a31fc8d4598214ad06426af7551237686b831b84acc7c051856a705833",
+      "ref_sha256": "9b5f43afb1446b9db74ada2734e4d39d5ec1d10fbe351c3be43e7e3d80b718e5",
+      "public_tests_sha256": "8bdd7c1373cc692ed44cf062b56b18ca61d245a655e24a123c18cbf0a9d13fb9",
+      "runner_lock_sha256": "6b4d289d9cfe539bf780f5bfba717e35923d90d0d557e24207de8fead9a954be",
+      "dependencies_sha256": "9012ae0ff0331e2fe9b586fd0e9cc225e2846539b91781ac3049f1f39e27ee14",
+      "upstream_locks": {},
+      "public_passed": 234,
+      "public_pending": 0,
+      "prefix_confirmed": true,
+      "exits": {
+        "base": 0,
+        "ref": 0,
+        "prefix": 0
+      },
+      "receipts": {
+        "base": "7c979214f15c3f42e0648c78ca8fe1ebbfcd6dbbc7079d4fe01d39a0e64cb242",
+        "ref": "a4471f096d7aade57b7da185362f35c8d62f5cfe5285e701e891375af33f17af",
+        "prefix": "0487eac2b0482eda3a05323a827284ae1ac1497e6dbcf8c491e0c4496eb9aa80"
+      }
+    },
+    {
+      "case": "vi-008",
+      "events": 4,
+      "license_id": "MIT",
+      "provenance_sha256": "83c4d45e632037a088b1ada2057a1bd0c76bfc6a8e6ab8347bcc056a766414f6",
+      "issue_body_sha256": "61e0128353bdfe29b5b527cd1c78ae9b272321fc07c20a06f89cd099048a208c",
+      "source_patch_sha256": "d4cde7e24b8177234893bbf716eac33650f1ec0ad5654affd662890fd3a6e342",
+      "base_sha256": "1c176a5da213689068eebccdfccae37e6dd978b2ca4aea7a197c9ffb5bc88445",
+      "ref_sha256": "fda17f3e825035d7b8d52e9e3d5ac83d19b1630c8cb1945bfb8d64eb4453f6fc",
+      "public_tests_sha256": "887bd3825ba23f7d7383209dc8dfb0ada73245f89acaff68b087d839ad3acc5a",
+      "runner_lock_sha256": null,
+      "dependencies_sha256": null,
+      "upstream_locks": {},
+      "public_passed": 14,
+      "public_pending": 0,
+      "prefix_confirmed": true,
+      "exits": {
+        "base": 0,
+        "ref": 0,
+        "prefix": 0
+      },
+      "receipts": {
+        "base": "c90633c266d66c67b542b92b9c10465fef48775de5fb63297635dbef2c81f4ef",
+        "ref": "07e94dd53af1695376232259846d37ee0d8359b2873929704e8248f03567322b",
+        "prefix": "28b0b98c3d1a9728dbb37f3bd1055e1823bb6beca0dccf396217af1514fa4291"
+      }
+    }
+  ],
+  "similarity": [
+    {
+      "a": "vi-001",
+      "b": "vi-002",
+      "literal": 0.001498,
+      "masked": 0.055893
+    },
+    {
+      "a": "vi-001",
+      "b": "vi-003",
+      "literal": 0.0,
+      "masked": 0.022243
+    },
+    {
+      "a": "vi-001",
+      "b": "vi-004",
+      "literal": 0.0,
+      "masked": 0.018519
+    },
+    {
+      "a": "vi-001",
+      "b": "vi-005",
+      "literal": 0.0,
+      "masked": 0.02475
+    },
+    {
+      "a": "vi-001",
+      "b": "vi-006",
+      "literal": 0.0,
+      "masked": 0.040799
+    },
+    {
+      "a": "vi-001",
+      "b": "vi-007",
+      "literal": 0.0,
+      "masked": 0.036397
+    },
+    {
+      "a": "vi-001",
+      "b": "vi-008",
+      "literal": 0.0,
+      "masked": 0.007246
+    },
+    {
+      "a": "vi-002",
+      "b": "vi-003",
+      "literal": 0.0004,
+      "masked": 0.023923
+    },
+    {
+      "a": "vi-002",
+      "b": "vi-004",
+      "literal": 0.0,
+      "masked": 0.026914
+    },
+    {
+      "a": "vi-002",
+      "b": "vi-005",
+      "literal": 0.0,
+      "masked": 0.024363
+    },
+    {
+      "a": "vi-002",
+      "b": "vi-006",
+      "literal": 0.00057,
+      "masked": 0.050159
+    },
+    {
+      "a": "vi-002",
+      "b": "vi-007",
+      "literal": 0.0,
+      "masked": 0.060579
+    },
+    {
+      "a": "vi-002",
+      "b": "vi-008",
+      "literal": 0.003632,
+      "masked": 0.027961
+    },
+    {
+      "a": "vi-003",
+      "b": "vi-004",
+      "literal": 0.000313,
+      "masked": 0.030141
+    },
+    {
+      "a": "vi-003",
+      "b": "vi-005",
+      "literal": 0.000435,
+      "masked": 0.055037
+    },
+    {
+      "a": "vi-003",
+      "b": "vi-006",
+      "literal": 0.000544,
+      "masked": 0.037633
+    },
+    {
+      "a": "vi-003",
+      "b": "vi-007",
+      "literal": 0.0,
+      "masked": 0.032998
+    },
+    {
+      "a": "vi-003",
+      "b": "vi-008",
+      "literal": 0.000436,
+      "masked": 0.007775
+    },
+    {
+      "a": "vi-004",
+      "b": "vi-005",
+      "literal": 2.3e-05,
+      "masked": 0.026973
+    },
+    {
+      "a": "vi-004",
+      "b": "vi-006",
+      "literal": 0.0,
+      "masked": 0.027261
+    },
+    {
+      "a": "vi-004",
+      "b": "vi-007",
+      "literal": 2.4e-05,
+      "masked": 0.02512
+    },
+    {
+      "a": "vi-004",
+      "b": "vi-008",
+      "literal": 0.0,
+      "masked": 0.00293
+    },
+    {
+      "a": "vi-005",
+      "b": "vi-006",
+      "literal": 0.0,
+      "masked": 0.027217
+    },
+    {
+      "a": "vi-005",
+      "b": "vi-007",
+      "literal": 0.0,
+      "masked": 0.052685
+    },
+    {
+      "a": "vi-005",
+      "b": "vi-008",
+      "literal": 0.0,
+      "masked": 0.008092
+    },
+    {
+      "a": "vi-006",
+      "b": "vi-007",
+      "literal": 0.006373,
+      "masked": 0.081688
+    },
+    {
+      "a": "vi-006",
+      "b": "vi-008",
+      "literal": 0.000744,
+      "masked": 0.01925
+    },
+    {
+      "a": "vi-007",
+      "b": "vi-008",
+      "literal": 0.002667,
+      "masked": 0.029919
+    }
+  ],
+  "correlated_owner_sensitivity": [
+    [
+      "vf-06",
+      "vf-07",
+      "vf-08"
+    ]
+  ]
+}

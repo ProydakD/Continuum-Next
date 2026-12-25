@@ -1,0 +1,1568 @@
+{
+  "ALWAYS.benefit": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "05ed07645f0e7effdb273dbfad1b8454",
+      11
+    ],
+    "link": [
+      1,
+      0,
+      0.1,
+      "link",
+      1,
+      2,
+      [
+        "fresh"
+      ],
+      1,
+      1,
+      1,
+      "reject"
+    ],
+    "other": [
+      0,
+      0,
+      1.0,
+      "transfer",
+      1,
+      2,
+      [
+        "empty",
+        "fresh"
+      ],
+      1,
+      2,
+      2,
+      "reject"
+    ],
+    "scenario": [
+      "group",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "873eec7ec6",
+      "group": "79ea83f2d4",
+      "invert": 1,
+      "object": "4cc86472b4",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "3e67330305",
+      "source": "75d83aa69d",
+      "target": "d312624700",
+      "version": "a45d90aa79"
+    }
+  },
+  "ALWAYS.first": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "05ed07645f0e7effdb273dbfad1b8454",
+      11
+    ],
+    "link": [
+      1,
+      0,
+      0.1,
+      "link",
+      1,
+      2,
+      [
+        "fresh"
+      ],
+      1,
+      1,
+      1,
+      "reject"
+    ],
+    "other": [
+      0,
+      0,
+      1.0,
+      "transfer",
+      1,
+      2,
+      [
+        "empty",
+        "fresh"
+      ],
+      1,
+      2,
+      2,
+      "reject"
+    ],
+    "scenario": [
+      "group",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "873eec7ec6",
+      "group": "79ea83f2d4",
+      "invert": 1,
+      "object": "4cc86472b4",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "3e67330305",
+      "source": "75d83aa69d",
+      "target": "d312624700",
+      "version": "a45d90aa79"
+    }
+  },
+  "ALWAYS.harm": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "1788472b3067ca8f1faf33ba12e8e542",
+      8
+    ],
+    "link": [
+      1,
+      0,
+      0.2,
+      "global",
+      1,
+      1,
+      [
+        "empty",
+        "fresh"
+      ],
+      0,
+      2,
+      2,
+      "confirm"
+    ],
+    "other": [
+      0,
+      0,
+      1.0,
+      "transfer",
+      1,
+      1,
+      [
+        "fresh"
+      ],
+      0,
+      1,
+      1,
+      "confirm"
+    ],
+    "scenario": [
+      "several",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "ddb59b7a64",
+      "group": "885d944dd5",
+      "invert": 1,
+      "object": "d9e29c278e",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "f529c5df5e",
+      "source": "2f58bcd30c",
+      "target": "7cde154947",
+      "version": "42921a610f"
+    }
+  },
+  "LAST.benefit": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "4c0e8eec7388a48a3fa867f103c84dea",
+      7
+    ],
+    "link": [
+      0,
+      1,
+      0.8,
+      "global",
+      1,
+      1,
+      [
+        "fresh"
+      ],
+      0,
+      1,
+      1,
+      "break"
+    ],
+    "other": [
+      1,
+      1,
+      0.0,
+      "latest",
+      1,
+      1,
+      [
+        "empty",
+        "fresh"
+      ],
+      0,
+      2,
+      2,
+      "break"
+    ],
+    "scenario": [
+      "all",
+      true,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "4d74f98b2c",
+      "group": "885d944dd5",
+      "invert": 0,
+      "object": "b712617da9",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "4476522978",
+      "source": "b6186e3940",
+      "target": "312b04f133",
+      "version": "400029fb6c"
+    }
+  },
+  "LAST.first": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "1788472b3067ca8f1faf33ba12e8e542",
+      8
+    ],
+    "link": [
+      1,
+      0,
+      0.2,
+      "global",
+      1,
+      1,
+      [
+        "empty",
+        "fresh"
+      ],
+      0,
+      2,
+      2,
+      "confirm"
+    ],
+    "other": [
+      0,
+      0,
+      1.0,
+      "latest",
+      1,
+      1,
+      [
+        "fresh"
+      ],
+      0,
+      1,
+      1,
+      "confirm"
+    ],
+    "scenario": [
+      "several",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "ddb59b7a64",
+      "group": "885d944dd5",
+      "invert": 1,
+      "object": "d9e29c278e",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "f529c5df5e",
+      "source": "2f58bcd30c",
+      "target": "7cde154947",
+      "version": "42921a610f"
+    }
+  },
+  "LAST.harm": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "1788472b3067ca8f1faf33ba12e8e542",
+      8
+    ],
+    "link": [
+      1,
+      0,
+      0.2,
+      "global",
+      1,
+      1,
+      [
+        "empty",
+        "fresh"
+      ],
+      0,
+      2,
+      2,
+      "confirm"
+    ],
+    "other": [
+      0,
+      0,
+      1.0,
+      "latest",
+      1,
+      1,
+      [
+        "fresh"
+      ],
+      0,
+      1,
+      1,
+      "confirm"
+    ],
+    "scenario": [
+      "several",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "ddb59b7a64",
+      "group": "885d944dd5",
+      "invert": 1,
+      "object": "d9e29c278e",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "f529c5df5e",
+      "source": "2f58bcd30c",
+      "target": "7cde154947",
+      "version": "42921a610f"
+    }
+  },
+  "LOCAL_LAST.benefit": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "05ed07645f0e7effdb273dbfad1b8454",
+      3
+    ],
+    "link": [
+      1,
+      1,
+      0.1,
+      "prior",
+      0,
+      0,
+      [
+        "fresh"
+      ],
+      1,
+      1,
+      1,
+      "confirm"
+    ],
+    "other": [
+      0,
+      null,
+      0.5,
+      "cold",
+      0,
+      0,
+      [
+        "empty",
+        "fresh"
+      ],
+      1,
+      2,
+      2,
+      "local"
+    ],
+    "scenario": [
+      "group",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "4d74f98b2c",
+      "group": "885d944dd5",
+      "invert": 0,
+      "object": "c77e955cfe",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "4476522978",
+      "source": "b6186e3940",
+      "target": "312b04f133",
+      "version": "400029fb6c"
+    }
+  },
+  "LOCAL_LAST.first": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "05ed07645f0e7effdb273dbfad1b8454",
+      3
+    ],
+    "link": [
+      1,
+      1,
+      0.1,
+      "prior",
+      0,
+      0,
+      [
+        "fresh"
+      ],
+      1,
+      1,
+      1,
+      "confirm"
+    ],
+    "other": [
+      0,
+      null,
+      0.5,
+      "cold",
+      0,
+      0,
+      [
+        "empty",
+        "fresh"
+      ],
+      1,
+      2,
+      2,
+      "local"
+    ],
+    "scenario": [
+      "group",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "4d74f98b2c",
+      "group": "885d944dd5",
+      "invert": 0,
+      "object": "c77e955cfe",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "4476522978",
+      "source": "b6186e3940",
+      "target": "312b04f133",
+      "version": "400029fb6c"
+    }
+  },
+  "LOCAL_LAST.harm": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "05ed07645f0e7effdb273dbfad1b8454",
+      5
+    ],
+    "link": [
+      1,
+      1,
+      0.1,
+      "prior",
+      0,
+      0,
+      [
+        "empty",
+        "fresh"
+      ],
+      0,
+      2,
+      2,
+      "break"
+    ],
+    "other": [
+      0,
+      null,
+      0.5,
+      "cold",
+      0,
+      0,
+      [
+        "fresh"
+      ],
+      0,
+      1,
+      1,
+      "local"
+    ],
+    "scenario": [
+      "group",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "ffe6455b73",
+      "group": "79ea83f2d4",
+      "invert": 1,
+      "object": "1fc2ce24f8",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "044eb51012",
+      "source": "9066099d0f",
+      "target": "c1f5179e37",
+      "version": "4e264af99c"
+    }
+  },
+  "NEVER.benefit": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "05ed07645f0e7effdb273dbfad1b8454",
+      3
+    ],
+    "link": [
+      1,
+      1,
+      0.1,
+      "prior",
+      0,
+      0,
+      [
+        "fresh"
+      ],
+      1,
+      1,
+      1,
+      "confirm"
+    ],
+    "other": [
+      0,
+      null,
+      0.5,
+      "cold",
+      0,
+      0,
+      [
+        "empty",
+        "fresh"
+      ],
+      1,
+      2,
+      2,
+      "local"
+    ],
+    "scenario": [
+      "group",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "4d74f98b2c",
+      "group": "885d944dd5",
+      "invert": 0,
+      "object": "c77e955cfe",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "4476522978",
+      "source": "b6186e3940",
+      "target": "312b04f133",
+      "version": "400029fb6c"
+    }
+  },
+  "NEVER.first": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "05ed07645f0e7effdb273dbfad1b8454",
+      3
+    ],
+    "link": [
+      1,
+      1,
+      0.1,
+      "prior",
+      0,
+      0,
+      [
+        "fresh"
+      ],
+      1,
+      1,
+      1,
+      "confirm"
+    ],
+    "other": [
+      0,
+      null,
+      0.5,
+      "cold",
+      0,
+      0,
+      [
+        "empty",
+        "fresh"
+      ],
+      1,
+      2,
+      2,
+      "local"
+    ],
+    "scenario": [
+      "group",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "4d74f98b2c",
+      "group": "885d944dd5",
+      "invert": 0,
+      "object": "c77e955cfe",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "4476522978",
+      "source": "b6186e3940",
+      "target": "312b04f133",
+      "version": "400029fb6c"
+    }
+  },
+  "NEVER.harm": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "05ed07645f0e7effdb273dbfad1b8454",
+      5
+    ],
+    "link": [
+      1,
+      1,
+      0.1,
+      "prior",
+      0,
+      0,
+      [
+        "empty",
+        "fresh"
+      ],
+      0,
+      2,
+      2,
+      "break"
+    ],
+    "other": [
+      0,
+      null,
+      0.5,
+      "cold",
+      0,
+      0,
+      [
+        "fresh"
+      ],
+      0,
+      1,
+      1,
+      "local"
+    ],
+    "scenario": [
+      "group",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "ffe6455b73",
+      "group": "79ea83f2d4",
+      "invert": 1,
+      "object": "1fc2ce24f8",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "044eb51012",
+      "source": "9066099d0f",
+      "target": "c1f5179e37",
+      "version": "4e264af99c"
+    }
+  },
+  "NO_GROUP.benefit": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "4c0e8eec7388a48a3fa867f103c84dea",
+      7
+    ],
+    "link": [
+      0,
+      1,
+      0.8,
+      "global",
+      1,
+      1,
+      [
+        "fresh"
+      ],
+      0,
+      1,
+      1,
+      "break"
+    ],
+    "other": [
+      1,
+      1,
+      0.1,
+      "link",
+      1,
+      1,
+      [
+        "empty",
+        "fresh"
+      ],
+      0,
+      2,
+      2,
+      "break"
+    ],
+    "scenario": [
+      "all",
+      true,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "4d74f98b2c",
+      "group": "885d944dd5",
+      "invert": 0,
+      "object": "b712617da9",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "4476522978",
+      "source": "b6186e3940",
+      "target": "312b04f133",
+      "version": "400029fb6c"
+    }
+  },
+  "NO_GROUP.first": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "1788472b3067ca8f1faf33ba12e8e542",
+      8
+    ],
+    "link": [
+      1,
+      0,
+      0.2,
+      "global",
+      1,
+      1,
+      [
+        "empty",
+        "fresh"
+      ],
+      0,
+      2,
+      2,
+      "confirm"
+    ],
+    "other": [
+      0,
+      0,
+      0.9,
+      "link",
+      1,
+      1,
+      [
+        "fresh"
+      ],
+      0,
+      1,
+      1,
+      "confirm"
+    ],
+    "scenario": [
+      "several",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "ddb59b7a64",
+      "group": "885d944dd5",
+      "invert": 1,
+      "object": "d9e29c278e",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "f529c5df5e",
+      "source": "2f58bcd30c",
+      "target": "7cde154947",
+      "version": "42921a610f"
+    }
+  },
+  "NO_GROUP.harm": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "1788472b3067ca8f1faf33ba12e8e542",
+      8
+    ],
+    "link": [
+      1,
+      0,
+      0.2,
+      "global",
+      1,
+      1,
+      [
+        "empty",
+        "fresh"
+      ],
+      0,
+      2,
+      2,
+      "confirm"
+    ],
+    "other": [
+      0,
+      0,
+      0.9,
+      "link",
+      1,
+      1,
+      [
+        "fresh"
+      ],
+      0,
+      1,
+      1,
+      "confirm"
+    ],
+    "scenario": [
+      "several",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "ddb59b7a64",
+      "group": "885d944dd5",
+      "invert": 1,
+      "object": "d9e29c278e",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "f529c5df5e",
+      "source": "2f58bcd30c",
+      "target": "7cde154947",
+      "version": "42921a610f"
+    }
+  },
+  "PAUSE1.benefit": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "05ed07645f0e7effdb273dbfad1b8454",
+      6
+    ],
+    "link": [
+      1,
+      1,
+      0.1,
+      "link",
+      1,
+      1,
+      [
+        "fresh"
+      ],
+      1,
+      1,
+      1,
+      "confirm"
+    ],
+    "other": [
+      0,
+      1,
+      0.5,
+      "paused",
+      1,
+      1,
+      [
+        "empty",
+        "fresh"
+      ],
+      1,
+      2,
+      2,
+      "confirm"
+    ],
+    "scenario": [
+      "group",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "4d74f98b2c",
+      "group": "885d944dd5",
+      "invert": 0,
+      "object": "debff189d8",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "4476522978",
+      "source": "b6186e3940",
+      "target": "312b04f133",
+      "version": "400029fb6c"
+    }
+  },
+  "PAUSE1.first": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "05ed07645f0e7effdb273dbfad1b8454",
+      6
+    ],
+    "link": [
+      1,
+      1,
+      0.1,
+      "link",
+      1,
+      1,
+      [
+        "fresh"
+      ],
+      1,
+      1,
+      1,
+      "confirm"
+    ],
+    "other": [
+      0,
+      1,
+      0.5,
+      "paused",
+      1,
+      1,
+      [
+        "empty",
+        "fresh"
+      ],
+      1,
+      2,
+      2,
+      "confirm"
+    ],
+    "scenario": [
+      "group",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "4d74f98b2c",
+      "group": "885d944dd5",
+      "invert": 0,
+      "object": "debff189d8",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "4476522978",
+      "source": "b6186e3940",
+      "target": "312b04f133",
+      "version": "400029fb6c"
+    }
+  },
+  "PAUSE1.harm": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "1788472b3067ca8f1faf33ba12e8e542",
+      8
+    ],
+    "link": [
+      1,
+      0,
+      0.2,
+      "global",
+      1,
+      1,
+      [
+        "empty",
+        "fresh"
+      ],
+      0,
+      2,
+      2,
+      "confirm"
+    ],
+    "other": [
+      0,
+      0,
+      0.5,
+      "paused",
+      1,
+      1,
+      [
+        "fresh"
+      ],
+      0,
+      1,
+      1,
+      "confirm"
+    ],
+    "scenario": [
+      "several",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "ddb59b7a64",
+      "group": "885d944dd5",
+      "invert": 1,
+      "object": "d9e29c278e",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "f529c5df5e",
+      "source": "2f58bcd30c",
+      "target": "7cde154947",
+      "version": "42921a610f"
+    }
+  },
+  "PAUSE2.benefit": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "05ed07645f0e7effdb273dbfad1b8454",
+      11
+    ],
+    "link": [
+      1,
+      0,
+      0.1,
+      "link",
+      1,
+      2,
+      [
+        "fresh"
+      ],
+      1,
+      1,
+      1,
+      "reject"
+    ],
+    "other": [
+      0,
+      0,
+      0.5,
+      "paused",
+      1,
+      2,
+      [
+        "empty",
+        "fresh"
+      ],
+      1,
+      2,
+      2,
+      "reject"
+    ],
+    "scenario": [
+      "group",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "873eec7ec6",
+      "group": "79ea83f2d4",
+      "invert": 1,
+      "object": "4cc86472b4",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "3e67330305",
+      "source": "75d83aa69d",
+      "target": "d312624700",
+      "version": "a45d90aa79"
+    }
+  },
+  "PAUSE2.first": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "05ed07645f0e7effdb273dbfad1b8454",
+      11
+    ],
+    "link": [
+      1,
+      0,
+      0.1,
+      "link",
+      1,
+      2,
+      [
+        "fresh"
+      ],
+      1,
+      1,
+      1,
+      "reject"
+    ],
+    "other": [
+      0,
+      0,
+      0.5,
+      "paused",
+      1,
+      2,
+      [
+        "empty",
+        "fresh"
+      ],
+      1,
+      2,
+      2,
+      "reject"
+    ],
+    "scenario": [
+      "group",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "873eec7ec6",
+      "group": "79ea83f2d4",
+      "invert": 1,
+      "object": "4cc86472b4",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "3e67330305",
+      "source": "75d83aa69d",
+      "target": "d312624700",
+      "version": "a45d90aa79"
+    }
+  },
+  "PAUSE2.harm": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "1788472b3067ca8f1faf33ba12e8e542",
+      8
+    ],
+    "link": [
+      1,
+      0,
+      0.2,
+      "global",
+      1,
+      1,
+      [
+        "empty",
+        "fresh"
+      ],
+      0,
+      2,
+      2,
+      "confirm"
+    ],
+    "other": [
+      0,
+      0,
+      0.5,
+      "paused",
+      1,
+      1,
+      [
+        "fresh"
+      ],
+      0,
+      1,
+      1,
+      "confirm"
+    ],
+    "scenario": [
+      "several",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "ddb59b7a64",
+      "group": "885d944dd5",
+      "invert": 1,
+      "object": "d9e29c278e",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "f529c5df5e",
+      "source": "2f58bcd30c",
+      "target": "7cde154947",
+      "version": "42921a610f"
+    }
+  },
+  "SMOOTH.benefit": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "05ed07645f0e7effdb273dbfad1b8454",
+      11
+    ],
+    "link": [
+      1,
+      0,
+      0.1,
+      "link",
+      1,
+      2,
+      [
+        "fresh"
+      ],
+      1,
+      1,
+      1,
+      "reject"
+    ],
+    "other": [
+      0,
+      0,
+      0.6,
+      "smoothed",
+      1,
+      2,
+      [
+        "empty",
+        "fresh"
+      ],
+      1,
+      2,
+      2,
+      "reject"
+    ],
+    "scenario": [
+      "group",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "873eec7ec6",
+      "group": "79ea83f2d4",
+      "invert": 1,
+      "object": "4cc86472b4",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "3e67330305",
+      "source": "75d83aa69d",
+      "target": "d312624700",
+      "version": "a45d90aa79"
+    }
+  },
+  "SMOOTH.first": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "05ed07645f0e7effdb273dbfad1b8454",
+      11
+    ],
+    "link": [
+      1,
+      0,
+      0.1,
+      "link",
+      1,
+      2,
+      [
+        "fresh"
+      ],
+      1,
+      1,
+      1,
+      "reject"
+    ],
+    "other": [
+      0,
+      0,
+      0.6,
+      "smoothed",
+      1,
+      2,
+      [
+        "empty",
+        "fresh"
+      ],
+      1,
+      2,
+      2,
+      "reject"
+    ],
+    "scenario": [
+      "group",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "873eec7ec6",
+      "group": "79ea83f2d4",
+      "invert": 1,
+      "object": "4cc86472b4",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "3e67330305",
+      "source": "75d83aa69d",
+      "target": "d312624700",
+      "version": "a45d90aa79"
+    }
+  },
+  "SMOOTH.harm": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "1788472b3067ca8f1faf33ba12e8e542",
+      8
+    ],
+    "link": [
+      1,
+      0,
+      0.2,
+      "global",
+      1,
+      1,
+      [
+        "empty",
+        "fresh"
+      ],
+      0,
+      2,
+      2,
+      "confirm"
+    ],
+    "other": [
+      0,
+      0,
+      0.75,
+      "smoothed",
+      1,
+      1,
+      [
+        "fresh"
+      ],
+      0,
+      1,
+      1,
+      "confirm"
+    ],
+    "scenario": [
+      "several",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "ddb59b7a64",
+      "group": "885d944dd5",
+      "invert": 1,
+      "object": "d9e29c278e",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "f529c5df5e",
+      "source": "2f58bcd30c",
+      "target": "7cde154947",
+      "version": "42921a610f"
+    }
+  },
+  "WINDOW.benefit": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "05ed07645f0e7effdb273dbfad1b8454",
+      11
+    ],
+    "link": [
+      1,
+      0,
+      0.1,
+      "link",
+      1,
+      2,
+      [
+        "fresh"
+      ],
+      1,
+      1,
+      1,
+      "reject"
+    ],
+    "other": [
+      0,
+      0,
+      0.5714285714285714,
+      "window4",
+      1,
+      2,
+      [
+        "empty",
+        "fresh"
+      ],
+      1,
+      2,
+      2,
+      "reject"
+    ],
+    "scenario": [
+      "group",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "873eec7ec6",
+      "group": "79ea83f2d4",
+      "invert": 1,
+      "object": "4cc86472b4",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "3e67330305",
+      "source": "75d83aa69d",
+      "target": "d312624700",
+      "version": "a45d90aa79"
+    }
+  },
+  "WINDOW.first": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "05ed07645f0e7effdb273dbfad1b8454",
+      11
+    ],
+    "link": [
+      1,
+      0,
+      0.1,
+      "link",
+      1,
+      2,
+      [
+        "fresh"
+      ],
+      1,
+      1,
+      1,
+      "reject"
+    ],
+    "other": [
+      0,
+      0,
+      0.5714285714285714,
+      "window4",
+      1,
+      2,
+      [
+        "empty",
+        "fresh"
+      ],
+      1,
+      2,
+      2,
+      "reject"
+    ],
+    "scenario": [
+      "group",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "873eec7ec6",
+      "group": "79ea83f2d4",
+      "invert": 1,
+      "object": "4cc86472b4",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "3e67330305",
+      "source": "75d83aa69d",
+      "target": "d312624700",
+      "version": "a45d90aa79"
+    }
+  },
+  "WINDOW.harm": {
+    "id": [
+      "12917b7d2b9b960ebb7640b8f8f850c8",
+      "1788472b3067ca8f1faf33ba12e8e542",
+      8
+    ],
+    "link": [
+      1,
+      0,
+      0.2,
+      "global",
+      1,
+      1,
+      [
+        "empty",
+        "fresh"
+      ],
+      0,
+      2,
+      2,
+      "confirm"
+    ],
+    "other": [
+      0,
+      0,
+      0.5714285714285714,
+      "window4",
+      1,
+      1,
+      [
+        "fresh"
+      ],
+      0,
+      1,
+      1,
+      "confirm"
+    ],
+    "scenario": [
+      "several",
+      false,
+      false
+    ],
+    "step": {
+      "allowed": true,
+      "condition": "ddb59b7a64",
+      "group": "885d944dd5",
+      "invert": 1,
+      "object": "d9e29c278e",
+      "prices": [
+        1,
+        1
+      ],
+      "revision": "f529c5df5e",
+      "source": "2f58bcd30c",
+      "target": "7cde154947",
+      "version": "42921a610f"
+    }
+  }
+}

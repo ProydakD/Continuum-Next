@@ -1,0 +1,25 @@
+test_bad_usage_tier_or_date (transport.test_accounting.Accounting.test_bad_usage_tier_or_date) ... ok
+test_boundary_and_long_context (transport.test_accounting.Accounting.test_boundary_and_long_context) ... ok
+test_estimate_has_no_budget_effect (transport.test_accounting.Accounting.test_estimate_has_no_budget_effect) ... ok
+test_missing_cache_is_interval_not_manufactured_price (transport.test_accounting.Accounting.test_missing_cache_is_interval_not_manufactured_price) ... ok
+test_provider_reset_and_headers (transport.test_accounting.Accounting.test_provider_reset_and_headers) ... ok
+test_write_and_read_have_no_double_charge (transport.test_accounting.Accounting.test_write_and_read_have_no_double_charge) ... ok
+test_competing_connections (transport.test_transport.Offline.test_competing_connections) ... ok
+test_duplicate_ack_never_credits_another_replica (transport.test_transport.Offline.test_duplicate_ack_never_credits_another_replica) ... ok
+test_duplicate_bodies_are_distinct_assignments (transport.test_transport.Offline.test_duplicate_bodies_are_distinct_assignments) ... ok
+test_errors_and_incomplete_output_are_not_successes (transport.test_transport.Offline.test_errors_and_incomplete_output_are_not_successes) ... ok
+test_lost_reply_and_unknown_outcome (transport.test_transport.Offline.test_lost_reply_and_unknown_outcome) ... ok
+test_physical_restart (transport.test_transport.Offline.test_physical_restart) ... ok
+test_profile (transport.test_transport.Offline.test_profile) ... ok
+test_quota_blocks_only_affected_reader (transport.test_transport.Offline.test_quota_blocks_only_affected_reader) ... ok
+test_reject_bad_contracts_atomically (transport.test_transport.Offline.test_reject_bad_contracts_atomically) ... ok
+test_retry_after_is_an_explicit_new_attempt (transport.test_transport.Offline.test_retry_after_is_an_explicit_new_attempt) ... ok
+test_sending_gap_not_redispatched (transport.test_transport.Offline.test_sending_gap_not_redispatched) ... ok
+test_stop_before_dispatch_and_after_persist_before_score (transport.test_transport.Offline.test_stop_before_dispatch_and_after_persist_before_score) ... ok
+test_stream_and_matching_envelopes (transport.test_transport.Offline.test_stream_and_matching_envelopes) ... ok
+test_vi_call_and_step_are_local (transport.test_transport.Offline.test_vi_call_and_step_are_local) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 3.691s
+
+OK

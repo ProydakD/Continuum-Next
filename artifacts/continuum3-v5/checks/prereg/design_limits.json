@@ -1,0 +1,31 @@
+{
+  "I": {
+    "mean_changes": "53/18",
+    "max_avoidable_mean": "3343/2304",
+    "expected_last": 1.287472522914852,
+    "upper_saving": 0.035204205290116544,
+    "upper_ratio": "217295/7946816",
+    "upper": 0.027343655622578903,
+    "prereg_effect": 0.03,
+    "nominal_alternative": 0.06
+  },
+  "II": {
+    "miss_mesh": "5/84",
+    "miss_ring": "37/210",
+    "main": "33/560",
+    "guard": "1/6",
+    "expected_effect": 0.05892857142857143
+  },
+  "VI": {
+    "4": {
+      "all_win_max_e": 7.2480008906638895,
+      "best_lower_primary": -0.6232177626353135,
+      "best_lower_descriptive": -0.32678045709897674
+    },
+    "6": {
+      "all_win_max_e": 24.69947173762702,
+      "best_lower_primary": -0.3431700746281692,
+      "best_lower_descriptive": -0.032780762810297404
+    }
+  }
+}

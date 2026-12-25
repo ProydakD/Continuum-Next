@@ -1,0 +1,31 @@
+[
+  {
+    "command": [
+      "python",
+      "-B",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "-v",
+      "sql.test_journal"
+    ],
+    "status": 0,
+    "stdout": "",
+    "stderr": "test_alternative_diamond_and_invalidation (sql.test_journal.TestJournal.test_alternative_diamond_and_invalidation) ... ok\ntest_amount_restart_and_independent_ban (sql.test_journal.TestJournal.test_amount_restart_and_independent_ban) ... ok\ntest_deep_dependency_chain (sql.test_journal.TestJournal.test_deep_dependency_chain) ... ok\ntest_external_writer_and_snapshot (sql.test_journal.TestJournal.test_external_writer_and_snapshot) ... ok\ntest_history_filters_and_paging (sql.test_journal.TestJournal.test_history_filters_and_paging) ... ok\ntest_process_interruption (sql.test_journal.TestJournal.test_process_interruption) ... ok\ntest_rollback_rejects_bad_batch_and_conflicting_replay (sql.test_journal.TestJournal.test_rollback_rejects_bad_batch_and_conflicting_replay) ... ok\ntest_tampering_detected_even_when_sqlite_is_valid (sql.test_journal.TestJournal.test_tampering_detected_even_when_sqlite_is_valid) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 5.843s\n\nOK\n"
+  },
+  {
+    "command": [
+      "python",
+      "-B",
+      "-X",
+      "utf8",
+      "-m",
+      "sql.recovery",
+      "../results/recovery.json"
+    ],
+    "status": 0,
+    "stdout": "before 71 5 {'rev': 6, 'repeated': False} 12898400 603100\nafter 72 6 {'rev': 6, 'repeated': True} 10711700 2517800\n",
+    "stderr": ""
+  }
+]

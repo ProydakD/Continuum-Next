@@ -1,0 +1,442 @@
+{
+  "started": "2026-12-25T04:29:36.245221+00:00",
+  "probes": [
+    {
+      "phase": "before",
+      "exit": 71,
+      "acknowledged": [
+        {
+          "rev": 1,
+          "repeated": false
+        },
+        {
+          "rev": 2,
+          "repeated": false
+        },
+        {
+          "rev": 3,
+          "repeated": false
+        },
+        {
+          "rev": 4,
+          "repeated": false
+        },
+        {
+          "rev": 5,
+          "repeated": false
+        }
+      ],
+      "pending": {
+        "op": "withdraw",
+        "id": "w6",
+        "target": "e1",
+        "reason": "new field type"
+      },
+      "recovered": {
+        "rev": 5,
+        "events": [
+          {
+            "conditions": "prod",
+            "id": "e1",
+            "key": "amount",
+            "op": "put",
+            "payload": "amount",
+            "scope": "shop",
+            "source": "probe",
+            "source_version": "r1",
+            "version": "v1"
+          },
+          {
+            "conditions": "prod",
+            "id": "e2",
+            "key": "payment",
+            "op": "put",
+            "payload": "payment",
+            "requires": [
+              "amount"
+            ],
+            "scope": "shop",
+            "source": "probe",
+            "source_version": "r1",
+            "version": "v1"
+          },
+          {
+            "conditions": "prod",
+            "id": "e3",
+            "key": "delivery",
+            "op": "put",
+            "payload": "delivery",
+            "requires": [
+              "amount"
+            ],
+            "scope": "shop",
+            "source": "probe",
+            "source_version": "r1",
+            "version": "v1"
+          },
+          {
+            "conditions": "prod",
+            "id": "e4",
+            "key": "date",
+            "op": "put",
+            "payload": "date",
+            "scope": "shop",
+            "source": "probe",
+            "source_version": "r1",
+            "version": "v1"
+          },
+          {
+            "conditions": "prod",
+            "id": "e5",
+            "key": "ban",
+            "op": "put",
+            "payload": "ban",
+            "scope": "shop",
+            "source": "probe",
+            "source_version": "r1",
+            "version": "v1"
+          }
+        ],
+        "next": null
+      },
+      "first_select": {
+        "rev": 5,
+        "rows": [
+          {
+            "key": "amount",
+            "action": "use",
+            "reason": null,
+            "basis": [
+              {
+                "id": "e1",
+                "rev": 1
+              }
+            ]
+          },
+          {
+            "key": "payment",
+            "action": "use",
+            "reason": null,
+            "basis": [
+              {
+                "id": "e1",
+                "rev": 1
+              },
+              {
+                "id": "e2",
+                "rev": 2
+              }
+            ]
+          },
+          {
+            "key": "delivery",
+            "action": "use",
+            "reason": null,
+            "basis": [
+              {
+                "id": "e1",
+                "rev": 1
+              },
+              {
+                "id": "e3",
+                "rev": 3
+              }
+            ]
+          },
+          {
+            "key": "date",
+            "action": "use",
+            "reason": null,
+            "basis": [
+              {
+                "id": "e4",
+                "rev": 4
+              }
+            ]
+          },
+          {
+            "key": "ban",
+            "action": "use",
+            "reason": null,
+            "basis": [
+              {
+                "id": "e5",
+                "rev": 5
+              }
+            ]
+          }
+        ]
+      },
+      "before_retry_audit": {
+        "rev": 5,
+        "ok": true
+      },
+      "retry": {
+        "rev": 6,
+        "repeated": false
+      },
+      "final_select": {
+        "rev": 6,
+        "rows": [
+          {
+            "key": "amount",
+            "action": "recheck",
+            "reason": "withdrawn",
+            "basis": []
+          },
+          {
+            "key": "payment",
+            "action": "recheck",
+            "reason": "prerequisite",
+            "basis": []
+          },
+          {
+            "key": "delivery",
+            "action": "recheck",
+            "reason": "prerequisite",
+            "basis": []
+          },
+          {
+            "key": "date",
+            "action": "use",
+            "reason": null,
+            "basis": [
+              {
+                "id": "e4",
+                "rev": 4
+              }
+            ]
+          },
+          {
+            "key": "ban",
+            "action": "use",
+            "reason": null,
+            "basis": [
+              {
+                "id": "e5",
+                "rev": 5
+              }
+            ]
+          }
+        ]
+      },
+      "sizes_after_stop": {
+        "": 45056,
+        "-wal": 0,
+        "-shm": 32768
+      },
+      "open_and_changes_ns": 12898400,
+      "audit_ns": 603100
+    },
+    {
+      "phase": "after",
+      "exit": 72,
+      "acknowledged": [
+        {
+          "rev": 1,
+          "repeated": false
+        },
+        {
+          "rev": 2,
+          "repeated": false
+        },
+        {
+          "rev": 3,
+          "repeated": false
+        },
+        {
+          "rev": 4,
+          "repeated": false
+        },
+        {
+          "rev": 5,
+          "repeated": false
+        }
+      ],
+      "pending": {
+        "op": "withdraw",
+        "id": "w6",
+        "target": "e1",
+        "reason": "new field type"
+      },
+      "recovered": {
+        "rev": 6,
+        "events": [
+          {
+            "conditions": "prod",
+            "id": "e1",
+            "key": "amount",
+            "op": "put",
+            "payload": "amount",
+            "scope": "shop",
+            "source": "probe",
+            "source_version": "r1",
+            "version": "v1"
+          },
+          {
+            "conditions": "prod",
+            "id": "e2",
+            "key": "payment",
+            "op": "put",
+            "payload": "payment",
+            "requires": [
+              "amount"
+            ],
+            "scope": "shop",
+            "source": "probe",
+            "source_version": "r1",
+            "version": "v1"
+          },
+          {
+            "conditions": "prod",
+            "id": "e3",
+            "key": "delivery",
+            "op": "put",
+            "payload": "delivery",
+            "requires": [
+              "amount"
+            ],
+            "scope": "shop",
+            "source": "probe",
+            "source_version": "r1",
+            "version": "v1"
+          },
+          {
+            "conditions": "prod",
+            "id": "e4",
+            "key": "date",
+            "op": "put",
+            "payload": "date",
+            "scope": "shop",
+            "source": "probe",
+            "source_version": "r1",
+            "version": "v1"
+          },
+          {
+            "conditions": "prod",
+            "id": "e5",
+            "key": "ban",
+            "op": "put",
+            "payload": "ban",
+            "scope": "shop",
+            "source": "probe",
+            "source_version": "r1",
+            "version": "v1"
+          },
+          {
+            "id": "w6",
+            "op": "withdraw",
+            "reason": "new field type",
+            "target": "e1"
+          }
+        ],
+        "next": null
+      },
+      "first_select": {
+        "rev": 6,
+        "rows": [
+          {
+            "key": "amount",
+            "action": "recheck",
+            "reason": "withdrawn",
+            "basis": []
+          },
+          {
+            "key": "payment",
+            "action": "recheck",
+            "reason": "prerequisite",
+            "basis": []
+          },
+          {
+            "key": "delivery",
+            "action": "recheck",
+            "reason": "prerequisite",
+            "basis": []
+          },
+          {
+            "key": "date",
+            "action": "use",
+            "reason": null,
+            "basis": [
+              {
+                "id": "e4",
+                "rev": 4
+              }
+            ]
+          },
+          {
+            "key": "ban",
+            "action": "use",
+            "reason": null,
+            "basis": [
+              {
+                "id": "e5",
+                "rev": 5
+              }
+            ]
+          }
+        ]
+      },
+      "before_retry_audit": {
+        "rev": 6,
+        "ok": true
+      },
+      "retry": {
+        "rev": 6,
+        "repeated": true
+      },
+      "final_select": {
+        "rev": 6,
+        "rows": [
+          {
+            "key": "amount",
+            "action": "recheck",
+            "reason": "withdrawn",
+            "basis": []
+          },
+          {
+            "key": "payment",
+            "action": "recheck",
+            "reason": "prerequisite",
+            "basis": []
+          },
+          {
+            "key": "delivery",
+            "action": "recheck",
+            "reason": "prerequisite",
+            "basis": []
+          },
+          {
+            "key": "date",
+            "action": "use",
+            "reason": null,
+            "basis": [
+              {
+                "id": "e4",
+                "rev": 4
+              }
+            ]
+          },
+          {
+            "key": "ban",
+            "action": "use",
+            "reason": null,
+            "basis": [
+              {
+                "id": "e5",
+                "rev": 5
+              }
+            ]
+          }
+        ]
+      },
+      "sizes_after_stop": {
+        "": 45056,
+        "-wal": 16512,
+        "-shm": 32768
+      },
+      "open_and_changes_ns": 10711700,
+      "audit_ns": 2517800
+    }
+  ]
+}

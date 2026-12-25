@@ -1,0 +1,2218 @@
+{
+  "scenario_only": true,
+  "one_binary_pair_per_family": true,
+  "frames": [
+    {
+      "families": 2,
+      "count_patterns": 6,
+      "primary": {
+        "tail": 0.0025,
+        "passing_count_patterns": 0,
+        "best_case_ci": [
+          -0.9284796772578403,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 0.0
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 0.0
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 0.0
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.0
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 0.0
+          }
+        ],
+        "mde_at_80_on_grid": null
+      },
+      "replication_descriptive": {
+        "tail": 0.025,
+        "passing_count_patterns": 0,
+        "best_case_ci": [
+          -0.7719416049048178,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 0.0
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 0.0
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 0.0
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.0
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 0.0
+          }
+        ],
+        "mde_at_80_on_grid": null
+      }
+    },
+    {
+      "families": 3,
+      "count_patterns": 10,
+      "primary": {
+        "tail": 0.0025,
+        "passing_count_patterns": 0,
+        "best_case_ci": [
+          -0.7836797554277197,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 0.0
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 0.0
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 0.0
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.0
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 0.0
+          }
+        ],
+        "mde_at_80_on_grid": null
+      },
+      "replication_descriptive": {
+        "tail": 0.025,
+        "passing_count_patterns": 0,
+        "best_case_ci": [
+          -0.5310817706782203,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 0.0
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 0.0
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 0.0
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.0
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 0.0
+          }
+        ],
+        "mde_at_80_on_grid": null
+      }
+    },
+    {
+      "families": 4,
+      "count_patterns": 15,
+      "primary": {
+        "tail": 0.0025,
+        "passing_count_patterns": 0,
+        "best_case_ci": [
+          -0.6232177626353135,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 0.0
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 0.0
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 0.0
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.0
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 0.0
+          }
+        ],
+        "mde_at_80_on_grid": null
+      },
+      "replication_descriptive": {
+        "tail": 0.025,
+        "passing_count_patterns": 0,
+        "best_case_ci": [
+          -0.32678045709897674,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 0.0
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 0.0
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 0.0
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.0
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 0.0
+          }
+        ],
+        "mde_at_80_on_grid": null
+      }
+    },
+    {
+      "families": 5,
+      "count_patterns": 21,
+      "primary": {
+        "tail": 0.0025,
+        "passing_count_patterns": 0,
+        "best_case_ci": [
+          -0.4741428017559386,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 0.0
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 0.0
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 0.0
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.0
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 0.0
+          }
+        ],
+        "mde_at_80_on_grid": null
+      },
+      "replication_descriptive": {
+        "tail": 0.025,
+        "passing_count_patterns": 0,
+        "best_case_ci": [
+          -0.16335132161237453,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 0.0
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 0.0
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 0.0
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.0
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 0.0
+          }
+        ],
+        "mde_at_80_on_grid": null
+      }
+    },
+    {
+      "families": 6,
+      "count_patterns": 28,
+      "primary": {
+        "tail": 0.0025,
+        "passing_count_patterns": 0,
+        "best_case_ci": [
+          -0.3431700746281692,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 0.0
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 0.0
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 0.0
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.0
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 0.0
+          }
+        ],
+        "mde_at_80_on_grid": null
+      },
+      "replication_descriptive": {
+        "tail": 0.025,
+        "passing_count_patterns": 0,
+        "best_case_ci": [
+          -0.032780762810297404,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 0.0
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 0.0
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 0.0
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.0
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 0.0
+          }
+        ],
+        "mde_at_80_on_grid": null
+      }
+    },
+    {
+      "families": 7,
+      "count_patterns": 36,
+      "primary": {
+        "tail": 0.0025,
+        "passing_count_patterns": 0,
+        "best_case_ci": [
+          -0.23003294596305324,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 0.0
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 0.0
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 0.0
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.0
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 0.0
+          }
+        ],
+        "mde_at_80_on_grid": null
+      },
+      "replication_descriptive": {
+        "tail": 0.025,
+        "passing_count_patterns": 1,
+        "best_case_ci": [
+          0.07284851404952519,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 1.7085937499999996e-06
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 5.026507568359373e-06
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 1.2800000000000005e-05
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 2.9192926025390606e-05
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 6.103515625e-05
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.00011894025268554695
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.00021869999999999995
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.0016384000000000006
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.0078125
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.13348388671875
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 1.0
+          }
+        ],
+        "mde_at_80_on_grid": 1.0
+      }
+    },
+    {
+      "families": 8,
+      "count_patterns": 45,
+      "primary": {
+        "tail": 0.0025,
+        "passing_count_patterns": 0,
+        "best_case_ci": [
+          -0.13253532107735566,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 0.0
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 0.0
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 0.0
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.0
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 0.0
+          }
+        ],
+        "mde_at_80_on_grid": null
+      },
+      "replication_descriptive": {
+        "tail": 0.025,
+        "passing_count_patterns": 2,
+        "best_case_ci": [
+          0.1596110665686723,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 9.824414062499997e-06
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 2.9028081207275375e-05
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 7.424000000000002e-05
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 0.00017004879409790027
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 0.0003570556640625
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.0006987739845275883
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.0012903299999999997
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.008519680000000003
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.03515625
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.3670806884765625
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 1.0
+          }
+        ],
+        "mde_at_80_on_grid": 1.0
+      }
+    },
+    {
+      "families": 9,
+      "count_patterns": 55,
+      "primary": {
+        "tail": 0.0025,
+        "passing_count_patterns": 0,
+        "best_case_ci": [
+          -0.0482268260871308,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 0.0
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 0.0
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 0.0
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.0
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 0.0
+          }
+        ],
+        "mde_at_80_on_grid": null
+      },
+      "replication_descriptive": {
+        "tail": 0.025,
+        "passing_count_patterns": 3,
+        "best_case_ci": [
+          0.2319381379685268,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 3.179265820312499e-05
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 9.436325489425653e-05
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 0.00024243200000000005
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 0.0005578220796089169
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 0.0011766052246093748
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.0023131649017601023
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.004290893999999998
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.025034752000000007
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.08984375
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.600677490234375
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 1.0
+          }
+        ],
+        "mde_at_80_on_grid": 1.0
+      }
+    },
+    {
+      "families": 10,
+      "count_patterns": 66,
+      "primary": {
+        "tail": 0.0025,
+        "passing_count_patterns": 0,
+        "best_case_ci": [
+          0.025094727816863838,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 0.0
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 0.0
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 0.0
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 0.0
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.0
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.0
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 0.0
+          }
+        ],
+        "mde_at_80_on_grid": null
+      },
+      "replication_descriptive": {
+        "tail": 0.025,
+        "passing_count_patterns": 4,
+        "best_case_ci": [
+          0.2930490478251855,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 7.62517625976562e-05
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 0.00022739158409204466
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 0.0005869824
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 0.001357092008281802
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 0.0028763198852539053
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.005682242339592078
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.010592078399999994
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.05476188160000001
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.171875
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.7758750915527344
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 1.0
+          }
+        ],
+        "mde_at_80_on_grid": 1.0
+      }
+    },
+    {
+      "families": 11,
+      "count_patterns": 78,
+      "primary": {
+        "tail": 0.0025,
+        "passing_count_patterns": 1,
+        "best_case_ci": [
+          0.08927563715434417,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 8.649755859374996e-10
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 4.7143143248558015e-09
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 2.0480000000000012e-08
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 7.481827642679207e-08
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 2.384185791015625e-07
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 6.802360310816771e-07
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 1.7714699999999993e-06
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 4.1943040000000025e-05
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.00048828125
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.04223513603210449
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 1.0
+          }
+        ],
+        "mde_at_80_on_grid": 1.0
+      },
+      "replication_descriptive": {
+        "tail": 0.025,
+        "passing_count_patterns": 4,
+        "best_case_ci": [
+          0.34530673168297454,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 1.55859950830078e-05
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 5.414390002096888e-05
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 0.00015949056000000005
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 0.0004142035230171127
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 0.0009739589691162107
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.0021132797207262977
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.004290893999999997
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.02928148480000001
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.11328125
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.7133045196533203
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 1.0
+          }
+        ],
+        "mde_at_80_on_grid": 1.0
+      }
+    },
+    {
+      "families": 12,
+      "count_patterns": 91,
+      "primary": {
+        "tail": 0.0025,
+        "passing_count_patterns": 2,
+        "best_case_ci": [
+          0.14582475424714403,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 7.3955412597656206e-09
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 4.0425245335638494e-08
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 1.761280000000001e-07
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 6.453076341810814e-07
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 2.0623207092285153e-06
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 5.9010475696335485e-06
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 1.541178899999999e-05
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.0003187671040000002
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.003173828125
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.15838176012039185
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 1.0
+          }
+        ],
+        "mde_at_80_on_grid": 1.0
+      },
+      "replication_descriptive": {
+        "tail": 0.025,
+        "passing_count_patterns": 5,
+        "best_case_ci": [
+          0.390471325620382,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 3.355464710961912e-05
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 0.00011707233549701593
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 0.0003463779840000001
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 0.0009035729580390283
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 0.0021342606544494623
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.004652045813992475
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.009489371129999995
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.05730992128000002
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.19384765625
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.8423563241958618
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 1.0
+          }
+        ],
+        "mde_at_80_on_grid": 0.75
+      }
+    },
+    {
+      "families": 13,
+      "count_patterns": 105,
+      "primary": {
+        "tail": 0.0025,
+        "passing_count_patterns": 3,
+        "best_case_ci": [
+          0.19596530301777904,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 3.425952052001951e-08
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 1.878330149345203e-07
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 8.208384000000003e-07
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 3.016532621259955e-06
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 9.669661521911619e-06
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 2.7752354625574143e-05
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 7.270112879999996e-05
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.0013153337344000008
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.01123046875
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.3326016962528229
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 1.0
+          }
+        ],
+        "mde_at_80_on_grid": 1.0
+      },
+      "replication_descriptive": {
+        "tail": 0.025,
+        "passing_count_patterns": 6,
+        "best_case_ci": [
+          0.42987469839936665,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 6.263645620880122e-05
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 0.00021952828416405145
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 0.0006525054720000001
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 0.0017101352809230752
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 0.004058667006492613
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.008889629453600343
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.018222812708399986
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.09767086981120003
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.29052734375
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.9197874069213867
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 1.0
+          }
+        ],
+        "mde_at_80_on_grid": 0.75
+      }
+    },
+    {
+      "families": 14,
+      "count_patterns": 120,
+      "primary": {
+        "tail": 0.0025,
+        "passing_count_patterns": 4,
+        "best_case_ci": [
+          0.24068889043931563,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 1.1397296747131341e-07
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 6.268186947074095e-07
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 2.7478016000000013e-06
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 1.0129815955580906e-05
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 3.257456421852111e-05
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 9.378833993698513e-05
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.0002464787928599999
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.003906406973440002
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.0286865234375
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.5213399603962898
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 1.0
+          }
+        ],
+        "mde_at_80_on_grid": 1.0
+      },
+      "replication_descriptive": {
+        "tail": 0.025,
+        "passing_count_patterns": 7,
+        "best_case_ci": [
+          0.4645401801179432,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 0.00010498208046201226
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 0.00036967373439319144
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 0.0011040822758400003
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 0.0029079427485382554
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 0.006936264723062513
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.015270780641112813
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.03146853243563998
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.15014010290176005
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.395263671875
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.9617292433977127
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 1.0
+          }
+        ],
+        "mde_at_80_on_grid": 0.75
+      }
+    },
+    {
+      "families": 15,
+      "count_patterns": 136,
+      "primary": {
+        "tail": 0.0025,
+        "passing_count_patterns": 5,
+        "best_case_ci": [
+          0.2808024009339647,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 3.0476534117239363e-07
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 1.6815051341362587e-06
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 7.3951866880000025e-06
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 2.7351911797155183e-05
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 8.824738115072249e-05
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.00025493162717233383
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.0006722340698069997
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.009347660775424005
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.059234619140625
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.6864859415218234
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 1.0
+          }
+        ],
+        "mde_at_80_on_grid": 1.0
+      },
+      "replication_descriptive": {
+        "tail": 0.025,
+        "passing_count_patterns": 8,
+        "best_case_ci": [
+          0.4952654041328799,
+          1.0
+        ],
+        "power_grid": [
+          {
+            "effect": 0,
+            "p_win": 0.15,
+            "p_loss": 0.15,
+            "power": 0.0001616722981510541
+          },
+          {
+            "effect": 0.05,
+            "p_win": 0.175,
+            "p_loss": 0.125,
+            "power": 0.0005720855976435475
+          },
+          {
+            "effect": 0.1,
+            "p_win": 0.2,
+            "p_loss": 0.09999999999999999,
+            "power": 0.001717232339712
+          },
+          {
+            "effect": 0.15,
+            "p_win": 0.22499999999999998,
+            "p_loss": 0.075,
+            "power": 0.00454634170155606
+          },
+          {
+            "effect": 0.2,
+            "p_win": 0.25,
+            "p_loss": 0.04999999999999999,
+            "power": 0.010902194980561728
+          },
+          {
+            "effect": 0.25,
+            "p_win": 0.275,
+            "p_loss": 0.024999999999999994,
+            "power": 0.024133759818478467
+          },
+          {
+            "effect": 0.3,
+            "p_win": 0.3,
+            "p_loss": 0.0,
+            "power": 0.050012540053775964
+          },
+          {
+            "effect": 0.4,
+            "p_win": 0.4,
+            "p_loss": 0.0,
+            "power": 0.21310318261043207
+          },
+          {
+            "effect": 0.5,
+            "p_win": 0.5,
+            "p_loss": 0.0,
+            "power": 0.5
+          },
+          {
+            "effect": 0.75,
+            "p_win": 0.75,
+            "p_loss": 0.0,
+            "power": 0.9827001616358757
+          },
+          {
+            "effect": 1.0,
+            "p_win": 1.0,
+            "p_loss": 0.0,
+            "power": 1.0
+          }
+        ],
+        "mde_at_80_on_grid": 0.75
+      }
+    }
+  ]
+}

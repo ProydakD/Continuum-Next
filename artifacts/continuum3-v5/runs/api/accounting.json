@@ -1,0 +1,406 @@
+{
+  "checksums": {
+    "calls.jsonl.gz": "5e4fe47192006b07448b1aac57e8fe849f8b8666883cf20c1923ec817ea4d7b6",
+    "roster.jsonl.gz": "a7afcb439e2ec673751d53b80d9f46f0099d131375e68f8a7952a14efba3cfef"
+  },
+  "groups": {
+    "calibration-III": {
+      "by_arm": {
+        "primary/calibration": "0.001336",
+        "replication/calibration": "0.000234"
+      },
+      "initial": 2,
+      "input_sha256": "b71cb1118be93b999c37d3d6b63c9ae134e8147eb6e3bcab7b8608dd3a3e2ba4",
+      "plan_sha256": "6fd20b4530dfb9966172fac795692129fa520e48df3e3ef4d9ba11c51dd63b99",
+      "report_sha256": "223909ca3c119a4ffcc86356baaccc525ccdf1211ad80025062b1fddf38836d5",
+      "scope": "calibration",
+      "series": "calibration-III-sol-v1",
+      "states": {
+        "primary/terminal": 1,
+        "replication/terminal": 1
+      },
+      "tokens": {
+        "primary/cache_write": 0,
+        "primary/cached": 0,
+        "primary/input": 47,
+        "primary/output": 24,
+        "primary/reasoning": 10,
+        "replication/cache_write": 0,
+        "replication/cached": 0,
+        "replication/input": 57,
+        "replication/output": 12,
+        "replication/reasoning": 0
+      },
+      "usd": {
+        "primary": "0.001336",
+        "replication": "0.000234"
+      }
+    },
+    "calibration-VI": {
+      "by_arm": {
+        "primary/calibration": "0.003528",
+        "replication/calibration": "0.001874"
+      },
+      "initial": 2,
+      "input_sha256": "880fad888ff8d726cdbc79724eff8ca663c1946b742b6803b23452a5d47210a9",
+      "plan_sha256": "723662869a3913d39bad731d4193b77d5709f7558aa25fd3cd97a24c24447a89",
+      "report_sha256": "43a37242705ba770c478466ed2b1649c97f990c821e62b2a8a52e143d407fd74",
+      "scope": "calibration",
+      "series": "calibration-VI-sol-v1",
+      "states": {
+        "primary/terminal": 2,
+        "replication/terminal": 2
+      },
+      "tokens": {
+        "primary/cache_write": 0,
+        "primary/cached": 0,
+        "primary/input": 276,
+        "primary/output": 33,
+        "primary/reasoning": 12,
+        "replication/cache_write": 0,
+        "replication/cached": 0,
+        "replication/input": 302,
+        "replication/output": 127,
+        "replication/reasoning": 106
+      },
+      "usd": {
+        "primary": "0.003528",
+        "replication": "0.001874"
+      }
+    },
+    "check": {
+      "by_arm": {
+        "primary/ADAPTIVE": "5.742776",
+        "primary/EMPTY": "1.897760",
+        "primary/FULL": "5.896232",
+        "primary/NOISE": "4.130024",
+        "primary/ONE": "2.189224",
+        "primary/RAW": "6.153328",
+        "primary/SQL": "5.897344",
+        "primary/TXT_RULE": "5.589912",
+        "replication/ADAPTIVE": "1.411396",
+        "replication/EMPTY": "0.462640",
+        "replication/FULL": "1.4418804",
+        "replication/NOISE": "1.101546",
+        "replication/ONE": "0.558576",
+        "replication/RAW": "1.553112",
+        "replication/SQL": "1.449078",
+        "replication/TXT_RULE": "1.4374690"
+      },
+      "initial": 21248,
+      "input_sha256": "e3a3ead074fafdbd9358d3ffa157417fb1e9bafefa78b8f6dbf6042782ad7f6b",
+      "plan_sha256": "f8128e4aa9aecfef5799c9cb7c4026ea1aa4ece851e2785d9690213dd4be8bf4",
+      "report_sha256": "cc3afdca8da08d8a8c73261f2433c0166d37fa977ed79adca1222d90c41dc491",
+      "scope": "check",
+      "series": "III-check-v1",
+      "states": {
+        "primary/prepared": 6945,
+        "primary/terminal": 3679,
+        "replication/prepared": 6945,
+        "replication/terminal": 3679
+      },
+      "tokens": {
+        "primary/cache_write": 0,
+        "primary/cached": 0,
+        "primary/input": 3042975,
+        "primary/output": 328820,
+        "primary/reasoning": 178296,
+        "replication/cache_write": 6174,
+        "replication/cached": 1024,
+        "replication/input": 3109923,
+        "replication/output": 319471,
+        "replication/reasoning": 167165
+      },
+      "usd": {
+        "primary": "37.496600",
+        "replication": "9.4156974"
+      }
+    },
+    "journey-observe": {
+      "by_arm": {
+        "primary/EMPTY": "0.00704",
+        "primary/FULL": "0.00752",
+        "primary/SQL": "0.00724",
+        "replication/EMPTY": "0.002134",
+        "replication/FULL": "0.002164",
+        "replication/SQL": "0.002354"
+      },
+      "initial": 6,
+      "input_sha256": "7ab1896b08c592afb15cf3b93b194e69a5587ec0bc78d61eb2ed7cc6bbcef82b",
+      "plan_sha256": "923ec60a42a8e16a867e1422b11c33fb166e44e41a6a1a7aa479591e8fb632b8",
+      "report_sha256": "6e26040cbbc14fe6267a70ff5cb97f2be83048d43c5f7766d1982f0974cab2d4",
+      "scope": "dev",
+      "series": "journey-v1-observe",
+      "states": {
+        "primary/terminal": 3,
+        "replication/terminal": 3
+      },
+      "tokens": {
+        "primary/cache_write": 0,
+        "primary/cached": 0,
+        "primary/input": 1635,
+        "primary/output": 218,
+        "primary/reasoning": 86,
+        "replication/cache_write": 0,
+        "replication/cached": 0,
+        "replication/input": 1731,
+        "replication/output": 319,
+        "replication/reasoning": 166
+      },
+      "usd": {
+        "primary": "0.02180",
+        "replication": "0.006652"
+      }
+    },
+    "journey-patch": {
+      "by_arm": {
+        "primary/EMPTY": "0.005096",
+        "primary/FULL": "0.006472",
+        "primary/SQL": "0.007112",
+        "replication/EMPTY": "0.001358",
+        "replication/FULL": "0.002302",
+        "replication/SQL": "0.002222"
+      },
+      "initial": 6,
+      "input_sha256": "a15e5497b8164d6c519c2486f4d0694447ebc74a3f173f3e5280d0a4ed67e01c",
+      "plan_sha256": "d917ff02b59218052b5d350c278dee23525d6e90922d8bdafba990bf8173e168",
+      "report_sha256": "75acf665f2387d2ff046edc87348f3605257af26f48350cf5b43e9d6a8fc056f",
+      "scope": "dev",
+      "series": "journey-v1-patch",
+      "states": {
+        "primary/terminal": 3,
+        "replication/terminal": 3
+      },
+      "tokens": {
+        "primary/cache_write": 0,
+        "primary/cached": 0,
+        "primary/input": 1255,
+        "primary/output": 216,
+        "primary/reasoning": 99,
+        "replication/cache_write": 0,
+        "replication/cached": 0,
+        "replication/input": 1351,
+        "replication/output": 318,
+        "replication/reasoning": 161
+      },
+      "usd": {
+        "primary": "0.018680",
+        "replication": "0.005882"
+      }
+    },
+    "journey-probe": {
+      "by_arm": {
+        "primary/EMPTY": "0.00408",
+        "primary/FULL": "0.005872",
+        "primary/SQL": "0.006672",
+        "replication/EMPTY": "0.001118",
+        "replication/FULL": "0.006426",
+        "replication/SQL": "0.004796"
+      },
+      "initial": 6,
+      "input_sha256": "179eb835eab90d55a5d9bab203016ec844c89716df82dc8ebf972bb6080399ce",
+      "plan_sha256": "b01a73689de277a6bef8f92dce04f949fb9d8ef9019ef31992800e8eaf612fe0",
+      "report_sha256": "39a001871893d821ca278d7b5fa8332a50ea927093b8d0be9e534ad865e13b3d",
+      "scope": "dev",
+      "series": "journey-v1-probe",
+      "states": {
+        "primary/terminal": 3,
+        "replication/terminal": 3
+      },
+      "tokens": {
+        "primary/cache_write": 0,
+        "primary/cached": 0,
+        "primary/input": 1033,
+        "primary/output": 209,
+        "primary/reasoning": 126,
+        "replication/cache_write": 0,
+        "replication/cached": 0,
+        "replication/input": 1075,
+        "replication/output": 1019,
+        "replication/reasoning": 926
+      },
+      "usd": {
+        "primary": "0.016624",
+        "replication": "0.012340"
+      }
+    },
+    "tune": {
+      "by_arm": {
+        "primary/chronicle": "17.718424",
+        "primary/register": "17.247544",
+        "replication/chronicle": "4.500618",
+        "replication/register": "4.436028"
+      },
+      "initial": 5312,
+      "input_sha256": "22097414b0163ee910b3e18c251d5f8bc358d46f29d97d59ea9c03969522af14",
+      "plan_sha256": "1b8c2edc19218b6d3b94dd69fced749a31dd91dc687cffa1a1304b661b390d2c",
+      "report_sha256": "b4b50747b1a744020aed20d82d13e3afe06a2cb608220d4002d14a0a575630df",
+      "scope": "check",
+      "series": "III-tune-v1",
+      "states": {
+        "primary/terminal": 2656,
+        "replication/terminal": 2656
+      },
+      "tokens": {
+        "primary/cache_write": 0,
+        "primary/cached": 0,
+        "primary/input": 2477316,
+        "primary/output": 378686,
+        "primary/reasoning": 233274,
+        "replication/cache_write": 0,
+        "replication/cached": 0,
+        "replication/input": 2509188,
+        "replication/output": 391827,
+        "replication/reasoning": 241861
+      },
+      "usd": {
+        "primary": "34.965968",
+        "replication": "8.936646"
+      }
+    },
+    "vi-check": {
+      "by_arm": {
+        "primary/EMPTY": "0.0542140",
+        "primary/FULL": "0.0574364",
+        "primary/LOCAL": "0.0386876",
+        "primary/NOTE": "0.0575564",
+        "primary/SQL": "0.0571564",
+        "replication/EMPTY": "0.0299965",
+        "replication/FULL": "0.0219529",
+        "replication/LOCAL": "0.0421824",
+        "replication/NOTE": "0.0379786",
+        "replication/SQL": "0.0210029"
+      },
+      "initial": 10,
+      "input_sha256": "2e61a841c530bc3853f97574e108e24aabea8d69250fc1b36ac8b71738d6bfd0",
+      "plan_sha256": "92592e306459be25bd7a18e09ab43f77c338d8c115144def3e378204fddbaab2",
+      "report_sha256": "2fefbf2a1095a3a5409c5ad68609804e6d0ab8b7a8b6e6c5664d98f545c81381",
+      "scope": "check",
+      "series": "T5-vi-check-v1",
+      "states": {
+        "primary/terminal": 25,
+        "replication/terminal": 28
+      },
+      "tokens": {
+        "primary/cache_write": 15134,
+        "primary/cached": 42297,
+        "primary/input": 65170,
+        "primary/output": 872,
+        "primary/reasoning": 137,
+        "replication/cache_write": 19028,
+        "replication/cached": 52073,
+        "replication/input": 79879,
+        "replication/output": 8278,
+        "replication/reasoning": 7185
+      },
+      "usd": {
+        "primary": "0.2650508",
+        "replication": "0.1531133"
+      }
+    },
+    "vi-dev": {
+      "by_arm": {
+        "primary/EMPTY": "0.0541772",
+        "primary/FULL": "0.0640828",
+        "primary/LOCAL": "0.0339692",
+        "primary/NOTE": "0.0633628",
+        "primary/SQL": "0.0281612",
+        "replication/EMPTY": "0.0145083",
+        "replication/FULL": "0.0160863",
+        "replication/LOCAL": "0.0088819",
+        "replication/NOTE": "0.0217499",
+        "replication/SQL": "0.0195983"
+      },
+      "initial": 10,
+      "input_sha256": "bfc1f342deec40fc16879bc447ea7b02ed08eec45fa8f44cffbee959fa4f97d2",
+      "plan_sha256": "a93b7de5ced2d81bb64f76d786a4f2212e7c1a1786a13c652eb0cd7b33ef27f1",
+      "report_sha256": "5d249ccf7ad94979a4085b5c9b3255b5ef7cbd306f57fda3836faca353008ce8",
+      "scope": "dev",
+      "series": "T5-vi-dev-v1",
+      "states": {
+        "primary/terminal": 25,
+        "replication/terminal": 25
+      },
+      "tokens": {
+        "primary/cache_write": 11943,
+        "primary/cached": 46928,
+        "primary/input": 66420,
+        "primary/output": 1129,
+        "primary/reasoning": 502,
+        "replication/cache_write": 11024,
+        "replication/cached": 49167,
+        "replication/input": 68020,
+        "replication/output": 3269,
+        "replication/reasoning": 2528
+      },
+      "usd": {
+        "primary": "0.2437532",
+        "replication": "0.0808247"
+      }
+    },
+    "vi-refusal": {
+      "by_arm": {
+        "primary/EMPTY": "0.0461512",
+        "primary/FULL": "0.0481624",
+        "primary/LOCAL": "0.0135752",
+        "primary/NOTE": "0.0482424",
+        "primary/SQL": "0.0146936",
+        "replication/EMPTY": "0.0134354",
+        "replication/FULL": "0.0130582",
+        "replication/LOCAL": "0.008487",
+        "replication/NOTE": "0.0127482",
+        "replication/SQL": "0.0041866"
+      },
+      "initial": 10,
+      "input_sha256": "6b3b1e1ca44a5bdca3913677e2bf0a93e519d497b4e0787973354f00f690bb5b",
+      "plan_sha256": "43e430b8f4cd24e75d31a52e1227e4eeefd280bdb52c098ca00a520ca6b087f2",
+      "report_sha256": "d5a81252f4d2911330627dec25ef7812149c448256c28b51abdb6c418173d853",
+      "scope": "dev",
+      "series": "T5-vi-refusal-v1",
+      "states": {
+        "primary/terminal": 15,
+        "replication/terminal": 14
+      },
+      "tokens": {
+        "primary/cache_write": 10316,
+        "primary/cached": 14282,
+        "primary/input": 29967,
+        "primary/output": 475,
+        "primary/reasoning": 0,
+        "replication/cache_write": 11958,
+        "replication/cached": 9784,
+        "replication/input": 27138,
+        "replication/output": 1025,
+        "replication/reasoning": 544
+      },
+      "usd": {
+        "primary": "0.1708248",
+        "replication": "0.0519154"
+      }
+    }
+  },
+  "prices": "aa039bc4272d394468b572b96ef7da34cb0fb4718cf12cb1950a34a71a07ed07",
+  "received": {
+    "gpt-6.2-sol": 6414,
+    "gpt-6.3-astra": 6412
+  },
+  "registered_dispatches": 26716,
+  "tokens": {
+    "gpt-6.2-sol/cache_write": 48184,
+    "gpt-6.2-sol/cached": 112048,
+    "gpt-6.2-sol/input": 5798664,
+    "gpt-6.2-sol/output": 725665,
+    "gpt-6.2-sol/reasoning": 420642,
+    "gpt-6.3-astra/cache_write": 37393,
+    "gpt-6.3-astra/cached": 103507,
+    "gpt-6.3-astra/input": 5686094,
+    "gpt-6.3-astra/output": 710682,
+    "gpt-6.3-astra/reasoning": 412542
+  },
+  "total_usd": "91.8693436",
+  "unique_receipts": 12826,
+  "usd": {
+    "gpt-6.2-sol": "18.6651788",
+    "gpt-6.3-astra": "73.2041648"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "canonical": {
+    "groups": {
+      "III/primary": 10624,
+      "III/replication": 10624
+    },
+    "ok": true,
+    "plan_sha256": "f8128e4aa9aecfef5799c9cb7c4026ea1aa4ece851e2785d9690213dd4be8bf4",
+    "records": 21248,
+    "same_runtime": true,
+    "series": "III-check-v1"
+  },
+  "host_connectivity_threads": 20,
+  "plan_file": "e998095f31d25d7580bb96c9c64b16d078af1beac3e1ec01accdf8739de2ab3d",
+  "rows": "eb6110a10a9688adc72c09d94db07b4c5e24f31331a80958f8df432d71fc6f6d",
+  "series": "III-check-v1",
+  "sha": {
+    "__init__.py": "1af38306484d024c7d161c289047318b3ab661ec2c90f6d1d705f53adabf16a9",
+    "__main__.py": "d6d97fc30b6348664d13aaaf3a08df5bfff7ddb9e0eefcdacd7eea34866ff59f",
+    "accounting.py": "cd6b37573ffe5b9217f479cd4e2cddc3f59193025a4ea11315517615cc680bc6",
+    "api-profile-sol-v1.json": "34e025e606c1ca8bc31b88cdaad91cab3d5a6cf7c41c50bda2b7da0dd25cfc5d",
+    "audit_api_sol_v1.py": "81b07def277d326b1811eca5cbfd448cdd9812440a72ec7eb41a041967654818",
+    "dispatch.py": "51de5bda4e49ff0bcc831839f1fff20f19c573a759dad9d4e5b1a5b980008379",
+    "pacing.py": "71e3dc061e0bccb8b59e9d3c2db052a35847fb83a4874758042b9f78fa934430",
+    "protocol.py": "8d814231a4fec912ecc4ca0a7d77e0513b39796ef5ade83765c5cacaba4fc9a6",
+    "queue.py": "f69002ef84f4ad5e74f2d192f9871a33dbe23a4bfde47f3a87352a36bddb2852",
+    "standard-2026-12-25.json": "14e3f9dfc130920b6758c82356519d89baa31fdda3d8e35c5deeb71acef469d7",
+    "test_accounting.py": "8b5efd0aecf35645672115080e9d281a79285363783a8ae7fa7cdb459452df34",
+    "test_transport.py": "23f54185087a56f1f4330f2faba96c0360d30c21a664145347db9838a2892585",
+    "wire.py": "81e8251c9f0d6e6ef3ae85b796622aa7f870ba7d745832fb64ff7b1a09279464"
+  }
+}

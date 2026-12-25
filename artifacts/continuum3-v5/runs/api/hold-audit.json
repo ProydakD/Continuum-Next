@@ -1,0 +1,66 @@
+{
+  "III_blocks": 297,
+  "III_pending": {
+    "primary": 887436,
+    "replication": 887436
+  },
+  "checked_utc": "2026-12-25T06:03:08.982506+00:00",
+  "controls": {
+    "check": {
+      "gates": {
+        "primary": "owner_hold",
+        "replication": "owner_hold"
+      },
+      "last_end": "2026-12-25T04:55:48.646616+00:00",
+      "last_start": "2026-12-25T04:55:45.052707+00:00",
+      "plan_sha256": "f8128e4aa9aecfef5799c9cb7c4026ea1aa4ece851e2785d9690213dd4be8bf4",
+      "roles": {
+        "primary": {
+          "in_flight": 0,
+          "pending": 6945,
+          "sent": 3679,
+          "terminal": 3679,
+          "total": 10624
+        },
+        "replication": {
+          "in_flight": 0,
+          "pending": 6945,
+          "sent": 3679,
+          "terminal": 3679,
+          "total": 10624
+        }
+      },
+      "series": "III-check-v1"
+    },
+    "vi-final": {
+      "gates": {
+        "primary": "owner_hold",
+        "replication": "owner_hold"
+      },
+      "last_end": null,
+      "last_start": null,
+      "plan_sha256": "5689a6797df6072c76b0021404b9a80f4b6b5fd8485a40d0db432ce6307f625a",
+      "roles": {
+        "primary": {
+          "in_flight": 0,
+          "pending": 30,
+          "sent": 0,
+          "terminal": 0,
+          "total": 30
+        },
+        "replication": {
+          "in_flight": 0,
+          "pending": 30,
+          "sent": 0,
+          "terminal": 0,
+          "total": 30
+        }
+      },
+      "series": "T5-vi-final-v1"
+    }
+  },
+  "last_sent": "2026-12-25T04:55:45.052707+00:00",
+  "new_dispatches_after": 0,
+  "pause": "2026-12-25T04:55:45.334578+00:00",
+  "previously_sent_finished_later": 62
+}

@@ -1,0 +1,32 @@
+{
+  "offline_only": true,
+  "valid_examples": {
+    "ok": true,
+    "records": 4,
+    "groups": {
+      "III/primary": 1,
+      "VI/primary": 1,
+      "III/replication": 1,
+      "VI/replication": 1
+    }
+  },
+  "rejected": [
+    "model",
+    "reasoning",
+    "max_output_tokens",
+    "max_tokens",
+    "max_completion_tokens",
+    "max_tool_calls",
+    "store",
+    "truncation",
+    "previous_response_id",
+    "conversation",
+    "tools",
+    "budget_usd",
+    "timeout",
+    "hash",
+    "duplicate",
+    "empty"
+  ],
+  "live_calls": 0
+}

@@ -1,0 +1,93 @@
+{
+  "study": "III",
+  "model": "gpt-6.3-astra",
+  "contrasts": {
+    "III": [
+      "ADAPTIVE",
+      "ONE"
+    ]
+  },
+  "descriptive": true,
+  "sha256": "773ea2ee8124d5db67e6d96c5fca359c90e9fa46072576533363e3b72014a119",
+  "clusters": 4,
+  "weight_per_cluster": 0.25,
+  "metrics": {
+    "III": {
+      "goal": 0.05,
+      "tail": 0.025,
+      "n_clusters": 4,
+      "a": {
+        "arm": "ADAPTIVE",
+        "raw_sum": 193,
+        "assigned": 568,
+        "completed": 193,
+        "completion": 0.3397887323943662,
+        "cluster_mean_completion": 0.317948717948718,
+        "completion_weight_assumed_equal_in_clusters": false,
+        "raw_per_assigned": 0.3397887323943662,
+        "raw_accuracy_if_completed": 1.0,
+        "mean_of_clusters": 0.317948717948718,
+        "missing": {
+          "prepared+prepared": 375
+        }
+      },
+      "b": {
+        "arm": "ONE",
+        "raw_sum": 0,
+        "assigned": 568,
+        "completed": 193,
+        "completion": 0.3397887323943662,
+        "cluster_mean_completion": 0.317948717948718,
+        "completion_weight_assumed_equal_in_clusters": false,
+        "raw_per_assigned": 0.0,
+        "raw_accuracy_if_completed": 0.0,
+        "mean_of_clusters": 0.0,
+        "missing": {
+          "prepared+prepared": 375
+        }
+      },
+      "interval": [
+        -0.5563940463532404,
+        0.770470108602872
+      ],
+      "effect": 0.317948717948718,
+      "decision": "inconclusive",
+      "different_clusters": 4,
+      "bootstrap": {
+        "seeds": [
+          5272501,
+          5272502
+        ],
+        "attempts": [
+          {
+            "draws_per_seed": 50000,
+            "intervals": [
+              [
+                0.3036858974358974,
+                0.3331730769230769
+              ],
+              [
+                0.3036858974358974,
+                0.3331730769230769
+              ]
+            ]
+          }
+        ],
+        "envelope": [
+          0.3036858974358974,
+          0.3331730769230769
+        ],
+        "status": "stable"
+      },
+      "method": "bounded_pair_e_inversion",
+      "missing_extremes": [
+        -0.3641025641025641,
+        1.0
+      ],
+      "ceiling_at_observed_baseline": 1.0,
+      "harm_supported": false
+    }
+  },
+  "statistical_targets_met": null,
+  "requires_external_safety_and_design_checks": true
+}

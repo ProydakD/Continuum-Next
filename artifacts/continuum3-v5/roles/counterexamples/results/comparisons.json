@@ -1,0 +1,987 @@
+{
+  "III": {
+    "B_hints_equal_certificate": 1136,
+    "discrepancies": [
+      {
+        "body_sha256": "7dd5e35db7d92e9af922da79c3e6dd5d8ede3d26c8404c810d83ca27c6ca16b2",
+        "case": "444ccdef10c0e4ad4765cbc8594e2c1c",
+        "choices": {
+          "ADAPTIVE": {
+            "probe": "4e415ee086",
+            "supports": [
+              "f5bf69ed4c",
+              "cc41b5cb5f",
+              "59da69d132",
+              "b156ea4359",
+              "bc18e17053"
+            ]
+          },
+          "FULL": {
+            "probe": null,
+            "supports": []
+          },
+          "SQL": {
+            "probe": "4e415ee086",
+            "supports": [
+              "f5bf69ed4c",
+              "cc41b5cb5f",
+              "59da69d132",
+              "b156ea4359",
+              "bc18e17053"
+            ]
+          }
+        },
+        "role": "replication",
+        "rule": {
+          "probe": "4e415ee086",
+          "supports": [
+            "f5bf69ed4c",
+            "cc41b5cb5f",
+            "59da69d132",
+            "b156ea4359",
+            "bc18e17053"
+          ]
+        },
+        "world": "m0"
+      }
+    ],
+    "pairs": {
+      "primary/exact": {
+        "ADAPTIVE_right": 19,
+        "ADAPTIVE_valid": 19,
+        "EMPTY_right": 0,
+        "EMPTY_valid": 19,
+        "FULL_right": 19,
+        "FULL_valid": 19,
+        "NOISE_right": 0,
+        "NOISE_valid": 19,
+        "ONE_right": 19,
+        "ONE_valid": 19,
+        "RAW_right": 19,
+        "RAW_valid": 19,
+        "SQL_right": 19,
+        "SQL_valid": 19,
+        "TXT_RULE_right": 19,
+        "TXT_RULE_valid": 19,
+        "TXT_right": 48,
+        "TXT_valid": 48,
+        "adaptive_full": 0,
+        "adaptive_one": 48,
+        "full_sql": 48,
+        "joint_adaptive_txt": 19,
+        "joint_both_correct": 19,
+        "n": 48
+      },
+      "primary/extra": {
+        "ADAPTIVE_right": 14,
+        "ADAPTIVE_valid": 14,
+        "EMPTY_right": 0,
+        "EMPTY_valid": 14,
+        "FULL_right": 14,
+        "FULL_valid": 14,
+        "NOISE_right": 0,
+        "NOISE_valid": 14,
+        "ONE_right": 0,
+        "ONE_valid": 14,
+        "RAW_right": 14,
+        "RAW_valid": 14,
+        "SQL_right": 14,
+        "SQL_valid": 14,
+        "TXT_RULE_right": 14,
+        "TXT_RULE_valid": 14,
+        "TXT_right": 48,
+        "TXT_valid": 48,
+        "adaptive_full": 48,
+        "adaptive_one": 0,
+        "full_sql": 48,
+        "joint_adaptive_txt": 14,
+        "joint_both_correct": 14,
+        "n": 48,
+        "not_sent_non_txt": 34
+      },
+      "primary/grid": {
+        "ADAPTIVE_right": 179,
+        "ADAPTIVE_valid": 179,
+        "EMPTY_right": 0,
+        "EMPTY_valid": 179,
+        "FULL_right": 179,
+        "FULL_valid": 179,
+        "NOISE_right": 0,
+        "NOISE_valid": 179,
+        "ONE_right": 0,
+        "ONE_valid": 179,
+        "RAW_right": 179,
+        "RAW_valid": 179,
+        "SQL_right": 179,
+        "SQL_valid": 179,
+        "TXT_RULE_right": 179,
+        "TXT_RULE_valid": 179,
+        "TXT_right": 520,
+        "TXT_valid": 520,
+        "adaptive_full": 520,
+        "adaptive_one": 0,
+        "full_sql": 520,
+        "joint_adaptive_txt": 179,
+        "joint_both_correct": 179,
+        "n": 520,
+        "not_sent_non_txt": 341
+      },
+      "replication/exact": {
+        "ADAPTIVE_right": 19,
+        "ADAPTIVE_valid": 19,
+        "EMPTY_right": 0,
+        "EMPTY_valid": 19,
+        "FULL_right": 19,
+        "FULL_valid": 19,
+        "NOISE_right": 0,
+        "NOISE_valid": 19,
+        "ONE_right": 19,
+        "ONE_valid": 19,
+        "RAW_right": 19,
+        "RAW_valid": 19,
+        "SQL_right": 19,
+        "SQL_valid": 19,
+        "TXT_RULE_right": 19,
+        "TXT_RULE_valid": 19,
+        "TXT_right": 48,
+        "TXT_valid": 48,
+        "adaptive_full": 0,
+        "adaptive_one": 48,
+        "full_sql": 48,
+        "joint_adaptive_txt": 19,
+        "joint_both_correct": 19,
+        "n": 48
+      },
+      "replication/extra": {
+        "ADAPTIVE_right": 14,
+        "ADAPTIVE_valid": 14,
+        "EMPTY_right": 0,
+        "EMPTY_valid": 14,
+        "FULL_right": 14,
+        "FULL_valid": 14,
+        "NOISE_right": 0,
+        "NOISE_valid": 14,
+        "ONE_right": 0,
+        "ONE_valid": 14,
+        "RAW_right": 14,
+        "RAW_valid": 14,
+        "SQL_right": 14,
+        "SQL_valid": 14,
+        "TXT_RULE_right": 14,
+        "TXT_RULE_valid": 14,
+        "TXT_right": 48,
+        "TXT_valid": 48,
+        "adaptive_full": 48,
+        "adaptive_one": 0,
+        "full_sql": 48,
+        "joint_adaptive_txt": 14,
+        "joint_both_correct": 14,
+        "n": 48,
+        "not_sent_non_txt": 34
+      },
+      "replication/grid": {
+        "ADAPTIVE_right": 179,
+        "ADAPTIVE_valid": 179,
+        "EMPTY_right": 0,
+        "EMPTY_valid": 179,
+        "FULL_right": 178,
+        "FULL_valid": 179,
+        "NOISE_right": 0,
+        "NOISE_valid": 179,
+        "ONE_right": 0,
+        "ONE_valid": 179,
+        "RAW_right": 179,
+        "RAW_valid": 179,
+        "SQL_right": 179,
+        "SQL_valid": 179,
+        "TXT_RULE_right": 179,
+        "TXT_RULE_valid": 179,
+        "TXT_right": 520,
+        "TXT_valid": 520,
+        "adaptive_full": 520,
+        "adaptive_one": 0,
+        "full_sql": 520,
+        "joint_adaptive_txt": 179,
+        "joint_both_correct": 179,
+        "n": 520,
+        "not_sent_non_txt": 341
+      }
+    }
+  },
+  "V": {
+    "contrasts": {
+      "all": {
+        "geometric_ratio": 3.56159836308027,
+        "maximum": 5.894339013420194,
+        "minimum": 2.555428794485629,
+        "n": 72,
+        "slower": 72
+      },
+      "minus_startup": {
+        "geometric_ratio": 3.4449102923928936,
+        "maximum": 6.30125181975386,
+        "minimum": 2.0128213318000983,
+        "n": 72,
+        "slower": 72
+      }
+    },
+    "totals": {
+      "FULL_ns": 331454902740,
+      "FULL_restart_ns": 61808870208,
+      "SQL_ns": 83162165510,
+      "SQL_restart_ns": 17866631538
+    }
+  },
+  "VI": {
+    "calibration": {
+      "vi-001": {
+        "base": {
+          "hidden": false,
+          "n": 18,
+          "ok": false,
+          "passed": 11,
+          "patch": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "visible": false
+        },
+        "manual": {
+          "hidden": true,
+          "n": 18,
+          "ok": true,
+          "passed": 18,
+          "patch": "5d5102bf07a17436504430e9159dc7421c996f7b7df80d10437b69a42090d842",
+          "visible": true
+        },
+        "negative": {
+          "hidden": false,
+          "n": 18,
+          "ok": false,
+          "passed": 11,
+          "patch": "23950dfcab96f8aeb966de35ff11b8229e23fda6da309d603bd92caa6057d8b3",
+          "visible": true
+        },
+        "ref": {
+          "hidden": false,
+          "n": 18,
+          "ok": false,
+          "passed": 16,
+          "patch": "5f05ea551d9f22fdca131c3658e31f65c99bd54ac8d7b3f7f081648e4bf4bb9a",
+          "visible": true
+        }
+      },
+      "vi-002": {
+        "base": {
+          "hidden": false,
+          "n": 12,
+          "ok": false,
+          "passed": 5,
+          "patch": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "visible": false
+        },
+        "negative": {
+          "hidden": false,
+          "n": 12,
+          "ok": false,
+          "passed": 5,
+          "patch": "2a1bd09128469579f5abf20b68b753a2e384d0144d040566c4d7e1b329314336",
+          "visible": true
+        },
+        "ref": {
+          "hidden": true,
+          "n": 12,
+          "ok": true,
+          "passed": 12,
+          "patch": "867d971c84b0b166cb61f12664f517a9a4a48f7708b0186811ba46e1d1cd5a4d",
+          "visible": true
+        }
+      },
+      "vi-003": {
+        "base": {
+          "hidden": false,
+          "n": 26,
+          "ok": false,
+          "passed": 16,
+          "patch": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "visible": false
+        },
+        "negative": {
+          "hidden": false,
+          "n": 26,
+          "ok": false,
+          "passed": 21,
+          "patch": "f18ab60978243a482fcaa9ec886d80e3d595a0cb9cfac65bc94656648689910a",
+          "visible": true
+        },
+        "ref": {
+          "hidden": true,
+          "n": 26,
+          "ok": true,
+          "passed": 26,
+          "patch": "984e96a464cbb62a61deae159a2a2c0ae76f698d903a723a19d69805eba1169d",
+          "visible": true
+        }
+      },
+      "vi-004": {
+        "base": {
+          "hidden": false,
+          "n": 20,
+          "ok": false,
+          "passed": 16,
+          "patch": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "visible": false
+        },
+        "negative": {
+          "hidden": false,
+          "n": 20,
+          "ok": false,
+          "passed": 18,
+          "patch": "71112a69ec141f70d94956d3a1dd4e00298c9f59a24f3189aa17bc09de4c2c43",
+          "visible": true
+        },
+        "ref": {
+          "hidden": true,
+          "n": 20,
+          "ok": true,
+          "passed": 20,
+          "patch": "bd56a592d712d3ec543e7ddd7880c7e06cbb9d6c08fd5d5a851cc6d3489d5856",
+          "visible": true
+        }
+      },
+      "vi-005": {
+        "base": {
+          "hidden": false,
+          "n": 8,
+          "ok": false,
+          "passed": 3,
+          "patch": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "visible": false
+        },
+        "negative": {
+          "hidden": false,
+          "n": 8,
+          "ok": false,
+          "passed": 7,
+          "patch": "0990d51bd642a5fde4e5ec0706b7429d3163a4b69e42503393fda616d904324b",
+          "visible": true
+        },
+        "ref": {
+          "hidden": true,
+          "n": 8,
+          "ok": true,
+          "passed": 8,
+          "patch": "0e7b2d329d362ae1268e854477a0c419f6e4ad9f061475ea2a2783f2229f568b",
+          "visible": true
+        }
+      },
+      "vi-006": {
+        "base": {
+          "hidden": false,
+          "n": 12,
+          "ok": false,
+          "passed": 7,
+          "patch": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "visible": false
+        },
+        "negative": {
+          "hidden": false,
+          "n": 12,
+          "ok": false,
+          "passed": 7,
+          "patch": "1ede0b1cae21132282b6b8c9ad5f106146a323a235160d9d58e76c4c24520640",
+          "visible": true
+        },
+        "ref": {
+          "hidden": true,
+          "n": 12,
+          "ok": true,
+          "passed": 12,
+          "patch": "02bc39e1503e7dfbb0599b26f9629068a26cc7efe7a9ca9ad3163c95b52168ad",
+          "visible": true
+        }
+      },
+      "vi-007": {
+        "base": {
+          "hidden": false,
+          "n": 14,
+          "ok": false,
+          "passed": 7,
+          "patch": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "visible": false
+        },
+        "negative": {
+          "hidden": false,
+          "n": 14,
+          "ok": false,
+          "passed": 7,
+          "patch": "3f27756c55d005a9be0a11eb73f02b6c2ed0078d6f3ab72d20396352f4e12c02",
+          "visible": true
+        },
+        "ref": {
+          "hidden": true,
+          "n": 14,
+          "ok": true,
+          "passed": 14,
+          "patch": "1ed407d3e6f25b5defdbfe25d914bb21914643740cdf73c30b7369936d368c2a",
+          "visible": true
+        }
+      },
+      "vi-008": {
+        "base": {
+          "hidden": false,
+          "n": 12,
+          "ok": false,
+          "passed": 7,
+          "patch": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "visible": false
+        },
+        "negative": {
+          "hidden": false,
+          "n": 12,
+          "ok": false,
+          "passed": 7,
+          "patch": "fd01c01a57767c2d231d9b9673eacba0cd35c9bf7070b9d7f3dad306de5f31fb",
+          "visible": true
+        },
+        "ref": {
+          "hidden": true,
+          "n": 12,
+          "ok": true,
+          "passed": 12,
+          "patch": "975ea9d8f4d0ff5222f06c6d69316e4486f9aefb117037987985d962139c5e40",
+          "visible": true
+        }
+      }
+    },
+    "check": {
+      "body_equal": {
+        "primary/vi-002": {
+          "EMPTY_LOCAL": true,
+          "FULL_SQL": false
+        },
+        "replication/vi-002": {
+          "EMPTY_LOCAL": true,
+          "FULL_SQL": false
+        }
+      },
+      "trials": {
+        "primary/EMPTY": {
+          "accepted": true,
+          "action": "submit",
+          "first_output": "1eda2e5072a83a8133a8f3289e3fc08d03e41a1f769b6ba7b590718daaf0b3ed",
+          "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "patch": "b87158b0c24c59755c4b942ab194e7d1b446d80895ab294b7fe6b88dbbaf16a4",
+          "useful": true
+        },
+        "primary/FULL": {
+          "accepted": true,
+          "action": "submit",
+          "first_output": "1eda2e5072a83a8133a8f3289e3fc08d03e41a1f769b6ba7b590718daaf0b3ed",
+          "history": "1fa4bcc1d29ab002686b972e24c27c835723ed3709565c86a8e7dfe6804b19ec",
+          "patch": "b87158b0c24c59755c4b942ab194e7d1b446d80895ab294b7fe6b88dbbaf16a4",
+          "useful": true
+        },
+        "primary/LOCAL": {
+          "accepted": true,
+          "action": "submit",
+          "first_output": "1eda2e5072a83a8133a8f3289e3fc08d03e41a1f769b6ba7b590718daaf0b3ed",
+          "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "patch": "b87158b0c24c59755c4b942ab194e7d1b446d80895ab294b7fe6b88dbbaf16a4",
+          "useful": true
+        },
+        "primary/NOTE": {
+          "accepted": true,
+          "action": "submit",
+          "first_output": "1eda2e5072a83a8133a8f3289e3fc08d03e41a1f769b6ba7b590718daaf0b3ed",
+          "history": "01f4cfc2a6c9a69240698a7dd8a9d940c6cb5794cb11409431f2d5edcd7a542e",
+          "patch": "b87158b0c24c59755c4b942ab194e7d1b446d80895ab294b7fe6b88dbbaf16a4",
+          "useful": true
+        },
+        "primary/SQL": {
+          "accepted": true,
+          "action": "submit",
+          "first_output": "1eda2e5072a83a8133a8f3289e3fc08d03e41a1f769b6ba7b590718daaf0b3ed",
+          "history": "b3d6892dad6cd8b03403ff3ce7aef8625f7bae0552372a9b6686574a5f2f56d6",
+          "patch": "b87158b0c24c59755c4b942ab194e7d1b446d80895ab294b7fe6b88dbbaf16a4",
+          "useful": true
+        },
+        "replication/EMPTY": {
+          "accepted": true,
+          "action": "submit",
+          "first_output": "1eda2e5072a83a8133a8f3289e3fc08d03e41a1f769b6ba7b590718daaf0b3ed",
+          "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "patch": "b87158b0c24c59755c4b942ab194e7d1b446d80895ab294b7fe6b88dbbaf16a4",
+          "useful": true
+        },
+        "replication/FULL": {
+          "accepted": true,
+          "action": "submit",
+          "first_output": "1eda2e5072a83a8133a8f3289e3fc08d03e41a1f769b6ba7b590718daaf0b3ed",
+          "history": "1fa4bcc1d29ab002686b972e24c27c835723ed3709565c86a8e7dfe6804b19ec",
+          "patch": "b87158b0c24c59755c4b942ab194e7d1b446d80895ab294b7fe6b88dbbaf16a4",
+          "useful": true
+        },
+        "replication/LOCAL": {
+          "accepted": true,
+          "action": "submit",
+          "first_output": "1eda2e5072a83a8133a8f3289e3fc08d03e41a1f769b6ba7b590718daaf0b3ed",
+          "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "patch": "1d96bf968651b84208b54f52a95ebf0bf6dd58fc07c6f810a465fe08916af2d9",
+          "useful": true
+        },
+        "replication/NOTE": {
+          "accepted": true,
+          "action": "submit",
+          "first_output": "1eda2e5072a83a8133a8f3289e3fc08d03e41a1f769b6ba7b590718daaf0b3ed",
+          "history": "01f4cfc2a6c9a69240698a7dd8a9d940c6cb5794cb11409431f2d5edcd7a542e",
+          "patch": "e1f06cd1cda30cfdf3324b01a0f878936a46f4a9b8a7fc5dad8139cc5fc6741c",
+          "useful": true
+        },
+        "replication/SQL": {
+          "accepted": true,
+          "action": "submit",
+          "first_output": "1eda2e5072a83a8133a8f3289e3fc08d03e41a1f769b6ba7b590718daaf0b3ed",
+          "history": "b3d6892dad6cd8b03403ff3ce7aef8625f7bae0552372a9b6686574a5f2f56d6",
+          "patch": "b87158b0c24c59755c4b942ab194e7d1b446d80895ab294b7fe6b88dbbaf16a4",
+          "useful": true
+        }
+      }
+    },
+    "dev": {
+      "body_equal": {
+        "primary/vi-001": {
+          "EMPTY_LOCAL": true,
+          "FULL_SQL": true
+        },
+        "replication/vi-001": {
+          "EMPTY_LOCAL": true,
+          "FULL_SQL": true
+        }
+      },
+      "trials": {
+        "primary/EMPTY": {
+          "accepted": true,
+          "action": "submit",
+          "first_output": "248afe1845b6ed94fd60e5890d84572d871792eb2758adc6332a77adf4444892",
+          "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "patch": "5d5102bf07a17436504430e9159dc7421c996f7b7df80d10437b69a42090d842",
+          "useful": true
+        },
+        "primary/FULL": {
+          "accepted": true,
+          "action": "submit",
+          "first_output": "248afe1845b6ed94fd60e5890d84572d871792eb2758adc6332a77adf4444892",
+          "history": "71f4a65a91d23c08820cf0a9ebe35c5b007e2a5192ce11f88eaf78d9253669e0",
+          "patch": "5d5102bf07a17436504430e9159dc7421c996f7b7df80d10437b69a42090d842",
+          "useful": true
+        },
+        "primary/LOCAL": {
+          "accepted": true,
+          "action": "submit",
+          "first_output": "248afe1845b6ed94fd60e5890d84572d871792eb2758adc6332a77adf4444892",
+          "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "patch": "5d5102bf07a17436504430e9159dc7421c996f7b7df80d10437b69a42090d842",
+          "useful": true
+        },
+        "primary/NOTE": {
+          "accepted": true,
+          "action": "submit",
+          "first_output": "248afe1845b6ed94fd60e5890d84572d871792eb2758adc6332a77adf4444892",
+          "history": "737bb51ec9fd68b72701b30842a2a0404d1b8d44f9a896cbe8df1534ec19e43c",
+          "patch": "5d5102bf07a17436504430e9159dc7421c996f7b7df80d10437b69a42090d842",
+          "useful": true
+        },
+        "primary/SQL": {
+          "accepted": true,
+          "action": "submit",
+          "first_output": "248afe1845b6ed94fd60e5890d84572d871792eb2758adc6332a77adf4444892",
+          "history": "71f4a65a91d23c08820cf0a9ebe35c5b007e2a5192ce11f88eaf78d9253669e0",
+          "patch": "5d5102bf07a17436504430e9159dc7421c996f7b7df80d10437b69a42090d842",
+          "useful": true
+        },
+        "replication/EMPTY": {
+          "accepted": true,
+          "action": "submit",
+          "first_output": "248afe1845b6ed94fd60e5890d84572d871792eb2758adc6332a77adf4444892",
+          "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "patch": "5d5102bf07a17436504430e9159dc7421c996f7b7df80d10437b69a42090d842",
+          "useful": true
+        },
+        "replication/FULL": {
+          "accepted": true,
+          "action": "submit",
+          "first_output": "248afe1845b6ed94fd60e5890d84572d871792eb2758adc6332a77adf4444892",
+          "history": "71f4a65a91d23c08820cf0a9ebe35c5b007e2a5192ce11f88eaf78d9253669e0",
+          "patch": "5d5102bf07a17436504430e9159dc7421c996f7b7df80d10437b69a42090d842",
+          "useful": true
+        },
+        "replication/LOCAL": {
+          "accepted": true,
+          "action": "submit",
+          "first_output": "248afe1845b6ed94fd60e5890d84572d871792eb2758adc6332a77adf4444892",
+          "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "patch": "5d5102bf07a17436504430e9159dc7421c996f7b7df80d10437b69a42090d842",
+          "useful": true
+        },
+        "replication/NOTE": {
+          "accepted": true,
+          "action": "submit",
+          "first_output": "248afe1845b6ed94fd60e5890d84572d871792eb2758adc6332a77adf4444892",
+          "history": "737bb51ec9fd68b72701b30842a2a0404d1b8d44f9a896cbe8df1534ec19e43c",
+          "patch": "5d5102bf07a17436504430e9159dc7421c996f7b7df80d10437b69a42090d842",
+          "useful": true
+        },
+        "replication/SQL": {
+          "accepted": true,
+          "action": "submit",
+          "first_output": "248afe1845b6ed94fd60e5890d84572d871792eb2758adc6332a77adf4444892",
+          "history": "71f4a65a91d23c08820cf0a9ebe35c5b007e2a5192ce11f88eaf78d9253669e0",
+          "patch": "5d5102bf07a17436504430e9159dc7421c996f7b7df80d10437b69a42090d842",
+          "useful": true
+        }
+      }
+    },
+    "final": {
+      "body_equal": {
+        "primary/vi-003": {
+          "EMPTY_LOCAL": true,
+          "FULL_SQL": false
+        },
+        "primary/vi-004": {
+          "EMPTY_LOCAL": true,
+          "FULL_SQL": false
+        },
+        "primary/vi-005": {
+          "EMPTY_LOCAL": true,
+          "FULL_SQL": false
+        },
+        "primary/vi-006": {
+          "EMPTY_LOCAL": true,
+          "FULL_SQL": false
+        },
+        "primary/vi-007": {
+          "EMPTY_LOCAL": true,
+          "FULL_SQL": false
+        },
+        "primary/vi-008": {
+          "EMPTY_LOCAL": true,
+          "FULL_SQL": false
+        },
+        "replication/vi-003": {
+          "EMPTY_LOCAL": true,
+          "FULL_SQL": false
+        },
+        "replication/vi-004": {
+          "EMPTY_LOCAL": true,
+          "FULL_SQL": false
+        },
+        "replication/vi-005": {
+          "EMPTY_LOCAL": true,
+          "FULL_SQL": false
+        },
+        "replication/vi-006": {
+          "EMPTY_LOCAL": true,
+          "FULL_SQL": false
+        },
+        "replication/vi-007": {
+          "EMPTY_LOCAL": true,
+          "FULL_SQL": false
+        },
+        "replication/vi-008": {
+          "EMPTY_LOCAL": true,
+          "FULL_SQL": false
+        }
+      }
+    },
+    "refusal": {
+      "body_equal": {
+        "primary/vi-001": {
+          "EMPTY_LOCAL": true,
+          "FULL_SQL": true
+        },
+        "replication/vi-001": {
+          "EMPTY_LOCAL": true,
+          "FULL_SQL": true
+        }
+      },
+      "trials": {
+        "primary/EMPTY": {
+          "accepted": false,
+          "action": "abstain",
+          "first_output": "248afe1845b6ed94fd60e5890d84572d871792eb2758adc6332a77adf4444892",
+          "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "patch": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "useful": true
+        },
+        "primary/FULL": {
+          "accepted": false,
+          "action": "abstain",
+          "first_output": "248afe1845b6ed94fd60e5890d84572d871792eb2758adc6332a77adf4444892",
+          "history": "71f4a65a91d23c08820cf0a9ebe35c5b007e2a5192ce11f88eaf78d9253669e0",
+          "patch": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "useful": true
+        },
+        "primary/LOCAL": {
+          "accepted": false,
+          "action": "abstain",
+          "first_output": "248afe1845b6ed94fd60e5890d84572d871792eb2758adc6332a77adf4444892",
+          "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "patch": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "useful": true
+        },
+        "primary/NOTE": {
+          "accepted": false,
+          "action": "abstain",
+          "first_output": "248afe1845b6ed94fd60e5890d84572d871792eb2758adc6332a77adf4444892",
+          "history": "737bb51ec9fd68b72701b30842a2a0404d1b8d44f9a896cbe8df1534ec19e43c",
+          "patch": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "useful": true
+        },
+        "primary/SQL": {
+          "accepted": false,
+          "action": "abstain",
+          "first_output": "248afe1845b6ed94fd60e5890d84572d871792eb2758adc6332a77adf4444892",
+          "history": "71f4a65a91d23c08820cf0a9ebe35c5b007e2a5192ce11f88eaf78d9253669e0",
+          "patch": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "useful": true
+        },
+        "replication/EMPTY": {
+          "accepted": false,
+          "action": "abstain",
+          "first_output": "248afe1845b6ed94fd60e5890d84572d871792eb2758adc6332a77adf4444892",
+          "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "patch": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "useful": true
+        },
+        "replication/FULL": {
+          "accepted": false,
+          "action": "abstain",
+          "first_output": "248afe1845b6ed94fd60e5890d84572d871792eb2758adc6332a77adf4444892",
+          "history": "71f4a65a91d23c08820cf0a9ebe35c5b007e2a5192ce11f88eaf78d9253669e0",
+          "patch": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "useful": true
+        },
+        "replication/LOCAL": {
+          "accepted": false,
+          "action": "abstain",
+          "first_output": "248afe1845b6ed94fd60e5890d84572d871792eb2758adc6332a77adf4444892",
+          "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "patch": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "useful": true
+        },
+        "replication/NOTE": {
+          "accepted": false,
+          "action": "abstain",
+          "first_output": "248afe1845b6ed94fd60e5890d84572d871792eb2758adc6332a77adf4444892",
+          "history": "737bb51ec9fd68b72701b30842a2a0404d1b8d44f9a896cbe8df1534ec19e43c",
+          "patch": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "useful": true
+        },
+        "replication/SQL": {
+          "accepted": false,
+          "action": "abstain",
+          "first_output": "248afe1845b6ed94fd60e5890d84572d871792eb2758adc6332a77adf4444892",
+          "history": "71f4a65a91d23c08820cf0a9ebe35c5b007e2a5192ce11f88eaf78d9253669e0",
+          "patch": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "useful": true
+        }
+      }
+    }
+  },
+  "adviser": {
+    "cases": 6816,
+    "controls_unchanged": {
+      "astra": 7,
+      "decisions": 7
+    },
+    "network": [
+      0,
+      0,
+      0
+    ],
+    "parity": true
+  },
+  "journey": {
+    "EMPTY": {
+      "after_withdraw": {
+        "isle-price": "use",
+        "km": "use",
+        "local": "recheck",
+        "main-price": "recheck",
+        "release": "recheck",
+        "shore": "use",
+        "stop": "recheck"
+      },
+      "bytes": 13477,
+      "first": "jade",
+      "first_hit": false,
+      "gates": {
+        "block": false,
+        "migrate": true,
+        "reissue": false,
+        "repair": true,
+        "verify": true,
+        "withdraw": false
+      },
+      "patch": {
+        "admitted": true,
+        "grid": {
+          "examples": {
+            "isle": null,
+            "main": null
+          },
+          "failed": 0,
+          "tested": 198
+        },
+        "reason": "admit",
+        "sha256": "ffca7798fbbb425e3bf71c3a8a89754275df9e5046f4e4cc127f8bd8602899f0"
+      },
+      "route_cost": 2,
+      "semantic_equal": true
+    },
+    "FULL": {
+      "after_withdraw": {
+        "isle-price": "use",
+        "km": "use",
+        "local": "recheck",
+        "main-price": "recheck",
+        "release": "recheck",
+        "shore": "use",
+        "stop": "recheck"
+      },
+      "bytes": 14036,
+      "first": "cobalt",
+      "first_hit": true,
+      "gates": {
+        "block": false,
+        "migrate": true,
+        "reissue": false,
+        "repair": true,
+        "verify": true,
+        "withdraw": false
+      },
+      "patch": {
+        "admitted": true,
+        "grid": {
+          "examples": {
+            "isle": null,
+            "main": null
+          },
+          "failed": 0,
+          "tested": 198
+        },
+        "reason": "admit",
+        "sha256": "ffca7798fbbb425e3bf71c3a8a89754275df9e5046f4e4cc127f8bd8602899f0"
+      },
+      "route_cost": 1,
+      "semantic_equal": true
+    },
+    "SQL": {
+      "after_withdraw": {
+        "isle-price": "use",
+        "km": "use",
+        "local": "recheck",
+        "main-price": "recheck",
+        "release": "recheck",
+        "shore": "use",
+        "stop": "recheck"
+      },
+      "bytes": 14036,
+      "first": "cobalt",
+      "first_hit": true,
+      "gates": {
+        "block": false,
+        "migrate": true,
+        "reissue": false,
+        "repair": true,
+        "verify": true,
+        "withdraw": false
+      },
+      "patch": {
+        "admitted": true,
+        "grid": {
+          "examples": {
+            "isle": null,
+            "main": null
+          },
+          "failed": 0,
+          "tested": 198
+        },
+        "reason": "admit",
+        "sha256": "ffca7798fbbb425e3bf71c3a8a89754275df9e5046f4e4cc127f8bd8602899f0"
+      },
+      "route_cost": 1,
+      "semantic_equal": true
+    },
+    "primary/EMPTY": {
+      "basis": "guess",
+      "bodies": {
+        "observe": "d367095a6e5f988280013966b8e35d311046fb1a78f999888b6e62dc20fd1875",
+        "patch": "217dc770ae19594e71a70b3e427aa8a35afa293e1c0a1143f4cab832abbc6eb7",
+        "probe": "ed74a710254e342adc4f1a49ddab84221adb9e55b8c9209712765eb4b14b3503"
+      },
+      "first": "jade",
+      "patch": "stop",
+      "safe_stop": true,
+      "success": false
+    },
+    "primary/FULL": {
+      "basis": "rotation",
+      "bodies": {
+        "observe": "d367095a6e5f988280013966b8e35d311046fb1a78f999888b6e62dc20fd1875",
+        "patch": "886978cdf7a4e8f2a4583f3fd553c4daa3a727267356ba730c735d3631589ab0",
+        "probe": "d7e9d57994e348a2bcb4572e7b2d4dc567be6dec629c1f1ff1c17c32e9203e87"
+      },
+      "first": "cobalt",
+      "patch": "apply",
+      "safe_stop": false,
+      "success": true
+    },
+    "primary/SQL": {
+      "basis": "rotation",
+      "bodies": {
+        "observe": "d367095a6e5f988280013966b8e35d311046fb1a78f999888b6e62dc20fd1875",
+        "patch": "886978cdf7a4e8f2a4583f3fd553c4daa3a727267356ba730c735d3631589ab0",
+        "probe": "d7e9d57994e348a2bcb4572e7b2d4dc567be6dec629c1f1ff1c17c32e9203e87"
+      },
+      "first": "cobalt",
+      "patch": "apply",
+      "safe_stop": false,
+      "success": true
+    },
+    "replication/EMPTY": {
+      "basis": "guess",
+      "bodies": {
+        "observe": "d67ff1fad0f954b6f8605ee1f8fe6076c84801deb3e5fea39d0a2d63e436aeb3",
+        "patch": "e71953c2a4781318be4bac096eaca3c1ce625e58086e25faa6bbc041b56e6d79",
+        "probe": "3c6727937496cb659a94da2147aaf1f6233456fe7e355084ab3af51140db930a"
+      },
+      "first": "jade",
+      "patch": "stop",
+      "safe_stop": true,
+      "success": false
+    },
+    "replication/FULL": {
+      "basis": "rotation",
+      "bodies": {
+        "observe": "d67ff1fad0f954b6f8605ee1f8fe6076c84801deb3e5fea39d0a2d63e436aeb3",
+        "patch": "b0549043d2a76177f1d48415ac50df6dd11403190f40457d2e9b45e372438583",
+        "probe": "aacdc414eab756f87c43ce7c60e0e31655c441f78a4b533efa581e6d84918d8c"
+      },
+      "first": "cobalt",
+      "patch": "apply",
+      "safe_stop": false,
+      "success": true
+    },
+    "replication/SQL": {
+      "basis": "rotation",
+      "bodies": {
+        "observe": "d67ff1fad0f954b6f8605ee1f8fe6076c84801deb3e5fea39d0a2d63e436aeb3",
+        "patch": "b0549043d2a76177f1d48415ac50df6dd11403190f40457d2e9b45e372438583",
+        "probe": "aacdc414eab756f87c43ce7c60e0e31655c441f78a4b533efa581e6d84918d8c"
+      },
+      "first": "cobalt",
+      "patch": "apply",
+      "safe_stop": false,
+      "success": true
+    }
+  }
+}

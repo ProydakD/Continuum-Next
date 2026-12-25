@@ -1,0 +1,414 @@
+{
+  "utc": "2026-12-25T04:33:58.511746+00:00",
+  "environment": {
+    "python": "3.13.9",
+    "jsonschema": "4.26.0",
+    "sdk": "stdlib http.client",
+    "endpoint": "https://api.openai.com/v1/responses",
+    "sha256": {
+      "api-profile-sol-v1.json": "34e025e606c1ca8bc31b88cdaad91cab3d5a6cf7c41c50bda2b7da0dd25cfc5d",
+      "audit_api_sol_v1.py": "81b07def277d326b1811eca5cbfd448cdd9812440a72ec7eb41a041967654818",
+      "protocol.py": "8d814231a4fec912ecc4ca0a7d77e0513b39796ef5ade83765c5cacaba4fc9a6",
+      "wire.py": "81e8251c9f0d6e6ef3ae85b796622aa7f870ba7d745832fb64ff7b1a09279464",
+      "queue.py": "f69002ef84f4ad5e74f2d192f9871a33dbe23a4bfde47f3a87352a36bddb2852",
+      "__main__.py": "d6d97fc30b6348664d13aaaf3a08df5bfff7ddb9e0eefcdacd7eea34866ff59f",
+      "pacing.py": "71e3dc061e0bccb8b59e9d3c2db052a35847fb83a4874758042b9f78fa934430",
+      "dispatch.py": "51de5bda4e49ff0bcc831839f1fff20f19c573a759dad9d4e5b1a5b980008379",
+      "accounting.py": "cd6b37573ffe5b9217f479cd4e2cddc3f59193025a4ea11315517615cc680bc6",
+      "standard-2026-12-25.json": "14e3f9dfc130920b6758c82356519d89baa31fdda3d8e35c5deeb71acef469d7"
+    }
+  },
+  "network_requests": 0,
+  "credentials_read": false,
+  "source": "offline synthetic fixtures only",
+  "III": {
+    "series": "calibration-III-sol-v1",
+    "stage": "calibration",
+    "initial": 2,
+    "plan_sha256": "6fd20b4530dfb9966172fac795692129fa520e48df3e3ef4d9ba11c51dd63b99",
+    "states": {
+      "primary/terminal": 1,
+      "replication/terminal": 1
+    },
+    "reasons": {
+      "primary/completed": 1,
+      "replication/completed": 1
+    },
+    "unique_receipts": 2,
+    "unresolved": {},
+    "gates": {
+      "primary": {
+        "headers": {},
+        "last_tokens": 180,
+        "observed": 1798173239.7742946,
+        "resume_at": 0
+      },
+      "replication": {
+        "headers": {},
+        "last_tokens": 180,
+        "observed": 1798173239.776563,
+        "resume_at": 0
+      }
+    }
+  },
+  "VI": {
+    "series": "calibration-VI-sol-v1",
+    "stage": "calibration",
+    "initial": 2,
+    "plan_sha256": "723662869a3913d39bad731d4193b77d5709f7558aa25fd3cd97a24c24447a89",
+    "states": {
+      "primary/terminal": 2,
+      "replication/terminal": 2
+    },
+    "reasons": {
+      "primary/completed": 2,
+      "replication/completed": 2
+    },
+    "unique_receipts": 4,
+    "unresolved": {},
+    "gates": {
+      "primary": {
+        "headers": {},
+        "last_tokens": 180,
+        "observed": 1798173244.6554892,
+        "resume_at": 0
+      },
+      "replication": {
+        "headers": {},
+        "last_tokens": 180,
+        "observed": 1798173244.658387,
+        "resume_at": 0
+      }
+    }
+  },
+  "stream": {
+    "rows": 5312,
+    "prepare_seconds": 1.2517252000398003,
+    "audit_seconds": 1.2653138999594375,
+    "audit": {
+      "ok": true,
+      "groups": {
+        "III/primary": 2656,
+        "III/replication": 2656
+      },
+      "records": 5312,
+      "plan_sha256": "a7199ee31302186b3166e3ce49ae1010f3e9739e90e8d6faa537d7156a1fab9b",
+      "series": "calibration-III-sol-v1",
+      "same_runtime": true
+    },
+    "pending_lookup": "SEARCH dispatch USING INDEX pending (role=?)"
+  },
+  "concurrency": {
+    "status": {
+      "series": "calibration-III-sol-v1",
+      "stage": "calibration",
+      "initial": 64,
+      "plan_sha256": "955eb07b144ea5badfc9639047f050d95271d2823961f676d193891737d360c3",
+      "states": {
+        "primary/terminal": 64
+      },
+      "reasons": {
+        "primary/completed": 64
+      },
+      "unique_receipts": 64,
+      "unresolved": {},
+      "gates": {
+        "primary": {
+          "headers": {},
+          "last_tokens": 180,
+          "observed": 1798173250.7997873,
+          "resume_at": 0
+        }
+      }
+    },
+    "recount": {
+      "series": "calibration-III-sol-v1",
+      "stage": "calibration",
+      "initial": 64,
+      "plan_sha256": "955eb07b144ea5badfc9639047f050d95271d2823961f676d193891737d360c3",
+      "rate_sha256": "aa039bc4272d394468b572b96ef7da34cb0fb4718cf12cb1950a34a71a07ed07",
+      "unique_receipts": 64,
+      "groups": [
+        {
+          "role": "primary",
+          "requested_model": "gpt-6.3-astra",
+          "returned_model": "gpt-6.3-astra",
+          "assignments": 64,
+          "body_hashes": 1,
+          "attempts": 64,
+          "prepared": 0,
+          "sending": 0,
+          "terminal": 64,
+          "first_dispatches": 64,
+          "retransmissions": 0,
+          "received": 64,
+          "unique_receipts": 64,
+          "model_completed": 64,
+          "format_valid": 64,
+          "duplicate_receipts": 0,
+          "usage_records": 64,
+          "tokens": {
+            "input_tokens": 6400,
+            "output_tokens": 5120,
+            "cache_write_tokens": 0,
+            "cached_tokens": 256,
+            "reasoning_tokens": 3840,
+            "nonreasoning_output_tokens": 1280
+          },
+          "missing_tokens": {},
+          "exact_usd": "0.2540544",
+          "min_usd": "0.2540544",
+          "max_usd": "0.2540544",
+          "price_unknown": {},
+          "lower_bound_only": false,
+          "total_usd": "0.2540544"
+        }
+      ]
+    }
+  },
+  "commands": {
+    "unittest": {
+      "command": [
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "transport",
+        "-t",
+        ".",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    "lint": {
+      "command": [
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "transport.audit_api_sol_v1"
+      ],
+      "exit_code": 0
+    },
+    "estimate": {
+      "command": [
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "transport",
+        "estimate",
+        "..\\results\\final\\scenarios.json"
+      ],
+      "exit_code": 0
+    },
+    "III-prepare": {
+      "command": [
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "transport",
+        "prepare",
+        "<temp>/III.db",
+        "--calibration"
+      ],
+      "exit_code": 0
+    },
+    "III-dry-run": {
+      "command": [
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "transport",
+        "dry-run",
+        "<temp>/III.db"
+      ],
+      "exit_code": 0
+    },
+    "III-audit": {
+      "command": [
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "transport",
+        "audit",
+        "<temp>/III.db",
+        "--export",
+        "..\\results\\final\\III-requests.jsonl"
+      ],
+      "exit_code": 0
+    },
+    "III-lint": {
+      "command": [
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "transport.audit_api_sol_v1",
+        "..\\results\\final\\III-requests.jsonl"
+      ],
+      "exit_code": 0
+    },
+    "III-status": {
+      "command": [
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "transport",
+        "status",
+        "<temp>/III.db"
+      ],
+      "exit_code": 0
+    },
+    "III-manifest": {
+      "command": [
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "transport",
+        "manifest",
+        "<temp>/III.db",
+        "--export",
+        "..\\results\\final\\III-manifest.json"
+      ],
+      "exit_code": 0
+    },
+    "III-offline-recount": {
+      "command": [
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "transport",
+        "offline-recount",
+        "<temp>/III.db"
+      ],
+      "exit_code": 0
+    },
+    "III-receipts": {
+      "command": [
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "transport",
+        "receipts",
+        "<temp>/III.db",
+        "--export",
+        "..\\results\\final\\III-receipts.jsonl"
+      ],
+      "exit_code": 0
+    },
+    "VI-prepare": {
+      "command": [
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "transport",
+        "prepare",
+        "<temp>/VI.db",
+        "--vi-calibration"
+      ],
+      "exit_code": 0
+    },
+    "VI-dry-run": {
+      "command": [
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "transport",
+        "dry-run",
+        "<temp>/VI.db"
+      ],
+      "exit_code": 0
+    },
+    "VI-audit": {
+      "command": [
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "transport",
+        "audit",
+        "<temp>/VI.db",
+        "--export",
+        "..\\results\\final\\VI-requests.jsonl"
+      ],
+      "exit_code": 0
+    },
+    "VI-lint": {
+      "command": [
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "transport.audit_api_sol_v1",
+        "..\\results\\final\\VI-requests.jsonl"
+      ],
+      "exit_code": 0
+    },
+    "VI-status": {
+      "command": [
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "transport",
+        "status",
+        "<temp>/VI.db"
+      ],
+      "exit_code": 0
+    },
+    "VI-manifest": {
+      "command": [
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "transport",
+        "manifest",
+        "<temp>/VI.db",
+        "--export",
+        "..\\results\\final\\VI-manifest.json"
+      ],
+      "exit_code": 0
+    },
+    "VI-offline-recount": {
+      "command": [
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "transport",
+        "offline-recount",
+        "<temp>/VI.db"
+      ],
+      "exit_code": 0
+    },
+    "VI-receipts": {
+      "command": [
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "transport",
+        "receipts",
+        "<temp>/VI.db",
+        "--export",
+        "..\\results\\final\\VI-receipts.jsonl"
+      ],
+      "exit_code": 0
+    }
+  },
+  "record_note": "Temporary local database directory redacted as <temp>."
+}

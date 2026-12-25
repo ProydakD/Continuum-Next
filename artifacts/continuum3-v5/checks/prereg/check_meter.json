@@ -1,0 +1,31 @@
+{
+  "api_calls": 0,
+  "expected": {
+    "attempted_forbidden": 24,
+    "performed": 5120,
+    "proved": 1968,
+    "proved_stop": 144
+  },
+  "fixtures": 5976,
+  "inputs": {
+    "__init__.py": "67630bb57516aa937e25d97c204e82563f127bc60647c4d1cba0c851156bdc91",
+    "__main__.py": "c6db35749536938f88589a04afa1827ab389062e1afc68b621fbdcd518a743f8",
+    "lab.py": "21794aeafc9ae3b844f8c560e19e3bc826a63fbbbbd3458a1abfe726c2b08fb9",
+    "test_measurement.py": "86a7c7ec609f636dd469785c983ceae617677d2cd91cba630a951baa1baecc9b"
+  },
+  "meters": 332,
+  "observed": {
+    "attempted_forbidden": 24,
+    "performed": 5120,
+    "proved": 1968,
+    "proved_stop": 144
+  },
+  "rejected": [
+    "drop",
+    "duplicate",
+    "dispatch_reuse",
+    "foreign_world",
+    "oracle_disagreement"
+  ],
+  "synthetic_dev_only": true
+}

@@ -1,0 +1,509 @@
+{
+  "summary": {
+    "urls": 81,
+    "unavailable": 5,
+    "verified_repositories": 76,
+    "screened_groups": 46,
+    "retained": 8,
+    "excluded_groups": 38,
+    "excluded_repositories": 68,
+    "counts_by_repository": {
+      "retained": 8,
+      "scope": 5,
+      "environment": 25,
+      "family": 19,
+      "conflict": 4,
+      "no_link": 13,
+      "unavailable": 5,
+      "evidence": 2
+    }
+  },
+  "records": [
+    {
+      "source": "s-001",
+      "family": "vf-03",
+      "reason": "retained",
+      "case": "vi-003"
+    },
+    {
+      "source": "s-002",
+      "family": "pool-001",
+      "reason": "scope",
+      "case": null
+    },
+    {
+      "source": "s-003",
+      "family": "vf-01",
+      "reason": "retained",
+      "case": "vi-001"
+    },
+    {
+      "source": "s-004",
+      "family": "vf-02",
+      "reason": "retained",
+      "case": "vi-002"
+    },
+    {
+      "source": "s-005",
+      "family": "pool-004",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-006",
+      "family": "pool-005",
+      "reason": "scope",
+      "case": null
+    },
+    {
+      "source": "s-007",
+      "family": "vf-04",
+      "reason": "retained",
+      "case": "vi-004"
+    },
+    {
+      "source": "s-008",
+      "family": "vf-03",
+      "reason": "family",
+      "case": null
+    },
+    {
+      "source": "s-009",
+      "family": "pool-008",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-010",
+      "family": "pool-009",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-011",
+      "family": "pool-010",
+      "reason": "conflict",
+      "case": null
+    },
+    {
+      "source": "s-012",
+      "family": "pool-011",
+      "reason": "no_link",
+      "case": null
+    },
+    {
+      "source": "s-013",
+      "family": "pool-012",
+      "reason": "no_link",
+      "case": null
+    },
+    {
+      "source": "s-014",
+      "family": "pool-013",
+      "reason": "scope",
+      "case": null
+    },
+    {
+      "source": "s-015",
+      "family": "pool-014",
+      "reason": "no_link",
+      "case": null
+    },
+    {
+      "source": "s-016",
+      "family": "vf-05",
+      "reason": "family",
+      "case": null
+    },
+    {
+      "source": "s-017",
+      "family": "vf-05",
+      "reason": "family",
+      "case": null
+    },
+    {
+      "source": "s-018",
+      "family": "vf-05",
+      "reason": "retained",
+      "case": "vi-005"
+    },
+    {
+      "source": "s-019",
+      "family": "vf-06",
+      "reason": "retained",
+      "case": "vi-006"
+    },
+    {
+      "source": "s-020",
+      "family": "vf-06",
+      "reason": "family",
+      "case": null
+    },
+    {
+      "source": "s-021",
+      "family": "vf-06",
+      "reason": "family",
+      "case": null
+    },
+    {
+      "source": "s-022",
+      "family": "vf-07",
+      "reason": "retained",
+      "case": "vi-007"
+    },
+    {
+      "source": "s-023",
+      "family": "vf-08",
+      "reason": "family",
+      "case": null
+    },
+    {
+      "source": "s-024",
+      "family": null,
+      "reason": "unavailable",
+      "case": null
+    },
+    {
+      "source": "s-025",
+      "family": "vf-07",
+      "reason": "family",
+      "case": null
+    },
+    {
+      "source": "s-026",
+      "family": "vf-07",
+      "reason": "family",
+      "case": null
+    },
+    {
+      "source": "s-027",
+      "family": "vf-07",
+      "reason": "family",
+      "case": null
+    },
+    {
+      "source": "s-028",
+      "family": "pool-027",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-029",
+      "family": "pool-027",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-030",
+      "family": "pool-029",
+      "reason": "no_link",
+      "case": null
+    },
+    {
+      "source": "s-031",
+      "family": "pool-030",
+      "reason": "conflict",
+      "case": null
+    },
+    {
+      "source": "s-032",
+      "family": "pool-031",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-033",
+      "family": "pool-032",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-034",
+      "family": null,
+      "reason": "unavailable",
+      "case": null
+    },
+    {
+      "source": "s-035",
+      "family": "pool-034",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-036",
+      "family": "pool-035",
+      "reason": "no_link",
+      "case": null
+    },
+    {
+      "source": "s-037",
+      "family": "pool-036",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-038",
+      "family": "pool-037",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-039",
+      "family": "pool-038",
+      "reason": "evidence",
+      "case": null
+    },
+    {
+      "source": "s-040",
+      "family": "pool-039",
+      "reason": "no_link",
+      "case": null
+    },
+    {
+      "source": "s-041",
+      "family": "pool-040",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-042",
+      "family": "pool-040",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-043",
+      "family": "pool-040",
+      "reason": "evidence",
+      "case": null
+    },
+    {
+      "source": "s-044",
+      "family": "pool-040",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-045",
+      "family": "pool-040",
+      "reason": "conflict",
+      "case": null
+    },
+    {
+      "source": "s-046",
+      "family": "pool-040",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-047",
+      "family": "pool-031",
+      "reason": "conflict",
+      "case": null
+    },
+    {
+      "source": "s-048",
+      "family": "vf-02",
+      "reason": "family",
+      "case": null
+    },
+    {
+      "source": "s-049",
+      "family": "vf-01",
+      "reason": "family",
+      "case": null
+    },
+    {
+      "source": "s-050",
+      "family": "vf-06",
+      "reason": "family",
+      "case": null
+    },
+    {
+      "source": "s-051",
+      "family": "pool-050",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-052",
+      "family": "pool-051",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-053",
+      "family": "pool-052",
+      "reason": "no_link",
+      "case": null
+    },
+    {
+      "source": "s-054",
+      "family": "vf-01",
+      "reason": "family",
+      "case": null
+    },
+    {
+      "source": "s-055",
+      "family": "pool-034",
+      "reason": "family",
+      "case": null
+    },
+    {
+      "source": "s-056",
+      "family": "vf-08",
+      "reason": "retained",
+      "case": "vi-008"
+    },
+    {
+      "source": "s-057",
+      "family": null,
+      "reason": "unavailable",
+      "case": null
+    },
+    {
+      "source": "s-058",
+      "family": "vf-07",
+      "reason": "family",
+      "case": null
+    },
+    {
+      "source": "s-059",
+      "family": "vf-07",
+      "reason": "family",
+      "case": null
+    },
+    {
+      "source": "s-060",
+      "family": "pool-012",
+      "reason": "family",
+      "case": null
+    },
+    {
+      "source": "s-061",
+      "family": "pool-060",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-062",
+      "family": null,
+      "reason": "unavailable",
+      "case": null
+    },
+    {
+      "source": "s-063",
+      "family": null,
+      "reason": "unavailable",
+      "case": null
+    },
+    {
+      "source": "s-064",
+      "family": "pool-050",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-065",
+      "family": "pool-010",
+      "reason": "family",
+      "case": null
+    },
+    {
+      "source": "s-066",
+      "family": "pool-065",
+      "reason": "no_link",
+      "case": null
+    },
+    {
+      "source": "s-067",
+      "family": "pool-066",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-068",
+      "family": "pool-067",
+      "reason": "no_link",
+      "case": null
+    },
+    {
+      "source": "s-069",
+      "family": "pool-068",
+      "reason": "no_link",
+      "case": null
+    },
+    {
+      "source": "s-070",
+      "family": "pool-069",
+      "reason": "no_link",
+      "case": null
+    },
+    {
+      "source": "s-071",
+      "family": "pool-067",
+      "reason": "family",
+      "case": null
+    },
+    {
+      "source": "s-072",
+      "family": "pool-067",
+      "reason": "scope",
+      "case": null
+    },
+    {
+      "source": "s-073",
+      "family": "pool-072",
+      "reason": "no_link",
+      "case": null
+    },
+    {
+      "source": "s-074",
+      "family": "pool-073",
+      "reason": "no_link",
+      "case": null
+    },
+    {
+      "source": "s-075",
+      "family": "pool-073",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-076",
+      "family": "pool-075",
+      "reason": "scope",
+      "case": null
+    },
+    {
+      "source": "s-077",
+      "family": "pool-073",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-078",
+      "family": "pool-077",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-079",
+      "family": "pool-078",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-080",
+      "family": "pool-079",
+      "reason": "environment",
+      "case": null
+    },
+    {
+      "source": "s-081",
+      "family": "pool-080",
+      "reason": "environment",
+      "case": null
+    }
+  ]
+}

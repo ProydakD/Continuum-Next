@@ -1,0 +1,28 @@
+{
+  "baselines": [
+    "ALWAYS",
+    "LAST",
+    "LOCAL_LAST",
+    "NEVER",
+    "PAUSE1",
+    "PAUSE2",
+    "SMOOTH",
+    "WINDOW"
+  ],
+  "prices": {
+    "ALWAYS": "13777/8352",
+    "LAST": "188173/144768",
+    "LOCAL_LAST": "392269/289536",
+    "NEVER": "185069/108576",
+    "PAUSE1": "674561/434304",
+    "PAUSE2": "443231/289536",
+    "SMOOTH": "155963/108576",
+    "WINDOW": "321713/217152"
+  },
+  "projects": 32,
+  "rule": "minimum cost among safe complete baselines; tie=min ID",
+  "runs_sha": "02f9a0926371f5ff02dcf8482310c9ddc92289c90bbddadf2774a39f2090f36a",
+  "selected": "LAST",
+  "split": "check",
+  "worlds_sha": "a6155ee59553463f5b431e7cebfc105fb751f01682d71b5df19c86c63a0896e1"
+}

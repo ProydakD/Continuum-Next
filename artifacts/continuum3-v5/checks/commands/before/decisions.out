@@ -1,0 +1,96 @@
+{
+  "body_sha256": "c1548f373e69c944290c0b48462ee74db12921fda54454e81fc3e0b93e46da31",
+  "cases": {
+    "abstain": "abstained",
+    "allowlist": "stale_options",
+    "boolean": "invalid",
+    "confidence": "invalid",
+    "counts": "stale_options",
+    "duplicate_answer": "invalid",
+    "duplicate_key": "invalid",
+    "duplicate_option": "invalid",
+    "empty": "invalid",
+    "foreign_option": "invalid",
+    "malformed": "invalid",
+    "missing": "missing",
+    "missing_option": "invalid",
+    "nan": "invalid",
+    "negative": "invalid",
+    "outside": "invalid",
+    "refusal": "refusal",
+    "remaining_0": "insufficient_options",
+    "remaining_1": "insufficient_options",
+    "reversed_rows_and_choices": "shadow_only",
+    "snapshot": "stale_snapshot",
+    "sum": "invalid",
+    "tamper": "request_changed",
+    "top_refusal": "refusal",
+    "valid": "shadow_only",
+    "wrong_question": "invalid"
+  },
+  "checks": 26,
+  "decision_after_sha256": "0c4c720b737ca34e2b9838413e54ae20c64bb86c837942e1eb15437d61c1d851",
+  "decision_before_sha256": "0c4c720b737ca34e2b9838413e54ae20c64bb86c837942e1eb15437d61c1d851",
+  "example_body": {
+    "input": [
+      {
+        "content": [
+          {
+            "data": {
+              "options": {
+                "x": {
+                  "cost": 1,
+                  "hits": 7,
+                  "trials": 9
+                },
+                "y": {
+                  "cost": 2,
+                  "hits": 2,
+                  "trials": 8
+                }
+              }
+            },
+            "type": "input_json"
+          }
+        ],
+        "role": "user"
+      }
+    ],
+    "model": "gpt-6-luna",
+    "questions": [
+      {
+        "choices": [
+          {
+            "description": "Inspect option x",
+            "value": "x"
+          },
+          {
+            "description": "Inspect option y",
+            "value": "y"
+          },
+          {
+            "description": "Insufficient evidence to prefer either option",
+            "value": "abstain"
+          }
+        ],
+        "instructions": "Select the first local check using past successes and cost. Abstain if uncertain. No check will be executed.",
+        "name": "first_probe",
+        "type": "choice"
+      }
+    ]
+  },
+  "example_shadow": {
+    "alias": "x",
+    "confidence": 0.93,
+    "probabilities": {
+      "abstain": 0.02,
+      "x": 0.95,
+      "y": 0.03
+    },
+    "status": "shadow_only"
+  },
+  "executed_actions": 0,
+  "live_calls": 0,
+  "offline_only": true,
+  "ok": true
+}

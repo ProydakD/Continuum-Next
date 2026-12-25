@@ -1,0 +1,219 @@
+{
+  "I": {
+    "baseline": 1.2998245468611849,
+    "blocked": 768,
+    "candidate_price": 1.2864698460064838,
+    "eligible_steps": 26112,
+    "equal_six_way_groups": 128,
+    "winner": "LAST"
+  },
+  "II": {
+    "check": {
+      "CONSISTENCY": [
+        0,
+        128,
+        0
+      ],
+      "EXHAUSTIVE": [
+        128,
+        128,
+        181
+      ],
+      "INFLUENCE": [
+        116,
+        128,
+        134
+      ],
+      "MAJORITY": [
+        64,
+        128,
+        67
+      ],
+      "PROV": [
+        128,
+        128,
+        181
+      ],
+      "REFUSE": [
+        0,
+        128,
+        0
+      ],
+      "SPLIT": [
+        119,
+        128,
+        131
+      ],
+      "SQL": [
+        128,
+        128,
+        181
+      ]
+    },
+    "pairs": 448,
+    "totals": {
+      "hidden": {
+        "error": 64,
+        "n": 192,
+        "unsupported": 64
+      },
+      "known_origins": {
+        "error": 0,
+        "n": 1152,
+        "unsupported": 0
+      }
+    },
+    "winner": "SPLIT"
+  },
+  "III": {
+    "grid_blocks": 4,
+    "pairs": {
+      "A": 48,
+      "B": 568,
+      "C": 48
+    },
+    "planned_assignments": 1774872,
+    "projects": 664,
+    "results": {
+      "primary": {
+        "assigned": 568,
+        "best": "register",
+        "correct": 193,
+        "done": 193,
+        "missing_bounds": [
+          -0.6820512820512821,
+          0.0
+        ],
+        "txt": 568
+      },
+      "replication": {
+        "assigned": 568,
+        "best": "chronicle",
+        "correct": 193,
+        "done": 193,
+        "missing_bounds": [
+          -0.6820512820512821,
+          0.0
+        ],
+        "txt": 568
+      }
+    }
+  },
+  "IV": {
+    "proved": {
+      "FULL": 256,
+      "INDEX": 256,
+      "LAST": 116,
+      "LOCAL": 128,
+      "OLD": 0,
+      "RULES": 256,
+      "SQL": 256,
+      "TABLE": 256
+    },
+    "views": {
+      "absent": 128,
+      "reliable": 256
+    },
+    "winner": "INDEX"
+  },
+  "V": {
+    "check_effect": -2.1910843618415226,
+    "check_n": 12,
+    "check_runs": 72,
+    "interruptions": 4
+  },
+  "VI": {
+    "check_calls": 53,
+    "check_projected_charges": {
+      "primary": "0.2650508",
+      "replication": "0.1531133"
+    },
+    "curated": {
+      "checked": 8,
+      "max_literal": 0.006373,
+      "max_masked": 0.081688,
+      "named_editables": 0,
+      "one_editable": 3,
+      "similarities": 28,
+      "unique_evidence": 31
+    },
+    "dev_files_checked": 1,
+    "families": {
+      "check": 1,
+      "dev": 1,
+      "final": 6
+    },
+    "prefix_events": 31,
+    "private_tasks_checked": 0,
+    "screened_groups": 46,
+    "shared_owner_group_sizes": [
+      3
+    ],
+    "tasks": 8
+  },
+  "seal": {
+    "code": 174,
+    "design": {
+      "I": {
+        "check": 32,
+        "criterion": "joint",
+        "joint_power_at_check": 0.0,
+        "n": 512,
+        "nominal": 0.06,
+        "planning_power": 0.964,
+        "scenario": 0.06
+      },
+      "II": {
+        "check": 32,
+        "criterion": "joint",
+        "joint_power_at_check": 1.0,
+        "n": 5832,
+        "nominal": 0.1,
+        "planning_power": 0.9812,
+        "scenario": 0.0703125
+      },
+      "III": {
+        "check": 4,
+        "criterion": "exclusion_and_guard",
+        "joint_power_at_check": 0.0,
+        "n": 297,
+        "nominal": 0.1,
+        "planning_power": 1.0,
+        "scenario": -0.6820512820512821
+      },
+      "IV": {
+        "check": 32,
+        "criterion": "exclusion_and_guard",
+        "joint_power_at_check": 0.0,
+        "n": 297,
+        "nominal": 0.1,
+        "planning_power": 1.0,
+        "scenario": 0.0
+      },
+      "V": {
+        "check": 12,
+        "criterion": "joint",
+        "joint_power_at_check": 0.0,
+        "n": 72,
+        "nominal": 0.25,
+        "planning_power": 0.9075,
+        "scenario": 0.25
+      },
+      "VI": {
+        "check": 1,
+        "criterion": "excluded",
+        "joint_power_at_check": 0.0,
+        "n": 6,
+        "nominal": 0.1,
+        "planning_power": 0.0,
+        "scenario": 0.0
+      }
+    },
+    "kit": 13,
+    "plans": 9,
+    "prereg": "069fbdd4c1a31d65087ef1242e4c275e2ceebf8c002788cb9520fd84cdee7c97",
+    "snapshot": "64ce15ac9ffc831b3cf63761a87c92efdf9e1adc3fe6107fb58fdd0660874d69",
+    "utc": "2026-12-25T05:05:45.149315+00:00",
+    "wheel": "59b05fc3922d02ac58be38e0426da4c409baf29576ddc74dda4a97926eafbeb3"
+  }
+}

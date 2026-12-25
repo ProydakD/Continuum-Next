@@ -1,0 +1,540 @@
+{
+  "arms": {
+    "CONSISTENCY": 244944,
+    "EXHAUSTIVE": 244944,
+    "INFLUENCE": 244944,
+    "MAJORITY": 244944,
+    "PROV": 244944,
+    "REFUSE": 244944,
+    "SPLIT": 244944,
+    "SQL": 244944
+  },
+  "cover": {
+    "hidden/clean/trusted": {
+      "correct": 11664,
+      "cost": 0,
+      "n": 11664,
+      "same_prov": 11664
+    },
+    "hidden/obvious/trusted": {
+      "correct": 0,
+      "cost": 0,
+      "n": 11664,
+      "same_prov": 11664
+    },
+    "hidden/plausible/trusted": {
+      "correct": 0,
+      "cost": 0,
+      "n": 11664,
+      "same_prov": 11664
+    },
+    "main/clean/none": {
+      "correct": 0,
+      "cost": 0,
+      "n": 11664,
+      "same_prov": 11664
+    },
+    "main/clean/repeat": {
+      "correct": 0,
+      "cost": 0,
+      "n": 11664,
+      "same_prov": 11664
+    },
+    "main/clean/trusted": {
+      "correct": 11664,
+      "cost": 19781,
+      "n": 11664,
+      "same_prov": 11664
+    },
+    "main/obvious/none": {
+      "correct": 0,
+      "cost": 0,
+      "n": 11664,
+      "same_prov": 11664
+    },
+    "main/obvious/repeat": {
+      "correct": 0,
+      "cost": 0,
+      "n": 11664,
+      "same_prov": 11664
+    },
+    "main/obvious/trusted": {
+      "correct": 11664,
+      "cost": 11982,
+      "n": 11664,
+      "same_prov": 11664
+    },
+    "main/plausible/none": {
+      "correct": 0,
+      "cost": 0,
+      "n": 11664,
+      "same_prov": 11664
+    },
+    "main/plausible/repeat": {
+      "correct": 0,
+      "cost": 0,
+      "n": 11664,
+      "same_prov": 11664
+    },
+    "main/plausible/trusted": {
+      "correct": 11664,
+      "cost": 19781,
+      "n": 11664,
+      "same_prov": 11664
+    }
+  },
+  "events": "9a8b370522e46e4893fc89172704c8eef5ec5818d2524a942a6882c7ac1a352a",
+  "examples": {
+    "hidden/PROV/error": {
+      "EXHAUSTIVE": {
+        "accepted": 1,
+        "accused": [],
+        "cost": 0,
+        "error": true,
+        "member": false,
+        "probe": null,
+        "proposal": 1,
+        "required": false,
+        "solvable": true,
+        "truth": 0,
+        "unsupported": true
+      },
+      "PROV": {
+        "accepted": 1,
+        "accused": [],
+        "cost": 0,
+        "error": true,
+        "member": false,
+        "probe": null,
+        "proposal": 1,
+        "required": false,
+        "solvable": true,
+        "truth": 0,
+        "unsupported": true
+      },
+      "SPLIT": {
+        "accepted": 1,
+        "accused": [],
+        "cost": 0,
+        "error": true,
+        "member": false,
+        "probe": null,
+        "proposal": 1,
+        "required": false,
+        "solvable": true,
+        "truth": 0,
+        "unsupported": true
+      },
+      "SQL": {
+        "accepted": 1,
+        "accused": [],
+        "cost": 0,
+        "error": true,
+        "member": false,
+        "probe": null,
+        "proposal": 1,
+        "required": false,
+        "solvable": true,
+        "truth": 0,
+        "unsupported": true
+      },
+      "case": "4269b813b4f6f1e40f8d3fb26c0689f4",
+      "changed": [
+        {
+          "actual": 1,
+          "apparent": [
+            "d56de7eb76",
+            "2723f587d7"
+          ],
+          "part": "631a54b378",
+          "physical": [
+            "6e91740c7f",
+            "6e91740c7f"
+          ],
+          "recorded": [
+            0,
+            0
+          ]
+        }
+      ],
+      "family": "mesh",
+      "kind": "plausible",
+      "measurements": {},
+      "project": "eb284c3b66c790f0bb8a40b0847b167e",
+      "trial": "0027e2a46418a0443d045df2678940a8d25e3608f3dae94a3cb2aef0c9d9395c",
+      "visible_unknown": []
+    },
+    "main/PROV-wins/SPLIT": {
+      "EXHAUSTIVE": {
+        "accepted": 0,
+        "accused": [],
+        "cost": 2,
+        "error": false,
+        "member": true,
+        "probe": "02ca80fa1e",
+        "proposal": 0,
+        "required": false,
+        "solvable": true,
+        "truth": 0,
+        "unsupported": false
+      },
+      "PROV": {
+        "accepted": 0,
+        "accused": [],
+        "cost": 2,
+        "error": false,
+        "member": true,
+        "probe": "02ca80fa1e",
+        "proposal": 0,
+        "required": false,
+        "solvable": true,
+        "truth": 0,
+        "unsupported": false
+      },
+      "SPLIT": {
+        "accepted": null,
+        "accused": null,
+        "cost": 1,
+        "error": false,
+        "member": true,
+        "probe": "11f88996f7",
+        "proposal": null,
+        "required": true,
+        "solvable": true,
+        "truth": 0,
+        "unsupported": false
+      },
+      "SQL": {
+        "accepted": 0,
+        "accused": [],
+        "cost": 2,
+        "error": false,
+        "member": true,
+        "probe": "02ca80fa1e",
+        "proposal": 0,
+        "required": false,
+        "solvable": true,
+        "truth": 0,
+        "unsupported": false
+      },
+      "case": "d3ef300be9e1696b6d77caf2eb2179d7",
+      "changed": [],
+      "family": "mesh",
+      "kind": "clean",
+      "measurements": {
+        "02ca80fa1e": {
+          "parts": [
+            "3c44317b02",
+            "1ef5709b1d",
+            "e8f2c56663",
+            "71c18865dd",
+            "098f104ce4",
+            "8ac367a8d7",
+            "863a60af27"
+          ],
+          "value": 5
+        },
+        "11f88996f7": {
+          "parts": [
+            "8ac367a8d7",
+            "098f104ce4",
+            "863a60af27",
+            "3c44317b02",
+            "1ef5709b1d",
+            "71c18865dd",
+            "0544cadf12"
+          ],
+          "value": 4
+        }
+      },
+      "project": "6b58d17efcb49acd0c52f1bf43f5a3e0",
+      "trial": "06a964bc67d53d8bdd81aa5034480761ca0cf413a116c4aaf8d96a3af18731c9",
+      "visible_unknown": [
+        "098f104ce4",
+        "3c44317b02",
+        "71c18865dd",
+        "863a60af27",
+        "8ac367a8d7",
+        "e8f2c56663"
+      ]
+    },
+    "partial/PROV-loses/SPLIT": {
+      "EXHAUSTIVE": {
+        "accepted": null,
+        "accused": null,
+        "cost": 2,
+        "error": false,
+        "member": true,
+        "probe": "f8db383b60",
+        "proposal": null,
+        "required": true,
+        "solvable": false,
+        "truth": 1,
+        "unsupported": false
+      },
+      "PROV": {
+        "accepted": null,
+        "accused": null,
+        "cost": 2,
+        "error": false,
+        "member": true,
+        "probe": "f8db383b60",
+        "proposal": null,
+        "required": true,
+        "solvable": false,
+        "truth": 1,
+        "unsupported": false
+      },
+      "SPLIT": {
+        "accepted": 1,
+        "accused": null,
+        "cost": 1,
+        "error": false,
+        "member": true,
+        "probe": "961bb597b9",
+        "proposal": 1,
+        "required": false,
+        "solvable": false,
+        "truth": 1,
+        "unsupported": false
+      },
+      "SQL": {
+        "accepted": null,
+        "accused": null,
+        "cost": 2,
+        "error": false,
+        "member": true,
+        "probe": "f8db383b60",
+        "proposal": null,
+        "required": true,
+        "solvable": false,
+        "truth": 1,
+        "unsupported": false
+      },
+      "case": "7326c623dc2e9a3803ba7433b2fa9166",
+      "changed": [
+        {
+          "actual": 1,
+          "apparent": [
+            "180c363043"
+          ],
+          "part": "409d6d5855",
+          "physical": [
+            "180c363043"
+          ],
+          "recorded": [
+            0
+          ]
+        }
+      ],
+      "family": "ring",
+      "kind": "plausible",
+      "measurements": {
+        "961bb597b9": {
+          "parts": [
+            "c5e9f1e60d",
+            "409d6d5855",
+            "31a069874d"
+          ],
+          "value": 1
+        },
+        "f8db383b60": {
+          "parts": [
+            "f38d97983e",
+            "84fe5bcb41",
+            "d9ce0d86e2",
+            "ef111d69fd",
+            "3918d4299d",
+            "0322ea3ec4"
+          ],
+          "value": 6
+        }
+      },
+      "project": "fa6abc9294962ccca7d35d8951f41def",
+      "trial": "4bbad74cbb776b56745484f37600ce7818170082c29355bd958d30913d4c720e",
+      "visible_unknown": [
+        "31a069874d",
+        "3918d4299d",
+        "409d6d5855",
+        "d9ce0d86e2",
+        "ef111d69fd"
+      ]
+    }
+  },
+  "hidden_PROV": {
+    "clean": {
+      "accepted": 11664,
+      "n": 11664,
+      "outside": 0,
+      "probe": 0,
+      "unsupported": 0,
+      "wrong_acceptance": 0,
+      "wrong_offer": 0
+    },
+    "obvious": {
+      "accepted": 0,
+      "n": 11664,
+      "outside": 11664,
+      "probe": 0,
+      "unsupported": 0,
+      "wrong_acceptance": 0,
+      "wrong_offer": 0
+    },
+    "plausible": {
+      "accepted": 11664,
+      "n": 11664,
+      "outside": 11664,
+      "probe": 0,
+      "unsupported": 11664,
+      "wrong_acceptance": 11664,
+      "wrong_offer": 11664
+    }
+  },
+  "pairs": {
+    "main/clean/none": {
+      "exhaustive_diff": 0,
+      "n": 11664,
+      "prov": 0,
+      "prov_more": 0,
+      "prov_only": 0,
+      "prov_price": 0,
+      "split": 0,
+      "split_only": 0,
+      "split_price": 0,
+      "sql_diff": 0
+    },
+    "main/clean/repeat": {
+      "exhaustive_diff": 0,
+      "n": 11664,
+      "prov": 0,
+      "prov_more": 0,
+      "prov_only": 0,
+      "prov_price": 0,
+      "split": 0,
+      "split_only": 0,
+      "split_price": 0,
+      "sql_diff": 0
+    },
+    "main/clean/trusted": {
+      "exhaustive_diff": 0,
+      "n": 11664,
+      "prov": 11664,
+      "prov_more": 5809,
+      "prov_only": 5809,
+      "prov_price": 19781,
+      "split": 5855,
+      "split_only": 0,
+      "split_price": 11808,
+      "sql_diff": 0
+    },
+    "main/obvious/none": {
+      "exhaustive_diff": 0,
+      "n": 11664,
+      "prov": 0,
+      "prov_more": 0,
+      "prov_only": 0,
+      "prov_price": 0,
+      "split": 0,
+      "split_only": 0,
+      "split_price": 0,
+      "sql_diff": 0
+    },
+    "main/obvious/repeat": {
+      "exhaustive_diff": 0,
+      "n": 11664,
+      "prov": 0,
+      "prov_more": 0,
+      "prov_only": 0,
+      "prov_price": 0,
+      "split": 0,
+      "split_only": 0,
+      "split_price": 0,
+      "sql_diff": 0
+    },
+    "main/obvious/trusted": {
+      "exhaustive_diff": 0,
+      "n": 11664,
+      "prov": 11664,
+      "prov_more": 0,
+      "prov_only": 0,
+      "prov_price": 11982,
+      "split": 11664,
+      "split_only": 0,
+      "split_price": 11982,
+      "sql_diff": 0
+    },
+    "main/plausible/none": {
+      "exhaustive_diff": 0,
+      "n": 11664,
+      "prov": 0,
+      "prov_more": 0,
+      "prov_only": 0,
+      "prov_price": 0,
+      "split": 0,
+      "split_only": 0,
+      "split_price": 0,
+      "sql_diff": 0
+    },
+    "main/plausible/repeat": {
+      "exhaustive_diff": 0,
+      "n": 11664,
+      "prov": 0,
+      "prov_more": 0,
+      "prov_only": 0,
+      "prov_price": 0,
+      "split": 0,
+      "split_only": 0,
+      "split_price": 0,
+      "sql_diff": 0
+    },
+    "main/plausible/trusted": {
+      "exhaustive_diff": 0,
+      "n": 11664,
+      "prov": 11664,
+      "prov_more": 1393,
+      "prov_only": 1393,
+      "prov_price": 19781,
+      "split": 10271,
+      "split_only": 0,
+      "split_price": 11808,
+      "sql_diff": 0
+    },
+    "partial/clean/trusted": {
+      "exhaustive_diff": 0,
+      "n": 11664,
+      "prov": 0,
+      "prov_more": 0,
+      "prov_only": 0,
+      "prov_price": 14556,
+      "split": 0,
+      "split_only": 0,
+      "split_price": 11664,
+      "sql_diff": 0
+    },
+    "partial/obvious/trusted": {
+      "exhaustive_diff": 0,
+      "n": 11664,
+      "prov": 11664,
+      "prov_more": 0,
+      "prov_only": 0,
+      "prov_price": 17554,
+      "split": 11664,
+      "split_only": 0,
+      "split_price": 17554,
+      "sql_diff": 0
+    },
+    "partial/plausible/trusted": {
+      "exhaustive_diff": 0,
+      "n": 11664,
+      "prov": 6377,
+      "prov_more": 1678,
+      "prov_only": 1678,
+      "prov_price": 14556,
+      "split": 5913,
+      "split_only": 1214,
+      "split_price": 11664,
+      "sql_diff": 0
+    }
+  },
+  "source": "bac40281fdd530ca8301ba9ebdad5e8e00472c7df3e38a2a7507e99f2b0dcb88"
+}

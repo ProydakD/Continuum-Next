@@ -1,0 +1,12 @@
+* -text
+*.out -diff
+*.err -diff
+*.csv -diff
+*.xz binary
+*.gz binary
+*.zip binary
+*.jsonl -diff
+VERIFICATION.txt -diff
+# Preserve the original BOM + CRLF recorder output and literal patch context lines.
+checks/I/identity.json -diff
+journey/js/tariff.patch -diff

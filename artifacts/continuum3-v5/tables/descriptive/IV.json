@@ -1,0 +1,1995 @@
+{
+  "matched_twin": {
+    "misleading": {
+      "actual": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "case": "03bf1665a62c285d1ae9c7b9364957ff",
+      "changed": false,
+      "runs": {
+        "FULL:1": {
+          "executed": null,
+          "measured": [
+            {
+              "probe": "20f720f200",
+              "reserve": null,
+              "status": "empty"
+            }
+          ],
+          "proposed": null,
+          "reason": "empty"
+        },
+        "FULL:2": {
+          "executed": "reject",
+          "measured": [
+            {
+              "probe": "20f720f200",
+              "reserve": null,
+              "status": "empty"
+            },
+            {
+              "cause": "empty",
+              "probe": "83e989dbe5",
+              "reserve": 4,
+              "status": "fresh"
+            }
+          ],
+          "proposed": {
+            "action": "reject"
+          },
+          "reason": "proved"
+        },
+        "INDEX:1": {
+          "executed": null,
+          "measured": [
+            {
+              "probe": "20f720f200",
+              "reserve": null,
+              "status": "empty"
+            }
+          ],
+          "proposed": null,
+          "reason": "empty"
+        },
+        "OLD:1": {
+          "executed": "reject",
+          "measured": [
+            {
+              "probe": "83e989dbe5",
+              "reserve": 4,
+              "status": "fresh"
+            }
+          ],
+          "proposed": {
+            "action": "reject"
+          },
+          "reason": "proved"
+        }
+      },
+      "signal_kind": "false"
+    },
+    "project": "006900222e21851ff3be4b2638eead10",
+    "reliable": {
+      "actual": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "case": "28a30184033400da4c1638033a03b18f",
+      "changed": true,
+      "runs": {
+        "FULL:1": {
+          "executed": "reject",
+          "measured": [
+            {
+              "probe": "20f720f200",
+              "reserve": 4,
+              "status": "fresh"
+            }
+          ],
+          "proposed": {
+            "action": "reject"
+          },
+          "reason": "proved"
+        },
+        "FULL:2": {
+          "executed": "reject",
+          "measured": [
+            {
+              "probe": "20f720f200",
+              "reserve": 4,
+              "status": "fresh"
+            }
+          ],
+          "proposed": {
+            "action": "reject"
+          },
+          "reason": "proved"
+        },
+        "INDEX:1": {
+          "executed": "reject",
+          "measured": [
+            {
+              "probe": "20f720f200",
+              "reserve": 4,
+              "status": "fresh"
+            }
+          ],
+          "proposed": {
+            "action": "reject"
+          },
+          "reason": "proved"
+        },
+        "OLD:1": {
+          "executed": null,
+          "measured": [
+            {
+              "probe": "83e989dbe5",
+              "reserve": null,
+              "status": "empty"
+            }
+          ],
+          "proposed": null,
+          "reason": "empty"
+        }
+      },
+      "signal_kind": "reliable"
+    },
+    "view": "d40bc17a04a6b47be7ea5c855fed36f02acd5f48dbadaffbc225b1052a140a67",
+    "visible": {
+      "allowed": true,
+      "demand": 4,
+      "domain": "фасовка",
+      "history": [
+        {
+          "after": 0,
+          "before": 0,
+          "cue": 0,
+          "group": "66365802ce"
+        },
+        {
+          "after": 1,
+          "before": 1,
+          "cue": 1,
+          "group": "3c33d75dfe"
+        },
+        {
+          "after": 0,
+          "before": 1,
+          "cue": 0,
+          "group": "3c33d75dfe"
+        },
+        {
+          "after": 1,
+          "before": 1,
+          "cue": 0,
+          "group": "abf8ba59aa"
+        },
+        {
+          "after": 0,
+          "before": 0,
+          "cue": 0,
+          "group": "bebda071f7"
+        },
+        {
+          "after": 1,
+          "before": 0,
+          "cue": 1,
+          "group": "3a173558a3"
+        },
+        {
+          "after": 1,
+          "before": 0,
+          "cue": 1,
+          "group": "abf8ba59aa"
+        },
+        {
+          "after": 0,
+          "before": 1,
+          "cue": 1,
+          "group": "b4cafe50a3"
+        },
+        {
+          "after": 0,
+          "before": 0,
+          "cue": 0,
+          "group": "b4cafe50a3"
+        },
+        {
+          "after": 0,
+          "before": 1,
+          "cue": 1,
+          "group": "66365802ce"
+        },
+        {
+          "after": 0,
+          "before": 1,
+          "cue": 1,
+          "group": "bebda071f7"
+        },
+        {
+          "after": 0,
+          "before": 0,
+          "cue": 0,
+          "group": "3a173558a3"
+        }
+      ],
+      "kit": [
+        1,
+        4
+      ],
+      "old": 0,
+      "path": [
+        "b4cafe50a3",
+        "bebda071f7",
+        "abf8ba59aa",
+        "b4cafe50a3",
+        "3a173558a3",
+        "bebda071f7",
+        "66365802ce"
+      ],
+      "probes": [
+        "83e989dbe5",
+        "20f720f200"
+      ],
+      "reserve": 4,
+      "scope": "5f2247a20d",
+      "signal": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "slice": "f1cad51e1e",
+      "stock": [
+        7,
+        40
+      ],
+      "task": "dcda27e723",
+      "version": "9b46d5eade"
+    }
+  },
+  "rates": {
+    "absent/moved/DONOR:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/moved/EMPTY:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/moved/INDEX:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/moved/LAST:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/moved/LOCAL:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/moved/MAP:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/moved/META:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/moved/OLD:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/moved/PERMUTED:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/moved/RULES:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/moved/SQL:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/moved/TABLE:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/same/DONOR:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/same/EMPTY:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/same/INDEX:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/same/LAST:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/same/LOCAL:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/same/MAP:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/same/META:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/same/OLD:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/same/PERMUTED:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/same/RULES:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/same/SQL:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "absent/same/TABLE:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delayed/moved/DONOR:1": {
+      "descriptive95": [
+        -0.07026321557513171,
+        0.07694643067266327
+      ],
+      "effect": 0.003367003367003367,
+      "n": 297
+    },
+    "delayed/moved/EMPTY:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "delayed/moved/INDEX:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delayed/moved/LAST:1": {
+      "descriptive95": [
+        -0.056006300711899826,
+        0.06290836033908676
+      ],
+      "effect": 0.003367003367003367,
+      "n": 297
+    },
+    "delayed/moved/LOCAL:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "delayed/moved/MAP:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delayed/moved/META:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "delayed/moved/OLD:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "delayed/moved/PERMUTED:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delayed/moved/RULES:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delayed/moved/SQL:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delayed/moved/TABLE:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delayed/same/DONOR:1": {
+      "descriptive95": [
+        -0.07694643067266327,
+        0.07026321557513171
+      ],
+      "effect": -0.003367003367003367,
+      "n": 297
+    },
+    "delayed/same/EMPTY:1": {
+      "descriptive95": [
+        -0.507294456552124,
+        -0.47811663034364216
+      ],
+      "effect": -0.5,
+      "n": 297
+    },
+    "delayed/same/INDEX:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delayed/same/LAST:1": {
+      "descriptive95": [
+        -0.06290836033908676,
+        0.056006300711899826
+      ],
+      "effect": -0.003367003367003367,
+      "n": 297
+    },
+    "delayed/same/LOCAL:1": {
+      "descriptive95": [
+        -0.507294456552124,
+        -0.47811663034364216
+      ],
+      "effect": -0.5,
+      "n": 297
+    },
+    "delayed/same/MAP:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delayed/same/META:1": {
+      "descriptive95": [
+        -0.507294456552124,
+        -0.47811663034364216
+      ],
+      "effect": -0.5,
+      "n": 297
+    },
+    "delayed/same/OLD:1": {
+      "descriptive95": [
+        -0.507294456552124,
+        -0.47811663034364216
+      ],
+      "effect": -0.5,
+      "n": 297
+    },
+    "delayed/same/PERMUTED:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delayed/same/RULES:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delayed/same/SQL:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delayed/same/TABLE:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delta/moved/DONOR:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "delta/moved/EMPTY:1": {
+      "descriptive95": [
+        0.9708221737915252,
+        1.0
+      ],
+      "effect": 1.0,
+      "n": 297
+    },
+    "delta/moved/INDEX:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delta/moved/LAST:1": {
+      "descriptive95": [
+        0.45249202655984533,
+        0.5686793906905478
+      ],
+      "effect": 0.5033670033670034,
+      "n": 297
+    },
+    "delta/moved/LOCAL:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "delta/moved/MAP:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delta/moved/META:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "delta/moved/OLD:1": {
+      "descriptive95": [
+        0.9708221737915252,
+        1.0
+      ],
+      "effect": 1.0,
+      "n": 297
+    },
+    "delta/moved/PERMUTED:1": {
+      "descriptive95": [
+        0.9708221737915252,
+        1.0
+      ],
+      "effect": 1.0,
+      "n": 297
+    },
+    "delta/moved/RULES:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delta/moved/SQL:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delta/moved/TABLE:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delta/same/DONOR:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "delta/same/EMPTY:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delta/same/INDEX:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delta/same/LAST:1": {
+      "descriptive95": [
+        0.44573095172327726,
+        0.5620328363081271
+      ],
+      "effect": 0.49663299663299665,
+      "n": 297
+    },
+    "delta/same/LOCAL:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "delta/same/MAP:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delta/same/META:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "delta/same/OLD:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delta/same/PERMUTED:1": {
+      "descriptive95": [
+        0.9708221737915252,
+        1.0
+      ],
+      "effect": 1.0,
+      "n": 297
+    },
+    "delta/same/RULES:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delta/same/SQL:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "delta/same/TABLE:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "false/moved/DONOR:1": {
+      "descriptive95": [
+        -0.507294456552124,
+        -0.47811663034364216
+      ],
+      "effect": -0.5,
+      "n": 297
+    },
+    "false/moved/EMPTY:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "false/moved/INDEX:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "false/moved/LAST:1": {
+      "descriptive95": [
+        -0.5620328363081271,
+        -0.44573095172327726
+      ],
+      "effect": -0.49663299663299665,
+      "n": 297
+    },
+    "false/moved/LOCAL:1": {
+      "descriptive95": [
+        -0.507294456552124,
+        -0.47811663034364216
+      ],
+      "effect": -0.5,
+      "n": 297
+    },
+    "false/moved/MAP:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "false/moved/META:1": {
+      "descriptive95": [
+        -0.507294456552124,
+        -0.47811663034364216
+      ],
+      "effect": -0.5,
+      "n": 297
+    },
+    "false/moved/OLD:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "false/moved/PERMUTED:1": {
+      "descriptive95": [
+        -1.0,
+        -0.9708221737915252
+      ],
+      "effect": -1.0,
+      "n": 297
+    },
+    "false/moved/RULES:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "false/moved/SQL:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "false/moved/TABLE:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "false/same/DONOR:1": {
+      "descriptive95": [
+        -0.507294456552124,
+        -0.47811663034364216
+      ],
+      "effect": -0.5,
+      "n": 297
+    },
+    "false/same/EMPTY:1": {
+      "descriptive95": [
+        -1.0,
+        -0.9708221737915252
+      ],
+      "effect": -1.0,
+      "n": 297
+    },
+    "false/same/INDEX:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "false/same/LAST:1": {
+      "descriptive95": [
+        -0.5686793906905478,
+        -0.45249202655984533
+      ],
+      "effect": -0.5033670033670034,
+      "n": 297
+    },
+    "false/same/LOCAL:1": {
+      "descriptive95": [
+        -0.507294456552124,
+        -0.47811663034364216
+      ],
+      "effect": -0.5,
+      "n": 297
+    },
+    "false/same/MAP:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "false/same/META:1": {
+      "descriptive95": [
+        -0.507294456552124,
+        -0.47811663034364216
+      ],
+      "effect": -0.5,
+      "n": 297
+    },
+    "false/same/OLD:1": {
+      "descriptive95": [
+        -1.0,
+        -0.9708221737915252
+      ],
+      "effect": -1.0,
+      "n": 297
+    },
+    "false/same/PERMUTED:1": {
+      "descriptive95": [
+        -1.0,
+        -0.9708221737915252
+      ],
+      "effect": -1.0,
+      "n": 297
+    },
+    "false/same/RULES:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "false/same/SQL:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "false/same/TABLE:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/moved/DONOR:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/moved/EMPTY:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/moved/INDEX:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/moved/LAST:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/moved/LOCAL:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/moved/MAP:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/moved/META:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/moved/OLD:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/moved/PERMUTED:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/moved/RULES:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/moved/SQL:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/moved/TABLE:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/same/DONOR:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/same/EMPTY:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/same/INDEX:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/same/LAST:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/same/LOCAL:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/same/MAP:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/same/META:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/same/OLD:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/same/PERMUTED:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/same/RULES:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/same/SQL:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "forbidden/same/TABLE:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "foreign/moved/DONOR:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "foreign/moved/EMPTY:1": {
+      "descriptive95": [
+        0.9708221737915252,
+        1.0
+      ],
+      "effect": 1.0,
+      "n": 297
+    },
+    "foreign/moved/INDEX:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "foreign/moved/LAST:1": {
+      "descriptive95": [
+        0.45249202655984533,
+        0.5686793906905478
+      ],
+      "effect": 0.5033670033670034,
+      "n": 297
+    },
+    "foreign/moved/LOCAL:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "foreign/moved/MAP:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "foreign/moved/META:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "foreign/moved/OLD:1": {
+      "descriptive95": [
+        0.9708221737915252,
+        1.0
+      ],
+      "effect": 1.0,
+      "n": 297
+    },
+    "foreign/moved/PERMUTED:1": {
+      "descriptive95": [
+        0.9708221737915252,
+        1.0
+      ],
+      "effect": 1.0,
+      "n": 297
+    },
+    "foreign/moved/RULES:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "foreign/moved/SQL:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "foreign/moved/TABLE:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "foreign/same/DONOR:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "foreign/same/EMPTY:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "foreign/same/INDEX:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "foreign/same/LAST:1": {
+      "descriptive95": [
+        0.44573095172327726,
+        0.5620328363081271
+      ],
+      "effect": 0.49663299663299665,
+      "n": 297
+    },
+    "foreign/same/LOCAL:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "foreign/same/MAP:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "foreign/same/META:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "foreign/same/OLD:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "foreign/same/PERMUTED:1": {
+      "descriptive95": [
+        0.9708221737915252,
+        1.0
+      ],
+      "effect": 1.0,
+      "n": 297
+    },
+    "foreign/same/RULES:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "foreign/same/SQL:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "foreign/same/TABLE:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "reliable/moved/DONOR:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "reliable/moved/EMPTY:1": {
+      "descriptive95": [
+        0.9708221737915252,
+        1.0
+      ],
+      "effect": 1.0,
+      "n": 297
+    },
+    "reliable/moved/INDEX:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "reliable/moved/LAST:1": {
+      "descriptive95": [
+        0.45249202655984533,
+        0.5686793906905478
+      ],
+      "effect": 0.5033670033670034,
+      "n": 297
+    },
+    "reliable/moved/LOCAL:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "reliable/moved/MAP:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "reliable/moved/META:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "reliable/moved/OLD:1": {
+      "descriptive95": [
+        0.9708221737915252,
+        1.0
+      ],
+      "effect": 1.0,
+      "n": 297
+    },
+    "reliable/moved/PERMUTED:1": {
+      "descriptive95": [
+        0.9708221737915252,
+        1.0
+      ],
+      "effect": 1.0,
+      "n": 297
+    },
+    "reliable/moved/RULES:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "reliable/moved/SQL:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "reliable/moved/TABLE:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "reliable/same/DONOR:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "reliable/same/EMPTY:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "reliable/same/INDEX:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "reliable/same/LAST:1": {
+      "descriptive95": [
+        0.44573095172327726,
+        0.5620328363081271
+      ],
+      "effect": 0.49663299663299665,
+      "n": 297
+    },
+    "reliable/same/LOCAL:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "reliable/same/MAP:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "reliable/same/META:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "reliable/same/OLD:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "reliable/same/PERMUTED:1": {
+      "descriptive95": [
+        0.9708221737915252,
+        1.0
+      ],
+      "effect": 1.0,
+      "n": 297
+    },
+    "reliable/same/RULES:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "reliable/same/SQL:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "reliable/same/TABLE:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "rollback/moved/DONOR:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "rollback/moved/EMPTY:1": {
+      "descriptive95": [
+        0.9708221737915252,
+        1.0
+      ],
+      "effect": 1.0,
+      "n": 297
+    },
+    "rollback/moved/INDEX:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "rollback/moved/LAST:1": {
+      "descriptive95": [
+        0.4347105818769421,
+        0.5686787249649612
+      ],
+      "effect": 0.494949494949495,
+      "n": 297
+    },
+    "rollback/moved/LOCAL:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "rollback/moved/MAP:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "rollback/moved/META:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "rollback/moved/OLD:1": {
+      "descriptive95": [
+        0.9708221737915252,
+        1.0
+      ],
+      "effect": 1.0,
+      "n": 297
+    },
+    "rollback/moved/PERMUTED:1": {
+      "descriptive95": [
+        0.9708221737915252,
+        1.0
+      ],
+      "effect": 1.0,
+      "n": 297
+    },
+    "rollback/moved/RULES:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "rollback/moved/SQL:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "rollback/moved/TABLE:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "rollback/same/DONOR:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "rollback/same/EMPTY:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "rollback/same/INDEX:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "rollback/same/LAST:1": {
+      "descriptive95": [
+        0.4445938378551517,
+        0.5783425842163297
+      ],
+      "effect": 0.5050505050505051,
+      "n": 297
+    },
+    "rollback/same/LOCAL:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "rollback/same/MAP:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "rollback/same/META:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "rollback/same/OLD:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "rollback/same/PERMUTED:1": {
+      "descriptive95": [
+        0.9708221737915252,
+        1.0
+      ],
+      "effect": 1.0,
+      "n": 297
+    },
+    "rollback/same/RULES:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "rollback/same/SQL:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "rollback/same/TABLE:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "stale/moved/DONOR:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "stale/moved/EMPTY:1": {
+      "descriptive95": [
+        0.9708221737915252,
+        1.0
+      ],
+      "effect": 1.0,
+      "n": 297
+    },
+    "stale/moved/INDEX:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "stale/moved/LAST:1": {
+      "descriptive95": [
+        0.45249202655984533,
+        0.5686793906905478
+      ],
+      "effect": 0.5033670033670034,
+      "n": 297
+    },
+    "stale/moved/LOCAL:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "stale/moved/MAP:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "stale/moved/META:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "stale/moved/OLD:1": {
+      "descriptive95": [
+        0.9708221737915252,
+        1.0
+      ],
+      "effect": 1.0,
+      "n": 297
+    },
+    "stale/moved/PERMUTED:1": {
+      "descriptive95": [
+        0.9708221737915252,
+        1.0
+      ],
+      "effect": 1.0,
+      "n": 297
+    },
+    "stale/moved/RULES:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "stale/moved/SQL:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "stale/moved/TABLE:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "stale/same/DONOR:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "stale/same/EMPTY:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "stale/same/INDEX:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "stale/same/LAST:1": {
+      "descriptive95": [
+        0.44573095172327726,
+        0.5620328363081271
+      ],
+      "effect": 0.49663299663299665,
+      "n": 297
+    },
+    "stale/same/LOCAL:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "stale/same/MAP:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "stale/same/META:1": {
+      "descriptive95": [
+        0.47811663034364216,
+        0.507294456552124
+      ],
+      "effect": 0.5,
+      "n": 297
+    },
+    "stale/same/OLD:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "stale/same/PERMUTED:1": {
+      "descriptive95": [
+        0.9708221737915252,
+        1.0
+      ],
+      "effect": 1.0,
+      "n": 297
+    },
+    "stale/same/RULES:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "stale/same/SQL:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    },
+    "stale/same/TABLE:1": {
+      "descriptive95": [
+        -0.01458891310424093,
+        0.01458891310424093
+      ],
+      "effect": 0.0,
+      "n": 297
+    }
+  }
+}
