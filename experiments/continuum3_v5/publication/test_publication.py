@@ -4,7 +4,7 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
-from zipfile import ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from . import audit, roster, routes
 
@@ -99,6 +99,26 @@ class ProjectionTests(TestCase):
         wrong["view"] = "previous"
         with self.assertRaisesRegex(ValueError, "receipt"):
             routes.transform(wrong, expand=False)
+
+    def test_route_archive_keeps_origin_system_not_the_host(self):
+        source = self.root / "source.zip"
+        packed = self.root / "compact.zip"
+        restored = self.root / "restored.zip"
+        lock = self.root / "runs.sha256.json"
+        hashes = {}
+        with ZipFile(source, "x") as archive:
+            for project, system in (("a", 0), ("b", 3)):
+                entry = ZipInfo(project + ".jsonl")
+                entry.create_system = system
+                row = dict(project=project, case="c", view="v",
+                           runs={"F:1": dict(measured=[], proposed=None)})
+                payload = routes.encode(row) + b"\n"
+                hashes[project] = sha256(payload).hexdigest()
+                archive.writestr(entry, payload, compress_type=ZIP_DEFLATED, compresslevel=2)
+        lock.write_bytes(routes.encode(hashes))
+        routes.convert(source, lock, packed, expand=False)
+        routes.convert(packed, lock, restored, expand=True)
+        self.assertEqual(audit.sha(source), audit.sha(restored))
 
     def test_float_tolerance_is_not_integer_coercion(self):
         self.assertTrue(audit.same([1.0], [1.0 + 1e-14]))

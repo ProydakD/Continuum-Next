@@ -63,7 +63,11 @@ def convert(source, manifest, output, *, expand):
             original = transformed if expand else lines
             if sha256(b"".join(original)).hexdigest() != checks[project]:
                 raise ValueError("project fingerprint mismatch: " + project)
-            out.writestr(ZipInfo(name), b"".join(transformed), compress_type=ZIP_DEFLATED,
+            # В IV зафиксирован хеш всего ZIP: не подменять код ОС создателя
+            # локальным значением ZipInfo при упаковке или восстановлении.
+            entry = ZipInfo(name)
+            entry.create_system = inp.getinfo(name).create_system
+            out.writestr(entry, b"".join(transformed), compress_type=ZIP_DEFLATED,
                          compresslevel=2 if expand else 6)
     return len(checks)
 
