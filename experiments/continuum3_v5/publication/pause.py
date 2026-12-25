@@ -1,4 +1,4 @@
-"""Пауза III, отдельное продолжение VI и текущая точка остановки. Без тел ответов и записи."""
+"""Пауза III, контроль завершения VI и времени последней отправки. Без тел ответов и записи."""
 from argparse import ArgumentParser
 from collections import Counter
 from contextlib import closing
@@ -105,7 +105,7 @@ def verify(data, workspace=None):
     require(not vi["sent_at_lock"], "unexpected VI reports")
     activity = None
     if (data / "continuation/VI").is_dir():
-        from .vi_checkpoint import verify_activity
+        from .vi_final import verify_activity
         activity = verify_activity(data)
     checked_records = 0
     for name in ("check", "vi-final"):
@@ -126,12 +126,10 @@ def verify(data, workspace=None):
             if name == "vi-final" and activity is not None:
                 # Исходный срез оставлен нетронутым. Живая БД отражает только
                 # разрешённое позднее продолжение того же плана.
-                expected = {role: (n + activity["first"][role], n)
+                expected = {role: (n, n)
                             for role, n in activity["counts"].items()}
                 expected_start = activity["last_sent"]
-                here = data / "continuation/VI/intermission"
-                records = unique((r for file in ("calls.jsonl", "pending.jsonl")
-                                  for r in stream(here / file)), "dispatch_id")
+                records = unique(stream(data / "continuation/VI/tables/calls.jsonl"), "dispatch_id")
             most_recent = check_queue(workspace / "network" / name / "queue.sqlite",
                                       cfg["plan_sha256"], expected, records)
             require(most_recent == expected_start, "unexpected last request")
@@ -143,7 +141,7 @@ def verify(data, workspace=None):
                 VI_final_initial=vi["assignments"], VI_final_calls=activity["calls"] if activity else 0,
                 VI_final_pending=activity["pending"] if activity else vi["assignments"], III_new_dispatches=0,
                 local_dispatches_checked=checked_records,
-                VI_final_closed=False,
+                VI_final_closed=bool(activity and activity["complete"]),
                 completed=finished + (activity["calls"] if activity else 0),
                 last_sent=activity["last_sent"] if activity else report["last_sent"],
                 local_queues_checked=0 if workspace is None else len(blocks) + 2)

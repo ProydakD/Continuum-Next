@@ -1,0 +1,59 @@
+{
+  "III_held_queues": 298,
+  "approved": "2026-12-25T07:08:15.643498+00:00",
+  "cap_checks": 181,
+  "closed": "2026-12-25T08:14:25.712079+00:00",
+  "driver_sha256": {
+    "vi_authority.py": "5904c109cd4e9a22fd3ee75c59f68e84ba11dc73c93ccddfc0289b9847917879",
+    "vi_budget.py": "cbeceea87867e4eea9f67cf765eae53dfa64d8c21264de92c498926dbc77767a",
+    "vi_continue_reader.py": "9605b6953b6ecf657519e29d27aa6929954a295971af55ba59d7f9510960d2d6",
+    "vi_continue_session.py": "1687d6ed7ddbcf34ee26a4f91ea66e114b87983848ce6080f2b83eb4440d0521",
+    "vi_preserve.py": "2b224871059538ca8f6eb6c6fe71a5e137de28e9e16200a87d6e8a5e4ab16f03",
+    "vi_reader.py": "295e0ca2ff22a7173d46d3537d02631f30ab63230f826b765b605630b1bdeda7",
+    "vi_resume_authority.py": "ca7bd45cc03fb2753489a01239b5c2f7de01091baca8fb7f775692db1b994445",
+    "vi_session.py": "5b2f057527e546e0915e585209d165d86dfecb98b3a71b5bddc503990679fad9"
+  },
+  "models": {
+    "primary": "gpt-6.3-astra",
+    "replication": "gpt-6.2-sol"
+  },
+  "only": "VI-final",
+  "operations": {
+    "gates": {
+      "primary": "owner_hold",
+      "replication": "owner_hold"
+    },
+    "last_end": "2026-12-25T08:10:33.687548+00:00",
+    "last_start": "2026-12-25T08:10:18.765274+00:00",
+    "plan_sha256": "5689a6797df6072c76b0021404b9a80f4b6b5fd8485a40d0db432ce6307f625a",
+    "roles": {
+      "primary": {
+        "in_flight": 0,
+        "pending": 0,
+        "sent": 166,
+        "terminal": 166,
+        "total": 166
+      },
+      "replication": {
+        "in_flight": 0,
+        "pending": 0,
+        "sent": 195,
+        "terminal": 195,
+        "total": 195
+      }
+    },
+    "series": "T5-vi-final-v1"
+  },
+  "payer_limit_published": false,
+  "permit": "VI only, one live request at a time; III remains on hold; adviser off",
+  "plan_sha256": "5689a6797df6072c76b0021404b9a80f4b6b5fd8485a40d0db432ce6307f625a",
+  "pre_run_commit": "00840be5b4b2259c2c300d2bcff600cdaf5768f1",
+  "previous_last_sent": "2026-12-25T04:55:45.052707+00:00",
+  "previous_outcome": "61918e65515fb0605ac6290a92cbea5e776bb95f690af299357c6fe773ca2ebf",
+  "previous_pause": "2026-12-25T04:55:45.334578+00:00",
+  "r3_commit": "d6563ef18f4e6fa7a631c045849e95ffb1fb9548",
+  "resumed": "2026-12-25T07:49:07.333211+00:00",
+  "resumption": "owner-imposed total USD ceiling including the 180 completed responses; checked before each additional transmission",
+  "series": "T5-vi-final-v1",
+  "workers": 1
+}

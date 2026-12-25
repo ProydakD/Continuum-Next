@@ -1,0 +1,34 @@
+{
+  "calls": 361,
+  "groups": [
+    {
+      "assignments": 195,
+      "attempts": 195,
+      "prepared": 0,
+      "received": 195,
+      "requested_model": "gpt-6.2-sol",
+      "returned_model": "gpt-6.2-sol",
+      "role": "replication",
+      "sending": 0,
+      "terminal": 195,
+      "total_usd": "2.9361141",
+      "unique_receipts": 195
+    },
+    {
+      "assignments": 166,
+      "attempts": 166,
+      "prepared": 0,
+      "received": 166,
+      "requested_model": "gpt-6.3-astra",
+      "returned_model": "gpt-6.3-astra",
+      "role": "primary",
+      "sending": 0,
+      "terminal": 166,
+      "total_usd": "9.3435856",
+      "unique_receipts": 166
+    }
+  ],
+  "plan_sha256": "5689a6797df6072c76b0021404b9a80f4b6b5fd8485a40d0db432ce6307f625a",
+  "price_table": "aa039bc4272d394468b572b96ef7da34cb0fb4718cf12cb1950a34a71a07ed07",
+  "series": "T5-vi-final-v1"
+}

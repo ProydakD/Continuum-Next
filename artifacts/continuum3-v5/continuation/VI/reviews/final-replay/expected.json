@@ -1,0 +1,488 @@
+{
+  "actions": {
+    "edit": 88,
+    "read": 140,
+    "submit": 60,
+    "test": 73
+  },
+  "distinct_proofs": 60,
+  "estimates": {
+    "gpt-6.2-sol": {
+      "arms": {
+        "EMPTY": {
+          "api_ms": 234619.46600000001,
+          "cache_write": 19164,
+          "cached": 577746,
+          "calls": 41,
+          "completed": 6,
+          "grade_ns": 18064558800,
+          "history_bytes": 12,
+          "input": 609455,
+          "memory_ns": 746800,
+          "n": 6,
+          "output": 14275,
+          "passed": 6,
+          "reasoning": 12373,
+          "records": 0,
+          "setup_ns": 0,
+          "submitted": 6,
+          "tool_ns": 14523197800,
+          "usd": "0.2735246",
+          "useful": 6,
+          "wall_ms": 20140323.548
+        },
+        "FULL": {
+          "api_ms": 213046.659,
+          "cache_write": 194092,
+          "cached": 412584,
+          "calls": 40,
+          "completed": 6,
+          "grade_ns": 17416879600,
+          "history_bytes": 2461,
+          "input": 619761,
+          "memory_ns": 853268800,
+          "n": 6,
+          "output": 12626,
+          "passed": 6,
+          "reasoning": 10855,
+          "records": 24,
+          "setup_ns": 671581900,
+          "submitted": 6,
+          "tool_ns": 15627122800,
+          "usd": "0.6789184",
+          "useful": 6,
+          "wall_ms": 20061060.882
+        },
+        "LOCAL": {
+          "api_ms": 184610.581,
+          "cache_write": 192156,
+          "cached": 347708,
+          "calls": 38,
+          "completed": 6,
+          "grade_ns": 21752198200,
+          "history_bytes": 12,
+          "input": 551650,
+          "memory_ns": 388446800,
+          "n": 6,
+          "output": 10369,
+          "passed": 6,
+          "reasoning": 8767,
+          "records": 0,
+          "setup_ns": 280078300,
+          "submitted": 6,
+          "tool_ns": 14682929700,
+          "usd": "0.6424228",
+          "useful": 6,
+          "wall_ms": 19715903.121
+        },
+        "NOTE": {
+          "api_ms": 179951.45699999997,
+          "cache_write": 193251,
+          "cached": 385385,
+          "calls": 37,
+          "completed": 6,
+          "grade_ns": 19031225800,
+          "history_bytes": 2461,
+          "input": 590962,
+          "memory_ns": 1281500,
+          "n": 6,
+          "output": 10704,
+          "passed": 6,
+          "reasoning": 8932,
+          "records": 24,
+          "setup_ns": 0,
+          "submitted": 6,
+          "tool_ns": 15066006300,
+          "usd": "0.6533580",
+          "useful": 6,
+          "wall_ms": 19486682.323
+        },
+        "SQL": {
+          "api_ms": 223731.511,
+          "cache_write": 194011,
+          "cached": 406888,
+          "calls": 39,
+          "completed": 6,
+          "grade_ns": 18379752000,
+          "history_bytes": 2461,
+          "input": 613731,
+          "memory_ns": 267213500,
+          "n": 6,
+          "output": 13651,
+          "passed": 6,
+          "reasoning": 11837,
+          "records": 24,
+          "setup_ns": 219936600,
+          "submitted": 6,
+          "tool_ns": 15071684700,
+          "usd": "0.6878903",
+          "useful": 6,
+          "wall_ms": 19929596.432
+        }
+      },
+      "families": {
+        "differences": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "effect": 0.0,
+        "interval": [
+          -0.5163903814051523,
+          0.5163903814051523
+        ],
+        "n": 6,
+        "tail": 0.025,
+        "weight": 0.16666666666666666
+      },
+      "owners": {
+        "differences": [
+          0,
+          0,
+          0,
+          0.0
+        ],
+        "effect": 0.0,
+        "interval": [
+          -0.6633902285494884,
+          0.6633902285494884
+        ],
+        "n": 4,
+        "tail": 0.025,
+        "weight": 0.25
+      }
+    },
+    "gpt-6.3-astra": {
+      "arms": {
+        "EMPTY": {
+          "api_ms": 100512.782,
+          "cache_write": 56887,
+          "cached": 371675,
+          "calls": 33,
+          "completed": 6,
+          "grade_ns": 18500230300,
+          "history_bytes": 12,
+          "input": 438691,
+          "memory_ns": 738800,
+          "n": 6,
+          "output": 2329,
+          "passed": 6,
+          "reasoning": 952,
+          "records": 0,
+          "setup_ns": 0,
+          "submitted": 6,
+          "tool_ns": 14665531200,
+          "usd": "0.8917320",
+          "useful": 6,
+          "wall_ms": 18991511.717
+        },
+        "FULL": {
+          "api_ms": 109739.378,
+          "cache_write": 191026,
+          "cached": 258295,
+          "calls": 34,
+          "completed": 6,
+          "grade_ns": 18390139700,
+          "history_bytes": 2461,
+          "input": 460496,
+          "memory_ns": 822342800,
+          "n": 6,
+          "output": 3048,
+          "passed": 6,
+          "reasoning": 1760,
+          "records": 24,
+          "setup_ns": 644606300,
+          "submitted": 6,
+          "tool_ns": 18597966700,
+          "usd": "2.2248980",
+          "useful": 6,
+          "wall_ms": 19099843.135
+        },
+        "LOCAL": {
+          "api_ms": 93840.62599999999,
+          "cache_write": 153982,
+          "cached": 274302,
+          "calls": 33,
+          "completed": 6,
+          "grade_ns": 18211461100,
+          "history_bytes": 12,
+          "input": 438413,
+          "memory_ns": 368800300,
+          "n": 6,
+          "output": 2485,
+          "passed": 6,
+          "reasoning": 1218,
+          "records": 0,
+          "setup_ns": 264656600,
+          "submitted": 6,
+          "tool_ns": 15042478200,
+          "usd": "1.8299728",
+          "useful": 6,
+          "wall_ms": 18954414.433
+        },
+        "NOTE": {
+          "api_ms": 93657.204,
+          "cache_write": 191044,
+          "cached": 240435,
+          "calls": 33,
+          "completed": 6,
+          "grade_ns": 16822558600,
+          "history_bytes": 2461,
+          "input": 442401,
+          "memory_ns": 1279700,
+          "n": 6,
+          "output": 2729,
+          "passed": 6,
+          "reasoning": 1384,
+          "records": 24,
+          "setup_ns": 0,
+          "submitted": 6,
+          "tool_ns": 15388915000,
+          "usd": "2.2031500",
+          "useful": 6,
+          "wall_ms": 18945059.386
+        },
+        "SQL": {
+          "api_ms": 93641.57,
+          "cache_write": 190969,
+          "cached": 240317,
+          "calls": 33,
+          "completed": 6,
+          "grade_ns": 18966562900,
+          "history_bytes": 2461,
+          "input": 442208,
+          "memory_ns": 269053900,
+          "n": 6,
+          "output": 2516,
+          "passed": 6,
+          "reasoning": 1263,
+          "records": 24,
+          "setup_ns": 221072400,
+          "submitted": 6,
+          "tool_ns": 15413761900,
+          "usd": "2.1938328",
+          "useful": 6,
+          "wall_ms": 18977323.601
+        }
+      },
+      "families": {
+        "differences": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "effect": 0.0,
+        "interval": [
+          -0.6715850373140881,
+          0.6715850373140881
+        ],
+        "n": 6,
+        "tail": 0.0025,
+        "weight": 0.16666666666666666
+      },
+      "owners": {
+        "differences": [
+          0,
+          0,
+          0,
+          0.0
+        ],
+        "effect": 0.0,
+        "interval": [
+          -0.6633902285494884,
+          0.6633902285494884
+        ],
+        "n": 4,
+        "tail": 0.025,
+        "weight": 0.25
+      }
+    }
+  },
+  "files_verified": 22,
+  "financial": {
+    "authorizations": 181,
+    "calls_per_round": [
+      60,
+      60,
+      60,
+      60,
+      50,
+      33,
+      20,
+      13,
+      5
+    ],
+    "cumulative": {
+      "by_model": {
+        "gpt-6.2-sol": {
+          "cache_write": 840858,
+          "cached": 2242359,
+          "calls": 6609,
+          "input": 8784223,
+          "output": 787290,
+          "reasoning": 473406,
+          "usd": "21.6012929"
+        },
+        "gpt-6.3-astra": {
+          "cache_write": 821301,
+          "cached": 1488531,
+          "calls": 6578,
+          "input": 7908303,
+          "output": 723789,
+          "reasoning": 419119,
+          "usd": "82.5477504"
+        }
+      },
+      "total": {
+        "cache_write": 1662159,
+        "cached": 3730890,
+        "calls": 13187,
+        "input": 16692526,
+        "output": 1511079,
+        "reasoning": 892525,
+        "usd": "104.1490433"
+      }
+    },
+    "duplicates": 0,
+    "final": {
+      "by_model": {
+        "gpt-6.2-sol": {
+          "cache_write": 792674,
+          "cached": 2130311,
+          "calls": 195,
+          "input": 2985559,
+          "output": 61625,
+          "reasoning": 52764,
+          "usd": "2.9361141"
+        },
+        "gpt-6.3-astra": {
+          "cache_write": 783908,
+          "cached": 1385024,
+          "calls": 166,
+          "input": 2222209,
+          "output": 13107,
+          "reasoning": 6577,
+          "usd": "9.3435856"
+        }
+      },
+      "total": {
+        "cache_write": 1576582,
+        "cached": 3515335,
+        "calls": 361,
+        "input": 5207768,
+        "output": 74732,
+        "reasoning": 59341,
+        "usd": "12.2796997"
+      }
+    },
+    "gaps": 360,
+    "min_gap_us": 2350,
+    "overlaps": 0,
+    "prefix": {
+      "by_model": {
+        "gpt-6.2-sol": {
+          "cache_write": 379696,
+          "cached": 192611,
+          "calls": 90,
+          "input": 608316,
+          "output": 10952,
+          "reasoning": 8159,
+          "usd": "1.1500391"
+        },
+        "gpt-6.3-astra": {
+          "cache_write": 378252,
+          "cached": 194309,
+          "calls": 90,
+          "input": 606610,
+          "output": 5474,
+          "reasoning": 2640,
+          "usd": "4.3515956"
+        }
+      },
+      "total": {
+        "cache_write": 757948,
+        "cached": 386920,
+        "calls": 180,
+        "input": 1214926,
+        "output": 16426,
+        "reasoning": 10799,
+        "usd": "5.5016347"
+      }
+    },
+    "prior": {
+      "by_model": {
+        "gpt-6.2-sol": {
+          "cache_write": 48184,
+          "cached": 112048,
+          "calls": 6414,
+          "input": 5798664,
+          "output": 725665,
+          "reasoning": 420642,
+          "usd": "18.6651788"
+        },
+        "gpt-6.3-astra": {
+          "cache_write": 37393,
+          "cached": 103507,
+          "calls": 6412,
+          "input": 5686094,
+          "output": 710682,
+          "reasoning": 412542,
+          "usd": "73.2041648"
+        }
+      },
+      "total": {
+        "cache_write": 85577,
+        "cached": 215555,
+        "calls": 12826,
+        "input": 11484758,
+        "output": 1436347,
+        "reasoning": 833184,
+        "usd": "91.8693436"
+      }
+    },
+    "resumed": {
+      "by_model": {
+        "gpt-6.2-sol": {
+          "cache_write": 412978,
+          "cached": 1937700,
+          "calls": 105,
+          "input": 2377243,
+          "output": 50673,
+          "reasoning": 44605,
+          "usd": "1.7860750"
+        },
+        "gpt-6.3-astra": {
+          "cache_write": 405656,
+          "cached": 1190715,
+          "calls": 76,
+          "input": 1615599,
+          "output": 7633,
+          "reasoning": 3937,
+          "usd": "4.9919900"
+        }
+      },
+      "total": {
+        "cache_write": 818634,
+        "cached": 3128415,
+        "calls": 181,
+        "input": 3992842,
+        "output": 58306,
+        "reasoning": 48542,
+        "usd": "6.7780650"
+      }
+    },
+    "total_unique_responses": 13187
+  },
+  "first_difference": null,
+  "first_submissions": 60,
+  "first_to_grading_start_ns": 2802684200,
+  "outcomes_sha256": "ae1eb9762e5469f44d59d3ca46da31e7bed0dfd54a87a030e0136add36c4771f",
+  "pin_to_first_grade_ns": 10453835000,
+  "start_to_pin_ns": 1015394200
+}

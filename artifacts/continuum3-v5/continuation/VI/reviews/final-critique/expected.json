@@ -1,0 +1,4317 @@
+{
+  "arms": [
+    "FULL",
+    "SQL",
+    "EMPTY",
+    "LOCAL",
+    "NOTE"
+  ],
+  "calibration": {
+    "blocked_before_start": 8,
+    "cases": {
+      "vf-03": {
+        "archival_copy": false,
+        "case": "vi-003",
+        "chronology": "prefix < issue < integration",
+        "hidden": 26,
+        "hidden_passed": {
+          "base": 16,
+          "negative": 21,
+          "ref": 26
+        },
+        "passed": {
+          "base": false,
+          "negative": false,
+          "ref": true
+        },
+        "runner_pending": 0,
+        "visible": 1,
+        "visible_passed": {
+          "base": false,
+          "negative": true,
+          "ref": true
+        }
+      },
+      "vf-04": {
+        "archival_copy": false,
+        "case": "vi-004",
+        "chronology": "prefix < issue < integration",
+        "hidden": 20,
+        "hidden_passed": {
+          "base": 16,
+          "negative": 18,
+          "ref": 20
+        },
+        "passed": {
+          "base": false,
+          "negative": false,
+          "ref": true
+        },
+        "runner_pending": 0,
+        "visible": 1,
+        "visible_passed": {
+          "base": false,
+          "negative": true,
+          "ref": true
+        }
+      },
+      "vf-05": {
+        "archival_copy": false,
+        "case": "vi-005",
+        "chronology": "prefix < issue < integration",
+        "hidden": 8,
+        "hidden_passed": {
+          "base": 3,
+          "negative": 7,
+          "ref": 8
+        },
+        "passed": {
+          "base": false,
+          "negative": false,
+          "ref": true
+        },
+        "runner_pending": 1,
+        "visible": 1,
+        "visible_passed": {
+          "base": false,
+          "negative": true,
+          "ref": true
+        }
+      },
+      "vf-06": {
+        "archival_copy": false,
+        "case": "vi-006",
+        "chronology": "prefix < issue < integration",
+        "hidden": 12,
+        "hidden_passed": {
+          "base": 7,
+          "negative": 7,
+          "ref": 12
+        },
+        "passed": {
+          "base": false,
+          "negative": false,
+          "ref": true
+        },
+        "runner_pending": 0,
+        "visible": 1,
+        "visible_passed": {
+          "base": false,
+          "negative": true,
+          "ref": true
+        }
+      },
+      "vf-07": {
+        "archival_copy": false,
+        "case": "vi-007",
+        "chronology": "prefix < issue < integration",
+        "hidden": 14,
+        "hidden_passed": {
+          "base": 7,
+          "negative": 7,
+          "ref": 14
+        },
+        "passed": {
+          "base": false,
+          "negative": false,
+          "ref": true
+        },
+        "runner_pending": 0,
+        "visible": 2,
+        "visible_passed": {
+          "base": false,
+          "negative": true,
+          "ref": true
+        }
+      },
+      "vf-08": {
+        "archival_copy": false,
+        "case": "vi-008",
+        "chronology": "prefix < issue < integration",
+        "hidden": 12,
+        "hidden_passed": {
+          "base": 7,
+          "negative": 7,
+          "ref": 12
+        },
+        "passed": {
+          "base": false,
+          "negative": false,
+          "ref": true
+        },
+        "runner_pending": 0,
+        "visible": 1,
+        "visible_passed": {
+          "base": false,
+          "negative": true,
+          "ref": true
+        }
+      }
+    },
+    "screened": {
+      "counts_by_repository": {
+        "conflict": 4,
+        "environment": 25,
+        "evidence": 2,
+        "family": 19,
+        "no_link": 13,
+        "retained": 8,
+        "scope": 5,
+        "unavailable": 5
+      },
+      "excluded_groups": 38,
+      "excluded_repositories": 68,
+      "retained": 8,
+      "screened_groups": 46,
+      "unavailable": 5,
+      "urls": 81,
+      "verified_repositories": 76
+    },
+    "separate_dev_abstain": 10
+  },
+  "equal_first_output_families": 6,
+  "execution": {
+    "amounts": {
+      "primary": "9.3435856",
+      "replication": "2.9361141"
+    },
+    "command_exits": {
+      "continuation/vi-serial": 1,
+      "vi-final/network-r4": 1
+    },
+    "duplicate_body_steps": [
+      0
+    ],
+    "held_III_declared": 298,
+    "limit_public": false,
+    "prior": 180,
+    "resumed": 181,
+    "resumed_prepared": 60,
+    "sent": 361,
+    "unique_bodies": 349
+  },
+  "locked_files": 22,
+  "multiple_edits": 20,
+  "operations": {
+    "edit": 88,
+    "read": 140,
+    "submit": 60,
+    "test": 73
+  },
+  "owner_cluster": [
+    "vf-06",
+    "vf-07",
+    "vf-08"
+  ],
+  "packet": "ae1eb9762e5469f44d59d3ca46da31e7bed0dfd54a87a030e0136add36c4771f",
+  "roles": {
+    "primary": {
+      "family_order": [
+        "vf-03",
+        "vf-04",
+        "vf-05",
+        "vf-06",
+        "vf-07",
+        "vf-08"
+      ],
+      "model": "gpt-6.3-astra",
+      "pairs": {
+        "EMPTY-LOCAL": {
+          "accepted": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 6
+          },
+          "delta3_without_owner": "0",
+          "delta4_owner": "0",
+          "delta6": "0",
+          "first_body_diff": {
+            "vf-03": 1,
+            "vf-04": 1,
+            "vf-05": 1,
+            "vf-06": 1,
+            "vf-07": 1,
+            "vf-08": 1
+          },
+          "first_type_diff": {
+            "vf-03": null,
+            "vf-04": null,
+            "vf-05": null,
+            "vf-06": null,
+            "vf-07": null,
+            "vf-08": null
+          },
+          "first_visible_diff": {
+            "vf-03": null,
+            "vf-04": null,
+            "vf-05": 3,
+            "vf-06": 2,
+            "vf-07": 1,
+            "vf-08": 2
+          },
+          "n": 6,
+          "same_history": 6,
+          "same_patch": 2,
+          "same_probe": 6,
+          "same_start": 6,
+          "same_trace": 2
+        },
+        "EMPTY-NOTE": {
+          "accepted": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 6
+          },
+          "delta3_without_owner": "0",
+          "delta4_owner": "0",
+          "delta6": "0",
+          "first_body_diff": {
+            "vf-03": 0,
+            "vf-04": 0,
+            "vf-05": 0,
+            "vf-06": 0,
+            "vf-07": 0,
+            "vf-08": 0
+          },
+          "first_type_diff": {
+            "vf-03": null,
+            "vf-04": null,
+            "vf-05": null,
+            "vf-06": null,
+            "vf-07": null,
+            "vf-08": null
+          },
+          "first_visible_diff": {
+            "vf-03": null,
+            "vf-04": 3,
+            "vf-05": 3,
+            "vf-06": 2,
+            "vf-07": 1,
+            "vf-08": 2
+          },
+          "n": 6,
+          "same_history": 0,
+          "same_patch": 1,
+          "same_probe": 6,
+          "same_start": 0,
+          "same_trace": 1
+        },
+        "FULL-EMPTY": {
+          "accepted": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 6
+          },
+          "delta3_without_owner": "0",
+          "delta4_owner": "0",
+          "delta6": "0",
+          "first_body_diff": {
+            "vf-03": 0,
+            "vf-04": 0,
+            "vf-05": 0,
+            "vf-06": 0,
+            "vf-07": 0,
+            "vf-08": 0
+          },
+          "first_type_diff": {
+            "vf-03": 2,
+            "vf-04": null,
+            "vf-05": null,
+            "vf-06": null,
+            "vf-07": null,
+            "vf-08": null
+          },
+          "first_visible_diff": {
+            "vf-03": 2,
+            "vf-04": 3,
+            "vf-05": 3,
+            "vf-06": 2,
+            "vf-07": 1,
+            "vf-08": 2
+          },
+          "n": 6,
+          "same_history": 0,
+          "same_patch": 0,
+          "same_probe": 6,
+          "same_start": 0,
+          "same_trace": 0
+        },
+        "FULL-LOCAL": {
+          "accepted": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 6
+          },
+          "delta3_without_owner": "0",
+          "delta4_owner": "0",
+          "delta6": "0",
+          "first_body_diff": {
+            "vf-03": 0,
+            "vf-04": 0,
+            "vf-05": 0,
+            "vf-06": 0,
+            "vf-07": 0,
+            "vf-08": 0
+          },
+          "first_type_diff": {
+            "vf-03": 2,
+            "vf-04": null,
+            "vf-05": null,
+            "vf-06": null,
+            "vf-07": null,
+            "vf-08": null
+          },
+          "first_visible_diff": {
+            "vf-03": 2,
+            "vf-04": 3,
+            "vf-05": 3,
+            "vf-06": null,
+            "vf-07": 1,
+            "vf-08": 2
+          },
+          "n": 6,
+          "same_history": 0,
+          "same_patch": 1,
+          "same_probe": 6,
+          "same_start": 0,
+          "same_trace": 1
+        },
+        "FULL-NOTE": {
+          "accepted": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 6
+          },
+          "delta3_without_owner": "0",
+          "delta4_owner": "0",
+          "delta6": "0",
+          "first_body_diff": {
+            "vf-03": 0,
+            "vf-04": 0,
+            "vf-05": 0,
+            "vf-06": 0,
+            "vf-07": 0,
+            "vf-08": 0
+          },
+          "first_type_diff": {
+            "vf-03": 2,
+            "vf-04": null,
+            "vf-05": null,
+            "vf-06": null,
+            "vf-07": null,
+            "vf-08": null
+          },
+          "first_visible_diff": {
+            "vf-03": 2,
+            "vf-04": 3,
+            "vf-05": 3,
+            "vf-06": null,
+            "vf-07": 1,
+            "vf-08": 2
+          },
+          "n": 6,
+          "same_history": 0,
+          "same_patch": 2,
+          "same_probe": 6,
+          "same_start": 0,
+          "same_trace": 1
+        },
+        "FULL-SQL": {
+          "accepted": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 6
+          },
+          "delta3_without_owner": "0",
+          "delta4_owner": "0",
+          "delta6": "0",
+          "first_body_diff": {
+            "vf-03": 0,
+            "vf-04": 0,
+            "vf-05": 0,
+            "vf-06": 0,
+            "vf-07": 0,
+            "vf-08": 0
+          },
+          "first_type_diff": {
+            "vf-03": 2,
+            "vf-04": null,
+            "vf-05": null,
+            "vf-06": null,
+            "vf-07": null,
+            "vf-08": null
+          },
+          "first_visible_diff": {
+            "vf-03": 2,
+            "vf-04": 3,
+            "vf-05": 3,
+            "vf-06": null,
+            "vf-07": 1,
+            "vf-08": 2
+          },
+          "n": 6,
+          "same_history": 0,
+          "same_patch": 1,
+          "same_probe": 6,
+          "same_start": 0,
+          "same_trace": 1
+        },
+        "LOCAL-NOTE": {
+          "accepted": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 6
+          },
+          "delta3_without_owner": "0",
+          "delta4_owner": "0",
+          "delta6": "0",
+          "first_body_diff": {
+            "vf-03": 0,
+            "vf-04": 0,
+            "vf-05": 0,
+            "vf-06": 0,
+            "vf-07": 0,
+            "vf-08": 0
+          },
+          "first_type_diff": {
+            "vf-03": null,
+            "vf-04": null,
+            "vf-05": null,
+            "vf-06": null,
+            "vf-07": null,
+            "vf-08": null
+          },
+          "first_visible_diff": {
+            "vf-03": null,
+            "vf-04": 3,
+            "vf-05": 3,
+            "vf-06": null,
+            "vf-07": 1,
+            "vf-08": 2
+          },
+          "n": 6,
+          "same_history": 0,
+          "same_patch": 2,
+          "same_probe": 6,
+          "same_start": 0,
+          "same_trace": 2
+        },
+        "SQL-EMPTY": {
+          "accepted": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 6
+          },
+          "delta3_without_owner": "0",
+          "delta4_owner": "0",
+          "delta6": "0",
+          "first_body_diff": {
+            "vf-03": 0,
+            "vf-04": 0,
+            "vf-05": 0,
+            "vf-06": 0,
+            "vf-07": 0,
+            "vf-08": 0
+          },
+          "first_type_diff": {
+            "vf-03": null,
+            "vf-04": null,
+            "vf-05": null,
+            "vf-06": null,
+            "vf-07": null,
+            "vf-08": null
+          },
+          "first_visible_diff": {
+            "vf-03": null,
+            "vf-04": 3,
+            "vf-05": 3,
+            "vf-06": 2,
+            "vf-07": 1,
+            "vf-08": 2
+          },
+          "n": 6,
+          "same_history": 0,
+          "same_patch": 1,
+          "same_probe": 6,
+          "same_start": 0,
+          "same_trace": 1
+        },
+        "SQL-LOCAL": {
+          "accepted": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 6
+          },
+          "delta3_without_owner": "0",
+          "delta4_owner": "0",
+          "delta6": "0",
+          "first_body_diff": {
+            "vf-03": 0,
+            "vf-04": 0,
+            "vf-05": 0,
+            "vf-06": 0,
+            "vf-07": 0,
+            "vf-08": 0
+          },
+          "first_type_diff": {
+            "vf-03": null,
+            "vf-04": null,
+            "vf-05": null,
+            "vf-06": null,
+            "vf-07": null,
+            "vf-08": null
+          },
+          "first_visible_diff": {
+            "vf-03": null,
+            "vf-04": 3,
+            "vf-05": 3,
+            "vf-06": null,
+            "vf-07": 1,
+            "vf-08": 2
+          },
+          "n": 6,
+          "same_history": 0,
+          "same_patch": 2,
+          "same_probe": 6,
+          "same_start": 0,
+          "same_trace": 2
+        },
+        "SQL-NOTE": {
+          "accepted": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 6
+          },
+          "delta3_without_owner": "0",
+          "delta4_owner": "0",
+          "delta6": "0",
+          "first_body_diff": {
+            "vf-03": 0,
+            "vf-04": 0,
+            "vf-05": 0,
+            "vf-06": 0,
+            "vf-07": 0,
+            "vf-08": 0
+          },
+          "first_type_diff": {
+            "vf-03": null,
+            "vf-04": null,
+            "vf-05": null,
+            "vf-06": null,
+            "vf-07": null,
+            "vf-08": null
+          },
+          "first_visible_diff": {
+            "vf-03": null,
+            "vf-04": 3,
+            "vf-05": 3,
+            "vf-06": null,
+            "vf-07": 1,
+            "vf-08": null
+          },
+          "n": 6,
+          "same_history": 0,
+          "same_patch": 3,
+          "same_probe": 6,
+          "same_start": 0,
+          "same_trace": 3
+        }
+      },
+      "panel": {
+        "vf-03": {
+          "arms": {
+            "EMPTY": {
+              "accepted": true,
+              "body": "b0f0fd2e318a",
+              "history": "4f53cda18c2b",
+              "label": "0fb5be4a35c9",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "e639e9f111af",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "ca8a4aaf869d",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "eda006a7f4f0",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "c5d4989bc18e",
+                  "6958aaaad166"
+                ],
+                [
+                  "edit",
+                  "1537880d6113",
+                  "e639e9f111af"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "e639e9f111af"
+                ],
+                [
+                  "submit",
+                  "7d1168ca86b5",
+                  "e639e9f111af"
+                ]
+              ],
+              "usage": {
+                "cached": 44748,
+                "calls": 6,
+                "input": 82072,
+                "output": 277,
+                "usd": "0.3988072"
+              },
+              "useful": true
+            },
+            "FULL": {
+              "accepted": true,
+              "body": "6058570d62f5",
+              "history": "dc4ad2411ce8",
+              "label": "7cbe6ec1221d",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "0d25fe843d56",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "ca8a4aaf869d",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "eda006a7f4f0",
+                  "44136fa355b3"
+                ],
+                [
+                  "test",
+                  "d267abe7bf9d",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "b788dd70fbd5",
+                  "2e4168370aef"
+                ],
+                [
+                  "edit",
+                  "d2270bf61eec",
+                  "0d25fe843d56"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "0d25fe843d56"
+                ],
+                [
+                  "submit",
+                  "a514a7c1e09b",
+                  "0d25fe843d56"
+                ]
+              ],
+              "usage": {
+                "cached": 63127,
+                "calls": 7,
+                "input": 101155,
+                "output": 573,
+                "usd": "0.4242728"
+              },
+              "useful": true
+            },
+            "LOCAL": {
+              "accepted": true,
+              "body": "b0f0fd2e318a",
+              "history": "4f53cda18c2b",
+              "label": "1da88e9a6292",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "e639e9f111af",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "ca8a4aaf869d",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "eda006a7f4f0",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "c5d4989bc18e",
+                  "6958aaaad166"
+                ],
+                [
+                  "edit",
+                  "1537880d6113",
+                  "e639e9f111af"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "e639e9f111af"
+                ],
+                [
+                  "submit",
+                  "7d1168ca86b5",
+                  "e639e9f111af"
+                ]
+              ],
+              "usage": {
+                "cached": 80366,
+                "calls": 6,
+                "input": 82072,
+                "output": 227,
+                "usd": "0.0548744"
+              },
+              "useful": true
+            },
+            "NOTE": {
+              "accepted": true,
+              "body": "a29666322dad",
+              "history": "a0f287ccfd21",
+              "label": "b81be56e36b8",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "e639e9f111af",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "ca8a4aaf869d",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "eda006a7f4f0",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "c5d4989bc18e",
+                  "6958aaaad166"
+                ],
+                [
+                  "edit",
+                  "1537880d6113",
+                  "e639e9f111af"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "e639e9f111af"
+                ],
+                [
+                  "submit",
+                  "7d1168ca86b5",
+                  "e639e9f111af"
+                ]
+              ],
+              "usage": {
+                "cached": 45138,
+                "calls": 6,
+                "input": 82852,
+                "output": 237,
+                "usd": "0.4010032"
+              },
+              "useful": true
+            },
+            "SQL": {
+              "accepted": true,
+              "body": "45d1508a299c",
+              "history": "f348d98c8cb8",
+              "label": "4c53b03210ef",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "e639e9f111af",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "ca8a4aaf869d",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "eda006a7f4f0",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "c5d4989bc18e",
+                  "6958aaaad166"
+                ],
+                [
+                  "edit",
+                  "1537880d6113",
+                  "e639e9f111af"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "e639e9f111af"
+                ],
+                [
+                  "submit",
+                  "7d1168ca86b5",
+                  "e639e9f111af"
+                ]
+              ],
+              "usage": {
+                "cached": 45138,
+                "calls": 6,
+                "input": 82852,
+                "output": 301,
+                "usd": "0.4035632"
+              },
+              "useful": true
+            }
+          },
+          "first_different_record": 1,
+          "same_non_memory_declared": true
+        },
+        "vf-04": {
+          "arms": {
+            "EMPTY": {
+              "accepted": true,
+              "body": "7bb5bab27dd0",
+              "history": "4f53cda18c2b",
+              "label": "b06ae99d7bc4",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "4c0f8dfcb90a",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "704f6f169a5f",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2a629769a217",
+                  "44136fa355b3"
+                ],
+                [
+                  "test",
+                  "d267abe7bf9d",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "7b2ab628e077",
+                  "f542f451b56a"
+                ],
+                [
+                  "edit",
+                  "efb8fe640b51",
+                  "4c0f8dfcb90a"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "4c0f8dfcb90a"
+                ],
+                [
+                  "submit",
+                  "2d4eb4f8a4f3",
+                  "4c0f8dfcb90a"
+                ]
+              ],
+              "usage": {
+                "cached": 262563,
+                "calls": 7,
+                "input": 265096,
+                "output": 894,
+                "usd": "0.1621752"
+              },
+              "useful": true
+            },
+            "FULL": {
+              "accepted": true,
+              "body": "71cb997d28f3",
+              "history": "4dab194c0983",
+              "label": "69573220fe0e",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "b465b4181a03",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "704f6f169a5f",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2a629769a217",
+                  "44136fa355b3"
+                ],
+                [
+                  "test",
+                  "d267abe7bf9d",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "f66922912c8c",
+                  "03e81aeb7d9f"
+                ],
+                [
+                  "edit",
+                  "a8be70a3c8a7",
+                  "b465b4181a03"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "b465b4181a03"
+                ],
+                [
+                  "submit",
+                  "4e7b05ad043b",
+                  "b465b4181a03"
+                ]
+              ],
+              "usage": {
+                "cached": 159758,
+                "calls": 7,
+                "input": 265590,
+                "output": 1063,
+                "usd": "1.1605752"
+              },
+              "useful": true
+            },
+            "LOCAL": {
+              "accepted": true,
+              "body": "7bb5bab27dd0",
+              "history": "4f53cda18c2b",
+              "label": "be8bc8748447",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "4c0f8dfcb90a",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "704f6f169a5f",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2a629769a217",
+                  "44136fa355b3"
+                ],
+                [
+                  "test",
+                  "d267abe7bf9d",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "7b2ab628e077",
+                  "f542f451b56a"
+                ],
+                [
+                  "edit",
+                  "efb8fe640b51",
+                  "4c0f8dfcb90a"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "4c0f8dfcb90a"
+                ],
+                [
+                  "submit",
+                  "2d4eb4f8a4f3",
+                  "4c0f8dfcb90a"
+                ]
+              ],
+              "usage": {
+                "cached": 159304,
+                "calls": 7,
+                "input": 264796,
+                "output": 788,
+                "usd": "1.1462216"
+              },
+              "useful": true
+            },
+            "NOTE": {
+              "accepted": true,
+              "body": "7ff0638e9fd1",
+              "history": "6b0d2ece3c95",
+              "label": "ba223547919c",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "b465b4181a03",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "704f6f169a5f",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2a629769a217",
+                  "44136fa355b3"
+                ],
+                [
+                  "test",
+                  "d267abe7bf9d",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "a8be70a3c8a7",
+                  "3df542ee46bf"
+                ],
+                [
+                  "edit",
+                  "f66922912c8c",
+                  "b465b4181a03"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "b465b4181a03"
+                ],
+                [
+                  "submit",
+                  "4e7b05ad043b",
+                  "b465b4181a03"
+                ]
+              ],
+              "usage": {
+                "cached": 159912,
+                "calls": 7,
+                "input": 265844,
+                "output": 1163,
+                "usd": "1.1656368"
+              },
+              "useful": true
+            },
+            "SQL": {
+              "accepted": true,
+              "body": "7c7d27020282",
+              "history": "f43c63b4610d",
+              "label": "4fc640b76ade",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "d0a0fa45b66e",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "704f6f169a5f",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2a629769a217",
+                  "44136fa355b3"
+                ],
+                [
+                  "test",
+                  "d267abe7bf9d",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "a2881e65ef31",
+                  "3cf4ef9b2748"
+                ],
+                [
+                  "edit",
+                  "80d5ae5f89a1",
+                  "d0a0fa45b66e"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "d0a0fa45b66e"
+                ],
+                [
+                  "submit",
+                  "afaaa4989a48",
+                  "d0a0fa45b66e"
+                ]
+              ],
+              "usage": {
+                "cached": 159798,
+                "calls": 7,
+                "input": 265653,
+                "output": 933,
+                "usd": "1.1556212"
+              },
+              "useful": true
+            }
+          },
+          "first_different_record": 0,
+          "same_non_memory_declared": true
+        },
+        "vf-05": {
+          "arms": {
+            "EMPTY": {
+              "accepted": true,
+              "body": "f0f1b5e36c2e",
+              "history": "4f53cda18c2b",
+              "label": "d5e016e70c0b",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "a8eb98440c8e",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "a2b48c84bc80",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "19ecfc1ac2c7",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "3f9d2925135c",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "61c2169702bf",
+                  "a8eb98440c8e"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "a8eb98440c8e"
+                ],
+                [
+                  "submit",
+                  "9b75a2dd06e8",
+                  "a8eb98440c8e"
+                ]
+              ],
+              "usage": {
+                "cached": 22132,
+                "calls": 6,
+                "input": 24245,
+                "output": 427,
+                "usd": "0.0434728"
+              },
+              "useful": true
+            },
+            "FULL": {
+              "accepted": true,
+              "body": "59f794e2022e",
+              "history": "12bd42a8ca45",
+              "label": "4beb1affa92f",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "111871ec8f3e",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "a2b48c84bc80",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "19ecfc1ac2c7",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "3f9d2925135c",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "f197d6e0732d",
+                  "111871ec8f3e"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "111871ec8f3e"
+                ],
+                [
+                  "submit",
+                  "f94042a7f58a",
+                  "111871ec8f3e"
+                ]
+              ],
+              "usage": {
+                "cached": 12356,
+                "calls": 6,
+                "input": 24907,
+                "output": 694,
+                "usd": "0.1543984"
+              },
+              "useful": true
+            },
+            "LOCAL": {
+              "accepted": true,
+              "body": "f0f1b5e36c2e",
+              "history": "4f53cda18c2b",
+              "label": "03ed5654f888",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "f7eed88b1d50",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "a2b48c84bc80",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "19ecfc1ac2c7",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "3f9d2925135c",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "4195df158495",
+                  "f7eed88b1d50"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "f7eed88b1d50"
+                ],
+                [
+                  "submit",
+                  "4d292e110e8f",
+                  "f7eed88b1d50"
+                ]
+              ],
+              "usage": {
+                "cached": 12018,
+                "calls": 6,
+                "input": 24231,
+                "output": 770,
+                "usd": "0.1541472"
+              },
+              "useful": true
+            },
+            "NOTE": {
+              "accepted": true,
+              "body": "92133987a9af",
+              "history": "ec1e75b2baf1",
+              "label": "c429e309cd4b",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "fcfb8953028f",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "a2b48c84bc80",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "19ecfc1ac2c7",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "3f9d2925135c",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "3f5b92cdc33a",
+                  "fcfb8953028f"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "fcfb8953028f"
+                ],
+                [
+                  "submit",
+                  "4eee66de2794",
+                  "fcfb8953028f"
+                ]
+              ],
+              "usage": {
+                "cached": 12358,
+                "calls": 6,
+                "input": 24911,
+                "output": 590,
+                "usd": "0.1502592"
+              },
+              "useful": true
+            },
+            "SQL": {
+              "accepted": true,
+              "body": "fab00f8c921a",
+              "history": "6e4abb5edeff",
+              "label": "2cbfbfd85872",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "fe50bf6951bd",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "a2b48c84bc80",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "19ecfc1ac2c7",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "3f9d2925135c",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "d3a6cbfd545a",
+                  "fe50bf6951bd"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "fe50bf6951bd"
+                ],
+                [
+                  "submit",
+                  "49a30cb9a7c8",
+                  "fe50bf6951bd"
+                ]
+              ],
+              "usage": {
+                "cached": 12354,
+                "calls": 6,
+                "input": 24903,
+                "output": 480,
+                "usd": "0.1458176"
+              },
+              "useful": true
+            }
+          },
+          "first_different_record": 0,
+          "same_non_memory_declared": true
+        },
+        "vf-06": {
+          "arms": {
+            "EMPTY": {
+              "accepted": true,
+              "body": "9a520ef937ef",
+              "history": "4f53cda18c2b",
+              "label": "1d1fc9f1570f",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "af9dad234605",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "3bd9500ca90e",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2ca6dd64077b",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "6da752d4c5ec",
+                  "af9dad234605"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "af9dad234605"
+                ],
+                [
+                  "submit",
+                  "541a617509ff",
+                  "af9dad234605"
+                ]
+              ],
+              "usage": {
+                "cached": 32187,
+                "calls": 5,
+                "input": 48503,
+                "output": 292,
+                "usd": "0.1848108"
+              },
+              "useful": true
+            },
+            "FULL": {
+              "accepted": true,
+              "body": "80019e0ec41b",
+              "history": "bda45d6b5317",
+              "label": "4314017eea46",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "e108d1d23979",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "3bd9500ca90e",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2ca6dd64077b",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "7026e88fb028",
+                  "e108d1d23979"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "e108d1d23979"
+                ],
+                [
+                  "submit",
+                  "f853f99b6489",
+                  "e108d1d23979"
+                ]
+              ],
+              "usage": {
+                "cached": 17739,
+                "calls": 5,
+                "input": 49119,
+                "output": 300,
+                "usd": "0.3297636"
+              },
+              "useful": true
+            },
+            "LOCAL": {
+              "accepted": true,
+              "body": "9a520ef937ef",
+              "history": "4f53cda18c2b",
+              "label": "484cf83e7124",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "e108d1d23979",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "3bd9500ca90e",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2ca6dd64077b",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "7026e88fb028",
+                  "e108d1d23979"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "e108d1d23979"
+                ],
+                [
+                  "submit",
+                  "f853f99b6489",
+                  "e108d1d23979"
+                ]
+              ],
+              "usage": {
+                "cached": 17511,
+                "calls": 5,
+                "input": 48549,
+                "output": 245,
+                "usd": "0.3242804"
+              },
+              "useful": true
+            },
+            "NOTE": {
+              "accepted": true,
+              "body": "b22c314197ff",
+              "history": "0848ae1dbb11",
+              "label": "49a51542af66",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "e108d1d23979",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "3bd9500ca90e",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2ca6dd64077b",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "7026e88fb028",
+                  "e108d1d23979"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "e108d1d23979"
+                ],
+                [
+                  "submit",
+                  "f853f99b6489",
+                  "e108d1d23979"
+                ]
+              ],
+              "usage": {
+                "cached": 17739,
+                "calls": 5,
+                "input": 49119,
+                "output": 306,
+                "usd": "0.3300036"
+              },
+              "useful": true
+            },
+            "SQL": {
+              "accepted": true,
+              "body": "ba96cdf84df8",
+              "history": "b858ece3a3ab",
+              "label": "fd34920dd9c1",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "e108d1d23979",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "3bd9500ca90e",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2ca6dd64077b",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "7026e88fb028",
+                  "e108d1d23979"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "e108d1d23979"
+                ],
+                [
+                  "submit",
+                  "f853f99b6489",
+                  "e108d1d23979"
+                ]
+              ],
+              "usage": {
+                "cached": 17739,
+                "calls": 5,
+                "input": 49119,
+                "output": 327,
+                "usd": "0.3308436"
+              },
+              "useful": true
+            }
+          },
+          "first_different_record": 0,
+          "same_non_memory_declared": true
+        },
+        "vf-07": {
+          "arms": {
+            "EMPTY": {
+              "accepted": true,
+              "body": "96bf9c2d9aa5",
+              "history": "4f53cda18c2b",
+              "label": "78baac9211b7",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "1b9ac832395d",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "092d843928f8",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "c658a5e4b934",
+                  "1b9ac832395d"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "1b9ac832395d"
+                ],
+                [
+                  "submit",
+                  "d645b8025de0",
+                  "1b9ac832395d"
+                ]
+              ],
+              "usage": {
+                "cached": 4744,
+                "calls": 4,
+                "input": 8672,
+                "output": 211,
+                "usd": "0.0472436"
+              },
+              "useful": true
+            },
+            "FULL": {
+              "accepted": true,
+              "body": "4cac59d70b6e",
+              "history": "3051426e8ff5",
+              "label": "81339375d304",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "452abfc4adae",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "092d843928f8",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "dd7529b8bbe2",
+                  "452abfc4adae"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "452abfc4adae"
+                ],
+                [
+                  "submit",
+                  "b1697f63f548",
+                  "452abfc4adae"
+                ]
+              ],
+              "usage": {
+                "cached": 2483,
+                "calls": 4,
+                "input": 9100,
+                "output": 179,
+                "usd": "0.0717272"
+              },
+              "useful": true
+            },
+            "LOCAL": {
+              "accepted": true,
+              "body": "96bf9c2d9aa5",
+              "history": "4f53cda18c2b",
+              "label": "43f14c780e7e",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "5659f40fdc79",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "092d843928f8",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "6b2c7942bae2",
+                  "5659f40fdc79"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "5659f40fdc79"
+                ],
+                [
+                  "submit",
+                  "c53bf66143ae",
+                  "5659f40fdc79"
+                ]
+              ],
+              "usage": {
+                "cached": 2372,
+                "calls": 4,
+                "input": 8660,
+                "output": 176,
+                "usd": "0.0684948"
+              },
+              "useful": true
+            },
+            "NOTE": {
+              "accepted": true,
+              "body": "61a3b33bed4d",
+              "history": "b4f7645cc6a6",
+              "label": "e8c3295267cb",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "e6753cfbcd43",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "092d843928f8",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "7cabd4aba39c",
+                  "e6753cfbcd43"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "e6753cfbcd43"
+                ],
+                [
+                  "submit",
+                  "b81bfc5d4ebe",
+                  "e6753cfbcd43"
+                ]
+              ],
+              "usage": {
+                "cached": 2483,
+                "calls": 4,
+                "input": 9104,
+                "output": 216,
+                "usd": "0.0732472"
+              },
+              "useful": true
+            },
+            "SQL": {
+              "accepted": true,
+              "body": "d0d1d910df6a",
+              "history": "6d976d6af88e",
+              "label": "dd4ed6ac1d64",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "3466db821083",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "092d843928f8",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "36ff7edc18f5",
+                  "3466db821083"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "3466db821083"
+                ],
+                [
+                  "submit",
+                  "dcd426b7141c",
+                  "3466db821083"
+                ]
+              ],
+              "usage": {
+                "cached": 2483,
+                "calls": 4,
+                "input": 9110,
+                "output": 249,
+                "usd": "0.0746272"
+              },
+              "useful": true
+            }
+          },
+          "first_different_record": 1,
+          "same_non_memory_declared": true
+        },
+        "vf-08": {
+          "arms": {
+            "EMPTY": {
+              "accepted": true,
+              "body": "8448c3f070c6",
+              "history": "4f53cda18c2b",
+              "label": "22382e6c065e",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "8de79e234a99",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "62ad66e7a79d",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "7ef9b3c9cbf5",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "1721b9dfc51b",
+                  "8de79e234a99"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "8de79e234a99"
+                ],
+                [
+                  "submit",
+                  "5baed1183f52",
+                  "8de79e234a99"
+                ]
+              ],
+              "usage": {
+                "cached": 5301,
+                "calls": 5,
+                "input": 10103,
+                "output": 228,
+                "usd": "0.0552224"
+              },
+              "useful": true
+            },
+            "FULL": {
+              "accepted": true,
+              "body": "54ef9d5ee967",
+              "history": "f6f35a303474",
+              "label": "dc6cd3f28ba9",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "ab18319f0d6b",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "62ad66e7a79d",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "7ef9b3c9cbf5",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "9e305b04530b",
+                  "ab18319f0d6b"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "ab18319f0d6b"
+                ],
+                [
+                  "submit",
+                  "92c4d6172a4f",
+                  "ab18319f0d6b"
+                ]
+              ],
+              "usage": {
+                "cached": 2832,
+                "calls": 5,
+                "input": 10625,
+                "output": 239,
+                "usd": "0.0841608"
+              },
+              "useful": true
+            },
+            "LOCAL": {
+              "accepted": true,
+              "body": "8448c3f070c6",
+              "history": "4f53cda18c2b",
+              "label": "3273f761805a",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "e00827c26263",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "62ad66e7a79d",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "7ef9b3c9cbf5",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "679e769564ac",
+                  "e00827c26263"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "e00827c26263"
+                ],
+                [
+                  "submit",
+                  "4ee1535fd3aa",
+                  "e00827c26263"
+                ]
+              ],
+              "usage": {
+                "cached": 2731,
+                "calls": 5,
+                "input": 10105,
+                "output": 279,
+                "usd": "0.0819544"
+              },
+              "useful": true
+            },
+            "NOTE": {
+              "accepted": true,
+              "body": "7e630f75881b",
+              "history": "44fb68bf749e",
+              "label": "2ead4d339690",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "00b8b12c5c81",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "62ad66e7a79d",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "7ef9b3c9cbf5",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "80883304b8e5",
+                  "00b8b12c5c81"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "00b8b12c5c81"
+                ],
+                [
+                  "submit",
+                  "0b41f70b2f99",
+                  "00b8b12c5c81"
+                ]
+              ],
+              "usage": {
+                "cached": 2805,
+                "calls": 5,
+                "input": 10571,
+                "output": 217,
+                "usd": "0.083000"
+              },
+              "useful": true
+            },
+            "SQL": {
+              "accepted": true,
+              "body": "d9ef3cc2cd96",
+              "history": "19f3c04093a8",
+              "label": "b2639ba55d8f",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "00b8b12c5c81",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "62ad66e7a79d",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "7ef9b3c9cbf5",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "80883304b8e5",
+                  "00b8b12c5c81"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "00b8b12c5c81"
+                ],
+                [
+                  "submit",
+                  "0b41f70b2f99",
+                  "00b8b12c5c81"
+                ]
+              ],
+              "usage": {
+                "cached": 2805,
+                "calls": 5,
+                "input": 10571,
+                "output": 226,
+                "usd": "0.083360"
+              },
+              "useful": true
+            }
+          },
+          "first_different_record": 0,
+          "same_non_memory_declared": true
+        }
+      },
+      "totals": {
+        "EMPTY": {
+          "accepted": 6,
+          "usage": {
+            "cached": 371675,
+            "calls": 33,
+            "input": 438691,
+            "output": 2329,
+            "usd": "0.8917320"
+          },
+          "useful": 6
+        },
+        "FULL": {
+          "accepted": 6,
+          "usage": {
+            "cached": 258295,
+            "calls": 34,
+            "input": 460496,
+            "output": 3048,
+            "usd": "2.2248980"
+          },
+          "useful": 6
+        },
+        "LOCAL": {
+          "accepted": 6,
+          "usage": {
+            "cached": 274302,
+            "calls": 33,
+            "input": 438413,
+            "output": 2485,
+            "usd": "1.8299728"
+          },
+          "useful": 6
+        },
+        "NOTE": {
+          "accepted": 6,
+          "usage": {
+            "cached": 240435,
+            "calls": 33,
+            "input": 442401,
+            "output": 2729,
+            "usd": "2.2031500"
+          },
+          "useful": 6
+        },
+        "SQL": {
+          "accepted": 6,
+          "usage": {
+            "cached": 240317,
+            "calls": 33,
+            "input": 442208,
+            "output": 2516,
+            "usd": "2.1938328"
+          },
+          "useful": 6
+        }
+      }
+    },
+    "replication": {
+      "family_order": [
+        "vf-03",
+        "vf-04",
+        "vf-05",
+        "vf-06",
+        "vf-07",
+        "vf-08"
+      ],
+      "model": "gpt-6.2-sol",
+      "pairs": {
+        "EMPTY-LOCAL": {
+          "accepted": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 6
+          },
+          "delta3_without_owner": "0",
+          "delta4_owner": "0",
+          "delta6": "0",
+          "first_body_diff": {
+            "vf-03": 1,
+            "vf-04": 1,
+            "vf-05": 1,
+            "vf-06": 1,
+            "vf-07": 1,
+            "vf-08": 1
+          },
+          "first_type_diff": {
+            "vf-03": null,
+            "vf-04": 5,
+            "vf-05": 7,
+            "vf-06": null,
+            "vf-07": null,
+            "vf-08": 3
+          },
+          "first_visible_diff": {
+            "vf-03": 4,
+            "vf-04": 3,
+            "vf-05": 1,
+            "vf-06": null,
+            "vf-07": 1,
+            "vf-08": 2
+          },
+          "n": 6,
+          "same_history": 6,
+          "same_patch": 1,
+          "same_probe": 6,
+          "same_start": 6,
+          "same_trace": 1
+        },
+        "EMPTY-NOTE": {
+          "accepted": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 6
+          },
+          "delta3_without_owner": "0",
+          "delta4_owner": "0",
+          "delta6": "0",
+          "first_body_diff": {
+            "vf-03": 0,
+            "vf-04": 0,
+            "vf-05": 0,
+            "vf-06": 0,
+            "vf-07": 0,
+            "vf-08": 0
+          },
+          "first_type_diff": {
+            "vf-03": null,
+            "vf-04": null,
+            "vf-05": 3,
+            "vf-06": null,
+            "vf-07": null,
+            "vf-08": 3
+          },
+          "first_visible_diff": {
+            "vf-03": 4,
+            "vf-04": 3,
+            "vf-05": 1,
+            "vf-06": null,
+            "vf-07": 1,
+            "vf-08": 2
+          },
+          "n": 6,
+          "same_history": 0,
+          "same_patch": 1,
+          "same_probe": 6,
+          "same_start": 0,
+          "same_trace": 1
+        },
+        "FULL-EMPTY": {
+          "accepted": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 6
+          },
+          "delta3_without_owner": "0",
+          "delta4_owner": "0",
+          "delta6": "0",
+          "first_body_diff": {
+            "vf-03": 0,
+            "vf-04": 0,
+            "vf-05": 0,
+            "vf-06": 0,
+            "vf-07": 0,
+            "vf-08": 0
+          },
+          "first_type_diff": {
+            "vf-03": null,
+            "vf-04": null,
+            "vf-05": 7,
+            "vf-06": 2,
+            "vf-07": null,
+            "vf-08": 3
+          },
+          "first_visible_diff": {
+            "vf-03": 4,
+            "vf-04": 4,
+            "vf-05": 1,
+            "vf-06": 2,
+            "vf-07": 1,
+            "vf-08": 2
+          },
+          "n": 6,
+          "same_history": 0,
+          "same_patch": 0,
+          "same_probe": 6,
+          "same_start": 0,
+          "same_trace": 0
+        },
+        "FULL-LOCAL": {
+          "accepted": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 6
+          },
+          "delta3_without_owner": "0",
+          "delta4_owner": "0",
+          "delta6": "0",
+          "first_body_diff": {
+            "vf-03": 0,
+            "vf-04": 0,
+            "vf-05": 0,
+            "vf-06": 0,
+            "vf-07": 0,
+            "vf-08": 0
+          },
+          "first_type_diff": {
+            "vf-03": null,
+            "vf-04": 5,
+            "vf-05": null,
+            "vf-06": 2,
+            "vf-07": null,
+            "vf-08": null
+          },
+          "first_visible_diff": {
+            "vf-03": null,
+            "vf-04": 3,
+            "vf-05": 3,
+            "vf-06": 2,
+            "vf-07": 1,
+            "vf-08": 2
+          },
+          "n": 6,
+          "same_history": 0,
+          "same_patch": 1,
+          "same_probe": 6,
+          "same_start": 0,
+          "same_trace": 1
+        },
+        "FULL-NOTE": {
+          "accepted": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 6
+          },
+          "delta3_without_owner": "0",
+          "delta4_owner": "0",
+          "delta6": "0",
+          "first_body_diff": {
+            "vf-03": 0,
+            "vf-04": 0,
+            "vf-05": 0,
+            "vf-06": 0,
+            "vf-07": 0,
+            "vf-08": 0
+          },
+          "first_type_diff": {
+            "vf-03": null,
+            "vf-04": null,
+            "vf-05": 3,
+            "vf-06": 2,
+            "vf-07": null,
+            "vf-08": null
+          },
+          "first_visible_diff": {
+            "vf-03": 4,
+            "vf-04": 3,
+            "vf-05": 3,
+            "vf-06": 2,
+            "vf-07": 1,
+            "vf-08": 2
+          },
+          "n": 6,
+          "same_history": 0,
+          "same_patch": 0,
+          "same_probe": 6,
+          "same_start": 0,
+          "same_trace": 0
+        },
+        "FULL-SQL": {
+          "accepted": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 6
+          },
+          "delta3_without_owner": "0",
+          "delta4_owner": "0",
+          "delta6": "0",
+          "first_body_diff": {
+            "vf-03": 0,
+            "vf-04": 0,
+            "vf-05": 0,
+            "vf-06": 0,
+            "vf-07": 0,
+            "vf-08": 0
+          },
+          "first_type_diff": {
+            "vf-03": null,
+            "vf-04": null,
+            "vf-05": 4,
+            "vf-06": null,
+            "vf-07": null,
+            "vf-08": null
+          },
+          "first_visible_diff": {
+            "vf-03": 4,
+            "vf-04": 4,
+            "vf-05": 3,
+            "vf-06": 3,
+            "vf-07": 1,
+            "vf-08": 2
+          },
+          "n": 6,
+          "same_history": 0,
+          "same_patch": 0,
+          "same_probe": 6,
+          "same_start": 0,
+          "same_trace": 0
+        },
+        "LOCAL-NOTE": {
+          "accepted": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 6
+          },
+          "delta3_without_owner": "0",
+          "delta4_owner": "0",
+          "delta6": "0",
+          "first_body_diff": {
+            "vf-03": 0,
+            "vf-04": 0,
+            "vf-05": 0,
+            "vf-06": 0,
+            "vf-07": 0,
+            "vf-08": 0
+          },
+          "first_type_diff": {
+            "vf-03": null,
+            "vf-04": 5,
+            "vf-05": 3,
+            "vf-06": null,
+            "vf-07": null,
+            "vf-08": null
+          },
+          "first_visible_diff": {
+            "vf-03": 4,
+            "vf-04": 3,
+            "vf-05": 3,
+            "vf-06": null,
+            "vf-07": 1,
+            "vf-08": 2
+          },
+          "n": 6,
+          "same_history": 0,
+          "same_patch": 1,
+          "same_probe": 6,
+          "same_start": 0,
+          "same_trace": 1
+        },
+        "SQL-EMPTY": {
+          "accepted": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 6
+          },
+          "delta3_without_owner": "0",
+          "delta4_owner": "0",
+          "delta6": "0",
+          "first_body_diff": {
+            "vf-03": 0,
+            "vf-04": 0,
+            "vf-05": 0,
+            "vf-06": 0,
+            "vf-07": 0,
+            "vf-08": 0
+          },
+          "first_type_diff": {
+            "vf-03": null,
+            "vf-04": null,
+            "vf-05": 4,
+            "vf-06": 2,
+            "vf-07": null,
+            "vf-08": 3
+          },
+          "first_visible_diff": {
+            "vf-03": 4,
+            "vf-04": 4,
+            "vf-05": 1,
+            "vf-06": 2,
+            "vf-07": 1,
+            "vf-08": 2
+          },
+          "n": 6,
+          "same_history": 0,
+          "same_patch": 1,
+          "same_probe": 6,
+          "same_start": 0,
+          "same_trace": 0
+        },
+        "SQL-LOCAL": {
+          "accepted": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 6
+          },
+          "delta3_without_owner": "0",
+          "delta4_owner": "0",
+          "delta6": "0",
+          "first_body_diff": {
+            "vf-03": 0,
+            "vf-04": 0,
+            "vf-05": 0,
+            "vf-06": 0,
+            "vf-07": 0,
+            "vf-08": 0
+          },
+          "first_type_diff": {
+            "vf-03": null,
+            "vf-04": 5,
+            "vf-05": 4,
+            "vf-06": 2,
+            "vf-07": null,
+            "vf-08": null
+          },
+          "first_visible_diff": {
+            "vf-03": 4,
+            "vf-04": 3,
+            "vf-05": 4,
+            "vf-06": 2,
+            "vf-07": 1,
+            "vf-08": 2
+          },
+          "n": 6,
+          "same_history": 0,
+          "same_patch": 1,
+          "same_probe": 6,
+          "same_start": 0,
+          "same_trace": 0
+        },
+        "SQL-NOTE": {
+          "accepted": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 6
+          },
+          "delta3_without_owner": "0",
+          "delta4_owner": "0",
+          "delta6": "0",
+          "first_body_diff": {
+            "vf-03": 0,
+            "vf-04": 0,
+            "vf-05": 0,
+            "vf-06": 0,
+            "vf-07": 0,
+            "vf-08": 0
+          },
+          "first_type_diff": {
+            "vf-03": null,
+            "vf-04": null,
+            "vf-05": 3,
+            "vf-06": 2,
+            "vf-07": null,
+            "vf-08": null
+          },
+          "first_visible_diff": {
+            "vf-03": 4,
+            "vf-04": 3,
+            "vf-05": 3,
+            "vf-06": 2,
+            "vf-07": 1,
+            "vf-08": 2
+          },
+          "n": 6,
+          "same_history": 0,
+          "same_patch": 1,
+          "same_probe": 6,
+          "same_start": 0,
+          "same_trace": 0
+        }
+      },
+      "panel": {
+        "vf-03": {
+          "arms": {
+            "EMPTY": {
+              "accepted": true,
+              "body": "c2c559933a8d",
+              "history": "4f53cda18c2b",
+              "label": "b0f4895f97c1",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "4195ebdcaf4a",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "ca8a4aaf869d",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "eda006a7f4f0",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "363c110e498a",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "29bb74c9d8e2",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "e54b256a683e",
+                  "2a42da055965"
+                ],
+                [
+                  "edit",
+                  "81e8f3faf187",
+                  "4195ebdcaf4a"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "4195ebdcaf4a"
+                ],
+                [
+                  "submit",
+                  "a2140069eda2",
+                  "4195ebdcaf4a"
+                ]
+              ],
+              "usage": {
+                "cached": 120556,
+                "calls": 8,
+                "input": 123150,
+                "output": 1705,
+                "usd": "0.0344566"
+              },
+              "useful": true
+            },
+            "FULL": {
+              "accepted": true,
+              "body": "b5b63a4000e9",
+              "history": "dc4ad2411ce8",
+              "label": "4fc893667e18",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "0d25fe843d56",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "ca8a4aaf869d",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "eda006a7f4f0",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "363c110e498a",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "29bb74c9d8e2",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "b788dd70fbd5",
+                  "2e4168370aef"
+                ],
+                [
+                  "edit",
+                  "d2270bf61eec",
+                  "0d25fe843d56"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "0d25fe843d56"
+                ],
+                [
+                  "submit",
+                  "a514a7c1e09b",
+                  "0d25fe843d56"
+                ]
+              ],
+              "usage": {
+                "cached": 84566,
+                "calls": 8,
+                "input": 124038,
+                "output": 1044,
+                "usd": "0.1163776"
+              },
+              "useful": true
+            },
+            "LOCAL": {
+              "accepted": true,
+              "body": "c2c559933a8d",
+              "history": "4f53cda18c2b",
+              "label": "32c2d32b85f0",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "0d25fe843d56",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "ca8a4aaf869d",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "eda006a7f4f0",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "363c110e498a",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "29bb74c9d8e2",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "b788dd70fbd5",
+                  "2e4168370aef"
+                ],
+                [
+                  "edit",
+                  "d2270bf61eec",
+                  "0d25fe843d56"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "0d25fe843d56"
+                ],
+                [
+                  "submit",
+                  "a514a7c1e09b",
+                  "0d25fe843d56"
+                ]
+              ],
+              "usage": {
+                "cached": 83946,
+                "calls": 8,
+                "input": 123048,
+                "output": 1527,
+                "usd": "0.1202856"
+              },
+              "useful": true
+            },
+            "NOTE": {
+              "accepted": true,
+              "body": "dce19376b5ea",
+              "history": "a0f287ccfd21",
+              "label": "6d2f39026e7c",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "57d90e9826f1",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "ca8a4aaf869d",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "eda006a7f4f0",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "363c110e498a",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "29bb74c9d8e2",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "ad3faf310c6f",
+                  "9274f5ad32d0"
+                ],
+                [
+                  "edit",
+                  "ec111473159a",
+                  "57d90e9826f1"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "57d90e9826f1"
+                ],
+                [
+                  "submit",
+                  "cad887cf344c",
+                  "57d90e9826f1"
+                ]
+              ],
+              "usage": {
+                "cached": 84634,
+                "calls": 8,
+                "input": 124153,
+                "output": 1141,
+                "usd": "0.1174719"
+              },
+              "useful": true
+            },
+            "SQL": {
+              "accepted": true,
+              "body": "7c4c863276af",
+              "history": "f348d98c8cb8",
+              "label": "b0b129e1cb14",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "47878c266811",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "ca8a4aaf869d",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "eda006a7f4f0",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "363c110e498a",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "29bb74c9d8e2",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "811c14c953ae",
+                  "a7e151e65b67"
+                ],
+                [
+                  "edit",
+                  "db316701db73",
+                  "47878c266811"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "47878c266811"
+                ],
+                [
+                  "submit",
+                  "fafde6502931",
+                  "47878c266811"
+                ]
+              ],
+              "usage": {
+                "cached": 84603,
+                "calls": 8,
+                "input": 124102,
+                "output": 1399,
+                "usd": "0.1199988"
+              },
+              "useful": true
+            }
+          },
+          "first_different_record": 1,
+          "same_non_memory_declared": true
+        },
+        "vf-04": {
+          "arms": {
+            "EMPTY": {
+              "accepted": true,
+              "body": "7e9f614fc654",
+              "history": "4f53cda18c2b",
+              "label": "bcc51fa7a43a",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "bcf52323eb4b",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "704f6f169a5f",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2a629769a217",
+                  "44136fa355b3"
+                ],
+                [
+                  "test",
+                  "d267abe7bf9d",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "1de1cf6f81ab",
+                  "7d9713f3df1e"
+                ],
+                [
+                  "edit",
+                  "49353ac6d291",
+                  "decc31f42cc1"
+                ],
+                [
+                  "edit",
+                  "f3a8efe3a8c5",
+                  "1b1170a70202"
+                ],
+                [
+                  "edit",
+                  "a1c951e8dec9",
+                  "bcf52323eb4b"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "bcf52323eb4b"
+                ],
+                [
+                  "submit",
+                  "7a84d936a824",
+                  "bcf52323eb4b"
+                ]
+              ],
+              "usage": {
+                "cached": 367429,
+                "calls": 9,
+                "input": 370878,
+                "output": 7419,
+                "usd": "0.1182894"
+              },
+              "useful": true
+            },
+            "FULL": {
+              "accepted": true,
+              "body": "748dcc29ccd0",
+              "history": "4dab194c0983",
+              "label": "8c971231378f",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "7fe10f84ab8d",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "704f6f169a5f",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2a629769a217",
+                  "44136fa355b3"
+                ],
+                [
+                  "test",
+                  "d267abe7bf9d",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "1de1cf6f81ab",
+                  "7d9713f3df1e"
+                ],
+                [
+                  "edit",
+                  "46d76d50e57d",
+                  "fd9c236f12e8"
+                ],
+                [
+                  "edit",
+                  "f3a8efe3a8c5",
+                  "2c448222562d"
+                ],
+                [
+                  "edit",
+                  "84b0d851293d",
+                  "7fe10f84ab8d"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "7fe10f84ab8d"
+                ],
+                [
+                  "submit",
+                  "076b0ec1e5d0",
+                  "7fe10f84ab8d"
+                ]
+              ],
+              "usage": {
+                "cached": 264925,
+                "calls": 9,
+                "input": 371906,
+                "output": 6641,
+                "usd": "0.3590320"
+              },
+              "useful": true
+            },
+            "LOCAL": {
+              "accepted": true,
+              "body": "7e9f614fc654",
+              "history": "4f53cda18c2b",
+              "label": "fe551b3676d3",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "2574b6e09702",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "704f6f169a5f",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2a629769a217",
+                  "44136fa355b3"
+                ],
+                [
+                  "test",
+                  "d267abe7bf9d",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "1755f6e3f443",
+                  "61d4095ee4d9"
+                ],
+                [
+                  "edit",
+                  "5930a3ac69f3",
+                  "2574b6e09702"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "2574b6e09702"
+                ],
+                [
+                  "read",
+                  "d76b44e3edfd",
+                  "2574b6e09702"
+                ],
+                [
+                  "submit",
+                  "35c943b9eb00",
+                  "2574b6e09702"
+                ]
+              ],
+              "usage": {
+                "cached": 211985,
+                "calls": 8,
+                "input": 321908,
+                "output": 4286,
+                "usd": "0.3377265"
+              },
+              "useful": true
+            },
+            "NOTE": {
+              "accepted": true,
+              "body": "61bb175b795f",
+              "history": "6b0d2ece3c95",
+              "label": "3e30cbdd066a",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "c2e53c13eaa8",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "704f6f169a5f",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2a629769a217",
+                  "44136fa355b3"
+                ],
+                [
+                  "test",
+                  "d267abe7bf9d",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "f3a8efe3a8c5",
+                  "1c6b7454bf4d"
+                ],
+                [
+                  "edit",
+                  "07f9fa423316",
+                  "b6437ba8828a"
+                ],
+                [
+                  "edit",
+                  "1de1cf6f81ab",
+                  "50e90b7d2252"
+                ],
+                [
+                  "edit",
+                  "d8d25e11584f",
+                  "c2e53c13eaa8"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "c2e53c13eaa8"
+                ],
+                [
+                  "submit",
+                  "06d627e705df",
+                  "c2e53c13eaa8"
+                ]
+              ],
+              "usage": {
+                "cached": 264918,
+                "calls": 9,
+                "input": 371898,
+                "output": 5365,
+                "usd": "0.3462688"
+              },
+              "useful": true
+            },
+            "SQL": {
+              "accepted": true,
+              "body": "0f3459ced148",
+              "history": "f43c63b4610d",
+              "label": "0d5585424be4",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "0441ad38f9a4",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "704f6f169a5f",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2a629769a217",
+                  "44136fa355b3"
+                ],
+                [
+                  "test",
+                  "d267abe7bf9d",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "1de1cf6f81ab",
+                  "7d9713f3df1e"
+                ],
+                [
+                  "edit",
+                  "f3a8efe3a8c5",
+                  "b1d0461f3cc7"
+                ],
+                [
+                  "edit",
+                  "c4d0c2225945",
+                  "28780da87b0d"
+                ],
+                [
+                  "edit",
+                  "dda72f521a8b",
+                  "0441ad38f9a4"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "0441ad38f9a4"
+                ],
+                [
+                  "submit",
+                  "30f02e3bd9a9",
+                  "0441ad38f9a4"
+                ]
+              ],
+              "usage": {
+                "cached": 264819,
+                "calls": 9,
+                "input": 371804,
+                "output": 8543,
+                "usd": "0.3780514"
+              },
+              "useful": true
+            }
+          },
+          "first_different_record": 0,
+          "same_non_memory_declared": true
+        },
+        "vf-05": {
+          "arms": {
+            "EMPTY": {
+              "accepted": true,
+              "body": "cb3abd436ba1",
+              "history": "4f53cda18c2b",
+              "label": "a9053e9f9a75",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "33098f850b04",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "a2b48c84bc80",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "61ce2c46349d",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "19ecfc1ac2c7",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2b3ff8e6ba14",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "3f9d2925135c",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "d27252f2b6dc",
+                  "33098f850b04"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "33098f850b04"
+                ],
+                [
+                  "read",
+                  "d8b13f6b73a7",
+                  "33098f850b04"
+                ],
+                [
+                  "submit",
+                  "3d94978888d2",
+                  "33098f850b04"
+                ]
+              ],
+              "usage": {
+                "cached": 31283,
+                "calls": 9,
+                "input": 43316,
+                "output": 2883,
+                "usd": "0.0607358"
+              },
+              "useful": true
+            },
+            "FULL": {
+              "accepted": true,
+              "body": "360341d1a59d",
+              "history": "12bd42a8ca45",
+              "label": "9a0586fba01f",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "82e885bd30f6",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "a2b48c84bc80",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "19ecfc1ac2c7",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "3f9d2925135c",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "61ce2c46349d",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2b3ff8e6ba14",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "faaf01b7e42b",
+                  "82e885bd30f6"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "82e885bd30f6"
+                ],
+                [
+                  "submit",
+                  "6dea5cd19b7c",
+                  "82e885bd30f6"
+                ]
+              ],
+              "usage": {
+                "cached": 24820,
+                "calls": 8,
+                "input": 38864,
+                "output": 2173,
+                "usd": "0.0580875"
+              },
+              "useful": true
+            },
+            "LOCAL": {
+              "accepted": true,
+              "body": "cb3abd436ba1",
+              "history": "4f53cda18c2b",
+              "label": "f2898b4c975c",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "95691cabc9f5",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "a2b48c84bc80",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "19ecfc1ac2c7",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "3f9d2925135c",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2b3ff8e6ba14",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "61ce2c46349d",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "d9853ee1cedd",
+                  "95691cabc9f5"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "95691cabc9f5"
+                ],
+                [
+                  "submit",
+                  "56dd35ddb185",
+                  "95691cabc9f5"
+                ]
+              ],
+              "usage": {
+                "cached": 26475,
+                "calls": 8,
+                "input": 38546,
+                "output": 2486,
+                "usd": "0.0565065"
+              },
+              "useful": true
+            },
+            "NOTE": {
+              "accepted": true,
+              "body": "53b6160c413d",
+              "history": "ec1e75b2baf1",
+              "label": "89429539feb6",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "32d956d86511",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "a2b48c84bc80",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "19ecfc1ac2c7",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "3f9d2925135c",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "b00838cebc6d",
+                  "32d956d86511"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "32d956d86511"
+                ],
+                [
+                  "submit",
+                  "14501bf56238",
+                  "32d956d86511"
+                ]
+              ],
+              "usage": {
+                "cached": 12509,
+                "calls": 6,
+                "input": 25213,
+                "output": 1274,
+                "usd": "0.0447694"
+              },
+              "useful": true
+            },
+            "SQL": {
+              "accepted": true,
+              "body": "6bb12812970e",
+              "history": "6e4abb5edeff",
+              "label": "b495caf5fa11",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "ac09c10d1c4d",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "a2b48c84bc80",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "19ecfc1ac2c7",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "3f9d2925135c",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2b3ff8e6ba14",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "b8f12ebcc3e3",
+                  "ac09c10d1c4d"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "ac09c10d1c4d"
+                ],
+                [
+                  "submit",
+                  "b20aa20b3ad8",
+                  "ac09c10d1c4d"
+                ]
+              ],
+              "usage": {
+                "cached": 19192,
+                "calls": 7,
+                "input": 32876,
+                "output": 1403,
+                "usd": "0.0490512"
+              },
+              "useful": true
+            }
+          },
+          "first_different_record": 0,
+          "same_non_memory_declared": true
+        },
+        "vf-06": {
+          "arms": {
+            "EMPTY": {
+              "accepted": true,
+              "body": "735194def3ab",
+              "history": "4f53cda18c2b",
+              "label": "00d16520bc25",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "e108d1d23979",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "3bd9500ca90e",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2ca6dd64077b",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "7026e88fb028",
+                  "e108d1d23979"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "e108d1d23979"
+                ],
+                [
+                  "submit",
+                  "f853f99b6489",
+                  "e108d1d23979"
+                ]
+              ],
+              "usage": {
+                "cached": 47401,
+                "calls": 5,
+                "input": 48909,
+                "output": 864,
+                "usd": "0.0163961"
+              },
+              "useful": true
+            },
+            "FULL": {
+              "accepted": true,
+              "body": "97da90da8a42",
+              "history": "bda45d6b5317",
+              "label": "33ef62d8513b",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "70d0f9f57eac",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "3bd9500ca90e",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2ca6dd64077b",
+                  "44136fa355b3"
+                ],
+                [
+                  "test",
+                  "d267abe7bf9d",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "6166b5b48aa3",
+                  "70d0f9f57eac"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "70d0f9f57eac"
+                ],
+                [
+                  "submit",
+                  "c6a3ed0bfb70",
+                  "70d0f9f57eac"
+                ]
+              ],
+              "usage": {
+                "cached": 32845,
+                "calls": 6,
+                "input": 64716,
+                "output": 1599,
+                "usd": "0.0980145"
+              },
+              "useful": true
+            },
+            "LOCAL": {
+              "accepted": true,
+              "body": "735194def3ab",
+              "history": "4f53cda18c2b",
+              "label": "d303c94f021b",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "e108d1d23979",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "3bd9500ca90e",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2ca6dd64077b",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "7026e88fb028",
+                  "e108d1d23979"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "e108d1d23979"
+                ],
+                [
+                  "submit",
+                  "f853f99b6489",
+                  "e108d1d23979"
+                ]
+              ],
+              "usage": {
+                "cached": 17663,
+                "calls": 5,
+                "input": 48909,
+                "output": 865,
+                "usd": "0.0877773"
+              },
+              "useful": true
+            },
+            "NOTE": {
+              "accepted": true,
+              "body": "9c6c281c6f97",
+              "history": "0848ae1dbb11",
+              "label": "c0d9796155a2",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "e108d1d23979",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "3bd9500ca90e",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2ca6dd64077b",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "7026e88fb028",
+                  "e108d1d23979"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "e108d1d23979"
+                ],
+                [
+                  "submit",
+                  "f853f99b6489",
+                  "e108d1d23979"
+                ]
+              ],
+              "usage": {
+                "cached": 17891,
+                "calls": 5,
+                "input": 49479,
+                "output": 1307,
+                "usd": "0.0930181"
+              },
+              "useful": true
+            },
+            "SQL": {
+              "accepted": true,
+              "body": "bcb00466ba63",
+              "history": "b858ece3a3ab",
+              "label": "6dadd6f6fb33",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "e108d1d23979",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "3bd9500ca90e",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "2ca6dd64077b",
+                  "44136fa355b3"
+                ],
+                [
+                  "test",
+                  "d267abe7bf9d",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "7026e88fb028",
+                  "e108d1d23979"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "e108d1d23979"
+                ],
+                [
+                  "submit",
+                  "f853f99b6489",
+                  "e108d1d23979"
+                ]
+              ],
+              "usage": {
+                "cached": 32870,
+                "calls": 6,
+                "input": 64766,
+                "output": 1187,
+                "usd": "0.0939595"
+              },
+              "useful": true
+            }
+          },
+          "first_different_record": 0,
+          "same_non_memory_declared": true
+        },
+        "vf-07": {
+          "arms": {
+            "EMPTY": {
+              "accepted": true,
+              "body": "d0832ebd8944",
+              "history": "4f53cda18c2b",
+              "label": "6858bd6ea292",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "a9355ebc6dd8",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "092d843928f8",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "2484d80be245",
+                  "a9355ebc6dd8"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "a9355ebc6dd8"
+                ],
+                [
+                  "submit",
+                  "031aaf137dda",
+                  "a9355ebc6dd8"
+                ]
+              ],
+              "usage": {
+                "cached": 2428,
+                "calls": 4,
+                "input": 8882,
+                "output": 910,
+                "usd": "0.0248563"
+              },
+              "useful": true
+            },
+            "FULL": {
+              "accepted": true,
+              "body": "b1905fc514b7",
+              "history": "3051426e8ff5",
+              "label": "5e6df58096dd",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "e0091e778843",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "092d843928f8",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "b604a88ea44b",
+                  "e0091e778843"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "e0091e778843"
+                ],
+                [
+                  "submit",
+                  "2af64729abfd",
+                  "e0091e778843"
+                ]
+              ],
+              "usage": {
+                "cached": 2539,
+                "calls": 4,
+                "input": 9330,
+                "output": 455,
+                "usd": "0.0211044"
+              },
+              "useful": true
+            },
+            "LOCAL": {
+              "accepted": true,
+              "body": "d0832ebd8944",
+              "history": "4f53cda18c2b",
+              "label": "1eaf34bb8b67",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "75b4e506c3dc",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "092d843928f8",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "7b208c957d8c",
+                  "75b4e506c3dc"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "75b4e506c3dc"
+                ],
+                [
+                  "submit",
+                  "64d14980ea67",
+                  "75b4e506c3dc"
+                ]
+              ],
+              "usage": {
+                "cached": 4856,
+                "calls": 4,
+                "input": 8862,
+                "output": 693,
+                "usd": "0.0168091"
+              },
+              "useful": true
+            },
+            "NOTE": {
+              "accepted": true,
+              "body": "96abfde73c66",
+              "history": "b4f7645cc6a6",
+              "label": "d26ec8ff9b62",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "6a9dca68f7ef",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "092d843928f8",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "158e4aac5175",
+                  "6a9dca68f7ef"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "6a9dca68f7ef"
+                ],
+                [
+                  "submit",
+                  "f698b31ff21e",
+                  "6a9dca68f7ef"
+                ]
+              ],
+              "usage": {
+                "cached": 2539,
+                "calls": 4,
+                "input": 9302,
+                "output": 970,
+                "usd": "0.0261844"
+              },
+              "useful": true
+            },
+            "SQL": {
+              "accepted": true,
+              "body": "662783ad30e1",
+              "history": "6d976d6af88e",
+              "label": "5a68d5f37b13",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "c914104107bd",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "092d843928f8",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "7430512d4980",
+                  "c914104107bd"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "c914104107bd"
+                ],
+                [
+                  "submit",
+                  "5bd407d0e4b5",
+                  "c914104107bd"
+                ]
+              ],
+              "usage": {
+                "cached": 2539,
+                "calls": 4,
+                "input": 9324,
+                "output": 579,
+                "usd": "0.0223294"
+              },
+              "useful": true
+            }
+          },
+          "first_different_record": 1,
+          "same_non_memory_declared": true
+        },
+        "vf-08": {
+          "arms": {
+            "EMPTY": {
+              "accepted": true,
+              "body": "a3512f1c50e7",
+              "history": "4f53cda18c2b",
+              "label": "bdbaa598c9e7",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "38814d5bfaf5",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "62ad66e7a79d",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "7ef9b3c9cbf5",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "ec04e7a5d61b",
+                  "38814d5bfaf5"
+                ],
+                [
+                  "read",
+                  "4d238666eb90",
+                  "38814d5bfaf5"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "38814d5bfaf5"
+                ],
+                [
+                  "submit",
+                  "68ee304c310a",
+                  "38814d5bfaf5"
+                ]
+              ],
+              "usage": {
+                "cached": 8649,
+                "calls": 6,
+                "input": 14320,
+                "output": 494,
+                "usd": "0.0187904"
+              },
+              "useful": true
+            },
+            "FULL": {
+              "accepted": true,
+              "body": "6d24ae541db9",
+              "history": "f6f35a303474",
+              "label": "a0cb460dd100",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "29b6914a0c9e",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "62ad66e7a79d",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "7ef9b3c9cbf5",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "7780e633b001",
+                  "29b6914a0c9e"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "29b6914a0c9e"
+                ],
+                [
+                  "submit",
+                  "630d881d3dcb",
+                  "29b6914a0c9e"
+                ]
+              ],
+              "usage": {
+                "cached": 2889,
+                "calls": 5,
+                "input": 10907,
+                "output": 714,
+                "usd": "0.0263024"
+              },
+              "useful": true
+            },
+            "LOCAL": {
+              "accepted": true,
+              "body": "a3512f1c50e7",
+              "history": "4f53cda18c2b",
+              "label": "518de209b495",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "4c5e9fdb26b4",
+              "proof": true,
+              "records": 0,
+              "tools": [
+                [
+                  "read",
+                  "62ad66e7a79d",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "7ef9b3c9cbf5",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "f8091278576c",
+                  "4c5e9fdb26b4"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "4c5e9fdb26b4"
+                ],
+                [
+                  "submit",
+                  "69348531cf04",
+                  "4c5e9fdb26b4"
+                ]
+              ],
+              "usage": {
+                "cached": 2783,
+                "calls": 5,
+                "input": 10377,
+                "output": 512,
+                "usd": "0.0233178"
+              },
+              "useful": true
+            },
+            "NOTE": {
+              "accepted": true,
+              "body": "de896db70752",
+              "history": "44fb68bf749e",
+              "label": "d0d195893907",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "4afbadf0448d",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "62ad66e7a79d",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "7ef9b3c9cbf5",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "1d4cbdceb06a",
+                  "4afbadf0448d"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "4afbadf0448d"
+                ],
+                [
+                  "submit",
+                  "f7e247f58c71",
+                  "4afbadf0448d"
+                ]
+              ],
+              "usage": {
+                "cached": 2894,
+                "calls": 5,
+                "input": 10917,
+                "output": 647,
+                "usd": "0.0256454"
+              },
+              "useful": true
+            },
+            "SQL": {
+              "accepted": true,
+              "body": "566156db5a9b",
+              "history": "19f3c04093a8",
+              "label": "0f80c6e4f3f8",
+              "passed_hidden": true,
+              "passed_visible": true,
+              "patch": "00b8b12c5c81",
+              "proof": true,
+              "records": 4,
+              "tools": [
+                [
+                  "read",
+                  "62ad66e7a79d",
+                  "44136fa355b3"
+                ],
+                [
+                  "read",
+                  "7ef9b3c9cbf5",
+                  "44136fa355b3"
+                ],
+                [
+                  "edit",
+                  "80883304b8e5",
+                  "00b8b12c5c81"
+                ],
+                [
+                  "test",
+                  "3372bf77cf9d",
+                  "00b8b12c5c81"
+                ],
+                [
+                  "submit",
+                  "0b41f70b2f99",
+                  "00b8b12c5c81"
+                ]
+              ],
+              "usage": {
+                "cached": 2865,
+                "calls": 5,
+                "input": 10859,
+                "output": 540,
+                "usd": "0.0245000"
+              },
+              "useful": true
+            }
+          },
+          "first_different_record": 0,
+          "same_non_memory_declared": true
+        }
+      },
+      "totals": {
+        "EMPTY": {
+          "accepted": 6,
+          "usage": {
+            "cached": 577746,
+            "calls": 41,
+            "input": 609455,
+            "output": 14275,
+            "usd": "0.2735246"
+          },
+          "useful": 6
+        },
+        "FULL": {
+          "accepted": 6,
+          "usage": {
+            "cached": 412584,
+            "calls": 40,
+            "input": 619761,
+            "output": 12626,
+            "usd": "0.6789184"
+          },
+          "useful": 6
+        },
+        "LOCAL": {
+          "accepted": 6,
+          "usage": {
+            "cached": 347708,
+            "calls": 38,
+            "input": 551650,
+            "output": 10369,
+            "usd": "0.6424228"
+          },
+          "useful": 6
+        },
+        "NOTE": {
+          "accepted": 6,
+          "usage": {
+            "cached": 385385,
+            "calls": 37,
+            "input": 590962,
+            "output": 10704,
+            "usd": "0.6533580"
+          },
+          "useful": 6
+        },
+        "SQL": {
+          "accepted": 6,
+          "usage": {
+            "cached": 406888,
+            "calls": 39,
+            "input": 613731,
+            "output": 13651,
+            "usd": "0.6878903"
+          },
+          "useful": 6
+        }
+      }
+    }
+  },
+  "timing": {
+    "grade_start_to_pin_file_ns": 1015394200,
+    "last_first_to_grade_start_ns": 2802684200,
+    "pin_file_to_first_grade_ns": 10453835000
+  },
+  "trials": 60,
+  "unique_final_patches": 44
+}

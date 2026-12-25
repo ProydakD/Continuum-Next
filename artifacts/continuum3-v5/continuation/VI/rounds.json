@@ -1,0 +1,214 @@
+[
+  {
+    "audit": {
+      "groups": {
+        "VI/primary": 30,
+        "VI/replication": 30
+      },
+      "ok": true,
+      "plan_sha256": "5689a6797df6072c76b0021404b9a80f4b6b5fd8485a40d0db432ce6307f625a",
+      "records": 60,
+      "same_runtime": true,
+      "series": "T5-vi-final-v1"
+    },
+    "cumulative_calls": 60,
+    "cumulative_usd": "0.188620",
+    "dispatch_end": "2026-12-25T07:09:46.804558+00:00",
+    "dispatch_start": "2026-12-25T07:08:17.302721+00:00",
+    "post_check": 120,
+    "round": 1,
+    "state": {
+      "added": 60
+    },
+    "worker_count": 1
+  },
+  {
+    "audit": {
+      "groups": {
+        "VI/primary": 60,
+        "VI/replication": 60
+      },
+      "ok": true,
+      "plan_sha256": "5689a6797df6072c76b0021404b9a80f4b6b5fd8485a40d0db432ce6307f625a",
+      "records": 120,
+      "same_runtime": true,
+      "series": "T5-vi-final-v1"
+    },
+    "cumulative_calls": 120,
+    "cumulative_usd": "1.4005065",
+    "dispatch_end": "2026-12-25T07:12:15.586667+00:00",
+    "dispatch_start": "2026-12-25T07:09:53.396436+00:00",
+    "post_check": 180,
+    "round": 2,
+    "state": {
+      "added": 60
+    },
+    "worker_count": 1
+  },
+  {
+    "audit": {
+      "groups": {
+        "VI/primary": 90,
+        "VI/replication": 90
+      },
+      "ok": true,
+      "plan_sha256": "5689a6797df6072c76b0021404b9a80f4b6b5fd8485a40d0db432ce6307f625a",
+      "records": 180,
+      "same_runtime": true,
+      "series": "T5-vi-final-v1"
+    },
+    "cumulative_calls": 180,
+    "cumulative_usd": "5.5016347",
+    "dispatch_end": "2026-12-25T07:16:22.761235+00:00",
+    "dispatch_start": "2026-12-25T07:12:24.309624+00:00",
+    "post_check": 240,
+    "round": 3,
+    "state": {
+      "added": 60
+    },
+    "worker_count": 1
+  },
+  {
+    "audit": {
+      "groups": {
+        "VI/primary": 120,
+        "VI/replication": 120
+      },
+      "ok": true,
+      "plan_sha256": "5689a6797df6072c76b0021404b9a80f4b6b5fd8485a40d0db432ce6307f625a",
+      "records": 240,
+      "same_runtime": true,
+      "series": "T5-vi-final-v1"
+    },
+    "cumulative_calls": 240,
+    "cumulative_usd": "10.9976704",
+    "dispatch_end": "2026-12-25T07:55:39.038429+00:00",
+    "dispatch_start": "2026-12-25T07:49:11.013653+00:00",
+    "post_check": 290,
+    "round": 4,
+    "state": {
+      "added": 50,
+      "submit": 10
+    },
+    "worker_count": 1
+  },
+  {
+    "audit": {
+      "groups": {
+        "VI/primary": 145,
+        "VI/replication": 145
+      },
+      "ok": true,
+      "plan_sha256": "5689a6797df6072c76b0021404b9a80f4b6b5fd8485a40d0db432ce6307f625a",
+      "records": 290,
+      "same_runtime": true,
+      "series": "T5-vi-final-v1"
+    },
+    "cumulative_calls": 290,
+    "cumulative_usd": "11.5403465",
+    "dispatch_end": "2026-12-25T08:01:11.050595+00:00",
+    "dispatch_start": "2026-12-25T07:56:12.710484+00:00",
+    "post_check": 323,
+    "round": 5,
+    "state": {
+      "added": 33,
+      "submit": 27
+    },
+    "worker_count": 1
+  },
+  {
+    "audit": {
+      "groups": {
+        "VI/primary": 160,
+        "VI/replication": 163
+      },
+      "ok": true,
+      "plan_sha256": "5689a6797df6072c76b0021404b9a80f4b6b5fd8485a40d0db432ce6307f625a",
+      "records": 323,
+      "same_runtime": true,
+      "series": "T5-vi-final-v1"
+    },
+    "cumulative_calls": 323,
+    "cumulative_usd": "11.8968617",
+    "dispatch_end": "2026-12-25T08:05:22.850511+00:00",
+    "dispatch_start": "2026-12-25T08:02:20.750995+00:00",
+    "post_check": 343,
+    "round": 6,
+    "state": {
+      "added": 20,
+      "submit": 40
+    },
+    "worker_count": 1
+  },
+  {
+    "audit": {
+      "groups": {
+        "VI/primary": 166,
+        "VI/replication": 177
+      },
+      "ok": true,
+      "plan_sha256": "5689a6797df6072c76b0021404b9a80f4b6b5fd8485a40d0db432ce6307f625a",
+      "records": 343,
+      "same_runtime": true,
+      "series": "T5-vi-final-v1"
+    },
+    "cumulative_calls": 343,
+    "cumulative_usd": "12.1338861",
+    "dispatch_end": "2026-12-25T08:07:33.265455+00:00",
+    "dispatch_start": "2026-12-25T08:05:57.864839+00:00",
+    "post_check": 356,
+    "round": 7,
+    "state": {
+      "added": 13,
+      "submit": 47
+    },
+    "worker_count": 1
+  },
+  {
+    "audit": {
+      "groups": {
+        "VI/primary": 166,
+        "VI/replication": 190
+      },
+      "ok": true,
+      "plan_sha256": "5689a6797df6072c76b0021404b9a80f4b6b5fd8485a40d0db432ce6307f625a",
+      "records": 356,
+      "same_runtime": true,
+      "series": "T5-vi-final-v1"
+    },
+    "cumulative_calls": 356,
+    "cumulative_usd": "12.2129883",
+    "dispatch_end": "2026-12-25T08:09:07.957908+00:00",
+    "dispatch_start": "2026-12-25T08:08:21.884277+00:00",
+    "post_check": 361,
+    "round": 8,
+    "state": {
+      "added": 5,
+      "submit": 55
+    },
+    "worker_count": 1
+  },
+  {
+    "audit": {
+      "groups": {
+        "VI/primary": 166,
+        "VI/replication": 195
+      },
+      "ok": true,
+      "plan_sha256": "5689a6797df6072c76b0021404b9a80f4b6b5fd8485a40d0db432ce6307f625a",
+      "records": 361,
+      "same_runtime": true,
+      "series": "T5-vi-final-v1"
+    },
+    "cumulative_calls": 361,
+    "cumulative_usd": "12.2796997",
+    "dispatch_end": "2026-12-25T08:10:33.757898+00:00",
+    "dispatch_start": "2026-12-25T08:09:34.258604+00:00",
+    "post_check": 361,
+    "round": 9,
+    "state": {
+      "submit": 60
+    },
+    "worker_count": 1
+  }
+]

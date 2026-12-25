@@ -1,0 +1,76 @@
+{
+  "access": "local, anonymised only; no private tasks or corrections",
+  "comparison": {
+    "approver_ledger": 181,
+    "contrasts": 4,
+    "final": "ae1eb9762e5469f44d59d3ca46da31e7bed0dfd54a87a030e0136add36c4771f",
+    "independent_checks": true,
+    "max_difference": 0.0,
+    "private_raw_ids_exported": false,
+    "submitted": 60,
+    "through_final": {
+      "cache_write": 1662159,
+      "cached": 3730890,
+      "calls": 13187,
+      "input": 16692526,
+      "output": 1511079,
+      "reasoning": 892525,
+      "usd": "104.1490433"
+    },
+    "through_prior": {
+      "cache_write": 85577,
+      "cached": 215555,
+      "calls": 12826,
+      "input": 11484758,
+      "output": 1436347,
+      "reasoning": 833184,
+      "usd": "91.8693436"
+    }
+  },
+  "inputs": "22 committed projections + original public assignments, open checks, previous ledger and protocol",
+  "new_http_requests": 0,
+  "outcomes": "ae1eb9762e5469f44d59d3ca46da31e7bed0dfd54a87a030e0136add36c4771f",
+  "reviewers": [
+    {
+      "agreed_on_replay": "6aef79e332d10177b0a59a90c7c294f2515ba4e5ae1799d44f88c4203c3af2e8",
+      "effort": "xhigh",
+      "folder": "reviews/final-replay",
+      "follow_up_ack_utc": "2026-12-25T08:14:56Z",
+      "fork_turns": "none",
+      "id": "/root/replay",
+      "observed_complete_by_utc": "2026-12-25T08:20:34Z",
+      "observed_effort": null,
+      "observed_model": null,
+      "outputs": {
+        "REPORT.md": "eb824b97a0c8b17a15bfb75c947002308badbca5fd1cf89c9ef799dd38dbb85d",
+        "expected.json": "ace50b74c9fe190a9a206a6cd95824881d618b9612305f476841104e5ba1c355",
+        "script.py": "4e576876c8c0d71dc932fac89b6eef31213ad665847b32f145a3bcfbad9e19e8"
+      },
+      "requested": "gpt-6.3-astra",
+      "role": "Independent reconstruction of receipt totals, trials and intervals",
+      "spec_sha256": "430ed3f4b5793e122c9ed90312d3236132699aa78a67be54980464db7abecb4e",
+      "verdict": "reviews/final-replay/REPORT.md"
+    },
+    {
+      "agreed_on_replay": "bd1d73a52e52acc83320c54583f5350f679eeeb98b19d1be5ba743799beeebc1",
+      "effort": "xhigh",
+      "folder": "reviews/final-critique",
+      "follow_up_ack_utc": "2026-12-25T08:15:10Z",
+      "fork_turns": "none",
+      "id": "/root/counterexamples",
+      "observed_complete_by_utc": "2026-12-25T08:22:31Z",
+      "observed_effort": null,
+      "observed_model": null,
+      "outputs": {
+        "REPORT.md": "62eeeaab6d3942ebd1fcebdb128f45c02e3b28b25614af55ad5b211b52a19401",
+        "expected.json": "3b16a403d5333c5fc71a99d6df3ca41e34ab8c4066a24ac597fe55d7bb8aeb20",
+        "script.py": "f35f653247b66c2b5936b7ff8d09053061a0b743345856ca237f1ac9297de187"
+      },
+      "requested": "gpt-6.3-astra",
+      "role": "Independent causal checks, paired traces, counterexamples",
+      "spec_sha256": "c7aa3fb748b832c36acfe7184b97689247c5fcf94268ca4eb8de4176a49f8101",
+      "verdict": "reviews/final-critique/REPORT.md"
+    }
+  ],
+  "timestamps": "UTC, dispatcher acknowledgements and observed completions to seconds, not worker clocks"
+}

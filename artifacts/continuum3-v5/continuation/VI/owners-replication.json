@@ -1,0 +1,86 @@
+{
+  "clusters": 4,
+  "contrasts": {
+    "VI": [
+      "FULL",
+      "SQL"
+    ]
+  },
+  "descriptive": true,
+  "metrics": {
+    "VI": {
+      "a": {
+        "arm": "FULL",
+        "assigned": 6,
+        "cluster_mean_completion": 1.0,
+        "completed": 6,
+        "completion": 1.0,
+        "completion_weight_assumed_equal_in_clusters": false,
+        "mean_of_clusters": 1.0,
+        "missing": {},
+        "raw_accuracy_if_completed": 1.0,
+        "raw_per_assigned": 1.0,
+        "raw_sum": 6
+      },
+      "b": {
+        "arm": "SQL",
+        "assigned": 6,
+        "cluster_mean_completion": 1.0,
+        "completed": 6,
+        "completion": 1.0,
+        "completion_weight_assumed_equal_in_clusters": false,
+        "mean_of_clusters": 1.0,
+        "missing": {},
+        "raw_accuracy_if_completed": 1.0,
+        "raw_per_assigned": 1.0,
+        "raw_sum": 6
+      },
+      "bootstrap": {
+        "attempts": [
+          {
+            "draws_per_seed": 50000,
+            "intervals": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        ],
+        "envelope": null,
+        "seeds": [
+          5272501,
+          5272502
+        ],
+        "status": "unstable_or_degenerate"
+      },
+      "ceiling_at_observed_baseline": 0.0,
+      "decision": "inconclusive",
+      "different_clusters": 0,
+      "effect": 0.0,
+      "goal": 0.05,
+      "harm_supported": false,
+      "interval": [
+        -0.6633902285494884,
+        0.6633902285494884
+      ],
+      "method": "bounded_pair_e_inversion",
+      "missing_extremes": [
+        0.0,
+        0.0
+      ],
+      "n_clusters": 4,
+      "tail": 0.025
+    }
+  },
+  "model": "gpt-6.2-sol",
+  "requires_external_safety_and_design_checks": true,
+  "sha256": "02457139528b4e30e49f1d0b90cbf1c3c41d5b00ba094d18955aced08364eee5",
+  "statistical_targets_met": null,
+  "study": "VI",
+  "weight_per_cluster": 0.25
+}

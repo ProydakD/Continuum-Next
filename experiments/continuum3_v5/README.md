@@ -48,15 +48,28 @@ python -B -X utf8 -m "$lab.publication" deep
 `publication.pause` сверяет последний момент отправки и закрытые очереди по
 публичным квитанциям; `--workspace <путь>` дополнительно проверяет местные
 БД только для чтения. Это не команда запуска модели или снятия запрета.
-Для среза r3 к базовому журналу из 12 826 ответов добавлены ещё 180 ответов
-финала VI. Итог `usage` уже включает `usage_at_first_pause`. Приёмка кода VI
-на момент этого среза не начиналась. Независимая сверка стоимости, порядка и
-переходов, без установленных пакетов:
+К базовому журналу из 12 826 ответов добавлен 361 ответ VI, включая
+180 шагов до перерыва. Итог `usage` уже включает `usage_at_first_pause`.
+Подробные результаты находятся в `VI.estimates`. Остановка r3 и все
+назначенные первые сдачи проверяются раздельно. Другая реализация пересчёта
+по анонимизированным проекциям:
 
 ~~~powershell
 $D = 'artifacts/continuum3-v5'
 python -I -S -B -X utf8 "$D/continuation/VI/reviews/replay/check_prefix.py" $D
+if ($LASTEXITCODE) { throw 'Префикс r3' }
+python -I -S -B -X utf8 "$D/continuation/VI/reviews/final-replay/script.py" $D
+if ($LASTEXITCODE) { throw 'Пересчёт VI' }
+python -I -S -B -X utf8 "$D/continuation/VI/reviews/final-critique/script.py" $D
+if ($LASTEXITCODE) { throw 'Контрпримеры VI' }
 ~~~
+
+Для двух последних команд эталоны — `expected.json` рядом с каждым скриптом.
+Сравнивайте разобранный JSON. Первая команда относится только к префиксу r3,
+её расчёт **не надо прибавлять** к финальному. Все три используют стандартную
+библиотеку. В итогах `publication recount` поле `VI.trace_differences` связывает
+порядок истории, вызовы и результат инструмента по дополнительным хешам.
+[Что именно проверяется](../../artifacts/continuum3-v5/continuation/VI/RESULTS.md).
 
 `recount` дополнительно пересчитывает цену каждой отправки,
 сопоставляет вызовы с заданиями и опытами, повторяет оценку VI по допущенным
@@ -72,7 +85,7 @@ python -I -S -B -X utf8 "$D/continuation/VI/reviews/replay/check_prefix.py" $D
 ниже I, II и IV. После регенерации выполните
 `python -B -X utf8 -m "$lab.replay" --raw "$tmpLab" --output "$tmpLab/independent"`.
 Он строит свои панели из первичных проекций первого среза, не импортируя
-исходные агрегаторы. Дополнение VI проверяется отдельной командой выше.
+исходные агрегаторы. Для дополнения VI предусмотрены команды выше.
 Отдельно доступны [различающие случаи и проверки причин](../../artifacts/continuum3-v5/roles/counterexamples/REPORT.md).
 
 ### Первичные данные
@@ -100,8 +113,8 @@ python -I -S -B -X utf8 "$D/continuation/VI/reviews/replay/check_prefix.py" $D
   длинная калибровка в `checks/V`. Значения часов нельзя заново получить из кода.
 * VI: `checks/VI/{dev,check,refusal}` раздельны. Происхождение — в corpus, испытания
   приёмщика — в independent, реестр отложенных задач — в `assignments/VI`.
-  [Продолжение VI](../../artifacts/continuum3-v5/continuation/VI/INTERMISSION.md)
-  связывает фактические вызовы и подготовленные шаги с исходными назначениями.
+  [Продолжение VI](../../artifacts/continuum3-v5/continuation/VI/RESULTS.md)
+  связывает вызовы, первые сдачи, результаты и расходы с исходными назначениями.
   Исходники и тесты реальных проектов в поставку не входят.
 * Сквозная передача: `journey/model/*.proof.json` и сессии в `score.json` связываются
   с `runs/api/calls.jsonl.gz` по assignment_id, телу, профилю и фазе. Поле

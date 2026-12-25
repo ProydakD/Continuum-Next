@@ -70,13 +70,18 @@ def main():
         result["usage"] = audit.accounting(base, sealed)
         result["final"] = audit.panels(base, sealed)
     if (base / "continuation/VI").is_dir():
-        from .vi_checkpoint import verify, verify_activity
+        from .vi_final import verify, verify_activity
         if args.command == "verify":
             result["VI"]["continuation"] = verify_activity(base)
         else:
+            from .vi_trace import crosscheck
             extra = verify(base)
             result["VI"]["continuation"] = extra["activity"]
             result["VI"]["usage_added"] = extra["usage"]["VI_final"]
+            result["VI"]["estimates"] = extra["estimates"]
+            result["VI"]["trace_differences"] = crosscheck(base)
+            if extra["activity"]["complete"]:
+                result["final"]["VI"] = extra["estimates"]["primary"]
             result["usage_at_first_pause"] = result["usage"]
             result["usage"] = extra["usage"]["cumulative"]
     if args.command == "deep":

@@ -1,0 +1,4425 @@
+{
+  "by_assignment": [
+    {
+      "accepted": 1,
+      "active_ms": 20869.4187,
+      "api_ms": 15477.078,
+      "body": "b0f0fd2e318ad3a50e0805d74db9625aa4d2fbb898dc5998f805cec5d5161f40",
+      "branch": "EMPTY",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 2959424600,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "0fb5be4a35c91d38554b65c67e34f7a75b3b69d21b416255e90e3bc11a701417",
+      "last_action": "submit",
+      "memory_ns": 122400,
+      "patch": "e639e9f111af4e2173c5673b93fd1625818a4c3402fec2fc472f166d4a7aaf84",
+      "project": "vf-03",
+      "reason": "ok",
+      "records": 0,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "ca8a4aaf869d8cf7500628e059a8b5195d36db3124cdd58b9a6e7b8d25898d8c",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "eda006a7f4f01866c9862845a54b2697c6beef2dc84a9e9098a16ac82e74b1db",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "c5d4989bc18e6dea34d6acad50d1a0ad79e859316c9fb3c2fd9270af92916962",
+          "6958aaaad1664f32b973ba62ccc7d0fea2074280878ebae39bb879503cb77c5b"
+        ],
+        [
+          "edit",
+          "1537880d61138025b824d7ddd5b43165eb4eb9c44c7675844dc4c754bb182422",
+          "e639e9f111af4e2173c5673b93fd1625818a4c3402fec2fc472f166d4a7aaf84"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "e639e9f111af4e2173c5673b93fd1625818a4c3402fec2fc472f166d4a7aaf84"
+        ],
+        [
+          "submit",
+          "7d1168ca86b5dc2229bd3c14b6bbee4c210112d49a93117de46f4daefecf3831",
+          "e639e9f111af4e2173c5673b93fd1625818a4c3402fec2fc472f166d4a7aaf84"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 6,
+      "submitted": true,
+      "to_grade_ms": 3824327.8441,
+      "to_submission_ms": 3423058.2785,
+      "tokens": {
+        "input_tokens": 82072,
+        "output_tokens": 277
+      },
+      "tool_ns": 2432793700,
+      "usd": "0.3988072",
+      "world": "vi-003"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 32857.323399999994,
+      "api_ms": 24316.344999999998,
+      "body": "6058570d62f53562f50fb1aaf30c9767aa47e221a8320d84958f9aa2f648d27d",
+      "branch": "FULL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 2984445800,
+      "history": "dc4ad2411ce832c0a6a01d7321131fdd971f378f08c18891ca4457a165d0f24b",
+      "history_bytes": 515,
+      "label": "7cbe6ec1221df647106309072ab55927c0a119ca53e0d296561dd12a1fac0dec",
+      "last_action": "submit",
+      "memory_ns": 154477800,
+      "patch": "0d25fe843d56d9d46b82fe8da6f06f94eb01e046d4cb9d82cc3f0f90e9baa782",
+      "project": "vf-03",
+      "reason": "ok",
+      "records": 4,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "ca8a4aaf869d8cf7500628e059a8b5195d36db3124cdd58b9a6e7b8d25898d8c",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "eda006a7f4f01866c9862845a54b2697c6beef2dc84a9e9098a16ac82e74b1db",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "test",
+          "d267abe7bf9d047a4312df20d3b1b205b2a6db0b54016bb70182c5a00aea0ade",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "b788dd70fbd5e5aa3d8ad5c8556b62752b02389249e7d1c3b0eacd21b4b2e0b3",
+          "2e4168370aef92d3e09821519a8dfb81bd4dd8872f01012c34fd6eb07375eee7"
+        ],
+        [
+          "edit",
+          "d2270bf61eec5e976889b8aa07479b2a37fd47c06075d0d95ccfdef62c6416c7",
+          "0d25fe843d56d9d46b82fe8da6f06f94eb01e046d4cb9d82cc3f0f90e9baa782"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "0d25fe843d56d9d46b82fe8da6f06f94eb01e046d4cb9d82cc3f0f90e9baa782"
+        ],
+        [
+          "submit",
+          "a514a7c1e09b1d069b054528b953b5291acb75dae1cca5b7041aee1e5d26bc2a",
+          "0d25fe843d56d9d46b82fe8da6f06f94eb01e046d4cb9d82cc3f0f90e9baa782"
+        ]
+      ],
+      "setup_ns": 113860500,
+      "steps": 7,
+      "submitted": true,
+      "to_grade_ms": 3825587.7783,
+      "to_submission_ms": 3563725.9162,
+      "tokens": {
+        "input_tokens": 101155,
+        "output_tokens": 573
+      },
+      "tool_ns": 5402054800,
+      "usd": "0.4242728",
+      "world": "vi-003"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 19271.083,
+      "api_ms": 13945.838,
+      "body": "b0f0fd2e318ad3a50e0805d74db9625aa4d2fbb898dc5998f805cec5d5161f40",
+      "branch": "LOCAL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 2767377800,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "1da88e9a62921e197d753985d59e06398e55195d903cae91ad825ec1af74327f",
+      "last_action": "submit",
+      "memory_ns": 59547200,
+      "patch": "e639e9f111af4e2173c5673b93fd1625818a4c3402fec2fc472f166d4a7aaf84",
+      "project": "vf-03",
+      "reason": "ok",
+      "records": 0,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "ca8a4aaf869d8cf7500628e059a8b5195d36db3124cdd58b9a6e7b8d25898d8c",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "eda006a7f4f01866c9862845a54b2697c6beef2dc84a9e9098a16ac82e74b1db",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "c5d4989bc18e6dea34d6acad50d1a0ad79e859316c9fb3c2fd9270af92916962",
+          "6958aaaad1664f32b973ba62ccc7d0fea2074280878ebae39bb879503cb77c5b"
+        ],
+        [
+          "edit",
+          "1537880d61138025b824d7ddd5b43165eb4eb9c44c7675844dc4c754bb182422",
+          "e639e9f111af4e2173c5673b93fd1625818a4c3402fec2fc472f166d4a7aaf84"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "e639e9f111af4e2173c5673b93fd1625818a4c3402fec2fc472f166d4a7aaf84"
+        ],
+        [
+          "submit",
+          "7d1168ca86b5dc2229bd3c14b6bbee4c210112d49a93117de46f4daefecf3831",
+          "e639e9f111af4e2173c5673b93fd1625818a4c3402fec2fc472f166d4a7aaf84"
+        ]
+      ],
+      "setup_ns": 41498300,
+      "steps": 6,
+      "submitted": true,
+      "to_grade_ms": 3834878.8214,
+      "to_submission_ms": 3413279.1955,
+      "tokens": {
+        "input_tokens": 82072,
+        "output_tokens": 227
+      },
+      "tool_ns": 2498320000,
+      "usd": "0.0548744",
+      "world": "vi-003"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 18990.5755,
+      "api_ms": 13541.588,
+      "body": "a29666322dadd2e96f08ae664ae9c9c9c57e4891b09dca0e66c9847b82b4118e",
+      "branch": "NOTE",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 3076261200,
+      "history": "a0f287ccfd21ddb9d833be12c63fc55f783571f9e789df3990d49a7cd6883da0",
+      "history_bytes": 515,
+      "label": "b81be56e36b8fe51ab86b7432a4086aafb563666be5dfc3d1ee3dd4146d628b4",
+      "last_action": "submit",
+      "memory_ns": 240300,
+      "patch": "e639e9f111af4e2173c5673b93fd1625818a4c3402fec2fc472f166d4a7aaf84",
+      "project": "vf-03",
+      "reason": "ok",
+      "records": 4,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "ca8a4aaf869d8cf7500628e059a8b5195d36db3124cdd58b9a6e7b8d25898d8c",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "eda006a7f4f01866c9862845a54b2697c6beef2dc84a9e9098a16ac82e74b1db",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "c5d4989bc18e6dea34d6acad50d1a0ad79e859316c9fb3c2fd9270af92916962",
+          "6958aaaad1664f32b973ba62ccc7d0fea2074280878ebae39bb879503cb77c5b"
+        ],
+        [
+          "edit",
+          "1537880d61138025b824d7ddd5b43165eb4eb9c44c7675844dc4c754bb182422",
+          "e639e9f111af4e2173c5673b93fd1625818a4c3402fec2fc472f166d4a7aaf84"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "e639e9f111af4e2173c5673b93fd1625818a4c3402fec2fc472f166d4a7aaf84"
+        ],
+        [
+          "submit",
+          "7d1168ca86b5dc2229bd3c14b6bbee4c210112d49a93117de46f4daefecf3831",
+          "e639e9f111af4e2173c5673b93fd1625818a4c3402fec2fc472f166d4a7aaf84"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 6,
+      "submitted": true,
+      "to_grade_ms": 3830553.377,
+      "to_submission_ms": 3420241.2053,
+      "tokens": {
+        "input_tokens": 82852,
+        "output_tokens": 237
+      },
+      "tool_ns": 2372486000,
+      "usd": "0.4010032",
+      "world": "vi-003"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 21018.4206,
+      "api_ms": 15453.524000000001,
+      "body": "45d1508a299c87b7b58fad0372a15ba6c3dc23c020eedb8b2d0d378f1113ad86",
+      "branch": "SQL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 2840933200,
+      "history": "f348d98c8cb85c3f6dc2299a5bd61faebace6b8eae362807f15c54854e7e6b93",
+      "history_bytes": 515,
+      "label": "4c53b03210ef3c26016a34d30c46aa63d1dcb67aea1afbe3f9ff5d868a621a58",
+      "last_action": "submit",
+      "memory_ns": 43717000,
+      "patch": "e639e9f111af4e2173c5673b93fd1625818a4c3402fec2fc472f166d4a7aaf84",
+      "project": "vf-03",
+      "reason": "ok",
+      "records": 4,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "ca8a4aaf869d8cf7500628e059a8b5195d36db3124cdd58b9a6e7b8d25898d8c",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "eda006a7f4f01866c9862845a54b2697c6beef2dc84a9e9098a16ac82e74b1db",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "c5d4989bc18e6dea34d6acad50d1a0ad79e859316c9fb3c2fd9270af92916962",
+          "6958aaaad1664f32b973ba62ccc7d0fea2074280878ebae39bb879503cb77c5b"
+        ],
+        [
+          "edit",
+          "1537880d61138025b824d7ddd5b43165eb4eb9c44c7675844dc4c754bb182422",
+          "e639e9f111af4e2173c5673b93fd1625818a4c3402fec2fc472f166d4a7aaf84"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "e639e9f111af4e2173c5673b93fd1625818a4c3402fec2fc472f166d4a7aaf84"
+        ],
+        [
+          "submit",
+          "7d1168ca86b5dc2229bd3c14b6bbee4c210112d49a93117de46f4daefecf3831",
+          "e639e9f111af4e2173c5673b93fd1625818a4c3402fec2fc472f166d4a7aaf84"
+        ]
+      ],
+      "setup_ns": 35300600,
+      "steps": 6,
+      "submitted": true,
+      "to_grade_ms": 3836264.3463,
+      "to_submission_ms": 3411887.0854,
+      "tokens": {
+        "input_tokens": 82852,
+        "output_tokens": 301
+      },
+      "tool_ns": 2680246400,
+      "usd": "0.4035632",
+      "world": "vi-003"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 38783.7128,
+      "api_ms": 34536.184,
+      "body": "7bb5bab27dd0f347d071c2a0d9fe593206de3a4a6864619d0fc84ba5b7fbfc2f",
+      "branch": "EMPTY",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1802682000,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "b06ae99d7bc4c896266935f38110319779d7e97d48254d6eb7c0705acb4abfee",
+      "last_action": "submit",
+      "memory_ns": 85700,
+      "patch": "4c0f8dfcb90aa69d7b9072f89e46f84e37280445be14ce38bede51acacf50f62",
+      "project": "vf-04",
+      "reason": "ok",
+      "records": 0,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "704f6f169a5febfa8cd98ccad1603928b1e3a91970ea6c0a4b840ec8249817be",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2a629769a217e2779ce988c379c971c02deb2033a2f485362e29618942246f68",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "test",
+          "d267abe7bf9d047a4312df20d3b1b205b2a6db0b54016bb70182c5a00aea0ade",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "7b2ab628e077cecacf13cab6d331c2926d4c07a0991fa4745c4a940b24f38965",
+          "f542f451b56a58634901fe73c3f23e9e58d49a3e05063885e34ace95d6be3011"
+        ],
+        [
+          "edit",
+          "efb8fe640b51d10f290f5f32b244e3513b4328b4f46a9c9ae91cd92c33b216bf",
+          "4c0f8dfcb90aa69d7b9072f89e46f84e37280445be14ce38bede51acacf50f62"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "4c0f8dfcb90aa69d7b9072f89e46f84e37280445be14ce38bede51acacf50f62"
+        ],
+        [
+          "submit",
+          "2d4eb4f8a4f30c6cc0bb4b57500a7fed2a994e1fbb366c78b885a4ec43235835",
+          "4c0f8dfcb90aa69d7b9072f89e46f84e37280445be14ce38bede51acacf50f62"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 7,
+      "submitted": true,
+      "to_grade_ms": 3839856.4167,
+      "to_submission_ms": 3554222.0447,
+      "tokens": {
+        "input_tokens": 265096,
+        "output_tokens": 894
+      },
+      "tool_ns": 2444761100,
+      "usd": "0.1621752",
+      "world": "vi-004"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 34278.260899999994,
+      "api_ms": 29393.930999999997,
+      "body": "71cb997d28f34370197d2cc45bea1a686d87054adcc60299ab2967f266c57fdd",
+      "branch": "FULL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 2024843900,
+      "history": "4dab194c0983628eb0fbaf47e4d75a709ebeacfbecd3d0fa54e2060831ea134a",
+      "history_bytes": 416,
+      "label": "69573220fe0ea502ec463ec1d964f86fc7f4fcb97ff30f91ac9cf0af6e020aeb",
+      "last_action": "submit",
+      "memory_ns": 125352700,
+      "patch": "b465b4181a03f59354b8a34a3b5e617ea5ffb54e91342650b4aa25571c4cf117",
+      "project": "vf-04",
+      "reason": "ok",
+      "records": 4,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "704f6f169a5febfa8cd98ccad1603928b1e3a91970ea6c0a4b840ec8249817be",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2a629769a217e2779ce988c379c971c02deb2033a2f485362e29618942246f68",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "test",
+          "d267abe7bf9d047a4312df20d3b1b205b2a6db0b54016bb70182c5a00aea0ade",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "f66922912c8c769ec86038075f73b8e7e1edb9d24990e5e4d15f42c70fa94e61",
+          "03e81aeb7d9f19185ec4714bd7636aa0dcd2b1d0979dc38dfb2f490037a97f9a"
+        ],
+        [
+          "edit",
+          "a8be70a3c8a75b5559c387d1c7f94ce3a5a769bb2e5b109378e4176878607e25",
+          "b465b4181a03f59354b8a34a3b5e617ea5ffb54e91342650b4aa25571c4cf117"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "b465b4181a03f59354b8a34a3b5e617ea5ffb54e91342650b4aa25571c4cf117"
+        ],
+        [
+          "submit",
+          "4e7b05ad043b0d7b6182c89b5d2a1e2e8ec7c84733130781494791420a9ce509",
+          "b465b4181a03f59354b8a34a3b5e617ea5ffb54e91342650b4aa25571c4cf117"
+        ]
+      ],
+      "setup_ns": 97554300,
+      "steps": 7,
+      "submitted": true,
+      "to_grade_ms": 3836614.2821,
+      "to_submission_ms": 3561870.3423,
+      "tokens": {
+        "input_tokens": 265590,
+        "output_tokens": 1063
+      },
+      "tool_ns": 2734133300,
+      "usd": "1.1605752",
+      "world": "vi-004"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 29150.759700000002,
+      "api_ms": 24600.681,
+      "body": "7bb5bab27dd0f347d071c2a0d9fe593206de3a4a6864619d0fc84ba5b7fbfc2f",
+      "branch": "LOCAL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1998617100,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "be8bc8748447618e551fd2be4eae2ad618ff4ea8099d2ce027fd00674684df93",
+      "last_action": "submit",
+      "memory_ns": 58979600,
+      "patch": "4c0f8dfcb90aa69d7b9072f89e46f84e37280445be14ce38bede51acacf50f62",
+      "project": "vf-04",
+      "reason": "ok",
+      "records": 0,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "704f6f169a5febfa8cd98ccad1603928b1e3a91970ea6c0a4b840ec8249817be",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2a629769a217e2779ce988c379c971c02deb2033a2f485362e29618942246f68",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "test",
+          "d267abe7bf9d047a4312df20d3b1b205b2a6db0b54016bb70182c5a00aea0ade",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "7b2ab628e077cecacf13cab6d331c2926d4c07a0991fa4745c4a940b24f38965",
+          "f542f451b56a58634901fe73c3f23e9e58d49a3e05063885e34ace95d6be3011"
+        ],
+        [
+          "edit",
+          "efb8fe640b51d10f290f5f32b244e3513b4328b4f46a9c9ae91cd92c33b216bf",
+          "4c0f8dfcb90aa69d7b9072f89e46f84e37280445be14ce38bede51acacf50f62"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "4c0f8dfcb90aa69d7b9072f89e46f84e37280445be14ce38bede51acacf50f62"
+        ],
+        [
+          "submit",
+          "2d4eb4f8a4f30c6cc0bb4b57500a7fed2a994e1fbb366c78b885a4ec43235835",
+          "4c0f8dfcb90aa69d7b9072f89e46f84e37280445be14ce38bede51acacf50f62"
+        ]
+      ],
+      "setup_ns": 44017400,
+      "steps": 7,
+      "submitted": true,
+      "to_grade_ms": 3837641.6963,
+      "to_submission_ms": 3559075.5566,
+      "tokens": {
+        "input_tokens": 264796,
+        "output_tokens": 788
+      },
+      "tool_ns": 2492482000,
+      "usd": "1.1462216",
+      "world": "vi-004"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 33221.9891,
+      "api_ms": 28910.630999999998,
+      "body": "7ff0638e9fd14178ccf075f5d63ce48b28a55c300036e9bb4d474fb6c2c35d54",
+      "branch": "NOTE",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1796243400,
+      "history": "6b0d2ece3c9599a6745fd949dcecec1dc082e6919d37139c5d3f7a93e144f2a7",
+      "history_bytes": 416,
+      "label": "ba223547919cd585d7a42703929c2b71ce150e62062defb06e7e35b498876d4a",
+      "last_action": "submit",
+      "memory_ns": 136800,
+      "patch": "b465b4181a03f59354b8a34a3b5e617ea5ffb54e91342650b4aa25571c4cf117",
+      "project": "vf-04",
+      "reason": "ok",
+      "records": 4,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "704f6f169a5febfa8cd98ccad1603928b1e3a91970ea6c0a4b840ec8249817be",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2a629769a217e2779ce988c379c971c02deb2033a2f485362e29618942246f68",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "test",
+          "d267abe7bf9d047a4312df20d3b1b205b2a6db0b54016bb70182c5a00aea0ade",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "a8be70a3c8a75b5559c387d1c7f94ce3a5a769bb2e5b109378e4176878607e25",
+          "3df542ee46bf360d2b4475cf4ede2a067c351e380ed7eaf98cfdf69fe8605a79"
+        ],
+        [
+          "edit",
+          "f66922912c8c769ec86038075f73b8e7e1edb9d24990e5e4d15f42c70fa94e61",
+          "b465b4181a03f59354b8a34a3b5e617ea5ffb54e91342650b4aa25571c4cf117"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "b465b4181a03f59354b8a34a3b5e617ea5ffb54e91342650b4aa25571c4cf117"
+        ],
+        [
+          "submit",
+          "4e7b05ad043b0d7b6182c89b5d2a1e2e8ec7c84733130781494791420a9ce509",
+          "b465b4181a03f59354b8a34a3b5e617ea5ffb54e91342650b4aa25571c4cf117"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 7,
+      "submitted": true,
+      "to_grade_ms": 3837831.7329,
+      "to_submission_ms": 3557574.062,
+      "tokens": {
+        "input_tokens": 265844,
+        "output_tokens": 1163
+      },
+      "tool_ns": 2514977900,
+      "usd": "1.1656368",
+      "world": "vi-004"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 31808.902199999997,
+      "api_ms": 27187.725,
+      "body": "7c7d27020282528f6594043feed58dffe285927bf934303d405765ebb7790671",
+      "branch": "SQL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 2019982500,
+      "history": "f43c63b4610d4b640134c1b5a2bfbe2845beef9c3ca2bbfee3fd42562786c4f1",
+      "history_bytes": 416,
+      "label": "4fc640b76adea99dad9ca9396c6234f95fafa72443bc80df5d9735057f6de80b",
+      "last_action": "submit",
+      "memory_ns": 40090300,
+      "patch": "d0a0fa45b66e1ef3d3f3387a52bff71aae46c5ed4e4d32eb3a81a83f1ae3edc8",
+      "project": "vf-04",
+      "reason": "ok",
+      "records": 4,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "704f6f169a5febfa8cd98ccad1603928b1e3a91970ea6c0a4b840ec8249817be",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2a629769a217e2779ce988c379c971c02deb2033a2f485362e29618942246f68",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "test",
+          "d267abe7bf9d047a4312df20d3b1b205b2a6db0b54016bb70182c5a00aea0ade",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "a2881e65ef31e4f9d34954f3d76059dc864814aed68fd4b7202aecc38179c702",
+          "3cf4ef9b2748c5cdf276c4c2a9d89fb82509410d0b8696c3d5d0292764505ed7"
+        ],
+        [
+          "edit",
+          "80d5ae5f89a1cc0a2aa259eafffe1a4450ab6924a5de782851bcb678d699f3de",
+          "d0a0fa45b66e1ef3d3f3387a52bff71aae46c5ed4e4d32eb3a81a83f1ae3edc8"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "d0a0fa45b66e1ef3d3f3387a52bff71aae46c5ed4e4d32eb3a81a83f1ae3edc8"
+        ],
+        [
+          "submit",
+          "afaaa4989a489b9fbe07ba303ed145b740b287ffedbe953ea78c4d0263352ba5",
+          "d0a0fa45b66e1ef3d3f3387a52bff71aae46c5ed4e4d32eb3a81a83f1ae3edc8"
+        ]
+      ],
+      "setup_ns": 33346700,
+      "steps": 7,
+      "submitted": true,
+      "to_grade_ms": 3836933.737,
+      "to_submission_ms": 3560264.921,
+      "tokens": {
+        "input_tokens": 265653,
+        "output_tokens": 933
+      },
+      "tool_ns": 2561104400,
+      "usd": "1.1556212",
+      "world": "vi-004"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 30253.0649,
+      "api_ms": 15683.093,
+      "body": "f0f1b5e36c2e9c92ad6ed786250be27b6aea0e47778c2af1b8092cfeeaf093c5",
+      "branch": "EMPTY",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 8479232500,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "d5e016e70c0bdf88c17dd89eea215cc1631367365422640a6825171a4836b173",
+      "last_action": "submit",
+      "memory_ns": 145200,
+      "patch": "a8eb98440c8eb080b2e9dd7592f61c7a5ef10c5b8795fa55f929d71c76076a42",
+      "project": "vf-05",
+      "reason": "ok",
+      "records": 0,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "a2b48c84bc80dbb1036a0d74147f80da7dee651b785db6b501c2ba30ee50af2b",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "19ecfc1ac2c70c2db01cb5ab505e028f63021a171558c8f792219564c838f1f2",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "3f9d2925135c690375506a8155f4c6a461175a22e7d85951c000f8c959a5da4a",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "61c2169702bfea47cc8c1d9feeaec4da951cb577639f60dfa7f8d4f16504794d",
+          "a8eb98440c8eb080b2e9dd7592f61c7a5ef10c5b8795fa55f929d71c76076a42"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "a8eb98440c8eb080b2e9dd7592f61c7a5ef10c5b8795fa55f929d71c76076a42"
+        ],
+        [
+          "submit",
+          "9b75a2dd06e839374e3a5d00b8eac618a8f4adaef1859185a7d424d9d1a9eae1",
+          "a8eb98440c8eb080b2e9dd7592f61c7a5ef10c5b8795fa55f929d71c76076a42"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 6,
+      "submitted": true,
+      "to_grade_ms": 3801905.7871,
+      "to_submission_ms": 3428904.8665,
+      "tokens": {
+        "input_tokens": 24245,
+        "output_tokens": 427
+      },
+      "tool_ns": 6090594200,
+      "usd": "0.0434728",
+      "world": "vi-005"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 35096.1296,
+      "api_ms": 19844.04,
+      "body": "59f794e2022e6bed6ebf7a8f2cd1f92f5711249d332b52595dedb5730e925235",
+      "branch": "FULL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 8187608800,
+      "history": "12bd42a8ca45671d743255e792604356a6b924cd7128444fb9f0496ff576d792",
+      "history_bytes": 380,
+      "label": "4beb1affa92fbcf8415a5cb2692c2d11f08a1ff1b027d7bd913adcaa7a6e29a6",
+      "last_action": "submit",
+      "memory_ns": 135631200,
+      "patch": "111871ec8f3e142bebaaeebed616099665b6864de45c0926e00ba2c5133137d9",
+      "project": "vf-05",
+      "reason": "ok",
+      "records": 4,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "a2b48c84bc80dbb1036a0d74147f80da7dee651b785db6b501c2ba30ee50af2b",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "19ecfc1ac2c70c2db01cb5ab505e028f63021a171558c8f792219564c838f1f2",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "3f9d2925135c690375506a8155f4c6a461175a22e7d85951c000f8c959a5da4a",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "f197d6e0732d37af8747ce9c08bbb3e08be8af84a7f6eb94ec2dd4270b6421de",
+          "111871ec8f3e142bebaaeebed616099665b6864de45c0926e00ba2c5133137d9"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "111871ec8f3e142bebaaeebed616099665b6864de45c0926e00ba2c5133137d9"
+        ],
+        [
+          "submit",
+          "f94042a7f58ae58c2633d5e6b3de698946b98554172911c1e6060d513c6fe6f5",
+          "111871ec8f3e142bebaaeebed616099665b6864de45c0926e00ba2c5133137d9"
+        ]
+      ],
+      "setup_ns": 110007600,
+      "steps": 6,
+      "submitted": true,
+      "to_grade_ms": 3808311.5336,
+      "to_submission_ms": 3427165.0485,
+      "tokens": {
+        "input_tokens": 24907,
+        "output_tokens": 694
+      },
+      "tool_ns": 6928849600,
+      "usd": "0.1543984",
+      "world": "vi-005"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 38575.983,
+      "api_ms": 24019.256,
+      "body": "f0f1b5e36c2e9c92ad6ed786250be27b6aea0e47778c2af1b8092cfeeaf093c5",
+      "branch": "LOCAL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 8084024500,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "03ed5654f8889ea9f5ebf95906c2f5fc5341c9fa5e2b625e1f52cb0f74dcaba0",
+      "last_action": "submit",
+      "memory_ns": 60810400,
+      "patch": "f7eed88b1d50e753fed23b9c950f7102b8da3cc3ee6cbd0348757f45daa6d567",
+      "project": "vf-05",
+      "reason": "ok",
+      "records": 0,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "a2b48c84bc80dbb1036a0d74147f80da7dee651b785db6b501c2ba30ee50af2b",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "19ecfc1ac2c70c2db01cb5ab505e028f63021a171558c8f792219564c838f1f2",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "3f9d2925135c690375506a8155f4c6a461175a22e7d85951c000f8c959a5da4a",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "4195df1584954d20fdf5ec5469bf9ebde878bcdaf2550e7770b72db69816c8ef",
+          "f7eed88b1d50e753fed23b9c950f7102b8da3cc3ee6cbd0348757f45daa6d567"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "f7eed88b1d50e753fed23b9c950f7102b8da3cc3ee6cbd0348757f45daa6d567"
+        ],
+        [
+          "submit",
+          "4d292e110e8fb26dbb89336bb4bf3f046ab06d05edeaba2c5442f1be368301f8",
+          "f7eed88b1d50e753fed23b9c950f7102b8da3cc3ee6cbd0348757f45daa6d567"
+        ]
+      ],
+      "setup_ns": 43684900,
+      "steps": 6,
+      "submitted": true,
+      "to_grade_ms": 3795991.5615,
+      "to_submission_ms": 3431426.2911,
+      "tokens": {
+        "input_tokens": 24231,
+        "output_tokens": 770
+      },
+      "tool_ns": 6411892100,
+      "usd": "0.1541472",
+      "world": "vi-005"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 31281.5082,
+      "api_ms": 17723.891,
+      "body": "92133987a9af1110f1fd0570ee88c05fe51826ba100c02fb4b411f7ce259a797",
+      "branch": "NOTE",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 6601753300,
+      "history": "ec1e75b2baf1a16122c9fd7e1e8d7e8d10ec54a8e3d641c891840cee37cdbca2",
+      "history_bytes": 380,
+      "label": "c429e309cd4b1f3e7e50183bc3696401e20ce7501a278a82d629d4b83feb2d18",
+      "last_action": "submit",
+      "memory_ns": 231200,
+      "patch": "fcfb8953028f8e777cb8ddbdae408650bb83d54147bfdea348fd7b37259930cf",
+      "project": "vf-05",
+      "reason": "ok",
+      "records": 4,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "a2b48c84bc80dbb1036a0d74147f80da7dee651b785db6b501c2ba30ee50af2b",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "19ecfc1ac2c70c2db01cb5ab505e028f63021a171558c8f792219564c838f1f2",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "3f9d2925135c690375506a8155f4c6a461175a22e7d85951c000f8c959a5da4a",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "3f5b92cdc33a4e80c382c82a7007856d883ec3e4b1540b7432ac25139b2342e1",
+          "fcfb8953028f8e777cb8ddbdae408650bb83d54147bfdea348fd7b37259930cf"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "fcfb8953028f8e777cb8ddbdae408650bb83d54147bfdea348fd7b37259930cf"
+        ],
+        [
+          "submit",
+          "4eee66de2794a37cde49d87b9807256b4ec883f39f77ef058c8496762d00efa9",
+          "fcfb8953028f8e777cb8ddbdae408650bb83d54147bfdea348fd7b37259930cf"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 6,
+      "submitted": true,
+      "to_grade_ms": 3789414.0432,
+      "to_submission_ms": 3432892.3868,
+      "tokens": {
+        "input_tokens": 24911,
+        "output_tokens": 590
+      },
+      "tool_ns": 6955632700,
+      "usd": "0.1502592",
+      "world": "vi-005"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 31062.1601,
+      "api_ms": 16123.827,
+      "body": "fab00f8c921a992da53849b99028289cdc9f5ca74659e8f5cf33a210799f9ad4",
+      "branch": "SQL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 8533762400,
+      "history": "6e4abb5edeffd5b5e57203e4b2d14f8bad07d9096dd8d26f693a8a3cb34c40bc",
+      "history_bytes": 380,
+      "label": "2cbfbfd85872330980a9cfbb32964c73c5b35443c512f9ed1e99100e38165524",
+      "last_action": "submit",
+      "memory_ns": 46872100,
+      "patch": "fe50bf6951bda06e4bbbbb295b45f75356681733398cbfd45e17b57f82b9bbf5",
+      "project": "vf-05",
+      "reason": "ok",
+      "records": 4,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "a2b48c84bc80dbb1036a0d74147f80da7dee651b785db6b501c2ba30ee50af2b",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "19ecfc1ac2c70c2db01cb5ab505e028f63021a171558c8f792219564c838f1f2",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "3f9d2925135c690375506a8155f4c6a461175a22e7d85951c000f8c959a5da4a",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "d3a6cbfd545a76b97376135910de0aa8c249059d1ffb92ad6fb743378b8c1ffd",
+          "fe50bf6951bda06e4bbbbb295b45f75356681733398cbfd45e17b57f82b9bbf5"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "fe50bf6951bda06e4bbbbb295b45f75356681733398cbfd45e17b57f82b9bbf5"
+        ],
+        [
+          "submit",
+          "49a30cb9a7c80728d5ed085f8f2acf9f95abbfff33538ee38bc5339c3ccfadf3",
+          "fe50bf6951bda06e4bbbbb295b45f75356681733398cbfd45e17b57f82b9bbf5"
+        ]
+      ],
+      "setup_ns": 38220000,
+      "steps": 6,
+      "submitted": true,
+      "to_grade_ms": 3815379.5902,
+      "to_submission_ms": 3425741.8462,
+      "tokens": {
+        "input_tokens": 24903,
+        "output_tokens": 480
+      },
+      "tool_ns": 6357698600,
+      "usd": "0.1458176",
+      "world": "vi-005"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 16413.484399999998,
+      "api_ms": 13686.003999999999,
+      "body": "9a520ef937ef559fbbf60f712276fbdc15a5a6589d0dd84e15866111cd251717",
+      "branch": "EMPTY",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1573302900,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "1d1fc9f1570f98e6d3062076d8797cd5bc8b9598b5cca46dfb7fa177fb94036c",
+      "last_action": "submit",
+      "memory_ns": 127100,
+      "patch": "af9dad234605b1ee21cafdeb8be7b5ddcb8d5f92f7f5a8467028862a1b86a521",
+      "project": "vf-06",
+      "reason": "ok",
+      "records": 0,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "3bd9500ca90ef1254722992ef654f77240799a791c605c9259d826101243a892",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2ca6dd64077b2ddbc84b48c9979b6c16b27bf30c48e9c697337664ebef36adc9",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "6da752d4c5ec24158f182959c23b5112b33ac934c77ccf17e3da5d79f59a39c5",
+          "af9dad234605b1ee21cafdeb8be7b5ddcb8d5f92f7f5a8467028862a1b86a521"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "af9dad234605b1ee21cafdeb8be7b5ddcb8d5f92f7f5a8467028862a1b86a521"
+        ],
+        [
+          "submit",
+          "541a617509ff1a4adc853272ae4070d5bc17cad65c602350e0e83283ca51a3f4",
+          "af9dad234605b1ee21cafdeb8be7b5ddcb8d5f92f7f5a8467028862a1b86a521"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 5,
+      "submitted": true,
+      "to_grade_ms": 3845429.1415,
+      "to_submission_ms": 3177175.4657,
+      "tokens": {
+        "input_tokens": 48503,
+        "output_tokens": 292
+      },
+      "tool_ns": 1154050400,
+      "usd": "0.1848108",
+      "world": "vi-006"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 16272.686099999999,
+      "api_ms": 13306.445,
+      "body": "80019e0ec41bff3d6c54a10d709c350d1609ccfee71091f8f88405f6f6323ad1",
+      "branch": "FULL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1651258100,
+      "history": "bda45d6b531723548c0a863d6a6bac4b55b2fa6188d8ee5de4f57764958783e7",
+      "history_bytes": 407,
+      "label": "4314017eea46f03e5e0b03309013fd3df60f776727f3013ff108d64b35a8ed94",
+      "last_action": "submit",
+      "memory_ns": 134888900,
+      "patch": "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55",
+      "project": "vf-06",
+      "reason": "ok",
+      "records": 4,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "3bd9500ca90ef1254722992ef654f77240799a791c605c9259d826101243a892",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2ca6dd64077b2ddbc84b48c9979b6c16b27bf30c48e9c697337664ebef36adc9",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "7026e88fb028bc4bbdcfcb20147d5cd5243174a7db1f3b9d96a784bad16c8095",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ],
+        [
+          "submit",
+          "f853f99b64893f0491e0181d70d7bd98467326189cd5ccb7c1467bb5a3d5abe4",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ]
+      ],
+      "setup_ns": 106020000,
+      "steps": 5,
+      "submitted": true,
+      "to_grade_ms": 3843049.934,
+      "to_submission_ms": 3181944.6553,
+      "tokens": {
+        "input_tokens": 49119,
+        "output_tokens": 300
+      },
+      "tool_ns": 1180094100,
+      "usd": "0.3297636",
+      "world": "vi-006"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 14335.338,
+      "api_ms": 11333.595,
+      "body": "9a520ef937ef559fbbf60f712276fbdc15a5a6589d0dd84e15866111cd251717",
+      "branch": "LOCAL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1753783700,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "484cf83e7124ff9a7c0e2edd46a6f1de04507eace07c6c7c7573306a4220f5e9",
+      "last_action": "submit",
+      "memory_ns": 65089300,
+      "patch": "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55",
+      "project": "vf-06",
+      "reason": "ok",
+      "records": 0,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "3bd9500ca90ef1254722992ef654f77240799a791c605c9259d826101243a892",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2ca6dd64077b2ddbc84b48c9979b6c16b27bf30c48e9c697337664ebef36adc9",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "7026e88fb028bc4bbdcfcb20147d5cd5243174a7db1f3b9d96a784bad16c8095",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ],
+        [
+          "submit",
+          "f853f99b64893f0491e0181d70d7bd98467326189cd5ccb7c1467bb5a3d5abe4",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ]
+      ],
+      "setup_ns": 47145000,
+      "steps": 5,
+      "submitted": true,
+      "to_grade_ms": 3843015.8266,
+      "to_submission_ms": 3183499.5165,
+      "tokens": {
+        "input_tokens": 48549,
+        "output_tokens": 245
+      },
+      "tool_ns": 1182870000,
+      "usd": "0.3242804",
+      "world": "vi-006"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 17339.8003,
+      "api_ms": 14648.802,
+      "body": "b22c314197ff01c40ae533e09d49e60ecf73a86070b57235fe611d9670b6654d",
+      "branch": "NOTE",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1600226000,
+      "history": "0848ae1dbb11aa9395562aab74983868944ffca2b9e2c5e9a2ed88d90303454b",
+      "history_bytes": 407,
+      "label": "49a51542af666913a8285b769299cdbdd32ca059fcbf7244c66fc531e26d54a1",
+      "last_action": "submit",
+      "memory_ns": 220200,
+      "patch": "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55",
+      "project": "vf-06",
+      "reason": "ok",
+      "records": 4,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "3bd9500ca90ef1254722992ef654f77240799a791c605c9259d826101243a892",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2ca6dd64077b2ddbc84b48c9979b6c16b27bf30c48e9c697337664ebef36adc9",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "7026e88fb028bc4bbdcfcb20147d5cd5243174a7db1f3b9d96a784bad16c8095",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ],
+        [
+          "submit",
+          "f853f99b64893f0491e0181d70d7bd98467326189cd5ccb7c1467bb5a3d5abe4",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 5,
+      "submitted": true,
+      "to_grade_ms": 3842623.045,
+      "to_submission_ms": 3184815.8034,
+      "tokens": {
+        "input_tokens": 49119,
+        "output_tokens": 306
+      },
+      "tool_ns": 1090552100,
+      "usd": "0.3300036",
+      "world": "vi-006"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 16358.0576,
+      "api_ms": 13602.196,
+      "body": "ba96cdf84df8b357ed0a7b0f5d994e8b6dd97f51af99349059430126db5e079b",
+      "branch": "SQL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1574045500,
+      "history": "b858ece3a3abc0f62e7f367dc9024cdb5395de8fc1b24fceb69eb14aed2dc14c",
+      "history_bytes": 407,
+      "label": "fd34920dd9c1c133e1fca019044906ca1c5253a86a195315f35d79b44a8afc5b",
+      "last_action": "submit",
+      "memory_ns": 50049200,
+      "patch": "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55",
+      "project": "vf-06",
+      "reason": "ok",
+      "records": 4,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "3bd9500ca90ef1254722992ef654f77240799a791c605c9259d826101243a892",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2ca6dd64077b2ddbc84b48c9979b6c16b27bf30c48e9c697337664ebef36adc9",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "7026e88fb028bc4bbdcfcb20147d5cd5243174a7db1f3b9d96a784bad16c8095",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ],
+        [
+          "submit",
+          "f853f99b64893f0491e0181d70d7bd98467326189cd5ccb7c1467bb5a3d5abe4",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ]
+      ],
+      "setup_ns": 41301700,
+      "steps": 5,
+      "submitted": true,
+      "to_grade_ms": 3845494.1738,
+      "to_submission_ms": 3178771.2841,
+      "tokens": {
+        "input_tokens": 49119,
+        "output_tokens": 327
+      },
+      "tool_ns": 1131766900,
+      "usd": "0.3308436",
+      "world": "vi-006"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 13138.247,
+      "api_ms": 9463.626,
+      "body": "96bf9c2d9aa53e856fb0452cf5eac401d29b079c5e1dd3dd38c90848856c7b88",
+      "branch": "EMPTY",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 2156339700,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "78baac9211b76df02cf5f7833f75e8ffdee202e41bcb1d6b066dc8823f5cf490",
+      "last_action": "submit",
+      "memory_ns": 124600,
+      "patch": "1b9ac832395de5b3f1051edfe02000a3b26ecd0c79f86737c644af689aee2771",
+      "project": "vf-07",
+      "reason": "ok",
+      "records": 0,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "092d843928f8ffa16536bd6e836c9d9425a90c813dba1ac795b15f392b678164",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "c658a5e4b93480c7e5c49228074a865d0757149ca26e6c244fb8df8bd47f12d8",
+          "1b9ac832395de5b3f1051edfe02000a3b26ecd0c79f86737c644af689aee2771"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "1b9ac832395de5b3f1051edfe02000a3b26ecd0c79f86737c644af689aee2771"
+        ],
+        [
+          "submit",
+          "d645b8025de0b1743a20eb024ea22eb22afc8d3c11245c7b767429b6357e318d",
+          "1b9ac832395de5b3f1051edfe02000a3b26ecd0c79f86737c644af689aee2771"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 4,
+      "submitted": true,
+      "to_grade_ms": 3852017.4726,
+      "to_submission_ms": 2788711.9483,
+      "tokens": {
+        "input_tokens": 8672,
+        "output_tokens": 211
+      },
+      "tool_ns": 1518156700,
+      "usd": "0.0472436",
+      "world": "vi-007"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 15200.472199999998,
+      "api_ms": 11668.833999999999,
+      "body": "4cac59d70b6eca41a5486825f9eeec5845c691d7237d2faac86dac66fa113720",
+      "branch": "FULL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 2088067000,
+      "history": "3051426e8ff5ef744cb9d9900182adf59e89e84e642de20afff513fb23194097",
+      "history_bytes": 398,
+      "label": "81339375d3044a2aed505d5a38f45aa4ce274253bf9f9664a92f9eb191566088",
+      "last_action": "submit",
+      "memory_ns": 136322600,
+      "patch": "452abfc4adae2e8b5e23e50c408e7ac447f53a9fe8f8b40b27b17280a1da4b82",
+      "project": "vf-07",
+      "reason": "ok",
+      "records": 4,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "092d843928f8ffa16536bd6e836c9d9425a90c813dba1ac795b15f392b678164",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "dd7529b8bbe2ddae9bd1955117cea95f1cd8d59ef960824636a374f016ee1903",
+          "452abfc4adae2e8b5e23e50c408e7ac447f53a9fe8f8b40b27b17280a1da4b82"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "452abfc4adae2e8b5e23e50c408e7ac447f53a9fe8f8b40b27b17280a1da4b82"
+        ],
+        [
+          "submit",
+          "b1697f63f5486470b302ebd79b921aa0dc16cbebb36624a62954ae97f7d039f1",
+          "452abfc4adae2e8b5e23e50c408e7ac447f53a9fe8f8b40b27b17280a1da4b82"
+        ]
+      ],
+      "setup_ns": 108016900,
+      "steps": 4,
+      "submitted": true,
+      "to_grade_ms": 3852479.686,
+      "to_submission_ms": 2787113.4328,
+      "tokens": {
+        "input_tokens": 9100,
+        "output_tokens": 179
+      },
+      "tool_ns": 1307248600,
+      "usd": "0.0717272",
+      "world": "vi-007"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 11745.953399999999,
+      "api_ms": 8198.295999999998,
+      "body": "96bf9c2d9aa53e856fb0452cf5eac401d29b079c5e1dd3dd38c90848856c7b88",
+      "branch": "LOCAL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 2045221200,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "43f14c780e7ef5c2c4c0e088dfe2f9c1cab2e93c6341bae2c4b5fee0f05c0286",
+      "last_action": "submit",
+      "memory_ns": 62836900,
+      "patch": "5659f40fdc795b4924071a1d9f19c485ed00e045822081e6a1ba92c83bd0a229",
+      "project": "vf-07",
+      "reason": "ok",
+      "records": 0,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "092d843928f8ffa16536bd6e836c9d9425a90c813dba1ac795b15f392b678164",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "6b2c7942bae2ecf68b79d54989ef5679972abba471e296b6b0a3e638608c5fc9",
+          "5659f40fdc795b4924071a1d9f19c485ed00e045822081e6a1ba92c83bd0a229"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "5659f40fdc795b4924071a1d9f19c485ed00e045822081e6a1ba92c83bd0a229"
+        ],
+        [
+          "submit",
+          "c53bf66143aefa02c09b4aa07d334727c18599ca98cfea8254bfcb020e7b6221",
+          "5659f40fdc795b4924071a1d9f19c485ed00e045822081e6a1ba92c83bd0a229"
+        ]
+      ],
+      "setup_ns": 44349400,
+      "steps": 4,
+      "submitted": true,
+      "to_grade_ms": 3845470.2051,
+      "to_submission_ms": 2799298.6106,
+      "tokens": {
+        "input_tokens": 8660,
+        "output_tokens": 176
+      },
+      "tool_ns": 1439599300,
+      "usd": "0.0684948",
+      "world": "vi-007"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 12250.889099999999,
+      "api_ms": 8621.993999999999,
+      "body": "61a3b33bed4d2dce5803c2f1ac1d1598258f425c2a96b9f667d0ce18b56a4e5d",
+      "branch": "NOTE",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 2235550200,
+      "history": "b4f7645cc6a6da500473cfb73af9c31c5b5a391202695edcc814b3d3df6ebf31",
+      "history_bytes": 398,
+      "label": "e8c3295267cb77ea29958df6358faf3df5dba42a8eb52dcdd96adbcf34bf6235",
+      "last_action": "submit",
+      "memory_ns": 221500,
+      "patch": "e6753cfbcd43dc515455fc8b6d95f285897533b06c3b2fbd399602e32d8b3686",
+      "project": "vf-07",
+      "reason": "ok",
+      "records": 4,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "092d843928f8ffa16536bd6e836c9d9425a90c813dba1ac795b15f392b678164",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "7cabd4aba39c7df2b2d2cc5e51dcc7c4d434d2c24d8cf5d31db668eeaf7d177e",
+          "e6753cfbcd43dc515455fc8b6d95f285897533b06c3b2fbd399602e32d8b3686"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "e6753cfbcd43dc515455fc8b6d95f285897533b06c3b2fbd399602e32d8b3686"
+        ],
+        [
+          "submit",
+          "b81bfc5d4ebeb43b120ceced57b98ac2e4d3e9cf02adcfc1e7f318d36bd7ddc3",
+          "e6753cfbcd43dc515455fc8b6d95f285897533b06c3b2fbd399602e32d8b3686"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 4,
+      "submitted": true,
+      "to_grade_ms": 3848529.3027,
+      "to_submission_ms": 2793552.7465,
+      "tokens": {
+        "input_tokens": 9104,
+        "output_tokens": 216
+      },
+      "tool_ns": 1393123400,
+      "usd": "0.0732472",
+      "world": "vi-007"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 13596.193,
+      "api_ms": 9609.979,
+      "body": "d0d1d910df6aaebbd40d55a0fd98cdefe328221b25709dc6fb85c8b74548d47b",
+      "branch": "SQL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 2385950500,
+      "history": "6d976d6af88e0e31c3a5f0caf5bb65792144bebf093eb555d4e01b982bb88bee",
+      "history_bytes": 398,
+      "label": "dd4ed6ac1d649258ef04e992f3acf48c330dac1305e2fe8bca1cbd6f0fc6c869",
+      "last_action": "submit",
+      "memory_ns": 41680000,
+      "patch": "3466db82108393dd2f6a39a51ce3fc3030d71faf26d5e5b3ece673fc36a3ac33",
+      "project": "vf-07",
+      "reason": "ok",
+      "records": 4,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "092d843928f8ffa16536bd6e836c9d9425a90c813dba1ac795b15f392b678164",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "36ff7edc18f539c941de36047578a237da2d5c4cb46cd7162e6a518ec73375bc",
+          "3466db82108393dd2f6a39a51ce3fc3030d71faf26d5e5b3ece673fc36a3ac33"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "3466db82108393dd2f6a39a51ce3fc3030d71faf26d5e5b3ece673fc36a3ac33"
+        ],
+        [
+          "submit",
+          "dcd426b7141c4719f9c441f6788a717a34698f20f9276e4b3e111bb90c84496c",
+          "3466db82108393dd2f6a39a51ce3fc3030d71faf26d5e5b3ece673fc36a3ac33"
+        ]
+      ],
+      "setup_ns": 33913700,
+      "steps": 4,
+      "submitted": true,
+      "to_grade_ms": 3847097.2038,
+      "to_submission_ms": 2796537.53,
+      "tokens": {
+        "input_tokens": 9110,
+        "output_tokens": 249
+      },
+      "tool_ns": 1558583500,
+      "usd": "0.0746272",
+      "world": "vi-007"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 14221.354500000001,
+      "api_ms": 11666.797,
+      "body": "8448c3f070c6d22d3e2822d8b54f0a032c8b8e9c9df9b40ae986ab5d657a87f9",
+      "branch": "EMPTY",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1529248600,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "22382e6c065e590e811c69584cb50874aaf8fd6f444c431a33620f9ec49a8770",
+      "last_action": "submit",
+      "memory_ns": 133800,
+      "patch": "8de79e234a99b66987110b0daef4a4aebe0bc01e69f7dfbb7ebf0b5070ee14d6",
+      "project": "vf-08",
+      "reason": "ok",
+      "records": 0,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "62ad66e7a79d274dd634ae3b1275834e77cddb2360667521f4b91770ba2cdc13",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "7ef9b3c9cbf56d1887f836414767342e9f7f3dae84fe4d74ed72179df432fee2",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "1721b9dfc51b833af9ea6302385bced18356c00058f43bf206513b15d653893b",
+          "8de79e234a99b66987110b0daef4a4aebe0bc01e69f7dfbb7ebf0b5070ee14d6"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "8de79e234a99b66987110b0daef4a4aebe0bc01e69f7dfbb7ebf0b5070ee14d6"
+        ],
+        [
+          "submit",
+          "5baed1183f52bd3112efbba1963d0d872b09b0925cbe4535737d94308b167deb",
+          "8de79e234a99b66987110b0daef4a4aebe0bc01e69f7dfbb7ebf0b5070ee14d6"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 5,
+      "submitted": true,
+      "to_grade_ms": 3853878.4096,
+      "to_submission_ms": 3151968.3307,
+      "tokens": {
+        "input_tokens": 10103,
+        "output_tokens": 228
+      },
+      "tool_ns": 1025175100,
+      "usd": "0.0552224",
+      "world": "vi-008"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 13844.955000000002,
+      "api_ms": 11209.783000000001,
+      "body": "54ef9d5ee967792d617d558b59a483fee489fc340f9e33e4aef4e2df30c83027",
+      "branch": "FULL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1453916100,
+      "history": "f6f35a3034748b69648cb5c6fda8af27d8dda08981437001ad910e8548c4ecb9",
+      "history_bytes": 345,
+      "label": "dc6cd3f28ba92052674de08b62a46f419fa30d7fbc2da676275b97a91e9c2162",
+      "last_action": "submit",
+      "memory_ns": 135669600,
+      "patch": "ab18319f0d6b46f193316b20884ae07d41db2c775d17a621d73c57506d278a13",
+      "project": "vf-08",
+      "reason": "ok",
+      "records": 4,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "62ad66e7a79d274dd634ae3b1275834e77cddb2360667521f4b91770ba2cdc13",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "7ef9b3c9cbf56d1887f836414767342e9f7f3dae84fe4d74ed72179df432fee2",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "9e305b04530be49be3289880116616648cc359b1f0967a8d840483a48dcd616d",
+          "ab18319f0d6b46f193316b20884ae07d41db2c775d17a621d73c57506d278a13"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "ab18319f0d6b46f193316b20884ae07d41db2c775d17a621d73c57506d278a13"
+        ],
+        [
+          "submit",
+          "92c4d6172a4fbd2f5e19f24fb061eea5edfaab57c977ef3892899147d21d5d9c",
+          "ab18319f0d6b46f193316b20884ae07d41db2c775d17a621d73c57506d278a13"
+        ]
+      ],
+      "setup_ns": 109147000,
+      "steps": 5,
+      "submitted": true,
+      "to_grade_ms": 3852207.9724,
+      "to_submission_ms": 3161220.0902,
+      "tokens": {
+        "input_tokens": 10625,
+        "output_tokens": 239
+      },
+      "tool_ns": 1045586300,
+      "usd": "0.0841608",
+      "world": "vi-008"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 14384.2485,
+      "api_ms": 11742.96,
+      "body": "8448c3f070c6d22d3e2822d8b54f0a032c8b8e9c9df9b40ae986ab5d657a87f9",
+      "branch": "LOCAL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1562436800,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "3273f761805acae55ee8eb85f9c40d5abd22169c55837eb84c90cc1361077ce5",
+      "last_action": "submit",
+      "memory_ns": 61536900,
+      "patch": "e00827c262639a3af1ff4efb3e603ab2fe07f8f4af54fa8b568ae51cfd88134f",
+      "project": "vf-08",
+      "reason": "ok",
+      "records": 0,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "62ad66e7a79d274dd634ae3b1275834e77cddb2360667521f4b91770ba2cdc13",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "7ef9b3c9cbf56d1887f836414767342e9f7f3dae84fe4d74ed72179df432fee2",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "679e769564ac26e36fcf827d3a57119e0d9166dd894bba0a9a66757b07ad4709",
+          "e00827c262639a3af1ff4efb3e603ab2fe07f8f4af54fa8b568ae51cfd88134f"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "e00827c262639a3af1ff4efb3e603ab2fe07f8f4af54fa8b568ae51cfd88134f"
+        ],
+        [
+          "submit",
+          "4ee1535fd3aa380a2ad76ab9272cd87eda8eacd3afdc75d928dce3f57fc481eb",
+          "e00827c262639a3af1ff4efb3e603ab2fe07f8f4af54fa8b568ae51cfd88134f"
+        ]
+      ],
+      "setup_ns": 43961600,
+      "steps": 5,
+      "submitted": true,
+      "to_grade_ms": 3853683.731,
+      "to_submission_ms": 3156203.946,
+      "tokens": {
+        "input_tokens": 10105,
+        "output_tokens": 279
+      },
+      "tool_ns": 1017314800,
+      "usd": "0.0819544",
+      "world": "vi-008"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 12785.1951,
+      "api_ms": 10210.298,
+      "body": "7e630f75881b0ad44d6b0231349e11900fb9ae038f84b96cee6ecc7dc39b77a9",
+      "branch": "NOTE",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1512524500,
+      "history": "44fb68bf749e197a15b65c5c53076005ab9e06253922bf7de04ea2fea5e33d0e",
+      "history_bytes": 345,
+      "label": "2ead4d339690c53131b65f642c9464768d12a8d2d3a983e70b57c55738b2bb6b",
+      "last_action": "submit",
+      "memory_ns": 229700,
+      "patch": "00b8b12c5c81f28d03b3dd6a734192733d2d43607bd9a9afe7b99dec20a2dee5",
+      "project": "vf-08",
+      "reason": "ok",
+      "records": 4,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "62ad66e7a79d274dd634ae3b1275834e77cddb2360667521f4b91770ba2cdc13",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "7ef9b3c9cbf56d1887f836414767342e9f7f3dae84fe4d74ed72179df432fee2",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "80883304b8e5f06ac43a0c8a194b25352e60e7d92350223e159b69a7bce5e1ee",
+          "00b8b12c5c81f28d03b3dd6a734192733d2d43607bd9a9afe7b99dec20a2dee5"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "00b8b12c5c81f28d03b3dd6a734192733d2d43607bd9a9afe7b99dec20a2dee5"
+        ],
+        [
+          "submit",
+          "0b41f70b2f992f270c7e98b82ccc968296ea77d1b91212b7e3c7cddf76cb9e2d",
+          "00b8b12c5c81f28d03b3dd6a734192733d2d43607bd9a9afe7b99dec20a2dee5"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 5,
+      "submitted": true,
+      "to_grade_ms": 3853583.502,
+      "to_submission_ms": 3154637.3279,
+      "tokens": {
+        "input_tokens": 10571,
+        "output_tokens": 217
+      },
+      "tool_ns": 1062142900,
+      "usd": "0.083000",
+      "world": "vi-008"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 14447.215199999999,
+      "api_ms": 11664.319,
+      "body": "d9ef3cc2cd9638642730fae44a83183f9d7ebb73bfcbc1a6ed4bef14ee5db764",
+      "branch": "SQL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1611888800,
+      "history": "19f3c04093a83e9d6892339c8a6624a0e544852841bd7d39fa2aff8287074aed",
+      "history_bytes": 345,
+      "label": "b2639ba55d8f01150a07e3b74447498349c21816ec608c74e324fa04252ea855",
+      "last_action": "submit",
+      "memory_ns": 46645300,
+      "patch": "00b8b12c5c81f28d03b3dd6a734192733d2d43607bd9a9afe7b99dec20a2dee5",
+      "project": "vf-08",
+      "reason": "ok",
+      "records": 4,
+      "role": "primary",
+      "sequence": [
+        [
+          "read",
+          "62ad66e7a79d274dd634ae3b1275834e77cddb2360667521f4b91770ba2cdc13",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "7ef9b3c9cbf56d1887f836414767342e9f7f3dae84fe4d74ed72179df432fee2",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "80883304b8e5f06ac43a0c8a194b25352e60e7d92350223e159b69a7bce5e1ee",
+          "00b8b12c5c81f28d03b3dd6a734192733d2d43607bd9a9afe7b99dec20a2dee5"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "00b8b12c5c81f28d03b3dd6a734192733d2d43607bd9a9afe7b99dec20a2dee5"
+        ],
+        [
+          "submit",
+          "0b41f70b2f992f270c7e98b82ccc968296ea77d1b91212b7e3c7cddf76cb9e2d",
+          "00b8b12c5c81f28d03b3dd6a734192733d2d43607bd9a9afe7b99dec20a2dee5"
+        ]
+      ],
+      "setup_ns": 38989700,
+      "steps": 5,
+      "submitted": true,
+      "to_grade_ms": 3854030.6185,
+      "to_submission_ms": 3150546.7982,
+      "tokens": {
+        "input_tokens": 10571,
+        "output_tokens": 226
+      },
+      "tool_ns": 1124362100,
+      "usd": "0.083360",
+      "world": "vi-008"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 36329.5202,
+      "api_ms": 30932.823,
+      "body": "c2c559933a8d0bb8afaa5b2e5a611b96013bf26d0c13ba7767e4bdd792aaead2",
+      "branch": "EMPTY",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 2802703800,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "b0f4895f97c1f638f03d979f3b56fff40c7c1d7a873ffdc3557c68cd8768638e",
+      "last_action": "submit",
+      "memory_ns": 137500,
+      "patch": "4195ebdcaf4a3ca83afe8e86bdf8987abec053018b7caa32e3a55e88d2da8dbd",
+      "project": "vf-03",
+      "reason": "ok",
+      "records": 0,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "ca8a4aaf869d8cf7500628e059a8b5195d36db3124cdd58b9a6e7b8d25898d8c",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "eda006a7f4f01866c9862845a54b2697c6beef2dc84a9e9098a16ac82e74b1db",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "363c110e498a8658ec414001019fc0c8e234597d0c6bfad8e08b3c4d19385319",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "29bb74c9d8e2bef97c91ff83c120f280003ede8c6bfa6226852fcc8e9621292e",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "e54b256a683eeabb3888e877c611eda48bdd14143f94eab49d536488f7118a13",
+          "2a42da055965a824940d362291723ba2f097b0f2c44fa59e0ae9244410c1b779"
+        ],
+        [
+          "edit",
+          "81e8f3faf1878005d8c04b547b70922b6abab4d3ba311d93b6da30e0cdbae057",
+          "4195ebdcaf4a3ca83afe8e86bdf8987abec053018b7caa32e3a55e88d2da8dbd"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "4195ebdcaf4a3ca83afe8e86bdf8987abec053018b7caa32e3a55e88d2da8dbd"
+        ],
+        [
+          "submit",
+          "a2140069eda20ead8d32443d5af72f00992882cab6363d8824b353cc239b9437",
+          "4195ebdcaf4a3ca83afe8e86bdf8987abec053018b7caa32e3a55e88d2da8dbd"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 8,
+      "submitted": true,
+      "to_grade_ms": 3833241.8449,
+      "to_submission_ms": 3632562.2793,
+      "tokens": {
+        "input_tokens": 123150,
+        "output_tokens": 1705
+      },
+      "tool_ns": 2593855900,
+      "usd": "0.0344566",
+      "world": "vi-003"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 28208.4267,
+      "api_ms": 22760.857,
+      "body": "b5b63a4000e9b3c09789594a0e412c10b76ff4eee5ef97790911b8a2153b1ae8",
+      "branch": "FULL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 2958046200,
+      "history": "dc4ad2411ce832c0a6a01d7321131fdd971f378f08c18891ca4457a165d0f24b",
+      "history_bytes": 515,
+      "label": "4fc893667e18bd984f5f3d9e7ae34f851db5cad9be448967a8dccbd81f334c5c",
+      "last_action": "submit",
+      "memory_ns": 144465100,
+      "patch": "0d25fe843d56d9d46b82fe8da6f06f94eb01e046d4cb9d82cc3f0f90e9baa782",
+      "project": "vf-03",
+      "reason": "ok",
+      "records": 4,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "ca8a4aaf869d8cf7500628e059a8b5195d36db3124cdd58b9a6e7b8d25898d8c",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "eda006a7f4f01866c9862845a54b2697c6beef2dc84a9e9098a16ac82e74b1db",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "363c110e498a8658ec414001019fc0c8e234597d0c6bfad8e08b3c4d19385319",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "29bb74c9d8e2bef97c91ff83c120f280003ede8c6bfa6226852fcc8e9621292e",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "b788dd70fbd5e5aa3d8ad5c8556b62752b02389249e7d1c3b0eacd21b4b2e0b3",
+          "2e4168370aef92d3e09821519a8dfb81bd4dd8872f01012c34fd6eb07375eee7"
+        ],
+        [
+          "edit",
+          "d2270bf61eec5e976889b8aa07479b2a37fd47c06075d0d95ccfdef62c6416c7",
+          "0d25fe843d56d9d46b82fe8da6f06f94eb01e046d4cb9d82cc3f0f90e9baa782"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "0d25fe843d56d9d46b82fe8da6f06f94eb01e046d4cb9d82cc3f0f90e9baa782"
+        ],
+        [
+          "submit",
+          "a514a7c1e09b1d069b054528b953b5291acb75dae1cca5b7041aee1e5d26bc2a",
+          "0d25fe843d56d9d46b82fe8da6f06f94eb01e046d4cb9d82cc3f0f90e9baa782"
+        ]
+      ],
+      "setup_ns": 113692600,
+      "steps": 8,
+      "submitted": true,
+      "to_grade_ms": 3826984.5596,
+      "to_submission_ms": 3640678.8719,
+      "tokens": {
+        "input_tokens": 124038,
+        "output_tokens": 1044
+      },
+      "tool_ns": 2345058400,
+      "usd": "0.1163776",
+      "world": "vi-003"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 36338.9104,
+      "api_ms": 31030.879,
+      "body": "c2c559933a8d0bb8afaa5b2e5a611b96013bf26d0c13ba7767e4bdd792aaead2",
+      "branch": "LOCAL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 2901141800,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "32c2d32b85f0faa05213e9c4bc99170fd644957d1d3eaaf1d31ef5eaa7907f4a",
+      "last_action": "submit",
+      "memory_ns": 57761400,
+      "patch": "0d25fe843d56d9d46b82fe8da6f06f94eb01e046d4cb9d82cc3f0f90e9baa782",
+      "project": "vf-03",
+      "reason": "ok",
+      "records": 0,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "ca8a4aaf869d8cf7500628e059a8b5195d36db3124cdd58b9a6e7b8d25898d8c",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "eda006a7f4f01866c9862845a54b2697c6beef2dc84a9e9098a16ac82e74b1db",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "363c110e498a8658ec414001019fc0c8e234597d0c6bfad8e08b3c4d19385319",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "29bb74c9d8e2bef97c91ff83c120f280003ede8c6bfa6226852fcc8e9621292e",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "b788dd70fbd5e5aa3d8ad5c8556b62752b02389249e7d1c3b0eacd21b4b2e0b3",
+          "2e4168370aef92d3e09821519a8dfb81bd4dd8872f01012c34fd6eb07375eee7"
+        ],
+        [
+          "edit",
+          "d2270bf61eec5e976889b8aa07479b2a37fd47c06075d0d95ccfdef62c6416c7",
+          "0d25fe843d56d9d46b82fe8da6f06f94eb01e046d4cb9d82cc3f0f90e9baa782"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "0d25fe843d56d9d46b82fe8da6f06f94eb01e046d4cb9d82cc3f0f90e9baa782"
+        ],
+        [
+          "submit",
+          "a514a7c1e09b1d069b054528b953b5291acb75dae1cca5b7041aee1e5d26bc2a",
+          "0d25fe843d56d9d46b82fe8da6f06f94eb01e046d4cb9d82cc3f0f90e9baa782"
+        ]
+      ],
+      "setup_ns": 42115900,
+      "steps": 8,
+      "submitted": true,
+      "to_grade_ms": 3828572.2565,
+      "to_submission_ms": 3639443.3291,
+      "tokens": {
+        "input_tokens": 123048,
+        "output_tokens": 1527
+      },
+      "tool_ns": 2349128200,
+      "usd": "0.1202856",
+      "world": "vi-003"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 29395.314100000003,
+      "api_ms": 24270.350000000002,
+      "body": "dce19376b5ea10942105eafa00c691bcab766aa2e8a16fb87ef9f223a87ee6d9",
+      "branch": "NOTE",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 2958957700,
+      "history": "a0f287ccfd21ddb9d833be12c63fc55f783571f9e789df3990d49a7cd6883da0",
+      "history_bytes": 515,
+      "label": "6d2f39026e7ceb26d6f7bf2b8889b073fe532e4bd0dbbe2fa9b43e98d90120ff",
+      "last_action": "submit",
+      "memory_ns": 224200,
+      "patch": "57d90e9826f1f076107b3be82cbe8411c4ef8fe224a0450f7c041816ba225094",
+      "project": "vf-03",
+      "reason": "ok",
+      "records": 4,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "ca8a4aaf869d8cf7500628e059a8b5195d36db3124cdd58b9a6e7b8d25898d8c",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "eda006a7f4f01866c9862845a54b2697c6beef2dc84a9e9098a16ac82e74b1db",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "363c110e498a8658ec414001019fc0c8e234597d0c6bfad8e08b3c4d19385319",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "29bb74c9d8e2bef97c91ff83c120f280003ede8c6bfa6226852fcc8e9621292e",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "ad3faf310c6f05440e5c6cf940b7522bd3712a7e07248a0e78ebae59c1e9b684",
+          "9274f5ad32d0b4542dfa741f2ec8e63ced3ae028d29438a84a1e01183c7032f6"
+        ],
+        [
+          "edit",
+          "ec111473159aaa475b3d36160e622a555ddc75d62fd7a5b3e6d06f582454f497",
+          "57d90e9826f1f076107b3be82cbe8411c4ef8fe224a0450f7c041816ba225094"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "57d90e9826f1f076107b3be82cbe8411c4ef8fe224a0450f7c041816ba225094"
+        ],
+        [
+          "submit",
+          "cad887cf344cdc9e8cbf9a3c8f894699b0aa8cf4bf08abcbfe80815625e63c2d",
+          "57d90e9826f1f076107b3be82cbe8411c4ef8fe224a0450f7c041816ba225094"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 8,
+      "submitted": true,
+      "to_grade_ms": 3831864.6555,
+      "to_submission_ms": 3633926.2351,
+      "tokens": {
+        "input_tokens": 124153,
+        "output_tokens": 1141
+      },
+      "tool_ns": 2165782200,
+      "usd": "0.1174719",
+      "world": "vi-003"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 35045.8997,
+      "api_ms": 29620.378,
+      "body": "7c4c863276afe72527f262d781fd087655b4e29f5beda519e157cb84d4a4513a",
+      "branch": "SQL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 2992437500,
+      "history": "f348d98c8cb85c3f6dc2299a5bd61faebace6b8eae362807f15c54854e7e6b93",
+      "history_bytes": 515,
+      "label": "b0b129e1cb142c51730f07bed57b316e05c2a9eb11dab70f6697445a13ce9775",
+      "last_action": "submit",
+      "memory_ns": 43045100,
+      "patch": "47878c2668116513439445a80b84173905a31aee6876eae7b114f21c576889e8",
+      "project": "vf-03",
+      "reason": "ok",
+      "records": 4,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "ca8a4aaf869d8cf7500628e059a8b5195d36db3124cdd58b9a6e7b8d25898d8c",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "eda006a7f4f01866c9862845a54b2697c6beef2dc84a9e9098a16ac82e74b1db",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "363c110e498a8658ec414001019fc0c8e234597d0c6bfad8e08b3c4d19385319",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "29bb74c9d8e2bef97c91ff83c120f280003ede8c6bfa6226852fcc8e9621292e",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "811c14c953aeaaad5fbaf8b10d6e26581066e700a1184b3afbd6edb88ee9f7d2",
+          "a7e151e65b6716c4216d5be49a44397b0a0d7415d0910ca7ca896a1514324a1e"
+        ],
+        [
+          "edit",
+          "db316701db73cc0ba59dbc66d93d8c18ad309c96df067066d1a8eaabe7d620c1",
+          "47878c2668116513439445a80b84173905a31aee6876eae7b114f21c576889e8"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "47878c2668116513439445a80b84173905a31aee6876eae7b114f21c576889e8"
+        ],
+        [
+          "submit",
+          "fafde6502931772ecfd074ba7c60d8a4dce818267626fff6aafc4c4e558da7b3",
+          "47878c2668116513439445a80b84173905a31aee6876eae7b114f21c576889e8"
+        ]
+      ],
+      "setup_ns": 35348900,
+      "steps": 8,
+      "submitted": true,
+      "to_grade_ms": 3832103.7756,
+      "to_submission_ms": 3637047.4424,
+      "tokens": {
+        "input_tokens": 124102,
+        "output_tokens": 1399
+      },
+      "tool_ns": 2390039100,
+      "usd": "0.1199988",
+      "world": "vi-003"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 112103.45000000001,
+      "api_ms": 107486.16600000001,
+      "body": "7e9f614fc6541609e9151474d0278d497a1fff7e5cdd6f458d468cbbc8b7cd07",
+      "branch": "EMPTY",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1858701800,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "bcc51fa7a43aa2fa08541948930100e852a8fb4bb6590762386b6cfe1284136d",
+      "last_action": "submit",
+      "memory_ns": 137600,
+      "patch": "bcf52323eb4b5287f848e350cf55cb70d9346ddeb25b9b5b670009af4cf780a6",
+      "project": "vf-04",
+      "reason": "ok",
+      "records": 0,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "704f6f169a5febfa8cd98ccad1603928b1e3a91970ea6c0a4b840ec8249817be",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2a629769a217e2779ce988c379c971c02deb2033a2f485362e29618942246f68",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "test",
+          "d267abe7bf9d047a4312df20d3b1b205b2a6db0b54016bb70182c5a00aea0ade",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "1de1cf6f81abe69485b66ab130c0528c67ada543f3ed2237b10fb5f7a13caf1b",
+          "7d9713f3df1e4a95526b45f661c3a692bc2173fae9f7bf36ab3595c32f50b72d"
+        ],
+        [
+          "edit",
+          "49353ac6d2914940a2d6a4bd56414966c6aef87d068f17cd2a9529789b228942",
+          "decc31f42cc1a3a62a4521a1ba1115468981c2fa7dc133093444f7d5648b318b"
+        ],
+        [
+          "edit",
+          "f3a8efe3a8c519b88f876d664b34f9332b801668a44f76d6d90d2d909d9f9d21",
+          "1b1170a702024844c974add3ec68023d8735052dfda6db5848272176b346ce60"
+        ],
+        [
+          "edit",
+          "a1c951e8dec9c80c2c53da18b475f601f91d75a538430dbfd93bf745c93b400f",
+          "bcf52323eb4b5287f848e350cf55cb70d9346ddeb25b9b5b670009af4cf780a6"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "bcf52323eb4b5287f848e350cf55cb70d9346ddeb25b9b5b670009af4cf780a6"
+        ],
+        [
+          "submit",
+          "7a84d936a8248d076b5345a5e34eebf9428e11a4a36d5683c5177bbf1257f69a",
+          "bcf52323eb4b5287f848e350cf55cb70d9346ddeb25b9b5b670009af4cf780a6"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 9,
+      "submitted": true,
+      "to_grade_ms": 3841797.4727,
+      "to_submission_ms": 3703668.9378,
+      "tokens": {
+        "input_tokens": 370878,
+        "output_tokens": 7419
+      },
+      "tool_ns": 2758444600,
+      "usd": "0.1182894",
+      "world": "vi-004"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 104345.3393,
+      "api_ms": 99592.244,
+      "body": "748dcc29ccd013ddb477f9cef0499ed1fa21f06241dd31f248094237507b0f29",
+      "branch": "FULL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 2023313200,
+      "history": "4dab194c0983628eb0fbaf47e4d75a709ebeacfbecd3d0fa54e2060831ea134a",
+      "history_bytes": 416,
+      "label": "8c971231378f19badd2f3c3829d3fd7ba96aee8e874385e0db7930be573c4f62",
+      "last_action": "submit",
+      "memory_ns": 132795600,
+      "patch": "7fe10f84ab8d535a09a2b263793d37559056533db4ad5ec1f336ac6c5f9ba546",
+      "project": "vf-04",
+      "reason": "ok",
+      "records": 4,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "704f6f169a5febfa8cd98ccad1603928b1e3a91970ea6c0a4b840ec8249817be",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2a629769a217e2779ce988c379c971c02deb2033a2f485362e29618942246f68",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "test",
+          "d267abe7bf9d047a4312df20d3b1b205b2a6db0b54016bb70182c5a00aea0ade",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "1de1cf6f81abe69485b66ab130c0528c67ada543f3ed2237b10fb5f7a13caf1b",
+          "7d9713f3df1e4a95526b45f661c3a692bc2173fae9f7bf36ab3595c32f50b72d"
+        ],
+        [
+          "edit",
+          "46d76d50e57d404ac779aeb6123987edc1f83059c1952ed0731e6c522bcfc4cb",
+          "fd9c236f12e8acc0f3edcf660ff5aac6af1e81b591208c8ca7949fdbce74e185"
+        ],
+        [
+          "edit",
+          "f3a8efe3a8c519b88f876d664b34f9332b801668a44f76d6d90d2d909d9f9d21",
+          "2c448222562d77462034b4eab2b42587926becdae961a90a7f998cf28f6fc83a"
+        ],
+        [
+          "edit",
+          "84b0d851293d5937eaf3a640a606ef1d9a290b84f708db9caaeea5dac94b447d",
+          "7fe10f84ab8d535a09a2b263793d37559056533db4ad5ec1f336ac6c5f9ba546"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "7fe10f84ab8d535a09a2b263793d37559056533db4ad5ec1f336ac6c5f9ba546"
+        ],
+        [
+          "submit",
+          "076b0ec1e5d024e78de1d26ac0d70f2212b8a642da96523cfd3994c67412761e",
+          "7fe10f84ab8d535a09a2b263793d37559056533db4ad5ec1f336ac6c5f9ba546"
+        ]
+      ],
+      "setup_ns": 105769500,
+      "steps": 9,
+      "submitted": true,
+      "to_grade_ms": 3838391.1342,
+      "to_submission_ms": 3708771.9159,
+      "tokens": {
+        "input_tokens": 371906,
+        "output_tokens": 6641
+      },
+      "tool_ns": 2596986500,
+      "usd": "0.3590320",
+      "world": "vi-004"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 70739.8271,
+      "api_ms": 66422.065,
+      "body": "7e9f614fc6541609e9151474d0278d497a1fff7e5cdd6f458d468cbbc8b7cd07",
+      "branch": "LOCAL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1780558800,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "fe551b3676d3570f79227e38783ac21e8d34162d6302bc9768026c36522e2761",
+      "last_action": "submit",
+      "memory_ns": 62681000,
+      "patch": "2574b6e09702f8b9ecef18e07b11ebb9eb688cb476ac183867176b51101e4a6e",
+      "project": "vf-04",
+      "reason": "ok",
+      "records": 0,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "704f6f169a5febfa8cd98ccad1603928b1e3a91970ea6c0a4b840ec8249817be",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2a629769a217e2779ce988c379c971c02deb2033a2f485362e29618942246f68",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "test",
+          "d267abe7bf9d047a4312df20d3b1b205b2a6db0b54016bb70182c5a00aea0ade",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "1755f6e3f443bc659eca9e01645449759b53fa3e1ceefedf1a2c70654721a0d0",
+          "61d4095ee4d9a99da9a4e6d3b65a672c189991c8ccf28f11c9c3529365e841e2"
+        ],
+        [
+          "edit",
+          "5930a3ac69f3f4eb3e5e1d4dfdc7f69e9fa16424e0c977027f66cc3c62b11e46",
+          "2574b6e09702f8b9ecef18e07b11ebb9eb688cb476ac183867176b51101e4a6e"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "2574b6e09702f8b9ecef18e07b11ebb9eb688cb476ac183867176b51101e4a6e"
+        ],
+        [
+          "read",
+          "d76b44e3edfd88b3680b8141ef16a4a1381aa1b2537378933815cd2546922006",
+          "2574b6e09702f8b9ecef18e07b11ebb9eb688cb476ac183867176b51101e4a6e"
+        ],
+        [
+          "submit",
+          "35c943b9eb006c082c65a578ff22fb75026d53b8e81992f4bdd2a1e254b4561f",
+          "2574b6e09702f8b9ecef18e07b11ebb9eb688cb476ac183867176b51101e4a6e"
+        ]
+      ],
+      "setup_ns": 42235200,
+      "steps": 8,
+      "submitted": true,
+      "to_grade_ms": 3841038.2585,
+      "to_submission_ms": 3622544.0427,
+      "tokens": {
+        "input_tokens": 321908,
+        "output_tokens": 4286
+      },
+      "tool_ns": 2474522300,
+      "usd": "0.3377265",
+      "world": "vi-004"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 86149.95,
+      "api_ms": 81675.795,
+      "body": "61bb175b795fe205a8a5ce659af17a15ad7961f7c4cc1f5171b134bd653f3ab7",
+      "branch": "NOTE",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1840350700,
+      "history": "6b0d2ece3c9599a6745fd949dcecec1dc082e6919d37139c5d3f7a93e144f2a7",
+      "history_bytes": 416,
+      "label": "3e30cbdd066aa19637d205c58b4dd797e64b4a327645811778d7082a2e6b8a3b",
+      "last_action": "submit",
+      "memory_ns": 172500,
+      "patch": "c2e53c13eaa8778f26bcab74bcefc31c8586059cb57bfcf0ffc807d3bb8ae03e",
+      "project": "vf-04",
+      "reason": "ok",
+      "records": 4,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "704f6f169a5febfa8cd98ccad1603928b1e3a91970ea6c0a4b840ec8249817be",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2a629769a217e2779ce988c379c971c02deb2033a2f485362e29618942246f68",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "test",
+          "d267abe7bf9d047a4312df20d3b1b205b2a6db0b54016bb70182c5a00aea0ade",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "f3a8efe3a8c519b88f876d664b34f9332b801668a44f76d6d90d2d909d9f9d21",
+          "1c6b7454bf4df0a453bb1da8df3e9beab0eadb1c0ad6fc872a5c73d88427f472"
+        ],
+        [
+          "edit",
+          "07f9fa4233163fe731e313d256609494a86b75de7725b3e73e394c509932106c",
+          "b6437ba8828ab595a4e9b4221aa38484acae8586741935e21ef48313fcb15420"
+        ],
+        [
+          "edit",
+          "1de1cf6f81abe69485b66ab130c0528c67ada543f3ed2237b10fb5f7a13caf1b",
+          "50e90b7d22525a872bba7281ed302800633bd8352a2be33bd915ad9d24038523"
+        ],
+        [
+          "edit",
+          "d8d25e11584f42249e1ceba6293b75284c929318f42d63507b1118102238a52b",
+          "c2e53c13eaa8778f26bcab74bcefc31c8586059cb57bfcf0ffc807d3bb8ae03e"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "c2e53c13eaa8778f26bcab74bcefc31c8586059cb57bfcf0ffc807d3bb8ae03e"
+        ],
+        [
+          "submit",
+          "06d627e705dfd72e3023311e1ebe9aeab288d315f4b6d4d143125cd9d5daac05",
+          "c2e53c13eaa8778f26bcab74bcefc31c8586059cb57bfcf0ffc807d3bb8ae03e"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 9,
+      "submitted": true,
+      "to_grade_ms": 3840306.52,
+      "to_submission_ms": 3705577.952,
+      "tokens": {
+        "input_tokens": 371898,
+        "output_tokens": 5365
+      },
+      "tool_ns": 2633631800,
+      "usd": "0.3462688",
+      "world": "vi-004"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 129213.85840000001,
+      "api_ms": 124915.02600000001,
+      "body": "0f3459ced14872d7c07ae37d16092cb6363d8240af620a109d58918258068ce1",
+      "branch": "SQL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1839248000,
+      "history": "f43c63b4610d4b640134c1b5a2bfbe2845beef9c3ca2bbfee3fd42562786c4f1",
+      "history_bytes": 416,
+      "label": "0d5585424be48b2538c461b9cc40c5cdf54696796ddeae05dcdc50d4ba0ee1f8",
+      "last_action": "submit",
+      "memory_ns": 47688600,
+      "patch": "0441ad38f9a420924211d88589e2fc61976ab2e98b22a911acbfc3714ad1732c",
+      "project": "vf-04",
+      "reason": "ok",
+      "records": 4,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "704f6f169a5febfa8cd98ccad1603928b1e3a91970ea6c0a4b840ec8249817be",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2a629769a217e2779ce988c379c971c02deb2033a2f485362e29618942246f68",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "test",
+          "d267abe7bf9d047a4312df20d3b1b205b2a6db0b54016bb70182c5a00aea0ade",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "1de1cf6f81abe69485b66ab130c0528c67ada543f3ed2237b10fb5f7a13caf1b",
+          "7d9713f3df1e4a95526b45f661c3a692bc2173fae9f7bf36ab3595c32f50b72d"
+        ],
+        [
+          "edit",
+          "f3a8efe3a8c519b88f876d664b34f9332b801668a44f76d6d90d2d909d9f9d21",
+          "b1d0461f3cc7c1068b0bf8d7279b127d26395c5234971f315175a83fe655409d"
+        ],
+        [
+          "edit",
+          "c4d0c22259451ba5d2abcbfa41e7e4a30bc9c83cca270d9bbf1e0af0ad932ea3",
+          "28780da87b0dbd38c4d4b60397c08402b6f6e7141a71384c7efb35c2a1ffa462"
+        ],
+        [
+          "edit",
+          "dda72f521a8b38dd10889f486728f136a060af96562a512d40410ddf3f18ddf1",
+          "0441ad38f9a420924211d88589e2fc61976ab2e98b22a911acbfc3714ad1732c"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "0441ad38f9a420924211d88589e2fc61976ab2e98b22a911acbfc3714ad1732c"
+        ],
+        [
+          "submit",
+          "30f02e3bd9a9876a5bb63558102b6d26d8ba3873b6f3959a5361f8af359a0643",
+          "0441ad38f9a420924211d88589e2fc61976ab2e98b22a911acbfc3714ad1732c"
+        ]
+      ],
+      "setup_ns": 39737800,
+      "steps": 9,
+      "submitted": true,
+      "to_grade_ms": 3839180.7402,
+      "to_submission_ms": 3707861.9346,
+      "tokens": {
+        "input_tokens": 371804,
+        "output_tokens": 8543
+      },
+      "tool_ns": 2411895800,
+      "usd": "0.3780514",
+      "world": "vi-004"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 65688.57579999999,
+      "api_ms": 52023.63899999999,
+      "body": "cb3abd436ba18ac0572b417ccfbc33d9376290f7e4e9ea054b129085ee1453e8",
+      "branch": "EMPTY",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 8356874500,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "a9053e9f9a754db0d706c64e65f90485c5bd3571a078babea9f0bebc7ad77bbd",
+      "last_action": "submit",
+      "memory_ns": 134000,
+      "patch": "33098f850b04e8f1a0a4919ffffafec1171bc5ad583c6d38dbc3794e17f7d96c",
+      "project": "vf-05",
+      "reason": "ok",
+      "records": 0,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "a2b48c84bc80dbb1036a0d74147f80da7dee651b785db6b501c2ba30ee50af2b",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "61ce2c46349d094a77cc9b0200c34f3a23b761ac3bf94c4c0a74900ac9e74da9",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "19ecfc1ac2c70c2db01cb5ab505e028f63021a171558c8f792219564c838f1f2",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2b3ff8e6ba145aeb93967c4e2ed5bdf182595db3f2a23845ed34fa3cedf5aa6c",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "3f9d2925135c690375506a8155f4c6a461175a22e7d85951c000f8c959a5da4a",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "d27252f2b6dca40a983ef982956cd1b19b8ef941bc33610289163d18de10cda4",
+          "33098f850b04e8f1a0a4919ffffafec1171bc5ad583c6d38dbc3794e17f7d96c"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "33098f850b04e8f1a0a4919ffffafec1171bc5ad583c6d38dbc3794e17f7d96c"
+        ],
+        [
+          "read",
+          "d8b13f6b73a72140b8dbd495020c41b2dc56ac463eaca130a6256858166a845f",
+          "33098f850b04e8f1a0a4919ffffafec1171bc5ad583c6d38dbc3794e17f7d96c"
+        ],
+        [
+          "submit",
+          "3d94978888d2212f1af8dbac28fad113d71e17760c3621d2061a5c7a6325028c",
+          "33098f850b04e8f1a0a4919ffffafec1171bc5ad583c6d38dbc3794e17f7d96c"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 9,
+      "submitted": true,
+      "to_grade_ms": 3763582.8992,
+      "to_submission_ms": 3746987.3147,
+      "tokens": {
+        "input_tokens": 43316,
+        "output_tokens": 2883
+      },
+      "tool_ns": 5307928300,
+      "usd": "0.0607358",
+      "world": "vi-005"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 49620.362,
+      "api_ms": 36775.551,
+      "body": "360341d1a59d7feb51e0be7db8bd1ab5ee08c0e7fab0a9c10fc96a4b77cc538b",
+      "branch": "FULL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 7044506600,
+      "history": "12bd42a8ca45671d743255e792604356a6b924cd7128444fb9f0496ff576d792",
+      "history_bytes": 380,
+      "label": "9a0586fba01fa6af2a6ccabb4ec60cc9ed43133e9c2e5a3a5db693dfdc2be0f8",
+      "last_action": "submit",
+      "memory_ns": 146977000,
+      "patch": "82e885bd30f62c365c159a8f092be9dd8eaa85c8db91ef7a3b99b20f810b8f86",
+      "project": "vf-05",
+      "reason": "ok",
+      "records": 4,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "a2b48c84bc80dbb1036a0d74147f80da7dee651b785db6b501c2ba30ee50af2b",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "19ecfc1ac2c70c2db01cb5ab505e028f63021a171558c8f792219564c838f1f2",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "3f9d2925135c690375506a8155f4c6a461175a22e7d85951c000f8c959a5da4a",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "61ce2c46349d094a77cc9b0200c34f3a23b761ac3bf94c4c0a74900ac9e74da9",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2b3ff8e6ba145aeb93967c4e2ed5bdf182595db3f2a23845ed34fa3cedf5aa6c",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "faaf01b7e42b1ad965e3c7083aac160654255aea09d3e728e6e3c7ee6c9efc58",
+          "82e885bd30f62c365c159a8f092be9dd8eaa85c8db91ef7a3b99b20f810b8f86"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "82e885bd30f62c365c159a8f092be9dd8eaa85c8db91ef7a3b99b20f810b8f86"
+        ],
+        [
+          "submit",
+          "6dea5cd19b7c4ca1d5ee0ba78c8cd01aac51b0a87feeb0b81b59445c4ab49bcd",
+          "82e885bd30f62c365c159a8f092be9dd8eaa85c8db91ef7a3b99b20f810b8f86"
+        ]
+      ],
+      "setup_ns": 108272600,
+      "steps": 8,
+      "submitted": true,
+      "to_grade_ms": 3776967.178,
+      "to_submission_ms": 3656022.0455,
+      "tokens": {
+        "input_tokens": 38864,
+        "output_tokens": 2173
+      },
+      "tool_ns": 5653327400,
+      "usd": "0.0580875",
+      "world": "vi-005"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 61485.5211,
+      "api_ms": 44054.749,
+      "body": "cb3abd436ba18ac0572b417ccfbc33d9376290f7e4e9ea054b129085ee1453e8",
+      "branch": "LOCAL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 11517852600,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "f2898b4c975c40938476ae225b0b7f9936c9cc1eb3d36ea510f916536ae75b90",
+      "last_action": "submit",
+      "memory_ns": 72899300,
+      "patch": "95691cabc9f50fad89ebb6aad65ac39658eadc5c124b70da3eeab58f92c58ddf",
+      "project": "vf-05",
+      "reason": "ok",
+      "records": 0,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "a2b48c84bc80dbb1036a0d74147f80da7dee651b785db6b501c2ba30ee50af2b",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "19ecfc1ac2c70c2db01cb5ab505e028f63021a171558c8f792219564c838f1f2",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "3f9d2925135c690375506a8155f4c6a461175a22e7d85951c000f8c959a5da4a",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2b3ff8e6ba145aeb93967c4e2ed5bdf182595db3f2a23845ed34fa3cedf5aa6c",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "61ce2c46349d094a77cc9b0200c34f3a23b761ac3bf94c4c0a74900ac9e74da9",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "d9853ee1ceddd5a497012ada797ab03e99279956f9979fdc5b5d227929275b39",
+          "95691cabc9f50fad89ebb6aad65ac39658eadc5c124b70da3eeab58f92c58ddf"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "95691cabc9f50fad89ebb6aad65ac39658eadc5c124b70da3eeab58f92c58ddf"
+        ],
+        [
+          "submit",
+          "56dd35ddb185f483eb437b0dc8a4b77b254822309a64c52d66f61e7249bb736e",
+          "95691cabc9f50fad89ebb6aad65ac39658eadc5c124b70da3eeab58f92c58ddf"
+        ]
+      ],
+      "setup_ns": 54683000,
+      "steps": 8,
+      "submitted": true,
+      "to_grade_ms": 3772422.5854,
+      "to_submission_ms": 3658460.497,
+      "tokens": {
+        "input_tokens": 38546,
+        "output_tokens": 2486
+      },
+      "tool_ns": 5840020200,
+      "usd": "0.0565065",
+      "world": "vi-005"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 37016.9013,
+      "api_ms": 21839.948999999997,
+      "body": "53b6160c413ddb7cfb40124175d4b046b3eed5ba21a73962e8cbefdb933ece31",
+      "branch": "NOTE",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 8771522900,
+      "history": "ec1e75b2baf1a16122c9fd7e1e8d7e8d10ec54a8e3d641c891840cee37cdbca2",
+      "history_bytes": 380,
+      "label": "89429539feb65c73962d181e61d511c50bf049f59b152be3616007927ecd0dd0",
+      "last_action": "submit",
+      "memory_ns": 225700,
+      "patch": "32d956d865119c2059fc6d8f1839bf96ec8c61272b318a25fe595c0616b1fb90",
+      "project": "vf-05",
+      "reason": "ok",
+      "records": 4,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "a2b48c84bc80dbb1036a0d74147f80da7dee651b785db6b501c2ba30ee50af2b",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "19ecfc1ac2c70c2db01cb5ab505e028f63021a171558c8f792219564c838f1f2",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "3f9d2925135c690375506a8155f4c6a461175a22e7d85951c000f8c959a5da4a",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "b00838cebc6dec53b8ec675475725e735def5e6f4a6bca81c2f5e55ba9d6891e",
+          "32d956d865119c2059fc6d8f1839bf96ec8c61272b318a25fe595c0616b1fb90"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "32d956d865119c2059fc6d8f1839bf96ec8c61272b318a25fe595c0616b1fb90"
+        ],
+        [
+          "submit",
+          "14501bf56238770d4254ad89fd862edcbe75889b5e01ed959aa0369731d3878c",
+          "32d956d865119c2059fc6d8f1839bf96ec8c61272b318a25fe595c0616b1fb90"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 6,
+      "submitted": true,
+      "to_grade_ms": 3822433.287,
+      "to_submission_ms": 3424068.7535,
+      "tokens": {
+        "input_tokens": 25213,
+        "output_tokens": 1274
+      },
+      "tool_ns": 6405203700,
+      "usd": "0.0447694",
+      "world": "vi-005"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 39023.12330000001,
+      "api_ms": 25108.996000000003,
+      "body": "6bb12812970eb3e2551d2c99c0c499c8b9e0e9512ffb19acf31fd32dd70fdb23",
+      "branch": "SQL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 8252970900,
+      "history": "6e4abb5edeffd5b5e57203e4b2d14f8bad07d9096dd8d26f693a8a3cb34c40bc",
+      "history_bytes": 380,
+      "label": "b495caf5fa11dc208a1b1f90d5e44337b3a67d722752835650c31213fccabe36",
+      "last_action": "submit",
+      "memory_ns": 44810800,
+      "patch": "ac09c10d1c4dd170e8de30f3708d96b4bce7dc95971fccc4c9e5fd3fe216d5de",
+      "project": "vf-05",
+      "reason": "ok",
+      "records": 4,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "a2b48c84bc80dbb1036a0d74147f80da7dee651b785db6b501c2ba30ee50af2b",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "19ecfc1ac2c70c2db01cb5ab505e028f63021a171558c8f792219564c838f1f2",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "3f9d2925135c690375506a8155f4c6a461175a22e7d85951c000f8c959a5da4a",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2b3ff8e6ba145aeb93967c4e2ed5bdf182595db3f2a23845ed34fa3cedf5aa6c",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "b8f12ebcc3e3123246e2684978a57321e67e905f04a04fa9c33db2c506ade791",
+          "ac09c10d1c4dd170e8de30f3708d96b4bce7dc95971fccc4c9e5fd3fe216d5de"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "ac09c10d1c4dd170e8de30f3708d96b4bce7dc95971fccc4c9e5fd3fe216d5de"
+        ],
+        [
+          "submit",
+          "b20aa20b3ad8c9b3d177769c076949fe39614a9c3fc7135354381e162a01c485",
+          "ac09c10d1c4dd170e8de30f3708d96b4bce7dc95971fccc4c9e5fd3fe216d5de"
+        ]
+      ],
+      "setup_ns": 36195400,
+      "steps": 7,
+      "submitted": true,
+      "to_grade_ms": 3783906.6373,
+      "to_submission_ms": 3576273.034,
+      "tokens": {
+        "input_tokens": 32876,
+        "output_tokens": 1403
+      },
+      "tool_ns": 5616345600,
+      "usd": "0.0490512",
+      "world": "vi-005"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 17968.639,
+      "api_ms": 15300.082999999999,
+      "body": "735194def3aba4fb8510a031505dd8da24562cf1064439e67876b96d8e7312a1",
+      "branch": "EMPTY",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1543730200,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "00d16520bc258ece468b848f55e6bf56bcbafec6939c3c70a094c81865da514f",
+      "last_action": "submit",
+      "memory_ns": 132200,
+      "patch": "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55",
+      "project": "vf-06",
+      "reason": "ok",
+      "records": 0,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "3bd9500ca90ef1254722992ef654f77240799a791c605c9259d826101243a892",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2ca6dd64077b2ddbc84b48c9979b6c16b27bf30c48e9c697337664ebef36adc9",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "7026e88fb028bc4bbdcfcb20147d5cd5243174a7db1f3b9d96a784bad16c8095",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ],
+        [
+          "submit",
+          "f853f99b64893f0491e0181d70d7bd98467326189cd5ccb7c1467bb5a3d5abe4",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 5,
+      "submitted": true,
+      "to_grade_ms": 3843129.5186,
+      "to_submission_ms": 3180521.1259,
+      "tokens": {
+        "input_tokens": 48909,
+        "output_tokens": 864
+      },
+      "tool_ns": 1124693600,
+      "usd": "0.0163961",
+      "world": "vi-006"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 32882.5448,
+      "api_ms": 28623.7,
+      "body": "97da90da8a42dd2005b7676a9f9106b680121d2d28c466e4796bce4a5057db16",
+      "branch": "FULL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1828164400,
+      "history": "bda45d6b531723548c0a863d6a6bac4b55b2fa6188d8ee5de4f57764958783e7",
+      "history_bytes": 407,
+      "label": "33ef62d8513b5c2c631f0f998cc623ea84dbe0aa07aafea9507fc865de5b07b8",
+      "last_action": "submit",
+      "memory_ns": 155477800,
+      "patch": "70d0f9f57eac658c3065d27245c175b0d84f6e08d798b335ad62755a2490ce91",
+      "project": "vf-06",
+      "reason": "ok",
+      "records": 4,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "3bd9500ca90ef1254722992ef654f77240799a791c605c9259d826101243a892",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2ca6dd64077b2ddbc84b48c9979b6c16b27bf30c48e9c697337664ebef36adc9",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "test",
+          "d267abe7bf9d047a4312df20d3b1b205b2a6db0b54016bb70182c5a00aea0ade",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "6166b5b48aa37a80e5668df8b5cc02725c52e0c7a8cd60a9dbfbd2f3857e9c7b",
+          "70d0f9f57eac658c3065d27245c175b0d84f6e08d798b335ad62755a2490ce91"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "70d0f9f57eac658c3065d27245c175b0d84f6e08d798b335ad62755a2490ce91"
+        ],
+        [
+          "submit",
+          "c6a3ed0bfb707db91fd8f1f1967a6abc7629e13b8c417632760de8dbe266f495",
+          "70d0f9f57eac658c3065d27245c175b0d84f6e08d798b335ad62755a2490ce91"
+        ]
+      ],
+      "setup_ns": 127083800,
+      "steps": 6,
+      "submitted": true,
+      "to_grade_ms": 3844430.9354,
+      "to_submission_ms": 3398571.5749,
+      "tokens": {
+        "input_tokens": 64716,
+        "output_tokens": 1599
+      },
+      "tool_ns": 2275202600,
+      "usd": "0.0980145",
+      "world": "vi-006"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 19869.4125,
+      "api_ms": 16778.768,
+      "body": "735194def3aba4fb8510a031505dd8da24562cf1064439e67876b96d8e7312a1",
+      "branch": "LOCAL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1688477300,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "d303c94f021be68116f25672766352a3727a72edf77ecadb52365265ab7897f6",
+      "last_action": "submit",
+      "memory_ns": 65502200,
+      "patch": "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55",
+      "project": "vf-06",
+      "reason": "ok",
+      "records": 0,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "3bd9500ca90ef1254722992ef654f77240799a791c605c9259d826101243a892",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2ca6dd64077b2ddbc84b48c9979b6c16b27bf30c48e9c697337664ebef36adc9",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "7026e88fb028bc4bbdcfcb20147d5cd5243174a7db1f3b9d96a784bad16c8095",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ],
+        [
+          "submit",
+          "f853f99b64893f0491e0181d70d7bd98467326189cd5ccb7c1467bb5a3d5abe4",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ]
+      ],
+      "setup_ns": 48489300,
+      "steps": 5,
+      "submitted": true,
+      "to_grade_ms": 3842130.7353,
+      "to_submission_ms": 3185871.7756,
+      "tokens": {
+        "input_tokens": 48909,
+        "output_tokens": 865
+      },
+      "tool_ns": 1336665000,
+      "usd": "0.0877773",
+      "world": "vi-006"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 25899.957300000002,
+      "api_ms": 23067.854000000003,
+      "body": "9c6c281c6f9702742347344e011364326f33978a454b28a018355158ec4944d5",
+      "branch": "NOTE",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1684176900,
+      "history": "0848ae1dbb11aa9395562aab74983868944ffca2b9e2c5e9a2ed88d90303454b",
+      "history_bytes": 407,
+      "label": "c0d9796155a2b46ac7c60e1e9d169083a36bf3481871d772945d823b2ab21389",
+      "last_action": "submit",
+      "memory_ns": 209500,
+      "patch": "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55",
+      "project": "vf-06",
+      "reason": "ok",
+      "records": 4,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "3bd9500ca90ef1254722992ef654f77240799a791c605c9259d826101243a892",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2ca6dd64077b2ddbc84b48c9979b6c16b27bf30c48e9c697337664ebef36adc9",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "7026e88fb028bc4bbdcfcb20147d5cd5243174a7db1f3b9d96a784bad16c8095",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ],
+        [
+          "submit",
+          "f853f99b64893f0491e0181d70d7bd98467326189cd5ccb7c1467bb5a3d5abe4",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 5,
+      "submitted": true,
+      "to_grade_ms": 3844968.4181,
+      "to_submission_ms": 3179776.4919,
+      "tokens": {
+        "input_tokens": 49479,
+        "output_tokens": 1307
+      },
+      "tool_ns": 1147716900,
+      "usd": "0.0930181",
+      "world": "vi-006"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 24472.395500000002,
+      "api_ms": 20528.063000000002,
+      "body": "bcb00466ba63457d076168a7b72a6663118f587a6b356bbb7c6968fa87256518",
+      "branch": "SQL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1602366700,
+      "history": "b858ece3a3abc0f62e7f367dc9024cdb5395de8fc1b24fceb69eb14aed2dc14c",
+      "history_bytes": 407,
+      "label": "6dadd6f6fb3388f9fedb64ea430fc611f9f8c6288518061da4dd5e2daf41789b",
+      "last_action": "submit",
+      "memory_ns": 42552300,
+      "patch": "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55",
+      "project": "vf-06",
+      "reason": "ok",
+      "records": 4,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "3bd9500ca90ef1254722992ef654f77240799a791c605c9259d826101243a892",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "2ca6dd64077b2ddbc84b48c9979b6c16b27bf30c48e9c697337664ebef36adc9",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "test",
+          "d267abe7bf9d047a4312df20d3b1b205b2a6db0b54016bb70182c5a00aea0ade",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "7026e88fb028bc4bbdcfcb20147d5cd5243174a7db1f3b9d96a784bad16c8095",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ],
+        [
+          "submit",
+          "f853f99b64893f0491e0181d70d7bd98467326189cd5ccb7c1467bb5a3d5abe4",
+          "e108d1d23979f1ff73ec36238f85024d907059c12685b3a69b823a3ae61bce55"
+        ]
+      ],
+      "setup_ns": 35305200,
+      "steps": 6,
+      "submitted": true,
+      "to_grade_ms": 3843693.2785,
+      "to_submission_ms": 3399599.6391,
+      "tokens": {
+        "input_tokens": 64766,
+        "output_tokens": 1187
+      },
+      "tool_ns": 2299413500,
+      "usd": "0.0939595",
+      "world": "vi-006"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 20294.983699999997,
+      "api_ms": 16574.674,
+      "body": "d0832ebd8944933f33abcdb5776f2c4d53dbd78675b63b492a6bc57362169622",
+      "branch": "EMPTY",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 2068103900,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "6858bd6ea2920954c062f4b3b2e4467a366211853b8ecec95d75724919cec78e",
+      "last_action": "submit",
+      "memory_ns": 87500,
+      "patch": "a9355ebc6dd8813a777d39367dd7b17913ef90d4d9c61b375283d140ac0c05e4",
+      "project": "vf-07",
+      "reason": "ok",
+      "records": 0,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "092d843928f8ffa16536bd6e836c9d9425a90c813dba1ac795b15f392b678164",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "2484d80be2457fead45c593f85a113582315dd721be3eccc33d221db365649ef",
+          "a9355ebc6dd8813a777d39367dd7b17913ef90d4d9c61b375283d140ac0c05e4"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "a9355ebc6dd8813a777d39367dd7b17913ef90d4d9c61b375283d140ac0c05e4"
+        ],
+        [
+          "submit",
+          "031aaf137dda52ca5024407a6c39f008c74407cbfac0edb65dd87aa10d9ab902",
+          "a9355ebc6dd8813a777d39367dd7b17913ef90d4d9c61b375283d140ac0c05e4"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 4,
+      "submitted": true,
+      "to_grade_ms": 3845966.962,
+      "to_submission_ms": 2797762.9626,
+      "tokens": {
+        "input_tokens": 8882,
+        "output_tokens": 910
+      },
+      "tool_ns": 1652118300,
+      "usd": "0.0248563",
+      "world": "vi-007"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 14263.949799999999,
+      "api_ms": 10438.297999999999,
+      "body": "b1905fc514b7b7852cc886e962daf418e6ab474e75572cdacd6f083a373fe96d",
+      "branch": "FULL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 2028910000,
+      "history": "3051426e8ff5ef744cb9d9900182adf59e89e84e642de20afff513fb23194097",
+      "history_bytes": 398,
+      "label": "5e6df58096dd113cad21a0f81883e6dda9fe30d45e5c5efd16cc955784d4cc08",
+      "last_action": "submit",
+      "memory_ns": 135793900,
+      "patch": "e0091e778843e6564b4d2d6e85df38f3cc89d9924ea3fdbbaddcf760e0c79b3c",
+      "project": "vf-07",
+      "reason": "ok",
+      "records": 4,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "092d843928f8ffa16536bd6e836c9d9425a90c813dba1ac795b15f392b678164",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "b604a88ea44b690bda06cf595aa38f2c8b70966e92dd9c73246e4745463d01ed",
+          "e0091e778843e6564b4d2d6e85df38f3cc89d9924ea3fdbbaddcf760e0c79b3c"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "e0091e778843e6564b4d2d6e85df38f3cc89d9924ea3fdbbaddcf760e0c79b3c"
+        ],
+        [
+          "submit",
+          "2af64729abfd163f42c6c583810e309b6f98b52d127ac64ace0ab1bbe3b4afeb",
+          "e0091e778843e6564b4d2d6e85df38f3cc89d9924ea3fdbbaddcf760e0c79b3c"
+        ]
+      ],
+      "setup_ns": 106544100,
+      "steps": 4,
+      "submitted": true,
+      "to_grade_ms": 3851016.1373,
+      "to_submission_ms": 2789824.4348,
+      "tokens": {
+        "input_tokens": 9330,
+        "output_tokens": 455
+      },
+      "tool_ns": 1660947900,
+      "usd": "0.0211044",
+      "world": "vi-007"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 17051.435500000003,
+      "api_ms": 13369.830000000002,
+      "body": "d0832ebd8944933f33abcdb5776f2c4d53dbd78675b63b492a6bc57362169622",
+      "branch": "LOCAL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 2173083200,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "1eaf34bb8b6711f71f2fa1336f9185a7e3a9a89521220e1291123d2d4f2fa4bb",
+      "last_action": "submit",
+      "memory_ns": 62698400,
+      "patch": "75b4e506c3dc4b958f05c49272bcc365c02131e43a8138155fed31410a279817",
+      "project": "vf-07",
+      "reason": "ok",
+      "records": 0,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "092d843928f8ffa16536bd6e836c9d9425a90c813dba1ac795b15f392b678164",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "7b208c957d8c172a620a09c9793f7619bc3963f234c49ddb6adc1333559b3c35",
+          "75b4e506c3dc4b958f05c49272bcc365c02131e43a8138155fed31410a279817"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "75b4e506c3dc4b958f05c49272bcc365c02131e43a8138155fed31410a279817"
+        ],
+        [
+          "submit",
+          "64d14980ea671999ed5e3ce59de2a27eee7f3176f334ee885af3ff980ded6bd7",
+          "75b4e506c3dc4b958f05c49272bcc365c02131e43a8138155fed31410a279817"
+        ]
+      ],
+      "setup_ns": 44369000,
+      "steps": 4,
+      "submitted": true,
+      "to_grade_ms": 3850069.4897,
+      "to_submission_ms": 2790872.2274,
+      "tokens": {
+        "input_tokens": 8862,
+        "output_tokens": 693
+      },
+      "tool_ns": 1445823900,
+      "usd": "0.0168091",
+      "world": "vi-007"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 19987.695200000002,
+      "api_ms": 16134.158000000001,
+      "body": "96abfde73c665d4544c3993067e073d264b1556b784d6834ada7cf848c6da3d4",
+      "branch": "NOTE",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 2252908400,
+      "history": "b4f7645cc6a6da500473cfb73af9c31c5b5a391202695edcc814b3d3df6ebf31",
+      "history_bytes": 398,
+      "label": "d26ec8ff9b6241b0f5b7f2d6495f65c90ff5066466cde043a654d54de2cedc35",
+      "last_action": "submit",
+      "memory_ns": 237700,
+      "patch": "6a9dca68f7efad6e76ec36c3d6eb4d6a693833d1069eab3fff712b6314666422",
+      "project": "vf-07",
+      "reason": "ok",
+      "records": 4,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "092d843928f8ffa16536bd6e836c9d9425a90c813dba1ac795b15f392b678164",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "158e4aac517559380017c975f661e0d3a214fced63a6c11800ad2804bd72d109",
+          "6a9dca68f7efad6e76ec36c3d6eb4d6a693833d1069eab3fff712b6314666422"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "6a9dca68f7efad6e76ec36c3d6eb4d6a693833d1069eab3fff712b6314666422"
+        ],
+        [
+          "submit",
+          "f698b31ff21e2a9fbb7ecc5941543d63faca243521c8e2eb8dd19187cf48a96c",
+          "6a9dca68f7efad6e76ec36c3d6eb4d6a693833d1069eab3fff712b6314666422"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 4,
+      "submitted": true,
+      "to_grade_ms": 3847420.3037,
+      "to_submission_ms": 2794644.7757,
+      "tokens": {
+        "input_tokens": 9302,
+        "output_tokens": 970
+      },
+      "tool_ns": 1600391100,
+      "usd": "0.0261844",
+      "world": "vi-007"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 14740.0846,
+      "api_ms": 11212.016,
+      "body": "662783ad30e11ba98ac63912d2efe5a0de199b06066b4a16312fc420f0c9b1ed",
+      "branch": "SQL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 2132098100,
+      "history": "6d976d6af88e0e31c3a5f0caf5bb65792144bebf093eb555d4e01b982bb88bee",
+      "history_bytes": 398,
+      "label": "5a68d5f37b13a5846ce12b91a8cccda76e739326b95dfc59bf5a348bd3e5a079",
+      "last_action": "submit",
+      "memory_ns": 44245300,
+      "patch": "c914104107bd836a842581cee25b44b0337fe3074459f1b080f981b3e641645b",
+      "project": "vf-07",
+      "reason": "ok",
+      "records": 4,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "092d843928f8ffa16536bd6e836c9d9425a90c813dba1ac795b15f392b678164",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "7430512d49808cc2b79d983f4db01a4300e6d2e8b15b539d5e58149e5a63a764",
+          "c914104107bd836a842581cee25b44b0337fe3074459f1b080f981b3e641645b"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "c914104107bd836a842581cee25b44b0337fe3074459f1b080f981b3e641645b"
+        ],
+        [
+          "submit",
+          "5bd407d0e4b54b4615fffb7508af156344b42503e2b7c4046fbbc687df0cc1f1",
+          "c914104107bd836a842581cee25b44b0337fe3074459f1b080f981b3e641645b"
+        ]
+      ],
+      "setup_ns": 35867100,
+      "steps": 4,
+      "submitted": true,
+      "to_grade_ms": 3848997.5926,
+      "to_submission_ms": 2791928.9033,
+      "tokens": {
+        "input_tokens": 9324,
+        "output_tokens": 579
+      },
+      "tool_ns": 1351725200,
+      "usd": "0.0223294",
+      "world": "vi-007"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 14822.8007,
+      "api_ms": 12302.081,
+      "body": "a3512f1c50e7f661e1ed010913460e9f91308d42c9d69f6c58ae117b73d7f1fb",
+      "branch": "EMPTY",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1434444600,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "bdbaa598c9e7067677a37fed5b91f29942fa5c22b11e659032ce6075ddb93b29",
+      "last_action": "submit",
+      "memory_ns": 118000,
+      "patch": "38814d5bfaf5c1651899482b715abb092b87194ecec4863bb16f20edd659879a",
+      "project": "vf-08",
+      "reason": "ok",
+      "records": 0,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "62ad66e7a79d274dd634ae3b1275834e77cddb2360667521f4b91770ba2cdc13",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "7ef9b3c9cbf56d1887f836414767342e9f7f3dae84fe4d74ed72179df432fee2",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "ec04e7a5d61bb1ff8222c5f339e9c2acff37a29f307397682371975d2ebd9dca",
+          "38814d5bfaf5c1651899482b715abb092b87194ecec4863bb16f20edd659879a"
+        ],
+        [
+          "read",
+          "4d238666eb90dab33da214ce86b5ecd653abea5aeae09c711bfea5fcae2ab1d6",
+          "38814d5bfaf5c1651899482b715abb092b87194ecec4863bb16f20edd659879a"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "38814d5bfaf5c1651899482b715abb092b87194ecec4863bb16f20edd659879a"
+        ],
+        [
+          "submit",
+          "68ee304c310af313cd442fc8c6e3b91503cc931cff09e5ffb6544e4c15eeb159",
+          "38814d5bfaf5c1651899482b715abb092b87194ecec4863bb16f20edd659879a"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 6,
+      "submitted": true,
+      "to_grade_ms": 3853258.6529,
+      "to_submission_ms": 3373879.3336,
+      "tokens": {
+        "input_tokens": 14320,
+        "output_tokens": 494
+      },
+      "tool_ns": 1086157100,
+      "usd": "0.0187904",
+      "world": "vi-008"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 17623.3076,
+      "api_ms": 14856.009000000002,
+      "body": "6d24ae541db9f63967cfae824225109a83602b4fe62d18d02dfeb5de446f100a",
+      "branch": "FULL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1533939200,
+      "history": "f6f35a3034748b69648cb5c6fda8af27d8dda08981437001ad910e8548c4ecb9",
+      "history_bytes": 345,
+      "label": "a0cb460dd100f96f39c36dc13bd10829c5950b29ce415b9cb6eee7799d6e959e",
+      "last_action": "submit",
+      "memory_ns": 137759400,
+      "patch": "29b6914a0c9eae205bf5c6a9dbedb3238693c7b38e8b81808d32f12dff537e7a",
+      "project": "vf-08",
+      "reason": "ok",
+      "records": 4,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "62ad66e7a79d274dd634ae3b1275834e77cddb2360667521f4b91770ba2cdc13",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "7ef9b3c9cbf56d1887f836414767342e9f7f3dae84fe4d74ed72179df432fee2",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "7780e633b0019ac1d6feaab69ff52bcb34d14d9e4cba8f32d2739a9735817d54",
+          "29b6914a0c9eae205bf5c6a9dbedb3238693c7b38e8b81808d32f12dff537e7a"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "29b6914a0c9eae205bf5c6a9dbedb3238693c7b38e8b81808d32f12dff537e7a"
+        ],
+        [
+          "submit",
+          "630d881d3dcb75c9992f7580a8aa0f9d8bab07732c8ac2ae566362db61c6d981",
+          "29b6914a0c9eae205bf5c6a9dbedb3238693c7b38e8b81808d32f12dff537e7a"
+        ]
+      ],
+      "setup_ns": 110219300,
+      "steps": 5,
+      "submitted": true,
+      "to_grade_ms": 3852967.559,
+      "to_submission_ms": 3157317.6421,
+      "tokens": {
+        "input_tokens": 10907,
+        "output_tokens": 714
+      },
+      "tool_ns": 1095600000,
+      "usd": "0.0263024",
+      "world": "vi-008"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 15949.0491,
+      "api_ms": 12954.29,
+      "body": "a3512f1c50e7f661e1ed010913460e9f91308d42c9d69f6c58ae117b73d7f1fb",
+      "branch": "LOCAL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1691084500,
+      "history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "history_bytes": 2,
+      "label": "518de209b49569cbbe6144a1e63cb4bed0917a287374dca16d9dde2212660dc4",
+      "last_action": "submit",
+      "memory_ns": 66904500,
+      "patch": "4c5e9fdb26b481e2fbe1885585a1f98a058180e51be0d9caceb08a0d0c0d0173",
+      "project": "vf-08",
+      "reason": "ok",
+      "records": 0,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "62ad66e7a79d274dd634ae3b1275834e77cddb2360667521f4b91770ba2cdc13",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "7ef9b3c9cbf56d1887f836414767342e9f7f3dae84fe4d74ed72179df432fee2",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "f8091278576c204b0fc2c7685db380648b04d4d8dc2def309318836e2110aeb5",
+          "4c5e9fdb26b481e2fbe1885585a1f98a058180e51be0d9caceb08a0d0c0d0173"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "4c5e9fdb26b481e2fbe1885585a1f98a058180e51be0d9caceb08a0d0c0d0173"
+        ],
+        [
+          "submit",
+          "69348531cf04913a48ca0fb6bcedcc26398284ee600268bed64741ff46636410",
+          "4c5e9fdb26b481e2fbe1885585a1f98a058180e51be0d9caceb08a0d0c0d0173"
+        ]
+      ],
+      "setup_ns": 48185900,
+      "steps": 5,
+      "submitted": true,
+      "to_grade_ms": 3852230.2516,
+      "to_submission_ms": 3159591.7684,
+      "tokens": {
+        "input_tokens": 10377,
+        "output_tokens": 512
+      },
+      "tool_ns": 1236770100,
+      "usd": "0.0233178",
+      "world": "vi-008"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 15600.1527,
+      "api_ms": 12963.351,
+      "body": "de896db70752170860692800faeac09d61d9c8a608133c2bb26d58838c6e88a6",
+      "branch": "NOTE",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1523309200,
+      "history": "44fb68bf749e197a15b65c5c53076005ab9e06253922bf7de04ea2fea5e33d0e",
+      "history_bytes": 345,
+      "label": "d0d1958939077291b0da3fc77ce5838c2ff156afe293cde149d45342afc8bf76",
+      "last_action": "submit",
+      "memory_ns": 211900,
+      "patch": "4afbadf0448dc2162fb5dd10b12a8923c1942788055a20503e2a3a70c268f99b",
+      "project": "vf-08",
+      "reason": "ok",
+      "records": 4,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "62ad66e7a79d274dd634ae3b1275834e77cddb2360667521f4b91770ba2cdc13",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "7ef9b3c9cbf56d1887f836414767342e9f7f3dae84fe4d74ed72179df432fee2",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "1d4cbdceb06a450421f4f77edde4f2828367d926ccee95a4f1c4ed6f896226d7",
+          "4afbadf0448dc2162fb5dd10b12a8923c1942788055a20503e2a3a70c268f99b"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "4afbadf0448dc2162fb5dd10b12a8923c1942788055a20503e2a3a70c268f99b"
+        ],
+        [
+          "submit",
+          "f7e247f58c71ee5c859c655da703e54653c8de659658a8eeb584006bc629ec15",
+          "4afbadf0448dc2162fb5dd10b12a8923c1942788055a20503e2a3a70c268f99b"
+        ]
+      ],
+      "setup_ns": 0,
+      "steps": 5,
+      "submitted": true,
+      "to_grade_ms": 3853569.9546,
+      "to_submission_ms": 3153141.1717,
+      "tokens": {
+        "input_tokens": 10917,
+        "output_tokens": 647
+      },
+      "tool_ns": 1113280600,
+      "usd": "0.0256454",
+      "world": "vi-008"
+    },
+    {
+      "accepted": 1,
+      "active_ms": 14954.7997,
+      "api_ms": 12347.032,
+      "body": "566156db5a9bd0dd8280aa830c0f9ad35198366166d7a5070257ff95b963644d",
+      "branch": "SQL",
+      "complete": true,
+      "first_useful": true,
+      "grade_ns": 1560630800,
+      "history": "19f3c04093a83e9d6892339c8a6624a0e544852841bd7d39fa2aff8287074aed",
+      "history_bytes": 345,
+      "label": "0f80c6e4f3f86718d4403971b011014e8717f094cb11e2a16639b6f55d0f9d9f",
+      "last_action": "submit",
+      "memory_ns": 44871400,
+      "patch": "00b8b12c5c81f28d03b3dd6a734192733d2d43607bd9a9afe7b99dec20a2dee5",
+      "project": "vf-08",
+      "reason": "ok",
+      "records": 4,
+      "role": "replication",
+      "sequence": [
+        [
+          "read",
+          "62ad66e7a79d274dd634ae3b1275834e77cddb2360667521f4b91770ba2cdc13",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "read",
+          "7ef9b3c9cbf56d1887f836414767342e9f7f3dae84fe4d74ed72179df432fee2",
+          "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        ],
+        [
+          "edit",
+          "80883304b8e5f06ac43a0c8a194b25352e60e7d92350223e159b69a7bce5e1ee",
+          "00b8b12c5c81f28d03b3dd6a734192733d2d43607bd9a9afe7b99dec20a2dee5"
+        ],
+        [
+          "test",
+          "3372bf77cf9d4453f8449ab9c2f1190f5e1dd73548b123040258fb7620477171",
+          "00b8b12c5c81f28d03b3dd6a734192733d2d43607bd9a9afe7b99dec20a2dee5"
+        ],
+        [
+          "submit",
+          "0b41f70b2f992f270c7e98b82ccc968296ea77d1b91212b7e3c7cddf76cb9e2d",
+          "00b8b12c5c81f28d03b3dd6a734192733d2d43607bd9a9afe7b99dec20a2dee5"
+        ]
+      ],
+      "setup_ns": 37482200,
+      "steps": 5,
+      "submitted": true,
+      "to_grade_ms": 3852551.2297,
+      "to_submission_ms": 3158381.3424,
+      "tokens": {
+        "input_tokens": 10859,
+        "output_tokens": 540
+      },
+      "tool_ns": 1002265500,
+      "usd": "0.0245000",
+      "world": "vi-008"
+    }
+  ],
+  "groups": {
+    "primary": {
+      "EMPTY": {
+        "actions": {
+          "edit": 8,
+          "read": 12,
+          "submit": 6,
+          "test": 7
+        },
+        "median_elapsed_to_pass_ms": 3842642.7791,
+        "median_to_first_submit_ms": 3300116.8721000003
+      },
+      "FULL": {
+        "actions": {
+          "edit": 8,
+          "read": 12,
+          "submit": 6,
+          "test": 8
+        },
+        "median_elapsed_to_pass_ms": 3839832.10805,
+        "median_to_first_submit_ms": 3304554.8519
+      },
+      "LOCAL": {
+        "actions": {
+          "edit": 8,
+          "read": 12,
+          "submit": 6,
+          "test": 7
+        },
+        "median_elapsed_to_pass_ms": 3840328.76145,
+        "median_to_first_submit_ms": 3298389.3559999997
+      },
+      "NOTE": {
+        "actions": {
+          "edit": 8,
+          "read": 12,
+          "submit": 6,
+          "test": 7
+        },
+        "median_elapsed_to_pass_ms": 3840227.38895,
+        "median_to_first_submit_ms": 3302528.50435
+      },
+      "SQL": {
+        "actions": {
+          "edit": 8,
+          "read": 12,
+          "submit": 6,
+          "test": 7
+        },
+        "median_elapsed_to_pass_ms": 3841213.9554000003,
+        "median_to_first_submit_ms": 3295329.18475
+      }
+    },
+    "replication": {
+      "EMPTY": {
+        "actions": {
+          "edit": 10,
+          "read": 18,
+          "submit": 6,
+          "test": 7
+        },
+        "median_elapsed_to_pass_ms": 3842463.49565,
+        "median_to_first_submit_ms": 3503220.80645
+      },
+      "FULL": {
+        "actions": {
+          "edit": 10,
+          "read": 16,
+          "submit": 6,
+          "test": 8
+        },
+        "median_elapsed_to_pass_ms": 3841411.0348,
+        "median_to_first_submit_ms": 3519625.2234
+      },
+      "LOCAL": {
+        "actions": {
+          "edit": 8,
+          "read": 17,
+          "submit": 6,
+          "test": 7
+        },
+        "median_elapsed_to_pass_ms": 3841584.4968999997,
+        "median_to_first_submit_ms": 3404207.9091499997
+      },
+      "NOTE": {
+        "actions": {
+          "edit": 10,
+          "read": 14,
+          "submit": 6,
+          "test": 7
+        },
+        "median_elapsed_to_pass_ms": 3842637.46905,
+        "median_to_first_submit_ms": 3301922.6227
+      },
+      "SQL": {
+        "actions": {
+          "edit": 10,
+          "read": 15,
+          "submit": 6,
+          "test": 8
+        },
+        "median_elapsed_to_pass_ms": 3841437.00935,
+        "median_to_first_submit_ms": 3487936.33655
+      }
+    }
+  },
+  "pairs": [
+    {
+      "arms": [
+        "FULL",
+        "SQL"
+      ],
+      "first_distinct_action_or_output": 2,
+      "project": "vf-03",
+      "result": "11",
+      "role": "primary",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "FULL",
+        "SQL"
+      ],
+      "first_distinct_action_or_output": 3,
+      "project": "vf-04",
+      "result": "11",
+      "role": "primary",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "FULL",
+        "SQL"
+      ],
+      "first_distinct_action_or_output": 3,
+      "project": "vf-05",
+      "result": "11",
+      "role": "primary",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "FULL",
+        "SQL"
+      ],
+      "first_distinct_action_or_output": null,
+      "project": "vf-06",
+      "result": "11",
+      "role": "primary",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": true
+    },
+    {
+      "arms": [
+        "FULL",
+        "SQL"
+      ],
+      "first_distinct_action_or_output": 1,
+      "project": "vf-07",
+      "result": "11",
+      "role": "primary",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "FULL",
+        "SQL"
+      ],
+      "first_distinct_action_or_output": 2,
+      "project": "vf-08",
+      "result": "11",
+      "role": "primary",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "FULL",
+        "EMPTY"
+      ],
+      "first_distinct_action_or_output": 2,
+      "project": "vf-03",
+      "result": "11",
+      "role": "primary",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "FULL",
+        "EMPTY"
+      ],
+      "first_distinct_action_or_output": 3,
+      "project": "vf-04",
+      "result": "11",
+      "role": "primary",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "FULL",
+        "EMPTY"
+      ],
+      "first_distinct_action_or_output": 3,
+      "project": "vf-05",
+      "result": "11",
+      "role": "primary",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "FULL",
+        "EMPTY"
+      ],
+      "first_distinct_action_or_output": 2,
+      "project": "vf-06",
+      "result": "11",
+      "role": "primary",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "FULL",
+        "EMPTY"
+      ],
+      "first_distinct_action_or_output": 1,
+      "project": "vf-07",
+      "result": "11",
+      "role": "primary",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "FULL",
+        "EMPTY"
+      ],
+      "first_distinct_action_or_output": 2,
+      "project": "vf-08",
+      "result": "11",
+      "role": "primary",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "EMPTY",
+        "LOCAL"
+      ],
+      "first_distinct_action_or_output": null,
+      "project": "vf-03",
+      "result": "11",
+      "role": "primary",
+      "same_history": true,
+      "same_initial_body": true,
+      "same_patch": true
+    },
+    {
+      "arms": [
+        "EMPTY",
+        "LOCAL"
+      ],
+      "first_distinct_action_or_output": null,
+      "project": "vf-04",
+      "result": "11",
+      "role": "primary",
+      "same_history": true,
+      "same_initial_body": true,
+      "same_patch": true
+    },
+    {
+      "arms": [
+        "EMPTY",
+        "LOCAL"
+      ],
+      "first_distinct_action_or_output": 3,
+      "project": "vf-05",
+      "result": "11",
+      "role": "primary",
+      "same_history": true,
+      "same_initial_body": true,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "EMPTY",
+        "LOCAL"
+      ],
+      "first_distinct_action_or_output": 2,
+      "project": "vf-06",
+      "result": "11",
+      "role": "primary",
+      "same_history": true,
+      "same_initial_body": true,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "EMPTY",
+        "LOCAL"
+      ],
+      "first_distinct_action_or_output": 1,
+      "project": "vf-07",
+      "result": "11",
+      "role": "primary",
+      "same_history": true,
+      "same_initial_body": true,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "EMPTY",
+        "LOCAL"
+      ],
+      "first_distinct_action_or_output": 2,
+      "project": "vf-08",
+      "result": "11",
+      "role": "primary",
+      "same_history": true,
+      "same_initial_body": true,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "FULL",
+        "SQL"
+      ],
+      "first_distinct_action_or_output": 4,
+      "project": "vf-03",
+      "result": "11",
+      "role": "replication",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "FULL",
+        "SQL"
+      ],
+      "first_distinct_action_or_output": 4,
+      "project": "vf-04",
+      "result": "11",
+      "role": "replication",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "FULL",
+        "SQL"
+      ],
+      "first_distinct_action_or_output": 3,
+      "project": "vf-05",
+      "result": "11",
+      "role": "replication",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "FULL",
+        "SQL"
+      ],
+      "first_distinct_action_or_output": 3,
+      "project": "vf-06",
+      "result": "11",
+      "role": "replication",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "FULL",
+        "SQL"
+      ],
+      "first_distinct_action_or_output": 1,
+      "project": "vf-07",
+      "result": "11",
+      "role": "replication",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "FULL",
+        "SQL"
+      ],
+      "first_distinct_action_or_output": 2,
+      "project": "vf-08",
+      "result": "11",
+      "role": "replication",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "FULL",
+        "EMPTY"
+      ],
+      "first_distinct_action_or_output": 4,
+      "project": "vf-03",
+      "result": "11",
+      "role": "replication",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "FULL",
+        "EMPTY"
+      ],
+      "first_distinct_action_or_output": 4,
+      "project": "vf-04",
+      "result": "11",
+      "role": "replication",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "FULL",
+        "EMPTY"
+      ],
+      "first_distinct_action_or_output": 1,
+      "project": "vf-05",
+      "result": "11",
+      "role": "replication",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "FULL",
+        "EMPTY"
+      ],
+      "first_distinct_action_or_output": 2,
+      "project": "vf-06",
+      "result": "11",
+      "role": "replication",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "FULL",
+        "EMPTY"
+      ],
+      "first_distinct_action_or_output": 1,
+      "project": "vf-07",
+      "result": "11",
+      "role": "replication",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "FULL",
+        "EMPTY"
+      ],
+      "first_distinct_action_or_output": 2,
+      "project": "vf-08",
+      "result": "11",
+      "role": "replication",
+      "same_history": false,
+      "same_initial_body": false,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "EMPTY",
+        "LOCAL"
+      ],
+      "first_distinct_action_or_output": 4,
+      "project": "vf-03",
+      "result": "11",
+      "role": "replication",
+      "same_history": true,
+      "same_initial_body": true,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "EMPTY",
+        "LOCAL"
+      ],
+      "first_distinct_action_or_output": 3,
+      "project": "vf-04",
+      "result": "11",
+      "role": "replication",
+      "same_history": true,
+      "same_initial_body": true,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "EMPTY",
+        "LOCAL"
+      ],
+      "first_distinct_action_or_output": 1,
+      "project": "vf-05",
+      "result": "11",
+      "role": "replication",
+      "same_history": true,
+      "same_initial_body": true,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "EMPTY",
+        "LOCAL"
+      ],
+      "first_distinct_action_or_output": null,
+      "project": "vf-06",
+      "result": "11",
+      "role": "replication",
+      "same_history": true,
+      "same_initial_body": true,
+      "same_patch": true
+    },
+    {
+      "arms": [
+        "EMPTY",
+        "LOCAL"
+      ],
+      "first_distinct_action_or_output": 1,
+      "project": "vf-07",
+      "result": "11",
+      "role": "replication",
+      "same_history": true,
+      "same_initial_body": true,
+      "same_patch": false
+    },
+    {
+      "arms": [
+        "EMPTY",
+        "LOCAL"
+      ],
+      "first_distinct_action_or_output": 2,
+      "project": "vf-08",
+      "result": "11",
+      "role": "replication",
+      "same_history": true,
+      "same_initial_body": true,
+      "same_patch": false
+    }
+  ]
+}
