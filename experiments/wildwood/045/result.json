@@ -1,0 +1,26 @@
+{
+  "collisions": 4,
+  "current": {
+    "exact": 6,
+    "false_counter": 4,
+    "missed_counter": 2
+  },
+  "legacy": {
+    "exact": 4,
+    "false_counter": 8,
+    "missed_counter": 0
+  },
+  "phases": [
+    "_callSetUp",
+    "_callTearDown",
+    "_callTestMethod"
+  ],
+  "quarantine": {
+    "exact": 8,
+    "false_counter": 0,
+    "missed_counter": 4
+  },
+  "receipts": 12,
+  "unique_texts": 4,
+  "unique_with_phase": 12
+}
