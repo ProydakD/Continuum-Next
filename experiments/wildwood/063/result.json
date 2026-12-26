@@ -1,0 +1,46 @@
+{
+  "erased": {
+    "blocked": 405,
+    "extra": 14,
+    "masks": [
+      [
+        null,
+        true,
+        null,
+        true,
+        false
+      ]
+    ],
+    "missed": 143,
+    "records": 1728
+  },
+  "explicit": {
+    "blocked": 405,
+    "extra": 14,
+    "masks": [
+      [
+        true,
+        null,
+        true,
+        true,
+        false
+      ],
+      [
+        null,
+        true,
+        null,
+        true,
+        false
+      ]
+    ],
+    "missed": 0,
+    "records": 1728
+  },
+  "pairs": 512,
+  "signature": {
+    "blocked": 405,
+    "extra": 109,
+    "missed": 109,
+    "records": 1728
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "cards": 9,
+  "complete": {
+    "answers": [
+      true,
+      true,
+      false
+    ],
+    "errors": 0,
+    "fixed_errors": 3,
+    "held_out": 51,
+    "law": [
+      3,
+      true
+    ],
+    "withdrawn_errors": 7,
+    "withdrawn_tests": 9
+  },
+  "laws": 8,
+  "ordinary": {
+    "answers": [
+      false,
+      true,
+      false
+    ],
+    "errors": 0,
+    "fixed_errors": 0,
+    "held_out": 51,
+    "law": [
+      0,
+      true
+    ],
+    "withdrawn_errors": 6,
+    "withdrawn_tests": 9
+  },
+  "questions": [
+    [
+      false,
+      true
+    ],
+    [
+      false,
+      null
+    ],
+    [
+      true,
+      false
+    ]
+  ]
+}

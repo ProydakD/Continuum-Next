@@ -1,0 +1,44 @@
+{
+  "example": {
+    "comet": [
+      "2/3",
+      "0",
+      "0",
+      "1/6"
+    ],
+    "moon": [
+      "2/3",
+      "0",
+      "1/6",
+      "0"
+    ],
+    "sun": [
+      "2/3",
+      "1/6",
+      "0",
+      "0"
+    ]
+  },
+  "metrics": {
+    "full": {
+      "correct": 18,
+      "silent": 0,
+      "wrong": 0
+    },
+    "lost": {
+      "correct": 18,
+      "silent": 0,
+      "wrong": 0
+    },
+    "scalar": {
+      "correct": 0,
+      "silent": 18,
+      "wrong": 0
+    },
+    "swap": {
+      "correct": 6,
+      "silent": 0,
+      "wrong": 12
+    }
+  }
+}

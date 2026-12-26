@@ -1,0 +1,63 @@
+{
+  "graph": {
+    "applicability": [
+      "freshness",
+      "ledger"
+    ],
+    "freshness": [],
+    "impact": [
+      "review_scope",
+      "freshness",
+      "ledger"
+    ],
+    "ledger": [
+      "freshness",
+      "streams"
+    ],
+    "planning": [
+      "applicability",
+      "planning_history",
+      "freshness",
+      "ledger",
+      "planning_report"
+    ],
+    "planning_history": [
+      "applicability",
+      "freshness",
+      "ledger"
+    ],
+    "planning_report": [
+      "ledger"
+    ],
+    "projects": [
+      "ledger"
+    ],
+    "review_scope": [
+      "ledger",
+      "projects"
+    ],
+    "rules": [
+      "applicability",
+      "freshness",
+      "ledger"
+    ],
+    "selection": [
+      "applicability",
+      "freshness",
+      "ledger"
+    ],
+    "streams": []
+  },
+  "pure": {
+    "errors": 0,
+    "mandatory_errors": 1912,
+    "records": 3600,
+    "saved": 1912
+  },
+  "stress": {
+    "errors": 1053,
+    "mandatory_errors": 859,
+    "records": 3600,
+    "saved": 859
+  }
+}
