@@ -18,3 +18,11 @@ __pycache__/
 .work/
 build/
 dist/
+# Transfer6: локальные исходники IV, квитанции запусков и очередь под owner_hold.
+# В локальной поставке тест IV лежит в общем наборе, в Git — в tests_transfer6_local/.
+/tests_transfer6/test_corpus.py
+/artifacts/continuum3-v6/roles/corpus/
+/artifacts/continuum3-v6/roles/sessions/
+/artifacts/continuum3-v6/roles/js_judge/
+/artifacts/continuum3-v6/queue/*.jsonl
+/artifacts/continuum3-v6/cli/pilot-integration/corpus-1.*
