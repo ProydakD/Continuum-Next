@@ -1,0 +1,66 @@
+{
+  "base": {
+    "score": {
+      "continuous": 42,
+      "edges_wrong": 14,
+      "format_preserved": 36,
+      "interval_claims": 108,
+      "wrong": 0
+    },
+    "tape": {
+      "count": [
+        3,
+        6,
+        9,
+        10,
+        11
+      ],
+      "format": [
+        3
+      ],
+      "match": [
+        3,
+        6,
+        9,
+        10,
+        11
+      ]
+    }
+  },
+  "other": {
+    "score": {
+      "continuous": 0,
+      "edges_wrong": 0,
+      "foreign_wrong": 42,
+      "format_preserved": 0,
+      "interval_claims": 108,
+      "wrong": 0
+    },
+    "tape": {
+      "count": [],
+      "format": [],
+      "match": []
+    }
+  },
+  "strict": {
+    "score": {
+      "continuous": 3,
+      "edges_wrong": 7,
+      "foreign_wrong": 39,
+      "format_preserved": 0,
+      "interval_claims": 108,
+      "wrong": 0
+    },
+    "tape": {
+      "count": [
+        3,
+        6,
+        9,
+        10,
+        11
+      ],
+      "format": [],
+      "match": []
+    }
+  }
+}
