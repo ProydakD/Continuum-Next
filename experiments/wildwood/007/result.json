@@ -1,0 +1,63 @@
+{
+  "counterexample": {
+    "differences": [
+      [
+        "lab",
+        "r3"
+      ],
+      [
+        "stage",
+        "r3"
+      ],
+      [
+        "new",
+        "r3"
+      ]
+    ],
+    "histories": [
+      [
+        [
+          "lab",
+          "r1"
+        ],
+        [
+          "lab",
+          null
+        ]
+      ],
+      [
+        [
+          "lab",
+          "r1"
+        ],
+        [
+          "lab",
+          "r3"
+        ]
+      ]
+    ],
+    "present": "stale"
+  },
+  "heldout_baseline": 661,
+  "heldout_remaining": 98,
+  "histories": 49,
+  "probes": [
+    [
+      "lab",
+      "r2"
+    ],
+    [
+      "stage",
+      "r1"
+    ],
+    [
+      "stage",
+      "r2"
+    ],
+    [
+      "stage",
+      null
+    ]
+  ],
+  "training_ambiguous": 612
+}
