@@ -1,0 +1,93 @@
+{
+  "failures": {
+    "both": [
+      "missing_link"
+    ],
+    "both_bound": [],
+    "first": [
+      "missing_link",
+      "same_revision",
+      "absent_record"
+    ],
+    "literal": [
+      "caption",
+      "order"
+    ],
+    "syntax": [
+      "outcome",
+      "subset",
+      "missing_link",
+      "same_revision",
+      "absent_record"
+    ]
+  },
+  "observed": {
+    "absent_record": [
+      [
+        "compare",
+        2
+      ]
+    ],
+    "base": [
+      [
+        "compare",
+        2
+      ],
+      [
+        "trace",
+        5
+      ]
+    ],
+    "caption": [
+      [
+        "compare",
+        2
+      ],
+      [
+        "trace",
+        5
+      ]
+    ],
+    "missing_link": [
+      [
+        "compare",
+        2
+      ],
+      [
+        "trace",
+        5
+      ]
+    ],
+    "order": [
+      [
+        "compare",
+        2
+      ],
+      [
+        "trace",
+        5
+      ]
+    ],
+    "outcome": [
+      [
+        "replay",
+        3
+      ],
+      [
+        "trace",
+        5
+      ]
+    ],
+    "same_revision": [
+      [
+        "compare",
+        2
+      ],
+      [
+        "compare",
+        2
+      ]
+    ],
+    "subset": []
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "learned": {
+    "late": 2,
+    "uniform": 0
+  },
+  "minimax": 2,
+  "policies": {
+    "late": [
+      {
+        "expected": 122.5,
+        "first": "trace",
+        "seconds": {
+          "cache": 130,
+          "dedup": 130,
+          "filter": 40,
+          "input": 40,
+          "writer": 130
+        },
+        "worst": 130
+      },
+      {
+        "expected": 130.0,
+        "first": "trace",
+        "seconds": {
+          "cache": 130,
+          "dedup": 130,
+          "filter": 130,
+          "input": 130,
+          "writer": 130
+        },
+        "worst": 130
+      },
+      {
+        "expected": 120.0,
+        "first": "replay",
+        "seconds": {
+          "cache": 120,
+          "dedup": 120,
+          "filter": 120,
+          "input": 120,
+          "writer": 120
+        },
+        "worst": 120
+      }
+    ],
+    "uniform": [
+      {
+        "expected": 94.0,
+        "first": "trace",
+        "seconds": {
+          "cache": 130,
+          "dedup": 130,
+          "filter": 40,
+          "input": 40,
+          "writer": 130
+        },
+        "worst": 130
+      },
+      {
+        "expected": 130.0,
+        "first": "trace",
+        "seconds": {
+          "cache": 130,
+          "dedup": 130,
+          "filter": 130,
+          "input": 130,
+          "writer": 130
+        },
+        "worst": 130
+      },
+      {
+        "expected": 120.0,
+        "first": "replay",
+        "seconds": {
+          "cache": 120,
+          "dedup": 120,
+          "filter": 120,
+          "input": 120,
+          "writer": 120
+        },
+        "worst": 120
+      }
+    ]
+  },
+  "recommended": "trace",
+  "shortest_full": 2
+}

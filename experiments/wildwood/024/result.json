@@ -1,0 +1,87 @@
+{
+  "cases": {
+    "000": {
+      "observed": [
+        true,
+        true
+      ],
+      "one_bit_impossible": false,
+      "presence_error": false,
+      "reason": "already_confirmed",
+      "ticket_error": false
+    },
+    "001": {
+      "observed": [
+        false,
+        false
+      ],
+      "one_bit_impossible": false,
+      "presence_error": true,
+      "reason": "review_attempt_source",
+      "ticket_error": false
+    },
+    "010": {
+      "observed": [
+        true,
+        false
+      ],
+      "one_bit_impossible": true,
+      "presence_error": false,
+      "reason": "hypothesis_not_open",
+      "ticket_error": false
+    },
+    "011": {
+      "observed": [
+        false,
+        false
+      ],
+      "one_bit_impossible": false,
+      "presence_error": true,
+      "reason": "review_sources",
+      "ticket_error": false
+    },
+    "100": {
+      "observed": [
+        false,
+        false
+      ],
+      "one_bit_impossible": false,
+      "presence_error": true,
+      "reason": "review_attempt_source",
+      "ticket_error": false
+    },
+    "101": {
+      "observed": [
+        false,
+        false
+      ],
+      "one_bit_impossible": false,
+      "presence_error": true,
+      "reason": "review_attempt_source",
+      "ticket_error": false
+    },
+    "110": {
+      "observed": [
+        false,
+        false
+      ],
+      "one_bit_impossible": false,
+      "presence_error": false,
+      "reason": "direct_observation_required",
+      "ticket_error": false
+    },
+    "111": {
+      "observed": [
+        false,
+        false
+      ],
+      "one_bit_impossible": false,
+      "presence_error": false,
+      "reason": "direct_observation_required",
+      "ticket_error": false
+    }
+  },
+  "one_bit_impossible": 1,
+  "presence_error": 4,
+  "ticket_error": 0
+}
