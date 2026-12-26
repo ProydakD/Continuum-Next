@@ -1,0 +1,42 @@
+{
+  "empty": {
+    "fails": [
+      0,
+      0,
+      0
+    ],
+    "green": true,
+    "held_both": false,
+    "paired_accept": false
+  },
+  "original": {
+    "fails": [
+      0,
+      2,
+      2
+    ],
+    "green": true,
+    "held_both": true,
+    "paired_accept": true
+  },
+  "thin": {
+    "fails": [
+      0,
+      2,
+      0
+    ],
+    "green": true,
+    "held_both": false,
+    "paired_accept": true
+  },
+  "wrapper": {
+    "fails": [
+      0,
+      2,
+      2
+    ],
+    "green": true,
+    "held_both": true,
+    "paired_accept": true
+  }
+}

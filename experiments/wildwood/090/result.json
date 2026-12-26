@@ -1,0 +1,177 @@
+{
+  "cold": {
+    "candidates": 2,
+    "questions": {
+      "minimax": {
+        "answer": false,
+        "args": [
+          [
+            "integer"
+          ],
+          false
+        ]
+      }
+    },
+    "scores": {
+      "first": {
+        "good_lost": 0,
+        "remaining": 2,
+        "wrong": 1
+      },
+      "minimax": {
+        "good_lost": 0,
+        "remaining": 1,
+        "wrong": 0
+      },
+      "none": {
+        "good_lost": 0,
+        "remaining": 2,
+        "wrong": 1
+      }
+    }
+  },
+  "direct": {
+    "candidates": 8,
+    "questions": {
+      "minimax": {
+        "answer": false,
+        "args": [
+          [
+            "Pkg",
+            "run"
+          ],
+          [
+            "pkg"
+          ]
+        ]
+      }
+    },
+    "scores": {
+      "first": {
+        "good_lost": 0,
+        "remaining": 2,
+        "wrong": 1
+      },
+      "minimax": {
+        "good_lost": 0,
+        "remaining": 1,
+        "wrong": 0
+      },
+      "none": {
+        "good_lost": 0,
+        "remaining": 2,
+        "wrong": 1
+      }
+    }
+  },
+  "harmless": {
+    "candidates": 0,
+    "questions": {},
+    "scores": {
+      "first": {
+        "good_lost": 0,
+        "remaining": 1,
+        "wrong": 0
+      },
+      "minimax": {
+        "good_lost": 0,
+        "remaining": 1,
+        "wrong": 0
+      },
+      "none": {
+        "good_lost": 0,
+        "remaining": 1,
+        "wrong": 0
+      }
+    }
+  },
+  "refusal": {
+    "candidates": 0,
+    "questions": {},
+    "scores": {
+      "first": {
+        "good_lost": 0,
+        "remaining": 1,
+        "wrong": 0
+      },
+      "minimax": {
+        "good_lost": 0,
+        "remaining": 1,
+        "wrong": 0
+      },
+      "none": {
+        "good_lost": 0,
+        "remaining": 1,
+        "wrong": 0
+      }
+    }
+  },
+  "stale": {
+    "candidates": 4,
+    "questions": {},
+    "scores": {
+      "first": {
+        "good_lost": 0,
+        "remaining": 1,
+        "wrong": 0
+      },
+      "minimax": {
+        "good_lost": 0,
+        "remaining": 1,
+        "wrong": 0
+      },
+      "none": {
+        "good_lost": 0,
+        "remaining": 1,
+        "wrong": 0
+      }
+    }
+  },
+  "transfer": {
+    "candidates": 20,
+    "questions": {
+      "minimax": {
+        "answer": false,
+        "args": [
+          "a",
+          [
+            "a",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h",
+            "i",
+            "j",
+            "k",
+            "l",
+            "m",
+            "n",
+            "o",
+            "p",
+            "q",
+            "r"
+          ]
+        ]
+      }
+    },
+    "scores": {
+      "first": {
+        "good_lost": 0,
+        "remaining": 5,
+        "wrong": 4
+      },
+      "minimax": {
+        "good_lost": 0,
+        "remaining": 4,
+        "wrong": 3
+      },
+      "none": {
+        "good_lost": 0,
+        "remaining": 5,
+        "wrong": 4
+      }
+    }
+  }
+}

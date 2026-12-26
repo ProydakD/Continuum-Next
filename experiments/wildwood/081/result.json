@@ -1,0 +1,69 @@
+{
+  "benign": {
+    "changed": 0,
+    "detectors": {
+      "echo": {
+        "excess": [],
+        "missed": []
+      },
+      "leader": {
+        "excess": [],
+        "missed": []
+      },
+      "snapshot": {
+        "excess": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "missed": []
+      }
+    },
+    "total": 7
+  },
+  "conflict": {
+    "changed": 8,
+    "detectors": {
+      "echo": {
+        "excess": [],
+        "missed": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "leader": {
+        "excess": [],
+        "missed": []
+      },
+      "snapshot": {
+        "excess": [],
+        "missed": []
+      }
+    },
+    "total": 8
+  },
+  "same": {
+    "changed": 0,
+    "detectors": {
+      "echo": {
+        "excess": [],
+        "missed": []
+      },
+      "leader": {
+        "excess": [],
+        "missed": []
+      },
+      "snapshot": {
+        "excess": [],
+        "missed": []
+      }
+    },
+    "total": 8
+  }
+}
