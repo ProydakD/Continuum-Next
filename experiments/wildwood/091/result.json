@@ -1,0 +1,36 @@
+{
+  "checks": {
+    "allowed_grid": [
+      "011110",
+      "011111",
+      "111000",
+      "111010",
+      "111011",
+      "111110",
+      "111111"
+    ],
+    "train": 10
+  },
+  "n": 12,
+  "scores": {
+    "a": {
+      "bytes": 1322,
+      "correct": 12,
+      "false_no": 0,
+      "false_yes": 0,
+      "first": "101010010100",
+      "length_ok": true,
+      "miss": []
+    },
+    "b": {
+      "bytes": 988,
+      "correct": 12,
+      "false_no": 0,
+      "false_yes": 0,
+      "first": "101010010100",
+      "length_ok": true,
+      "miss": []
+    }
+  },
+  "truth": "101010010100"
+}
