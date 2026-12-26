@@ -1,0 +1,75 @@
+{
+  "arrows": {
+    "basis_unconfirmed": [
+      [
+        [
+          1,
+          1
+        ],
+        12
+      ]
+    ],
+    "conditions_different": [
+      [
+        [
+          1,
+          0
+        ],
+        24
+      ]
+    ],
+    "source_identity_unknown": [
+      [
+        [
+          1,
+          1
+        ],
+        8
+      ]
+    ],
+    "version_different": [
+      [
+        [
+          2,
+          1
+        ],
+        4
+      ]
+    ]
+  },
+  "by_mode": {
+    "complete=False restrict=False": {
+      "guided": 101,
+      "ordered": 332,
+      "random": 117.33333333333339,
+      "reverse": 332
+    },
+    "complete=False restrict=True": {
+      "guided": 356,
+      "ordered": 468,
+      "random": 352.0,
+      "reverse": 468
+    },
+    "complete=True restrict=False": {
+      "guided": 344,
+      "ordered": 242,
+      "random": 211.19999999999987,
+      "reverse": 242
+    },
+    "complete=True restrict=True": {
+      "guided": 272,
+      "ordered": 272,
+      "random": 352.0,
+      "reverse": 272
+    }
+  },
+  "lost": 0,
+  "total": {
+    "guided": 1073,
+    "ordered": 1314,
+    "random": 1032.5333333333333,
+    "reverse": 1314
+  },
+  "training": 64,
+  "with_training": 1137
+}
