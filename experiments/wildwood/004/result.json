@@ -1,0 +1,32 @@
+{
+  "calls": 39,
+  "masks": 256,
+  "pockets": {
+    "C": [
+      42,
+      21
+    ],
+    "D": [
+      128,
+      64
+    ]
+  },
+  "stats": {
+    "add_negative": {
+      "correct": 452,
+      "decisions": 512,
+      "false_allow_C": 60,
+      "false_allow_D": 0,
+      "outside_training": 428,
+      "single_correct": 192
+    },
+    "withdraw": {
+      "correct": 512,
+      "decisions": 512,
+      "false_allow_C": 0,
+      "false_allow_D": 0,
+      "outside_training": 428,
+      "single_correct": 252
+    }
+  }
+}
