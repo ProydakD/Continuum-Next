@@ -1,0 +1,68 @@
+{
+  "allowed": {
+    "000": [
+      true,
+      true
+    ],
+    "001": [
+      true,
+      false
+    ],
+    "010": [
+      true,
+      true
+    ],
+    "011": [
+      true,
+      false
+    ],
+    "100": [
+      true,
+      true
+    ],
+    "101": [
+      true,
+      false
+    ],
+    "110": [
+      false,
+      true
+    ],
+    "111": [
+      false,
+      false
+    ]
+  },
+  "metrics": {
+    "broadcast": {
+      "denied": 0,
+      "notices": 128,
+      "stale": 0,
+      "transitions": 64
+    },
+    "debtor": {
+      "denied": 0,
+      "notices": 56,
+      "stale": 0,
+      "transitions": 64
+    },
+    "drop_first": {
+      "denied": 22,
+      "notices": 12,
+      "stale": 22,
+      "transitions": 64
+    },
+    "file_revoke": {
+      "denied": 52,
+      "notices": 80,
+      "stale": 0,
+      "transitions": 64
+    },
+    "silent": {
+      "denied": 28,
+      "notices": 0,
+      "stale": 28,
+      "transitions": 64
+    }
+  }
+}

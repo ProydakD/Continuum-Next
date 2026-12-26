@@ -1,0 +1,49 @@
+{
+  "example": {
+    "exact": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "greedy": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "methods": "M-NM-N",
+    "sides": "abaabb",
+    "titles": "XXXXXX"
+  },
+  "metrics": {
+    "all_pairs": 4000,
+    "disagreements": 0,
+    "disputes": 908,
+    "first": 3132,
+    "greedy": 2708,
+    "improved": 18,
+    "optimum": 2690,
+    "trials": 960
+  }
+}
