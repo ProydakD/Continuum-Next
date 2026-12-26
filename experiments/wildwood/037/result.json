@@ -1,0 +1,66 @@
+{
+  "lost_ring": {
+    "delays": {
+      "once-101": 29,
+      "once-124": 6,
+      "once-expiry": 0,
+      "renew-119": 11,
+      "renew-141": 29,
+      "renew-expiry": 0
+    },
+    "totals": {
+      "calls": 4,
+      "conflicts": 0,
+      "delay": 75,
+      "reads": 8
+    }
+  },
+  "poll": {
+    "delays": {
+      "once-101": 4,
+      "once-124": 1,
+      "once-expiry": 0,
+      "renew-119": 1,
+      "renew-141": 4,
+      "renew-expiry": 0
+    },
+    "totals": {
+      "calls": 0,
+      "conflicts": 0,
+      "delay": 10,
+      "reads": 39
+    }
+  },
+  "ring": {
+    "delays": {
+      "once-101": 0,
+      "once-124": 0,
+      "once-expiry": 0,
+      "renew-119": 0,
+      "renew-141": 0,
+      "renew-expiry": 0
+    },
+    "totals": {
+      "calls": 4,
+      "conflicts": 0,
+      "delay": 0,
+      "reads": 8
+    }
+  },
+  "sleep": {
+    "delays": {
+      "once-101": 29,
+      "once-124": 6,
+      "once-expiry": 0,
+      "renew-119": 11,
+      "renew-141": 29,
+      "renew-expiry": 0
+    },
+    "totals": {
+      "calls": 0,
+      "conflicts": 0,
+      "delay": 75,
+      "reads": 8
+    }
+  }
+}
