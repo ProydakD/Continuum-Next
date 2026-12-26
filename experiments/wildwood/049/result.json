@@ -1,0 +1,50 @@
+{
+  "metrics": {
+    "birth_estimate_errors": 0,
+    "birth_trials": 96,
+    "birth_winner_errors": 0,
+    "content_estimate_errors": 72,
+    "content_trials": 96,
+    "content_winner_errors": 24,
+    "local_estimate_errors": 72,
+    "local_trials": 96,
+    "local_winner_errors": 24,
+    "orphan_estimate_errors": 72,
+    "orphan_trials": 72,
+    "orphan_winner_errors": 24
+  },
+  "worlds": {
+    "(False, False)": {
+      "estimates": {
+        "read-a": "3/4",
+        "read-b": "3/4",
+        "read-c": "1/2"
+      },
+      "winner": "read-a"
+    },
+    "(False, True)": {
+      "estimates": {
+        "read-a": "3/4",
+        "read-b": "2/3",
+        "read-c": "1/2"
+      },
+      "winner": "read-a"
+    },
+    "(True, False)": {
+      "estimates": {
+        "read-a": "2/3",
+        "read-b": "3/4",
+        "read-c": "1/2"
+      },
+      "winner": "read-b"
+    },
+    "(True, True)": {
+      "estimates": {
+        "read-a": "2/3",
+        "read-b": "2/3",
+        "read-c": "1/2"
+      },
+      "winner": "read-a"
+    }
+  }
+}
