@@ -1,0 +1,57 @@
+{
+  "checks": {
+    "execution": {
+      "a": {
+        "change": "ok",
+        "empty": "ok",
+        "history": "ok",
+        "many": "ok",
+        "tiny": "ok"
+      },
+      "b": {
+        "change": "ok",
+        "empty": "ok",
+        "history": "ok",
+        "many": "ok",
+        "tiny": "ok"
+      }
+    },
+    "negative_constraints": 2,
+    "one_page_ranked_only": 32,
+    "survivors": [
+      "10101"
+    ],
+    "tests": [
+      "tiny",
+      "many",
+      "empty",
+      "change",
+      "history"
+    ],
+    "totals": {
+      "change": 99,
+      "empty": 0,
+      "history": 131,
+      "many": 99,
+      "tiny": 9
+    }
+  },
+  "n": 5,
+  "scores": {
+    "a": {
+      "bytes": 1056,
+      "correct": 5,
+      "first": "10101",
+      "length_ok": true,
+      "miss": []
+    },
+    "b": {
+      "bytes": 1196,
+      "correct": 5,
+      "first": "10101",
+      "length_ok": true,
+      "miss": []
+    }
+  },
+  "truth": "10101"
+}
