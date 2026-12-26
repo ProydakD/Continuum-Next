@@ -1,0 +1,65 @@
+{
+  "edit": {
+    "digest": true,
+    "expected_event": true,
+    "pin_or_digest": true,
+    "states": {
+      "count": "stale",
+      "other": "supported"
+    }
+  },
+  "edit_back": {
+    "digest": false,
+    "expected_event": true,
+    "pin_or_digest": false,
+    "states": {
+      "count": "supported",
+      "other": "supported"
+    }
+  },
+  "idle": {
+    "digest": false,
+    "expected_event": false,
+    "pin_or_digest": false,
+    "states": {
+      "count": "supported",
+      "other": "supported"
+    }
+  },
+  "swap_back": {
+    "digest": false,
+    "expected_event": true,
+    "pin_or_digest": false,
+    "states": {
+      "count": "supported",
+      "other": "supported"
+    }
+  },
+  "swap_new": {
+    "digest": true,
+    "expected_event": true,
+    "pin_or_digest": true,
+    "states": {
+      "count": "stale",
+      "other": "supported"
+    }
+  },
+  "swap_same": {
+    "digest": false,
+    "expected_event": true,
+    "pin_or_digest": true,
+    "states": {
+      "count": "supported",
+      "other": "supported"
+    }
+  },
+  "touch": {
+    "digest": false,
+    "expected_event": false,
+    "pin_or_digest": false,
+    "states": {
+      "count": "supported",
+      "other": "supported"
+    }
+  }
+}

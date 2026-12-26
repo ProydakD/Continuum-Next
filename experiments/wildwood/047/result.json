@@ -1,0 +1,72 @@
+{
+  "histories": {
+    "ABC": {
+      "count": "supported",
+      "format": "supported",
+      "match": "supported"
+    },
+    "ACB": {
+      "count": "stale",
+      "format": "supported",
+      "match": "needs_revalidation"
+    },
+    "BAC": {
+      "count": "supported",
+      "format": "supported",
+      "match": "supported"
+    },
+    "BCA": {
+      "count": "supported",
+      "format": "supported",
+      "match": "supported"
+    },
+    "CAB": {
+      "count": "stale",
+      "format": "supported",
+      "match": "needs_revalidation"
+    },
+    "CBA": {
+      "count": "supported",
+      "format": "supported",
+      "match": "supported"
+    }
+  },
+  "retained_edges": {
+    "0": {
+      "all_or_nothing": 0,
+      "first_errors": 4,
+      "first_false_support": 4,
+      "format_retained": 6,
+      "hints": 6,
+      "invariant": 6,
+      "invariant_errors": 0
+    },
+    "1": {
+      "all_or_nothing": 18,
+      "first_errors": 10,
+      "first_false_support": 8,
+      "format_retained": 18,
+      "hints": 18,
+      "invariant": 30,
+      "invariant_errors": 0
+    },
+    "2": {
+      "all_or_nothing": 42,
+      "first_errors": 4,
+      "first_false_support": 2,
+      "format_retained": 18,
+      "hints": 18,
+      "invariant": 46,
+      "invariant_errors": 0
+    },
+    "3": {
+      "all_or_nothing": 18,
+      "first_errors": 0,
+      "first_false_support": 0,
+      "format_retained": 6,
+      "hints": 6,
+      "invariant": 18,
+      "invariant_errors": 0
+    }
+  }
+}

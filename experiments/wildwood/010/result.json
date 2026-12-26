@@ -1,0 +1,88 @@
+{
+  "demonstrations": [
+    [
+      "reported",
+      true,
+      false
+    ],
+    [
+      "stale",
+      true,
+      true
+    ],
+    [
+      "stale",
+      false,
+      false
+    ]
+  ],
+  "transfer": [
+    {
+      "achieved": [
+        "unrelated"
+      ],
+      "all_cost": 4,
+      "all_reachable": true,
+      "extra": 0,
+      "independent_intact": true,
+      "optimal": 0,
+      "restored": [],
+      "written": []
+    },
+    {
+      "achieved": [
+        "total",
+        "unrelated"
+      ],
+      "all_cost": 4,
+      "all_reachable": true,
+      "extra": 0,
+      "independent_intact": true,
+      "optimal": 2,
+      "restored": [
+        "sales"
+      ],
+      "written": [
+        "root",
+        "total"
+      ]
+    },
+    {
+      "achieved": [
+        "unrelated"
+      ],
+      "all_cost": 4,
+      "all_reachable": true,
+      "extra": 1,
+      "independent_intact": true,
+      "optimal": 0,
+      "restored": [
+        "other"
+      ],
+      "written": [
+        "join"
+      ]
+    },
+    {
+      "achieved": [
+        "join",
+        "total",
+        "unrelated"
+      ],
+      "all_cost": 4,
+      "all_reachable": true,
+      "extra": 0,
+      "independent_intact": true,
+      "optimal": 3,
+      "restored": [
+        "sales",
+        "other"
+      ],
+      "written": [
+        "root",
+        "total",
+        "join"
+      ]
+    }
+  ]
+}

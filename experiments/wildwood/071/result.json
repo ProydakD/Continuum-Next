@@ -1,0 +1,72 @@
+{
+  "chain": {
+    "decisions_per_arm": 48,
+    "scores": {
+      "prod/0": {
+        "missed": 0,
+        "scars": 0,
+        "unsafe": 22
+      },
+      "prod/1": {
+        "missed": 0,
+        "scars": 2,
+        "unsafe": 6
+      },
+      "prod/2": {
+        "missed": 0,
+        "scars": 4,
+        "unsafe": 0
+      },
+      "staging/0": {
+        "missed": 0,
+        "scars": 0,
+        "unsafe": 48
+      },
+      "staging/1": {
+        "missed": 0,
+        "scars": 2,
+        "unsafe": 32
+      },
+      "staging/2": {
+        "missed": 0,
+        "scars": 4,
+        "unsafe": 26
+      }
+    }
+  },
+  "diamond": {
+    "decisions_per_arm": 1280,
+    "scores": {
+      "prod/0": {
+        "missed": 0,
+        "scars": 0,
+        "unsafe": 774
+      },
+      "prod/1": {
+        "missed": 0,
+        "scars": 6,
+        "unsafe": 70
+      },
+      "prod/2": {
+        "missed": 0,
+        "scars": 8,
+        "unsafe": 22
+      },
+      "staging/0": {
+        "missed": 0,
+        "scars": 0,
+        "unsafe": 1280
+      },
+      "staging/1": {
+        "missed": 0,
+        "scars": 6,
+        "unsafe": 576
+      },
+      "staging/2": {
+        "missed": 0,
+        "scars": 8,
+        "unsafe": 528
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "counterexample": {
+    "methods": [
+      "M",
+      null,
+      "N"
+    ],
+    "names": "XXX",
+    "past": "a",
+    "proposal": "c"
+  },
+  "metrics": {
+    "same_id": {
+      "cases": 729,
+      "false_veto": 0,
+      "interrupts": 243,
+      "missed": 228
+    },
+    "silent": {
+      "cases": 729,
+      "false_veto": 0,
+      "interrupts": 0,
+      "missed": 471
+    },
+    "union": {
+      "cases": 729,
+      "false_veto": 20,
+      "interrupts": 491,
+      "missed": 0
+    },
+    "witness": {
+      "cases": 729,
+      "false_veto": 0,
+      "interrupts": 471,
+      "missed": 0
+    }
+  }
+}

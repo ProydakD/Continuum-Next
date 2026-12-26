@@ -1,0 +1,59 @@
+{
+  "bytes": {
+    "blind": 203,
+    "letter": 345,
+    "whole": 327
+  },
+  "controls": {
+    "blind": {
+      "abstained": 0,
+      "valid": 5,
+      "wrong_source": 10,
+      "wrong_state": 6
+    },
+    "letter": {
+      "abstained": 10,
+      "valid": 5,
+      "wrong_source": 0,
+      "wrong_state": 0
+    },
+    "old_values": {
+      "abstained": 4,
+      "valid": 5,
+      "wrong_source": 6,
+      "wrong_state": 4
+    }
+  },
+  "frames": {
+    "3": {
+      "clock": "supported",
+      "format": "supported",
+      "sla": "supported"
+    },
+    "4": {
+      "clock": "contested",
+      "format": "supported",
+      "sla": "needs_review"
+    },
+    "5": {
+      "clock": "supported",
+      "format": "supported",
+      "sla": "supported"
+    },
+    "6": {
+      "clock": "contested",
+      "format": "supported",
+      "sla": "needs_review"
+    },
+    "7": {
+      "clock": "contested",
+      "format": "proposed",
+      "sla": "needs_review"
+    },
+    "8": {
+      "clock": "supported",
+      "format": "proposed",
+      "sla": "supported"
+    }
+  }
+}

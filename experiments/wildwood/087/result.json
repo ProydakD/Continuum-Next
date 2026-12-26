@@ -1,0 +1,57 @@
+{
+  "answers": {
+    "1": {
+      "current_cursor": false,
+      "dispute": false,
+      "neutral": true,
+      "voice": false
+    },
+    "2": {
+      "current_cursor": false,
+      "dispute": false,
+      "neutral": true,
+      "voice": true
+    },
+    "3": {
+      "current_cursor": false,
+      "dispute": true,
+      "neutral": true,
+      "voice": true
+    },
+    "4": {
+      "current_cursor": true,
+      "dispute": true,
+      "neutral": true,
+      "voice": true
+    }
+  },
+  "classified_as": 1,
+  "depth": 2,
+  "exact_match": false,
+  "fixed": 3,
+  "hybrid": {
+    "current_cursor": true,
+    "dispute": false,
+    "neutral": true,
+    "voice": false
+  },
+  "tree": [
+    "dispute",
+    [
+      [
+        "voice",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "current_cursor",
+        [
+          3,
+          4
+        ]
+      ]
+    ]
+  ]
+}

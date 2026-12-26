@@ -1,0 +1,21 @@
+{
+  "baseline": {
+    "exact": 1,
+    "mixed": 3,
+    "timeout": 8
+  },
+  "initial": 9,
+  "survivors": {
+    "signal/forget": {
+      "exact": 12
+    },
+    "stride/forget": {
+      "exact": 3,
+      "mixed": 9
+    }
+  },
+  "unstable": {
+    "signal/forget": "timeout",
+    "stride/forget": "timeout"
+  }
+}

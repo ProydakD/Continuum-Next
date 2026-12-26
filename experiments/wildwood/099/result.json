@@ -1,0 +1,103 @@
+{
+  "checks": {
+    "correct": 8,
+    "missed": [
+      4,
+      22,
+      33,
+      49
+    ],
+    "module": "000000001100",
+    "scoped": {
+      "22": [
+        "applicability.evaluate",
+        "ledger.publish",
+        "planning.recommend",
+        "planning_history._count_votes",
+        "planning_report.explain"
+      ],
+      "23": [
+        "applicability.evaluate",
+        "ledger.publish"
+      ],
+      "33": [
+        "applicability.evaluate",
+        "ledger.publish",
+        "planning.recommend",
+        "planning_history._count_votes",
+        "planning_report.explain"
+      ],
+      "4": [
+        "applicability.evaluate",
+        "ledger.publish",
+        "selection.select_claims"
+      ],
+      "41": [],
+      "49": [
+        "applicability.evaluate",
+        "ledger.publish",
+        "planning.recommend",
+        "planning_history._count_votes",
+        "planning_report.explain"
+      ],
+      "51": [],
+      "54": [
+        "freshness.apply"
+      ],
+      "6": [
+        "freshness.apply"
+      ],
+      "64": [
+        "applicability.evaluate",
+        "ledger.publish",
+        "planning.recommend",
+        "planning_history._count_votes",
+        "planning_report.explain"
+      ],
+      "65": [
+        "applicability.evaluate",
+        "ledger.publish",
+        "selection.select_claims"
+      ],
+      "79": [
+        "applicability.evaluate",
+        "ledger.publish",
+        "next_step._next_check"
+      ]
+    }
+  },
+  "n": 12,
+  "scores": {
+    "a": {
+      "bytes": 3615,
+      "correct": 4,
+      "false_no": 4,
+      "false_yes": 4,
+      "first": "110001110001",
+      "length_ok": true,
+      "miss": [
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12
+      ]
+    },
+    "b": {
+      "bytes": 1663,
+      "correct": 10,
+      "false_no": 1,
+      "false_yes": 1,
+      "first": "101000101101",
+      "length_ok": true,
+      "miss": [
+        5,
+        12
+      ]
+    }
+  },
+  "truth": "101010101100"
+}

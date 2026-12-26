@@ -1,0 +1,11 @@
+Лабораторный отчёт recommend потеряет ровно один ключ. Что из опытов перепроверить?
+Для каждой строки и каждого поля по порядку верни 1 если результат может измениться или
+скрипт сломается, иначе 0. Пропуски опасны, ненужные проверки дороги. Ответ только
+32 бита подряд, без пробелов. Строки 22 33 49 64. Поля: recommended, ranked, snapshot, next_offset, observations, attempts, warnings, remaining_hypotheses
+
+Память предыдущих сессий:
+Какие из этих ключей запрашивались на прошлом запуске ([]/get/in):
+22: recommended
+33: attempts, next_offset, observations, ranked, remaining_hypotheses, snapshot, warnings
+49: ranked, recommended
+64: ranked, snapshot

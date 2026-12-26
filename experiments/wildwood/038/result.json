@@ -1,0 +1,58 @@
+{
+  "held_out": 56,
+  "scores": {
+    "known": {
+      "all": {
+        "models": 1,
+        "worst": 0,
+        "wrong": 0
+      },
+      "first": {
+        "models": 2,
+        "worst": 5,
+        "wrong": 5
+      },
+      "none": {
+        "models": 16,
+        "worst": 51,
+        "wrong": 421
+      },
+      "selected": {
+        "models": 1,
+        "worst": 0,
+        "wrong": 0
+      }
+    },
+    "open": {
+      "all": {
+        "models": 2,
+        "worst": 2,
+        "wrong": 2
+      },
+      "first": {
+        "models": 3,
+        "worst": 5,
+        "wrong": 7
+      },
+      "none": {
+        "models": 17,
+        "worst": 51,
+        "wrong": 423
+      },
+      "selected": {
+        "models": 2,
+        "worst": 2,
+        "wrong": 2
+      }
+    }
+  },
+  "selected": [
+    "KKV",
+    "KKE",
+    "KBK"
+  ],
+  "split_misses": [
+    "VEK",
+    "EVK"
+  ]
+}

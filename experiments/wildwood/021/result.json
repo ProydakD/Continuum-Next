@@ -1,0 +1,41 @@
+{
+  "changed_on_rename": [],
+  "full_pairs": 6,
+  "minimum": [
+    "old",
+    "alias_stage",
+    "legacy"
+  ],
+  "plain_pairs": 0,
+  "training": {
+    "5b0cf7c": {
+      "alias": "scan.a",
+      "alias_stage": "scan.b",
+      "legacy": true,
+      "old": null,
+      "plain": "scan.b"
+    },
+    "d6d8f3f": {
+      "alias": "scan.a",
+      "alias_stage": "scan.b",
+      "legacy": true,
+      "old": "scan.b",
+      "plain": "scan.b"
+    },
+    "e80a19d": {
+      "alias": "scan.a",
+      "alias_stage": "scan.a",
+      "legacy": false,
+      "old": "scan.b",
+      "plain": "scan.b"
+    },
+    "f61f5d3": {
+      "alias": "scan.a",
+      "alias_stage": "scan.a",
+      "legacy": true,
+      "old": "scan.b",
+      "plain": "scan.b"
+    }
+  },
+  "uncovered_test_pairs": []
+}

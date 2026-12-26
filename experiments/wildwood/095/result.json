@@ -1,0 +1,33 @@
+{
+  "checks": {
+    "all_patterns": {
+      "0": 2107,
+      "1": 6859,
+      "?": 10717
+    },
+    "distinct_concrete": 512,
+    "errors": 0
+  },
+  "n": 12,
+  "scores": {
+    "a": {
+      "bytes": 822,
+      "correct": 12,
+      "false_no": 0,
+      "false_yes": 0,
+      "first": "1?0?10?011?0",
+      "length_ok": true,
+      "miss": []
+    },
+    "b": {
+      "bytes": 857,
+      "correct": 12,
+      "false_no": 0,
+      "false_yes": 0,
+      "first": "1?0?10?011?0",
+      "length_ok": true,
+      "miss": []
+    }
+  },
+  "truth": "1?0?10?011?0"
+}

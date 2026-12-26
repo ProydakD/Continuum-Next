@@ -1,0 +1,38 @@
+{
+  "bounded": {
+    "cases": 35,
+    "claim_allowed": 20,
+    "guarded_coverage": 21,
+    "guarded_errors": 0,
+    "interval_coverage": 21,
+    "interval_errors": 0,
+    "point_coverage": 35,
+    "point_errors": 5,
+    "refuse_coverage": 0,
+    "refuse_errors": 0
+  },
+  "out_of_bound": {
+    "cases": 14,
+    "claim_allowed": 8,
+    "guarded_coverage": 11,
+    "guarded_errors": 4,
+    "interval_coverage": 11,
+    "interval_errors": 4,
+    "point_coverage": 14,
+    "point_errors": 6,
+    "refuse_coverage": 0,
+    "refuse_errors": 0
+  },
+  "renewed": {
+    "cases": 35,
+    "claim_allowed": 0,
+    "guarded_coverage": 0,
+    "guarded_errors": 0,
+    "interval_coverage": 21,
+    "interval_errors": 12,
+    "point_coverage": 35,
+    "point_errors": 19,
+    "refuse_coverage": 0,
+    "refuse_errors": 0
+  }
+}

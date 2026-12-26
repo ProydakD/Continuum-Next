@@ -1,0 +1,28 @@
+{
+  "mixed": {
+    "closure_errors": 52,
+    "cuts": [
+      3,
+      12,
+      16
+    ],
+    "first_error": 35,
+    "frozen_errors": 40,
+    "group_errors": 0,
+    "singleton_errors": 42,
+    "worlds": 128
+  },
+  "positive": {
+    "closure_errors": 0,
+    "cuts": [
+      3,
+      12,
+      16
+    ],
+    "first_error": null,
+    "frozen_errors": 23,
+    "group_errors": 0,
+    "singleton_errors": 7,
+    "worlds": 32
+  }
+}

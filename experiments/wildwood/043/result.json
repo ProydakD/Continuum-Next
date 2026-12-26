@@ -1,0 +1,48 @@
+{
+  "ancestor": "fda7cbb72ceabfcb200db6915632c0ef097928f8",
+  "later": {
+    "deletions": 0,
+    "exceptions": [
+      "artifacts/suggestions-25/summary.json",
+      "continuum.pilot-25.watch.json",
+      "continuum_next/store.py",
+      "docs/lab-100/091/README.md",
+      "docs/lab-100/092/README.md",
+      "docs/lab-100/README.md",
+      "docs/roadmap-after-1.0.md",
+      "tools/development_pilot.py"
+    ],
+    "last_exact_across_orders": 710640,
+    "last_mean_exact": 17.625,
+    "majority_abstain": 0,
+    "majority_exact": 0,
+    "majority_wrong": 149,
+    "no_parent_changed": 6,
+    "paths": 149,
+    "witness_abstain": 1,
+    "witness_exact": 141,
+    "witness_wrong": 7
+  },
+  "merge": {
+    "deletions": 0,
+    "exceptions": [
+      "continuum_next/store.py",
+      "docs/lab-100/091/README.md",
+      "docs/lab-100/README.md"
+    ],
+    "last_exact_across_orders": 710640,
+    "last_mean_exact": 17.625,
+    "majority_abstain": 0,
+    "majority_exact": 0,
+    "majority_wrong": 144,
+    "no_parent_changed": 1,
+    "paths": 144,
+    "witness_abstain": 1,
+    "witness_exact": 141,
+    "witness_wrong": 2
+  },
+  "notices": 1144,
+  "parents": 8,
+  "schedules": 40320,
+  "updates": 144
+}

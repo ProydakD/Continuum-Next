@@ -1,0 +1,138 @@
+{
+  "checks": {
+    "costs": {
+      "call": {
+        "extra": 23,
+        "miss": 0,
+        "reruns": 32
+      },
+      "literal": {
+        "extra": 0,
+        "miss": 2,
+        "reruns": 7
+      },
+      "receipt": {
+        "extra": 3,
+        "miss": 0,
+        "reruns": 12
+      }
+    },
+    "literal": "10000000001100001100000001100000",
+    "receipt": "10000000011111111100000001100000",
+    "runs": {
+      "22": {
+        "calls": 160,
+        "outcomes": {
+          "attempts": "same",
+          "next_offset": "same",
+          "observations": "same",
+          "ranked": "same",
+          "recommended": "KeyError",
+          "remaining_hypotheses": "same",
+          "snapshot": "same",
+          "warnings": "same"
+        },
+        "read": [
+          "recommended"
+        ]
+      },
+      "33": {
+        "calls": 22,
+        "outcomes": {
+          "attempts": "same",
+          "next_offset": "KeyError",
+          "observations": "same",
+          "ranked": "TypeError",
+          "recommended": "same",
+          "remaining_hypotheses": "result",
+          "snapshot": "KeyError",
+          "warnings": "same"
+        },
+        "read": [
+          "attempts",
+          "excluded_by_attempts",
+          "excluded_hypotheses",
+          "history_effect",
+          "hypothesis_states",
+          "next_offset",
+          "observations",
+          "ranked",
+          "remaining_hypotheses",
+          "skipped",
+          "skipped_as_repeat",
+          "snapshot",
+          "warnings"
+        ]
+      },
+      "49": {
+        "calls": 364,
+        "outcomes": {
+          "attempts": "same",
+          "next_offset": "same",
+          "observations": "same",
+          "ranked": "KeyError",
+          "recommended": "KeyError",
+          "remaining_hypotheses": "same",
+          "snapshot": "same",
+          "warnings": "same"
+        },
+        "read": [
+          "ranked",
+          "recommended"
+        ]
+      },
+      "64": {
+        "calls": 707,
+        "outcomes": {
+          "attempts": "same",
+          "next_offset": "same",
+          "observations": "same",
+          "ranked": "KeyError",
+          "recommended": "same",
+          "remaining_hypotheses": "same",
+          "snapshot": "KeyError",
+          "warnings": "same"
+        },
+        "read": [
+          "ranked",
+          "snapshot"
+        ]
+      }
+    },
+    "silent_copy": {
+      "changed": true,
+      "keys_read": []
+    }
+  },
+  "n": 32,
+  "scores": {
+    "a": {
+      "bytes": 1729,
+      "correct": 28,
+      "false_no": 3,
+      "false_yes": 1,
+      "first": "11000000011100001100000000000000",
+      "length_ok": true,
+      "miss": [
+        2,
+        16,
+        26,
+        27
+      ]
+    },
+    "b": {
+      "bytes": 955,
+      "correct": 29,
+      "false_no": 0,
+      "false_yes": 3,
+      "first": "10000000011111111100000001100000",
+      "length_ok": true,
+      "miss": [
+        13,
+        14,
+        15
+      ]
+    }
+  },
+  "truth": "10000000011100011100000001100000"
+}

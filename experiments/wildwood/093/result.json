@@ -1,0 +1,61 @@
+{
+  "checks": {
+    "cut": "d5cdbfe721e2a27c58cf374335567166eb833ecb",
+    "revisions": [
+      "bc54dc99331389b14bd7568e3b923cd9c29e2214",
+      "f61f5d34e91d71d1543741b20d8e60582f91e470",
+      "6d36dfa9293d495aede29a0e634b3e2f33cb194d",
+      "0c360fbb1fd177ed4f9164ccd17b382d2281f37a",
+      "4b323d52cd1b360102dc5fce03c402d164c4ea18",
+      "5bff568740dc742300390a821e9bd4a43f2a5220",
+      "6b8278ac438fa496a2479c81b2542f9a8b2cf5af",
+      "5cb59dc82828f653ae79a0aa38887e2ecdf71f91",
+      "2e53b8aed6cdebb56acb82fe55efb62b95d3142c",
+      "ca91be6d69ebccad3b7438f6f127e04a8a87e4b6",
+      "3f54002e3d1b200c12e3be40c6f9c085bfad2996",
+      "29a07a4a36d62a180c2571ee2ee6ac1ce8a821a6",
+      "2d143c3863570cd9291905d1e1b9fad9e64fa9a2",
+      "181501c931f2954866faff5c0ddf2eb7fa59766a",
+      "73ec3b0154331706f566a71e88405a1a78dc717a",
+      "f214c2a8140dca56787a2a55528d87e615c485c4"
+    ]
+  },
+  "n": 16,
+  "scores": {
+    "a": {
+      "bytes": 2029,
+      "correct": 6,
+      "first": "JAABGFEFJIIHEDFA",
+      "length_ok": true,
+      "miss": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        13
+      ]
+    },
+    "b": {
+      "bytes": 2681,
+      "correct": 8,
+      "first": "FJJJGFDFBEIHDDFA",
+      "length_ok": true,
+      "miss": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  },
+  "truth": "FGGBCHJHFEIHDDFA"
+}

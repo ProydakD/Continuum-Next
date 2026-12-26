@@ -1,0 +1,50 @@
+{
+  "final_states": [
+    [
+      [
+        "clock",
+        "contested"
+      ],
+      [
+        "sla",
+        "needs_review"
+      ]
+    ]
+  ],
+  "possible": 120,
+  "splits": {
+    "alternate": {
+      "constraints": 5,
+      "errors": {
+        "any_order": 53,
+        "direct": 0,
+        "learned": 0,
+        "literal": 6
+      },
+      "test_ok": 7,
+      "train_ok": 5
+    },
+    "lexical": {
+      "constraints": 5,
+      "errors": {
+        "any_order": 60,
+        "direct": 0,
+        "learned": 0,
+        "literal": 0
+      },
+      "test_ok": 0,
+      "train_ok": 12
+    },
+    "reverse": {
+      "constraints": 20,
+      "errors": {
+        "any_order": 48,
+        "direct": 0,
+        "learned": 12,
+        "literal": 11
+      },
+      "test_ok": 12,
+      "train_ok": 0
+    }
+  }
+}

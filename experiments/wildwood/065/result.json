@@ -1,0 +1,49 @@
+{
+  "2": {
+    "ambiguous": 0,
+    "calendars": 9,
+    "cases": 49,
+    "example": null,
+    "extra": 0,
+    "joint_errors": 0,
+    "missed": 0
+  },
+  "3": {
+    "ambiguous": 1,
+    "calendars": 27,
+    "cases": 343,
+    "example": {
+      "False": [
+        [
+          "prod",
+          "stage"
+        ],
+        [
+          "edge",
+          "prod"
+        ],
+        [
+          "edge",
+          "stage"
+        ]
+      ],
+      "True": [
+        [
+          "prod",
+          "stage"
+        ],
+        [
+          "prod",
+          "stage"
+        ],
+        [
+          "prod",
+          "stage"
+        ]
+      ]
+    },
+    "extra": 6,
+    "joint_errors": 0,
+    "missed": 0
+  }
+}

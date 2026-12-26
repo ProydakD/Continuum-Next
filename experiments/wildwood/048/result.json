@@ -1,0 +1,60 @@
+{
+  "example": {
+    "challenge": "stale",
+    "histories": [
+      [
+        [
+          "100",
+          "prod"
+        ],
+        [
+          "100",
+          "prod"
+        ],
+        [
+          "100",
+          "dev"
+        ]
+      ],
+      [
+        [
+          "100",
+          "prod"
+        ],
+        [
+          "101",
+          "prod"
+        ],
+        [
+          "100",
+          "dev"
+        ]
+      ]
+    ],
+    "missed": [
+      null,
+      "dev"
+    ],
+    "responses": [
+      "supported",
+      "stale"
+    ],
+    "today": [
+      "stale",
+      "stale",
+      [
+        "100",
+        "dev"
+      ]
+    ]
+  },
+  "histories": 216,
+  "holdout": 11,
+  "pairs": {
+    "different_later": 640,
+    "same_now": 3780,
+    "undetected": 320,
+    "unnecessary_split": 0,
+    "unrelated_disagreement": 0
+  }
+}
