@@ -1,0 +1,33 @@
+{
+  "memory": {
+    "A": 1,
+    "B": 7,
+    "C": 6,
+    "D": 2
+  },
+  "shifted": {
+    "first_regret": {
+      "gain": {
+        "A": 7,
+        "B": 1
+      },
+      "lost": "AB",
+      "picked": "B"
+    },
+    "gains": {
+      "baseline": 57,
+      "oracle": 71,
+      "scent": 30
+    },
+    "suboptimal": 11
+  },
+  "steady": {
+    "first_regret": null,
+    "gains": {
+      "baseline": 43,
+      "oracle": 71,
+      "scent": 71
+    },
+    "suboptimal": 0
+  }
+}
