@@ -1,0 +1,25 @@
+{
+  "awake": {
+    "false": 104,
+    "first_failure": [
+      0,
+      "integer",
+      "nonnegative_integer"
+    ],
+    "rules": 37,
+    "true": 390
+  },
+  "silent": {
+    "false": 0,
+    "first_failure": null,
+    "rules": 0,
+    "true": 0
+  },
+  "sleep": {
+    "false": 0,
+    "first_failure": null,
+    "rules": 23,
+    "true": 243
+  },
+  "transfer": 24
+}
