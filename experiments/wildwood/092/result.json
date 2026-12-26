@@ -1,0 +1,34 @@
+{
+  "checks": {
+    "orders": 1,
+    "orders_after_loss": {
+      "AB": 5,
+      "BG": 56,
+      "CA": 4,
+      "CB": 1,
+      "DF": 2,
+      "EH": 8,
+      "GD": 7,
+      "GF": 1,
+      "HC": 28
+    }
+  },
+  "n": 12,
+  "scores": {
+    "a": {
+      "bytes": 699,
+      "correct": 12,
+      "first": "HCBGHADFECBF",
+      "length_ok": true,
+      "miss": []
+    },
+    "b": {
+      "bytes": 700,
+      "correct": 12,
+      "first": "HCBGHADFECBF",
+      "length_ok": true,
+      "miss": []
+    }
+  },
+  "truth": "HCBGHADFECBF"
+}
