@@ -1,0 +1,113 @@
+{
+  "after": {
+    "auction": {
+      "cost": 1596,
+      "refused": 96,
+      "solved": 791,
+      "tasks": 960,
+      "with_rounds": 888
+    },
+    "cheap": {
+      "cost": 1672,
+      "refused": 96,
+      "solved": 786,
+      "tasks": 960,
+      "with_rounds": 888
+    },
+    "last_hit": {
+      "cost": 1725,
+      "refused": 96,
+      "solved": 781,
+      "tasks": 960,
+      "with_rounds": 888
+    },
+    "ordered": {
+      "cost": 2052,
+      "refused": 96,
+      "solved": 723,
+      "tasks": 960,
+      "with_rounds": 888
+    },
+    "penance": {
+      "cost": 1773,
+      "refused": 96,
+      "solved": 767,
+      "tasks": 960,
+      "with_rounds": 888
+    }
+  },
+  "before": {
+    "auction": {
+      "cost": 1838,
+      "refused": 96,
+      "solved": 736,
+      "tasks": 960,
+      "with_rounds": 744
+    },
+    "cheap": {
+      "cost": 1734,
+      "refused": 96,
+      "solved": 630,
+      "tasks": 960,
+      "with_rounds": 744
+    },
+    "last_hit": {
+      "cost": 1836,
+      "refused": 96,
+      "solved": 782,
+      "tasks": 960,
+      "with_rounds": 744
+    },
+    "ordered": {
+      "cost": 2056,
+      "refused": 96,
+      "solved": 723,
+      "tasks": 960,
+      "with_rounds": 744
+    },
+    "penance": {
+      "cost": 1904,
+      "refused": 96,
+      "solved": 756,
+      "tasks": 960,
+      "with_rounds": 744
+    }
+  },
+  "uniform": {
+    "auction": {
+      "cost": 1288,
+      "refused": 64,
+      "solved": 483,
+      "tasks": 640,
+      "with_rounds": 544
+    },
+    "cheap": {
+      "cost": 1158,
+      "refused": 64,
+      "solved": 484,
+      "tasks": 640,
+      "with_rounds": 544
+    },
+    "last_hit": {
+      "cost": 1384,
+      "refused": 64,
+      "solved": 484,
+      "tasks": 640,
+      "with_rounds": 544
+    },
+    "ordered": {
+      "cost": 1380,
+      "refused": 64,
+      "solved": 475,
+      "tasks": 640,
+      "with_rounds": 544
+    },
+    "penance": {
+      "cost": 1363,
+      "refused": 64,
+      "solved": 464,
+      "tasks": 640,
+      "with_rounds": 544
+    }
+  }
+}
