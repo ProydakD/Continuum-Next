@@ -1,0 +1,32 @@
+{
+  "examples": [
+    "continuum_next/mcp_server.py:build_server",
+    "continuum_next/report.py:_check",
+    "continuum_next/report.py:_claim",
+    "continuum_next/report.py:_observation",
+    "continuum_next/review_scope.py:resolve"
+  ],
+  "files": 27,
+  "scores": {
+    "all": {
+      "changed": 34,
+      "closure_stale": 0,
+      "closure_useful": 123,
+      "file_stale": 0,
+      "file_useful": 0,
+      "n": 211,
+      "root_stale": 7,
+      "root_useful": 137
+    },
+    "nonempty": {
+      "changed": 33,
+      "closure_stale": 0,
+      "closure_useful": 61,
+      "file_stale": 0,
+      "file_useful": 0,
+      "n": 125,
+      "root_stale": 7,
+      "root_useful": 73
+    }
+  }
+}
