@@ -1,0 +1,26 @@
+{
+  "2.7.2>2.7.3": {
+    "carry_correct": 35,
+    "cases": 35,
+    "cursor_accepted_despite_different_decision": 0,
+    "false_carry": 0,
+    "forbid_all_lost": 70,
+    "inoculation": [
+      false,
+      true
+    ],
+    "retain_all_wrong": 0
+  },
+  "2.7.3>2.7.4": {
+    "carry_correct": 35,
+    "cases": 35,
+    "cursor_accepted_despite_different_decision": 0,
+    "false_carry": 0,
+    "forbid_all_lost": 35,
+    "inoculation": [
+      true,
+      false
+    ],
+    "retain_all_wrong": 35
+  }
+}
