@@ -13,6 +13,9 @@ from .planning_report import explain
 
 _COMMON = {"kind", "id", "text", "version", "conditions", "hypotheses", "seconds", "cost"}
 _LIMIT = 1_000_000_000
+# Менять при несовместимых изменениях состава, классификации, порядка строк,
+# границ групп или смысла offset, а не при каждой сборке.
+_CURSOR_REVISION = "continuum.recommend/1"
 
 
 def _integer(value: int, field: str, minimum: int = 0, maximum: int = _LIMIT) -> int:
@@ -398,8 +401,8 @@ def recommend(packet: dict, *, version: str, conditions: str, max_seconds: int |
         raise ValueError("offset requires a snapshot")
     if extended:
         packets = planning_history.packets_for(packet, history, policy, version, conditions)
-        stamp = planning_history.digest([packets, policy, version, conditions, objective, direct_confirmation,
-                                         limits, retry_failed, strict, compare_history])
+        stamp = planning_history.digest([_CURSOR_REVISION, packets, policy, version, conditions, objective,
+                                         direct_confirmation, limits, retry_failed, strict, compare_history])
         if snapshot is not None and snapshot != stamp:
             raise ValueError("planning snapshot changed; start with page one")
     elif snapshot is not None:
