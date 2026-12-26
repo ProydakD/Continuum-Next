@@ -1,0 +1,49 @@
+{
+  "all": {
+    "n": 143,
+    "scores": {
+      "frequency": {
+        "false": 32,
+        "hits": 111,
+        "silent": 0
+      },
+      "pairs": {
+        "false": 35,
+        "hits": 108,
+        "silent": 0
+      },
+      "ring": {
+        "false": 58,
+        "hits": 84,
+        "silent": 1
+      }
+    },
+    "with_partners": 140
+  },
+  "commits": 16,
+  "last_ten": {
+    "n": 88,
+    "scores": {
+      "frequency": {
+        "false": 14,
+        "hits": 74,
+        "silent": 0
+      },
+      "pairs": {
+        "false": 18,
+        "hits": 70,
+        "silent": 0
+      },
+      "ring": {
+        "false": 36,
+        "hits": 51,
+        "silent": 1
+      }
+    },
+    "with_partners": 85
+  },
+  "occupied_edges": {
+    "pairs": 1512,
+    "ring": 47
+  }
+}
