@@ -1,7 +1,7 @@
 """Два журнала измерений в одной рабочей области. Только одноразовый стенд.
 
 python -B -X utf8 -m examples.planning_session demo
-python -B -X utf8 -m examples.planning_session prepare NEW_DIRECTORY
+python -B -X utf8 -m examples.planning_session prepare NEW_DIRECTORY [--dispute]
 """
 from __future__ import annotations
 
@@ -99,6 +99,15 @@ def calibration(root):
     return [*measure(root, "south", archive=True), _sample(root, "south", "stage", "stage", ".stage")]
 
 
+def dispute(root):
+    # При калибровке второй канал записали под той же подписью, но не внесли в карту.
+    plans = {p["id"]: p for p in experiments()}
+    control = dict(plans["test.west"], id="control", text=plans["test.south"]["text"])
+    proof, trial = measure(root, "west", suffix=".control")
+    trial["experiment"] = control["id"]
+    return [control, proof, trial, _sample(root, "west", "stage", "stage", ".stage")]
+
+
 def record(store: Store, uid, revision, entries, *, release=False):
     return store.checkpoint_task(uid, "Проверить вывод", "Проба выполнена", entries=entries,
                                  expected_revision=revision, release=release)["revision"]
@@ -125,9 +134,12 @@ def demo(root: Path):
     store = journal(root)
     options = dict(objective="note_rank", policy=policy, **TARGET)
     before = store.recommend(uid, **options)
-    record(store, prior, 3, calibration(root), release=True)
+    calibration_rev = record(store, prior, 3, calibration(root))
     after = store.recommend(uid, **options)
     local = store.recommend(prior, objective="note_rank", **TARGET)
+    record(store, prior, calibration_rev, dispute(root), release=True)
+    disputed = store.recommend(uid, **options)
+    south = next(row for row in disputed["ranked"] if row["id"] == "test.south")
     revision = record(store, uid, 3, measure(root, "north") + measure(root, "south"))
     normal = store.recommend(uid, **TARGET)
     advice = request_west(store, uid, options)
@@ -149,6 +161,8 @@ def demo(root: Path):
                                 expected_revision=measured["revision"], **TARGET)
     return dict(empty=before["recommended"], with_history=after["recommended"],
                 estimate=after["ranked"][0]["estimate"], calibration_review=local["reason"],
+                with_dispute=disputed["recommended"], disputed_estimate=south["estimate"],
+                observations={row["experiment"]: row["reason"] for row in disputed["observations"]},
                 current_unchanged=after["head"] == before["head"], baseline=normal["recommended"],
                 remaining=advice["remaining_hypotheses"], requested=advice["recommended"],
                 reason=advice["reason"], verified=advice["verified"], premature_finish="blocked",
@@ -160,7 +174,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("demo")
-    commands.add_parser("prepare").add_argument("root", type=Path)
+    setup = commands.add_parser("prepare")
+    setup.add_argument("root", type=Path)
+    setup.add_argument("--dispute", action="store_true", help="добавить спорный замер вне карты")
     reader = commands.add_parser("read-west")
     reader.add_argument("root", type=Path)
     reader.add_argument("task_id")
@@ -172,7 +188,10 @@ def main():
     elif args.action == "prepare":
         uid, prior, _ = prepare(args.root)
         store = journal(args.root)
-        record(store, prior, 3, calibration(args.root), release=True)
+        entries = calibration(args.root)
+        if args.dispute:
+            entries.extend(dispute(args.root))
+        record(store, prior, 3, entries, release=True)
         result = dict(task_id=uid, prior=prior, directory=str(args.root.resolve()))
     else:
         store = journal(args.root, "technician")

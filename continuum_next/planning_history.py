@@ -300,14 +300,15 @@ def project(packets, policy, version, conditions, reports, warnings):
             key = attempt.get("experiment")
             plan = plans.get(key)
             obs = evidence.get(attempt.get("evidence_id"))
-            binding = mapping.get(key)
-            method = binding["method"] if binding else None
             reason = _attempt_issue(item, attempt, plan, claims, policy.get("scope"), version, conditions)
             if reason is None:
                 excluded = (next(o["excludes"] for o in plan["outcomes"] if o["id"] == attempt["outcome"])
                             if plan else attempt["hypotheses"])
+                # Для спора внутри донора нужен один срез всех observed, независимо от карты.
                 reason = _measurement_issue(item, attempt, excluded, obs, claims[obs["claim"]] if obs else None,
-                                            decisions, measured, separate if method in methods else ())
+                                            decisions, measured, separate if attempt["status"] == "observed" else ())
+            binding = mapping.get(key)
+            method = binding["method"] if binding else None
             if reason == "conflicting_evidence" and method in methods:
                 warnings.append({"reason": reason, "method": method, "attempt": attempt["id"]})
             if item is packets[0] and attempt["id"] in local:
