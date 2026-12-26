@@ -1,0 +1,46 @@
+{
+  "same": {
+    "decisions": 15625,
+    "errors": {
+      "eternal": {
+        "lost": 2430,
+        "missed_block": 0
+      },
+      "last": {
+        "lost": 0,
+        "missed_block": 1758
+      },
+      "machine": {
+        "lost": 0,
+        "missed_block": 0
+      },
+      "replay": {
+        "lost": 0,
+        "missed_block": 0
+      }
+    }
+  },
+  "samples": 156,
+  "split": {
+    "decisions": 15625,
+    "errors": {
+      "eternal": {
+        "lost": 2430,
+        "missed_block": 0
+      },
+      "last": {
+        "lost": 1367,
+        "missed_block": 3125
+      },
+      "machine": {
+        "lost": 1367,
+        "missed_block": 1367
+      },
+      "replay": {
+        "lost": 0,
+        "missed_block": 0
+      }
+    }
+  },
+  "states": 2
+}

@@ -1,0 +1,53 @@
+{
+  "ban": {
+    "first_lost": {
+      "anonymous": 0,
+      "complete": 0,
+      "old": 0,
+      "relaxed": 0,
+      "unchecked": 0,
+      "wrong_site": 0
+    },
+    "lost": 10,
+    "repeated": 0,
+    "saved": 54
+  },
+  "exact": {
+    "first_lost": null,
+    "lost": 0,
+    "repeated": 51,
+    "saved": 3
+  },
+  "repeat": {
+    "first_lost": null,
+    "lost": 0,
+    "repeated": 54,
+    "saved": 0
+  },
+  "scar": {
+    "first_lost": {
+      "anonymous": 1,
+      "complete": 0,
+      "old": 0,
+      "relaxed": 1,
+      "unchecked": 0,
+      "wrong_site": 0
+    },
+    "lost": 4,
+    "repeated": 2,
+    "saved": 52
+  },
+  "scars": [
+    {
+      "anonymous": 1
+    },
+    {
+      "wrong_site": 1
+    },
+    {
+      "old": 1
+    }
+  ],
+  "tests": 64,
+  "train": 7
+}
