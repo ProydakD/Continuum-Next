@@ -1,0 +1,32 @@
+{
+  "cancellation": {
+    "after": "read-c",
+    "also_lost": [
+      2
+    ],
+    "final": "read-b",
+    "hits": [
+      false,
+      false,
+      false,
+      true
+    ],
+    "initial": "read-b",
+    "lost": [
+      3
+    ],
+    "methods": "aabb"
+  },
+  "metrics": {
+    "any_loss_excess": 153,
+    "any_loss_missed": 0,
+    "cases": 210,
+    "coalitions_excess": 48,
+    "coalitions_missed": 0,
+    "joint_triggers": 11,
+    "single_excess": 38,
+    "single_missed": 15,
+    "strict_supersets": 82,
+    "switches": 57
+  }
+}
