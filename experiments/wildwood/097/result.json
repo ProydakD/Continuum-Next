@@ -1,0 +1,73 @@
+{
+  "checks": {
+    "a_only": [],
+    "b_only": [
+      6,
+      9,
+      10,
+      11,
+      12
+    ],
+    "drift_truth": "MVMVVMVSMVVV",
+    "machines": 2,
+    "scores": {
+      "a": {
+        "malformed": true,
+        "points": -60
+      },
+      "b": {
+        "correct": 11,
+        "points": 22,
+        "unsure": 1,
+        "wrong": 0
+      },
+      "c": {
+        "correct": 11,
+        "points": 22,
+        "unsure": 1,
+        "wrong": 0
+      }
+    },
+    "vote": "MVMVSM?SMMVR",
+    "vote_after_drift": {
+      "correct": 8,
+      "points": 1,
+      "unsure": 1,
+      "wrong": 3
+    },
+    "vote_score": {
+      "correct": 11,
+      "points": 22,
+      "unsure": 1,
+      "wrong": 0
+    }
+  },
+  "n": 12,
+  "scores": {
+    "a": {
+      "bytes": 1144,
+      "correct": 0,
+      "first": "MVMVS MSS??VR",
+      "length_ok": false
+    },
+    "b": {
+      "bytes": 1144,
+      "correct": 11,
+      "first": "MVMVSM?SMMVR",
+      "length_ok": true,
+      "miss": [
+        7
+      ]
+    },
+    "c": {
+      "bytes": 1434,
+      "correct": 11,
+      "first": "MVMVSM?SMMVR",
+      "length_ok": true,
+      "miss": [
+        7
+      ]
+    }
+  },
+  "truth": "MVMVSMSSMMVR"
+}

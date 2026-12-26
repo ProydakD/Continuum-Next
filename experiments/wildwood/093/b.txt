@@ -1,0 +1,31 @@
+Угадай единственный изменённый модуль продукта по каждому заголовку Git, не считая номера версии. Ответ только 16 заглавных латинских букв подряд по порядку, повторы разрешены.
+A=context.py B=impact.py C=mcp_server.py D=mempalace_import.py E=mempalace_snapshot.py F=planning.py G=planning_history.py H=report.py I=staged_index.py J=suggestions.py
+1. отклонять несовместимые курсоры recommend в 2.7.4
+2. учитывать конфликт наблюдений вне карты методов в 2.7.3
+3. разделять конфликты замеров по целевому контексту
+4. сохранять отпечаток измерений при возврате источника
+5. вернуть сравнение ревизий с закреплёнными страницами
+6. показать блокирующие предпосылки опыта
+7. отклонять потерю десятичных цифр при чтении JSON
+8. связать планы с историей попыток
+9. предупреждать о проверке без гарантии сокращения
+10. сообщать число SQLite-групп без декларации частей
+11. сверять staged по ключу без дерева EXCEPT
+12. дать указатель спорных гипотез
+13. проверять коллекцию во вложенных метаданных JSON
+14. различать причины ошибок разбора JSONL
+15. сверять предпосылки с условиями самой попытки
+16. прекращать обход невместимой группы оснований
+
+Память предыдущих сессий:
+Длинные имена функций до всей серии:
+A _fit_context admit_claims continuation _claim_rows candidates
+B publication_history publication_checks projected_checks _include_copies mark_inherited
+C continuum_accept_suggestions continuum_archive_projects continuum_checkpoint_task continuum_archive_search continuum_confirm_impact
+D _check_archive import_drawers invalid_number _check_file _registered
+E read_snapshot fingerprint has_journal source_file _combine
+F parse_experiment attempt_history parse_attempt _differences recommend
+G
+H render_report _differences _observation _research _article
+I vector_profile acquire prepare publish
+J _measurement_conflicts _declared_criterion _dependency_target _ordered_signals save_suggestions

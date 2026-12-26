@@ -1,0 +1,19 @@
+Для каждой пары опыт:модуль.функция угадай: при запуске опыта действительно вошли
+хотя бы раз в указанную функцию Python из continuum_next (1) или нет (0)? У методов имя
+класса пропущено. Считаем и непрямые вызовы. Ответ только 12 бит по порядку.
+4:applicability.evaluate 6:ledger.publish 22:planning.recommend 23:selection.select_claims 33:planning_report.explain 41:planning.recommend 49:planning_history._count_votes 51:ledger.publish 54:freshness.apply 64:planning.recommend 65:next_step._next_check 79:selection.select_claims
+
+Память предыдущих сессий:
+Из каких модулей что импортировали:
+4: continuum_next.ledger:Ledger; continuum_next.selection:select_claims
+6: continuum_next.freshness:SourceChecks
+22: test_270_planning:choose,packet,measurement,withdraw
+23: continuum_next.ledger:Ledger; continuum_next.applicability:evaluate; test_applicability:proof
+33: test_274_cursor:rows; test_270_planning:choose,packet,plan; continuum_next.ledger:canonical
+41: test_273_pairs:CONFLICT,Sample,pairwise
+49: test_270_planning:choose,packet,measurement
+51: continuum_next.applicability:observation_target
+54: continuum_next.freshness:SourceChecks
+64: test_270_planning:packet,plan,TARGET; continuum_next.planning:recommend
+65: test_applicability:proof; continuum_next.ledger:Ledger; continuum_next.selection:select_claims
+79: continuum_next.applicability:evaluate; continuum_next.ledger:Ledger; continuum_next.next_step:_claims,_next_check
