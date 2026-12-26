@@ -1,0 +1,61 @@
+{
+  "dev2": {
+    "decisions": 16384,
+    "errors": {
+      "pair": {
+        "missed": 0,
+        "unsafe": 0
+      },
+      "skew": {
+        "missed": 1280,
+        "unsafe": 1280
+      },
+      "sync": {
+        "missed": 0,
+        "unsafe": 0
+      }
+    },
+    "pair_counterexample": null
+  },
+  "open": {
+    "decisions": 16384,
+    "errors": {
+      "pair": {
+        "missed": 0,
+        "unsafe": 132
+      },
+      "skew": {
+        "missed": 570,
+        "unsafe": 570
+      },
+      "sync": {
+        "missed": 0,
+        "unsafe": 0
+      }
+    },
+    "pair_counterexample": {
+      "A": 3,
+      "B": 5,
+      "C": 6,
+      "X": 5
+    }
+  },
+  "prod": {
+    "decisions": 16384,
+    "errors": {
+      "pair": {
+        "missed": 0,
+        "unsafe": 0
+      },
+      "skew": {
+        "missed": 928,
+        "unsafe": 928
+      },
+      "sync": {
+        "missed": 0,
+        "unsafe": 0
+      }
+    },
+    "pair_counterexample": null
+  }
+}
