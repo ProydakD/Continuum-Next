@@ -1,0 +1,4 @@
+{"event":{"conditions":"prod","id":"f","key":"fee","op":"put","payload":1,"requires":["amount"],"scope":"checkout","source":"schema","source_version":"r1","version":"v1"},"phase":"before"}
+{"event":{"id":"w","op":"withdraw","reason":"drift","target":"a"},"phase":"before"}
+{"event":{"conditions":"prod","id":"f","key":"fee","op":"put","payload":1,"requires":["amount"],"scope":"checkout","source":"schema","source_version":"r1","version":"v1"},"phase":"after"}
+{"event":{"id":"w","op":"withdraw","reason":"drift","target":"a"},"phase":"after"}

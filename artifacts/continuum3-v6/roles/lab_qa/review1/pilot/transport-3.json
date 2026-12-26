@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-26T08:38:28.213934+00:00",
+  "argv": [
+    "{python}",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "experiments.continuum3_v6.transport",
+    "--verify",
+    "{tmp}\\out\\pilot\\transport/controls/frozen",
+    "--input",
+    "{tmp}\\out\\pilot\\transport/controls/queue-input.jsonl"
+  ],
+  "exit": 0,
+  "end": "2026-12-26T08:38:28.527023+00:00"
+}

@@ -1,0 +1,13 @@
+test_all_prefixes_against_spec (test_sql.JournalTests.test_all_prefixes_against_spec) ... ok
+test_audit_checks_indexes_and_chain (test_sql.JournalTests.test_audit_checks_indexes_and_chain) ... ok
+test_bm25_closure_after_reopen (test_sql.JournalTests.test_bm25_closure_after_reopen) ... ok
+test_cache_current_external_and_historical (test_sql.JournalTests.test_cache_current_external_and_historical) ... ok
+test_exact_transaction_and_replay (test_sql.JournalTests.test_exact_transaction_and_replay) ... ok
+test_complete_sets_and_stale_cross_connection (test_sql.SearchTests.test_complete_sets_and_stale_cross_connection) ... ok
+test_fts_change_and_minimal_support (test_sql.SearchTests.test_fts_change_and_minimal_support) ... ok
+test_run_identity_and_status (test_sql.SearchTests.test_run_identity_and_status) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.397s
+
+OK

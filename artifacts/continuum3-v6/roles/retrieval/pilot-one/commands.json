@@ -1,0 +1,1 @@
+[["-m","experiments.continuum3_v6.retrieval","--wheel","{wheel}","--dev","1","--check","1","--out","{out}"],["-m","tests_transfer6.test_retrieval_iv","--out","{out}","--index","{root}/artifacts/continuum3-v6/roles/corpus/public/index.json","--wheel","{wheel}"],["-m","tests_transfer6.test_retrieval_inputs","--out","{out}"]]

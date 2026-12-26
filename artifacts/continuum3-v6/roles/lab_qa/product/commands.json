@@ -1,0 +1,236 @@
+[
+  {
+    "label": "verify",
+    "start": "2026-12-26T08:15:43.615588+00:00",
+    "end": "2026-12-26T08:15:47.713287+00:00",
+    "argv": [
+      "python",
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "utf8",
+      "delivery/artifacts/cn-273/verify.py"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "expected": 0,
+    "stdout": "fdf9d12126f8b90786b28a403f2c31b4ffd1398899132cd1375b4f3308bb8ff0",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "BASELINE",
+    "start": "2026-12-26T08:15:49.378155+00:00",
+    "end": "2026-12-26T08:16:20.983504+00:00",
+    "argv": [
+      "python",
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "utf8",
+      "delivery/.work/CN273-T6/tools/check_273.py",
+      "--repo",
+      "src",
+      "--stage",
+      "after"
+    ],
+    "cwd": ".",
+    "exit": 1,
+    "expected": 1,
+    "stdout": "a7d1eb4923f271941bc8bd7ecda56dbec806edae540b6dca78b56b5d0645cb3d",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "MODIFIED-check",
+    "start": "2026-12-26T08:16:21.000426+00:00",
+    "end": "2026-12-26T08:16:21.288531+00:00",
+    "argv": [
+      "git",
+      "-c",
+      "core.autocrlf=false",
+      "apply",
+      "--check",
+      "../delivery/artifacts/cn-273/source.patch"
+    ],
+    "cwd": "src",
+    "exit": 0,
+    "expected": 0,
+    "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "MODIFIED-apply",
+    "start": "2026-12-26T08:16:21.296903+00:00",
+    "end": "2026-12-26T08:16:21.533890+00:00",
+    "argv": [
+      "git",
+      "-c",
+      "core.autocrlf=false",
+      "apply",
+      "../delivery/artifacts/cn-273/source.patch"
+    ],
+    "cwd": "src",
+    "exit": 0,
+    "expected": 0,
+    "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "MODIFIED",
+    "start": "2026-12-26T08:16:21.666784+00:00",
+    "end": "2026-12-26T08:17:08.916934+00:00",
+    "argv": [
+      "python",
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "utf8",
+      "delivery/.work/CN273-T6/tools/check_273.py",
+      "--repo",
+      "src",
+      "--stage",
+      "after"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "expected": 0,
+    "stdout": "d949430286ec92bfb5949a2f0ad6a18ab4c1b7f0edee9ea734992a5c3298b159",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "rollback-file",
+    "start": "2026-12-26T08:17:08.937388+00:00",
+    "end": "2026-12-26T08:17:09.917795+00:00",
+    "argv": [
+      "C:\\Program Files\\Git\\bin\\bash.exe",
+      "delivery/artifacts/cn-273/ROLLBACK.sh",
+      "isolated.py"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "expected": 0,
+    "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "rollback-tree",
+    "start": "2026-12-26T08:17:09.921413+00:00",
+    "end": "2026-12-26T08:17:12.830498+00:00",
+    "argv": [
+      "C:\\Program Files\\Git\\bin\\bash.exe",
+      "delivery/artifacts/cn-273/ROLLBACK.sh",
+      "src"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "expected": 0,
+    "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "ROLLBACK",
+    "start": "2026-12-26T08:17:12.903750+00:00",
+    "end": "2026-12-26T08:17:45.904078+00:00",
+    "argv": [
+      "python",
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "utf8",
+      "delivery/.work/CN273-T6/tools/check_273.py",
+      "--repo",
+      "src",
+      "--stage",
+      "after"
+    ],
+    "cwd": ".",
+    "exit": 1,
+    "expected": 1,
+    "stdout": "a7d1eb4923f271941bc8bd7ecda56dbec806edae540b6dca78b56b5d0645cb3d",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "REAPPLIED-check",
+    "start": "2026-12-26T08:17:45.910939+00:00",
+    "end": "2026-12-26T08:17:46.114822+00:00",
+    "argv": [
+      "git",
+      "-c",
+      "core.autocrlf=false",
+      "apply",
+      "--check",
+      "../delivery/artifacts/cn-273/source.patch"
+    ],
+    "cwd": "src",
+    "exit": 0,
+    "expected": 0,
+    "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "REAPPLIED-apply",
+    "start": "2026-12-26T08:17:46.120858+00:00",
+    "end": "2026-12-26T08:17:46.326318+00:00",
+    "argv": [
+      "git",
+      "-c",
+      "core.autocrlf=false",
+      "apply",
+      "../delivery/artifacts/cn-273/source.patch"
+    ],
+    "cwd": "src",
+    "exit": 0,
+    "expected": 0,
+    "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "REAPPLIED",
+    "start": "2026-12-26T08:17:47.047902+00:00",
+    "end": "2026-12-26T08:18:20.259448+00:00",
+    "argv": [
+      "python",
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "utf8",
+      "delivery/.work/CN273-T6/tools/check_273.py",
+      "--repo",
+      "src",
+      "--stage",
+      "after"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "expected": 0,
+    "stdout": "d949430286ec92bfb5949a2f0ad6a18ab4c1b7f0edee9ea734992a5c3298b159",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "WHEEL",
+    "start": "2026-12-26T08:18:20.265612+00:00",
+    "end": "2026-12-26T08:18:52.241182+00:00",
+    "argv": [
+      "python",
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "utf8",
+      "delivery/.work/CN273-T6/tools/check_273.py",
+      "--repo",
+      "wheel",
+      "--stage",
+      "after"
+    ],
+    "cwd": ".",
+    "exit": 0,
+    "expected": 0,
+    "stdout": "d949430286ec92bfb5949a2f0ad6a18ab4c1b7f0edee9ea734992a5c3298b159",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

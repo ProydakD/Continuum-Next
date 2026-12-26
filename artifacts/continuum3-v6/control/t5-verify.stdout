@@ -1,0 +1,28 @@
+{
+  "files": 602,
+  "protocol": "continuum.transfer/5",
+  "III": {
+    "planned": 1774872,
+    "live_at_lock": 0
+  },
+  "VI": {
+    "planned": 60,
+    "live_at_lock": 0,
+    "continuation": {
+      "calls": 361,
+      "counts": {
+        "replication": 195,
+        "primary": 166
+      },
+      "first": {
+        "replication": 30,
+        "primary": 30
+      },
+      "last_sent": "2026-12-25T08:10:18.765274+00:00",
+      "last_finished": "2026-12-25T08:10:33.687548+00:00",
+      "complete": true,
+      "pending": 0,
+      "submissions": 60
+    }
+  }
+}

@@ -1,0 +1,4 @@
+put-before 71 2 [{'rev': 3, 'repeated': False}, {'rev': 3, 'repeated': True}]
+put-after 72 3 [{'rev': 3, 'repeated': True}, {'rev': 3, 'repeated': True}]
+withdraw-before 71 2 [{'rev': 3, 'repeated': False}, {'rev': 3, 'repeated': True}]
+withdraw-after 72 3 [{'rev': 3, 'repeated': True}, {'rev': 3, 'repeated': True}]

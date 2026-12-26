@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "{tmp}\src\.work\CN273-T6\tools\panel.py", line 98, in <module>
+    out=collect(parse(a.roster.read_bytes()),[parse(s) for s in a.rows.read_bytes().splitlines()])
+  File "{tmp}\src\.work\CN273-T6\tools\panel.py", line 41, in collect
+    need(type(r)==dict and set(r)=={'metric','project','candidate','reference','a','b','violations'},'unexpected fields')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "{tmp}\src\.work\CN273-T6\tools\panel.py", line 8, in need
+    if not ok: raise ValueError(msg)
+               ^^^^^^^^^^^^^^^^^^^^^
+ValueError: unexpected fields

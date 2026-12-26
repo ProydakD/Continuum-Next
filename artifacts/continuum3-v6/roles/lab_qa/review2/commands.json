@@ -1,0 +1,72 @@
+[
+  {
+    "argv": [
+      "{python}",
+      "-B",
+      "-X",
+      "utf8",
+      "-m",
+      "experiments.continuum3_v6",
+      "replay",
+      "--offline",
+      "--out",
+      "{tmp}\\out\\replay"
+    ],
+    "code": 0,
+    "cwd": "{tmp}\\src",
+    "end": "2026-12-26T08:44:15.844807+00:00",
+    "expect": 0,
+    "label": "replay",
+    "start": "2026-12-26T08:43:08.052613+00:00",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_saved": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "d7cc5c2b7cfa673c894d0e624dd7b01b6c5ee41053e1d110005c92ddb46a90b4",
+    "stdout_saved": "8a3083c8d5f9b6c0d82e5f3f21450bbb45009975a1a62d53ed7920fcf53b8303"
+  },
+  {
+    "argv": [
+      "{python}",
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "utf8",
+      "artifacts/continuum3-v6/cli/admission.py"
+    ],
+    "code": 0,
+    "cwd": "{tmp}\\src",
+    "end": "2026-12-26T08:43:31.034734+00:00",
+    "expect": 0,
+    "label": "admission",
+    "start": "2026-12-26T08:43:30.845459+00:00",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_saved": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "70216e37020117f8aa92f2b2067010755f938916184dec6027149d079aab22e5",
+    "stdout_saved": "70216e37020117f8aa92f2b2067010755f938916184dec6027149d079aab22e5"
+  },
+  {
+    "argv": [
+      "{python}",
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "utf8",
+      ".work/CN273-T6/tools/panel.py",
+      "--roster",
+      "artifacts/continuum3-v6/analysis/roster.json",
+      "--rows",
+      "{tmp}\\out\\replay\\recount\\rows.jsonl"
+    ],
+    "code": 0,
+    "cwd": "{tmp}\\src",
+    "end": "2026-12-26T08:44:16.071583+00:00",
+    "expect": 0,
+    "label": "panel",
+    "start": "2026-12-26T08:44:15.849304+00:00",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_saved": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "e6adceb6b49c994c3774e71d6b810824c4cb7dd9545ef34b1b9f190ebb4c4acc",
+    "stdout_saved": "e6adceb6b49c994c3774e71d6b810824c4cb7dd9545ef34b1b9f190ebb4c4acc"
+  }
+]

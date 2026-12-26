@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "{tmp}\src\experiments\continuum3_v6\__main__.py", line 154, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "{tmp}\src\experiments\continuum3_v6\__main__.py", line 114, in main
+    out.mkdir(parents=True)
+    ~~~~~~~~~^^^^^^^^^^^^^^
+  File "{python_home}\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [WinError 183] Невозможно создать файл, так как он уже существует: '{tmp}\\out\\freeze'

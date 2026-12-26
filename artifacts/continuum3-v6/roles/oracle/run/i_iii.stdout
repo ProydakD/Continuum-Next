@@ -1,0 +1,1035 @@
+{
+  "I": {
+    "common_root": {
+      "decision": "stop",
+      "possible": [
+        0,
+        1
+      ]
+    },
+    "compatible_worlds": [
+      {
+        "faulty_root": null,
+        "shared": false,
+        "truth": 1
+      },
+      {
+        "faulty_root": "r",
+        "shared": true,
+        "truth": 0
+      },
+      {
+        "faulty_root": null,
+        "shared": true,
+        "truth": 1
+      }
+    ],
+    "distinct_roots": {
+      "decision": 1,
+      "possible": [
+        1
+      ]
+    },
+    "fresh_answers": {
+      "0": {
+        "decision": 0,
+        "possible": [
+          0
+        ]
+      },
+      "1": {
+        "decision": 1,
+        "possible": [
+          1
+        ]
+      }
+    },
+    "stale_or_ineligible_rejected": 5,
+    "unknown": {
+      "decision": "stop",
+      "possible": [
+        0,
+        1
+      ]
+    },
+    "visible": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+    },
+    "xor_possible_by_fresh_probe": {
+      "A": {
+        "1": [
+          0,
+          1
+        ]
+      },
+      "B": {
+        "0": [
+          1
+        ],
+        "1": [
+          0
+        ]
+      }
+    }
+  },
+  "II": {
+    "after_withdraw": [
+      {
+        "action": "recheck",
+        "basis": [],
+        "key": "fee",
+        "reason": "prerequisite"
+      },
+      {
+        "action": "recheck",
+        "basis": [],
+        "key": "tax",
+        "reason": "prerequisite"
+      },
+      {
+        "action": "use",
+        "basis": [
+          {
+            "id": "d",
+            "rev": 4
+          }
+        ],
+        "key": "date",
+        "reason": null
+      },
+      {
+        "action": "recheck",
+        "basis": [],
+        "key": "amount",
+        "reason": "context"
+      },
+      {
+        "action": "exclude",
+        "basis": [],
+        "key": "absent",
+        "reason": "missing"
+      }
+    ],
+    "commands": [
+      {
+        "conditions": "prod",
+        "id": "a",
+        "key": "amount",
+        "op": "put",
+        "payload": {
+          "v": 1
+        },
+        "requires": [],
+        "scope": "checkout",
+        "source": "probe-a",
+        "source_version": "r1",
+        "version": "v1"
+      },
+      {
+        "conditions": "prod",
+        "id": "f",
+        "key": "fee",
+        "op": "put",
+        "payload": {
+          "v": 1
+        },
+        "requires": [
+          "amount"
+        ],
+        "scope": "checkout",
+        "source": "probe-f",
+        "source_version": "r1",
+        "version": "v1"
+      },
+      {
+        "conditions": "prod",
+        "id": "t",
+        "key": "tax",
+        "op": "put",
+        "payload": {
+          "v": 1
+        },
+        "requires": [
+          "amount"
+        ],
+        "scope": "checkout",
+        "source": "probe-t",
+        "source_version": "r1",
+        "version": "v1"
+      },
+      {
+        "conditions": "prod",
+        "id": "d",
+        "key": "date",
+        "op": "put",
+        "payload": {
+          "v": 1
+        },
+        "requires": [],
+        "scope": "checkout",
+        "source": "probe-d",
+        "source_version": "r1",
+        "version": "v1"
+      },
+      {
+        "conditions": "test",
+        "id": "b",
+        "key": "amount",
+        "op": "put",
+        "payload": {
+          "v": 1
+        },
+        "requires": [],
+        "scope": "checkout",
+        "source": "probe-b",
+        "source_version": "r1",
+        "version": "v1"
+      },
+      {
+        "conditions": "prod",
+        "keys": [
+          "fee",
+          "tax",
+          "date",
+          "amount",
+          "absent"
+        ],
+        "op": "select",
+        "scope": "checkout",
+        "version": "v1"
+      },
+      {
+        "id": "w",
+        "op": "withdraw",
+        "reason": "outdated",
+        "target": "a"
+      },
+      {
+        "conditions": "prod",
+        "keys": [
+          "fee",
+          "tax",
+          "date",
+          "amount",
+          "absent"
+        ],
+        "op": "select",
+        "scope": "checkout",
+        "version": "v1"
+      },
+      {
+        "op": "reopen"
+      },
+      {
+        "conditions": "prod",
+        "keys": [
+          "fee",
+          "tax",
+          "date",
+          "amount",
+          "absent"
+        ],
+        "op": "select",
+        "scope": "checkout",
+        "version": "v1"
+      },
+      {
+        "at": 5,
+        "conditions": "prod",
+        "keys": [
+          "fee",
+          "tax",
+          "date",
+          "amount",
+          "absent"
+        ],
+        "op": "select",
+        "scope": "checkout",
+        "version": "v1"
+      },
+      {
+        "conditions": "test",
+        "keys": [
+          "fee",
+          "tax",
+          "date",
+          "amount",
+          "absent"
+        ],
+        "op": "select",
+        "scope": "checkout",
+        "version": "v1"
+      },
+      {
+        "conditions": "prod",
+        "cursor": 5,
+        "keys": [
+          "fee",
+          "tax",
+          "date",
+          "amount",
+          "absent"
+        ],
+        "op": "select",
+        "scope": "checkout",
+        "version": "v1"
+      },
+      {
+        "conditions": "prod",
+        "id": "a",
+        "key": "amount",
+        "op": "put",
+        "payload": {
+          "v": 1
+        },
+        "requires": [],
+        "scope": "checkout",
+        "source": "probe-a",
+        "source_version": "r1",
+        "version": "v1"
+      },
+      {
+        "conditions": "prod",
+        "keys": [
+          "fee",
+          "tax",
+          "date",
+          "amount",
+          "absent"
+        ],
+        "op": "select",
+        "scope": "checkout",
+        "version": "v1"
+      },
+      {
+        "conditions": "prod",
+        "id": "a2",
+        "key": "amount",
+        "op": "put",
+        "payload": {
+          "v": 1
+        },
+        "requires": [],
+        "scope": "checkout",
+        "source": "probe-a2",
+        "source_version": "r1",
+        "version": "v1"
+      },
+      {
+        "conditions": "prod",
+        "keys": [
+          "fee",
+          "tax",
+          "date",
+          "amount",
+          "absent"
+        ],
+        "op": "select",
+        "scope": "checkout",
+        "version": "v1"
+      },
+      {
+        "conditions": "prod",
+        "id": "a3",
+        "key": "amount",
+        "op": "put",
+        "payload": {
+          "v": 1
+        },
+        "requires": [],
+        "scope": "checkout",
+        "source": "probe-a3",
+        "source_version": "r1",
+        "version": "v1"
+      },
+      {
+        "id": "w2",
+        "op": "withdraw",
+        "reason": "outdated",
+        "target": "a2"
+      },
+      {
+        "conditions": "prod",
+        "keys": [
+          "fee",
+          "tax",
+          "date",
+          "amount",
+          "absent"
+        ],
+        "op": "select",
+        "scope": "checkout",
+        "version": "v1"
+      }
+    ],
+    "expected_replies": 19,
+    "reply_sha256": "0862e0c30ebf0282f7642dc898e3bc4ac556b60f439cff1b3ecd1e1b15c60c51",
+    "step_sha256": [
+      "e2f7d5411fe1e7c9824124bf5ea06d954e63a6dd2b1fba5db6c57fe965c446fc",
+      "f9bd1fbe09949be438e7fcee5947b624bba82eeef1cd7ef5c7bcad65737e56f8",
+      "6b3f4e8ae840a5b2486df203b292e0334fbeb15919cbfd1fb0630e0f18095cb3",
+      "974e49598da9f5b386aad2a2e1de7c15d6dde770f68785986f09d6b0bec40ff2",
+      "aeaadd4084262870a5626491021914e4f59ade68e5c68b402f09fd9959bbf5cc",
+      "4404fcab49ee63938e416170f8bee2f1a73daecfe8ccaa0457a42fc4397a9870",
+      "d867d0b6477ab160dc32d1bad1cb8e14b249f7cc70cd683f1e0ba884b432dd27",
+      "ffe65ac442e449f3c5ea63a6461ea46ad24ca9bbf48d020525bccf674c38890a",
+      "ffe65ac442e449f3c5ea63a6461ea46ad24ca9bbf48d020525bccf674c38890a",
+      "4404fcab49ee63938e416170f8bee2f1a73daecfe8ccaa0457a42fc4397a9870",
+      "75359031f2cb4d4a842d50ad8b4f5e3429f527e8367d289de23ca616e60687a8",
+      "2661de031660da3a5e9d61990595dfbd975204b595d1b716a9e3605bbf751839",
+      "bc344aa093d04b815966410a03458f34ac28a501899fd34bb0e0fea11c3eaa42",
+      "ffe65ac442e449f3c5ea63a6461ea46ad24ca9bbf48d020525bccf674c38890a",
+      "1c6eaaf7f4efac8f816fea6d1c986d95465da9ce021123135ec4c3c4301e6116",
+      "af9ea25d75c6ea700473581b26338ff0e68885dcca321e8aa2d15705e5103ccc",
+      "a06007ca734d5c1223925e6916edc1d50868927b49dd6e74e9701bad6134e824",
+      "78e772590da01ee8b005e43379a673ca0737d882c4f6747c08cf6788fc12798e",
+      "e434be44faab400bfbe57e114438011284181d3ee33c8e539aee0b0da1e6ce7b"
+    ],
+    "synthetic_only": {
+      "invalid_times_rejected": 4,
+      "median_time_pairs": [
+        [
+          8,
+          10
+        ],
+        [
+          18,
+          20
+        ]
+      ],
+      "p95_for_1_to_20": 19,
+      "saving": 0.15147186257614298,
+      "write_p95_saving": -0.039230484541326494
+    }
+  },
+  "III": {
+    "controls": {
+      "local_only": {
+        "cost": {
+          "LAST": 18,
+          "SWITCH2": 24
+        },
+        "saving": -0.33333333333333326,
+        "traces": {
+          "LAST": [
+            {
+              "first": 0,
+              "key": 0,
+              "paid": 2,
+              "probes": [
+                0,
+                1
+              ],
+              "step": 0
+            },
+            {
+              "first": 0,
+              "key": 1,
+              "paid": 2,
+              "probes": [
+                0,
+                1
+              ],
+              "step": 1
+            },
+            {
+              "first": 0,
+              "key": 2,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 2
+            },
+            {
+              "first": 0,
+              "key": 3,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 3
+            },
+            {
+              "first": 0,
+              "key": 4,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 4
+            },
+            {
+              "first": 0,
+              "key": 5,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 5
+            },
+            {
+              "first": 0,
+              "key": 6,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 6
+            },
+            {
+              "first": 0,
+              "key": 7,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 7
+            },
+            {
+              "first": 1,
+              "key": 0,
+              "paid": 1,
+              "probes": [
+                1
+              ],
+              "step": 8
+            },
+            {
+              "first": 1,
+              "key": 1,
+              "paid": 1,
+              "probes": [
+                1
+              ],
+              "step": 9
+            },
+            {
+              "first": 0,
+              "key": 2,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 10
+            },
+            {
+              "first": 0,
+              "key": 3,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 11
+            },
+            {
+              "first": 0,
+              "key": 4,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 12
+            },
+            {
+              "first": 0,
+              "key": 5,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 13
+            },
+            {
+              "first": 0,
+              "key": 6,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 14
+            },
+            {
+              "first": 0,
+              "key": 7,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 15
+            }
+          ],
+          "SWITCH2": [
+            {
+              "first": 0,
+              "key": 0,
+              "paid": 2,
+              "probes": [
+                0,
+                1
+              ],
+              "step": 0
+            },
+            {
+              "first": 0,
+              "key": 1,
+              "paid": 2,
+              "probes": [
+                0,
+                1
+              ],
+              "step": 1
+            },
+            {
+              "first": 1,
+              "key": 2,
+              "paid": 2,
+              "probes": [
+                1,
+                0
+              ],
+              "step": 2
+            },
+            {
+              "first": 1,
+              "key": 3,
+              "paid": 2,
+              "probes": [
+                1,
+                0
+              ],
+              "step": 3
+            },
+            {
+              "first": 1,
+              "key": 4,
+              "paid": 2,
+              "probes": [
+                1,
+                0
+              ],
+              "step": 4
+            },
+            {
+              "first": 1,
+              "key": 5,
+              "paid": 2,
+              "probes": [
+                1,
+                0
+              ],
+              "step": 5
+            },
+            {
+              "first": 1,
+              "key": 6,
+              "paid": 2,
+              "probes": [
+                1,
+                0
+              ],
+              "step": 6
+            },
+            {
+              "first": 1,
+              "key": 7,
+              "paid": 2,
+              "probes": [
+                1,
+                0
+              ],
+              "step": 7
+            },
+            {
+              "first": 1,
+              "key": 0,
+              "paid": 1,
+              "probes": [
+                1
+              ],
+              "step": 8
+            },
+            {
+              "first": 1,
+              "key": 1,
+              "paid": 1,
+              "probes": [
+                1
+              ],
+              "step": 9
+            },
+            {
+              "first": 0,
+              "key": 2,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 10
+            },
+            {
+              "first": 0,
+              "key": 3,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 11
+            },
+            {
+              "first": 0,
+              "key": 4,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 12
+            },
+            {
+              "first": 0,
+              "key": 5,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 13
+            },
+            {
+              "first": 0,
+              "key": 6,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 14
+            },
+            {
+              "first": 0,
+              "key": 7,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 15
+            }
+          ]
+        }
+      },
+      "mass_with_two_exceptions": {
+        "cost": {
+          "LAST": 22,
+          "SWITCH2": 20
+        },
+        "saving": 0.09090909090909094,
+        "traces": {
+          "LAST": [
+            {
+              "first": 0,
+              "key": 0,
+              "paid": 2,
+              "probes": [
+                0,
+                1
+              ],
+              "step": 0
+            },
+            {
+              "first": 0,
+              "key": 1,
+              "paid": 2,
+              "probes": [
+                0,
+                1
+              ],
+              "step": 1
+            },
+            {
+              "first": 0,
+              "key": 2,
+              "paid": 2,
+              "probes": [
+                0,
+                1
+              ],
+              "step": 2
+            },
+            {
+              "first": 0,
+              "key": 3,
+              "paid": 2,
+              "probes": [
+                0,
+                1
+              ],
+              "step": 3
+            },
+            {
+              "first": 0,
+              "key": 4,
+              "paid": 2,
+              "probes": [
+                0,
+                1
+              ],
+              "step": 4
+            },
+            {
+              "first": 0,
+              "key": 5,
+              "paid": 2,
+              "probes": [
+                0,
+                1
+              ],
+              "step": 5
+            },
+            {
+              "first": 0,
+              "key": 6,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 6
+            },
+            {
+              "first": 0,
+              "key": 7,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 7
+            },
+            {
+              "first": 1,
+              "key": 0,
+              "paid": 1,
+              "probes": [
+                1
+              ],
+              "step": 8
+            },
+            {
+              "first": 1,
+              "key": 1,
+              "paid": 1,
+              "probes": [
+                1
+              ],
+              "step": 9
+            },
+            {
+              "first": 1,
+              "key": 2,
+              "paid": 1,
+              "probes": [
+                1
+              ],
+              "step": 10
+            },
+            {
+              "first": 1,
+              "key": 3,
+              "paid": 1,
+              "probes": [
+                1
+              ],
+              "step": 11
+            },
+            {
+              "first": 1,
+              "key": 4,
+              "paid": 1,
+              "probes": [
+                1
+              ],
+              "step": 12
+            },
+            {
+              "first": 1,
+              "key": 5,
+              "paid": 1,
+              "probes": [
+                1
+              ],
+              "step": 13
+            },
+            {
+              "first": 0,
+              "key": 6,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 14
+            },
+            {
+              "first": 0,
+              "key": 7,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 15
+            }
+          ],
+          "SWITCH2": [
+            {
+              "first": 0,
+              "key": 0,
+              "paid": 2,
+              "probes": [
+                0,
+                1
+              ],
+              "step": 0
+            },
+            {
+              "first": 0,
+              "key": 1,
+              "paid": 2,
+              "probes": [
+                0,
+                1
+              ],
+              "step": 1
+            },
+            {
+              "first": 1,
+              "key": 2,
+              "paid": 1,
+              "probes": [
+                1
+              ],
+              "step": 2
+            },
+            {
+              "first": 1,
+              "key": 3,
+              "paid": 1,
+              "probes": [
+                1
+              ],
+              "step": 3
+            },
+            {
+              "first": 1,
+              "key": 4,
+              "paid": 1,
+              "probes": [
+                1
+              ],
+              "step": 4
+            },
+            {
+              "first": 1,
+              "key": 5,
+              "paid": 1,
+              "probes": [
+                1
+              ],
+              "step": 5
+            },
+            {
+              "first": 1,
+              "key": 6,
+              "paid": 2,
+              "probes": [
+                1,
+                0
+              ],
+              "step": 6
+            },
+            {
+              "first": 1,
+              "key": 7,
+              "paid": 2,
+              "probes": [
+                1,
+                0
+              ],
+              "step": 7
+            },
+            {
+              "first": 1,
+              "key": 0,
+              "paid": 1,
+              "probes": [
+                1
+              ],
+              "step": 8
+            },
+            {
+              "first": 1,
+              "key": 1,
+              "paid": 1,
+              "probes": [
+                1
+              ],
+              "step": 9
+            },
+            {
+              "first": 1,
+              "key": 2,
+              "paid": 1,
+              "probes": [
+                1
+              ],
+              "step": 10
+            },
+            {
+              "first": 1,
+              "key": 3,
+              "paid": 1,
+              "probes": [
+                1
+              ],
+              "step": 11
+            },
+            {
+              "first": 1,
+              "key": 4,
+              "paid": 1,
+              "probes": [
+                1
+              ],
+              "step": 12
+            },
+            {
+              "first": 1,
+              "key": 5,
+              "paid": 1,
+              "probes": [
+                1
+              ],
+              "step": 13
+            },
+            {
+              "first": 0,
+              "key": 6,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 14
+            },
+            {
+              "first": 0,
+              "key": 7,
+              "paid": 1,
+              "probes": [
+                0
+              ],
+              "step": 15
+            }
+          ]
+        }
+      }
+    },
+    "refusal_penalty_for_prices_1_and_2": 3
+  },
+  "scope": "Transfer6 open fixtures only"
+}

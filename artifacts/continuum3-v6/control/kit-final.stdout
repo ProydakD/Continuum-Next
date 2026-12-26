@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "files_hashed": 124,
+  "archived_files_hashed": 56,
+  "roles": 22,
+  "repo_retested": false,
+  "checks": [
+    {
+      "script": "tools/check_i_iii.py",
+      "checked": "open-i-iii",
+      "exit": 0
+    },
+    {
+      "script": "tools/check_iv_vi.py",
+      "checked": "open-iv-vi",
+      "exit": 0
+    },
+    {
+      "script": "tools/panel.py",
+      "checked": "panel-demo",
+      "exit": 0
+    },
+    {
+      "script": "tools/design.py",
+      "checked": "design",
+      "exit": 0
+    }
+  ],
+  "release_273_tested": false,
+  "live_study": false
+}

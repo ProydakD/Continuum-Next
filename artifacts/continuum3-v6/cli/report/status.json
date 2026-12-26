@@ -1,0 +1,279 @@
+{
+  "protocol": "continuum.transfer/6",
+  "action": "report",
+  "utc": "2026-12-26T08:44:50.668030+00:00",
+  "owner_hold": true,
+  "external_requests": 0,
+  "output": "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\continuum3-v6\\cli\\report",
+  "exit": 0,
+  "registration_sha256": "49db2e72a9cfdbd87be264990ac163c891b3ce29a070f5f303e24b2dbb934fe0",
+  "inputs": 961,
+  "kit": 125,
+  "series": {
+    "I": {
+      "admit": false,
+      "reason": "TRACE ? COVER ?? ???????? 45/64, ??????? 152 ?????? 128. ?? 4 ???????? ???? ??? ?????? ?? ????????; ?????? ??????? ?82,02 ? ?77,00 ?.?. ?????????? ???????? ?? ??????????."
+    },
+    "II": {
+      "admit": false,
+      "reason": "OPT ?????? FULL: 3 ???????, ?????? ??????? +12,92% ? ?54,40% ???? +15% ? ?5%. ??????? ???????, ???????????????? p95 ? ?????? ????? ? ??????? ????????; ????? ????? ??????????."
+    },
+    "III": {
+      "admit": false,
+      "reason": "MIGRATE ?????? MIX: 8 ????????, ?????? ??????? ???????? ???????? ?0,0538% < +3%; ?????? ?0,3465% ? ?1% ?????? ? ??????????????? ?????????. ???????? ????????????, ????? ????????? ??????? ???????."
+    },
+    "IV": {
+      "admit": false,
+      "reason": "owner_hold. ???? ???????? ?????? check, ??? ?????????? ?? ???????? ????????? ??????? ? ??????????????? ??????; ?????? ?????? ? ?????? ?????? FULL ? SQL ??????? 2/2. ????????? ?????? ? ????? ?????? ???."
+    },
+    "V": {
+      "admit": false,
+      "reason": "?? 3 ???????? FULL ? SQL EXACT ???????? 12/12 ?? ????? ???????: ?????? ????????? 0. ?????? ??????? ?89,82 ? ?87,24 ?.?.; ??????? ??????? ????."
+    },
+    "VI": {
+      "admit": false,
+      "reason": "owner_hold. ?? ????????? admit (8 ?????) combined ? ????? ???????? 64/64: ?????? 0 ?????? +5 ?.?. ??????? Decisions ? Astra ?? ???????????, ??? ????????? ??????? ???????????."
+    }
+  },
+  "metrics": {
+    "I": {
+      "comparison": "inconclusive",
+      "diagnostics": {
+        "best_if_all_win": -0.6400581203708321,
+        "bound_if_candidate_perfect": -0.7669295910826779,
+        "candidate_mean": 0.703125,
+        "leave_one_out": [
+          -0.020833333333333332,
+          0.020833333333333332
+        ],
+        "possible_gain_if_candidate_perfect": 0.296875,
+        "reasons": [],
+        "reference_mean": 0.703125,
+        "tied_projects": 2
+      },
+      "effect": 0.0,
+      "interval": [
+        -0.8202047847513261,
+        0.8202047847513261
+      ],
+      "minimum": 0.05,
+      "point_reaches_goal": false,
+      "projects": 4
+    },
+    "II": {
+      "comparison": "inconclusive",
+      "diagnostics": {
+        "candidate_mean": 51927286.48284564,
+        "leave_one_out": [
+          0.20153955406692448,
+          0.30983068446183637
+        ],
+        "raw_intervals": [
+          [
+            0.12918637010460832,
+            0.3493765714228082
+          ],
+          [
+            0.12918637010460832,
+            0.3493765714228082
+          ]
+        ],
+        "reasons": [
+          "small_bootstrap_pilot"
+        ],
+        "reference_mean": 69078283.23947482,
+        "tied_projects": 0,
+        "timer_stress": [
+          0.0936429566394903,
+          0.37489121568073736
+        ]
+      },
+      "effect": 0.25421753036691486,
+      "interval": [
+        0.12918637010460832,
+        0.3493765714228082
+      ],
+      "minimum": 0.15,
+      "point_reaches_goal": true,
+      "projects": 3
+    },
+    "III": {
+      "comparison": "inconclusive",
+      "diagnostics": {
+        "candidate_mean": 1.9999457465277777,
+        "leave_one_out": [
+          0.003097797466001695,
+          0.006123774471901933
+        ],
+        "raw_intervals": [
+          [
+            -0.0005376633152323063,
+            0.011097312864956521
+          ],
+          [
+            -0.0006312135079693526,
+            0.011100488633949634
+          ]
+        ],
+        "reasons": [
+          "small_bootstrap_pilot"
+        ],
+        "reference_mean": 2.0096028645833335,
+        "tied_projects": 0,
+        "timer_stress": null
+      },
+      "effect": 0.0048054858130180955,
+      "interval": [
+        -0.0005376633152323063,
+        0.011097312864956521
+      ],
+      "minimum": 0.03,
+      "point_reaches_goal": false,
+      "projects": 8
+    },
+    "III_guard": {
+      "comparison": "inconclusive",
+      "diagnostics": {
+        "candidate_mean": 1.9215494791666667,
+        "leave_one_out": [
+          -9.677107190086964e-05,
+          0.002041411490230405
+        ],
+        "raw_intervals": [
+          [
+            -0.0034647747896385805,
+            0.004909701685376966
+          ],
+          [
+            -0.003420566836790373,
+            0.004899292324441862
+          ]
+        ],
+        "reasons": [
+          "small_bootstrap_pilot"
+        ],
+        "reference_mean": 1.9232313368055556,
+        "tied_projects": 0,
+        "timer_stress": null
+      },
+      "effect": 0.0008744957544641885,
+      "interval": [
+        -0.0034647747896385805,
+        0.004909701685376966
+      ],
+      "minimum": -0.01,
+      "point_reaches_goal": true,
+      "projects": 8
+    },
+    "II_guard": {
+      "comparison": "inconclusive",
+      "diagnostics": {
+        "candidate_mean": 125465216.66666667,
+        "leave_one_out": [
+          -0.13219237186217492,
+          0.33421196257232233
+        ],
+        "raw_intervals": [
+          [
+            -0.5439669584971158,
+            0.46608818884030834
+          ],
+          [
+            -0.5439669584971158,
+            0.46608818884030834
+          ]
+        ],
+        "reasons": [
+          "leave_one_out_crosses_goal",
+          "small_bootstrap_pilot"
+        ],
+        "reference_mean": 123699800.0,
+        "tied_projects": 0,
+        "timer_stress": [
+          -0.6069860180276105,
+          0.48702590692500214
+        ]
+      },
+      "effect": 0.11874148603621337,
+      "interval": [
+        -0.5439669584971158,
+        0.46608818884030834
+      ],
+      "minimum": -0.05,
+      "point_reaches_goal": true,
+      "projects": 3
+    },
+    "I_guard": {
+      "comparison": "inconclusive",
+      "diagnostics": {
+        "best_if_all_win": -0.5731544926076917,
+        "bound_if_candidate_perfect": -0.6531880252437495,
+        "candidate_mean": 0.453125,
+        "leave_one_out": [
+          0.0625,
+          0.08333333333333333
+        ],
+        "possible_gain_if_candidate_perfect": 0.625,
+        "reasons": [],
+        "reference_mean": 0.375,
+        "tied_projects": 0
+      },
+      "effect": 0.078125,
+      "interval": [
+        -0.7699747125134017,
+        0.8033376466089133
+      ],
+      "minimum": -0.02,
+      "point_reaches_goal": true,
+      "projects": 4
+    },
+    "V": {
+      "comparison": "inconclusive",
+      "diagnostics": {
+        "best_if_all_win": -0.7964717714040871,
+        "bound_if_candidate_perfect": -0.8982358857020436,
+        "candidate_mean": 1.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "possible_gain_if_candidate_perfect": 0.0,
+        "reasons": [],
+        "reference_mean": 1.0,
+        "tied_projects": 3
+      },
+      "effect": 0.0,
+      "interval": [
+        -0.8982358857020436,
+        0.8982358857020436
+      ],
+      "minimum": 0.05,
+      "point_reaches_goal": false,
+      "projects": 3
+    },
+    "V_guard": {
+      "comparison": "inconclusive",
+      "diagnostics": {
+        "best_if_all_win": -0.7448700454866966,
+        "bound_if_candidate_perfect": -0.8724350227433483,
+        "candidate_mean": 1.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "possible_gain_if_candidate_perfect": 0.0,
+        "reasons": [],
+        "reference_mean": 1.0,
+        "tied_projects": 3
+      },
+      "effect": 0.0,
+      "interval": [
+        -0.8724350227433483,
+        0.8724350227433483
+      ],
+      "minimum": -0.02,
+      "point_reaches_goal": true,
+      "projects": 3
+    }
+  }
+}

@@ -1,0 +1,1 @@
+[["-m","unittest","discover","-s","tests_transfer6","-p","test_transport.py","-v"],["-m","experiments.continuum3_v6.transport","--exercise","--out","{out}/controls"],["-m","experiments.continuum3_v6.transport","--verify","{out}/controls/frozen","--input","{out}/controls/queue-input.jsonl"]]

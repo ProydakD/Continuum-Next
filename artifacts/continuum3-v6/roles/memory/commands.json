@@ -1,0 +1,1 @@
+[["-m","experiments.continuum3_v6.memory.control","--kit","{kit}","--wheel","{wheel}","--out","{out}/control","--jobs","3"],["-m","experiments.continuum3_v6.memory","--kit","{kit}","--wheel","{wheel}","--out","{out}/profile"],["-m","unittest","-v","tests_transfer6.test_memory"]]

@@ -1,0 +1,63 @@
+Из корня репозитория в PowerShell. Задайте новый каталог $out; исходный прогон был в artifacts/continuum3-v6/roles/performance/extension.
+$wheel = "artifacts/cn-273/accepted/wheel/continuum_next-2.7.3-py3-none-any.whl"
+@'
+from datetime import datetime, timezone
+from pathlib import Path
+import gzip, json, os, platform, random, sqlite3, sys, tempfile
+from hashlib import sha256
+from time import perf_counter_ns as clock
+from experiments.continuum3_v6.performance.__main__ import trial, line, assignments, WORKER
+from experiments.continuum3_v6.performance.streams import TRIO, digest, canonical, generate
+from experiments.continuum3_v6.performance.report import summarize
+from experiments.continuum3_v6.memory import provenance
+from experiments.continuum3_v6.oracle import replay
+wheel=Path(sys.argv[1])
+out=Path(sys.argv[2])
+stamp=lambda:datetime.now(timezone.utc).isoformat()
+started=stamp()
+identity=provenance(wheel)
+assert identity["sha256"]=="49751b101313822f3d13fba414856cf76796d53bd3323c16955d5b293d94502b"
+out.mkdir(parents=True,exist_ok=False)
+t=clock()
+seed=int(digest(["independent-dev-extension",512,273])[:16],16)
+order=list(TRIO)
+random.Random(seed+1).shuffle(order)
+commands=generate(seed,"wide",512)
+plan=dict(project=f"ii-extra-{seed:016x}",phase="extension",shape="wide",changes=512,seed=seed,
+          commands=commands,visible_sha256=digest(commands),blocks=[order])
+schedule=list(assignments(plan))
+setup_ns=clock()-t
+with (out/"streams.jsonl").open("xb") as f: line(f,plan)
+with (out/"assignments.jsonl").open("xb") as f:
+    for a in schedule: line(f,a)
+t=clock()
+values=replay(commands)
+it=iter(values)
+hashes=[digest(None if c["op"]=="reopen" else next(it)) for c in commands]
+ref_ns=clock()-t
+with (out/"reference.jsonl").open("xb") as f:
+    line(f,dict(project=plan["project"],replies_sha256=digest(values),step_sha256=hashes))
+root=Path("experiments/continuum3_v6")
+code={p.relative_to(root).as_posix():sha256(p.read_bytes()).hexdigest()
+      for m in ("performance","memory","oracle","sql") for p in (root/m).glob("*.py")}
+inputs={p.name:sha256(p.read_bytes()).hexdigest() for p in out.glob("*.jsonl")}
+manifest=dict(protocol="continuum.transfer/6",started=started,phase="extension",final=False,
+              budget_s=175,wheel=identity,python=sys.version,sqlite=sqlite3.sqlite_version,
+              os=platform.platform(),clock="perf_counter_ns",script_hashes=code,
+              input_sha256=inputs,prepare_ns=setup_ns,independent_replay_ns=ref_ns,
+              child=["python",*WORKER[1:]],note="independent unpaired dev feasibility; no check reuse")
+(out/"manifest.json").write_bytes(canonical(manifest))
+print(started,plan["project"],plan["visible_sha256"],len(commands),order,flush=True)
+with (out/"trials.jsonl").open("xb") as log,gzip.open(out/"events.jsonl.gz","xb",compresslevel=3) as raw:
+    for a in schedule:
+        with tempfile.TemporaryDirectory(dir=out) as folder:
+            result=trial(a,plan,hashes,raw,Path(folder)/"ii.db",str(wheel),175_000_000_000)
+            result["ended"]=stamp()
+            line(log,result)
+            log.flush()
+            raw.flush()
+        print(result["ended"],a["arm"],result["completed"],result["wall_ns"],result["errors"],flush=True)
+report=summarize(out,export=True)
+print(report["status"],report["ratios"])
+raise SystemExit(2 if report["status"]["invalid"] else 0)
+'@ | python -B -X utf8 - $wheel $out

@@ -1,0 +1,53 @@
+--- review/replay.py
++++ review2/replay.py
+@@ -169,7 +169,7 @@
+     eq(roster, "projects", projects, sorted(load(roster)[series]))
+     expected = index(calculated, "metric project")
+     for x in lines(folder / "rows.jsonl"):
+-        row = take(expected, key(x, "metric project"), x)
++        row = take(expected, key(x, "metric project"), x).copy()
+         for k in ("a", "b"):
+             close(x, k, row.pop(k), x[k])
+         eq(x, "columns", row, {k: v for k, v in x.items() if k not in ("a", "b")})
+@@ -1113,6 +1113,19 @@
+     return summary, projects
+ 
+ 
++def write_rows(export, rows):
++    # Независимая проверка полноты непосредственно перед записью результата.
++    for r in rows:
++        for field in ("a", "b"):
++            value = r.get(field)
++            if type(value) not in (int, float) or not math.isfinite(value):
++                raise Disagreement(r, field, "finite number", value)
++    with export.open("xb") as f:
++        for r in rows:
++            f.write(encode(r)+b"\n")
++    eq(export,"output records",rows,list(lines(export)))
++
++
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--out",type=Path,required=True)
+@@ -1125,6 +1138,9 @@
+         return 2
+     try:
+         report, rows = audit()
++        INPUTS.clear()
++        export = out/"rows.jsonl"
++        write_rows(export, rows)
+     except (OSError,ValueError,TypeError,KeyError,IndexError,ZeroDivisionError) as exc:
+         issue = exc.details if isinstance(exc,Disagreement) else dict(error=type(exc).__name__,reason=str(exc))
+         failure = dict(status="incompatible",grants_acceptance=False,first_incompatible=issue)
+@@ -1133,11 +1149,6 @@
+         return 1
+     finally:
+         INPUTS.clear()
+-    export = out/"rows.jsonl"
+-    with export.open("xb") as f:
+-        for r in rows:
+-            f.write(encode(r)+b"\n")
+-    eq(export,"output records",rows,list(lines(export)))
+     report.update(status="matched",rows=len(rows),rows_sha256=sha(export))
+     write_new(out/"report.json",report)
+     print(encode(fields(report,"status rows rows_sha256 snapshot_sha256 first_incompatible")).decode())

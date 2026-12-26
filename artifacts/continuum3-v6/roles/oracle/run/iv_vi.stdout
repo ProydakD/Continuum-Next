@@ -1,0 +1,71 @@
+{
+  "IV": {
+    "boundary_cents": [
+      2,
+      1
+    ],
+    "js_executed": false,
+    "model_calls": 0,
+    "pooled_effect_pp": 0,
+    "processes": 3,
+    "project_effect_pp": 37.5,
+    "public_cents": [
+      150,
+      150
+    ],
+    "rows_per_session": [
+      2,
+      4,
+      4
+    ],
+    "snapshot": "5e5e24461669d77521b265bba405dc9075edc41fadbf632579c638333804354d"
+  },
+  "V": {
+    "answers_checked": 270,
+    "cap_bytes": 4096,
+    "cap_records": 8,
+    "lengths": [
+      256,
+      4096,
+      65536
+    ],
+    "positions": [
+      "start",
+      "middle",
+      "end"
+    ],
+    "product_run": false,
+    "unavailable_is_not_refusal": true
+  },
+  "VI": {
+    "blind_ceiling": 0.5,
+    "blind_distinct_inputs": 1,
+    "blocked_if_perfect": true,
+    "fixture_signal": 1.0,
+    "headroom_perfect_rule_pp": 0.0,
+    "modes": [
+      "off",
+      "shadow",
+      "replay",
+      "sandbox"
+    ],
+    "provider_result": null,
+    "real_adviser_calls": 0,
+    "scenarios": [
+      {
+        "fixed_hit": 1,
+        "measured_hit": 1,
+        "signal": "red"
+      },
+      {
+        "fixed_hit": 0,
+        "measured_hit": 1,
+        "signal": "blue"
+      }
+    ],
+    "visible_distinct_inputs": 2
+  },
+  "external_requests": 0,
+  "ok": true,
+  "scope": "open fixtures only"
+}

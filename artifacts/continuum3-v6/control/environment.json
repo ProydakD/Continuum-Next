@@ -1,0 +1,66 @@
+{
+  "utc": "2026-12-26T08:00:17.569995+00:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+  "sqlite": "3.50.4",
+  "numpy": "2.2.3",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "logical_cpus": 20,
+  "git": {
+    "argv": [
+      "git",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "git version 2.47.1.windows.1",
+    "stderr": ""
+  },
+  "node": {
+    "argv": [
+      "node",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "v24.15.0",
+    "stderr": ""
+  },
+  "docker": {
+    "argv": [
+      "docker",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "Docker version 29.9.3, build 5457199",
+    "stderr": ""
+  },
+  "head": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "b0741a9e134ab46352cd19805a2048eb46646940",
+    "stderr": ""
+  },
+  "branch": {
+    "argv": [
+      "git",
+      "branch",
+      "--show-current"
+    ],
+    "exit": 0,
+    "stdout": "main",
+    "stderr": ""
+  },
+  "baseline_zip_sha256": "b5c4397657d49b659245dc5e11aca45fc8d10b9fac46f82410279aaad3431504",
+  "kit_manifest_sha256": "259ca415b16ef66ad782c31dd921688dba4583f6d2a4c47ea8a5a061eee1d807",
+  "t5_hold_sha256": "2362982ccd1e84142dbbc46aa7c419aca5798bc8bdbcddb03e80f44a7e826dd1",
+  "t5_verified": 602,
+  "t5_local_queues_opened": 0,
+  "study_invocations": 0,
+  "study_spend_usd": 0,
+  "initial_status": "## main...origin/main",
+  "observed_baseline": "b0741a9e134ab46352cd19805a2048eb46646940",
+  "project": "ProydakD/Continuum-Next"
+}

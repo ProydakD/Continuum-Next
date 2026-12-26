@@ -1,0 +1,1 @@
+[["-m","experiments.continuum3_v6.sql.recovery","--out","{out}/recovery"],["-m","experiments.continuum3_v6.sql","--kit","{kit}","--out","{out}/controls"],["-m","unittest","discover","-s","tests_transfer6","-p","test_sql.py","-v"]]

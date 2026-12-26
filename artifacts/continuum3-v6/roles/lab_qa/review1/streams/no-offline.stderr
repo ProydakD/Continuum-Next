@@ -1,0 +1,5 @@
+usage: __main__.py [-h] --offline [--all] [--ready]
+                   [--role {worlds,oracle,corpus,stats,sql,memory,transport,provenance,migrations,js_judge,sessions,retrieval,adviser,journey,performance}]
+                   [--kit KIT] [--out OUT]
+                   {validate,pilot,freeze,run,replay,report}
+__main__.py: error: the following arguments are required: --offline

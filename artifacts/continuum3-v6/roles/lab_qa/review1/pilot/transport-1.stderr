@@ -1,0 +1,15 @@
+test_empty_is_not_a_zero_cost_estimate (test_transport.FrozenQueue.test_empty_is_not_a_zero_cost_estimate) ... ok
+test_fail_closed_before_freeze (test_transport.FrozenQueue.test_fail_closed_before_freeze) ... ok
+test_forged_hash_missing_and_duplicate_shards (test_transport.FrozenQueue.test_forged_hash_missing_and_duplicate_shards) ... ok
+test_roundtrip_canonical_bytes_and_source_binding (test_transport.FrozenQueue.test_roundtrip_canonical_bytes_and_source_binding) ... ok
+test_damaged_receipt_not_replayed_or_charged (test_transport.LocalJournal.test_damaged_receipt_not_replayed_or_charged) ... ok
+test_loss_of_sibling_or_start_record_latches_hold (test_transport.LocalJournal.test_loss_of_sibling_or_start_record_latches_hold) ... ok
+test_no_refill_missing_or_cancelled_in_flight (test_transport.LocalJournal.test_no_refill_missing_or_cancelled_in_flight) ... ok
+test_paid_does_not_imply_score_or_renew_permission (test_transport.LocalJournal.test_paid_does_not_imply_score_or_renew_permission) ... ok
+test_prestart_backup_cannot_issue (test_transport.LocalJournal.test_prestart_backup_cannot_issue) ... ok
+test_one_hot_units_and_cache_subset (test_transport.Pricing.test_one_hot_units_and_cache_subset) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.088s
+
+OK

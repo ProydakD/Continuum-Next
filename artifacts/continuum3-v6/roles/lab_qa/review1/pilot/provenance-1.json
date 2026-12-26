@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-26T08:38:34.460333+00:00",
+  "argv": [
+    "{python}",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "experiments.continuum3_v6.provenance",
+    "--out",
+    "{tmp}\\out\\pilot\\provenance",
+    "--wheel",
+    "{tmp}\\src\\artifacts\\cn-273\\accepted\\wheel\\continuum_next-2.7.3-py3-none-any.whl",
+    "--kit",
+    "{tmp}\\src\\.work\\CN273-T6"
+  ],
+  "exit": 0,
+  "end": "2026-12-26T08:39:02.203378+00:00"
+}

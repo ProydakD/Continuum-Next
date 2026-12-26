@@ -1,0 +1,1 @@
+[["-m","experiments.continuum3_v6.provenance","--out","{out}","--wheel","{wheel}","--kit","{kit}"],["-I","-S","{kit}/tools/panel.py","--roster","{out}/roster.json","--rows","{out}/rows.jsonl"],["-m","unittest","-v","tests_transfer6.test_provenance"]]

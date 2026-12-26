@@ -1,0 +1,55 @@
+{
+  "status": "point_estimates_only",
+  "rows": 36,
+  "metrics": {
+    "I": {
+      "projects": 4,
+      "effect": 0.0,
+      "minimum": 0.05,
+      "point_reaches_goal": false
+    },
+    "I_guard": {
+      "projects": 4,
+      "effect": 0.078125,
+      "minimum": -0.02,
+      "point_reaches_goal": true
+    },
+    "II": {
+      "projects": 3,
+      "effect": 0.25421753036691486,
+      "minimum": 0.15,
+      "point_reaches_goal": true
+    },
+    "II_guard": {
+      "projects": 3,
+      "effect": 0.11874148603621337,
+      "minimum": -0.05,
+      "point_reaches_goal": true
+    },
+    "III": {
+      "projects": 8,
+      "effect": 0.0048054858130180955,
+      "minimum": 0.03,
+      "point_reaches_goal": false
+    },
+    "III_guard": {
+      "projects": 8,
+      "effect": 0.0008744957544641885,
+      "minimum": -0.01,
+      "point_reaches_goal": true
+    },
+    "V": {
+      "projects": 3,
+      "effect": 0.0,
+      "minimum": 0.05,
+      "point_reaches_goal": false
+    },
+    "V_guard": {
+      "projects": 3,
+      "effect": 0.0,
+      "minimum": -0.02,
+      "point_reaches_goal": true
+    }
+  },
+  "violations": []
+}

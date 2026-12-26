@@ -1,0 +1,339 @@
+--- a/experiments/continuum3_v5/memory/__init__.py
++++ b/experiments/continuum3_v6/memory/__init__.py
+@@ -1,5 +1,6 @@
+-"""Transfer5 FULL: Journal/1 поверх публичного Store 2.7.2."""
++"""FULL Transfer6: Journal/1 через публичный API Store из wheel."""
+ 
+ from .journal import Journal
++from .wheel import load_store, provenance
+ 
+-__all__ = ["Journal"]
++__all__ = ["Journal", "load_store", "provenance"]
+--- a/experiments/continuum3_v5/memory/journal.py
++++ b/experiments/continuum3_v6/memory/journal.py
+@@ -12,12 +12,12 @@
+ import sqlite3
+ import time
+ 
+-from continuum_next import IntegrityError, Store, __version__
++from .wheel import load_store
+ 
+ 
+ _NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,31}")
+ _FIELDS = ("scope", "version", "conditions", "source", "source_version", "key")
+-_ACTOR = "transfer5"
++_ACTOR = "transfer6"
+ _NEXT = "Continue Journal/1"
+ 
+ 
+@@ -135,17 +135,18 @@
+ 
+ 
+ class Journal:
+-    """Один writer. Перед передачей файла другому процессу закрыть адаптер."""
+-
+-    def __init__(self, path):
+-        if __version__ != "2.7.2":
+-            raise RuntimeError(f"FULL requires continuum_next 2.7.2, got {__version__}")
++    """Journal/1 Transfer5, адаптирован для отдельного wheel и последовательных клиентов."""
++
++    def __init__(self, path, *, wheel=None):
++        core = load_store(wheel)
++        self._version = core.__version__
++        self._integrity_error = core.IntegrityError
+         start = time.perf_counter_ns()
+         self._closed = False
+         self._calls = Counter()
+         self._times = Counter()
+         self._writes = Counter()
+-        self._store = self._call(Store, path, actor=_ACTOR, strict=True)
++        self._store = self._call(self._store_class(core), path, actor=_ACTOR, strict=True)
+         # Удерживаем WAL открытым, не удерживая снимок и не читая таблицы.
+         # Иначе каждое закрытие соединения Store вызывает последний checkpoint.
+         self._reader = sqlite3.connect(self._store.path.as_uri() + "?mode=ro", uri=True)
+@@ -155,10 +156,22 @@
+             if self._wal != "wal" or self._sync != 2:
+                 raise RuntimeError("FULL requires WAL and default synchronous=FULL")
+             self._book = self._restore()
++            self._seen = self._data_version()
+         except BaseException:
+             self._reader.close()
+             raise
+         self._elapsed = time.perf_counter_ns() - start
++
++    def _store_class(self, core):
++        return core.Store
++
++    @property
++    def store(self):
++        self._require_open()
++        return self._store
++
++    def _data_version(self):
++        return self._reader.execute("PRAGMA data_version").fetchone()[0]
+ 
+     def _call(self, func, *args, **kwargs):
+         name = func.__name__
+@@ -172,13 +185,15 @@
+     def metrics(self):
+         """Верхние вызовы Store не перекрываются. Суммировать по всем открытиям."""
+         native = sum(self._times.values())
+-        return dict(version=__version__, journal_mode=self._wal, default_sync=self._sync,
++        return dict(version=self._version, journal_mode=self._wal, default_sync=self._sync,
+                     elapsed_ns=self._elapsed, store_ns=native,
+                     adapter_ns=self._elapsed - native, calls=dict(self._calls),
+                     method_ns=dict(self._times), writes=dict(self._writes),
+                     physical_events=self._book.seq, logical_events=len(self._book.records))
+ 
+     def mapping(self):
++        if not self._closed:
++            self._require_open()
+         return [dict(id=r.event["id"], rev=i, task_id=self._book.tasks[r.scope].task_id,
+                      revision=r.revision, seq=r.seq) for i, r in enumerate(self._book.records, 1)]
+ 
+@@ -188,11 +203,11 @@
+             stop = page["cursor"]
+             for row in page["events"]:
+                 if row["seq"] != after + 1 or row["actor"] != _ACTOR:
+-                    raise IntegrityError("unexpected Journal/1 sequence or writer")
++                    raise self._integrity_error("unexpected Journal/1 sequence or writer")
+                 after = row["seq"]
+                 yield row
+             if not page["has_more"] and after != stop:
+-                raise IntegrityError("incomplete Journal/1 prefix")
++                raise self._integrity_error("incomplete Journal/1 prefix")
+ 
+     def _restore(self):
+         book = _Book()
+@@ -204,15 +219,15 @@
+             if action == "created":
+                 scope = body["title"]
+                 if (scope in book.tasks or task_id in names or revision != 1
+-                        or row["request_key"] != "t5:" + scope):
+-                    raise IntegrityError("invalid Journal/1 task")
++                        or row["request_key"] != "t6:" + scope):
++                    raise self._integrity_error("invalid Journal/1 task")
+                 names[task_id] = scope
+                 book.tasks[scope] = _Task(task_id)
+                 continue
+             scope = names[task_id]
+             task = book.tasks[scope]
+             if revision != task.revision + 1:
+-                raise IntegrityError("unexpected task revision")
++                raise self._integrity_error("unexpected task revision")
+             if action == "claimed":
+                 task.lease_until = row["at"] + body["seconds"]
+                 task.revision = revision
+@@ -221,19 +236,19 @@
+                 for event in _unpack(body):
+                     expected_scope, fragment = book.prepare(event)
+                     if event["id"] in book.ids or expected_scope != scope:
+-                        raise IntegrityError("inconsistent Journal/1 event id or scope")
++                        raise self._integrity_error("inconsistent Journal/1 event id or scope")
+                     entries.extend(fragment)
+                     book.append(event, scope, revision)
+                 if not entries or body["entries"] != entries or body["release"]:
+-                    raise IntegrityError("Journal/1 event differs from native entries")
++                    raise self._integrity_error("Journal/1 event differs from native entries")
+             else:
+-                raise IntegrityError("unsupported event in Journal/1")
++                raise self._integrity_error("unsupported event in Journal/1")
+         return book
+ 
+     def _writer(self, scope):
+         book = self._book
+         if scope not in book.tasks:
+-            created = self._call(self._store.create_task, scope, "Journal/1", _NEXT, request_key="t5:" + scope)
++            created = self._call(self._store.create_task, scope, "Journal/1", _NEXT, request_key="t6:" + scope)
+             book.tasks[scope] = _Task(created["id"])
+             book.seq = created["updated_seq"]
+             self._writes["created"] += 1
+@@ -259,7 +274,7 @@
+ 
+     @_timed
+     def apply_history(self, events):
+-        """Отдельная серия вне V: малые истории с чтением после всего пакета."""
++        """Отдельная серия вне II: малые истории с чтением после всего пакета."""
+         self._require_open()
+         from .history import pack
+ 
+@@ -277,6 +292,7 @@
+         for event in _unpack(saved):
+             self._book.append(event, scope, saved["revision"])
+         self._writes["checkpointed"] += 1
++        self._seen = self._data_version()
+ 
+     def _handoff(self, task, at):
+         i = bisect_right(task.revisions, at)
+@@ -315,11 +331,11 @@
+             for obs in packet["evidence"]:
+                 if obs["claim"] == key and not obs["withdrawal"]:
+                     report = self._call(self._store.impact, obs["source"], conditions=obs["conditions"],
+-                                        version="t5/preview", previous_version=obs["version"],
++                                        version="t6/preview", previous_version=obs["version"],
+                                         reason="Journal/1 structural impact")
+                     row, = report["tasks"]
+                     if row["task_id"] != task.task_id or row["revision"] != task.revision:
+-                        raise IntegrityError("unexpected impact target")
++                        raise self._integrity_error("unexpected impact target")
+                     return sorted(c["id"][2:] for c in row["claims"] if c["id"] != key)
+         # У Store.impact нет исторического режима или сигнала по отозванному
+         # источнику. Требуемую структуру в этих случаях даёт DAG из handoff.
+@@ -389,7 +405,7 @@
+             events = [e for row in self._physical(lo, hi) if row["action"] == "checkpointed"
+                       for e in _unpack(row["payload"]) if after < book.ids[e["id"]] <= end]
+             if len(events) != end - after:
+-                raise IntegrityError("missing checkpoint")
++                raise self._integrity_error("missing checkpoint")
+             return dict(rev=at, events=events, next=end if end < at else None)
+         if 0 < at < head and book.records[at-1].seq == book.records[at].seq:
+             raise ValueError("no native snapshot inside an apply_history batch")
+@@ -402,13 +418,19 @@
+         if op == "audit":
+             result = self._call(self._store.audit, diagnostics=True)
+             if not result["strict"] or result["events"] != book.seq or self._restore() != book:
+-                raise IntegrityError("Journal/1 audit mismatch")
++                raise self._integrity_error("Journal/1 audit mismatch")
+             return dict(rev=head, ok=True)
+         raise ValueError("unknown query")
+ 
+     def _require_open(self):
+         if self._closed:
+             raise RuntimeError("closed Journal")
++        # Между вызовами мог записать другой *последовательный* клиент.
++        # Только сигнал инвалидации: сам префикс восстанавливает Store.changes.
++        current = self._data_version()
++        if current != self._seen:
++            self._book = self._restore()
++            self._seen = current
+ 
+     def __enter__(self):
+         self._require_open()
+--- a/experiments/continuum3_v5/memory/history.py
++++ b/experiments/continuum3_v6/memory/history.py
+@@ -1,4 +1,4 @@
+-"""Опциональная упаковка короткой истории. Не применяется в основной серии V."""
++"""Опциональная упаковка короткой истории. Не применяется в основной серии II."""
+ 
+ from copy import deepcopy
+ 
+--- a/experiments/continuum3_v5/memory/crash.py
++++ b/experiments/continuum3_v6/memory/crash.py
+@@ -1,17 +1,16 @@
+ """Контрольный процесс для одноразовой БД: выход на границе native COMMIT."""
+ 
++import argparse
+ import json
+ import os
+ from pathlib import Path
+ import sqlite3
+ import sys
+ 
+-from continuum_next import Store
+-
+ from .journal import Journal
+ 
+ 
+-def main(path, phase):
++def run(path, phase, wheel=None, journal_cls=Journal):
+     if not Path(path).is_file() or phase not in ("before", "after"):
+         raise ValueError("expected an initialized disposable database and before|after")
+     event = json.load(sys.stdin)
+@@ -19,7 +18,7 @@
+ 
+     def boundary(frame, kind, value):
+         nonlocal active
+-        if frame.f_code is Store.checkpoint_task.__code__:
++        if frame.f_code is checkpoint:
+             if kind in ("call", "return"):
+                 active = kind == "call"
+         if not active or kind not in ("c_call", "c_return"):
+@@ -32,7 +31,8 @@
+         if phase == "after" and kind == "c_return" and not connection.in_transaction:
+             os._exit(72)
+ 
+-    with Journal(path) as journal:
++    with journal_cls(path, wheel=wheel) as journal:
++        checkpoint = journal.store.checkpoint_task.__code__
+         sys.setprofile(boundary)
+         try:
+             journal.apply(event)
+@@ -42,4 +42,8 @@
+ 
+ 
+ if __name__ == "__main__":
+-    main(*sys.argv[1:])
++    parser = argparse.ArgumentParser()
++    parser.add_argument("path")
++    parser.add_argument("phase", choices=("before", "after"))
++    parser.add_argument("--wheel")
++    run(**vars(parser.parse_args()))
+--- /dev/null
++++ b/experiments/continuum3_v6/memory/wheel.py
+@@ -0,0 +1,66 @@
++"""Проверка происхождения штатного Store в отдельном процессе исследования."""
++
++from functools import lru_cache
++from hashlib import sha256
++from importlib import import_module
++from pathlib import Path
++import sys
++import zipfile
++
++
++_ROOT = Path(__file__).resolve().parents[3]
++_DEV = _ROOT / "artifacts/cn-272/accepted/wheel/continuum_next-2.7.2-py3-none-any.whl"
++_DEV_SHA = "59b05fc3922d02ac58be38e0426da4c409baf29576ddc74dda4a97926eafbeb3"
++_TARGET_SHA = "49751b101313822f3d13fba414856cf76796d53bd3323c16955d5b293d94502b"
++
++
++@lru_cache(maxsize=1)
++def _load(archive, size, mtime_ns):
++    # Один неизменяемый артефакт на процесс; не выгружать чужой пакет из sys.modules.
++    digest = sha256(archive.read_bytes()).hexdigest()
++    if digest not in (_DEV_SHA, _TARGET_SHA):
++        raise RuntimeError("unrecognized Continuum Next wheel SHA-256")
++    version = "2.7.2" if digest == _DEV_SHA else "2.7.3"
++    if archive.name != f"continuum_next-{version}-py3-none-any.whl":
++        raise RuntimeError("expected verified 2.7.2 development wheel or a 2.7.3 wheel")
++    with zipfile.ZipFile(archive) as source:
++        if source.testzip():
++            raise RuntimeError("wheel CRC mismatch")
++        if len(set(source.namelist())) != len(source.namelist()):
++            raise RuntimeError("ambiguous wheel entries")
++        hashes = {name: sha256(source.read(name)).hexdigest() for name in source.namelist()
++                  if name.startswith("continuum_next/") and name.endswith(".py")}
++    if not {"continuum_next/__init__.py", "continuum_next/store.py"} <= hashes.keys():
++        raise RuntimeError("wheel lacks Store")
++    sys.path.insert(0, str(archive))
++    try:
++        core = import_module("continuum_next")
++        if core.__version__ != version:
++            raise RuntimeError("unexpected continuum_next version; start a fresh interpreter")
++        for name, module in tuple(sys.modules.items()):
++            if name == "continuum_next" or name.startswith("continuum_next."):
++                if not Path(module.__file__).is_relative_to(archive):
++                    raise RuntimeError(f"{name} imported outside wheel; start a fresh interpreter")
++        if core.Store is not sys.modules["continuum_next.store"].Store:
++            raise RuntimeError("Store not from continuum_next.store")
++        return core, dict(version=version, filename=archive.name, sha256=digest,
++                          origin=Path(core.__file__).relative_to(archive).as_posix(),
++                          module_hashes=hashes)
++    finally:
++        sys.path.pop(0)
++
++
++def _runtime(wheel):
++    path = (_DEV if wheel is None else Path(wheel)).resolve(strict=True)
++    stat = path.stat()
++    return _load(path, stat.st_size, stat.st_mtime_ns)
++
++
++def load_store(wheel=None):
++    """Без явного wheel доступен исключительно прежний принятый dev-стенд 2.7.2."""
++    return _runtime(wheel)[0]
++
++
++def provenance(wheel=None):
++    info = _runtime(wheel)[1]
++    return {**info, "module_hashes": dict(info["module_hashes"])}

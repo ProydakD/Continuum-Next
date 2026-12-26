@@ -1,0 +1,72 @@
+{
+  "byte_equal": {
+    "extra/assignments.jsonl": "89a0b741467926b53d43d7fde9cac5475efd3ba2b13d0c7370e1d0281f8f1f4a",
+    "extra/families.jsonl": "9aaa281eadb968107dd4ad879413c60f4caa90efb2d9fb047c69ebc6e950fc33",
+    "extra/public.jsonl": "a146880dc814f7f618971acf09e00272db04fce788b670594dcd885ea17a4cf5",
+    "extra/summary.json": "3ba6b30b68d399a69d88b90f63e00dd601235f0fdbd35bb7da75f5a0f0772fcb",
+    "run/assignments.jsonl": "10b543548c4655d5c952c9757180fff17b8ef0614b2a191882addcbc9d261e58",
+    "run/families.jsonl": "c1eaee6552494fa01070ec8dfe66bc3589654308465dce4a34dce7333eae1e95",
+    "run/public.jsonl": "167365162f11386e9039a2193db7d0a354c8bdbf114b626c143a86225bc9c9c8",
+    "run/summary.json": "878c410b69ad0b74845a1b4c389405ed43c74388cde97acb6049b43b62e1e2c2"
+  },
+  "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+  "runs": [
+    {
+      "argv": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "experiments.continuum3_v6.worlds",
+        "--out",
+        ".work/t6/worlds/verification/run"
+      ],
+      "end": "2026-12-26T07:41:58.196807+00:00",
+      "exit": 0,
+      "start": "2026-12-26T07:41:31.259933+00:00",
+      "stderr": "",
+      "stdout": "{\"assignments\":768,\"closed_families_opened\":0,\"distribution\":{\"I\":{\"check\":4,\"dev\":4},\"III\":{\"check\":4,\"dev\":4},\"V\":{\"check\":3,\"dev\":1},\"VI\":{\"admit\":8,\"check\":8,\"dev\":8}},\"files\":{\"assignments.jsonl\":\"10b543548c4655d5c952c9757180fff17b8ef0614b2a191882addcbc9d261e58\",\"families.jsonl\":\"c1eaee6552494fa01070ec8dfe66bc3589654308465dce4a34dce7333eae1e95\",\"public.jsonl\":\"167365162f11386e9039a2193db7d0a354c8bdbf114b626c143a86225bc9c9c8\"},\"matching_two_step_pairs\":48,\"mirror_pairs\":384,\"projects\":44,\"schema\":\"Worlds/1\",\"structure_repeats\":0,\"unique_visible\":496}\r\n"
+    },
+    {
+      "argv": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "experiments.continuum3_v6.worlds",
+        "--out",
+        ".work/t6/worlds/verification/extra",
+        "--extend",
+        ".work/t6/worlds/verification/run"
+      ],
+      "end": "2026-12-26T07:41:59.123688+00:00",
+      "exit": 0,
+      "start": "2026-12-26T07:41:58.196941+00:00",
+      "stderr": "",
+      "stdout": "{\"assignments\":144,\"closed_families_opened\":0,\"distribution\":{\"III\":{\"check\":4}},\"files\":{\"assignments.jsonl\":\"89a0b741467926b53d43d7fde9cac5475efd3ba2b13d0c7370e1d0281f8f1f4a\",\"families.jsonl\":\"9aaa281eadb968107dd4ad879413c60f4caa90efb2d9fb047c69ebc6e950fc33\",\"public.jsonl\":\"a146880dc814f7f618971acf09e00272db04fce788b670594dcd885ea17a4cf5\"},\"matching_two_step_pairs\":24,\"mirror_pairs\":72,\"projects\":4,\"schema\":\"Worlds/1\",\"structure_repeats\":0,\"unique_visible\":72}\r\n"
+    },
+    {
+      "argv": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests_transfer6",
+        "-p",
+        "test_worlds*.py",
+        "-v"
+      ],
+      "end": "2026-12-26T07:42:05.317035+00:00",
+      "exit": 0,
+      "start": "2026-12-26T07:41:59.123815+00:00",
+      "stderr": "test_closed_and_replay_guards (test_worlds.WorldsTest.test_closed_and_replay_guards) ... ok\r\ntest_guard_delta_and_stream_digest (test_worlds.WorldsTest.test_guard_delta_and_stream_digest) ... ok\r\ntest_one_fault_reaches_all_its_fields (test_worlds.WorldsTest.test_one_fault_reaches_all_its_fields) ... ok\r\ntest_open_identity_and_shape (test_worlds.WorldsTest.test_open_identity_and_shape) ... ok\r\ntest_two_step_prefix_must_fork (test_worlds.WorldsTest.test_two_step_prefix_must_fork) ... ok\r\ntest_vi_order_and_mask (test_worlds.WorldsTest.test_vi_order_and_mask) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 6 tests in 5.781s\r\n\r\nOK\r\n",
+      "stdout": ""
+    }
+  ]
+}

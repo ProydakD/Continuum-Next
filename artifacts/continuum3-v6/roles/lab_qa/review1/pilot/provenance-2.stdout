@@ -1,0 +1,19 @@
+{
+  "status": "point_estimates_only",
+  "rows": 8,
+  "metrics": {
+    "I": {
+      "projects": 4,
+      "effect": 0.0,
+      "minimum": 0.05,
+      "point_reaches_goal": false
+    },
+    "I_guard": {
+      "projects": 4,
+      "effect": 0.078125,
+      "minimum": -0.02,
+      "point_reaches_goal": true
+    }
+  },
+  "violations": []
+}
