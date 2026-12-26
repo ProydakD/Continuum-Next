@@ -1,0 +1,89 @@
+{
+  "first_failure": {
+    "gone": [
+      "agent",
+      "mirror"
+    ],
+    "missing": [
+      "release",
+      "sync"
+    ]
+  },
+  "metrics": {
+    "1": {
+      "count": {
+        "alarms": 4,
+        "extra": 0,
+        "lost": 4,
+        "missed": 0,
+        "targets": 36
+      },
+      "rehearsal": {
+        "alarms": 4,
+        "extra": 0,
+        "lost": 4,
+        "missed": 0,
+        "targets": 36
+      },
+      "silent": {
+        "alarms": 0,
+        "extra": 0,
+        "lost": 4,
+        "missed": 4,
+        "targets": 36
+      },
+      "touch": {
+        "alarms": 16,
+        "extra": 12,
+        "lost": 4,
+        "missed": 0,
+        "targets": 36
+      }
+    },
+    "2": {
+      "count": {
+        "alarms": 27,
+        "extra": 0,
+        "lost": 27,
+        "missed": 0,
+        "targets": 90
+      },
+      "rehearsal": {
+        "alarms": 20,
+        "extra": 0,
+        "lost": 27,
+        "missed": 7,
+        "targets": 90
+      },
+      "silent": {
+        "alarms": 0,
+        "extra": 0,
+        "lost": 27,
+        "missed": 27,
+        "targets": 90
+      },
+      "touch": {
+        "alarms": 60,
+        "extra": 33,
+        "lost": 27,
+        "missed": 0,
+        "targets": 90
+      }
+    }
+  },
+  "prior_replays": 6,
+  "warnings": {
+    "agent": [],
+    "api": [],
+    "ci": [
+      "clock",
+      "release",
+      "sync"
+    ],
+    "manual": [
+      "docs"
+    ],
+    "mirror": [],
+    "suite": []
+  }
+}
