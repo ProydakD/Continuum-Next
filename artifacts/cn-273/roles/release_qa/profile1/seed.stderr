@@ -1,0 +1,61 @@
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\User\Documents\ChatGPT\Continuum-Next\artifacts\cn-273\roles\release_qa\profile.py", line 219, in <module>
+  |     main()
+  |     ~~~~^^
+  |   File "C:\Users\User\Documents\ChatGPT\Continuum-Next\artifacts\cn-273\roles\release_qa\profile.py", line 197, in main
+  |     asyncio.run(read(db, policy, task, old))
+  |     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "c:\Users\User\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+  |     return runner.run(main)
+  |            ~~~~~~~~~~^^^^^^
+  |   File "c:\Users\User\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+  |     return self._loop.run_until_complete(task)
+  |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  |   File "c:\Users\User\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+  |     return future.result()
+  |            ~~~~~~~~~~~~~^^
+  |   File "C:\Users\User\Documents\ChatGPT\Continuum-Next\artifacts\cn-273\roles\release_qa\profile.py", line 137, in read
+  |     async with Client(params, mode='legacy', read_timeout_seconds=180) as client:
+  |                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "C:\Users\User\Documents\ChatGPT\Continuum-Next\.work\t5\env\Lib\site-packages\mcp\client\client.py", line 480, in __aexit__
+  |     await self._exit_stack.__aexit__(exc_type, exc_val, exc_tb)
+  |   File "c:\Users\User\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 768, in __aexit__
+  |     raise exc
+  |   File "c:\Users\User\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 751, in __aexit__
+  |     cb_suppress = await cb(*exc_details)
+  |                   ^^^^^^^^^^^^^^^^^^^^^^
+  |   File "c:\Users\User\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "C:\Users\User\Documents\ChatGPT\Continuum-Next\.work\t5\env\Lib\site-packages\mcp\client\stdio.py", line 201, in stdio_client
+  |     async with anyio.create_task_group() as tg:
+  |                ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "C:\Users\User\Documents\ChatGPT\Continuum-Next\.work\t5\env\Lib\site-packages\anyio\_backends\_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "C:\Users\User\Documents\ChatGPT\Continuum-Next\.work\t5\env\Lib\site-packages\mcp\client\stdio.py", line 205, in stdio_client
+    |     yield read_stream, write_stream
+    |   File "c:\Users\User\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 751, in __aexit__
+    |     cb_suppress = await cb(*exc_details)
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\User\Documents\ChatGPT\Continuum-Next\.work\t5\env\Lib\site-packages\mcp\client\session.py", line 514, in __aexit__
+    |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\User\Documents\ChatGPT\Continuum-Next\.work\t5\env\Lib\site-packages\anyio\_backends\_asyncio.py", line 871, in __aexit__
+    |     raise BaseExceptionGroup(
+    |         "unhandled errors in a TaskGroup", self._exceptions
+    |     ) from None
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "C:\Users\User\Documents\ChatGPT\Continuum-Next\artifacts\cn-273\roles\release_qa\profile.py", line 150, in read
+      |     trace[goal] = summary(first, rows, goal, defect)
+      |                   ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "C:\Users\User\Documents\ChatGPT\Continuum-Next\artifacts\cn-273\roles\release_qa\profile.py", line 85, in summary
+      |     assert [r['reason'] for r in rows] == ['duplicate_source']*64 + ['counted', 'conflicting_evidence']
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      | AssertionError
+      +------------------------------------

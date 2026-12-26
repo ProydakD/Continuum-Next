@@ -1,0 +1,3454 @@
+Continuum Next 2.7.3
+Изменён continuum_next/planning_history.py:project. Пригодность для сравнения отделена от права голосовать.
+Ветка вызова _measurement_issue: separate if attempt["status"] == "observed" else ().
+Вход: одна и та же матрица check_273.py --stage after с 216 наблюдениями и 14 контролями.
+Статусы 1,0,1,0. Применение: transaction/*-apply.json. Откат: transaction/rollback-tree.json
+и transaction/rollback-file.json. SHA-256 исходника/копии, команд и буквальные потоки указаны ниже.
+{
+  "patch": "21f3b31d82cdc5f2075f5752bcf52dfd455320538368667892c0cb54b745a7e6",
+  "history": [
+    {
+      "state": "BASELINE",
+      "files": 6551,
+      "file_sha256": "d72940b2ccda724589cd150b3144f535210da55bfc8167da91a787cefb225809",
+      "stdout": "a7d1eb4923f271941bc8bd7ecda56dbec806edae540b6dca78b56b5d0645cb3d",
+      "exit": 1,
+      "failures": 24,
+      "choices": 8
+    },
+    {
+      "state": "MODIFIED",
+      "files": 6553,
+      "file_sha256": "bfc655328da4fd2d6148f40ba71386a558c98f796865178ca6d98f67d015e836",
+      "stdout": "d949430286ec92bfb5949a2f0ad6a18ab4c1b7f0edee9ea734992a5c3298b159",
+      "exit": 0,
+      "failures": 0,
+      "choices": 0
+    },
+    {
+      "state": "ROLLBACK",
+      "files": 6551,
+      "file_sha256": "d72940b2ccda724589cd150b3144f535210da55bfc8167da91a787cefb225809",
+      "stdout": "a7d1eb4923f271941bc8bd7ecda56dbec806edae540b6dca78b56b5d0645cb3d",
+      "exit": 1,
+      "failures": 24,
+      "choices": 8
+    },
+    {
+      "state": "REAPPLIED",
+      "files": 6553,
+      "file_sha256": "bfc655328da4fd2d6148f40ba71386a558c98f796865178ca6d98f67d015e836",
+      "stdout": "d949430286ec92bfb5949a2f0ad6a18ab4c1b7f0edee9ea734992a5c3298b159",
+      "exit": 0,
+      "failures": 0,
+      "choices": 0
+    }
+  ],
+  "statuses": [
+    1,
+    0,
+    1,
+    0
+  ],
+  "rebuilt": "49751b101313822f3d13fba414856cf76796d53bd3323c16955d5b293d94502b"
+}
+{"state": "BASELINE", "files": 6551, "file_sha256": "d72940b2ccda724589cd150b3144f535210da55bfc8167da91a787cefb225809", "stdout": "a7d1eb4923f271941bc8bd7ecda56dbec806edae540b6dca78b56b5d0645cb3d", "exit": 1, "failures": 24, "choices": 8, "command": ["C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\.work\\t5\\env\\Scripts\\python.exe", "-I", "-S", "-B", "-X", "utf8", "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\.work\\CN273-T6\\tools\\check_273.py", "--repo", "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\txn\\copy", "--stage", "after"], "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\txn"}
+----- stdout (25065 bytes, SHA256 a7d1eb4923f271941bc8bd7ecda56dbec806edae540b6dca78b56b5d0645cb3d) -----
+{
+  "cases": [
+    {
+      "actual": [
+        "ranked",
+        "scan.b",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "note_rank",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "score",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "one_probe",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.b",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "note_rank",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "version"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "score",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "version"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "one_probe",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "version"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.b",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "note_rank",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "score",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "one_probe",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.b",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "note_rank",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "version"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "score",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "version"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "one_probe",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "version"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.b",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "note_rank",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "score",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "one_probe",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.b",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "note_rank",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "version"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "score",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "version"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "one_probe",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "version"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.b",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "note_rank",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "score",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "one_probe",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.b",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "note_rank",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "version"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "score",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "version"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "one_probe",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "version"
+    }
+  ],
+  "checks": 216,
+  "choice_changes": 8,
+  "comparison_fields": [
+    "reason",
+    "recommended",
+    "scan.b estimate",
+    "trial.1 used",
+    "trial.2 used"
+  ],
+  "errors": [
+    "version mismatch: expected 2.7.3, got 2.7.2",
+    "Матрица 2.7.3: 24/216 расхождений, выбор изменён 8 раз"
+  ],
+  "exact_272_pattern": true,
+  "exit_code": 1,
+  "expected_version": "2.7.3",
+  "failures": 24,
+  "failures_by_goal": {
+    "note_rank": 8,
+    "one_probe": 8,
+    "score": 8
+  },
+  "legacy_272": {
+    "blocked": 7,
+    "cases": {
+      "both_different": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "conditions_missing": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "different_meter_same_target": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "inherited_task_version": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "mixed_counterevidence": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true
+      },
+      "other_env": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "other_version": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "reverse_order": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "same": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "same_standalone": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "standalone_env": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "standalone_version": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "target_miss": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "1/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.a"
+        },
+        "delivery_rejected": true,
+        "expected": "miss",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "unresolved_project_version": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      }
+    },
+    "checks": 14,
+    "passed": 14,
+    "transferred": 7
+  },
+  "ok": false,
+  "passed": 192,
+  "stage": "after",
+  "version": "2.7.2",
+  "version_match": false
+}
+
+----- end -----
+----- stderr (0 bytes, SHA256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855) -----
+
+----- end -----
+{"state": "MODIFIED", "files": 6553, "file_sha256": "bfc655328da4fd2d6148f40ba71386a558c98f796865178ca6d98f67d015e836", "stdout": "d949430286ec92bfb5949a2f0ad6a18ab4c1b7f0edee9ea734992a5c3298b159", "exit": 0, "failures": 0, "choices": 0, "command": ["C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\.work\\t5\\env\\Scripts\\python.exe", "-I", "-S", "-B", "-X", "utf8", "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\.work\\CN273-T6\\tools\\check_273.py", "--repo", "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\txn\\copy", "--stage", "after"], "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\txn"}
+----- stdout (12977 bytes, SHA256 d949430286ec92bfb5949a2f0ad6a18ab4c1b7f0edee9ea734992a5c3298b159) -----
+{
+  "cases": [],
+  "checks": 216,
+  "choice_changes": 0,
+  "comparison_fields": [
+    "reason",
+    "recommended",
+    "scan.b estimate",
+    "trial.1 used",
+    "trial.2 used"
+  ],
+  "errors": [],
+  "exact_272_pattern": false,
+  "exit_code": 0,
+  "expected_version": "2.7.3",
+  "failures": 0,
+  "failures_by_goal": {
+    "note_rank": 0,
+    "one_probe": 0,
+    "score": 0
+  },
+  "legacy_272": {
+    "blocked": 7,
+    "cases": {
+      "both_different": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "conditions_missing": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "different_meter_same_target": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "inherited_task_version": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "mixed_counterevidence": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true
+      },
+      "other_env": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "other_version": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "reverse_order": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "same": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "same_standalone": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "standalone_env": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "standalone_version": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "target_miss": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "1/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.a"
+        },
+        "delivery_rejected": true,
+        "expected": "miss",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "unresolved_project_version": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      }
+    },
+    "checks": 14,
+    "passed": 14,
+    "transferred": 7
+  },
+  "ok": true,
+  "passed": 216,
+  "stage": "after",
+  "version": "2.7.3",
+  "version_match": true
+}
+
+----- end -----
+----- stderr (0 bytes, SHA256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855) -----
+
+----- end -----
+{"state": "ROLLBACK", "files": 6551, "file_sha256": "d72940b2ccda724589cd150b3144f535210da55bfc8167da91a787cefb225809", "stdout": "a7d1eb4923f271941bc8bd7ecda56dbec806edae540b6dca78b56b5d0645cb3d", "exit": 1, "failures": 24, "choices": 8, "command": ["C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\.work\\t5\\env\\Scripts\\python.exe", "-I", "-S", "-B", "-X", "utf8", "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\.work\\CN273-T6\\tools\\check_273.py", "--repo", "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\txn\\copy", "--stage", "after"], "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\txn"}
+----- stdout (25065 bytes, SHA256 a7d1eb4923f271941bc8bd7ecda56dbec806edae540b6dca78b56b5d0645cb3d) -----
+{
+  "cases": [
+    {
+      "actual": [
+        "ranked",
+        "scan.b",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "note_rank",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "score",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "one_probe",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.b",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "note_rank",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "version"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "score",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "version"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "one_probe",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "version"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.b",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "note_rank",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "score",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "one_probe",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.b",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "note_rank",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "version"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "score",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "version"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "one_probe",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": false,
+      "stage": "foreign",
+      "vary": "version"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.b",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "note_rank",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "score",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "one_probe",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.b",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "note_rank",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "version"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "score",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "version"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": false,
+      "goal": "one_probe",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "version"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.b",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "note_rank",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "score",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "one_probe",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "conditions"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.b",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "note_rank",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "version"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "score",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "version"
+    },
+    {
+      "actual": [
+        "ranked",
+        "scan.a",
+        "2/3",
+        true,
+        false
+      ],
+      "alias": null,
+      "expected": [
+        "ranked",
+        "scan.a",
+        "1/2",
+        false,
+        false
+      ],
+      "extra_b": true,
+      "goal": "one_probe",
+      "ok": false,
+      "reasons": [
+        "counted",
+        "conflicting_evidence"
+      ],
+      "reverse": true,
+      "stage": "foreign",
+      "vary": "version"
+    }
+  ],
+  "checks": 216,
+  "choice_changes": 8,
+  "comparison_fields": [
+    "reason",
+    "recommended",
+    "scan.b estimate",
+    "trial.1 used",
+    "trial.2 used"
+  ],
+  "errors": [
+    "version mismatch: expected 2.7.3, got 2.7.2",
+    "Матрица 2.7.3: 24/216 расхождений, выбор изменён 8 раз"
+  ],
+  "exact_272_pattern": true,
+  "exit_code": 1,
+  "expected_version": "2.7.3",
+  "failures": 24,
+  "failures_by_goal": {
+    "note_rank": 8,
+    "one_probe": 8,
+    "score": 8
+  },
+  "legacy_272": {
+    "blocked": 7,
+    "cases": {
+      "both_different": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "conditions_missing": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "different_meter_same_target": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "inherited_task_version": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "mixed_counterevidence": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true
+      },
+      "other_env": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "other_version": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "reverse_order": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "same": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "same_standalone": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "standalone_env": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "standalone_version": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "target_miss": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "1/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.a"
+        },
+        "delivery_rejected": true,
+        "expected": "miss",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "unresolved_project_version": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      }
+    },
+    "checks": 14,
+    "passed": 14,
+    "transferred": 7
+  },
+  "ok": false,
+  "passed": 192,
+  "stage": "after",
+  "version": "2.7.2",
+  "version_match": false
+}
+
+----- end -----
+----- stderr (0 bytes, SHA256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855) -----
+
+----- end -----
+{"state": "REAPPLIED", "files": 6553, "file_sha256": "bfc655328da4fd2d6148f40ba71386a558c98f796865178ca6d98f67d015e836", "stdout": "d949430286ec92bfb5949a2f0ad6a18ab4c1b7f0edee9ea734992a5c3298b159", "exit": 0, "failures": 0, "choices": 0, "command": ["C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\.work\\t5\\env\\Scripts\\python.exe", "-I", "-S", "-B", "-X", "utf8", "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\.work\\CN273-T6\\tools\\check_273.py", "--repo", "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\txn\\copy", "--stage", "after"], "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\txn"}
+----- stdout (12977 bytes, SHA256 d949430286ec92bfb5949a2f0ad6a18ab4c1b7f0edee9ea734992a5c3298b159) -----
+{
+  "cases": [],
+  "checks": 216,
+  "choice_changes": 0,
+  "comparison_fields": [
+    "reason",
+    "recommended",
+    "scan.b estimate",
+    "trial.1 used",
+    "trial.2 used"
+  ],
+  "errors": [],
+  "exact_272_pattern": false,
+  "exit_code": 0,
+  "expected_version": "2.7.3",
+  "failures": 0,
+  "failures_by_goal": {
+    "note_rank": 0,
+    "one_probe": 0,
+    "score": 0
+  },
+  "legacy_272": {
+    "blocked": 7,
+    "cases": {
+      "both_different": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "conditions_missing": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "different_meter_same_target": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "inherited_task_version": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "mixed_counterevidence": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true
+      },
+      "other_env": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "other_version": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "reverse_order": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conditions_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "same": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "same_standalone": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "standalone_env": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "standalone_version": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "2/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.b"
+        },
+        "delivery_rejected": true,
+        "expected": "hit",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "target_miss": {
+        "actual": {
+          "estimates": {
+            "scan.a": "1/2",
+            "scan.b": "1/3"
+          },
+          "observations": {
+            "trial3": [
+              "counted",
+              true
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "ranked",
+          "recommended": "scan.a"
+        },
+        "delivery_rejected": true,
+        "expected": "miss",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ],
+            "trial4": [
+              "version_changed",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      },
+      "unresolved_project_version": {
+        "actual": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "conflicting_evidence",
+          "recommended": null
+        },
+        "delivery_rejected": true,
+        "expected": "conflicting_evidence",
+        "local": {
+          "estimates": {},
+          "observations": {
+            "trial3": [
+              "conflicting_evidence",
+              false
+            ]
+          },
+          "reason": "review_attempt_source",
+          "recommended": null
+        },
+        "local_delivery": "verified",
+        "ok": true,
+        "withdrawal_ok": true
+      }
+    },
+    "checks": 14,
+    "passed": 14,
+    "transferred": 7
+  },
+  "ok": true,
+  "passed": 216,
+  "stage": "after",
+  "version": "2.7.3",
+  "version_match": true
+}
+
+----- end -----
+----- stderr (0 bytes, SHA256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855) -----
+
+----- end -----

@@ -1,0 +1,68 @@
+{
+  "after_write": "534ec9ebbd1084588995c979fbc005b12f00cdc2f7aeb204935cd1fcb13c0b75",
+  "backup": "598871561e7e53b57aec21e6d6d56ccb02a7e488690fd8ef470f212ef30f0ed8",
+  "backup_restored": true,
+  "cmd": [
+    "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\.work\\t5\\env\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\cn-273\\roles\\release_qa\\profile-run.py",
+    "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\.work\\CN273-T6",
+    "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\qa",
+    "profile3"
+  ],
+  "cwd": "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next",
+  "kit": "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\.work\\CN273-T6",
+  "last": "2026-12-26T07:45:14.243854+00:00",
+  "logical_rollback": {
+    "audit": {
+      "anchor": "2a66c22b959b4ed41cb94f258b9acdd5cd015ae4a18e7b39d245904d474b6691",
+      "events": 12,
+      "tasks": 2,
+      "workspace": "lab"
+    },
+    "ddl_sha256": "342b90828aee4c01652a5679cebf25db2595257ff8053429a48f468ad28697f7",
+    "logical": "1bb08712bc1336d0860831bbd0564ee502d86bacd113b27a8d5cdf1d39eb2049",
+    "schema": [
+      3,
+      1
+    ]
+  },
+  "max_bytes": 24526,
+  "new_data_read_by_old": {
+    "audit": {
+      "anchor": "d18c97f5d0f24021498016d969aa786b844d37cc37cb6ba269e037c8c6e519fa",
+      "events": 18,
+      "tasks": 3,
+      "workspace": "lab"
+    },
+    "ddl_sha256": "342b90828aee4c01652a5679cebf25db2595257ff8053429a48f468ad28697f7",
+    "logical": "152fc12261982c75ae085b88dc7ae84b3dc2a1af17d7de48478232f192dfc1ce",
+    "schema": [
+      3,
+      19
+    ]
+  },
+  "ok": true,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "pristine": "348bf10f3ffabbaa91489995f49d65322026e78a97e54b2ac8080da47aab06d0",
+  "profile_script": "60d004328957d6ad25eb385e3b5582aaf77f5678eafbdc413a255b22c4940a85",
+  "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+  "qa": "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\qa",
+  "script": "35ea7a73276e9240ba0a496c4cfed50e9f79a6c6bedc9b8ee75a0e1788b5ef0d",
+  "stale_rejections": [
+    "map-stamp",
+    "map",
+    "limit-stamp",
+    "limit",
+    "watch-stamp",
+    "watch",
+    "donor-stamp",
+    "donor"
+  ],
+  "start": "2026-12-26T07:43:02.652341+00:00",
+  "total_pages": 26,
+  "work_copy_matches": true
+}

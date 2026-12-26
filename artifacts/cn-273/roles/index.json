@@ -1,0 +1,105 @@
+{
+  "source": "collaboration.spawn_agent + collaboration.list_agents; ID клиента — путь роли, UUID не предоставлен",
+  "count": 3,
+  "requested_total": 22,
+  "context": "fork_turns=none; общий диск, процедурное разделение",
+  "api": "Codex orchestration; не ответы исследуемых моделей",
+  "roles": [
+    {
+      "role": "fix_tests",
+      "wave": 1,
+      "profile": "agents/fix_tests.toml",
+      "brief": "FIX-2.7.3.md",
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "client_id": "/root/fix_tests",
+      "model_confirmation": "не подтверждено",
+      "effort_confirmation": "не подтверждено",
+      "client_confirmed": "canonical task name",
+      "launch_window_utc": [
+        "2026-12-26T07:24:22Z",
+        "2026-12-26T07:25:04Z"
+      ],
+      "logs": "Время точных команд и результат — RUN.md и журналы роли. Временное окно запуска ограничено наблюдениями, это не точный timestamp клиента.",
+      "role_root": "artifacts/cn-273/roles/fix_tests",
+      "actual_utc_observed": "2026-12-26T07:54:54.392492+00:00",
+      "status": "reported",
+      "scope": "см. отчёт роли",
+      "report": "RUN.md",
+      "commands": "RUN.md",
+      "report_sha256": "9ec62ecdeedcf1a90e66a4a4d045058cf9f5213b2b9a702cc05568c868a769ef",
+      "inputs": {
+        "START.md": "6b4339beeb463c708869863d34f76f4102a63eb80c82373ab9f8df71ffcca582",
+        "TEAM.md": "5878d0d88aedcc202b53ed77e35194a665572a96ee5db78c3b389c68b8a00dad",
+        "FIX-2.7.3.md": "9eb102948351d56f9c327f3946a4d1eb9841c2bf78b6cf1aef5145be15bfce31",
+        "agents/fix_tests.toml": "ebfc7d51f71e2fee8fe0ec1d8164041d47060457412a02cdaac3c28f690aacb5"
+      },
+      "first_evidence_utc": "2026-12-26T07:25:43.454949+00:00"
+    },
+    {
+      "role": "fix_plan",
+      "wave": 1,
+      "profile": "agents/fix_plan.toml",
+      "brief": "FIX-2.7.3.md",
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "client_id": "/root/fix_plan",
+      "model_confirmation": "не подтверждено",
+      "effort_confirmation": "не подтверждено",
+      "client_confirmed": "canonical task name",
+      "launch_window_utc": [
+        "2026-12-26T07:24:22Z",
+        "2026-12-26T07:25:04Z"
+      ],
+      "logs": "Время точных команд и результат — RUN.md и журналы роли. Временное окно запуска ограничено наблюдениями, это не точный timestamp клиента.",
+      "role_root": "artifacts/cn-273/roles/fix_plan",
+      "actual_utc_observed": "2026-12-26T07:54:54.415837+00:00",
+      "status": "reported",
+      "scope": "см. отчёт роли",
+      "report": "RUN.md",
+      "commands": "RUN.md",
+      "report_sha256": "67d721a5073079574451ffa2d5a72e81068e3a794380d25474b19189ed9b8977",
+      "inputs": {
+        "START.md": "6b4339beeb463c708869863d34f76f4102a63eb80c82373ab9f8df71ffcca582",
+        "TEAM.md": "5878d0d88aedcc202b53ed77e35194a665572a96ee5db78c3b389c68b8a00dad",
+        "FIX-2.7.3.md": "9eb102948351d56f9c327f3946a4d1eb9841c2bf78b6cf1aef5145be15bfce31",
+        "agents/fix_plan.toml": "f00823ef8af688a699e2ea1e1557a282d3b2b013be5fdc52d690beb51ddd5042"
+      },
+      "first_evidence_utc": "2026-12-26T07:32:32.576320+00:00"
+    },
+    {
+      "role": "release_qa",
+      "wave": 2,
+      "profile": "agents/release_qa.toml",
+      "brief": "FIX-2.7.3.md",
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "client_id": "/root/release_qa",
+      "model_confirmation": "не подтверждено",
+      "effort_confirmation": "не подтверждено",
+      "client_confirmed": "canonical task name",
+      "launch_window_utc": [
+        "2026-12-26T07:27:40Z",
+        "2026-12-26T07:29:49Z"
+      ],
+      "logs": "Время точных команд и результат — RUN.md и журналы роли. Временное окно запуска ограничено наблюдениями, это не точный timestamp клиента.",
+      "role_root": "artifacts/cn-273/roles/release_qa",
+      "actual_utc_observed": "2026-12-26T07:54:54.551120+00:00",
+      "status": "reported",
+      "scope": "см. отчёт роли",
+      "report": "RUN.md",
+      "commands": "RUN.md",
+      "report_sha256": "b9f50aea3c46aaa7b436474385a4a6815d05c01991880c52838872f2a6a8b3b4",
+      "inputs": {
+        "START.md": "6b4339beeb463c708869863d34f76f4102a63eb80c82373ab9f8df71ffcca582",
+        "TEAM.md": "5878d0d88aedcc202b53ed77e35194a665572a96ee5db78c3b389c68b8a00dad",
+        "FIX-2.7.3.md": "9eb102948351d56f9c327f3946a4d1eb9841c2bf78b6cf1aef5145be15bfce31",
+        "agents/release_qa.toml": "0f5fa6175884b65a8602104c88f40ebbdc7214549fc188c4e32cb1495846656d"
+      },
+      "first_evidence_utc": "2026-12-26T07:30:34.498409+00:00"
+    }
+  ]
+}

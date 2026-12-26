@@ -1,0 +1,48 @@
+{
+  "patch": "21f3b31d82cdc5f2075f5752bcf52dfd455320538368667892c0cb54b745a7e6",
+  "history": [
+    {
+      "state": "BASELINE",
+      "files": 6551,
+      "file_sha256": "d72940b2ccda724589cd150b3144f535210da55bfc8167da91a787cefb225809",
+      "stdout": "a7d1eb4923f271941bc8bd7ecda56dbec806edae540b6dca78b56b5d0645cb3d",
+      "exit": 1,
+      "failures": 24,
+      "choices": 8
+    },
+    {
+      "state": "MODIFIED",
+      "files": 6553,
+      "file_sha256": "bfc655328da4fd2d6148f40ba71386a558c98f796865178ca6d98f67d015e836",
+      "stdout": "d949430286ec92bfb5949a2f0ad6a18ab4c1b7f0edee9ea734992a5c3298b159",
+      "exit": 0,
+      "failures": 0,
+      "choices": 0
+    },
+    {
+      "state": "ROLLBACK",
+      "files": 6551,
+      "file_sha256": "d72940b2ccda724589cd150b3144f535210da55bfc8167da91a787cefb225809",
+      "stdout": "a7d1eb4923f271941bc8bd7ecda56dbec806edae540b6dca78b56b5d0645cb3d",
+      "exit": 1,
+      "failures": 24,
+      "choices": 8
+    },
+    {
+      "state": "REAPPLIED",
+      "files": 6553,
+      "file_sha256": "bfc655328da4fd2d6148f40ba71386a558c98f796865178ca6d98f67d015e836",
+      "stdout": "d949430286ec92bfb5949a2f0ad6a18ab4c1b7f0edee9ea734992a5c3298b159",
+      "exit": 0,
+      "failures": 0,
+      "choices": 0
+    }
+  ],
+  "statuses": [
+    1,
+    0,
+    1,
+    0
+  ],
+  "rebuilt": "49751b101313822f3d13fba414856cf76796d53bd3323c16955d5b293d94502b"
+}

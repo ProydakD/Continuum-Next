@@ -1,0 +1,78 @@
+{
+  "verdict": "ACCEPT",
+  "commands": 50,
+  "interfaces": {
+    "pages": 26,
+    "bytes_max": 24526,
+    "rejected": [
+      "upgrade-donor-stamp",
+      "upgrade-donor",
+      "upgrade-limit-stamp",
+      "upgrade-limit",
+      "upgrade-map-stamp",
+      "upgrade-map",
+      "upgrade-watch-stamp",
+      "upgrade-watch"
+    ],
+    "backup": "598871561e7e53b57aec21e6d6d56ccb02a7e488690fd8ef470f212ef30f0ed8",
+    "original": {
+      "logical": "1bb08712bc1336d0860831bbd0564ee502d86bacd113b27a8d5cdf1d39eb2049",
+      "audit": {
+        "workspace": "lab",
+        "tasks": 2,
+        "events": 12,
+        "anchor": "2a66c22b959b4ed41cb94f258b9acdd5cd015ae4a18e7b39d245904d474b6691"
+      },
+      "schema": [
+        3,
+        19
+      ],
+      "ddl_sha256": "342b90828aee4c01652a5679cebf25db2595257ff8053429a48f468ad28697f7"
+    },
+    "restored": {
+      "logical": "1bb08712bc1336d0860831bbd0564ee502d86bacd113b27a8d5cdf1d39eb2049",
+      "audit": {
+        "workspace": "lab",
+        "tasks": 2,
+        "events": 12,
+        "anchor": "2a66c22b959b4ed41cb94f258b9acdd5cd015ae4a18e7b39d245904d474b6691"
+      },
+      "schema": [
+        3,
+        1
+      ],
+      "ddl_sha256": "342b90828aee4c01652a5679cebf25db2595257ff8053429a48f468ad28697f7"
+    },
+    "new_data": {
+      "logical": "152fc12261982c75ae085b88dc7ae84b3dc2a1af17d7de48478232f192dfc1ce",
+      "audit": {
+        "workspace": "lab",
+        "tasks": 3,
+        "events": 18,
+        "anchor": "d18c97f5d0f24021498016d969aa786b844d37cc37cb6ba269e037c8c6e519fa"
+      },
+      "schema": [
+        3,
+        19
+      ],
+      "ddl_sha256": "342b90828aee4c01652a5679cebf25db2595257ff8053429a48f468ad28697f7"
+    }
+  },
+  "acceptance": {
+    "base": "b0741a9e134ab46352cd19805a2048eb46646940",
+    "source_manifest": "d4d909d718a478b28d75cce1020061cfebc3acb3ecd09ad025598dd7f367e8cb",
+    "patch": "21f3b31d82cdc5f2075f5752bcf52dfd455320538368667892c0cb54b745a7e6",
+    "rebuilt_wheel": "49751b101313822f3d13fba414856cf76796d53bd3323c16955d5b293d94502b",
+    "inventory": [
+      6551,
+      6553
+    ],
+    "files_changed": 10,
+    "sequence": [
+      1,
+      0,
+      1,
+      0
+    ]
+  }
+}

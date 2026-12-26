@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "c:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-I",
+    "-S",
+    "artifacts/cn-273/scale.py",
+    "--base",
+    "artifacts/cn-272/accepted/wheel/continuum_next-2.7.2-py3-none-any.whl",
+    "--new",
+    "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6/wheel/continuum_next-2.7.3-py3-none-any.whl",
+    "--kit",
+    ".work/CN273-T6",
+    "--out",
+    "artifacts/cn-273/candidate/scale"
+  ],
+  "cwd": "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next",
+  "start": "2026-12-26T07:35:04.351846+00:00",
+  "end": "2026-12-26T07:41:01.811413+00:00",
+  "exit": 0,
+  "stdout": "8ad6d23c86cc4169d1b034fb90aba8444924823925d0aa11193f2ff8abacf5f6",
+  "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

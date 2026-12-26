@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "git",
+    "-c",
+    "core.autocrlf=false",
+    "apply",
+    "--check",
+    "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\cn-273\\source.patch"
+  ],
+  "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\txn\\copy",
+  "start": "2026-12-26T07:44:04.687235+00:00",
+  "end": "2026-12-26T07:44:04.821065+00:00",
+  "exit": 0,
+  "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

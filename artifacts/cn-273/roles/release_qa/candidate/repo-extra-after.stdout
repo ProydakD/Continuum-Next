@@ -1,0 +1,27 @@
+{
+  "checks": 72,
+  "errors": [],
+  "exit_code": 0,
+  "expected_version": "2.7.3",
+  "failed": [],
+  "failures": 0,
+  "foreign_miss_votes": 0,
+  "ok": true,
+  "passed": 72,
+  "scenarios": [
+    "foreign_env",
+    "foreign_version",
+    "same_exclusions",
+    "different_methods",
+    "withdrawn_attempt",
+    "withdrawn_evidence",
+    "unavailable",
+    "three_plans",
+    "one_source",
+    "target_veto",
+    "unresolved",
+    "no_plan_binding"
+  ],
+  "stage": "after",
+  "version": "2.7.3"
+}

@@ -1,0 +1,32 @@
+{
+  "archive": "b5c4397657d49b659245dc5e11aca45fc8d10b9fac46f82410279aaad3431504",
+  "base": "b0741a9e134ab46352cd19805a2048eb46646940",
+  "cmd": [
+    "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\.work\\t5\\env\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\cn-273\\roles\\release_qa\\gates.py",
+    "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\.work\\CN273-T6",
+    "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\qa",
+    "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\base.zip"
+  ],
+  "cwd": "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next",
+  "files": 6551,
+  "kit": "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\.work\\CN273-T6",
+  "kit_manifest": "259ca415b16ef66ad782c31dd921688dba4583f6d2a4c47ea8a5a061eee1d807",
+  "kit_verified": 124,
+  "last": "2026-12-26T07:46:19.361662+00:00",
+  "manifest": "b221744f57d780076f571d836fcf8c61af9e3e885214e20b8aee3fdb7ae2774c",
+  "ok": true,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+  "qa": "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\qa",
+  "saved_evidence_matches": 8,
+  "script": "e3901313f8efaba7fddf7eeec21f0667b035d0212ea698ecdff60f845cefcb20",
+  "source_equals_wheel": true,
+  "start": "2026-12-26T07:29:41.536623+00:00",
+  "tree_unchanged": true,
+  "wheel": "59b05fc3922d02ac58be38e0426da4c409baf29576ddc74dda4a97926eafbeb3"
+}

@@ -1,0 +1,123 @@
+test_foreign_fact_cannot_resolve_disagreement (test_273_history.PartialMap.test_foreign_fact_cannot_resolve_disagreement) ... 
+  test_foreign_fact_cannot_resolve_disagreement (test_273_history.PartialMap.test_foreign_fact_cannot_resolve_disagreement) (revision=4) ... FAIL
+test_attempt_withdrawal_does_not_remove_local_fact (test_273_pairs.AliasBoundaries.test_attempt_withdrawal_does_not_remove_local_fact) ... ok
+test_bad_premise_still_invalidates_alias (test_273_pairs.AliasBoundaries.test_bad_premise_still_invalidates_alias) ... FAIL
+test_repeated_source_and_source_conflict_have_distinct_priority (test_273_pairs.AliasBoundaries.test_repeated_source_and_source_conflict_have_distinct_priority) ... FAIL
+test_unknown_or_local_fact_beats_separate_foreign_one (test_273_pairs.AliasBoundaries.test_unknown_or_local_fact_beats_separate_foreign_one) ... FAIL
+test_withdrawal_or_invalid_measurement_removes_only_the_dispute (test_273_pairs.AliasBoundaries.test_withdrawal_or_invalid_measurement_removes_only_the_dispute) ... FAIL
+test_all_pairs (test_273_pairs.PartialMapPairs.test_all_pairs) ... FAIL
+
+======================================================================
+FAIL: test_foreign_fact_cannot_resolve_disagreement (test_273_history.PartialMap.test_foreign_fact_cannot_resolve_disagreement) (revision=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_273_history.py", line 58, in test_foreign_fact_cannot_resolve_disagreement
+    self.assertEqual((score["hits"], score["sources"], score["estimate"], answer["recommended"]),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     (0, 0, "1/2", "scan.a"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 1, '2/3', 'scan.b') != (0, 0, '1/2', 'scan.a')
+
+First differing element 0:
+1
+0
+
+- (1, 1, '2/3', 'scan.b')
++ (0, 0, '1/2', 'scan.a')
+
+======================================================================
+FAIL: test_bad_premise_still_invalidates_alias (test_273_pairs.AliasBoundaries.test_bad_premise_still_invalidates_alias)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_273_pairs.py", line 159, in test_bad_premise_still_invalidates_alias
+    self.check_alias(valid, CONFLICT, requirements=chain)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_273_pairs.py", line 152, in check_alias
+    self.assertEqual([(r["used"], r["reason"]) for r in answer["observations"]],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [(counted, "counted" if counted else CONFLICT), (False, reason)])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [(True, 'counted'), (False, 'conflicting_evidence')] != [(False, 'conflicting_observations'), (False, 'conflicting_observations')]
+
+First differing element 0:
+(True, 'counted')
+(False, 'conflicting_observations')
+
+- [(True, 'counted'), (False, 'conflicting_evidence')]
++ [(False, 'conflicting_observations'), (False, 'conflicting_observations')]
+
+======================================================================
+FAIL: test_repeated_source_and_source_conflict_have_distinct_priority (test_273_pairs.AliasBoundaries.test_repeated_source_and_source_conflict_have_distinct_priority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_273_pairs.py", line 208, in test_repeated_source_and_source_conflict_have_distinct_priority
+    self.assertEqual([r["reason"] for r in mixed["observations"]], reasons + [CONFLICT])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['source_conflict', 'source_conflict', 'conflicting_evidence'] != ['source_conflict', 'source_conflict', 'conflicting_observations']
+
+First differing element 2:
+'conflicting_evidence'
+'conflicting_observations'
+
+- ['source_conflict', 'source_conflict', 'conflicting_evidence']
+?                                                        ^^ ^^
+
++ ['source_conflict', 'source_conflict', 'conflicting_observations']
+?                                                     +++ + ++ ^ ^
+
+
+======================================================================
+FAIL: test_unknown_or_local_fact_beats_separate_foreign_one (test_273_pairs.AliasBoundaries.test_unknown_or_local_fact_beats_separate_foreign_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_273_pairs.py", line 174, in test_unknown_or_local_fact_beats_separate_foreign_one
+    self.check_alias([missing, check], CONFLICT)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_273_pairs.py", line 152, in check_alias
+    self.assertEqual([(r["used"], r["reason"]) for r in answer["observations"]],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [(counted, "counted" if counted else CONFLICT), (False, reason)])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [(True, 'counted'), (False, 'conflicting_evidence')] != [(False, 'conflicting_observations'), (False, 'conflicting_observations')]
+
+First differing element 0:
+(True, 'counted')
+(False, 'conflicting_observations')
+
+- [(True, 'counted'), (False, 'conflicting_evidence')]
++ [(False, 'conflicting_observations'), (False, 'conflicting_observations')]
+
+======================================================================
+FAIL: test_withdrawal_or_invalid_measurement_removes_only_the_dispute (test_273_pairs.AliasBoundaries.test_withdrawal_or_invalid_measurement_removes_only_the_dispute)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_273_pairs.py", line 185, in test_withdrawal_or_invalid_measurement_removes_only_the_dispute
+    self.check_alias([], "stance_mismatch")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_273_pairs.py", line 152, in check_alias
+    self.assertEqual([(r["used"], r["reason"]) for r in answer["observations"]],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [(counted, "counted" if counted else CONFLICT), (False, reason)])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [(True, 'counted'), (False, 'conflicting_evidence')] != [(True, 'counted'), (False, 'stance_mismatch')]
+
+First differing element 1:
+(False, 'conflicting_evidence')
+(False, 'stance_mismatch')
+
+- [(True, 'counted'), (False, 'conflicting_evidence')]
++ [(True, 'counted'), (False, 'stance_mismatch')]
+
+======================================================================
+FAIL: test_all_pairs (test_273_pairs.PartialMapPairs.test_all_pairs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_273_pairs.py", line 136, in test_all_pairs
+    self.assertEqual(failures, 0, f"{failures}/{count}; first (case, expected, actual): {first}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1496 != 0 : 1496/2520; first (case, expected, actual): (('supports', 'a', (None, 'scan', 'ab', 'a'), (None, 'scan', 'ab', 'b')), ({'try.first': (False, 'conflicting_observations', None), 'try.second': (False, 'conflicting_observations', None), 'try.third': (False, 'conflicting_observations', None)}, (0, 0, '1/2'), 'scan.a'), ({'try.first': (True, 'counted', 'hit'), 'try.second': (False, 'unbound_method', None), 'try.third': (False, 'conflicting_evidence', None)}, (1, 1, '2/3'), 'scan.b'))
+
+----------------------------------------------------------------------
+Ran 7 tests in 12.610s
+
+FAILED (failures=6)

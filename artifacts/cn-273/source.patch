@@ -1,0 +1,510 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 62033e48fe9d663dd00c59dc24fc377188daf060..f280e67899ad53c64db07668af18c682f949a618 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,14 @@
+ # Изменения Continuum Next
+ 
++## 2.7.3
++
++- При неполной карте методов пригодные наблюдения внутри прошлой задачи
++  сравниваются на одном срезе, в том числе вне карты. Факт с другого стенда
++  или версии больше не скрывает разногласие и не даёт ложного попадания
++  или промаха. Для самого голоса по-прежнему нужна явная связь между задачами.
++- [Пример для Python, CLI JSON и MCP](docs/planning-experience.md).
++  Локальный пересмотр, правила сдачи и формат SQLite не меняются.
++
+ ## 2.7.2
+ 
+ - При явной связи методов голос из другой задачи доступен, если все действующие
+diff --git a/README.md b/README.md
+index ca0393caa3b6ddd991457f053e2e4283b5008b4f..b3542dd275255b854fe80e4712323fd40f878a58 100644
+--- a/README.md
++++ b/README.md
+@@ -2,11 +2,11 @@
+   <img src="./assets/readme/hero.svg" width="100%" alt="Continuum Next — в экспорте 15 позиций вместо 16. Сверку нужно повторить, проверка формата остаётся в силе.">
+ </h1>
+ 
+-**Continuum Next 2.7.2** — локальная память проекта для разработчиков и ИИ-агентов. Один сервер выбирает журнал по каталогу запуска. Если у десяти задач изменился один контракт API, достаточно одной сверки, чтобы найти все десять решений, увидеть их основания и не принять прежний вывод по ошибке.
++**Continuum Next 2.7.3** — локальная память проекта для разработчиков и ИИ-агентов. Один сервер выбирает журнал по каталогу запуска. Если у десяти задач изменился один контракт API, достаточно одной сверки, чтобы найти все десять решений, увидеть их основания и не принять прежний вывод по ошибке.
+ 
+ [Подключить к Codex](#подключение-к-codex) · [Начать на своём проекте](docs/roadmap-after-1.0.md) · [Протокол](docs/protocol.md) · [Сравнение с MemPalace](docs/comparison.md) · [100 циклов после 2.4.0](docs/lab-100/README.md) · [После 2.3.1](docs/next-100/README.md) · [Прежние 30 циклов](docs/cycles-20261222/README.md)
+ 
+-[Версия 2.7.2](CHANGELOG.md#272) уточняет [выбор проверки по опыту](docs/planning-experience.md): при явной связи методов замер на другом стенде больше не блокирует подходящий голос из прошлой задачи. Если условия неизвестны, конфликт требует пересмотра. По умолчанию остаётся `score`. Рекомендация не запускает код и не заменяет местную проверку.
++[Версия 2.7.3](CHANGELOG.md#273) исправляет [выбор проверки по опыту](docs/planning-experience.md) при неполной карте методов. Если в прошлой задаче два замера расходятся, факт с другого стенда больше не превращает один из них в голос за метод или против него. По умолчанию остаётся `score`. Рекомендация не запускает код и не заменяет местную проверку.
+ 
+ ## Попробовать без установки
+ 
+diff --git a/continuum_next/__init__.py b/continuum_next/__init__.py
+index 60baa51f05d8e57b967f7f54c8625eaecbf5aeaa..aacaca636c2a93c0974b9a507071e56bde6eba76 100644
+--- a/continuum_next/__init__.py
++++ b/continuum_next/__init__.py
+@@ -3,4 +3,4 @@
+ from .store import ConflictError, IntegrityError, Store
+ 
+ __all__ = ["ConflictError", "IntegrityError", "Store"]
+-__version__ = "2.7.2"
++__version__ = "2.7.3"
+diff --git a/continuum_next/planning_history.py b/continuum_next/planning_history.py
+index f0c99a2f5ef6afd7cf4f1a4bf47576dcf9669f31..4598b94d0fe235ee6333d1296d907da0c21c4dea 100644
+--- a/continuum_next/planning_history.py
++++ b/continuum_next/planning_history.py
+@@ -300,14 +300,15 @@ def project(packets, policy, version, conditions, reports, warnings):
+             key = attempt.get("experiment")
+             plan = plans.get(key)
+             obs = evidence.get(attempt.get("evidence_id"))
+-            binding = mapping.get(key)
+-            method = binding["method"] if binding else None
+             reason = _attempt_issue(item, attempt, plan, claims, policy.get("scope"), version, conditions)
+             if reason is None:
+                 excluded = (next(o["excludes"] for o in plan["outcomes"] if o["id"] == attempt["outcome"])
+                             if plan else attempt["hypotheses"])
++                # Для спора внутри донора нужен один срез всех observed, независимо от карты.
+                 reason = _measurement_issue(item, attempt, excluded, obs, claims[obs["claim"]] if obs else None,
+-                                            decisions, measured, separate if method in methods else ())
++                                            decisions, measured, separate if attempt["status"] == "observed" else ())
++            binding = mapping.get(key)
++            method = binding["method"] if binding else None
+             if reason == "conflicting_evidence" and method in methods:
+                 warnings.append({"reason": reason, "method": method, "attempt": attempt["id"]})
+             if item is packets[0] and attempt["id"] in local:
+diff --git a/docs/planning-experience.md b/docs/planning-experience.md
+index 61029a28230f8f0614943cec7836779553bd0369..3e5d7f9091b04c8c192ca3e88cf0cd697fc50b1d 100644
+--- a/docs/planning-experience.md
++++ b/docs/planning-experience.md
+@@ -26,8 +26,18 @@ python -B -X utf8 -m examples.planning_session demo
+ Без истории выбран `test.north`. При калибровке датчик south сработал на
+ `bench`, но не на `stage`. В задаче калибровки нужен локальный пересмотр
+ (`calibration_review=review_attempt_source`). В основной задаче на `bench`
+-выбран `test.south` с оценкой `2/3` без изменения её журнала. После двух отрицательных
+-результатов для обычного `score` нет различающей проверки. При явном запросе
++выбран `test.south` с оценкой `2/3` без изменения её журнала.
++
++Затем в калибровке появляется план `control` с той же подписью и тем же
++набором гипотез, но без строки в карте. На `bench` он указывает на west
++вместо south. Отдельный отрицательный замер west на `stage` не разрешает
++этот спор. В `observations` у обоих планов `conflicting_observations`.
++У `test.south` снова `1/2` (`disputed_estimate`), выбор — `test.north`
++(`with_dispute`). Для повторения этой части в каждом из трёх интерфейсов
++добавьте `--dispute` к команде `prepare` ниже в новом каталоге.
++
++После двух отрицательных результатов в **текущей** задаче для обычного
++`score` нет различающей проверки. При явном запросе
+ нужен `test.west`, исход `on`. Первая сдача отклоняется. После нового
+ `sample.west` и связанного `trial.west` сдача получает `completion=verified`.
+ 
+@@ -114,12 +124,22 @@ asyncio.run(main())
+ 
+ ### Как различаются конфликт и другой контекст
+ 
+-Во всех трёх интерфейсах с 2.7.2 **только для явно связанного метода из другой
+-задачи** проверяется, применимы ли свидетельства противоположного знака к цели.
+-В 2.7.1 уже наличие обоих знаков в журнале мешало переносу. Теперь каждый
+-действующий факт по тому же тезису проверяется отдельно, даже без попытки
+-или вне карты. Отзыв попытки не отзывает свидетельство. Отдельный факт
+-может заблокировать голос, но не даёт нового голоса.
++В Python (`Store.recommend`), CLI (`recommend --policy`) и MCP
++(`continuum_recommend`) с 2.7.3 **проверка спора не требует полной карты**.
++В каждой прошлой задаче сначала проверяется пригодность каждого `observed`
++для целевой версии и среды. К обеим сторонам спора применяются одинаковые
++правила 2.7.2: каждый действующий факт противоположного знака по тому же
++тезису проверяется отдельно, даже без попытки или вне карты. Отзыв попытки
++не отзывает свидетельство. Отдельный факт может заблокировать голос, но не
++даёт нового голоса.
++
++У пригодных наблюдений с одинаковым множеством гипотез сравниваются
++множества исключений. Если оба плана привязаны, сравнение идёт по `method`;
++если хотя бы один не привязан — по точному совпадению текста планов.
++Непривязанный план не объединяет разные явные методы через совпадение
++текста. Он может участвовать в споре, **но не голосует**. Без спора у
++такого замера `reason=unbound_method`. Сохраняются приоритет конфликта
++источника и ограничение в один голос на пару метод/источник.
+ 
+ Например, для цели `v2/bench` факт из `v1/bench` и факт из `v2/stage`
+ не образуют общего контрпримера. Версия проекта берётся из
+diff --git a/docs/planning.md b/docs/planning.md
+index e6eba40886e6c3ed561b91bc07aeb93033ef0e2e..d37ee12ed08fb9254223175a6de985168973543a 100644
+--- a/docs/planning.md
++++ b/docs/planning.md
+@@ -4,7 +4,7 @@
+ 
+ С 2.7.0 можно включить [выбор по опыту и запрос прямого подтверждения](planning-experience.md). Для них действуют строгая проверка оснований и отдельные правила продолжения. Между задачами опыт переносится только по карте оператора. Ниже описаны прежние вызовы без этих опций.
+ 
+-С 2.7.2 [конфликт в прошлой задаче](planning-experience.md#как-различаются-конфликт-и-другой-контекст) проверяется для целевой версии и среды. Это касается только исторических голосов по карте, не местных исключений или сдачи задачи.
++С 2.7.3 [конфликт в прошлой задаче](planning-experience.md#как-различаются-конфликт-и-другой-контекст) проверяется для целевой версии и среды даже при неполной карте. Пригодный замер вне карты может оспорить другой замер в той же задаче, но сам не получает голоса. Местные исключения и сдача задачи от этого не меняются.
+ 
+ ## Пример: в экспорте пропала одна строка
+ 
+diff --git a/examples/planning_session.py b/examples/planning_session.py
+index 1ae3a7f66bc9fe3fbc85817a9902f0becba48e4c..caa6cc08e056782e809d660cd8e479d39dd82a68 100644
+--- a/examples/planning_session.py
++++ b/examples/planning_session.py
+@@ -1,7 +1,7 @@
+ """Два журнала измерений в одной рабочей области. Только одноразовый стенд.
+ 
+ python -B -X utf8 -m examples.planning_session demo
+-python -B -X utf8 -m examples.planning_session prepare NEW_DIRECTORY
++python -B -X utf8 -m examples.planning_session prepare NEW_DIRECTORY [--dispute]
+ """
+ from __future__ import annotations
+ 
+@@ -99,6 +99,15 @@ def calibration(root):
+     return [*measure(root, "south", archive=True), _sample(root, "south", "stage", "stage", ".stage")]
+ 
+ 
++def dispute(root):
++    # При калибровке второй канал записали под той же подписью, но не внесли в карту.
++    plans = {p["id"]: p for p in experiments()}
++    control = dict(plans["test.west"], id="control", text=plans["test.south"]["text"])
++    proof, trial = measure(root, "west", suffix=".control")
++    trial["experiment"] = control["id"]
++    return [control, proof, trial, _sample(root, "west", "stage", "stage", ".stage")]
++
++
+ def record(store: Store, uid, revision, entries, *, release=False):
+     return store.checkpoint_task(uid, "Проверить вывод", "Проба выполнена", entries=entries,
+                                  expected_revision=revision, release=release)["revision"]
+@@ -125,9 +134,12 @@ def demo(root: Path):
+     store = journal(root)
+     options = dict(objective="note_rank", policy=policy, **TARGET)
+     before = store.recommend(uid, **options)
+-    record(store, prior, 3, calibration(root), release=True)
++    calibration_rev = record(store, prior, 3, calibration(root))
+     after = store.recommend(uid, **options)
+     local = store.recommend(prior, objective="note_rank", **TARGET)
++    record(store, prior, calibration_rev, dispute(root), release=True)
++    disputed = store.recommend(uid, **options)
++    south = next(row for row in disputed["ranked"] if row["id"] == "test.south")
+     revision = record(store, uid, 3, measure(root, "north") + measure(root, "south"))
+     normal = store.recommend(uid, **TARGET)
+     advice = request_west(store, uid, options)
+@@ -149,6 +161,8 @@ def demo(root: Path):
+                                 expected_revision=measured["revision"], **TARGET)
+     return dict(empty=before["recommended"], with_history=after["recommended"],
+                 estimate=after["ranked"][0]["estimate"], calibration_review=local["reason"],
++                with_dispute=disputed["recommended"], disputed_estimate=south["estimate"],
++                observations={row["experiment"]: row["reason"] for row in disputed["observations"]},
+                 current_unchanged=after["head"] == before["head"], baseline=normal["recommended"],
+                 remaining=advice["remaining_hypotheses"], requested=advice["recommended"],
+                 reason=advice["reason"], verified=advice["verified"], premature_finish="blocked",
+@@ -160,7 +174,9 @@ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     commands = parser.add_subparsers(dest="action", required=True)
+     commands.add_parser("demo")
+-    commands.add_parser("prepare").add_argument("root", type=Path)
++    setup = commands.add_parser("prepare")
++    setup.add_argument("root", type=Path)
++    setup.add_argument("--dispute", action="store_true", help="добавить спорный замер вне карты")
+     reader = commands.add_parser("read-west")
+     reader.add_argument("root", type=Path)
+     reader.add_argument("task_id")
+@@ -172,7 +188,10 @@ def main():
+     elif args.action == "prepare":
+         uid, prior, _ = prepare(args.root)
+         store = journal(args.root)
+-        record(store, prior, 3, calibration(args.root), release=True)
++        entries = calibration(args.root)
++        if args.dispute:
++            entries.extend(dispute(args.root))
++        record(store, prior, 3, entries, release=True)
+         result = dict(task_id=uid, prior=prior, directory=str(args.root.resolve()))
+     else:
+         store = journal(args.root, "technician")
+diff --git a/pyproject.toml b/pyproject.toml
+index c292aab1904d66ed9c6f2a267ba4bfc17e731a91..6fb2e30938eae297a1fa42be3afc9e3984dbaa12 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,6 +1,6 @@
+ [project]
+ name = "continuum-next"
+-version = "2.7.2"
++version = "2.7.3"
+ description = "Local project memory with evidence-aware handoffs and cross-task change review"
+ readme = "README.md"
+ requires-python = ">=3.11"
+diff --git a/tests/test_273_history.py b/tests/test_273_history.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..719383cd83546812401d62e670d95268aaef3feb
+--- /dev/null
++++ b/tests/test_273_history.py
+@@ -0,0 +1,61 @@
++"""Спорные замеры донора при неполной карте методов."""
++from pathlib import Path
++from tempfile import TemporaryDirectory
++import unittest
++
++from continuum_next import Store
++
++
++TARGET = dict(version="v2", conditions="bench")
++CONFLICT = "conflicting_observations"
++
++
++def plan(key, text, cost=2):
++    return dict(kind="experiment", id=key, text=text, cost=cost, seconds=1, risk=0,
++                hypotheses=["a", "b"], outcomes=[dict(id="yes", excludes=["a"]),
++                                                 dict(id="no", excludes=["b"])], **TARGET)
++
++
++def fact(key, claim, stance, *, project_version="v2", conditions="bench"):
++    return dict(kind="evidence", id=key, text=claim, claim=claim, source="source." + key,
++                stance=stance, version="meter1", project_version=project_version, conditions=conditions)
++
++
++def reading(key, claim, outcome, stance="supports"):
++    proof = fact("proof." + key, claim, stance)
++    trial = dict(kind="attempt", id="try." + key, text="Reading", experiment=key,
++                 source=proof["source"], status="observed", hypotheses=["a", "b"], cost=2, seconds=1,
++                 evidence_id=proof["id"], result="read", outcome=outcome, retry_when="next", **TARGET)
++    return [proof, trial]
++
++
++def start(store, name, designs):
++    task = store.create_task(name, "Locate fault", "Measure", version="v2",
++                             required_conclusions=["b"])["id"]
++    store.claim_task(task, expected_revision=1)
++    claims = [dict(kind="claim", id=h, text=h, scope="service") for h in ("a", "b")]
++    store.checkpoint_task(task, "Measure", "Plans", expected_revision=2, release=False, entries=claims + designs)
++    return task
++
++
++class PartialMap(unittest.TestCase):
++    def test_foreign_fact_cannot_resolve_disagreement(self):
++        with TemporaryDirectory() as work:
++            store = Store(Path(work) / "probe.db", actor="tester", strict=True)
++            current = start(store, "current", [plan("scan.a", "test A", 1), plan("scan.b", "test B")])
++            donor = start(store, "past", [plan("scan.b", "test B"), plan("alias", "test B")])
++            bindings = [dict(task_id=t, experiment="scan.b", method="read.b", hit=["yes"], miss=["no"])
++                        for t in (current, donor)]
++            policy = dict(workspace="lab", task_id=current, scope="service", **TARGET, bindings=bindings)
++            readings = reading("scan.b", "b", "yes") + reading("alias", "a", "no")
++            for revision, batch in enumerate((readings, [fact("extra", "a", "contradicts", conditions="stage")],
++                                              [dict(kind="withdraw", target="extra", reason="revoke")]), 3):
++                store.checkpoint_task(donor, "Next", "Reading", expected_revision=revision, release=False,
++                                      entries=batch)
++                answer = store.recommend(current, policy=policy, objective="note_rank", compare_history=True, **TARGET)
++                score = next(r for r in answer["ranked"] if r["id"] == "scan.b")
++                with self.subTest(revision=revision):
++                    self.assertEqual((score["hits"], score["sources"], score["estimate"], answer["recommended"]),
++                                     (0, 0, "1/2", "scan.a"))
++                    self.assertEqual({r["attempt"]: (r["used"], r["reason"]) for r in answer["observations"]},
++                                     {"try.scan.b": (False, CONFLICT), "try.alias": (False, CONFLICT)})
+diff --git a/tests/test_273_pairs.py b/tests/test_273_pairs.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..91cd1d2b2c923b8c8fadf03973630038dc7671b5
+--- /dev/null
++++ b/tests/test_273_pairs.py
+@@ -0,0 +1,213 @@
++"""Независимый попарный эталон для маленьких историй с неполной картой."""
++from dataclasses import dataclass
++from hashlib import sha256
++from itertools import combinations, permutations, product
++import unittest
++
++from continuum_next.ledger import Ledger, canonical
++from continuum_next.planning import recommend
++from test_273_history import CONFLICT, TARGET, fact, plan, reading
++
++
++@dataclass(frozen=True)
++class Sample:
++    key: str
++    method: str | None
++    signature: str
++    hypotheses: str
++    excluded: str
++
++
++def pairwise(samples):
++    """Все замеры здесь пригодны, источники различны, посторонние факты вне цели."""
++    disputed = set()
++    for left, right in combinations(samples, 2):
++        if set(left.hypotheses) != set(right.hypotheses) or left.excluded == right.excluded:
++            continue
++        if left.method and right.method:
++            same = left.method == right.method
++        else:
++            same = left.signature == right.signature
++        if same:
++            disputed.update([left.key, right.key])
++
++    observations = {}
++    votes = []
++    for item in samples:
++        vote = None
++        if item.key in disputed:
++            reason = CONFLICT
++        elif item.method != "main":
++            reason = "unbound_method"
++        else:
++            reason = "counted"
++            vote = "hit" if item.excluded == "a" else "miss"
++            votes.append(vote)
++        observations["try." + item.key] = (vote is not None, reason, vote)
++    hits, sources = votes.count("hit"), len(votes)
++    winner = "scan.b" if 2 * hits > sources else "scan.a"
++    return observations, (hits, sources, f"{hits+1}/{sources+2}"), winner
++
++
++def packet(task, plans, entries=(), *, requirements=None):
++    ledger = Ledger()
++    claims = [dict(kind="claim", id=h, text=h, scope="service", **(requirements or {}).get(h, {}))
++              for h in ("clock", "sync", "c", "a", "b")]
++    ledger.publish(claims + plans, "tester", 2)
++    if entries:
++        ledger.publish(entries, "tester", 3)
++    head = sha256(canonical([claims, plans, entries]).encode()).hexdigest()
++    return ledger.packet(dict(workspace="lab", id=task, version="v2", head=head, revision=3 if entries else 2))
++
++
++def current():
++    return packet("now", [plan("scan.a", "A", 1), plan("scan.b", "B")])
++
++
++def link(task, key, method, yes="yes", no="no"):
++    return dict(task_id=task, experiment=key, method=method, hit=[yes], miss=[no])
++
++
++def ask(now, past, bindings):
++    policy = dict(workspace="lab", task_id="now", scope="service", bindings=bindings, **TARGET)
++    return recommend(now, history=[past], objective="note_rank", policy=policy, compare_history=True, **TARGET)
++
++
++def compare(now, samples, stance, *, orders=None):
++    designs, groups = [], []
++    links = [link("now", "scan.b", "main")]
++    for item in samples:
++        # У каждого плана собственный словарь исходов и порядок гипотез.
++        design = plan(item.key, item.signature)
++        design["hypotheses"] = list(item.hypotheses)
++        yes, no = "yes." + item.key, "no." + item.key
++        design["outcomes"] = [dict(id=yes, excludes=["a"]), dict(id=no, excludes=["b"])]
++        designs.append(design)
++        if item.method:
++            links.append(link("past", item.key, item.method, yes, no))
++        surviving = "b" if item.excluded == "a" else "a"
++        claim = surviving if stance == "supports" else item.excluded
++        group = reading(item.key, claim, yes if item.excluded == "a" else no, stance)
++        group[1]["hypotheses"] = design["hypotheses"][::-1]
++        groups.append(group)
++    opposite = "contradicts" if stance == "supports" else "supports"
++    foreign = [fact("stage", "a", opposite, conditions="stage"), fact("old", "a", opposite, project_version="v1")]
++    if orders:
++        plans, facts, mapping = orders
++        designs = [designs[i] for i in plans]
++        groups = [groups[i] for i in facts]
++        links = [links[i] for i in mapping]
++        foreign.reverse()
++    entries = [foreign[0], *(entry for group in groups for entry in group), foreign[1]]
++    expected = pairwise(samples)
++    result = ask(now, packet("past", designs, entries), links)
++    rows = {r["attempt"]: (r["used"], r["reason"], r.get("vote")) for r in result["observations"]}
++    score = next(r for r in result["ranked"] if r["id"] == "scan.b")
++    return expected, (rows, (score["hits"], score["sources"], score["estimate"]), result["recommended"])
++
++
++def comparisons():
++    now = current()
++    methods = (None, "main", "other")
++    variants = list(product(methods, ("scan", "other scan"), ("ab", "abc"), "ab"))
++    for stance, side, second, third in product(("supports", "contradicts"), "ab", variants, variants):
++        samples = (Sample("first", "main", "scan", "ab", side),
++                   Sample("second", *second), Sample("third", *third))
++        yield (stance, side, second, third), *compare(now, samples, stance)
++    # Связь между двумя явными методами только через третью строку.
++    # Спор middle/right не должен помешать голосу left.
++    bridge = (Sample("left", "main", "renamed", "ab", "a"),
++              Sample("middle", None, "renamed", "ba", "a"),
++              Sample("right", "other", "renamed", "ab", "b"))
++    for orders in product(permutations(range(3)), repeat=3):
++        yield ("bridge", *orders), *compare(now, bridge, "contradicts", orders=orders)
++
++
++class PartialMapPairs(unittest.TestCase):
++    def test_all_pairs(self):
++        count = failures = 0
++        first = None
++        for name, expected, actual in comparisons():
++            count += 1
++            if expected != actual:
++                failures += 1
++                first = first or (name, expected, actual)
++        self.assertEqual(count, 2 * 2 * 24**2 + 6**3)
++        self.assertEqual(failures, 0, f"{failures}/{count}; first (case, expected, actual): {first}")
++
++
++class AliasBoundaries(unittest.TestCase):
++    def setUp(self):
++        self.now = current()
++        self.plans = [plan(key, "scan") for key in ("first", "alias", "twin")]
++        self.links = [link("now", "scan.b", "main"), link("past", "first", "main")]
++        self.first = reading("first", "b", "yes")
++        self.alias = reading("alias", "a", "no")
++        self.foreign = fact("extra", "a", "contradicts", conditions="stage")
++
++    def check_alias(self, extra, reason, **options):
++        past = packet("past", self.plans, [*self.first, *self.alias, self.foreign, *extra], **options)
++        answer = ask(self.now, past, self.links)
++        counted = reason != CONFLICT
++        self.assertEqual([(r["used"], r["reason"]) for r in answer["observations"]],
++                         [(counted, "counted" if counted else CONFLICT), (False, reason)])
++        self.assertEqual(answer["recommended"], "scan.b" if counted else "scan.a")
++
++    def test_bad_premise_still_invalidates_alias(self):
++        chain = dict(sync=dict(requires=["clock"]), a=dict(requires=["sync"]))
++        valid = [fact("tick", "clock", "supports"), fact("signal", "sync", "supports")]
++        self.check_alias(valid, CONFLICT, requirements=chain)
++        for contrary in (fact("off", "clock", "contradicts", project_version="v1"),
++                         fact("off", "clock", "contradicts", conditions="stage")):
++            self.check_alias([*valid, contrary], "needs_revalidation", requirements=chain)
++        self.check_alias([fact("alt", "c", "supports")], "conflicting_evidence",
++                         requirements=dict(a=dict(alternatives=["c"])))
++
++    def test_unknown_or_local_fact_beats_separate_foreign_one(self):
++        missing = fact("other", "a", "contradicts", project_version="v1")
++        del missing["conditions"]
++        for contrary in (missing, fact("other", "a", "contradicts"),
++                         fact("other", "a", "contradicts", project_version="git:unresolved")):
++            self.check_alias([contrary], "conflicting_evidence")
++        check = dict(kind="verification", target="other", verdict="checked", version=missing["version"],
++                     conditions="bench", reason="rechecked")
++        self.check_alias([missing, check], CONFLICT)
++        self.check_alias([dict(missing, project_version="v2"), check], "conflicting_evidence")
++
++    def test_withdrawal_or_invalid_measurement_removes_only_the_dispute(self):
++        for target, reason in (("try.alias", "attempt_withdrawn"), ("proof.alias", "evidence_withdrawn"),
++                               ("alias", "experiment_withdrawn"), ("extra", CONFLICT)):
++            self.check_alias([dict(kind="withdraw", target=target, reason="retire")], reason)
++        check = dict(kind="verification", target="proof.alias", verdict="unavailable",
++                     conditions="bench", reason="offline")
++        self.check_alias([check], "needs_revalidation")
++        self.alias[1]["outcome"] = "yes"  # Исключает a, а факт подтверждает a.
++        self.check_alias([], "stance_mismatch")
++
++    def test_attempt_withdrawal_does_not_remove_local_fact(self):
++        contrary = reading("alias", "b", "no", "contradicts")
++        entries = [*self.first, *contrary, dict(kind="withdraw", target="try.alias", reason="retire")]
++        before = ask(self.now, packet("past", self.plans, entries), self.links)
++        self.assertEqual((before["recommended"], before["reason"]), (None, "conflicting_evidence"))
++        entries.append(dict(kind="withdraw", target="proof.alias", reason="retire"))
++        after = ask(self.now, packet("past", self.plans, entries), self.links)
++        self.assertEqual((after["recommended"], after["reason"]), ("scan.b", "ranked"))
++
++    def test_repeated_source_and_source_conflict_have_distinct_priority(self):
++        links = [*self.links, link("past", "twin", "main")]
++        for claim, outcome in (("a", "no"), ("b", "yes")):
++            twin = reading("twin", claim, outcome)
++            for entry in twin:
++                entry.update(source=self.first[0]["source"])
++            shared = [*self.first, *twin, self.foreign]
++            plain = ask(self.now, packet("past", self.plans, shared), links)
++            mixed = ask(self.now, packet("past", self.plans, shared + self.alias), links)
++            if claim == "a":
++                self.assertEqual((mixed["reason"], mixed["recommended"]), ("source_conflict", None))
++                reasons = ["source_conflict", "source_conflict"]
++                self.assertEqual([r["reason"] for r in mixed["observations"]], reasons + [CONFLICT])
++            else:
++                self.assertEqual((plain["recommended"], plain["ranked"][0]["sources"]), ("scan.b", 1))
++                reasons = ["duplicate_source", "counted"]
++                self.assertEqual([r["reason"] for r in mixed["observations"]], [CONFLICT] * 3)
++            self.assertEqual([r["reason"] for r in plain["observations"]], reasons)

@@ -1,0 +1,25 @@
+{
+  "cmd": [
+    "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\qa\\verified-272\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "-c",
+    "\nfrom importlib.metadata import distribution, distributions\nfrom importlib.util import find_spec\nfrom pathlib import Path\nimport json, sys\nimport continuum_next as cn\nm = distribution('continuum-next')\nassert cn.__version__ == m.version == sys.argv[1]\nassert m.metadata['Requires-Python'] == '>=3.11' and all('extra ==' in r for r in m.requires)\nassert any(e.name == 'continuum-next' and e.value == 'continuum_next.cli:main' for e in m.entry_points)\nassert Path(cn.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())\nassert [d.name for d in distributions()] == ['continuum-next']\nassert not any(find_spec(k) for k in ('mcp','tree_sitter','numpy','httpx','pip'))\nprint(json.dumps(dict(prefix=sys.prefix, path=cn.__file__, version=m.version, distributions=[d.name for d in distributions()])))\n",
+    "2.7.2"
+  ],
+  "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\qa",
+  "end": "2026-12-26T07:44:42.258251+00:00",
+  "exit": 0,
+  "expected": 0,
+  "start": "2026-12-26T07:44:41.591095+00:00",
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 274,
+    "sha256": "f41faceb01c86a5c1fb4f4768df6c1f1a8eb1f3404b6b01f98bc277a46b8b0dc"
+  }
+}

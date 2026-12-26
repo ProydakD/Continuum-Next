@@ -1,0 +1,97 @@
+{
+  "hit": {
+    "donor": "ef40d38dbb224a79a2002044f5f0f612",
+    "initial_policy": {
+      "bindings": [
+        {
+          "experiment": "scan.b",
+          "hit": [
+            "yes"
+          ],
+          "method": "read.b",
+          "miss": [
+            "no"
+          ],
+          "task_id": "5116f284cecf48219acc2d1ebfdbff18"
+        },
+        {
+          "experiment": "scan.b",
+          "hit": [
+            "yes"
+          ],
+          "method": "read.b",
+          "miss": [
+            "no"
+          ],
+          "task_id": "ef40d38dbb224a79a2002044f5f0f612"
+        }
+      ],
+      "conditions": "bench",
+      "scope": "service",
+      "task_id": "5116f284cecf48219acc2d1ebfdbff18",
+      "version": "v2",
+      "workspace": "lab"
+    },
+    "mcp_argv": [
+      "c:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "-I",
+      "-B",
+      "-X",
+      "utf8",
+      "-c",
+      "import sys,runpy,pathlib; root=pathlib.Path(sys.argv.pop(1)); sys.path.insert(0,str(root)); import continuum_next; assert pathlib.Path(continuum_next.__file__).resolve()==(root/'continuum_next/__init__.py').resolve(); runpy.run_module('continuum_next',run_name='__main__')",
+      "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\plan",
+      "--db",
+      "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-interfaces-8255i3cj\\test.db",
+      "--watch",
+      "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-interfaces-8255i3cj\\watch.json",
+      "serve"
+    ],
+    "pages": [],
+    "requests": [
+      {
+        "argv": [
+          "c:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "-I",
+          "-B",
+          "-X",
+          "utf8",
+          "-c",
+          "import sys,runpy,pathlib; root=pathlib.Path(sys.argv.pop(1)); sys.path.insert(0,str(root)); import continuum_next; assert pathlib.Path(continuum_next.__file__).resolve()==(root/'continuum_next/__init__.py').resolve(); runpy.run_module('continuum_next',run_name='__main__')",
+          "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\plan",
+          "--db",
+          "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-interfaces-8255i3cj\\test.db",
+          "--watch",
+          "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-interfaces-8255i3cj\\watch.json",
+          "--json",
+          "recommend",
+          "5116f284cecf48219acc2d1ebfdbff18",
+          "--objective",
+          "note_rank",
+          "--policy",
+          "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-interfaces-8255i3cj\\policy.json",
+          "--compare-history",
+          "--strict",
+          "--version",
+          "v2",
+          "--conditions",
+          "bench"
+        ],
+        "case": "initial",
+        "cli_rc": 2,
+        "mcp_error": false,
+        "policy_sha256": "c02d7be50df91d1ebb9019af522839ec693c6b3ee2ccd4d89ef3956b0a3b81e3",
+        "sqlite_after": "16448e981883b1c1333402e52960c697265f82711e9d8e0a0b2da65ea8d52fb3",
+        "sqlite_before": "16448e981883b1c1333402e52960c697265f82711e9d8e0a0b2da65ea8d52fb3",
+        "stale": false
+      }
+    ],
+    "task_id": "5116f284cecf48219acc2d1ebfdbff18"
+  },
+  "mcp": "2.3.0",
+  "ok": false,
+  "planner_sha256": "bfc655328da4fd2d6148f40ba71386a558c98f796865178ca6d98f67d015e836",
+  "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+  "repo": "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\plan",
+  "version": "2.7.3"
+}

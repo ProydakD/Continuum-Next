@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "docker",
+    "run",
+    "--pull=never",
+    "--rm",
+    "--network",
+    "none",
+    "-v",
+    "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\base:/checkout:ro",
+    "-w",
+    "/checkout",
+    "python:3.13-slim-bookworm",
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_261_scope.py",
+    "-v"
+  ],
+  "cwd": "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next",
+  "start": "2026-12-26T07:43:29.719995+00:00",
+  "end": "2026-12-26T07:43:33.567847+00:00",
+  "exit": 0,
+  "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr": "ceb63ef3861c3f77d333982ff899c28136205e6baa8767b87a0e797a5dd9f7ba"
+}

@@ -1,0 +1,266 @@
+{
+  "assigned": 72000,
+  "changed": {
+    "calls": 0,
+    "decisions": 0,
+    "other": 0,
+    "probes": 0,
+    "verdicts": 0
+  },
+  "changed_hashes": {
+    "plan_hash": 72000,
+    "snapshot_hash": 72000,
+    "trial_hash": 72000
+  },
+  "comparisons": {
+    "middle:B2:100": {},
+    "middle:B2:20": {},
+    "middle:B2:50": {},
+    "middle:E0:100": {},
+    "middle:E0:20": {},
+    "middle:E0:50": {},
+    "middle:E1:100": {},
+    "middle:E1:20": {},
+    "middle:E1:50": {},
+    "middle:FIX:100": {},
+    "middle:FIX:20": {},
+    "middle:FIX:50": {},
+    "middle:LIST:100": {},
+    "middle:LIST:20": {},
+    "middle:LIST:50": {},
+    "middle:N0:100": {},
+    "middle:N0:20": {},
+    "middle:N0:50": {},
+    "middle:N1:100": {},
+    "middle:N1:20": {},
+    "middle:N1:50": {},
+    "middle:RESET:100": {},
+    "middle:RESET:20": {},
+    "middle:RESET:50": {},
+    "middle:S0:100": {},
+    "middle:S0:20": {},
+    "middle:S0:50": {},
+    "middle:S1:100": {},
+    "middle:S1:20": {},
+    "middle:S1:50": {},
+    "own:B2:100": {},
+    "own:B2:20": {},
+    "own:B2:50": {},
+    "own:E0:100": {},
+    "own:E0:20": {},
+    "own:E0:50": {},
+    "own:E1:100": {},
+    "own:E1:20": {},
+    "own:E1:50": {},
+    "own:FIX:100": {},
+    "own:FIX:20": {},
+    "own:FIX:50": {},
+    "own:LIST:100": {},
+    "own:LIST:20": {},
+    "own:LIST:50": {},
+    "own:N0:100": {},
+    "own:N0:20": {},
+    "own:N0:50": {},
+    "own:N1:100": {},
+    "own:N1:20": {},
+    "own:N1:50": {},
+    "own:RESET:100": {},
+    "own:RESET:20": {},
+    "own:RESET:50": {},
+    "own:S0:100": {},
+    "own:S0:20": {},
+    "own:S0:50": {},
+    "own:S1:100": {},
+    "own:S1:20": {},
+    "own:S1:50": {},
+    "shared:B2:100": {},
+    "shared:B2:20": {},
+    "shared:B2:50": {},
+    "shared:E0:100": {},
+    "shared:E0:20": {},
+    "shared:E0:50": {},
+    "shared:E1:100": {},
+    "shared:E1:20": {},
+    "shared:E1:50": {},
+    "shared:FIX:100": {},
+    "shared:FIX:20": {},
+    "shared:FIX:50": {},
+    "shared:LIST:100": {},
+    "shared:LIST:20": {},
+    "shared:LIST:50": {},
+    "shared:N0:100": {},
+    "shared:N0:20": {},
+    "shared:N0:50": {},
+    "shared:N1:100": {},
+    "shared:N1:20": {},
+    "shared:N1:50": {},
+    "shared:RESET:100": {},
+    "shared:RESET:20": {},
+    "shared:RESET:50": {},
+    "shared:S0:100": {},
+    "shared:S0:20": {},
+    "shared:S0:50": {},
+    "shared:S1:100": {},
+    "shared:S1:20": {},
+    "shared:S1:50": {}
+  },
+  "equal_groups": 90,
+  "first_difference": {},
+  "groups": {
+    "middle:B2": {
+      "assigned": 2400,
+      "new_solved": 1904,
+      "old_solved": 1904
+    },
+    "middle:E0": {
+      "assigned": 2400,
+      "new_solved": 1655,
+      "old_solved": 1655
+    },
+    "middle:E1": {
+      "assigned": 2400,
+      "new_solved": 1820,
+      "old_solved": 1820
+    },
+    "middle:FIX": {
+      "assigned": 2400,
+      "new_solved": 1548,
+      "old_solved": 1548
+    },
+    "middle:LIST": {
+      "assigned": 2400,
+      "new_solved": 1904,
+      "old_solved": 1904
+    },
+    "middle:N0": {
+      "assigned": 2400,
+      "new_solved": 1730,
+      "old_solved": 1730
+    },
+    "middle:N1": {
+      "assigned": 2400,
+      "new_solved": 1856,
+      "old_solved": 1856
+    },
+    "middle:RESET": {
+      "assigned": 2400,
+      "new_solved": 1812,
+      "old_solved": 1812
+    },
+    "middle:S0": {
+      "assigned": 2400,
+      "new_solved": 1507,
+      "old_solved": 1507
+    },
+    "middle:S1": {
+      "assigned": 2400,
+      "new_solved": 1701,
+      "old_solved": 1701
+    },
+    "own:B2": {
+      "assigned": 2400,
+      "new_solved": 1942,
+      "old_solved": 1942
+    },
+    "own:E0": {
+      "assigned": 2400,
+      "new_solved": 1638,
+      "old_solved": 1638
+    },
+    "own:E1": {
+      "assigned": 2400,
+      "new_solved": 1790,
+      "old_solved": 1790
+    },
+    "own:FIX": {
+      "assigned": 2400,
+      "new_solved": 1542,
+      "old_solved": 1542
+    },
+    "own:LIST": {
+      "assigned": 2400,
+      "new_solved": 1942,
+      "old_solved": 1942
+    },
+    "own:N0": {
+      "assigned": 2400,
+      "new_solved": 1722,
+      "old_solved": 1722
+    },
+    "own:N1": {
+      "assigned": 2400,
+      "new_solved": 1843,
+      "old_solved": 1843
+    },
+    "own:RESET": {
+      "assigned": 2400,
+      "new_solved": 1812,
+      "old_solved": 1812
+    },
+    "own:S0": {
+      "assigned": 2400,
+      "new_solved": 1458,
+      "old_solved": 1458
+    },
+    "own:S1": {
+      "assigned": 2400,
+      "new_solved": 1656,
+      "old_solved": 1656
+    },
+    "shared:B2": {
+      "assigned": 2400,
+      "new_solved": 1943,
+      "old_solved": 1943
+    },
+    "shared:E0": {
+      "assigned": 2400,
+      "new_solved": 1663,
+      "old_solved": 1663
+    },
+    "shared:E1": {
+      "assigned": 2400,
+      "new_solved": 1807,
+      "old_solved": 1807
+    },
+    "shared:FIX": {
+      "assigned": 2400,
+      "new_solved": 1542,
+      "old_solved": 1542
+    },
+    "shared:LIST": {
+      "assigned": 2400,
+      "new_solved": 1943,
+      "old_solved": 1943
+    },
+    "shared:N0": {
+      "assigned": 2400,
+      "new_solved": 1737,
+      "old_solved": 1737
+    },
+    "shared:N1": {
+      "assigned": 2400,
+      "new_solved": 1850,
+      "old_solved": 1850
+    },
+    "shared:RESET": {
+      "assigned": 2400,
+      "new_solved": 1812,
+      "old_solved": 1812
+    },
+    "shared:S0": {
+      "assigned": 2400,
+      "new_solved": 1458,
+      "old_solved": 1458
+    },
+    "shared:S1": {
+      "assigned": 2400,
+      "new_solved": 1656,
+      "old_solved": 1656
+    }
+  },
+  "plan_changes": [
+    "candidate",
+    "files",
+    "snapshot_hash"
+  ]
+}

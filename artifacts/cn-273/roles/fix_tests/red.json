@@ -1,0 +1,25 @@
+{
+  "start": "2026-12-26T07:25:42.555763+00:00",
+  "end": "2026-12-26T07:25:43.455507+00:00",
+  "cmd": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_273_history.py",
+    "-v"
+  ],
+  "rc": 1,
+  "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+  "head": "b0741a9e134ab46352cd19805a2048eb46646940",
+  "sha256": {
+    "tests/test_273_history.py": "4b9a120a490be380fcaaa209a6ff59ed84db5bcaaec0504ad5d4bc4c59849ada",
+    "continuum_next/planning_history.py": "d72940b2ccda724589cd150b3144f535210da55bfc8167da91a787cefb225809"
+  }
+}

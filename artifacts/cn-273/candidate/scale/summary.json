@@ -1,0 +1,293 @@
+{
+  "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+  "sqlite": "3.50.4",
+  "system": "Windows-11-10.0.26300-SP0",
+  "wheels": [
+    "59b05fc3922d02ac58be38e0426da4c409baf29576ddc74dda4a97926eafbeb3",
+    "49751b101313822f3d13fba414856cf76796d53bd3323c16955d5b293d94502b"
+  ],
+  "rows": [
+    {
+      "command": [
+        "c:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-I",
+        "-B",
+        "-S",
+        "-X",
+        "utf8",
+        "artifacts/cn-273/scale.py",
+        "--base",
+        "artifacts/cn-272/accepted/wheel/continuum_next-2.7.2-py3-none-any.whl",
+        "--new",
+        "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6/wheel/continuum_next-2.7.3-py3-none-any.whl",
+        "--kit",
+        ".work/CN273-T6",
+        "--out",
+        "artifacts/cn-273/candidate/scale",
+        "--read",
+        "artifacts\\cn-272\\accepted\\wheel\\continuum_next-2.7.2-py3-none-any.whl",
+        "C:\\Users\\User\\AppData\\Local\\Temp\\tmp6qzvgwlr\\scale.db",
+        "256",
+        "51dbd49299c34a3c8ed9b96ee31f44b1",
+        "bc4dc4fa816c4dffa0e3bc85529542c9"
+      ],
+      "exit": 0,
+      "attempts": 256,
+      "facts": 257,
+      "same_signature": 256,
+      "nanoseconds": [
+        146800600,
+        151029300,
+        131520100
+      ],
+      "median_ms": 146.8006,
+      "statements": {
+        "SELECT": 2,
+        "COMMIT": 1
+      },
+      "calls": {
+        "separation_passes": 1,
+        "loop_tests": 258,
+        "measurement_checks": 256
+      },
+      "recommended": "scan.b",
+      "version": "2.7.2",
+      "module": "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\cn-272\\accepted\\wheel\\continuum_next-2.7.2-py3-none-any.whl\\continuum_next\\__init__.py"
+    },
+    {
+      "command": [
+        "c:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-I",
+        "-B",
+        "-S",
+        "-X",
+        "utf8",
+        "artifacts/cn-273/scale.py",
+        "--base",
+        "artifacts/cn-272/accepted/wheel/continuum_next-2.7.2-py3-none-any.whl",
+        "--new",
+        "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6/wheel/continuum_next-2.7.3-py3-none-any.whl",
+        "--kit",
+        ".work/CN273-T6",
+        "--out",
+        "artifacts/cn-273/candidate/scale",
+        "--read",
+        "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\wheel\\continuum_next-2.7.3-py3-none-any.whl",
+        "C:\\Users\\User\\AppData\\Local\\Temp\\tmp6qzvgwlr\\scale.db",
+        "256",
+        "51dbd49299c34a3c8ed9b96ee31f44b1",
+        "bc4dc4fa816c4dffa0e3bc85529542c9"
+      ],
+      "exit": 0,
+      "attempts": 256,
+      "facts": 257,
+      "same_signature": 256,
+      "nanoseconds": [
+        130701300,
+        134441900,
+        131987000
+      ],
+      "median_ms": 131.987,
+      "statements": {
+        "SELECT": 2,
+        "COMMIT": 1
+      },
+      "calls": {
+        "separation_passes": 1,
+        "loop_tests": 258,
+        "measurement_checks": 256
+      },
+      "recommended": "scan.a",
+      "version": "2.7.3",
+      "module": "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\wheel\\continuum_next-2.7.3-py3-none-any.whl\\continuum_next\\__init__.py"
+    },
+    {
+      "command": [
+        "c:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-I",
+        "-B",
+        "-S",
+        "-X",
+        "utf8",
+        "artifacts/cn-273/scale.py",
+        "--base",
+        "artifacts/cn-272/accepted/wheel/continuum_next-2.7.2-py3-none-any.whl",
+        "--new",
+        "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6/wheel/continuum_next-2.7.3-py3-none-any.whl",
+        "--kit",
+        ".work/CN273-T6",
+        "--out",
+        "artifacts/cn-273/candidate/scale",
+        "--read",
+        "artifacts\\cn-272\\accepted\\wheel\\continuum_next-2.7.2-py3-none-any.whl",
+        "C:\\Users\\User\\AppData\\Local\\Temp\\tmp6qzvgwlr\\scale.db",
+        "1024",
+        "51dbd49299c34a3c8ed9b96ee31f44b1",
+        "bc4dc4fa816c4dffa0e3bc85529542c9"
+      ],
+      "exit": 0,
+      "attempts": 1024,
+      "facts": 1025,
+      "same_signature": 1024,
+      "nanoseconds": [
+        547016400,
+        531132300,
+        352151600
+      ],
+      "median_ms": 531.1323,
+      "statements": {
+        "SELECT": 2,
+        "COMMIT": 1
+      },
+      "calls": {
+        "separation_passes": 1,
+        "loop_tests": 1026,
+        "measurement_checks": 1024
+      },
+      "recommended": "scan.b",
+      "version": "2.7.2",
+      "module": "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\cn-272\\accepted\\wheel\\continuum_next-2.7.2-py3-none-any.whl\\continuum_next\\__init__.py"
+    },
+    {
+      "command": [
+        "c:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-I",
+        "-B",
+        "-S",
+        "-X",
+        "utf8",
+        "artifacts/cn-273/scale.py",
+        "--base",
+        "artifacts/cn-272/accepted/wheel/continuum_next-2.7.2-py3-none-any.whl",
+        "--new",
+        "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6/wheel/continuum_next-2.7.3-py3-none-any.whl",
+        "--kit",
+        ".work/CN273-T6",
+        "--out",
+        "artifacts/cn-273/candidate/scale",
+        "--read",
+        "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\wheel\\continuum_next-2.7.3-py3-none-any.whl",
+        "C:\\Users\\User\\AppData\\Local\\Temp\\tmp6qzvgwlr\\scale.db",
+        "1024",
+        "51dbd49299c34a3c8ed9b96ee31f44b1",
+        "bc4dc4fa816c4dffa0e3bc85529542c9"
+      ],
+      "exit": 0,
+      "attempts": 1024,
+      "facts": 1025,
+      "same_signature": 1024,
+      "nanoseconds": [
+        441959800,
+        787168000,
+        425988200
+      ],
+      "median_ms": 441.9598,
+      "statements": {
+        "SELECT": 2,
+        "COMMIT": 1
+      },
+      "calls": {
+        "separation_passes": 1,
+        "loop_tests": 1026,
+        "measurement_checks": 1024
+      },
+      "recommended": "scan.a",
+      "version": "2.7.3",
+      "module": "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\wheel\\continuum_next-2.7.3-py3-none-any.whl\\continuum_next\\__init__.py"
+    },
+    {
+      "command": [
+        "c:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-I",
+        "-B",
+        "-S",
+        "-X",
+        "utf8",
+        "artifacts/cn-273/scale.py",
+        "--base",
+        "artifacts/cn-272/accepted/wheel/continuum_next-2.7.2-py3-none-any.whl",
+        "--new",
+        "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6/wheel/continuum_next-2.7.3-py3-none-any.whl",
+        "--kit",
+        ".work/CN273-T6",
+        "--out",
+        "artifacts/cn-273/candidate/scale",
+        "--read",
+        "artifacts\\cn-272\\accepted\\wheel\\continuum_next-2.7.2-py3-none-any.whl",
+        "C:\\Users\\User\\AppData\\Local\\Temp\\tmp6qzvgwlr\\scale.db",
+        "4096",
+        "51dbd49299c34a3c8ed9b96ee31f44b1",
+        "bc4dc4fa816c4dffa0e3bc85529542c9"
+      ],
+      "exit": 0,
+      "attempts": 4096,
+      "facts": 4097,
+      "same_signature": 4096,
+      "nanoseconds": [
+        1236284400,
+        1451698500,
+        1119338500
+      ],
+      "median_ms": 1236.2844,
+      "statements": {
+        "SELECT": 2,
+        "COMMIT": 1
+      },
+      "calls": {
+        "separation_passes": 1,
+        "loop_tests": 4098,
+        "measurement_checks": 4096
+      },
+      "recommended": "scan.b",
+      "version": "2.7.2",
+      "module": "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\cn-272\\accepted\\wheel\\continuum_next-2.7.2-py3-none-any.whl\\continuum_next\\__init__.py"
+    },
+    {
+      "command": [
+        "c:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-I",
+        "-B",
+        "-S",
+        "-X",
+        "utf8",
+        "artifacts/cn-273/scale.py",
+        "--base",
+        "artifacts/cn-272/accepted/wheel/continuum_next-2.7.2-py3-none-any.whl",
+        "--new",
+        "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6/wheel/continuum_next-2.7.3-py3-none-any.whl",
+        "--kit",
+        ".work/CN273-T6",
+        "--out",
+        "artifacts/cn-273/candidate/scale",
+        "--read",
+        "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\wheel\\continuum_next-2.7.3-py3-none-any.whl",
+        "C:\\Users\\User\\AppData\\Local\\Temp\\tmp6qzvgwlr\\scale.db",
+        "4096",
+        "51dbd49299c34a3c8ed9b96ee31f44b1",
+        "bc4dc4fa816c4dffa0e3bc85529542c9"
+      ],
+      "exit": 0,
+      "attempts": 4096,
+      "facts": 4097,
+      "same_signature": 4096,
+      "nanoseconds": [
+        1129980300,
+        1628125300,
+        1039361300
+      ],
+      "median_ms": 1129.9803,
+      "statements": {
+        "SELECT": 2,
+        "COMMIT": 1
+      },
+      "calls": {
+        "separation_passes": 1,
+        "loop_tests": 4098,
+        "measurement_checks": 4096
+      },
+      "recommended": "scan.a",
+      "version": "2.7.3",
+      "module": "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\wheel\\continuum_next-2.7.3-py3-none-any.whl\\continuum_next\\__init__.py"
+    }
+  ]
+}

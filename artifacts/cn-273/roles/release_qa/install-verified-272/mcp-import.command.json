@@ -1,0 +1,25 @@
+{
+  "cmd": [
+    "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\qa\\verified-272\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "-c",
+    "\nimport importlib.metadata as m\nimport json, sys, continuum_next, mcp\nfrom pathlib import Path\nassert Path(continuum_next.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())\nassert m.version('mcp') == '2.3.0' and m.version('continuum-next') == sys.argv[1]\nprint(json.dumps(dict(imported=continuum_next.__file__, mcp=mcp.__file__, packages={d.name:d.version for d in m.distributions()})))\n",
+    "2.7.2"
+  ],
+  "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\qa",
+  "end": "2026-12-26T07:45:42.445910+00:00",
+  "exit": 0,
+  "expected": 0,
+  "start": "2026-12-26T07:45:36.863968+00:00",
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1343,
+    "sha256": "60c3bda46a51e013721e9fdd5b6f04b740ff7291126709ab25674cbb78bae64e"
+  }
+}

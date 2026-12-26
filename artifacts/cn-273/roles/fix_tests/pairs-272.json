@@ -1,0 +1,19 @@
+{
+  "start": "2026-12-26T07:34:36.937228+00:00",
+  "end": "2026-12-26T07:34:47.689471+00:00",
+  "cmd": [
+    "python",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "artifacts\\cn-273\\roles\\fix_tests\\pairs.py",
+    "--repo",
+    "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\base"
+  ],
+  "rc": 1,
+  "sha256": {
+    "artifacts/cn-273/roles/fix_tests/pairs.py": "83f3e72450dd113d4c38a74e7e7a76127a85096dfe6c2e20aaa6a67fc2914b15",
+    "C:/Users/User/AppData/Local/Temp/cn273-b074-t6/base/continuum_next/planning_history.py": "d72940b2ccda724589cd150b3144f535210da55bfc8167da91a787cefb225809"
+  }
+}

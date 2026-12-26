@@ -1,0 +1,15 @@
+test_all_pairs (test_273_pairs.PartialMapPairs.test_all_pairs) ... FAIL
+
+======================================================================
+FAIL: test_all_pairs (test_273_pairs.PartialMapPairs.test_all_pairs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_273_pairs.py", line 136, in test_all_pairs
+    self.assertEqual(failures, 0, f"{failures}/{count}; first (case, expected, actual): {first}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1496 != 0 : 1496/2520; first (case, expected, actual): (('supports', 'a', (None, 'scan', 'ab', 'a'), (None, 'scan', 'ab', 'b')), ({'try.first': (False, 'conflicting_observations', None), 'try.second': (False, 'conflicting_observations', None), 'try.third': (False, 'conflicting_observations', None)}, (0, 0, '1/2'), 'scan.a'), ({'try.first': (True, 'counted', 'hit'), 'try.second': (False, 'unbound_method', None), 'try.third': (False, 'conflicting_evidence', None)}, (1, 1, '2/3'), 'scan.b'))
+
+----------------------------------------------------------------------
+Ran 1 test in 7.780s
+
+FAILED (failures=1)

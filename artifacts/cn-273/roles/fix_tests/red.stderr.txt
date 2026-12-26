@@ -1,0 +1,25 @@
+test_foreign_fact_cannot_resolve_disagreement (test_273_history.PartialMap.test_foreign_fact_cannot_resolve_disagreement) ... 
+  test_foreign_fact_cannot_resolve_disagreement (test_273_history.PartialMap.test_foreign_fact_cannot_resolve_disagreement) (revision=4) ... FAIL
+
+======================================================================
+FAIL: test_foreign_fact_cannot_resolve_disagreement (test_273_history.PartialMap.test_foreign_fact_cannot_resolve_disagreement) (revision=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\tests\test_273_history.py", line 58, in test_foreign_fact_cannot_resolve_disagreement
+    self.assertEqual((score["hits"], score["sources"], score["estimate"], answer["recommended"]),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     (0, 0, "1/2", "scan.a"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 1, '2/3', 'scan.b') != (0, 0, '1/2', 'scan.a')
+
+First differing element 0:
+1
+0
+
+- (1, 1, '2/3', 'scan.b')
++ (0, 0, '1/2', 'scan.a')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.342s
+
+FAILED (failures=1)

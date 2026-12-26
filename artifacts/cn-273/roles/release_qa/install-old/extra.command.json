@@ -1,0 +1,27 @@
+{
+  "cmd": [
+    "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\qa\\old\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\.work\\CN273-T6\\tools\\extra_273.py",
+    "--repo",
+    "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\qa\\old\\Lib\\site-packages",
+    "--stage",
+    "before"
+  ],
+  "cwd": "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\qa",
+  "end": "2026-12-26T07:35:21.062970+00:00",
+  "exit": 0,
+  "expected": 0,
+  "start": "2026-12-26T07:34:56.617329+00:00",
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 523,
+    "sha256": "fcb8d54f24ff41392956bff6072f99a93d14085cac0b7d11d39dd0ad0eb0bb95"
+  }
+}

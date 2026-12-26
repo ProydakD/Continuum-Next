@@ -1,0 +1,61 @@
+{
+  "accept": true,
+  "archive_manifest": "b221744f57d780076f571d836fcf8c61af9e3e885214e20b8aee3fdb7ae2774c",
+  "base": "b0741a9e134ab46352cd19805a2048eb46646940",
+  "byte_identical": true,
+  "candidate_manifest": "d4d909d718a478b28d75cce1020061cfebc3acb3ecd09ad025598dd7f367e8cb",
+  "cmd": [
+    "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\.work\\t5\\env\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "-X",
+    "utf8",
+    "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\artifacts\\cn-273\\roles\\release_qa\\candidate.py",
+    "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\.work\\CN273-T6",
+    "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\qa",
+    "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\wheel\\continuum_next-2.7.3-py3-none-any.whl",
+    "49751b101313822f3d13fba414856cf76796d53bd3323c16955d5b293d94502b"
+  ],
+  "cwd": "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next",
+  "kit": "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\.work\\CN273-T6",
+  "last": "2026-12-26T07:47:12.542453+00:00",
+  "ok": true,
+  "patch": "21f3b31d82cdc5f2075f5752bcf52dfd455320538368667892c0cb54b745a7e6",
+  "pinned_wheel": "49751b101313822f3d13fba414856cf76796d53bd3323c16955d5b293d94502b",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+  "qa": "C:\\Users\\User\\AppData\\Local\\Temp\\cn273-b074-t6\\qa",
+  "rebuilt_wheel": "49751b101313822f3d13fba414856cf76796d53bd3323c16955d5b293d94502b",
+  "record": true,
+  "roundtrip": [
+    {
+      "differences": 0,
+      "exit": 0,
+      "incorrect": 0,
+      "step": "apply",
+      "total_files": 6553,
+      "version": "2.7.3"
+    },
+    {
+      "differences": 0,
+      "exit": 1,
+      "incorrect": 24,
+      "step": "reverse",
+      "total_files": 6551,
+      "version": "2.7.2"
+    },
+    {
+      "differences": 0,
+      "exit": 0,
+      "incorrect": 0,
+      "step": "reapply",
+      "total_files": 6553,
+      "version": "2.7.3"
+    }
+  ],
+  "script": "35ea7a73276e9240ba0a496c4cfed50e9f79a6c6bedc9b8ee75a0e1788b5ef0d",
+  "source_date_epoch": 1798187154,
+  "source_equals_wheel": true,
+  "spec": "13e8483daf29100343a2506ac446a58aaa3697c20b0014a81729901dbd30cd21",
+  "start": "2026-12-26T07:34:37.128433+00:00"
+}

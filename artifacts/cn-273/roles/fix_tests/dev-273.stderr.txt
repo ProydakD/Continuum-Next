@@ -1,0 +1,12 @@
+test_foreign_fact_cannot_resolve_disagreement (test_273_history.PartialMap.test_foreign_fact_cannot_resolve_disagreement) ... ok
+test_attempt_withdrawal_does_not_remove_local_fact (test_273_pairs.AliasBoundaries.test_attempt_withdrawal_does_not_remove_local_fact) ... ok
+test_bad_premise_still_invalidates_alias (test_273_pairs.AliasBoundaries.test_bad_premise_still_invalidates_alias) ... ok
+test_repeated_source_and_source_conflict_have_distinct_priority (test_273_pairs.AliasBoundaries.test_repeated_source_and_source_conflict_have_distinct_priority) ... ok
+test_unknown_or_local_fact_beats_separate_foreign_one (test_273_pairs.AliasBoundaries.test_unknown_or_local_fact_beats_separate_foreign_one) ... ok
+test_withdrawal_or_invalid_measurement_removes_only_the_dispute (test_273_pairs.AliasBoundaries.test_withdrawal_or_invalid_measurement_removes_only_the_dispute) ... ok
+test_all_pairs (test_273_pairs.PartialMapPairs.test_all_pairs) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 9.147s
+
+OK

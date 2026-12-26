@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    import json, sys, continuum_next, mcp
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\.work\t5\env\Lib\site-packages\mcp\__init__.py", line 64, in <module>
+    from .client._input_required import InputRequiredRoundsExceededError
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\.work\t5\env\Lib\site-packages\mcp\client\__init__.py", line 13, in <module>
+    from mcp.client.client import Client
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\.work\t5\env\Lib\site-packages\mcp\client\client.py", line 48, in <module>
+    from mcp.client._memory import InMemoryTransport
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\.work\t5\env\Lib\site-packages\mcp\client\_memory.py", line 13, in <module>
+    from mcp.server import Server
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\.work\t5\env\Lib\site-packages\mcp\server\__init__.py", line 4, in <module>
+    from .mcpserver import MCPServer
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\.work\t5\env\Lib\site-packages\mcp\server\mcpserver\__init__.py", line 28, in <module>
+    from .server import MCPServer, require_client_extension
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\.work\t5\env\Lib\site-packages\mcp\server\mcpserver\server.py", line 94, in <module>
+    from mcp.server.stdio import stdio_server
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\.work\t5\env\Lib\site-packages\mcp\server\stdio.py", line 27, in <module>
+    from mcp.os.win32.utilities import rebind_std_handle_to_fd
+  File "C:\Users\User\Documents\ChatGPT\Continuum-Next\.work\t5\env\Lib\site-packages\mcp\os\win32\utilities.py", line 22, in <module>
+    import pywintypes
+ModuleNotFoundError: No module named 'pywintypes'

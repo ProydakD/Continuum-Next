@@ -1,0 +1,96 @@
+{
+  "ok": true,
+  "stage": "after",
+  "expected_version": "2.7.3",
+  "wheel": {
+    "sha256": "49751b101313822f3d13fba414856cf76796d53bd3323c16955d5b293d94502b",
+    "modules": 50,
+    "files": 56,
+    "record": true,
+    "version": "2.7.3"
+  },
+  "source": {
+    "mapping": {
+      "checks": 216,
+      "failures": 0,
+      "choice_changes": 0
+    },
+    "original": 14,
+    "mirror": {
+      "checks": 72,
+      "passed": 72,
+      "foreign_miss_votes": 0
+    },
+    "pairwise": {
+      "total": 248,
+      "differences": []
+    },
+    "edges": 336,
+    "compatibility": {
+      "expected": "2.7.3",
+      "version": "2.7.3",
+      "mode": "source",
+      "baseline": "2.7.2 accepted",
+      "F1_F2_F3": true,
+      "objectives": [
+        "score",
+        "one_probe",
+        "note_rank"
+      ],
+      "transfer_controls": true,
+      "snapshots": 160,
+      "old_calls": 1280,
+      "reference_digest": "7488ee0059e488053416ed01bf5fd86e9da19e278efbeeba9505fa4eccfcd67d",
+      "differences": []
+    },
+    "legacy": [
+      "Continuum Next 2.7.3 | Python 3.13.9 | review exit 0",
+      "differences = [] skipped = []",
+      "openapi | correct 140/140 | verified 110 | blocked 30",
+      "whole_file_control | correct 40/140 | verified 10 | blocked 130",
+      "OK after | Проверены сценарии комплекта. Штатные и новые тесты выполняются отдельно."
+    ]
+  },
+  "wheel_tree": {
+    "mapping": {
+      "checks": 216,
+      "failures": 0,
+      "choice_changes": 0
+    },
+    "original": 14,
+    "mirror": {
+      "checks": 72,
+      "passed": 72,
+      "foreign_miss_votes": 0
+    },
+    "pairwise": {
+      "total": 248,
+      "differences": []
+    },
+    "edges": 336,
+    "compatibility": {
+      "expected": "2.7.3",
+      "version": "2.7.3",
+      "mode": "wheel-tree",
+      "baseline": "2.7.2 accepted",
+      "F1_F2_F3": true,
+      "objectives": [
+        "score",
+        "one_probe",
+        "note_rank"
+      ],
+      "transfer_controls": true,
+      "snapshots": 160,
+      "old_calls": 1280,
+      "reference_digest": "7488ee0059e488053416ed01bf5fd86e9da19e278efbeeba9505fa4eccfcd67d",
+      "differences": []
+    },
+    "legacy": [
+      "Continuum Next 2.7.3 | Python 3.13.9 | review exit 0",
+      "differences = [] skipped = []",
+      "openapi | correct 140/140 | verified 110 | blocked 30",
+      "whole_file_control | correct 40/140 | verified 10 | blocked 130",
+      "OK after | Проверены сценарии комплекта. Штатные и новые тесты выполняются отдельно."
+    ]
+  }
+}
