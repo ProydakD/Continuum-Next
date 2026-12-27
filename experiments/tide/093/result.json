@@ -1,0 +1,16 @@
+{
+  "total": 11,
+  "shared": [
+    "id",
+    "reasons",
+    "task",
+    "task_id"
+  ],
+  "greedy": 4,
+  "optimal": [
+    "test_local_reason_and_suggested_check_point_to_the_same_claim",
+    "test_strict_atomic_then_add_and_withdraw_independent_support",
+    "test_rule_cannot_hide_unknown_or_mismatched_environment",
+    "test_explicit_complete_basis_follows_content_not_readme"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "results": [
+    {
+      "expected": [
+        [
+          "recheck",
+          "recheck",
+          "recheck",
+          "recheck",
+          "recheck",
+          "recheck",
+          "recheck"
+        ],
+        [
+          "use",
+          "use",
+          "recheck",
+          "recheck",
+          "use",
+          "recheck",
+          "use"
+        ],
+        [
+          "recheck",
+          "recheck",
+          "recheck",
+          "recheck",
+          "recheck",
+          "recheck",
+          "recheck"
+        ]
+      ],
+      "joint": 0,
+      "detached": 4
+    },
+    {
+      "expected": [
+        [
+          "recheck",
+          "recheck",
+          "recheck",
+          "recheck",
+          "recheck",
+          "recheck",
+          "recheck"
+        ]
+      ],
+      "joint": 0,
+      "detached": 0
+    }
+  ]
+}

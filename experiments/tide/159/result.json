@@ -1,0 +1,7 @@
+{
+  "naive": "5:stock=verified → 6:stock=verified → 7:stock=verified → 8:stock=stale",
+  "actual": [
+    "5:stock=verified",
+    "8:stock=stale"
+  ]
+}

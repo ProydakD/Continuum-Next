@@ -1,0 +1,263 @@
+{
+  "cards": [
+    {
+      "factor": "rank",
+      "gain": [
+        {
+          "session": "A",
+          "factors": {
+            "support_a": true,
+            "cheap_a": false,
+            "risky_a": true,
+            "rank": false
+          },
+          "outcome": false
+        },
+        {
+          "session": "A",
+          "factors": {
+            "support_a": true,
+            "cheap_a": false,
+            "risky_a": true,
+            "rank": true
+          },
+          "outcome": true
+        }
+      ],
+      "loss": [
+        {
+          "session": "B",
+          "factors": {
+            "support_a": false,
+            "cheap_a": false,
+            "risky_a": false,
+            "rank": false
+          },
+          "outcome": true
+        },
+        {
+          "session": "B",
+          "factors": {
+            "support_a": false,
+            "cheap_a": false,
+            "risky_a": false,
+            "rank": true
+          },
+          "outcome": false
+        }
+      ]
+    }
+  ],
+  "checked": 4,
+  "no_donor": [
+    {
+      "factor": "rank",
+      "gain": [
+        {
+          "session": "A",
+          "factors": {
+            "support_a": true,
+            "cheap_a": true,
+            "risky_a": true,
+            "rank": false
+          },
+          "outcome": false
+        },
+        {
+          "session": "A",
+          "factors": {
+            "support_a": true,
+            "cheap_a": true,
+            "risky_a": true,
+            "rank": true
+          },
+          "outcome": true
+        }
+      ],
+      "loss": [
+        {
+          "session": "B",
+          "factors": {
+            "support_a": false,
+            "cheap_a": false,
+            "risky_a": false,
+            "rank": false
+          },
+          "outcome": true
+        },
+        {
+          "session": "B",
+          "factors": {
+            "support_a": false,
+            "cheap_a": false,
+            "risky_a": false,
+            "rank": true
+          },
+          "outcome": false
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "session": "B",
+      "factors": {
+        "support_a": false,
+        "cheap_a": false,
+        "risky_a": false,
+        "rank": false
+      },
+      "outcome": true
+    },
+    {
+      "session": "B",
+      "factors": {
+        "support_a": false,
+        "cheap_a": false,
+        "risky_a": false,
+        "rank": true
+      },
+      "outcome": false
+    },
+    {
+      "session": "B",
+      "factors": {
+        "support_a": false,
+        "cheap_a": false,
+        "risky_a": true,
+        "rank": false
+      },
+      "outcome": false
+    },
+    {
+      "session": "B",
+      "factors": {
+        "support_a": false,
+        "cheap_a": false,
+        "risky_a": true,
+        "rank": true
+      },
+      "outcome": false
+    },
+    {
+      "session": "B",
+      "factors": {
+        "support_a": false,
+        "cheap_a": true,
+        "risky_a": false,
+        "rank": false
+      },
+      "outcome": true
+    },
+    {
+      "session": "B",
+      "factors": {
+        "support_a": false,
+        "cheap_a": true,
+        "risky_a": false,
+        "rank": true
+      },
+      "outcome": false
+    },
+    {
+      "session": "B",
+      "factors": {
+        "support_a": false,
+        "cheap_a": true,
+        "risky_a": true,
+        "rank": false
+      },
+      "outcome": false
+    },
+    {
+      "session": "B",
+      "factors": {
+        "support_a": false,
+        "cheap_a": true,
+        "risky_a": true,
+        "rank": true
+      },
+      "outcome": false
+    },
+    {
+      "session": "A",
+      "factors": {
+        "support_a": true,
+        "cheap_a": false,
+        "risky_a": false,
+        "rank": false
+      },
+      "outcome": true
+    },
+    {
+      "session": "A",
+      "factors": {
+        "support_a": true,
+        "cheap_a": false,
+        "risky_a": false,
+        "rank": true
+      },
+      "outcome": true
+    },
+    {
+      "session": "A",
+      "factors": {
+        "support_a": true,
+        "cheap_a": false,
+        "risky_a": true,
+        "rank": false
+      },
+      "outcome": false
+    },
+    {
+      "session": "A",
+      "factors": {
+        "support_a": true,
+        "cheap_a": false,
+        "risky_a": true,
+        "rank": true
+      },
+      "outcome": true
+    },
+    {
+      "session": "A",
+      "factors": {
+        "support_a": true,
+        "cheap_a": true,
+        "risky_a": false,
+        "rank": false
+      },
+      "outcome": true
+    },
+    {
+      "session": "A",
+      "factors": {
+        "support_a": true,
+        "cheap_a": true,
+        "risky_a": false,
+        "rank": true
+      },
+      "outcome": true
+    },
+    {
+      "session": "A",
+      "factors": {
+        "support_a": true,
+        "cheap_a": true,
+        "risky_a": true,
+        "rank": false
+      },
+      "outcome": false
+    },
+    {
+      "session": "A",
+      "factors": {
+        "support_a": true,
+        "cheap_a": true,
+        "risky_a": true,
+        "rank": true
+      },
+      "outcome": true
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "survivors": [
+    "direct",
+    "supported"
+  ],
+  "exam": {
+    "match": {
+      "cues": {
+        "votes": true,
+        "supported": false,
+        "direct": true
+      },
+      "prediction": true,
+      "accepted": false
+    },
+    "count": {
+      "cues": {
+        "votes": false,
+        "supported": false,
+        "direct": false
+      },
+      "prediction": false,
+      "accepted": false
+    },
+    "format": {
+      "cues": {
+        "votes": true,
+        "supported": true,
+        "direct": true
+      },
+      "prediction": true,
+      "accepted": true
+    }
+  }
+}

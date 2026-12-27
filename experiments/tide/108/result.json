@@ -1,0 +1,28 @@
+{
+  "teacher": [
+    {
+      "source": "source",
+      "evidence_id": "id"
+    },
+    {
+      "correct": 10,
+      "errors": []
+    }
+  ],
+  "simple": [
+    {
+      "source": "source",
+      "text": "text"
+    },
+    {
+      "correct": 5,
+      "errors": [
+        "text",
+        "text",
+        "text",
+        "text",
+        "text"
+      ]
+    }
+  ]
+}

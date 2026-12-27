@@ -1,0 +1,54 @@
+{
+  "fits": [
+    [
+      true,
+      true
+    ]
+  ],
+  "scores": {
+    "(False, False)": {
+      "optimal": 3,
+      "stopped": [
+        3,
+        0,
+        3,
+        4,
+        0,
+        4
+      ]
+    },
+    "(False, True)": {
+      "optimal": 5,
+      "stopped": [
+        3,
+        4,
+        3,
+        4,
+        4,
+        4
+      ]
+    },
+    "(True, False)": {
+      "optimal": 4,
+      "stopped": [
+        4,
+        4,
+        0,
+        4,
+        0,
+        4
+      ]
+    },
+    "(True, True)": {
+      "optimal": 6,
+      "stopped": [
+        4,
+        4,
+        3,
+        4,
+        4,
+        4
+      ]
+    }
+  }
+}

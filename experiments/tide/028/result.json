@@ -1,0 +1,27 @@
+{
+  "cues": [
+    "checkpointed"
+  ],
+  "exam": {
+    "sla": {
+      "linear": [
+        5,
+        2
+      ],
+      "policy": [
+        5,
+        2
+      ]
+    },
+    "match": {
+      "linear": [
+        6,
+        3
+      ],
+      "policy": [
+        7,
+        2
+      ]
+    }
+  }
+}

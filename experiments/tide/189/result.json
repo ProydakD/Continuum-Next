@@ -1,0 +1,21 @@
+{
+  "total": 42,
+  "positives": 6,
+  "results": {
+    "merged": {
+      "errors": 6,
+      "answered": 42,
+      "retained_positive": 6
+    },
+    "guard": {
+      "errors": 0,
+      "answered": 30,
+      "retained_positive": 0
+    },
+    "scoped": {
+      "errors": 0,
+      "answered": 42,
+      "retained_positive": 6
+    }
+  }
+}

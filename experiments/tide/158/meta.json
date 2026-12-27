@@ -1,0 +1,6 @@
+{
+  "title": "Квитанция обхода вместо сводки",
+  "verdict": "signal",
+  "summary": "Reader получил 5:stock=verified → 6:stock=stale → 7:stock=verified; штатный diff не показал stale.",
+  "plan": "573372b848cd06bc34927d9595f59b3f82a8b36b"
+}

@@ -1,0 +1,94 @@
+{
+  "fixed": [
+    5,
+    7
+  ],
+  "rules": [
+    "last"
+  ],
+  "sessions": [
+    {
+      "name": "export",
+      "matches": [
+        3,
+        4,
+        5
+      ],
+      "interval": [
+        5,
+        7
+      ],
+      "fields": [
+        "after",
+        "before",
+        "changed_fields",
+        "claims",
+        "conflicts",
+        "evidence",
+        "journal_actions",
+        "review_fingerprint",
+        "schema",
+        "task_id",
+        "trust",
+        "unchanged_claims",
+        "view",
+        "workspace"
+      ]
+    },
+    {
+      "name": "export",
+      "matches": [
+        3,
+        4,
+        5
+      ],
+      "interval": [
+        5,
+        7
+      ],
+      "fields": [
+        "after",
+        "before",
+        "changed_fields",
+        "claims",
+        "conflicts",
+        "evidence",
+        "journal_actions",
+        "review_fingerprint",
+        "schema",
+        "task_id",
+        "trust",
+        "unchanged_claims",
+        "view",
+        "workspace"
+      ]
+    },
+    {
+      "name": "clock",
+      "matches": [
+        3,
+        4
+      ],
+      "interval": [
+        4,
+        5
+      ],
+      "fields": [
+        "after",
+        "before",
+        "changed_fields",
+        "claims",
+        "conflicts",
+        "evidence",
+        "journal_actions",
+        "review_fingerprint",
+        "schema",
+        "task_id",
+        "trust",
+        "unchanged_claims",
+        "view",
+        "workspace"
+      ]
+    }
+  ]
+}

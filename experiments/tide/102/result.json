@@ -1,0 +1,29 @@
+{
+  "varying": [
+    {
+      "text": "text",
+      "hypotheses": "hypotheses",
+      "experiment": "id"
+    },
+    {
+      "correct": 6,
+      "errors": [
+        "text",
+        "text",
+        "text"
+      ]
+    }
+  ],
+  "teacher": [
+    {
+      "version": "version",
+      "conditions": "conditions",
+      "hypotheses": "hypotheses",
+      "experiment": "id"
+    },
+    {
+      "correct": 12,
+      "errors": []
+    }
+  ]
+}

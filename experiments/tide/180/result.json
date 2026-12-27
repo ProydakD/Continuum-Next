@@ -1,0 +1,89 @@
+{
+  "total": 120,
+  "queries": 35,
+  "errors": 0,
+  "baseline": 5,
+  "ties": 4,
+  "opened_arms": 15,
+  "total_arms": 16,
+  "own_only": {
+    "errors": 0,
+    "queries": 34
+  },
+  "full_read": {
+    "errors": 0,
+    "queries": 120
+  },
+  "reversals": [
+    {
+      "pair": [
+        "order",
+        "no-acceptance"
+      ],
+      "queried": true,
+      "pilots": [
+        1,
+        1
+      ],
+      "before": -1,
+      "after": 1,
+      "gap": "63/3200"
+    },
+    {
+      "pair": [
+        "cheapest",
+        "no-acceptance"
+      ],
+      "queried": true,
+      "pilots": [
+        -1,
+        1
+      ],
+      "before": -1,
+      "after": 1,
+      "gap": "7/640"
+    },
+    {
+      "pair": [
+        "planner",
+        "no-acceptance"
+      ],
+      "queried": true,
+      "pilots": [
+        -1,
+        1
+      ],
+      "before": -1,
+      "after": 1,
+      "gap": "47/3200"
+    },
+    {
+      "pair": [
+        "frozen20",
+        "no-acceptance"
+      ],
+      "queried": true,
+      "pilots": [
+        1,
+        1
+      ],
+      "before": -1,
+      "after": 1,
+      "gap": "57/3200"
+    },
+    {
+      "pair": [
+        "no-links",
+        "no-acceptance"
+      ],
+      "queried": true,
+      "pilots": [
+        -1,
+        1
+      ],
+      "before": -1,
+      "after": 1,
+      "gap": "29/800"
+    }
+  ]
+}

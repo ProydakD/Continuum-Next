@@ -1,0 +1,34 @@
+{
+  "open": {
+    "correct": 80,
+    "skip": 3684,
+    "false_allow": 76
+  },
+  "witness": {
+    "key": [
+      0,
+      [
+        "version_different",
+        "conditions_different",
+        "conditions_different"
+      ]
+    ],
+    "history": [
+      [
+        0,
+        0
+      ]
+    ],
+    "parent": [
+      [
+        0,
+        1
+      ]
+    ],
+    "actual": false
+  },
+  "guarded": {
+    "skip": 3840,
+    "wrong": 0
+  }
+}

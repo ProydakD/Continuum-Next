@@ -1,0 +1,28 @@
+{
+  "lessons": {
+    "false": 1,
+    "true": 0
+  },
+  "exam": [
+    {
+      "used": 1,
+      "optimal": 1,
+      "works": true
+    },
+    {
+      "used": 0,
+      "optimal": 1,
+      "works": false
+    },
+    {
+      "used": 2,
+      "optimal": 2,
+      "works": true
+    },
+    {
+      "used": 1,
+      "optimal": 2,
+      "works": false
+    }
+  ]
+}

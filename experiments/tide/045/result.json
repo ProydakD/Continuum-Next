@@ -1,0 +1,60 @@
+{
+  "grafts": 32,
+  "pairs": 48,
+  "direct": {
+    "correct": 170,
+    "wrong": 72,
+    "fields": [
+      "conditions",
+      "direct_confirmation",
+      "objective",
+      "offset",
+      "snapshot",
+      "version"
+    ]
+  },
+  "prior": {
+    "correct": 144,
+    "wrong": 48,
+    "fields": [
+      "direct_confirmation",
+      "head",
+      "objective",
+      "revision"
+    ]
+  },
+  "paths": {
+    "conditions": [
+      "conditions"
+    ],
+    "head": [
+      "packet",
+      "task",
+      "head"
+    ],
+    "revision": [
+      "packet",
+      "task",
+      "revision"
+    ],
+    "task_id": [
+      "packet",
+      "task",
+      "id"
+    ],
+    "version": [
+      "version"
+    ]
+  },
+  "city": {
+    "correct": 240,
+    "wrong": 0,
+    "fields": [
+      "conditions",
+      "head",
+      "revision",
+      "task_id",
+      "version"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "literal": [
+    [
+      "trace",
+      "trace-1"
+    ],
+    [
+      "compare",
+      "compare-1"
+    ],
+    [
+      "trace-v2",
+      "trace-1"
+    ]
+  ],
+  "seats": [
+    {
+      "plan": "trace",
+      "attempts": [
+        "trace-1: observed"
+      ],
+      "namesakes": []
+    },
+    {
+      "plan": "compare",
+      "attempts": [
+        "compare-1: failed"
+      ],
+      "namesakes": []
+    },
+    {
+      "plan": "replay",
+      "attempts": [
+        "нет своей попытки"
+      ],
+      "namesakes": []
+    },
+    {
+      "plan": "e2e",
+      "attempts": [
+        "нет своей попытки"
+      ],
+      "namesakes": []
+    },
+    {
+      "plan": "trace-v2",
+      "attempts": [
+        "нет своей попытки"
+      ],
+      "namesakes": [
+        "trace-1"
+      ]
+    }
+  ]
+}

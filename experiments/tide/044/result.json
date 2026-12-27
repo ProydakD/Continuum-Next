@@ -1,0 +1,43 @@
+{
+  "pairs": 48,
+  "direct": {
+    "correct": 242,
+    "wrong": 0,
+    "fields": [
+      "conditions",
+      "direct_confirmation",
+      "objective",
+      "offset",
+      "snapshot",
+      "version"
+    ]
+  },
+  "paths": {
+    "direct_confirmation": [
+      "direct_confirmation"
+    ],
+    "head": [
+      "packet",
+      "task",
+      "head"
+    ],
+    "objective": [
+      "objective"
+    ],
+    "revision": [
+      "packet",
+      "task",
+      "revision"
+    ]
+  },
+  "city": {
+    "correct": 192,
+    "wrong": 0,
+    "fields": [
+      "direct_confirmation",
+      "head",
+      "objective",
+      "revision"
+    ]
+  }
+}

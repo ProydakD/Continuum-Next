@@ -1,0 +1,23 @@
+{
+  "direct": {
+    "exact": 5,
+    "repeat_blocked": 0,
+    "conditions_blocked": 5,
+    "version_blocked": 0,
+    "labels_blocked": 0
+  },
+  "guarded": {
+    "exact": 5,
+    "repeat_blocked": 5,
+    "conditions_blocked": 5,
+    "version_blocked": 5,
+    "labels_blocked": 5
+  },
+  "learned": {
+    "exact": 5,
+    "repeat_blocked": 5,
+    "conditions_blocked": 5,
+    "version_blocked": 5,
+    "labels_blocked": 5
+  }
+}
