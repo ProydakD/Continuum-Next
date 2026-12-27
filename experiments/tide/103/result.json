@@ -1,0 +1,41 @@
+{
+  "compare": {
+    "parser": true,
+    "pause": false,
+    "alternatives": [],
+    "exact": true
+  },
+  "trace": {
+    "parser": true,
+    "pause": false,
+    "alternatives": [],
+    "exact": true
+  },
+  "read-a": {
+    "parser": true,
+    "pause": true,
+    "alternatives": [
+      "read-b",
+      "read-c"
+    ],
+    "exact": true
+  },
+  "read-b": {
+    "parser": true,
+    "pause": true,
+    "alternatives": [
+      "read-a",
+      "read-c"
+    ],
+    "exact": true
+  },
+  "read-c": {
+    "parser": true,
+    "pause": true,
+    "alternatives": [
+      "read-a",
+      "read-b"
+    ],
+    "exact": true
+  }
+}
