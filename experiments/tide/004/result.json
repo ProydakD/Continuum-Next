@@ -1,0 +1,40 @@
+{
+  "train": [
+    [
+      [
+        "claimed",
+        "checkpointed"
+      ],
+      "active",
+      false
+    ],
+    [
+      [
+        "claimed",
+        "checkpointed"
+      ],
+      "open",
+      true
+    ]
+  ],
+  "test": [
+    [
+      [
+        "lease_renewed",
+        "checkpointed"
+      ],
+      "active",
+      false
+    ],
+    [
+      [
+        "lease_renewed",
+        "checkpointed"
+      ],
+      "open",
+      true
+    ]
+  ],
+  "collisions": true,
+  "status_hits": 2
+}
