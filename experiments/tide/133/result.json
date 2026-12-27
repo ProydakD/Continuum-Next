@@ -1,0 +1,26 @@
+{
+  "multihop_and_independent_branch": {
+    "steps": 3,
+    "states": true,
+    "exact": true,
+    "invariant": true
+  },
+  "withdraw_claim_and_observation": {
+    "steps": 3,
+    "states": true,
+    "exact": true,
+    "invariant": true
+  },
+  "select_deduplicates_shared_basis_and_omits_inactive_evidence": {
+    "steps": 1,
+    "states": true,
+    "exact": true,
+    "invariant": true
+  },
+  "alternatives_preserved_not_majority_vote": {
+    "steps": 2,
+    "states": true,
+    "exact": true,
+    "invariant": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "match": true,
+  "actions": 21,
+  "domain": false,
+  "standalone": {
+    "exit": 0,
+    "assertion": false,
+    "success": true
+  },
+  "no_identity": {
+    "exit": 1,
+    "assertion": true,
+    "success": false
+  }
+}
