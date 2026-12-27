@@ -1,0 +1,23 @@
+{
+  "received": "5:stock=verified → 6:stock=stale → 7:stock=verified",
+  "diff_stale": false,
+  "diff_observations": [
+    {
+      "id": "stock",
+      "before": {
+        "claim": "count",
+        "stance": "supports",
+        "published": 3,
+        "state": "verified",
+        "last_check": 1
+      },
+      "after": {
+        "claim": "count",
+        "stance": "supports",
+        "published": 3,
+        "state": "verified",
+        "last_check": 3
+      }
+    }
+  ]
+}
