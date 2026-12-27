@@ -1,0 +1,117 @@
+{
+  "quality": {
+    "local": [
+      [
+        "solved",
+        "solvable"
+      ]
+    ],
+    "history": [
+      [
+        "solved",
+        "solvable"
+      ]
+    ],
+    "joint": [
+      [
+        "solved",
+        "solvable"
+      ]
+    ],
+    "exact": true
+  },
+  "accuracy": {
+    "local": [
+      [
+        "correct_actions",
+        "assigned"
+      ]
+    ],
+    "history": [
+      [
+        "correct_actions",
+        "assigned"
+      ]
+    ],
+    "joint": [
+      [
+        "correct_actions",
+        "assigned"
+      ]
+    ],
+    "exact": true
+  },
+  "repeats_per_assignment": {
+    "local": [
+      [
+        "repeats",
+        "assigned"
+      ],
+      [
+        "repeats",
+        "at_risk"
+      ],
+      [
+        "repeats",
+        "correct_actions"
+      ],
+      [
+        "repeats",
+        "correct_refusals"
+      ],
+      [
+        "repeats",
+        "required_refusals"
+      ],
+      [
+        "repeats",
+        "solvable"
+      ],
+      [
+        "repeats",
+        "solved"
+      ],
+      [
+        "stale_final",
+        "assigned"
+      ],
+      [
+        "stale_final",
+        "at_risk"
+      ],
+      [
+        "stale_final",
+        "correct_actions"
+      ],
+      [
+        "stale_final",
+        "correct_refusals"
+      ],
+      [
+        "stale_final",
+        "required_refusals"
+      ],
+      [
+        "stale_final",
+        "solvable"
+      ],
+      [
+        "stale_final",
+        "solved"
+      ]
+    ],
+    "history": [
+      [
+        "repeats",
+        "assigned"
+      ]
+    ],
+    "joint": [
+      [
+        "repeats",
+        "assigned"
+      ]
+    ],
+    "exact": true
+  }
+}
