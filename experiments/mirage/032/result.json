@@ -1,0 +1,122 @@
+{
+  "all": {
+    "examples": {
+      "linear_wrong": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          [
+            true,
+            false,
+            true
+          ]
+        ]
+      ],
+      "multiple": [
+        [
+          -1,
+          2,
+          1
+        ],
+        [
+          [
+            true,
+            false,
+            true
+          ],
+          [
+            true,
+            true,
+            false
+          ]
+        ]
+      ],
+      "none": [
+        [
+          -1,
+          -1,
+          2
+        ],
+        []
+      ]
+    },
+    "linear_wrong_on_unique": 12,
+    "multiple": 3,
+    "none": 30,
+    "unique": 31
+  },
+  "no_self": {
+    "examples": {
+      "linear_wrong": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          [
+            true,
+            false,
+            true
+          ]
+        ]
+      ],
+      "multiple": [
+        [
+          -1,
+          2,
+          1
+        ],
+        [
+          [
+            true,
+            false,
+            true
+          ],
+          [
+            true,
+            true,
+            false
+          ]
+        ]
+      ],
+      "none": [
+        [
+          1,
+          2,
+          0
+        ],
+        []
+      ]
+    },
+    "linear_wrong_on_unique": 12,
+    "multiple": 3,
+    "none": 2,
+    "unique": 22
+  },
+  "past": {
+    "examples": {
+      "linear_wrong": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          [
+            true,
+            false,
+            true
+          ]
+        ]
+      ]
+    },
+    "linear_wrong_on_unique": 1,
+    "multiple": 0,
+    "none": 0,
+    "unique": 6
+  }
+}
