@@ -1,0 +1,43 @@
+{
+  "control": {
+    "all": 1820,
+    "balanced": 396,
+    "found": 1
+  },
+  "selected": {
+    "complete": {
+      "recheck": [
+        {
+          "watch": false,
+          "moved": false,
+          "abroad": false,
+          "complete": false,
+          "action": "use"
+        },
+        {
+          "watch": false,
+          "moved": false,
+          "abroad": false,
+          "complete": true,
+          "action": "recheck"
+        }
+      ],
+      "use": [
+        {
+          "watch": true,
+          "moved": true,
+          "abroad": false,
+          "complete": false,
+          "action": "recheck"
+        },
+        {
+          "watch": true,
+          "moved": true,
+          "abroad": false,
+          "complete": true,
+          "action": "use"
+        }
+      ]
+    }
+  }
+}
