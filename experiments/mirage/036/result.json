@@ -1,0 +1,38 @@
+{
+  "copy-ab-False": {
+    "copy_bytes": 3072,
+    "peak": 2,
+    "successful": 1,
+    "wrong_task": 0
+  },
+  "copy-ab-True": {
+    "copy_bytes": 3078,
+    "peak": 3,
+    "successful": 2,
+    "wrong_task": 1
+  },
+  "copy-ba-False": {
+    "copy_bytes": 3072,
+    "peak": 2,
+    "successful": 1,
+    "wrong_task": 0
+  },
+  "rename-ab-False": {
+    "copy_bytes": 0,
+    "peak": 1,
+    "successful": 1,
+    "wrong_task": 0
+  },
+  "rename-ab-True": {
+    "copy_bytes": 0,
+    "peak": 2,
+    "successful": 2,
+    "wrong_task": 1
+  },
+  "rename-ba-False": {
+    "copy_bytes": 0,
+    "peak": 1,
+    "successful": 1,
+    "wrong_task": 0
+  }
+}
