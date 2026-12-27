@@ -1,0 +1,23 @@
+{
+  "train": 8,
+  "test": 8,
+  "terms": [
+    "rule",
+    "other_claim",
+    "absent"
+  ],
+  "scores": {
+    "general": {
+      "fp": 1,
+      "fn": 0
+    },
+    "never": {
+      "fp": 0,
+      "fn": 3
+    },
+    "learned": {
+      "fp": 0,
+      "fn": 0
+    }
+  }
+}
