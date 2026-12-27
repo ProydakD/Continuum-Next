@@ -1,0 +1,18 @@
+{
+  "example": "Сейчас (предпросмотр): west — Не применять: данные неактуальны. Сработал датчик west\nЖурнал: west: r3 proposed → r5 supported",
+  "details": [
+    "Нет прямых blocked_by",
+    "Журнал r3: west — proposed",
+    "Журнал r5: west — supported",
+    "Журнал r6: west — supported",
+    "Команды: лента, блокировки или номер кадра"
+  ],
+  "denied": [
+    "Разрыв истории",
+    "Разрыв истории"
+  ],
+  "html_warning": true,
+  "warned": 8,
+  "max_chars": 127,
+  "head_matches": true
+}
