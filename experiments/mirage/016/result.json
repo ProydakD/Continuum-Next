@@ -1,0 +1,41 @@
+{
+  "common": {
+    "covered": 33,
+    "examples": {
+      "continuum_brief": [
+        "decisions",
+        "omissions"
+      ],
+      "continuum_context": [
+        "across",
+        "attempts"
+      ]
+    },
+    "missed": [
+      "select"
+    ],
+    "unique_pairs": 994
+  },
+  "documents": 34,
+  "empty": 0,
+  "rare": 34,
+  "short": {
+    "covered": 27,
+    "examples": {
+      "continuum_context": [
+        "across",
+        "both"
+      ]
+    },
+    "missed": [
+      "brief",
+      "confirm_scan",
+      "create_task",
+      "publish_rule",
+      "retire_rule",
+      "rule_trace",
+      "select"
+    ],
+    "unique_pairs": 344
+  }
+}
