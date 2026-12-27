@@ -1,0 +1,54 @@
+{
+  "domains": [
+    [
+      "git",
+      "tag",
+      false,
+      "source"
+    ],
+    [
+      "git",
+      "tag",
+      true,
+      "source"
+    ],
+    [
+      "git",
+      "sha",
+      false,
+      "dual"
+    ],
+    [
+      "git",
+      "sha",
+      true,
+      "source"
+    ],
+    [
+      "folder",
+      "tag",
+      false,
+      "source"
+    ],
+    [
+      "folder",
+      "tag",
+      true,
+      "source"
+    ],
+    [
+      "folder",
+      "sha",
+      false,
+      "source"
+    ],
+    [
+      "folder",
+      "sha",
+      true,
+      "source"
+    ]
+  ],
+  "errors": 0,
+  "baseline_errors": 1
+}
