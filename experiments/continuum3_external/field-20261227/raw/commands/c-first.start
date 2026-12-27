@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "-m",
+    "src.metered",
+    "run",
+    "--stage",
+    "metered",
+    "--turn",
+    "1",
+    "--env-file",
+    "@repo/.env",
+    "--accept-usd",
+    "10"
+  ],
+  "utc": "2026-12-27T09:36:14.783Z"
+}

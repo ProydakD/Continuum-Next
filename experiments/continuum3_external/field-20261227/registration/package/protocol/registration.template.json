@@ -1,0 +1,97 @@
+{
+  "status": "draft",
+  "source_repo": "ProydakD/Continuum-Next",
+  "baseline": "c853099725d0c320210fe4efa4dac33869977eb6",
+  "run_id": null,
+  "evaluated_sha": null,
+  "freeze_utc": null,
+  "requested_agents": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh",
+    "fork_turns": "none"
+  },
+  "split": {
+    "unit": "project_family",
+    "dev": [],
+    "held_out": [],
+    "excluded": [],
+    "overlap_audit": null,
+    "minimum_held_out_families": 3,
+    "target_changes_per_family": 8
+  },
+  "randomization": {
+    "seed": null,
+    "counterbalance": null,
+    "assignments_file": null,
+    "model_repeats": 3
+  },
+  "artifacts_sha256": {
+    "protocol": null,
+    "assignments": null,
+    "scoring": null,
+    "oracle": null,
+    "corpus": null,
+    "prompts": null,
+    "environment": null
+  },
+  "primary": {
+    "A": {
+      "measure": "correct_final_action_with_basis",
+      "unit": "fraction_difference",
+      "minimum": 0.05,
+      "control": null,
+      "budget_per_block": null,
+      "token_meter": null,
+      "guard": [
+        "no_false_use",
+        "no_increase_false_recheck",
+        "both_classes_observed"
+      ]
+    },
+    "B": {
+      "measure": "paired_end_to_end_time_saved",
+      "unit": "fraction_saved",
+      "minimum": 0.15,
+      "control": null,
+      "timing_protocol": null,
+      "cost_horizon": null,
+      "guard": [
+        "no_missed_changes",
+        "no_unsupported_repair",
+        "full_fallback",
+        "control_valid"
+      ]
+    },
+    "C": {
+      "measure": "complete_correct_in_budget",
+      "unit": "fraction_difference",
+      "minimum": 0.05,
+      "control": null,
+      "input_token_budget": null,
+      "token_meter": null,
+      "guard": [
+        "no_lossless_mismatch",
+        "no_false_use",
+        "no_snapshot_mix",
+        "no_silent_truncation"
+      ]
+    }
+  },
+  "decision": {
+    "scope": "pilot_only",
+    "family_weight": "equal",
+    "require_majority_positive": true,
+    "require_all_leave_one_family_out_positive": true,
+    "critical_incident_limit": 0,
+    "labels": [
+      "replicate",
+      "reject",
+      "inconclusive",
+      "blocked"
+    ]
+  },
+  "deviations": [],
+  "stopping_rule": null,
+  "missing_data_rule": null,
+  "reviewer": null
+}

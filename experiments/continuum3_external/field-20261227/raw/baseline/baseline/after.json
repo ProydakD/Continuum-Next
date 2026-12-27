@@ -1,0 +1,456 @@
+{
+  "stage": "after",
+  "passed": true,
+  "modes": [
+    "store",
+    "cli"
+  ],
+  "python": "3.12.7",
+  "mcp_version": null,
+  "candidate_version": "2.7.4",
+  "version_ok": true,
+  "controls_passed": true,
+  "mixed_count": 16,
+  "rejected_count": 16,
+  "all_mixed_rejected": true,
+  "reproduced": false,
+  "builds": {
+    "272": {
+      "name": "continuum_next-2.7.2-py3-none-any.whl",
+      "version": "2.7.2",
+      "wheel_sha256": "59b05fc3922d02ac58be38e0426da4c409baf29576ddc74dda4a97926eafbeb3"
+    },
+    "273": {
+      "name": "continuum_next-2.7.3-py3-none-any.whl",
+      "version": "2.7.3",
+      "wheel_sha256": "49751b101313822f3d13fba414856cf76796d53bd3323c16955d5b293d94502b"
+    },
+    "candidate": {
+      "name": "continuum_next-2.7.4-py3-none-any.whl",
+      "version": "2.7.4",
+      "wheel_sha256": "1c70779c4a407ac9d7da1a53225ca011ec4c8ab9c5e088036568864c42099ac5"
+    }
+  },
+  "cases": {
+    "different_winner": {
+      "store": {
+        "controls": {
+          "272": {
+            "rejected": false,
+            "rows": 131,
+            "unique": 131,
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "winners": [
+              "scan.b",
+              "scan.b"
+            ],
+            "same_snapshot": true,
+            "offset": 118,
+            "last_offset": 118,
+            "totals": [
+              131,
+              131
+            ],
+            "done": true,
+            "order_sha256": "ae16f5261fb9f65fe1145dfaa6b57954124caa21f505dc84e17a419fdca9e901",
+            "snapshot": "d1e3c72498a97ad9a4e9cb1be292bb77bde41d78aad73c2e256db37deb0dcf38",
+            "ok": true
+          },
+          "273": {
+            "rejected": false,
+            "rows": 131,
+            "unique": 131,
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "winners": [
+              "scan.a000",
+              "scan.a000"
+            ],
+            "same_snapshot": true,
+            "offset": 118,
+            "last_offset": 118,
+            "totals": [
+              131,
+              131
+            ],
+            "done": true,
+            "order_sha256": "7e2728bb5b51ce263f57ec8c8b5f8465865d66399f6db6ae8c2da74336f5d8f8",
+            "snapshot": "d1e3c72498a97ad9a4e9cb1be292bb77bde41d78aad73c2e256db37deb0dcf38",
+            "ok": true
+          },
+          "candidate": {
+            "rejected": false,
+            "rows": 131,
+            "unique": 131,
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "winners": [
+              "scan.a000",
+              "scan.a000"
+            ],
+            "same_snapshot": true,
+            "offset": 118,
+            "last_offset": 118,
+            "totals": [
+              131,
+              131
+            ],
+            "done": true,
+            "order_sha256": "7e2728bb5b51ce263f57ec8c8b5f8465865d66399f6db6ae8c2da74336f5d8f8",
+            "snapshot": "6f80df9f32f1e4dc8ec83247b8ebabc5a60a628e9b23267e91f6a1ac619eba1e",
+            "ok": true
+          }
+        },
+        "mixed": {
+          "272_to_candidate": {
+            "rejected": true,
+            "error": "planning snapshot changed; start with page one",
+            "distinct_snapshots": true,
+            "restart_ok": true,
+            "ok": true
+          },
+          "candidate_to_272": {
+            "rejected": true,
+            "error": "planning snapshot changed; start with page one",
+            "distinct_snapshots": true,
+            "restart_ok": true,
+            "ok": true
+          },
+          "273_to_candidate": {
+            "rejected": true,
+            "error": "planning snapshot changed; start with page one",
+            "distinct_snapshots": true,
+            "restart_ok": true,
+            "ok": true
+          },
+          "candidate_to_273": {
+            "rejected": true,
+            "error": "planning snapshot changed; start with page one",
+            "distinct_snapshots": true,
+            "restart_ok": true,
+            "ok": true
+          }
+        }
+      },
+      "cli": {
+        "controls": {
+          "272": {
+            "rejected": false,
+            "rows": 131,
+            "unique": 131,
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "winners": [
+              "scan.b",
+              "scan.b"
+            ],
+            "same_snapshot": true,
+            "offset": 118,
+            "last_offset": 118,
+            "totals": [
+              131,
+              131
+            ],
+            "done": true,
+            "order_sha256": "ae16f5261fb9f65fe1145dfaa6b57954124caa21f505dc84e17a419fdca9e901",
+            "snapshot": "d1e3c72498a97ad9a4e9cb1be292bb77bde41d78aad73c2e256db37deb0dcf38",
+            "ok": true
+          },
+          "273": {
+            "rejected": false,
+            "rows": 131,
+            "unique": 131,
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "winners": [
+              "scan.a000",
+              "scan.a000"
+            ],
+            "same_snapshot": true,
+            "offset": 118,
+            "last_offset": 118,
+            "totals": [
+              131,
+              131
+            ],
+            "done": true,
+            "order_sha256": "7e2728bb5b51ce263f57ec8c8b5f8465865d66399f6db6ae8c2da74336f5d8f8",
+            "snapshot": "d1e3c72498a97ad9a4e9cb1be292bb77bde41d78aad73c2e256db37deb0dcf38",
+            "ok": true
+          },
+          "candidate": {
+            "rejected": false,
+            "rows": 131,
+            "unique": 131,
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "winners": [
+              "scan.a000",
+              "scan.a000"
+            ],
+            "same_snapshot": true,
+            "offset": 118,
+            "last_offset": 118,
+            "totals": [
+              131,
+              131
+            ],
+            "done": true,
+            "order_sha256": "7e2728bb5b51ce263f57ec8c8b5f8465865d66399f6db6ae8c2da74336f5d8f8",
+            "snapshot": "6f80df9f32f1e4dc8ec83247b8ebabc5a60a628e9b23267e91f6a1ac619eba1e",
+            "ok": true
+          }
+        },
+        "mixed": {
+          "272_to_candidate": {
+            "rejected": true,
+            "error": "planning snapshot changed; start with page one",
+            "distinct_snapshots": true,
+            "restart_ok": true,
+            "ok": true
+          },
+          "candidate_to_272": {
+            "rejected": true,
+            "error": "planning snapshot changed; start with page one",
+            "distinct_snapshots": true,
+            "restart_ok": true,
+            "ok": true
+          },
+          "273_to_candidate": {
+            "rejected": true,
+            "error": "planning snapshot changed; start with page one",
+            "distinct_snapshots": true,
+            "restart_ok": true,
+            "ok": true
+          },
+          "candidate_to_273": {
+            "rejected": true,
+            "error": "planning snapshot changed; start with page one",
+            "distinct_snapshots": true,
+            "restart_ok": true,
+            "ok": true
+          }
+        }
+      },
+      "logical_db_unchanged": true,
+      "transports_agree": true
+    },
+    "same_winner": {
+      "store": {
+        "controls": {
+          "272": {
+            "rejected": false,
+            "rows": 132,
+            "unique": 132,
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "winners": [
+              "scan.z",
+              "scan.z"
+            ],
+            "same_snapshot": true,
+            "offset": 118,
+            "last_offset": 118,
+            "totals": [
+              132,
+              132
+            ],
+            "done": true,
+            "order_sha256": "2c9b77e76848a5eb5b576570e87bca7964ed86aa77efd8b6006256ac7798fc12",
+            "snapshot": "317b51a06d614c333ed5ce37d8e50733f7c7cb8ab4ffc14e9d5f4073897747d1",
+            "ok": true
+          },
+          "273": {
+            "rejected": false,
+            "rows": 132,
+            "unique": 132,
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "winners": [
+              "scan.z",
+              "scan.z"
+            ],
+            "same_snapshot": true,
+            "offset": 118,
+            "last_offset": 118,
+            "totals": [
+              132,
+              132
+            ],
+            "done": true,
+            "order_sha256": "4527b9932636e609a1fc2e9344d8de74384fa76b97b34fac2b616af60257d3d7",
+            "snapshot": "317b51a06d614c333ed5ce37d8e50733f7c7cb8ab4ffc14e9d5f4073897747d1",
+            "ok": true
+          },
+          "candidate": {
+            "rejected": false,
+            "rows": 132,
+            "unique": 132,
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "winners": [
+              "scan.z",
+              "scan.z"
+            ],
+            "same_snapshot": true,
+            "offset": 118,
+            "last_offset": 118,
+            "totals": [
+              132,
+              132
+            ],
+            "done": true,
+            "order_sha256": "4527b9932636e609a1fc2e9344d8de74384fa76b97b34fac2b616af60257d3d7",
+            "snapshot": "74290c8aa51dd798cf70a936d7f333f5f758f590d55236cfb8e607914a1e6f1c",
+            "ok": true
+          }
+        },
+        "mixed": {
+          "272_to_candidate": {
+            "rejected": true,
+            "error": "planning snapshot changed; start with page one",
+            "distinct_snapshots": true,
+            "restart_ok": true,
+            "ok": true
+          },
+          "candidate_to_272": {
+            "rejected": true,
+            "error": "planning snapshot changed; start with page one",
+            "distinct_snapshots": true,
+            "restart_ok": true,
+            "ok": true
+          },
+          "273_to_candidate": {
+            "rejected": true,
+            "error": "planning snapshot changed; start with page one",
+            "distinct_snapshots": true,
+            "restart_ok": true,
+            "ok": true
+          },
+          "candidate_to_273": {
+            "rejected": true,
+            "error": "planning snapshot changed; start with page one",
+            "distinct_snapshots": true,
+            "restart_ok": true,
+            "ok": true
+          }
+        }
+      },
+      "cli": {
+        "controls": {
+          "272": {
+            "rejected": false,
+            "rows": 132,
+            "unique": 132,
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "winners": [
+              "scan.z",
+              "scan.z"
+            ],
+            "same_snapshot": true,
+            "offset": 118,
+            "last_offset": 118,
+            "totals": [
+              132,
+              132
+            ],
+            "done": true,
+            "order_sha256": "2c9b77e76848a5eb5b576570e87bca7964ed86aa77efd8b6006256ac7798fc12",
+            "snapshot": "317b51a06d614c333ed5ce37d8e50733f7c7cb8ab4ffc14e9d5f4073897747d1",
+            "ok": true
+          },
+          "273": {
+            "rejected": false,
+            "rows": 132,
+            "unique": 132,
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "winners": [
+              "scan.z",
+              "scan.z"
+            ],
+            "same_snapshot": true,
+            "offset": 118,
+            "last_offset": 118,
+            "totals": [
+              132,
+              132
+            ],
+            "done": true,
+            "order_sha256": "4527b9932636e609a1fc2e9344d8de74384fa76b97b34fac2b616af60257d3d7",
+            "snapshot": "317b51a06d614c333ed5ce37d8e50733f7c7cb8ab4ffc14e9d5f4073897747d1",
+            "ok": true
+          },
+          "candidate": {
+            "rejected": false,
+            "rows": 132,
+            "unique": 132,
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "winners": [
+              "scan.z",
+              "scan.z"
+            ],
+            "same_snapshot": true,
+            "offset": 118,
+            "last_offset": 118,
+            "totals": [
+              132,
+              132
+            ],
+            "done": true,
+            "order_sha256": "4527b9932636e609a1fc2e9344d8de74384fa76b97b34fac2b616af60257d3d7",
+            "snapshot": "74290c8aa51dd798cf70a936d7f333f5f758f590d55236cfb8e607914a1e6f1c",
+            "ok": true
+          }
+        },
+        "mixed": {
+          "272_to_candidate": {
+            "rejected": true,
+            "error": "planning snapshot changed; start with page one",
+            "distinct_snapshots": true,
+            "restart_ok": true,
+            "ok": true
+          },
+          "candidate_to_272": {
+            "rejected": true,
+            "error": "planning snapshot changed; start with page one",
+            "distinct_snapshots": true,
+            "restart_ok": true,
+            "ok": true
+          },
+          "273_to_candidate": {
+            "rejected": true,
+            "error": "planning snapshot changed; start with page one",
+            "distinct_snapshots": true,
+            "restart_ok": true,
+            "ok": true
+          },
+          "candidate_to_273": {
+            "rejected": true,
+            "error": "planning snapshot changed; start with page one",
+            "distinct_snapshots": true,
+            "restart_ok": true,
+            "ok": true
+          }
+        }
+      },
+      "logical_db_unchanged": true,
+      "transports_agree": true
+    }
+  }
+}

@@ -1,0 +1,450 @@
+{
+  "family": "humanize",
+  "split": "dev",
+  "role": "donor",
+  "domain": "numeric presentation",
+  "url": "https://github.com/python-humanize/humanize",
+  "license": "MIT",
+  "license_file": "LICENCE",
+  "screened": "2026-12-27",
+  "head_at_screen": "5455ef847853c62582bcb03092e85b042ab45ad8",
+  "roots": [
+    "4267a54777e2ef1c71146d516429c6047a6de983"
+  ],
+  "events": [
+    {
+      "event": "0e51e44e7e0e",
+      "target_index": 5,
+      "kind": "rounding",
+      "summary": "Приближение дроби рациональным числом возле целого.",
+      "inputs": [
+        {
+          "call": "fractional",
+          "args": [
+            5.0000001
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "fractional",
+          "args": [
+            -7.99999997
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "fractional",
+          "args": [
+            3.8
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "fractional",
+          "args": [
+            4.125
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "08cf2c3026cfd7c553e397e1d91ea069eb2a4978",
+      "old_sha": "e1a5c7c9efe9f82edc89a2df8c2b599516a87dcb",
+      "commit_date": "2026-08-29",
+      "changed": [
+        "src/humanize/number.py"
+      ]
+    },
+    {
+      "event": "2263f5db1557",
+      "target_index": 4,
+      "kind": "precision",
+      "summary": "Число значащих цифр при округлении внутри одной приставки.",
+      "inputs": [
+        {
+          "call": "metric",
+          "args": [
+            9997,
+            "W"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "metric",
+          "args": [
+            9.9981,
+            "m"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "metric",
+          "args": [
+            -148.4,
+            "s"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "metric",
+          "args": [
+            8888,
+            "g"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "e46732ed235019682b7bfc6c44443e247b332e95",
+      "old_sha": "984526c02448110a8392dde3f5e26096dfd7c729",
+      "commit_date": "2026-09-16",
+      "changed": [
+        "src/humanize/number.py"
+      ]
+    },
+    {
+      "event": "2e23c1b36b7c",
+      "target_index": 2,
+      "kind": "format",
+      "summary": "Таблица надстрочных символов для показателя степени.",
+      "inputs": [
+        {
+          "call": "scientific",
+          "args": [
+            3050000
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "scientific",
+          "args": [
+            -0.000451
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "scientific",
+          "args": [
+            7.0
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "scientific",
+          "args": [
+            66.1
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "e7c04f429ddf48ac434037d07eb2ca3c7435ea88",
+      "old_sha": "55dc47c9f36357a3ffaf7f8c47a04a6259b80d66",
+      "commit_date": "2026-05-14",
+      "changed": [
+        "src/humanize/number.py"
+      ]
+    },
+    {
+      "event": "61d4249347a5",
+      "target_index": 7,
+      "kind": "sign",
+      "summary": "Правило знака дроби со смешанной частью.",
+      "inputs": [
+        {
+          "call": "fractional",
+          "args": [
+            -3.625
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "fractional",
+          "args": [
+            -11.4
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "fractional",
+          "args": [
+            6.875
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "fractional",
+          "args": [
+            0.2
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "c2c410c1521a3b1eb3efef52f3b06c2e42f7b92b",
+      "old_sha": "976484a655df046aa6849f440a4f0cd44fc4918c",
+      "commit_date": "2026-06-25",
+      "changed": [
+        "src/humanize/number.py"
+      ]
+    },
+    {
+      "event": "a4378073123f",
+      "target_index": 2,
+      "kind": "rounding",
+      "summary": "Выбор следующей единицы при округлении размера файла.",
+      "inputs": [
+        {
+          "call": "naturalsize",
+          "args": [
+            999983
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "naturalsize",
+          "args": [
+            1048565,
+            true
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "naturalsize",
+          "args": [
+            5089102
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "naturalsize",
+          "args": [
+            53
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "823ad6096e1e5ba82ea876ce761fc2efebd76157",
+      "old_sha": "7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4",
+      "commit_date": "2026-06-30",
+      "changed": [
+        "src/humanize/filesize.py"
+      ]
+    },
+    {
+      "event": "a9e2f241748d",
+      "target_index": 3,
+      "kind": "rounding",
+      "summary": "Перенос разряда на границе крупных чисел при словесной записи.",
+      "inputs": [
+        {
+          "call": "intword",
+          "args": [
+            999999999999999999999971
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "intword",
+          "args": [
+            999999999999999999999229
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "intword",
+          "args": [
+            1000000000051
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "intword",
+          "args": [
+            1752
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "ca892b368a535a79cc5e2181d052245b94fd6652",
+      "old_sha": "f971127ce7e7770d3ff5be05cfc484bdf9302e04",
+      "commit_date": "2026-09-16",
+      "changed": [
+        "src/humanize/number.py"
+      ]
+    },
+    {
+      "event": "bc5a9b827b46",
+      "target_index": 5,
+      "kind": "rounding",
+      "summary": "Перенос через границу между двумя приставками СИ.",
+      "inputs": [
+        {
+          "call": "metric",
+          "args": [
+            998.14,
+            "A"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "metric",
+          "args": [
+            0.0009843,
+            "T"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "metric",
+          "args": [
+            -1065,
+            "N"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "metric",
+          "args": [
+            152.43,
+            "K"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4",
+      "old_sha": "c2c410c1521a3b1eb3efef52f3b06c2e42f7b92b",
+      "commit_date": "2026-06-30",
+      "changed": [
+        "src/humanize/number.py"
+      ]
+    },
+    {
+      "event": "cca9e001419f",
+      "target_index": 6,
+      "kind": "locale",
+      "summary": "Локализация суффиксов единиц при записи объёма.",
+      "inputs": [
+        {
+          "call": "naturalsize",
+          "args": [
+            25100155
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "naturalsize",
+          "args": [
+            7011,
+            true
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "naturalsize",
+          "args": [
+            4829,
+            false,
+            true
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "naturalsize",
+          "args": [
+            67
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "b172d67eac6a623db14020653cb311d29338d01f",
+      "old_sha": "471cd9b3492318ef639973d29ba929ca458068db",
+      "commit_date": "2026-02-22",
+      "changed": [
+        "src/humanize/filesize.py"
+      ]
+    }
+  ],
+  "files": {
+    "f971127ce7e7770d3ff5be05cfc484bdf9302e04": {
+      "LICENCE": "8ba6c18112a431400ad3c743f70670079b302545d98884fc2f28a91c383a0380",
+      "src/humanize/i18n.py": "6de81719bcb5c30df5474607ca124262cbcc1ff2fea25293f31fcc5b8e0ec08c",
+      "src/humanize/number.py": "5bc88d5715b02e45ae41d4d2d91f01d3db62e9c544d01f2f8dc7910dc4b8faac",
+      "src/humanize/filesize.py": "8b7f3068b8ee85e3f8e03380debff698891656d2211b404f9ba42b06e9096e40"
+    },
+    "ca892b368a535a79cc5e2181d052245b94fd6652": {
+      "LICENCE": "8ba6c18112a431400ad3c743f70670079b302545d98884fc2f28a91c383a0380",
+      "src/humanize/i18n.py": "6de81719bcb5c30df5474607ca124262cbcc1ff2fea25293f31fcc5b8e0ec08c",
+      "src/humanize/number.py": "8faa9b6f4aceb7a75717579712995fcaba46873a2fb5dfd8c987b5c9b938f3cf",
+      "src/humanize/filesize.py": "8b7f3068b8ee85e3f8e03380debff698891656d2211b404f9ba42b06e9096e40"
+    },
+    "984526c02448110a8392dde3f5e26096dfd7c729": {
+      "LICENCE": "8ba6c18112a431400ad3c743f70670079b302545d98884fc2f28a91c383a0380",
+      "src/humanize/i18n.py": "cf143825b18582615a02147375efccecd24a8fb2b351330dd987df5dbc4e1571",
+      "src/humanize/number.py": "c130dd54f4847f92e83123f8c8374eac6ff17401d4a212e0faeba45276ea2c2f",
+      "src/humanize/filesize.py": "8b7f3068b8ee85e3f8e03380debff698891656d2211b404f9ba42b06e9096e40"
+    },
+    "e46732ed235019682b7bfc6c44443e247b332e95": {
+      "LICENCE": "8ba6c18112a431400ad3c743f70670079b302545d98884fc2f28a91c383a0380",
+      "src/humanize/i18n.py": "cf143825b18582615a02147375efccecd24a8fb2b351330dd987df5dbc4e1571",
+      "src/humanize/number.py": "4c51997f814871f4633b249e7fe7667ae387f4a7dcb1403c66924821e7a0e56f",
+      "src/humanize/filesize.py": "8b7f3068b8ee85e3f8e03380debff698891656d2211b404f9ba42b06e9096e40"
+    },
+    "e1a5c7c9efe9f82edc89a2df8c2b599516a87dcb": {
+      "LICENCE": "8ba6c18112a431400ad3c743f70670079b302545d98884fc2f28a91c383a0380",
+      "src/humanize/i18n.py": "59437bd22945d6f921dbbd54afb37baff1d54d72d9f9763ceb63f80a325ed911",
+      "src/humanize/number.py": "4b168dca2d32f0957fe5507dd8f674ebab5eefa146f2999806728f237f88c2c8",
+      "src/humanize/filesize.py": "b35adbf0bf7893f88beb2eb3c689237b84469444de1326a42545790b01913ec7"
+    },
+    "08cf2c3026cfd7c553e397e1d91ea069eb2a4978": {
+      "LICENCE": "8ba6c18112a431400ad3c743f70670079b302545d98884fc2f28a91c383a0380",
+      "src/humanize/i18n.py": "59437bd22945d6f921dbbd54afb37baff1d54d72d9f9763ceb63f80a325ed911",
+      "src/humanize/number.py": "fd740651f8963aec2d7fa94de8fb5b631cbb90d9706e253696bf6ed072214411",
+      "src/humanize/filesize.py": "b35adbf0bf7893f88beb2eb3c689237b84469444de1326a42545790b01913ec7"
+    },
+    "7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4": {
+      "LICENCE": "8ba6c18112a431400ad3c743f70670079b302545d98884fc2f28a91c383a0380",
+      "src/humanize/i18n.py": "59437bd22945d6f921dbbd54afb37baff1d54d72d9f9763ceb63f80a325ed911",
+      "src/humanize/number.py": "623ec8546451068b4b9357561dcc7758f7109313781638984296fdca21533e35",
+      "src/humanize/filesize.py": "1895d6dad77e0e87089417d1a76a5d40abc0cb6bfc23be5d1ae46c865e50bd20"
+    },
+    "823ad6096e1e5ba82ea876ce761fc2efebd76157": {
+      "LICENCE": "8ba6c18112a431400ad3c743f70670079b302545d98884fc2f28a91c383a0380",
+      "src/humanize/i18n.py": "59437bd22945d6f921dbbd54afb37baff1d54d72d9f9763ceb63f80a325ed911",
+      "src/humanize/number.py": "623ec8546451068b4b9357561dcc7758f7109313781638984296fdca21533e35",
+      "src/humanize/filesize.py": "cb231d8ec30d11a5c30c39da8ee016b9028f07ed8babad3963a0d33b6b9f14af"
+    },
+    "c2c410c1521a3b1eb3efef52f3b06c2e42f7b92b": {
+      "LICENCE": "8ba6c18112a431400ad3c743f70670079b302545d98884fc2f28a91c383a0380",
+      "src/humanize/i18n.py": "59437bd22945d6f921dbbd54afb37baff1d54d72d9f9763ceb63f80a325ed911",
+      "src/humanize/number.py": "cabd55fe8961bb32ff5d99fa54682ddc874ccf75e7512a327525db5cc5dd9083",
+      "src/humanize/filesize.py": "1895d6dad77e0e87089417d1a76a5d40abc0cb6bfc23be5d1ae46c865e50bd20"
+    },
+    "976484a655df046aa6849f440a4f0cd44fc4918c": {
+      "LICENCE": "8ba6c18112a431400ad3c743f70670079b302545d98884fc2f28a91c383a0380",
+      "src/humanize/i18n.py": "59437bd22945d6f921dbbd54afb37baff1d54d72d9f9763ceb63f80a325ed911",
+      "src/humanize/number.py": "46e444a54d7764cef8e9fb8b07b79adcfb2895c9b679402888db669b21c7ada2",
+      "src/humanize/filesize.py": "1895d6dad77e0e87089417d1a76a5d40abc0cb6bfc23be5d1ae46c865e50bd20"
+    },
+    "55dc47c9f36357a3ffaf7f8c47a04a6259b80d66": {
+      "LICENCE": "8ba6c18112a431400ad3c743f70670079b302545d98884fc2f28a91c383a0380",
+      "src/humanize/i18n.py": "f78fa87c88e77f52cf33cecc633c4e1da09ea2983c1be9b328cafcdab432acdf",
+      "src/humanize/number.py": "a167beddb325c167fa201c8cd14cb353242397f63a39abd45cd7a3fe403006e5",
+      "src/humanize/filesize.py": "1895d6dad77e0e87089417d1a76a5d40abc0cb6bfc23be5d1ae46c865e50bd20"
+    },
+    "e7c04f429ddf48ac434037d07eb2ca3c7435ea88": {
+      "LICENCE": "8ba6c18112a431400ad3c743f70670079b302545d98884fc2f28a91c383a0380",
+      "src/humanize/i18n.py": "f78fa87c88e77f52cf33cecc633c4e1da09ea2983c1be9b328cafcdab432acdf",
+      "src/humanize/number.py": "aa4caccca84aaad6481cc6b210f42053efe11233af7282dfa9bf4370ff6c1950",
+      "src/humanize/filesize.py": "1895d6dad77e0e87089417d1a76a5d40abc0cb6bfc23be5d1ae46c865e50bd20"
+    },
+    "471cd9b3492318ef639973d29ba929ca458068db": {
+      "LICENCE": "8ba6c18112a431400ad3c743f70670079b302545d98884fc2f28a91c383a0380",
+      "src/humanize/i18n.py": "fe112e4a45ce7de722ac8b14c8627ff79f2d5db8131fb10f551c1469a8653621",
+      "src/humanize/number.py": "a167beddb325c167fa201c8cd14cb353242397f63a39abd45cd7a3fe403006e5",
+      "src/humanize/filesize.py": "2e8b51584654471f91ab5234ca08fdc352b0b1d41b8c751de5d68d32cf932bda"
+    },
+    "b172d67eac6a623db14020653cb311d29338d01f": {
+      "LICENCE": "8ba6c18112a431400ad3c743f70670079b302545d98884fc2f28a91c383a0380",
+      "src/humanize/i18n.py": "fe112e4a45ce7de722ac8b14c8627ff79f2d5db8131fb10f551c1469a8653621",
+      "src/humanize/number.py": "a167beddb325c167fa201c8cd14cb353242397f63a39abd45cd7a3fe403006e5",
+      "src/humanize/filesize.py": "1895d6dad77e0e87089417d1a76a5d40abc0cb6bfc23be5d1ae46c865e50bd20"
+    }
+  }
+}

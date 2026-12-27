@@ -1,0 +1,508 @@
+{
+  "frame": {
+    "decoded_bytes": 5036,
+    "exact": true,
+    "processing_ms": 20.7095,
+    "request": {
+      "op": "read",
+      "page": 1,
+      "part": 1
+    },
+    "request_bytes": 31,
+    "request_estimate": 13,
+    "response": {
+      "body": {
+        "matches": [
+          {
+            "attempts": [],
+            "claims": [
+              {
+                "evidence": [],
+                "id": "s",
+                "kind": "scope",
+                "requires": [],
+                "revoked": false,
+                "scope": "lab-6208c",
+                "text": "Согласование длин строк с количеством столбцов GFM-таблицы.",
+                "version": "d67cbd2a03054212"
+              },
+              {
+                "evidence": [],
+                "id": "m1",
+                "kind": "manifest",
+                "requires": [
+                  "s"
+                ],
+                "revoked": false,
+                "scope": "lab-6208c",
+                "text": "Входы: 67bb0f509b8467be",
+                "version": "d67cbd2a03054212"
+              },
+              {
+                "current": "8ca5fbce597440ea",
+                "evidence": [],
+                "id": "p3",
+                "kind": "probe",
+                "requires": [
+                  "m1",
+                  "s"
+                ],
+                "revoked": false,
+                "saved": "8ca5fbce597440ea",
+                "scope": "lab-6208c",
+                "text": "{\"args\":[\"Summary row\",false,4,null,[\"tables\"]],\"call\":\"markdown\",\"kwargs\":{}}",
+                "version": "d67cbd2a03054212"
+              },
+              {
+                "evidence": [],
+                "id": "r1",
+                "kind": "decision",
+                "requires": [
+                  "p3"
+                ],
+                "revoked": false,
+                "scope": "lab-6208c",
+                "text": "Перенести проверку p3?",
+                "version": "d67cbd2a03054212"
+              }
+            ],
+            "scope": "lab-6208c",
+            "snapshot": "d67cbd2a03054212",
+            "task_id": "1",
+            "truncated": true
+          },
+          {
+            "attempts": [],
+            "claims": [
+              {
+                "evidence": [],
+                "id": "s",
+                "kind": "scope",
+                "requires": [],
+                "revoked": false,
+                "scope": "lab-69bca",
+                "text": "Разделитель столбцов внутри кода с несколькими обратными кавычками.",
+                "version": "d1f7d271a1396c98"
+              },
+              {
+                "evidence": [],
+                "id": "m1",
+                "kind": "manifest",
+                "requires": [
+                  "s"
+                ],
+                "revoked": false,
+                "scope": "lab-69bca",
+                "text": "Входы: c1e54b042a200761",
+                "version": "d1f7d271a1396c98"
+              },
+              {
+                "evidence": [],
+                "id": "m2",
+                "kind": "manifest",
+                "requires": [
+                  "s"
+                ],
+                "revoked": false,
+                "scope": "lab-69bca",
+                "text": "Источник: c2e29df87a540806",
+                "version": "d1f7d271a1396c98"
+              },
+              {
+                "current": "dec85f2e7c298f00",
+                "evidence": [],
+                "id": "p2",
+                "kind": "probe",
+                "requires": [
+                  "m1",
+                  "m2"
+                ],
+                "revoked": false,
+                "saved": "dec85f2e7c298f00",
+                "scope": "lab-69bca",
+                "text": "{\"args\":[\"Test | Result\\n--- | ---\\nx | y\",false,4,null,[\"tables\"]],\"call\":\"markdown\",\"kwargs\":{}}",
+                "version": "d1f7d271a1396c98"
+              },
+              {
+                "evidence": [],
+                "id": "r1",
+                "kind": "decision",
+                "requires": [
+                  "p2"
+                ],
+                "revoked": false,
+                "scope": "lab-69bca",
+                "text": "Перенести проверку p2?",
+                "version": "d1f7d271a1396c98"
+              }
+            ],
+            "scope": "lab-69bca",
+            "snapshot": "d1f7d271a1396c98",
+            "task_id": "2",
+            "truncated": true
+          },
+          {
+            "attempts": [],
+            "claims": [
+              {
+                "evidence": [],
+                "id": "s",
+                "kind": "scope",
+                "requires": [],
+                "revoked": false,
+                "scope": "lab-69bca",
+                "text": "Граница колонки после закрывающего знака встроенного кода.",
+                "version": "5f08a97028cd8b4f"
+              },
+              {
+                "evidence": [],
+                "id": "m1",
+                "kind": "manifest",
+                "requires": [
+                  "s"
+                ],
+                "revoked": false,
+                "scope": "lab-69bca",
+                "text": "Входы: 248fe4a3456e4fd1",
+                "version": "5f08a97028cd8b4f"
+              },
+              {
+                "evidence": [],
+                "id": "m2",
+                "kind": "manifest",
+                "requires": [
+                  "s"
+                ],
+                "revoked": false,
+                "scope": "lab-69bca",
+                "text": "Источник: a4b83b4bc3f38b21",
+                "version": "5f08a97028cd8b4f"
+              },
+              {
+                "current": "e0571f42b229b100",
+                "evidence": [],
+                "id": "p2",
+                "kind": "probe",
+                "requires": [
+                  "m1",
+                  "m2"
+                ],
+                "revoked": false,
+                "saved": "f1a1c065bca067b6",
+                "scope": "lab-69bca",
+                "text": "{\"args\":[\"| Run | Year |\\n| --- | --- |\\n| `west`|2020 |\",false,4,null,[\"tables\"]],\"call\":\"markdown\",\"kwargs\":{}}",
+                "version": "5f08a97028cd8b4f"
+              },
+              {
+                "evidence": [],
+                "id": "r1",
+                "kind": "decision",
+                "requires": [
+                  "p2"
+                ],
+                "revoked": false,
+                "scope": "lab-69bca",
+                "text": "Перенести проверку p2?",
+                "version": "5f08a97028cd8b4f"
+              }
+            ],
+            "scope": "lab-69bca",
+            "snapshot": "5f08a97028cd8b4f",
+            "task_id": "3",
+            "truncated": true
+          },
+          {
+            "attempts": [],
+            "claims": [
+              {
+                "evidence": [],
+                "id": "s",
+                "kind": "scope",
+                "requires": [],
+                "revoked": false,
+                "scope": "lab-0c976",
+                "text": "Обновление перечня блочных HTML-элементов в тексте.",
+                "version": "f60551da0373cfef"
+              },
+              {
+                "evidence": [],
+                "id": "m1",
+                "kind": "manifest",
+                "requires": [
+                  "s"
+                ],
+                "revoked": false,
+                "scope": "lab-0c976",
+                "text": "Входы: 5cce1acfc1ba706f",
+                "version": "f60551da0373cfef"
+              },
+              {
+                "evidence": [],
+                "id": "m2",
+                "kind": "manifest",
+                "requires": [
+                  "s"
+                ],
+                "revoked": false,
+                "scope": "lab-0c976",
+                "text": "Источник: 09527a84c8bad254",
+                "version": "f60551da0373cfef"
+              },
+              {
+                "current": "44cc3559b72ce094",
+                "evidence": [],
+                "id": "p1",
+                "kind": "probe",
+                "requires": [
+                  "m1",
+                  "s"
+                ],
+                "revoked": false,
+                "saved": "61ccabad472b1d8b",
+                "scope": "lab-0c976",
+                "text": "{\"args\":[\"<dialog>Harbor *schedule*</dialog>\"],\"call\":\"markdown\",\"kwargs\":{}}",
+                "version": "f60551da0373cfef"
+              },
+              {
+                "current": "6db13097b35a03da",
+                "evidence": [],
+                "id": "p2",
+                "kind": "probe",
+                "requires": [
+                  "m1",
+                  "m2"
+                ],
+                "revoked": false,
+                "saved": "0867ba7323cdb68e",
+                "scope": "lab-0c976",
+                "text": "{\"args\":[\"<hgroup>Log page</hgroup>\"],\"call\":\"markdown\",\"kwargs\":{}}",
+                "version": "f60551da0373cfef"
+              },
+              {
+                "current": "fc59f4b074f96713",
+                "evidence": [],
+                "id": "p4",
+                "kind": "probe",
+                "requires": [
+                  "m1",
+                  "m2"
+                ],
+                "revoked": false,
+                "saved": "fc59f4b074f96713",
+                "scope": "lab-0c976",
+                "text": "{\"args\":[\"overview\"],\"call\":\"markdown\",\"kwargs\":{}}",
+                "version": "f60551da0373cfef"
+              },
+              {
+                "evidence": [],
+                "id": "r1",
+                "kind": "decision",
+                "requires": [
+                  "p1",
+                  "p4",
+                  "p2"
+                ],
+                "revoked": false,
+                "scope": "lab-0c976",
+                "text": "Перенести проверку p1, p4, p2?",
+                "version": "f60551da0373cfef"
+              }
+            ],
+            "scope": "lab-0c976",
+            "snapshot": "f60551da0373cfef",
+            "task_id": "4",
+            "truncated": true
+          }
+        ],
+        "schema": "continuum.context/1"
+      },
+      "encoding": "native",
+      "part": 1,
+      "refs": {
+        "1": [
+          "d67cbd2a03054212",
+          "lab-6208c",
+          "e38550de9cb6852b"
+        ],
+        "2": [
+          "d1f7d271a1396c98",
+          "lab-69bca",
+          "e181c8e03852835b"
+        ],
+        "3": [
+          "5f08a97028cd8b4f",
+          "lab-69bca",
+          "2233d617703ce7d8"
+        ],
+        "4": [
+          "f60551da0373cfef",
+          "lab-0c976",
+          "4e447a3822b4cb6e"
+        ],
+        "5": [
+          "e629550469bf4ef9",
+          "lab-c027a",
+          "036805cdd43b8715"
+        ],
+        "6": [
+          "9a3130b52cf6126a",
+          "lab-6208c",
+          "3cb1aa3b49771bb5"
+        ],
+        "7": [
+          "6edad4f697311f94",
+          "lab-69bca",
+          "960a40e1fe55d950"
+        ],
+        "8": [
+          "3f7f9589100cef7d",
+          "lab-c027a",
+          "a5228f629c086dc1"
+        ]
+      },
+      "tasks": [
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-6208c",
+          "snapshot": "d67cbd2a03054212",
+          "task": 1
+        },
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-69bca",
+          "snapshot": "d1f7d271a1396c98",
+          "task": 2
+        },
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-69bca",
+          "snapshot": "5f08a97028cd8b4f",
+          "task": 3
+        },
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-0c976",
+          "snapshot": "f60551da0373cfef",
+          "task": 4
+        },
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-c027a",
+          "snapshot": "e629550469bf4ef9",
+          "task": 5
+        },
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-6208c",
+          "snapshot": "9a3130b52cf6126a",
+          "task": 6
+        },
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-69bca",
+          "snapshot": "6edad4f697311f94",
+          "task": 7
+        },
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-c027a",
+          "snapshot": "3f7f9589100cef7d",
+          "task": 8
+        }
+      ]
+    },
+    "response_bytes": 6685,
+    "response_estimate": 2415
+  },
+  "issued_utc": "2026-12-27T09:29:10.433Z",
+  "preparation_ms": 20.9054,
+  "text_hash": "70035048b48c319a92cbf4fcb4dde5a7187dd268cff8bf8f1fe4be5974f9b790"
+}

@@ -1,0 +1,442 @@
+{
+  "family": "TinyColor",
+  "split": "heldout",
+  "role": "heldout",
+  "domain": "color space conversion",
+  "url": "https://github.com/bgrins/TinyColor",
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "screened": "2026-12-27",
+  "head_at_screen": "b49018c9f2dbca313d80d7a4dad25e26143cfe01",
+  "roots": [
+    "e240d1ee8ffd97156f3447401b040021b796da01"
+  ],
+  "events": [
+    {
+      "event": "07bb0c39d080",
+      "target_index": 6,
+      "kind": "lexicon",
+      "summary": "Положение знака решётки при распознавании цвета по имени или коду.",
+      "inputs": [
+        {
+          "call": "hex",
+          "args": [
+            "#cyan"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "hex",
+          "args": [
+            "teal"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "hex",
+          "args": [
+            "#gold"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "hex",
+          "args": [
+            "#072e53"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "b86cca765cb78936839db8a60f4641d8b5bf404e",
+      "old_sha": "1a9a45a27d7b2253d96cbbedec380abae508beb0",
+      "commit_date": "2015-08-30",
+      "changed": [
+        "tinycolor.js"
+      ]
+    },
+    {
+      "event": "2cbbdb868615",
+      "target_index": 1,
+      "kind": "format",
+      "summary": "Обработка короткой и длинной шестнадцатеричной записи с альфа-каналом.",
+      "inputs": [
+        {
+          "call": "rgb",
+          "args": [
+            "#2b8a"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "rgb",
+          "args": [
+            "#4a70ccbd"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "rgb",
+          "args": [
+            "#31415a"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "rgb",
+          "args": [
+            "#abc"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "32a4be15e3cab062eb0fd51e814487b4b20323c0",
+      "old_sha": "10337a805e166dc34a790c6c9edb195a7089aba4",
+      "commit_date": "2016-07-07",
+      "changed": [
+        "tinycolor.js"
+      ]
+    },
+    {
+      "event": "7f7cefde3d4b",
+      "target_index": 3,
+      "kind": "rounding",
+      "summary": "Момент округления оттенка при повороте цветового круга.",
+      "inputs": [
+        {
+          "call": "spin",
+          "args": [
+            "#235ae3",
+            360
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "spin",
+          "args": [
+            "#ed5522",
+            0
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "spin",
+          "args": [
+            "#de5aab",
+            43
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "spin",
+          "args": [
+            "red",
+            120
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "e77ff38e3c9041f8f9a51fca5cc3ea05770a0be3",
+      "old_sha": "f5432849cbe4862f89675838a19a2a9c4d425dd5",
+      "commit_date": "2015-11-12",
+      "changed": [
+        "tinycolor.js"
+      ]
+    },
+    {
+      "event": "7fec9c5679bf",
+      "target_index": 2,
+      "kind": "precision",
+      "summary": "Расчёт промежуточного цвета с учётом пропорции компонентов.",
+      "inputs": [
+        {
+          "call": "mix",
+          "args": [
+            "rgba(147,50,80,0.3)",
+            "#124988",
+            31
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "mix",
+          "args": [
+            "#aabbcc",
+            "#001133",
+            50
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "mix",
+          "args": [
+            "#dd8800",
+            "rgba(6,7,8,0.9)",
+            45
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "mix",
+          "args": [
+            "#fafafa",
+            "#101010",
+            50
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "10337a805e166dc34a790c6c9edb195a7089aba4",
+      "old_sha": "ed5080f89d900c1139f2aafcd952a40c5c08094d",
+      "commit_date": "2016-06-20",
+      "changed": [
+        "tinycolor.js"
+      ]
+    },
+    {
+      "event": "9f9ae7f47410",
+      "target_index": 7,
+      "kind": "lexicon",
+      "summary": "Обновление набора имён веб-цветов.",
+      "inputs": [
+        {
+          "call": "hex",
+          "args": [
+            "darkorchid"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "hex",
+          "args": [
+            "plum"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "hex",
+          "args": [
+            "mediumpurple"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "hex",
+          "args": [
+            "royalblue"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "524a84c6fc511e95a16c8272d06a3445ce1dbcd3",
+      "old_sha": "44ac02cb4a2c94f80d07dbceb83ee1b5cebeabcb",
+      "commit_date": "2014-10-24",
+      "changed": [
+        "tinycolor.js"
+      ]
+    },
+    {
+      "event": "b625567d7e0f",
+      "target_index": 0,
+      "kind": "format",
+      "summary": "Распознавание записи HSV с прозрачностью в строке.",
+      "inputs": [
+        {
+          "call": "rgb",
+          "args": [
+            "hsv(215, 54%, 75%)"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "rgb",
+          "args": [
+            "hsva(172, 81%, 62%, 0.6)"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "rgb",
+          "args": [
+            "hsl(80, 60%, 50%)"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "rgb",
+          "args": [
+            "#332211"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "40796f0d4ac8084b5443927d9cf9e070928f3244",
+      "old_sha": "38e4373846b30c4a0236dc916855a47e9f38cf70",
+      "commit_date": "2014-11-25",
+      "changed": [
+        "tinycolor.js"
+      ]
+    },
+    {
+      "event": "dd739d4ba5d4",
+      "target_index": 6,
+      "kind": "format",
+      "summary": "Обработка объекта оттенка, насыщенности и яркости при создании цвета.",
+      "inputs": [
+        {
+          "call": "rgb",
+          "args": [
+            {
+              "h": 115,
+              "s": 0.65,
+              "l": 0.45
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "rgb",
+          "args": [
+            {
+              "h": 273,
+              "s": 0.45,
+              "l": 0.22
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "rgb",
+          "args": [
+            {
+              "h": 75,
+              "s": 0.2,
+              "v": 0.45
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "rgb",
+          "args": [
+            "#ffe4af"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "ed5080f89d900c1139f2aafcd952a40c5c08094d",
+      "old_sha": "5b455b1f8ee05f92daf5af024a87f4df783060f5",
+      "commit_date": "2016-06-04",
+      "changed": [
+        "tinycolor.js"
+      ]
+    },
+    {
+      "event": "e34374366ab3",
+      "target_index": 4,
+      "kind": "validation",
+      "summary": "Допустимый состав числовых полей входного объекта цвета.",
+      "inputs": [
+        {
+          "call": "hex",
+          "args": [
+            {
+              "r": 45,
+              "g": 120,
+              "b": 199
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "hex",
+          "args": [
+            {
+              "r": 89,
+              "g": 98,
+              "b": 222
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "hex",
+          "args": [
+            "#fff1c1"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "hex",
+          "args": [
+            "violet"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "4ce20e49e3dadc1277cf27009366e5c6743deb2a",
+      "old_sha": "442010e2b6b57be674df2ea768adb68556b41772",
+      "commit_date": "2015-12-13",
+      "changed": [
+        "tinycolor.js"
+      ]
+    }
+  ],
+  "files": {
+    "10337a805e166dc34a790c6c9edb195a7089aba4": {
+      "LICENSE": "c6cb470a9ba0a50d57611aeec1f31da609c5aefdbee8eac7f289bcb0e30625fa",
+      "tinycolor.js": "a195e0936adf0051a4b7c1b6fc18972a72efa3ddfea5a551911af6ac9256b67c"
+    },
+    "32a4be15e3cab062eb0fd51e814487b4b20323c0": {
+      "LICENSE": "c6cb470a9ba0a50d57611aeec1f31da609c5aefdbee8eac7f289bcb0e30625fa",
+      "tinycolor.js": "3befa46395810d68f5037b448deac8a91284749481546d470ad0a6ba5cdeba91"
+    },
+    "ed5080f89d900c1139f2aafcd952a40c5c08094d": {
+      "LICENSE": "c6cb470a9ba0a50d57611aeec1f31da609c5aefdbee8eac7f289bcb0e30625fa",
+      "tinycolor.js": "11f3f72992edf697cf160f801d5f09bd00826e54e7adfaa23361528e170c82c6"
+    },
+    "5b455b1f8ee05f92daf5af024a87f4df783060f5": {
+      "LICENSE": "c6cb470a9ba0a50d57611aeec1f31da609c5aefdbee8eac7f289bcb0e30625fa",
+      "tinycolor.js": "b93ca6c2acdff3e1f3de5d9eec908b04c15eaf69ee58cf308d6963df4c5ff90e"
+    },
+    "442010e2b6b57be674df2ea768adb68556b41772": {
+      "LICENSE": "c6cb470a9ba0a50d57611aeec1f31da609c5aefdbee8eac7f289bcb0e30625fa",
+      "tinycolor.js": "127da407c77719370d9e68428f2183d3b39e5960cae62165a6327ae758c8049c"
+    },
+    "4ce20e49e3dadc1277cf27009366e5c6743deb2a": {
+      "LICENSE": "c6cb470a9ba0a50d57611aeec1f31da609c5aefdbee8eac7f289bcb0e30625fa",
+      "tinycolor.js": "b053d7fe7576392182bd04e2eb6e9d4bafe7b8b2abb16bee66aa6ee6a51cf958"
+    },
+    "f5432849cbe4862f89675838a19a2a9c4d425dd5": {
+      "LICENSE": "c6cb470a9ba0a50d57611aeec1f31da609c5aefdbee8eac7f289bcb0e30625fa",
+      "tinycolor.js": "55328064a1b12b0b45369b177c9e3c17d5b4a3517ad759ad42c3c8e87d888766"
+    },
+    "e77ff38e3c9041f8f9a51fca5cc3ea05770a0be3": {
+      "LICENSE": "c6cb470a9ba0a50d57611aeec1f31da609c5aefdbee8eac7f289bcb0e30625fa",
+      "tinycolor.js": "35e53ae590fac49b4f6b7d38ca0cbe45a24805bd64b4bb336487ffdcb37dc6c7"
+    },
+    "1a9a45a27d7b2253d96cbbedec380abae508beb0": {
+      "LICENSE": "c6cb470a9ba0a50d57611aeec1f31da609c5aefdbee8eac7f289bcb0e30625fa",
+      "tinycolor.js": "4ffb6028e03e429f675932bc24d76d7a931ce3d4e67927a947bba535729b9a9e"
+    },
+    "b86cca765cb78936839db8a60f4641d8b5bf404e": {
+      "LICENSE": "c6cb470a9ba0a50d57611aeec1f31da609c5aefdbee8eac7f289bcb0e30625fa",
+      "tinycolor.js": "dd1df725b22426cae5fa5f5ff64cd31adc7434a0c302ee20febbee1342f29377"
+    },
+    "38e4373846b30c4a0236dc916855a47e9f38cf70": {
+      "LICENSE": "47e3e139f1d917d16d249291c388792debd2bea2ffcf9b52eb8cdaa33a275c89",
+      "tinycolor.js": "b2920157e3e73ef69fc6ed35160a9959ea01a0bd8f34dfc9d423c3ececf212fa"
+    },
+    "40796f0d4ac8084b5443927d9cf9e070928f3244": {
+      "LICENSE": "47e3e139f1d917d16d249291c388792debd2bea2ffcf9b52eb8cdaa33a275c89",
+      "tinycolor.js": "8bd6138f7353f4ab41ef4ca9432ecad622427bcad0c3572706c9624db0c14dd9"
+    },
+    "44ac02cb4a2c94f80d07dbceb83ee1b5cebeabcb": {
+      "LICENSE": "47e3e139f1d917d16d249291c388792debd2bea2ffcf9b52eb8cdaa33a275c89",
+      "tinycolor.js": "47273dd97de115ee2628895eddba14909d7c3403501c7e4232e187c862d93a78"
+    },
+    "524a84c6fc511e95a16c8272d06a3445ce1dbcd3": {
+      "LICENSE": "47e3e139f1d917d16d249291c388792debd2bea2ffcf9b52eb8cdaa33a275c89",
+      "tinycolor.js": "b2920157e3e73ef69fc6ed35160a9959ea01a0bd8f34dfc9d423c3ececf212fa"
+    }
+  }
+}

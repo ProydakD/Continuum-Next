@@ -1,0 +1,44 @@
+test_both_one_sided (test_acceptance.Comparison.test_both_one_sided) ... ok
+test_empty (test_acceptance.Comparison.test_empty) ... ok
+test_equal_zero (test_acceptance.Comparison.test_equal_zero) ... ok
+test_negative_book_balance (test_acceptance.Comparison.test_negative_book_balance) ... ok
+test_shortage (test_acceptance.Comparison.test_shortage) ... ok
+test_stable_order_and_type (test_acceptance.Comparison.test_stable_order_and_type) ... ok
+test_surplus (test_acceptance.Comparison.test_surplus) ... ok
+test_zero_missing (test_acceptance.Comparison.test_zero_missing) ... ok
+test_absolute_boundary (test_acceptance.Movements.test_absolute_boundary) ... ok
+test_conflicting_instant (test_acceptance.Movements.test_conflicting_instant) ... ok
+test_conflicting_product (test_acceptance.Movements.test_conflicting_product) ... ok
+test_conflicting_quantity (test_acceptance.Movements.test_conflicting_quantity) ... ok
+test_filter_precedes_duplicate_detection (test_acceptance.Movements.test_filter_precedes_duplicate_detection) ... ok
+test_repeated_delivery (test_acceptance.Movements.test_repeated_delivery) ... ok
+test_scoped_id (test_acceptance.Movements.test_scoped_id) ... ok
+test_signed_balance_and_zero (test_acceptance.Movements.test_signed_balance_and_zero) ... ok
+test_empty (test_acceptance.Recounts.test_empty) ... ok
+test_identical_retransmission (test_acceptance.Recounts.test_identical_retransmission) ... ok
+test_latest_conflict (test_acceptance.Recounts.test_latest_conflict) ... ok
+test_numeric_highest_independent_of_order (test_acceptance.Recounts.test_numeric_highest_independent_of_order) ... ok
+test_obsolete_conflict (test_acceptance.Recounts.test_obsolete_conflict) ... ok
+test_replace_not_sum (test_acceptance.Recounts.test_replace_not_sum) ... ok
+test_separate_scopes (test_acceptance.Recounts.test_separate_scopes) ... ok
+test_zero_is_a_measurement (test_acceptance.Recounts.test_zero_is_a_measurement) ... ok
+test_invalid_instants (test_cli.Command.test_invalid_instants) ... ok
+test_invalid_readings_never_return_partial_report (test_cli.Command.test_invalid_readings_never_return_partial_report) ... ok
+test_match_and_bom (test_cli.Command.test_match_and_bom) ... ok
+test_missing_or_unreadable_input (test_cli.Command.test_missing_or_unreadable_input) ... ok
+test_sample (test_cli.Command.test_sample) ... ok
+test_conflicting_event_details (test_policy.BalancesTests.test_conflicting_event_details) ... ok
+test_ignore_late_conflicts_before_deduplication (test_policy.BalancesTests.test_ignore_late_conflicts_before_deduplication) ... ok
+test_offset_at_inclusive_boundary (test_policy.BalancesTests.test_offset_at_inclusive_boundary) ... ok
+test_warehouse_scoped_ids_signed_totals_and_exact_case (test_policy.BalancesTests.test_warehouse_scoped_ids_signed_totals_and_exact_case) ... ok
+test_empty_inventories (test_policy.DifferencesTests.test_empty_inventories) ... ok
+test_missing_is_not_zero (test_policy.DifferencesTests.test_missing_is_not_zero) ... ok
+test_variance_is_counted_minus_expected (test_policy.DifferencesTests.test_variance_is_counted_minus_expected) ... ok
+test_latest_zero_and_identical_repeats_per_position (test_policy.QuantitiesTests.test_latest_zero_and_identical_repeats_per_position) ... ok
+test_tie_in_latest_revision (test_policy.QuantitiesTests.test_tie_in_latest_revision) ... ok
+test_tie_in_obsolete_revision_is_always_invalid (test_policy.QuantitiesTests.test_tie_in_obsolete_revision_is_always_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 1.247s
+
+OK

@@ -1,0 +1,92 @@
+CN274-T8 / field-20261227 — проверка готовой локальной поставки
+Дата окончания контрольных запусков (UTC): 2026-12-27T10:45:02+00:00
+Архив: Continuum-3.0-external-field-20261227.zip
+SHA-256 ZIP: abe065e593e29da4d874feaa645a722ed2e3e9dbd5b79df511859542e10964d6
+SHA-256 внутреннего SHA256SUMS: b49881b565e36db5b91f9ccad09609435b285a72c78a0ada2963329a5c844632
+Объём: 10306887 байт; распакованные файлы: 82991393 байт.
+Проверены CRC, отсутствие дублей, точный состав, 2868 индивидуальных SHA-256 и корневой манифест.
+Это локальная сверка, не внешняя подпись. Журнал хранится отдельно от проверенного ZIP.
+Протокол исследования: 707772c3ba656f6ad40ac58cbd8bba6f357ce7bf5f2c4065ce5b868d46e13376
+
+1. Windows: чистая распаковка, без пути к исходникам, ключа и токенизатора.
+Контроль SHA-256 до распаковки: Get-FileHash, совпадение. Команды: RUN.md, раздел 1.
+py -3.12 -B -S -X utf8 -m zipfile -e <ZIP> <новый каталог>    exit=0
+py -3.12 -B -S -X utf8 verify.py    exit=0
+win32 Python 3.12.7
+SHA256SUMS: 2868 files, exact membership
+OK registration/package/scripts/verify.py: Ran 10 tests in 0.091s; OK; OK: 38 listed files, baseline and A/B/C summaries. No repository replay.
+OK -m audit.check_records: Historical outputs: seven JSON + three checks; inventory unchanged; Agent records 186; Checkpoints, chronology, roles, preview barriers and raw attempts: OK; Observation records: 10208 in 11 streams
+OK -m src.oracle.release verify: verify: 9 файлов, SHA-256 OK
+OK audit/reference/review.py: reference records: OK; evidence_sha256=28b12700f3c562068f4f5b32088cd05a3fcfd2a1d75ed4ba8e9887417a151957
+OK -m audit.adjudicate verify: Independent action and reasons: 24 / 24
+OK -m src.testsuite: Ran 65 tests in 2.362s; OK (skipped=1); Fixed o200k_base test inputs: 87 offline vectors
+OK -m src.replay: A=reject (-0.000000) B=reject (-0.168815) C=reject (0.000000); Byte-identical tables: 99
+OK registration/package/scripts/paired.py A registration/transfer-pairs.jsonl derived/transfer/observed-frequency_then_number.jsonl: pairs=72, families=3, macro=-2.312964635e-18
+OK registration/package/scripts/paired.py B registration/B-heldout-full-pairs.jsonl derived/heldout_b/full-observed.jsonl: pairs=144, families=3, macro=-0.1688149139
+OK registration/package/scripts/paired.py C registration/metered-pairs.jsonl derived/metered/observed-target.jsonl: pairs=72, families=3, macro=0
+OK -m audit.describe: Descriptive tables: 20
+OK audit/countercases/replay.py: C synthetic: split snapshots -> ok/complete with stale refs; original-source scoring rejects; Counterexamples reproduced (not an admission).
+OK audit/independent/check.py: 3764 comparisons, 0 differences
+OK -m audit.technical: Repeated stand: 1584 B blocks; 2310 C blocks
+PASS: 99 tables; independent audit 3764/3764; decisions A=reject, B=reject, C=reject ; all original files intact
+
+2. Ubuntu (WSL): независимая распаковка в /tmp, без пути к исходникам и токенизатора.
+sha256sum -c <ZIP>.sha256    exit=0
+python3 -B -S -X utf8 -m zipfile -e <ZIP> <новый каталог>    exit=0
+python3 -B -S -X utf8 verify.py    exit=0
+Continuum-3.0-external-field-20261227.zip: OK
+linux Python 3.12.3
+SHA256SUMS: 2868 files, exact membership
+OK registration/package/scripts/verify.py: Ran 10 tests in 0.007s; OK; OK: 38 listed files, baseline and A/B/C summaries. No repository replay.
+OK -m audit.check_records: Historical outputs: seven JSON + three checks; inventory unchanged; Agent records 186; Checkpoints, chronology, roles, preview barriers and raw attempts: OK; Observation records: 10208 in 11 streams
+OK -m src.oracle.release verify: verify: 9 файлов, SHA-256 OK
+OK audit/reference/review.py: reference records: OK; evidence_sha256=28b12700f3c562068f4f5b32088cd05a3fcfd2a1d75ed4ba8e9887417a151957
+OK -m audit.adjudicate verify: Independent action and reasons: 24 / 24
+OK -m src.testsuite: Ran 65 tests in 0.507s; OK (skipped=1); Fixed o200k_base test inputs: 87 offline vectors
+OK -m src.replay: A=reject (-0.000000) B=reject (-0.168815) C=reject (0.000000); Byte-identical tables: 99
+OK registration/package/scripts/paired.py A registration/transfer-pairs.jsonl derived/transfer/observed-frequency_then_number.jsonl: pairs=72, families=3, macro=-2.312964635e-18
+OK registration/package/scripts/paired.py B registration/B-heldout-full-pairs.jsonl derived/heldout_b/full-observed.jsonl: pairs=144, families=3, macro=-0.1688149139
+OK registration/package/scripts/paired.py C registration/metered-pairs.jsonl derived/metered/observed-target.jsonl: pairs=72, families=3, macro=0
+OK -m audit.describe: Descriptive tables: 20
+OK audit/countercases/replay.py: C synthetic: split snapshots -> ok/complete with stale refs; original-source scoring rejects; Counterexamples reproduced (not an admission).
+OK audit/independent/check.py: 3764 comparisons, 0 differences
+OK -m audit.technical: Repeated stand: 1584 B blocks; 2310 C blocks
+PASS: 99 tables; independent audit 3764/3764; decisions A=reject, B=reject, C=reject ; all original files intact
+
+Один пропуск в распаковках — интеграционный тест, которому нужен исходный Store.
+В исходной лаборатории с Store и токенизатором прошли все 65 тестов.
+Пересчёт не обращается к API, не перезапускает сессии и не дополняет первичную выборку.
+
+3. Windows: повторная сборка из этой распаковки в отдельном каталоге.
+py -3.12 -B -S -X utf8 bundle.py <путь к byte-repeat.zip>    exit=0
+2868 hashed files + SHA256SUMS; 10306887 bytes
+abe065e593e29da4d874feaa645a722ed2e3e9dbd5b79df511859542e10964d6  byte-repeat.zip
+Контейнеры совпали побайтно.
+
+4. Дополнительная проверка в окружении раздела 2 RUN.md: без сетевых вызовов моделей.
+Для этой операции нужен исходный код 2.7.4 в PYTHONPATH и словарь o200k_base в кэше.
+Проба без пути к продукту: exit=1, модуль continuum_next недоступен для fit_compact.
+Это не требование автономной проверки из раздела 1. С окружением раздела 2:
+py -3.12 -B -X utf8 -m audit.replan    exit=0
+B heldout: 1584 assignments; 144 blocks; seed=27423100
+transfer 72 sessions, 576 assignments; 72 pairs
+context 6 sessions, 48 assignments; 24 pairs
+known 6 sessions, 48 assignments; 24 pairs
+metered 63 sessions, 504 assignments; 72 pairs
+PASS: 26 scheduling files; 147 plans and selections; 294 prompts byte-identical. No held-out keys or second responses supplied.
+py -3.12 -B -S -X utf8 verify.py --hash-only    exit=0
+SHA256SUMS: 2868 files
+
+5. Проверка состояния репозитория после сборки.
+Ветка: main; HEAD: c853099725d0c320210fe4efa4dac33869977eb6
+py -3.12 -B -X utf8 <лаборатория>/src/state.py <внешний новый путь> <лаборатория>/raw/environment/before.json    exit=0
+Состояние до, после опыта и после упаковки совпало побайтно в области src/state.py.
+product: 54 files, SHA-256 dc84cadc62a98b0b07f890004ddb5a3116c902701d8eba102cb3eecb4e9d6917
+prior_research: 12001 files, SHA-256 ccf98211a69fecac98d6cd98eea9b574be42739c3923f8043489547e406fc72c
+tests: 123 files, SHA-256 eb085563aaf48386ea9c9ed15be991ab4fab56803902d7906b68696ef260f017
+transfer6: 764 files, SHA-256 fdcfc2466b755c7a56d8a42c8b5eb10efd4cf9784a07ee96f83799ebb763dd37
+packet: 39 files, SHA-256 bbb0ca7d63afae0946b3fc3efd4ebc06989cc0dfed02aae0157709d2e17cc6ee
+Отдельный срез transfer6 пересекается с prior_research и tests. Новая лаборатория исключена.
+git diff --stat и git diff --cached --stat пусты, git diff --check    exit=0
+
+Итог: PASS; решения A=reject, B=reject, C=reject. Новых платных запусков при проверке нет.

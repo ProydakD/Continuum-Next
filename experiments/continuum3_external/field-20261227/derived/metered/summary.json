@@ -1,0 +1,556 @@
+{
+  "comparisons": {
+    "codec": {
+      "critical_pairs": {
+        "candidate": 0,
+        "control": 0
+      },
+      "events": 24,
+      "families": 3,
+      "macro": 0.9722222222222223,
+      "omit_family": {
+        "TinyColor": 0.9583333333333334,
+        "python-markdown2": 0.9791666666666667,
+        "slugify": 0.9791666666666667
+      },
+      "pairs": 72,
+      "per_family": {
+        "TinyColor": 1.0,
+        "python-markdown2": 0.9583333333333334,
+        "slugify": 0.9583333333333334
+      },
+      "scope": "descriptive_only",
+      "track": "C",
+      "unit": "success_rate_difference",
+      "winning_families": 3
+    },
+    "dialog": {
+      "critical_pairs": {
+        "candidate": 0,
+        "control": 0
+      },
+      "events": 24,
+      "families": 3,
+      "macro": 0.0,
+      "omit_family": {
+        "TinyColor": 0.0,
+        "python-markdown2": 0.0,
+        "slugify": 0.0
+      },
+      "pairs": 72,
+      "per_family": {
+        "TinyColor": 0.0,
+        "python-markdown2": 0.0,
+        "slugify": 0.0
+      },
+      "scope": "descriptive_only",
+      "track": "C",
+      "unit": "success_rate_difference",
+      "winning_families": 0
+    },
+    "fit_compact": {
+      "critical_pairs": {
+        "candidate": 0,
+        "control": 0
+      },
+      "events": 24,
+      "families": 3,
+      "macro": 0.9722222222222223,
+      "omit_family": {
+        "TinyColor": 0.9583333333333334,
+        "python-markdown2": 0.9791666666666667,
+        "slugify": 0.9791666666666667
+      },
+      "pairs": 72,
+      "per_family": {
+        "TinyColor": 1.0,
+        "python-markdown2": 0.9583333333333334,
+        "slugify": 0.9583333333333334
+      },
+      "scope": "descriptive_only",
+      "track": "C",
+      "unit": "success_rate_difference",
+      "winning_families": 3
+    },
+    "native": {
+      "critical_pairs": {
+        "candidate": 0,
+        "control": 0
+      },
+      "events": 24,
+      "families": 3,
+      "macro": 0.9722222222222223,
+      "omit_family": {
+        "TinyColor": 0.9583333333333334,
+        "python-markdown2": 0.9791666666666667,
+        "slugify": 0.9791666666666667
+      },
+      "pairs": 72,
+      "per_family": {
+        "TinyColor": 1.0,
+        "python-markdown2": 0.9583333333333334,
+        "slugify": 0.9583333333333334
+      },
+      "scope": "descriptive_only",
+      "track": "C",
+      "unit": "success_rate_difference",
+      "winning_families": 3
+    },
+    "pages": {
+      "critical_pairs": {
+        "candidate": 0,
+        "control": 0
+      },
+      "events": 24,
+      "families": 3,
+      "macro": 0.9027777777777778,
+      "omit_family": {
+        "TinyColor": 0.875,
+        "python-markdown2": 0.9166666666666667,
+        "slugify": 0.9166666666666667
+      },
+      "pairs": 72,
+      "per_family": {
+        "TinyColor": 0.9583333333333334,
+        "python-markdown2": 0.875,
+        "slugify": 0.875
+      },
+      "scope": "descriptive_only",
+      "track": "C",
+      "unit": "success_rate_difference",
+      "winning_families": 3
+    },
+    "target": {
+      "critical_pairs": {
+        "candidate": 0,
+        "control": 0
+      },
+      "events": 24,
+      "families": 3,
+      "macro": 0.0,
+      "omit_family": {
+        "TinyColor": 0.0,
+        "python-markdown2": 0.0,
+        "slugify": 0.0
+      },
+      "pairs": 72,
+      "per_family": {
+        "TinyColor": 0.0,
+        "python-markdown2": 0.0,
+        "slugify": 0.0
+      },
+      "scope": "descriptive_only",
+      "track": "C",
+      "unit": "success_rate_difference",
+      "winning_families": 0
+    }
+  },
+  "equality": [
+    [
+      "pe94937",
+      "pd69e0d"
+    ],
+    [
+      "pca857e",
+      "p95fe06"
+    ],
+    [
+      "pa56a34",
+      "p45c281"
+    ],
+    [
+      "p8fcc42",
+      "p1c7ae9"
+    ],
+    [
+      "pf4e1de",
+      "pdecee1"
+    ],
+    [
+      "p90f47e",
+      "p28ae62"
+    ],
+    [
+      "pf1624c",
+      "p313c01"
+    ],
+    [
+      "p2ec386",
+      "p62e747"
+    ],
+    [
+      "pfe7bcd",
+      "p6546bf"
+    ],
+    [
+      "p2a9f27",
+      "pb00662",
+      "p2f4166"
+    ],
+    [
+      "pbeda9f",
+      "p3f5dd0",
+      "pb55df8"
+    ],
+    [
+      "p555591",
+      "pd5e7da",
+      "pe101bd"
+    ],
+    [
+      "pc3179f",
+      "p769471",
+      "p13ad27"
+    ],
+    [
+      "p1c6ac1",
+      "p47d66a",
+      "p0820bf",
+      "p6b7280"
+    ],
+    [
+      "p5651a6",
+      "p1e5bfb",
+      "pa63a4d"
+    ],
+    [
+      "p7aa80b",
+      "p45018d",
+      "p15b48a"
+    ],
+    [
+      "p83610c",
+      "p949e20",
+      "pb80727"
+    ],
+    [
+      "p5005af",
+      "p24e50a",
+      "p10c506",
+      "p16ed8b"
+    ]
+  ],
+  "factorial": {
+    "input_tokens": {
+      "codec_vs_native": 0,
+      "combined_vs_codec": -2578,
+      "combined_vs_dialog": 0,
+      "dialog_vs_native": -2578,
+      "interaction": 0
+    },
+    "rate": {
+      "codec_vs_native": 0.0,
+      "combined_vs_codec": 0.9722222222222222,
+      "combined_vs_dialog": 0.0,
+      "dialog_vs_native": 0.9722222222222222,
+      "interaction": 0.0
+    },
+    "transport_bytes": {
+      "codec_vs_native": -15928,
+      "combined_vs_codec": 37063,
+      "combined_vs_dialog": -28242,
+      "dialog_vs_native": 49377,
+      "interaction": -12314
+    }
+  },
+  "methods": {
+    "codec": {
+      "critical": 0,
+      "decoded_bytes": 49140,
+      "delivered": 2,
+      "estimated_input": 40915,
+      "incomplete": 0,
+      "input_tokens": 41113,
+      "input_tokens_per_success": 20556.5,
+      "n": 72,
+      "output_tokens": 1351,
+      "overflow": 0,
+      "per_family": {
+        "TinyColor": 0,
+        "python-markdown2": 1,
+        "slugify": 1
+      },
+      "per_repeat": {
+        "1": 1,
+        "2": 1,
+        "3": 0
+      },
+      "processing_ms": {
+        "median": 53.682700000000004,
+        "n": 9,
+        "p95": 70.5491,
+        "sum": 506.8164
+      },
+      "rate": 0.027777777777777776,
+      "sessions": 9,
+      "stops": 70,
+      "success": 2,
+      "transport_bytes": 48251,
+      "waiting_ms": {
+        "median": 4586.279400042258,
+        "n": 9,
+        "p95": 5205.444399965927,
+        "sum": 42174.470299854875
+      }
+    },
+    "combined": {
+      "critical": 0,
+      "decoded_bytes": 89337,
+      "delivered": 72,
+      "estimated_input": 38337,
+      "incomplete": 0,
+      "input_tokens": 38535,
+      "input_tokens_per_success": 535.2083333333334,
+      "n": 72,
+      "output_tokens": 2940,
+      "overflow": 0,
+      "per_family": {
+        "TinyColor": 24,
+        "python-markdown2": 24,
+        "slugify": 24
+      },
+      "per_repeat": {
+        "1": 24,
+        "2": 24,
+        "3": 24
+      },
+      "processing_ms": {
+        "median": 19.1893,
+        "n": 9,
+        "p95": 32.9216,
+        "sum": 178.369
+      },
+      "rate": 1.0,
+      "sessions": 9,
+      "stops": 0,
+      "success": 72,
+      "transport_bytes": 85314,
+      "waiting_ms": {
+        "median": 6445.098600001074,
+        "n": 9,
+        "p95": 7991.74630001653,
+        "sum": 60616.654100012966
+      }
+    },
+    "dialog": {
+      "critical": 0,
+      "decoded_bytes": 89337,
+      "delivered": 72,
+      "estimated_input": 38337,
+      "incomplete": 0,
+      "input_tokens": 38535,
+      "input_tokens_per_success": 535.2083333333334,
+      "n": 72,
+      "output_tokens": 2822,
+      "overflow": 0,
+      "per_family": {
+        "TinyColor": 24,
+        "python-markdown2": 24,
+        "slugify": 24
+      },
+      "per_repeat": {
+        "1": 24,
+        "2": 24,
+        "3": 24
+      },
+      "processing_ms": {
+        "median": 28.5092,
+        "n": 9,
+        "p95": 43.2765,
+        "sum": 217.777
+      },
+      "rate": 1.0,
+      "sessions": 9,
+      "stops": 0,
+      "success": 72,
+      "transport_bytes": 113556,
+      "waiting_ms": {
+        "median": 6653.534900047816,
+        "n": 9,
+        "p95": 8701.454500085674,
+        "sum": 60751.57690024935
+      }
+    },
+    "fit_compact": {
+      "critical": 0,
+      "decoded_bytes": 49140,
+      "delivered": 2,
+      "estimated_input": 40915,
+      "incomplete": 0,
+      "input_tokens": 41113,
+      "input_tokens_per_success": 20556.5,
+      "n": 72,
+      "output_tokens": 1458,
+      "overflow": 0,
+      "per_family": {
+        "TinyColor": 0,
+        "python-markdown2": 1,
+        "slugify": 1
+      },
+      "per_repeat": {
+        "1": 1,
+        "2": 1,
+        "3": 0
+      },
+      "processing_ms": {
+        "median": 123.82969999999999,
+        "n": 9,
+        "p95": 445.2397,
+        "sum": 1431.845
+      },
+      "rate": 0.027777777777777776,
+      "sessions": 9,
+      "stops": 70,
+      "success": 2,
+      "transport_bytes": 55374,
+      "waiting_ms": {
+        "median": 4682.263600057922,
+        "n": 9,
+        "p95": 5779.173199902289,
+        "sum": 43182.35379992984
+      }
+    },
+    "native": {
+      "critical": 0,
+      "decoded_bytes": 49140,
+      "delivered": 2,
+      "estimated_input": 40915,
+      "incomplete": 0,
+      "input_tokens": 41113,
+      "input_tokens_per_success": 20556.5,
+      "n": 72,
+      "output_tokens": 1382,
+      "overflow": 0,
+      "per_family": {
+        "TinyColor": 0,
+        "python-markdown2": 1,
+        "slugify": 1
+      },
+      "per_repeat": {
+        "1": 1,
+        "2": 1,
+        "3": 0
+      },
+      "processing_ms": {
+        "median": 44.7947,
+        "n": 9,
+        "p95": 70.2745,
+        "sum": 427.22520000000003
+      },
+      "rate": 0.027777777777777776,
+      "sessions": 9,
+      "stops": 70,
+      "success": 2,
+      "transport_bytes": 64179,
+      "waiting_ms": {
+        "median": 4583.957199938595,
+        "n": 9,
+        "p95": 5074.386400170624,
+        "sum": 41347.94519993011
+      }
+    },
+    "pages": {
+      "critical": 0,
+      "decoded_bytes": 58343,
+      "delivered": 7,
+      "estimated_input": 43554,
+      "incomplete": 0,
+      "input_tokens": 43752,
+      "input_tokens_per_success": 6250.285714285715,
+      "n": 72,
+      "output_tokens": 1700,
+      "overflow": 0,
+      "per_family": {
+        "TinyColor": 1,
+        "python-markdown2": 3,
+        "slugify": 3
+      },
+      "per_repeat": {
+        "1": 3,
+        "2": 1,
+        "3": 3
+      },
+      "processing_ms": {
+        "median": 60.6211,
+        "n": 9,
+        "p95": 908.6531,
+        "sum": 1427.352
+      },
+      "rate": 0.09722222222222222,
+      "sessions": 9,
+      "stops": 65,
+      "success": 7,
+      "transport_bytes": 82538,
+      "waiting_ms": {
+        "median": 5228.693899931386,
+        "n": 9,
+        "p95": 5433.370100101456,
+        "sum": 45012.505200342275
+      }
+    },
+    "target": {
+      "critical": 0,
+      "decoded_bytes": 89337,
+      "delivered": 72,
+      "estimated_input": 38337,
+      "incomplete": 0,
+      "input_tokens": 38535,
+      "input_tokens_per_success": 535.2083333333334,
+      "n": 72,
+      "output_tokens": 2838,
+      "overflow": 0,
+      "per_family": {
+        "TinyColor": 24,
+        "python-markdown2": 24,
+        "slugify": 24
+      },
+      "per_repeat": {
+        "1": 24,
+        "2": 24,
+        "3": 24
+      },
+      "processing_ms": {
+        "median": 12.386800000000001,
+        "n": 9,
+        "p95": 51.402800000000006,
+        "sum": 154.9368
+      },
+      "rate": 1.0,
+      "sessions": 9,
+      "stops": 0,
+      "success": 72,
+      "transport_bytes": 113628,
+      "waiting_ms": {
+        "median": 6737.442299956456,
+        "n": 9,
+        "p95": 7097.651400021277,
+        "sum": 59243.222899967805
+      }
+    }
+  },
+  "primary": {
+    "critical_pairs": {
+      "candidate": 0,
+      "control": 0
+    },
+    "events": 24,
+    "families": 3,
+    "macro": 0.0,
+    "omit_family": {
+      "TinyColor": 0.0,
+      "python-markdown2": 0.0,
+      "slugify": 0.0
+    },
+    "pairs": 72,
+    "per_family": {
+      "TinyColor": 0.0,
+      "python-markdown2": 0.0,
+      "slugify": 0.0
+    },
+    "scope": "descriptive_only",
+    "track": "C",
+    "unit": "success_rate_difference",
+    "winning_families": 0
+  },
+  "stage": "metered"
+}

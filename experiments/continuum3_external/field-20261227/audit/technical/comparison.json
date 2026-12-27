@@ -1,0 +1,65 @@
+{
+  "B": {
+    "block_count": 1584,
+    "block_outcome_mismatches": {},
+    "first": {
+      "critical": 0,
+      "economy": {
+        "all": -0.16881491392328418,
+        "cold": -0.0054821096403171775,
+        "h10": -0.162984970890977,
+        "warm": -0.33214771820625116
+      },
+      "full_ms": {
+        "all": 97.18154027777777,
+        "cold": 190.72738333333334,
+        "warm": 3.635697222222222
+      },
+      "identical_full": -0.11004159129605277,
+      "joint_ms": {
+        "all": 97.04387638888889,
+        "cold": 190.08084722222222,
+        "warm": 4.006905555555556
+      },
+      "measured_clients": 786,
+      "missed": 0,
+      "ratio_totals": 0.0014165641797341255,
+      "verdict": "reject"
+    },
+    "repeat": {
+      "critical": 0,
+      "economy": {
+        "all": -0.15474506263087875,
+        "cold": -0.027455022342605984,
+        "h10": -0.16170931966389526,
+        "warm": -0.2820351029191515
+      },
+      "full_ms": {
+        "all": 95.70565972222222,
+        "cold": 188.1907875,
+        "warm": 3.2205319444444442
+      },
+      "identical_full": -0.14624547937333446,
+      "joint_ms": {
+        "all": 97.81544375,
+        "cold": 192.05797916666666,
+        "warm": 3.572908333333333
+      },
+      "measured_clients": 786,
+      "missed": 0,
+      "ratio_totals": -0.022044506394932606,
+      "verdict": "reject"
+    },
+    "status_mismatches": {}
+  },
+  "C": {
+    "assignments": 2310,
+    "cells": 154,
+    "changed_cells": [],
+    "events": 3696,
+    "row_mismatches": {}
+  },
+  "archive": "004135dfdb4edca4a0ac71c2f78b40838af8951c8f7de285ab5f559d391e4a0e",
+  "new_independent_events": 0,
+  "used_for_decisions": false
+}

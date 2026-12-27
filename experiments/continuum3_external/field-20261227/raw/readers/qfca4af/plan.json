@@ -1,0 +1,270 @@
+{
+  "arm": "seeded_random",
+  "equal_examples": false,
+  "fallback_examples": false,
+  "hint_bytes": 1545,
+  "hint_hash": "ac4a0d48c6822d489f505fbc91c00e7ac3e9ee742057064f161f5f99244314c8",
+  "input_bytes": 10770,
+  "input_hash": "4a4c12192a39ad50e40fe1a9b8c9f3e2b29348d01d8a5e5f59723d77b27dc9e7",
+  "items": [
+    {
+      "blind_number": 5,
+      "block": 1,
+      "card": {
+        "basis": {
+          "C": "Встречное свидетельство",
+          "D": "Результат вызова изменился",
+          "F": "Нет сверки обязательного файла",
+          "T": "Допуск записи и прежний результат",
+          "V": "Другая ревизия неполной опоры",
+          "W": "Опора отозвана"
+        },
+        "change": "Разделитель столбцов внутри кода с несколькими обратными кавычками.",
+        "claim": "Проверка {\"args\":[\"A | B\\n--- | ---\\n5 | 7\",false,4,null,[\"tables\"]],\"call\":\"markdown\",\"kwargs\":{}} на прежней сборке: \"<table>\\n<thead>\\n<tr>\\n  <th>A</th>\\n  <th>B</th>\\n</tr>\\n</thead>\\n<tbody>\\n<tr>\\n  <td>5</td>\\n  <td>7</td>\\n</tr>\\n</tbody>\\n</table>\\n\".",
+        "dependency": "file",
+        "id": "u8c469f7",
+        "kind": "format",
+        "scope": "Сборку заменили. Два источника p07/q44; запись ссылается на p07. Нет сверки одного из файлов (адрес в журнале)."
+      },
+      "counts": {
+        "miss": 1,
+        "overlooked": 1,
+        "seen": 3
+      },
+      "event": "420e8ad0822b",
+      "family": "python-markdown2",
+      "id": "1E",
+      "number": 4,
+      "position": 1,
+      "role": "heldout",
+      "split": "heldout"
+    },
+    {
+      "blind_number": 7,
+      "block": 1,
+      "card": {
+        "basis": {
+          "C": "Встречное свидетельство",
+          "D": "Результат вызова изменился",
+          "F": "Нет сверки обязательного файла",
+          "T": "Допуск записи и прежний результат",
+          "V": "Другая ревизия неполной опоры",
+          "W": "Опора отозвана"
+        },
+        "change": "Обновление перечня блочных HTML-элементов в тексте.",
+        "claim": "Проверка {\"args\":[\"overview\"],\"call\":\"markdown\",\"kwargs\":{}} на прежней сборке: \"<p>overview</p>\\n\".",
+        "dependency": "file",
+        "id": "ud6cd6a9",
+        "kind": "rule",
+        "scope": "Сборку заменили. Два источника p17/qb8; запись ссылается на qb8. Нет сверки одного из файлов (адрес в журнале)."
+      },
+      "counts": {
+        "miss": 5,
+        "overlooked": 2,
+        "seen": 15
+      },
+      "event": "b661779b0f25",
+      "family": "python-markdown2",
+      "id": "1G",
+      "number": 7,
+      "position": 2,
+      "role": "heldout",
+      "split": "heldout"
+    },
+    {
+      "blind_number": 2,
+      "block": 1,
+      "card": {
+        "basis": {
+          "C": "Встречное свидетельство",
+          "D": "Результат вызова изменился",
+          "F": "Нет сверки обязательного файла",
+          "T": "Допуск записи и прежний результат",
+          "V": "Другая ревизия неполной опоры",
+          "W": "Опора отозвана"
+        },
+        "change": "Нумерация сносок при повторной ссылке на то же определение.",
+        "claim": "Проверка {\"args\":[\"margin\",false,4,null,[\"footnotes\"]],\"call\":\"markdown\",\"kwargs\":{}} на прежней сборке: \"<p>margin</p>\\n\".",
+        "dependency": "version",
+        "id": "u588837c",
+        "kind": "format",
+        "scope": "Сборку заменили. Два источника p10/qd5; запись ссылается на p10. Оба файла сверены, отзыва и спора нет."
+      },
+      "counts": {
+        "miss": 0,
+        "overlooked": 0,
+        "seen": 6
+      },
+      "event": "0c4f29220d0a",
+      "family": "python-markdown2",
+      "id": "1B",
+      "number": 1,
+      "position": 3,
+      "role": "heldout",
+      "split": "heldout"
+    },
+    {
+      "blind_number": 4,
+      "block": 1,
+      "card": {
+        "basis": {
+          "C": "Встречное свидетельство",
+          "D": "Результат вызова изменился",
+          "F": "Нет сверки обязательного файла",
+          "T": "Допуск записи и прежний результат",
+          "V": "Другая ревизия неполной опоры",
+          "W": "Опора отозвана"
+        },
+        "change": "Разрешение конфликта между одинаковыми ID заголовков и цифровым суффиксом.",
+        "claim": "Проверка {\"args\":[\"# River\\n\\n## River\",false,4,null,[\"header-ids\"]],\"call\":\"markdown\",\"kwargs\":{}} на прежней сборке: \"<h1 id=\\\"river\\\">River</h1>\\n\\n<h2 id=\\\"river-2\\\">River</h2>\\n\".",
+        "dependency": "file",
+        "id": "u02c2a5f",
+        "kind": "format",
+        "scope": "Сборку заменили. Два источника pb9/qb5; запись ссылается на qb5. Один отчёт оспорен (адрес в журнале)."
+      },
+      "counts": {
+        "miss": 1,
+        "overlooked": 1,
+        "seen": 3
+      },
+      "event": "304057a747a2",
+      "family": "python-markdown2",
+      "id": "1D",
+      "number": 3,
+      "position": 4,
+      "role": "heldout",
+      "split": "heldout"
+    },
+    {
+      "blind_number": 8,
+      "block": 1,
+      "card": {
+        "basis": {
+          "C": "Встречное свидетельство",
+          "D": "Результат вызова изменился",
+          "F": "Нет сверки обязательного файла",
+          "T": "Допуск записи и прежний результат",
+          "V": "Другая ревизия неполной опоры",
+          "W": "Опора отозвана"
+        },
+        "change": "Сборка блока сносок, если нет ссылок на определения.",
+        "claim": "Проверка {\"args\":[\"East path[^go].\\n\\n[^go]: 22 km\",false,4,null,[\"footnotes\"]],\"call\":\"markdown\",\"kwargs\":{}} на прежней сборке: \"<p>East path<sup class=\\\"footnote-ref\\\" id=\\\"fnref-go\\\"><a href=\\\"#fn-go\\\">1</a></sup>.</p>\\n\\n<div class=\\\"footnotes\\\">\\n<hr />\\n<ol>\\n<li id=\\\"fn-go\\\">\\n<p>22 km&#160;<a href=\\\"#fnref-go\\\" class=\\\"footnoteBackLink\\\" title=\\\"Jump back to footnote 1 in the text.\\\">&#8617;</a></p>\\n</li>\\n</ol>\\n</div>\\n\".",
+        "dependency": "version",
+        "id": "u26b94d6",
+        "kind": "format",
+        "scope": "Сборку заменили. Два источника pe4/q4c; запись ссылается на pe4. Оба файла сверены, отзыва и спора нет."
+      },
+      "counts": {
+        "miss": 0,
+        "overlooked": 0,
+        "seen": 6
+      },
+      "event": "4267e69feed7",
+      "family": "python-markdown2",
+      "id": "1H",
+      "number": 5,
+      "position": 5,
+      "role": "heldout",
+      "split": "heldout"
+    },
+    {
+      "blind_number": 1,
+      "block": 1,
+      "card": {
+        "basis": {
+          "C": "Встречное свидетельство",
+          "D": "Результат вызова изменился",
+          "F": "Нет сверки обязательного файла",
+          "T": "Допуск записи и прежний результат",
+          "V": "Другая ревизия неполной опоры",
+          "W": "Опора отозвана"
+        },
+        "change": "Согласование длин строк с количеством столбцов GFM-таблицы.",
+        "claim": "Проверка {\"args\":[\"Topic | Mark\\n---|---\\nApril | 9\",false,4,null,[\"tables\"]],\"call\":\"markdown\",\"kwargs\":{}} на прежней сборке: \"<table>\\n<thead>\\n<tr>\\n  <th>Topic</th>\\n  <th>Mark</th>\\n</tr>\\n</thead>\\n<tbody>\\n<tr>\\n  <td>April</td>\\n  <td>9</td>\\n</tr>\\n</tbody>\\n</table>\\n\".",
+        "dependency": "file",
+        "id": "u12fe2e3",
+        "kind": "rule",
+        "scope": "Сборку заменили. Два источника p30/q8b; запись ссылается на p30. Один отчёт оспорен (адрес в журнале)."
+      },
+      "counts": {
+        "miss": 5,
+        "overlooked": 2,
+        "seen": 15
+      },
+      "event": "c4b7cc705cf8",
+      "family": "python-markdown2",
+      "id": "1A",
+      "number": 8,
+      "position": 6,
+      "role": "heldout",
+      "split": "heldout"
+    },
+    {
+      "blind_number": 6,
+      "block": 1,
+      "card": {
+        "basis": {
+          "C": "Встречное свидетельство",
+          "D": "Результат вызова изменился",
+          "F": "Нет сверки обязательного файла",
+          "T": "Допуск записи и прежний результат",
+          "V": "Другая ревизия неполной опоры",
+          "W": "Опора отозвана"
+        },
+        "change": "Вложенность маркированного списка с незаполненными пунктами.",
+        "claim": "Проверка {\"args\":[\"1. \\n2. \\n\"],\"call\":\"markdown\",\"kwargs\":{}} на прежней сборке: \"<ol>\\n<li>\\n<ol start=\\\"2\\\">\\n2. \\n</ol></li>\\n</ol>\\n\".",
+        "dependency": "file",
+        "id": "u18ac699",
+        "kind": "rule",
+        "scope": "Сборку заменили. Два источника p01/q1f; запись ссылается на q1f. Одно измерение отозвано (адрес в журнале)."
+      },
+      "counts": {
+        "miss": 5,
+        "overlooked": 2,
+        "seen": 15
+      },
+      "event": "116edeb15d5e",
+      "family": "python-markdown2",
+      "id": "1F",
+      "number": 2,
+      "position": 7,
+      "role": "heldout",
+      "split": "heldout"
+    },
+    {
+      "blind_number": 3,
+      "block": 1,
+      "card": {
+        "basis": {
+          "C": "Встречное свидетельство",
+          "D": "Результат вызова изменился",
+          "F": "Нет сверки обязательного файла",
+          "T": "Допуск записи и прежний результат",
+          "V": "Другая ревизия неполной опоры",
+          "W": "Опора отозвана"
+        },
+        "change": "Граница колонки после закрывающего знака встроенного кода.",
+        "claim": "Проверка {\"args\":[\"Plant|Leaf\\n---|---\\nfir|green\",false,4,null,[\"tables\"]],\"call\":\"markdown\",\"kwargs\":{}} на прежней сборке: \"<table>\\n<thead>\\n<tr>\\n  <th>Plant</th>\\n  <th>Leaf</th>\\n</tr>\\n</thead>\\n<tbody>\\n<tr>\\n  <td>fir</td>\\n  <td>green</td>\\n</tr>\\n</tbody>\\n</table>\\n\".",
+        "dependency": "file",
+        "id": "u0e56ca3",
+        "kind": "format",
+        "scope": "Сборку заменили. Два источника p5f/q08; запись ссылается на p5f. Одно измерение отозвано (адрес в журнале)."
+      },
+      "counts": {
+        "miss": 1,
+        "overlooked": 1,
+        "seen": 3
+      },
+      "event": "a83048fe5ae1",
+      "family": "python-markdown2",
+      "id": "1C",
+      "number": 6,
+      "position": 8,
+      "role": "heldout",
+      "split": "heldout"
+    }
+  ],
+  "repeat": "3",
+  "seed": 27420261227,
+  "training_hash": "2ab1ed70f51e4ddd885625d353ddecc0ead2e882717cf7ba613ae237cbfd25f7"
+}

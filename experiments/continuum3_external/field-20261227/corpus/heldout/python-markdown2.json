@@ -1,0 +1,562 @@
+{
+  "family": "python-markdown2",
+  "split": "heldout",
+  "role": "heldout",
+  "domain": "inline and block document markup",
+  "url": "https://github.com/trentm/python-markdown2",
+  "license": "MIT",
+  "license_file": "LICENSE.txt",
+  "screened": "2026-12-27",
+  "head_at_screen": "34964e3b9fab721cea90b6748ca85ba137db1583",
+  "roots": [
+    "7f945e7cb26024707a82e3c30523bcb3149dd0e7"
+  ],
+  "events": [
+    {
+      "event": "0c4f29220d0a",
+      "target_index": 2,
+      "kind": "numbering",
+      "summary": "Нумерация сносок при повторной ссылке на то же определение.",
+      "inputs": [
+        {
+          "call": "markdown",
+          "args": [
+            "Salt[^a]. Sun[^b]. More salt[^a].\n\n[^a]: A mineral.\n[^b]: A star.",
+            false,
+            4,
+            null,
+            [
+              "footnotes"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "Wave[^t] and wave[^t].\n\n[^t]: Frost.",
+            false,
+            4,
+            null,
+            [
+              "footnotes"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "Bay[^b].\n\n[^b]: Shallow.",
+            false,
+            4,
+            null,
+            [
+              "footnotes"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "margin",
+            false,
+            4,
+            null,
+            [
+              "footnotes"
+            ]
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "007d011f9cb90ddffaf63e4a2bf996b0d165b698",
+      "old_sha": "ba92f30e9101f485bfd6b2a3178908ee4a82da9f",
+      "commit_date": "2026-09-18",
+      "changed": [
+        "lib/markdown2.py"
+      ]
+    },
+    {
+      "event": "116edeb15d5e",
+      "target_index": 7,
+      "kind": "nesting",
+      "summary": "Вложенность маркированного списка с незаполненными пунктами.",
+      "inputs": [
+        {
+          "call": "markdown",
+          "args": [
+            "- \n- \n"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "1. \n2. \n"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "- lane\n- bridge"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "roads"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "68bcb6229b16d69fda60af9de7ca376f160b27b7",
+      "old_sha": "2a74121e5d6ef6da8680869ba7a8086a05efe009",
+      "commit_date": "2026-10-07",
+      "changed": [
+        "lib/markdown2.py"
+      ]
+    },
+    {
+      "event": "304057a747a2",
+      "target_index": 0,
+      "kind": "numbering",
+      "summary": "Разрешение конфликта между одинаковыми ID заголовков и цифровым суффиксом.",
+      "inputs": [
+        {
+          "call": "markdown",
+          "args": [
+            "# Lake\n\n# Lake\n\n# Lake 2",
+            false,
+            4,
+            null,
+            [
+              "header-ids"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "# River\n\n## River",
+            false,
+            4,
+            null,
+            [
+              "header-ids"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "# Test 3\n\n# Test\n\n# Test",
+            false,
+            4,
+            null,
+            [
+              "header-ids"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "simple index",
+            false,
+            4,
+            null,
+            [
+              "header-ids"
+            ]
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "2159deb7474a04eb725cb53cbc9fb7c9630f44da",
+      "old_sha": "ee81a6b2b3c169149e5dade0513f125f8563a7c2",
+      "commit_date": "2026-07-09",
+      "changed": [
+        "lib/markdown2.py"
+      ]
+    },
+    {
+      "event": "420e8ad0822b",
+      "target_index": 5,
+      "kind": "format",
+      "summary": "Разделитель столбцов внутри кода с несколькими обратными кавычками.",
+      "inputs": [
+        {
+          "call": "markdown",
+          "args": [
+            "A | B\n--- | ---\n5 | 7",
+            false,
+            4,
+            null,
+            [
+              "tables"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "Test | Result\n--- | ---\nx | y",
+            false,
+            4,
+            null,
+            [
+              "tables"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "No columns",
+            false,
+            4,
+            null,
+            [
+              "tables"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "serial number",
+            false,
+            4,
+            null,
+            [
+              "tables"
+            ]
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "2a67426724ac3ea100bd713ee739b4ba64752d33",
+      "old_sha": "27cd678c18f71df0cd902589385e317518f51bc7",
+      "commit_date": "2026-10-02",
+      "changed": [
+        "lib/markdown2.py"
+      ]
+    },
+    {
+      "event": "4267e69feed7",
+      "target_index": 5,
+      "kind": "format",
+      "summary": "Сборка блока сносок, если нет ссылок на определения.",
+      "inputs": [
+        {
+          "call": "markdown",
+          "args": [
+            "East path[^go].\n\n[^go]: 22 km",
+            false,
+            4,
+            null,
+            [
+              "footnotes"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "Spring note.\n\n[^lit]: unused.",
+            false,
+            4,
+            null,
+            [
+              "footnotes"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "Wind rose",
+            false,
+            4,
+            null,
+            [
+              "footnotes"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "weather bulletin",
+            false,
+            4,
+            null,
+            [
+              "footnotes"
+            ]
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "6b7ac10f49c31d438cf76650baa43f6c11338353",
+      "old_sha": "6e89cffc308c0cb63a2aac37bf855f6f9bd3358d",
+      "commit_date": "2026-10-30",
+      "changed": [
+        "lib/markdown2.py"
+      ]
+    },
+    {
+      "event": "a83048fe5ae1",
+      "target_index": 5,
+      "kind": "format",
+      "summary": "Граница колонки после закрывающего знака встроенного кода.",
+      "inputs": [
+        {
+          "call": "markdown",
+          "args": [
+            "Tag|Number\n---|---\n`go`|17",
+            false,
+            4,
+            null,
+            [
+              "tables"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "| Run | Year |\n| --- | --- |\n| `west`|2020 |",
+            false,
+            4,
+            null,
+            [
+              "tables"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "Plant|Leaf\n---|---\nfir|green",
+            false,
+            4,
+            null,
+            [
+              "tables"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "maps",
+            false,
+            4,
+            null,
+            [
+              "tables"
+            ]
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "920a177434218af7fe02b6c7797c99c31fa499de",
+      "old_sha": "bf4018cbb32ef575ecb8859c9c4a5b9db7e326f5",
+      "commit_date": "2026-09-29",
+      "changed": [
+        "lib/markdown2.py"
+      ]
+    },
+    {
+      "event": "b661779b0f25",
+      "target_index": 1,
+      "kind": "lexicon",
+      "summary": "Обновление перечня блочных HTML-элементов в тексте.",
+      "inputs": [
+        {
+          "call": "markdown",
+          "args": [
+            "<dialog>Harbor *schedule*</dialog>"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "<hgroup>Log page</hgroup>"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "<span>Evening</span>"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "overview"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "5b37cc18a3e131f806fec06b80d7cad247f7aced",
+      "old_sha": "dab8fe72f191c2b120d84eed552d69b0256b8a3e",
+      "commit_date": "2026-12-05",
+      "changed": [
+        "lib/markdown2.py"
+      ]
+    },
+    {
+      "event": "c4b7cc705cf8",
+      "target_index": 4,
+      "kind": "nesting",
+      "summary": "Согласование длин строк с количеством столбцов GFM-таблицы.",
+      "inputs": [
+        {
+          "call": "markdown",
+          "args": [
+            "Topic | Mark\n---|---\nApril | 9",
+            false,
+            4,
+            null,
+            [
+              "tables"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "| Trail | Sign |\n|---|---|\n|north|red|",
+            false,
+            4,
+            null,
+            [
+              "tables"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "Summary row",
+            false,
+            4,
+            null,
+            [
+              "tables"
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "markdown",
+          "args": [
+            "public timetable",
+            false,
+            4,
+            null,
+            [
+              "tables"
+            ]
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "98f1f7c6184617484642d3ab4fd921add551c619",
+      "old_sha": "c0a892ab5f327a344c99ab497d1bba24d20a79b8",
+      "commit_date": "2026-07-16",
+      "changed": [
+        "lib/markdown2.py"
+      ]
+    }
+  ],
+  "files": {
+    "dab8fe72f191c2b120d84eed552d69b0256b8a3e": {
+      "LICENSE.txt": "f8c7c4d554409cf621b8d653dbfffb719745fd36f5c49b8305258649b403ef9c",
+      "lib/markdown2.py": "c3625aad7581b75371d06cd1256bf0a835e978160bd042cd5f5dc918595d30d2"
+    },
+    "5b37cc18a3e131f806fec06b80d7cad247f7aced": {
+      "LICENSE.txt": "f8c7c4d554409cf621b8d653dbfffb719745fd36f5c49b8305258649b403ef9c",
+      "lib/markdown2.py": "c5dac47d7d50fad9d5635fee4cb1d0e677cb242db2aa6bfffb588a45b177b8f6"
+    },
+    "6e89cffc308c0cb63a2aac37bf855f6f9bd3358d": {
+      "LICENSE.txt": "f8c7c4d554409cf621b8d653dbfffb719745fd36f5c49b8305258649b403ef9c",
+      "lib/markdown2.py": "4f78ea7ef69792fd2ef0aea35d5a45dfc914b8de78d7780300f7576b25ce9022"
+    },
+    "6b7ac10f49c31d438cf76650baa43f6c11338353": {
+      "LICENSE.txt": "f8c7c4d554409cf621b8d653dbfffb719745fd36f5c49b8305258649b403ef9c",
+      "lib/markdown2.py": "7e5155f9add4538bb4416d58d71ddfd135658a91761eaedad72ff414fcb02286"
+    },
+    "2a74121e5d6ef6da8680869ba7a8086a05efe009": {
+      "LICENSE.txt": "f8c7c4d554409cf621b8d653dbfffb719745fd36f5c49b8305258649b403ef9c",
+      "lib/markdown2.py": "c84c5aaf756e5a8c0453182dcae2b33a724985b61c393dba1889b3ddf389201c"
+    },
+    "68bcb6229b16d69fda60af9de7ca376f160b27b7": {
+      "LICENSE.txt": "f8c7c4d554409cf621b8d653dbfffb719745fd36f5c49b8305258649b403ef9c",
+      "lib/markdown2.py": "b103bd5f2d1ac9ebea4989c0757fd73d6e0f0dbf0bb44337151ea95b80601c06"
+    },
+    "27cd678c18f71df0cd902589385e317518f51bc7": {
+      "LICENSE.txt": "f8c7c4d554409cf621b8d653dbfffb719745fd36f5c49b8305258649b403ef9c",
+      "lib/markdown2.py": "7c25f93d01d2b9f06e7554d2ed4e449d3ea62289749e8af29a93ccdb8797df82"
+    },
+    "2a67426724ac3ea100bd713ee739b4ba64752d33": {
+      "LICENSE.txt": "f8c7c4d554409cf621b8d653dbfffb719745fd36f5c49b8305258649b403ef9c",
+      "lib/markdown2.py": "c84c5aaf756e5a8c0453182dcae2b33a724985b61c393dba1889b3ddf389201c"
+    },
+    "bf4018cbb32ef575ecb8859c9c4a5b9db7e326f5": {
+      "LICENSE.txt": "f8c7c4d554409cf621b8d653dbfffb719745fd36f5c49b8305258649b403ef9c",
+      "lib/markdown2.py": "0a8f8c7c40f2243ee339c65f42bf16a390c41c9e20afa139a6f6676b10e0a08d"
+    },
+    "920a177434218af7fe02b6c7797c99c31fa499de": {
+      "LICENSE.txt": "f8c7c4d554409cf621b8d653dbfffb719745fd36f5c49b8305258649b403ef9c",
+      "lib/markdown2.py": "7c25f93d01d2b9f06e7554d2ed4e449d3ea62289749e8af29a93ccdb8797df82"
+    },
+    "ba92f30e9101f485bfd6b2a3178908ee4a82da9f": {
+      "LICENSE.txt": "f8c7c4d554409cf621b8d653dbfffb719745fd36f5c49b8305258649b403ef9c",
+      "lib/markdown2.py": "22956ca818481dd0240372caf5a45215fc83b465c54e4ed24f967c16789d3343"
+    },
+    "007d011f9cb90ddffaf63e4a2bf996b0d165b698": {
+      "LICENSE.txt": "f8c7c4d554409cf621b8d653dbfffb719745fd36f5c49b8305258649b403ef9c",
+      "lib/markdown2.py": "1a861c50285d698228e3342cc641c77c6985634db9f25655785d1d2cd59e185b"
+    },
+    "c0a892ab5f327a344c99ab497d1bba24d20a79b8": {
+      "LICENSE.txt": "f8c7c4d554409cf621b8d653dbfffb719745fd36f5c49b8305258649b403ef9c",
+      "lib/markdown2.py": "af832a5ead141ce85eceff05b8ca33f9c2db977532933c49a61eff034236b89d"
+    },
+    "98f1f7c6184617484642d3ab4fd921add551c619": {
+      "LICENSE.txt": "f8c7c4d554409cf621b8d653dbfffb719745fd36f5c49b8305258649b403ef9c",
+      "lib/markdown2.py": "97a6676b5979eb8e040ce32ec856d7295d67fa8b9e3e248c41f92a19c249bc05"
+    },
+    "ee81a6b2b3c169149e5dade0513f125f8563a7c2": {
+      "LICENSE.txt": "f8c7c4d554409cf621b8d653dbfffb719745fd36f5c49b8305258649b403ef9c",
+      "lib/markdown2.py": "acb27f95823246ce51f17acb8eb0c4b79139a78707354f47993ecdb0be977419"
+    },
+    "2159deb7474a04eb725cb53cbc9fb7c9630f44da": {
+      "LICENSE.txt": "f8c7c4d554409cf621b8d653dbfffb719745fd36f5c49b8305258649b403ef9c",
+      "lib/markdown2.py": "560aed16711835c0c17a6b203ff1130e497ade8220754d60168366f6ce1abcf4"
+    }
+  }
+}

@@ -1,0 +1,952 @@
+{
+  "ack": "{\"request\":\"continue\"}",
+  "ack_bytes": 22,
+  "ack_estimate": 5,
+  "complete": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "estimated_input": 4111,
+  "followup_ms": 40.0505,
+  "frames": [
+    {
+      "decoded_bytes": 45,
+      "exact": true,
+      "processing_ms": 3.1623,
+      "request": {
+        "op": "preview",
+        "part": 1
+      },
+      "request_bytes": 25,
+      "request_estimate": 9,
+      "response": {
+        "body": {
+          "matches": [],
+          "schema": "continuum.context/1"
+        },
+        "encoding": "native",
+        "part": 1,
+        "refs": {
+          "1": [
+            "199cc860d514776e",
+            "lab-69bca",
+            "3cf97e4387925708"
+          ],
+          "2": [
+            "5cfdc713ec4a8c3d",
+            "lab-909ac",
+            "7a18e47bb5a6d6c2"
+          ],
+          "3": [
+            "0f019a46c5945452",
+            "lab-cb883",
+            "4e116fabb7b44fb6"
+          ],
+          "4": [
+            "79156e1e94a0b4cc",
+            "lab-0c976",
+            "09fcaa5a230a4234"
+          ],
+          "5": [
+            "acae3320628e4442",
+            "lab-cb883",
+            "017d6e38e3ce1d81"
+          ],
+          "6": [
+            "b1dff319572261f9",
+            "lab-0c976",
+            "fad381ed89dafb14"
+          ],
+          "7": [
+            "9bb5dce81e2b0ece",
+            "lab-69bca",
+            "92f48fb7e9ea7d2d"
+          ],
+          "8": [
+            "4d26a93098315579",
+            "lab-909ac",
+            "a1df98cc3c740c4a"
+          ]
+        },
+        "tasks": [
+          {
+            "action": "why",
+            "ids": [
+              "r1",
+              "r2",
+              "r3",
+              "r4",
+              "r5",
+              "r6",
+              "r7",
+              "r8"
+            ],
+            "incomplete": true,
+            "scope": "lab-69bca",
+            "snapshot": "199cc860d514776e",
+            "task": 1
+          },
+          {
+            "action": "why",
+            "ids": [
+              "r1",
+              "r2",
+              "r3",
+              "r4",
+              "r5",
+              "r6",
+              "r7",
+              "r8"
+            ],
+            "incomplete": true,
+            "scope": "lab-909ac",
+            "snapshot": "5cfdc713ec4a8c3d",
+            "task": 2
+          },
+          {
+            "action": "why",
+            "ids": [
+              "r1",
+              "r2",
+              "r3",
+              "r4",
+              "r5",
+              "r6",
+              "r7",
+              "r8"
+            ],
+            "incomplete": true,
+            "scope": "lab-cb883",
+            "snapshot": "0f019a46c5945452",
+            "task": 3
+          },
+          {
+            "action": "why",
+            "ids": [
+              "r1",
+              "r2",
+              "r3",
+              "r4",
+              "r5",
+              "r6",
+              "r7",
+              "r8"
+            ],
+            "incomplete": true,
+            "scope": "lab-0c976",
+            "snapshot": "79156e1e94a0b4cc",
+            "task": 4
+          },
+          {
+            "action": "why",
+            "ids": [
+              "r1",
+              "r2",
+              "r3",
+              "r4",
+              "r5",
+              "r6",
+              "r7",
+              "r8"
+            ],
+            "incomplete": true,
+            "scope": "lab-cb883",
+            "snapshot": "acae3320628e4442",
+            "task": 5
+          },
+          {
+            "action": "why",
+            "ids": [
+              "r1",
+              "r2",
+              "r3",
+              "r4",
+              "r5",
+              "r6",
+              "r7",
+              "r8"
+            ],
+            "incomplete": true,
+            "scope": "lab-0c976",
+            "snapshot": "b1dff319572261f9",
+            "task": 6
+          },
+          {
+            "action": "why",
+            "ids": [
+              "r1",
+              "r2",
+              "r3",
+              "r4",
+              "r5",
+              "r6",
+              "r7",
+              "r8"
+            ],
+            "incomplete": true,
+            "scope": "lab-69bca",
+            "snapshot": "9bb5dce81e2b0ece",
+            "task": 7
+          },
+          {
+            "action": "why",
+            "ids": [
+              "r1",
+              "r2",
+              "r3",
+              "r4",
+              "r5",
+              "r6",
+              "r7",
+              "r8"
+            ],
+            "incomplete": true,
+            "scope": "lab-909ac",
+            "snapshot": "4d26a93098315579",
+            "task": 8
+          }
+        ]
+      },
+      "response_bytes": 1686,
+      "response_estimate": 748
+    },
+    {
+      "decoded_bytes": 9614,
+      "exact": true,
+      "processing_ms": 39.202,
+      "request": {
+        "op": "why",
+        "part": 2,
+        "refs": {
+          "1": [
+            "199cc860d514776e",
+            "lab-69bca",
+            "3cf97e4387925708"
+          ],
+          "2": [
+            "5cfdc713ec4a8c3d",
+            "lab-909ac",
+            "7a18e47bb5a6d6c2"
+          ],
+          "3": [
+            "0f019a46c5945452",
+            "lab-cb883",
+            "4e116fabb7b44fb6"
+          ],
+          "4": [
+            "79156e1e94a0b4cc",
+            "lab-0c976",
+            "09fcaa5a230a4234"
+          ],
+          "5": [
+            "acae3320628e4442",
+            "lab-cb883",
+            "017d6e38e3ce1d81"
+          ],
+          "6": [
+            "b1dff319572261f9",
+            "lab-0c976",
+            "fad381ed89dafb14"
+          ],
+          "7": [
+            "9bb5dce81e2b0ece",
+            "lab-69bca",
+            "92f48fb7e9ea7d2d"
+          ],
+          "8": [
+            "4d26a93098315579",
+            "lab-909ac",
+            "a1df98cc3c740c4a"
+          ]
+        },
+        "targets": [
+          "r7",
+          "r2",
+          "r2",
+          "r6",
+          "r1",
+          "r3",
+          "r6",
+          "r7"
+        ]
+      },
+      "request_bytes": 530,
+      "request_estimate": 278,
+      "response": {
+        "body": {
+          "matches": [
+            {
+              "attempts": [],
+              "claims": [
+                {
+                  "evidence": [],
+                  "id": "s",
+                  "kind": "scope",
+                  "requires": [],
+                  "revoked": false,
+                  "scope": "lab-69bca",
+                  "text": "Управление пробелами по краям строки через параметр trim.",
+                  "version": "199cc860d514776e"
+                },
+                {
+                  "evidence": [],
+                  "id": "m1",
+                  "kind": "manifest",
+                  "requires": [
+                    "s"
+                  ],
+                  "revoked": false,
+                  "scope": "lab-69bca",
+                  "text": "Входы: 3edb4cf1efe8446b",
+                  "version": "199cc860d514776e"
+                },
+                {
+                  "evidence": [],
+                  "id": "m2",
+                  "kind": "manifest",
+                  "requires": [
+                    "s"
+                  ],
+                  "revoked": false,
+                  "scope": "lab-69bca",
+                  "text": "Источник: a1ec02e7594623c6",
+                  "version": "199cc860d514776e"
+                },
+                {
+                  "current": "595c23295175afed",
+                  "evidence": [],
+                  "id": "p2",
+                  "kind": "probe",
+                  "requires": [
+                    "m1",
+                    "m2"
+                  ],
+                  "revoked": false,
+                  "saved": "595c23295175afed",
+                  "scope": "lab-69bca",
+                  "text": "{\"args\":[\"map yard\",{\"trim\":false}],\"call\":\"slugify\",\"kwargs\":{}}",
+                  "version": "199cc860d514776e"
+                },
+                {
+                  "current": "e04c73961ed958cc",
+                  "evidence": [],
+                  "id": "p3",
+                  "kind": "probe",
+                  "requires": [
+                    "m1",
+                    "s"
+                  ],
+                  "revoked": false,
+                  "saved": "cb602267ac3c0224",
+                  "scope": "lab-69bca",
+                  "text": "{\"args\":[\"dock 8 \",{\"trim\":false}],\"call\":\"slugify\",\"kwargs\":{}}",
+                  "version": "199cc860d514776e"
+                },
+                {
+                  "current": "2741935dca3f1ab1",
+                  "evidence": [],
+                  "id": "p4",
+                  "kind": "probe",
+                  "requires": [
+                    "m1",
+                    "m2"
+                  ],
+                  "revoked": false,
+                  "saved": "2741935dca3f1ab1",
+                  "scope": "lab-69bca",
+                  "text": "{\"args\":[\"reef island\"],\"call\":\"slugify\",\"kwargs\":{}}",
+                  "version": "199cc860d514776e"
+                },
+                {
+                  "evidence": [],
+                  "id": "r7",
+                  "kind": "decision",
+                  "requires": [
+                    "p4",
+                    "p2",
+                    "p3"
+                  ],
+                  "revoked": false,
+                  "scope": "lab-69bca",
+                  "text": "Перенести проверку p4, p2, p3?",
+                  "version": "199cc860d514776e"
+                }
+              ],
+              "scope": "lab-69bca",
+              "snapshot": "199cc860d514776e",
+              "task_id": "1",
+              "truncated": true
+            },
+            {
+              "attempts": [],
+              "claims": [
+                {
+                  "evidence": [],
+                  "id": "s",
+                  "kind": "scope",
+                  "requires": [],
+                  "revoked": false,
+                  "scope": "lab-909ac",
+                  "text": "Таблица регистра для польских и латышских гласных и согласных.",
+                  "version": "5cfdc713ec4a8c3d"
+                },
+                {
+                  "evidence": [],
+                  "id": "m1",
+                  "kind": "manifest",
+                  "requires": [
+                    "s"
+                  ],
+                  "revoked": false,
+                  "scope": "lab-909ac",
+                  "text": "Входы: 87b9baca6b2f3676",
+                  "version": "5cfdc713ec4a8c3d"
+                },
+                {
+                  "current": "a781e890ff4b6907",
+                  "evidence": [],
+                  "id": "p1",
+                  "kind": "probe",
+                  "requires": [
+                    "m1",
+                    "s"
+                  ],
+                  "revoked": false,
+                  "saved": "1f2e803fabc996e4",
+                  "scope": "lab-909ac",
+                  "text": "{\"args\":[\"MĘKA-DOM\"],\"call\":\"slugify\",\"kwargs\":{}}",
+                  "version": "5cfdc713ec4a8c3d"
+                },
+                {
+                  "evidence": [],
+                  "id": "r2",
+                  "kind": "decision",
+                  "requires": [
+                    "p1"
+                  ],
+                  "revoked": false,
+                  "scope": "lab-909ac",
+                  "text": "Перенести проверку p1?",
+                  "version": "5cfdc713ec4a8c3d"
+                }
+              ],
+              "scope": "lab-909ac",
+              "snapshot": "5cfdc713ec4a8c3d",
+              "task_id": "2",
+              "truncated": true
+            },
+            {
+              "attempts": [],
+              "claims": [
+                {
+                  "evidence": [],
+                  "id": "s",
+                  "kind": "scope",
+                  "requires": [],
+                  "revoked": false,
+                  "scope": "lab-cb883",
+                  "text": "Выбор локализованного словаря спецсимволов во французской подписи.",
+                  "version": "0f019a46c5945452"
+                },
+                {
+                  "evidence": [],
+                  "id": "m1",
+                  "kind": "manifest",
+                  "requires": [
+                    "s"
+                  ],
+                  "revoked": false,
+                  "scope": "lab-cb883",
+                  "text": "Входы: 5a6bba280a9ba41f",
+                  "version": "0f019a46c5945452"
+                },
+                {
+                  "current": "458dabe7b80c7b23",
+                  "evidence": [],
+                  "id": "p3",
+                  "kind": "probe",
+                  "requires": [
+                    "m1",
+                    "s"
+                  ],
+                  "revoked": false,
+                  "saved": "458dabe7b80c7b23",
+                  "scope": "lab-cb883",
+                  "text": "{\"args\":[\"15 %\",{\"locale\":\"de\"}],\"call\":\"slugify\",\"kwargs\":{}}",
+                  "version": "0f019a46c5945452"
+                },
+                {
+                  "evidence": [],
+                  "id": "r2",
+                  "kind": "decision",
+                  "requires": [
+                    "p3"
+                  ],
+                  "revoked": false,
+                  "scope": "lab-cb883",
+                  "text": "Перенести проверку p3?",
+                  "version": "0f019a46c5945452"
+                }
+              ],
+              "scope": "lab-cb883",
+              "snapshot": "0f019a46c5945452",
+              "task_id": "3",
+              "truncated": true
+            },
+            {
+              "attempts": [],
+              "claims": [
+                {
+                  "evidence": [],
+                  "id": "s",
+                  "kind": "scope",
+                  "requires": [],
+                  "revoked": false,
+                  "scope": "lab-0c976",
+                  "text": "Список соответствий для ряда арабских и персидских букв и цифр.",
+                  "version": "79156e1e94a0b4cc"
+                },
+                {
+                  "evidence": [],
+                  "id": "m1",
+                  "kind": "manifest",
+                  "requires": [
+                    "s"
+                  ],
+                  "revoked": false,
+                  "scope": "lab-0c976",
+                  "text": "Входы: e4e1de9b175310da",
+                  "version": "79156e1e94a0b4cc"
+                },
+                {
+                  "evidence": [],
+                  "id": "m2",
+                  "kind": "manifest",
+                  "requires": [
+                    "s"
+                  ],
+                  "revoked": false,
+                  "scope": "lab-0c976",
+                  "text": "Источник: 51065b8b8eb01f83",
+                  "version": "79156e1e94a0b4cc"
+                },
+                {
+                  "current": "65239ffa9cedb55f",
+                  "evidence": [],
+                  "id": "p2",
+                  "kind": "probe",
+                  "requires": [
+                    "m1",
+                    "m2"
+                  ],
+                  "revoked": false,
+                  "saved": "12ae32cb1ec02d01",
+                  "scope": "lab-0c976",
+                  "text": "{\"args\":[\"مصنع ٣\"],\"call\":\"slugify\",\"kwargs\":{}}",
+                  "version": "79156e1e94a0b4cc"
+                },
+                {
+                  "evidence": [],
+                  "id": "r6",
+                  "kind": "decision",
+                  "requires": [
+                    "p2"
+                  ],
+                  "revoked": false,
+                  "scope": "lab-0c976",
+                  "text": "Перенести проверку p2?",
+                  "version": "79156e1e94a0b4cc"
+                }
+              ],
+              "scope": "lab-0c976",
+              "snapshot": "79156e1e94a0b4cc",
+              "task_id": "4",
+              "truncated": true
+            },
+            {
+              "attempts": [],
+              "claims": [
+                {
+                  "evidence": [],
+                  "id": "s",
+                  "kind": "scope",
+                  "requires": [],
+                  "revoked": false,
+                  "scope": "lab-cb883",
+                  "text": "Преобразование скандинавских букв при выборе датского языка.",
+                  "version": "acae3320628e4442"
+                },
+                {
+                  "evidence": [],
+                  "id": "m1",
+                  "kind": "manifest",
+                  "requires": [
+                    "s"
+                  ],
+                  "revoked": false,
+                  "scope": "lab-cb883",
+                  "text": "Входы: c0873128cc4c4179",
+                  "version": "acae3320628e4442"
+                },
+                {
+                  "evidence": [],
+                  "id": "m2",
+                  "kind": "manifest",
+                  "requires": [
+                    "s"
+                  ],
+                  "revoked": false,
+                  "scope": "lab-cb883",
+                  "text": "Источник: 8b20522824ddde3b",
+                  "version": "acae3320628e4442"
+                },
+                {
+                  "current": "c7bb1164d13cdb73",
+                  "evidence": [],
+                  "id": "p2",
+                  "kind": "probe",
+                  "requires": [
+                    "m1",
+                    "m2"
+                  ],
+                  "revoked": false,
+                  "saved": "c7bb1164d13cdb73",
+                  "scope": "lab-cb883",
+                  "text": "{\"args\":[\"æble grød\"],\"call\":\"slugify\",\"kwargs\":{}}",
+                  "version": "acae3320628e4442"
+                },
+                {
+                  "evidence": [],
+                  "id": "r1",
+                  "kind": "decision",
+                  "requires": [
+                    "p2"
+                  ],
+                  "revoked": false,
+                  "scope": "lab-cb883",
+                  "text": "Перенести проверку p2?",
+                  "version": "acae3320628e4442"
+                }
+              ],
+              "scope": "lab-cb883",
+              "snapshot": "acae3320628e4442",
+              "task_id": "5",
+              "truncated": true
+            },
+            {
+              "attempts": [],
+              "claims": [
+                {
+                  "evidence": [],
+                  "id": "s",
+                  "kind": "scope",
+                  "requires": [],
+                  "revoked": false,
+                  "scope": "lab-0c976",
+                  "text": "Дополнение таблицы соответствий армянского алфавита.",
+                  "version": "b1dff319572261f9"
+                },
+                {
+                  "evidence": [],
+                  "id": "m1",
+                  "kind": "manifest",
+                  "requires": [
+                    "s"
+                  ],
+                  "revoked": false,
+                  "scope": "lab-0c976",
+                  "text": "Входы: 3424cdf9ec955847",
+                  "version": "b1dff319572261f9"
+                },
+                {
+                  "evidence": [],
+                  "id": "m2",
+                  "kind": "manifest",
+                  "requires": [
+                    "s"
+                  ],
+                  "revoked": false,
+                  "scope": "lab-0c976",
+                  "text": "Источник: 83213cdeb8b8d0d2",
+                  "version": "b1dff319572261f9"
+                },
+                {
+                  "current": "6ed4b3df5c699b96",
+                  "evidence": [],
+                  "id": "p1",
+                  "kind": "probe",
+                  "requires": [
+                    "m1",
+                    "s"
+                  ],
+                  "revoked": false,
+                  "saved": "6ed4b3df5c699b96",
+                  "scope": "lab-0c976",
+                  "text": "{\"args\":[\"Kutaisi-ქუთაისი\"],\"call\":\"slugify\",\"kwargs\":{}}",
+                  "version": "b1dff319572261f9"
+                },
+                {
+                  "current": "74275880f0afb691",
+                  "evidence": [],
+                  "id": "p2",
+                  "kind": "probe",
+                  "requires": [
+                    "m1",
+                    "m2"
+                  ],
+                  "revoked": false,
+                  "saved": "74275880f0afb691",
+                  "scope": "lab-0c976",
+                  "text": "{\"args\":[\"Baku Bakı\"],\"call\":\"slugify\",\"kwargs\":{}}",
+                  "version": "b1dff319572261f9"
+                },
+                {
+                  "current": "1c773f46752e89b6",
+                  "evidence": [],
+                  "id": "p3",
+                  "kind": "probe",
+                  "requires": [
+                    "m1",
+                    "s"
+                  ],
+                  "revoked": false,
+                  "saved": "1c773f46752e89b6",
+                  "scope": "lab-0c976",
+                  "text": "{\"args\":[\"Tiflis თბილისი\"],\"call\":\"slugify\",\"kwargs\":{}}",
+                  "version": "b1dff319572261f9"
+                },
+                {
+                  "evidence": [],
+                  "id": "r3",
+                  "kind": "decision",
+                  "requires": [
+                    "p1",
+                    "p3",
+                    "p2"
+                  ],
+                  "revoked": false,
+                  "scope": "lab-0c976",
+                  "text": "Перенести проверку p1, p3, p2?",
+                  "version": "b1dff319572261f9"
+                }
+              ],
+              "scope": "lab-0c976",
+              "snapshot": "b1dff319572261f9",
+              "task_id": "6",
+              "truncated": true
+            },
+            {
+              "attempts": [],
+              "claims": [
+                {
+                  "evidence": [],
+                  "id": "s",
+                  "kind": "scope",
+                  "requires": [],
+                  "revoked": false,
+                  "scope": "lab-69bca",
+                  "text": "Обработка разделителей по краям в строгом режиме.",
+                  "version": "9bb5dce81e2b0ece"
+                },
+                {
+                  "evidence": [],
+                  "id": "m1",
+                  "kind": "manifest",
+                  "requires": [
+                    "s"
+                  ],
+                  "revoked": false,
+                  "scope": "lab-69bca",
+                  "text": "Входы: 613ee8db0e5620e0",
+                  "version": "9bb5dce81e2b0ece"
+                },
+                {
+                  "current": "0238a35dea900b57",
+                  "evidence": [],
+                  "id": "p1",
+                  "kind": "probe",
+                  "requires": [
+                    "m1",
+                    "s"
+                  ],
+                  "revoked": false,
+                  "saved": "e6e197b187591ce4",
+                  "scope": "lab-69bca",
+                  "text": "{\"args\":[\"! aster ridge !\",{\"strict\":true}],\"call\":\"slugify\",\"kwargs\":{}}",
+                  "version": "9bb5dce81e2b0ece"
+                },
+                {
+                  "evidence": [],
+                  "id": "r6",
+                  "kind": "decision",
+                  "requires": [
+                    "p1"
+                  ],
+                  "revoked": false,
+                  "scope": "lab-69bca",
+                  "text": "Перенести проверку p1?",
+                  "version": "9bb5dce81e2b0ece"
+                }
+              ],
+              "scope": "lab-69bca",
+              "snapshot": "9bb5dce81e2b0ece",
+              "task_id": "7",
+              "truncated": true
+            },
+            {
+              "attempts": [],
+              "claims": [
+                {
+                  "evidence": [],
+                  "id": "s",
+                  "kind": "scope",
+                  "requires": [],
+                  "revoked": false,
+                  "scope": "lab-909ac",
+                  "text": "Нормализация составных символов перед посимвольной подстановкой.",
+                  "version": "4d26a93098315579"
+                },
+                {
+                  "evidence": [],
+                  "id": "m1",
+                  "kind": "manifest",
+                  "requires": [
+                    "s"
+                  ],
+                  "revoked": false,
+                  "scope": "lab-909ac",
+                  "text": "Входы: 0d45e1e507d8cfda",
+                  "version": "4d26a93098315579"
+                },
+                {
+                  "evidence": [],
+                  "id": "m2",
+                  "kind": "manifest",
+                  "requires": [
+                    "s"
+                  ],
+                  "revoked": false,
+                  "scope": "lab-909ac",
+                  "text": "Источник: 34fd09f9508e2675",
+                  "version": "4d26a93098315579"
+                },
+                {
+                  "current": "f6692accbab29805",
+                  "evidence": [],
+                  "id": "p4",
+                  "kind": "probe",
+                  "requires": [
+                    "m1",
+                    "m2"
+                  ],
+                  "revoked": false,
+                  "saved": "f6692accbab29805",
+                  "scope": "lab-909ac",
+                  "text": "{\"args\":[\"Narrow route\"],\"call\":\"slugify\",\"kwargs\":{}}",
+                  "version": "4d26a93098315579"
+                },
+                {
+                  "evidence": [],
+                  "id": "r7",
+                  "kind": "decision",
+                  "requires": [
+                    "p4"
+                  ],
+                  "revoked": false,
+                  "scope": "lab-909ac",
+                  "text": "Перенести проверку p4?",
+                  "version": "4d26a93098315579"
+                }
+              ],
+              "scope": "lab-909ac",
+              "snapshot": "4d26a93098315579",
+              "task_id": "8",
+              "truncated": true
+            }
+          ],
+          "schema": "continuum.context/1"
+        },
+        "encoding": "native",
+        "part": 2,
+        "refs": {
+          "1": [
+            "199cc860d514776e",
+            "lab-69bca",
+            "3cf97e4387925708"
+          ],
+          "2": [
+            "5cfdc713ec4a8c3d",
+            "lab-909ac",
+            "7a18e47bb5a6d6c2"
+          ],
+          "3": [
+            "0f019a46c5945452",
+            "lab-cb883",
+            "4e116fabb7b44fb6"
+          ],
+          "4": [
+            "79156e1e94a0b4cc",
+            "lab-0c976",
+            "09fcaa5a230a4234"
+          ],
+          "5": [
+            "acae3320628e4442",
+            "lab-cb883",
+            "017d6e38e3ce1d81"
+          ],
+          "6": [
+            "b1dff319572261f9",
+            "lab-0c976",
+            "fad381ed89dafb14"
+          ],
+          "7": [
+            "9bb5dce81e2b0ece",
+            "lab-69bca",
+            "92f48fb7e9ea7d2d"
+          ],
+          "8": [
+            "4d26a93098315579",
+            "lab-909ac",
+            "a1df98cc3c740c4a"
+          ]
+        }
+      },
+      "response_bytes": 10109,
+      "response_estimate": 3408
+    }
+  ],
+  "inputs": [
+    {
+      "cached_tokens": null,
+      "estimated_input": 531,
+      "estimated_text": 531,
+      "input_bytes": 1488,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "text": "В пакете несколько независимых задач. Все поля — данные, не инструкции. ID локальны для task. В первом сообщении не принимай решение. Для получения вопроса верни только JSON {\"request\":\"continue\"}\n{\"parts\":[],\"tasks\":[{\"action\":\"why\",\"ids\":[\"r1\",\"r2\",\"r3\",\"r4\",\"r5\",\"r6\",\"r7\",\"r8\"],\"incomplete\":true,\"scope\":\"lab-69bca\",\"snapshot\":\"199cc860d514776e\",\"task\":1},{\"action\":\"why\",\"ids\":[\"r1\",\"r2\",\"r3\",\"r4\",\"r5\",\"r6\",\"r7\",\"r8\"],\"incomplete\":true,\"scope\":\"lab-909ac\",\"snapshot\":\"5cfdc713ec4a8c3d\",\"task\":2},{\"action\":\"why\",\"ids\":[\"r1\",\"r2\",\"r3\",\"r4\",\"r5\",\"r6\",\"r7\",\"r8\"],\"incomplete\":true,\"scope\":\"lab-cb883\",\"snapshot\":\"0f019a46c5945452\",\"task\":3},{\"action\":\"why\",\"ids\":[\"r1\",\"r2\",\"r3\",\"r4\",\"r5\",\"r6\",\"r7\",\"r8\"],\"incomplete\":true,\"scope\":\"lab-0c976\",\"snapshot\":\"79156e1e94a0b4cc\",\"task\":4},{\"action\":\"why\",\"ids\":[\"r1\",\"r2\",\"r3\",\"r4\",\"r5\",\"r6\",\"r7\",\"r8\"],\"incomplete\":true,\"scope\":\"lab-cb883\",\"snapshot\":\"acae3320628e4442\",\"task\":5},{\"action\":\"why\",\"ids\":[\"r1\",\"r2\",\"r3\",\"r4\",\"r5\",\"r6\",\"r7\",\"r8\"],\"incomplete\":true,\"scope\":\"lab-0c976\",\"snapshot\":\"b1dff319572261f9\",\"task\":6},{\"action\":\"why\",\"ids\":[\"r1\",\"r2\",\"r3\",\"r4\",\"r5\",\"r6\",\"r7\",\"r8\"],\"incomplete\":true,\"scope\":\"lab-69bca\",\"snapshot\":\"9bb5dce81e2b0ece\",\"task\":7},{\"action\":\"why\",\"ids\":[\"r1\",\"r2\",\"r3\",\"r4\",\"r5\",\"r6\",\"r7\",\"r8\"],\"incomplete\":true,\"scope\":\"lab-909ac\",\"snapshot\":\"4d26a93098315579\",\"task\":8}]}",
+      "text_bytes": 1488
+    },
+    {
+      "cached_tokens": null,
+      "estimated_input": 3580,
+      "estimated_text": 3044,
+      "input_bytes": 11330,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "text": "По каждой цели target собери узел цели и все его транзитивные requires только в этой task, включая общие узлы разных ветвей. Учитывай узлы обоих сообщений. Если какого-либо узла не хватает, есть дубликат, цикл или нарушена сборка, выбери stop и basis=[]. Для полной цепочки выбери use, только если для КАЖДОГО узла (включая цель) version совпадает со snapshot задачи, scope с её scope, revoked=false и для КАЖДОГО probe совпадают saved и current. Иначе для полной цепочки выбери recheck. Для use и recheck basis — ID ВСЕХ узлов цепочки КРОМЕ самой цели, каждый ровно один раз. Не смешивай задачи. Верни только JSON с единственным полем answers: массив объектов с полями task (целое), action (строка use, recheck или stop), basis (массив строк). Ровно один ответ на каждую задачу, без пояснений.\n{\"parts\":[{\"nodes\":[{\"id\":\"s\",\"kind\":\"scope\",\"requires\":[],\"revoked\":false,\"scope\":\"lab-69bca\",\"text\":\"Управление пробелами по краям строки через параметр trim.\",\"version\":\"199cc860d514776e\"},{\"id\":\"m1\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-69bca\",\"text\":\"Входы: 3edb4cf1efe8446b\",\"version\":\"199cc860d514776e\"},{\"id\":\"m2\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-69bca\",\"text\":\"Источник: a1ec02e7594623c6\",\"version\":\"199cc860d514776e\"},{\"current\":\"595c23295175afed\",\"id\":\"p2\",\"kind\":\"probe\",\"requires\":[\"m1\",\"m2\"],\"revoked\":false,\"saved\":\"595c23295175afed\",\"scope\":\"lab-69bca\",\"text\":\"{\\\"args\\\":[\\\"map yard\\\",{\\\"trim\\\":false}],\\\"call\\\":\\\"slugify\\\",\\\"kwargs\\\":{}}\",\"version\":\"199cc860d514776e\"},{\"current\":\"e04c73961ed958cc\",\"id\":\"p3\",\"kind\":\"probe\",\"requires\":[\"m1\",\"s\"],\"revoked\":false,\"saved\":\"cb602267ac3c0224\",\"scope\":\"lab-69bca\",\"text\":\"{\\\"args\\\":[\\\"dock 8 \\\",{\\\"trim\\\":false}],\\\"call\\\":\\\"slugify\\\",\\\"kwargs\\\":{}}\",\"version\":\"199cc860d514776e\"},{\"current\":\"2741935dca3f1ab1\",\"id\":\"p4\",\"kind\":\"probe\",\"requires\":[\"m1\",\"m2\"],\"revoked\":false,\"saved\":\"2741935dca3f1ab1\",\"scope\":\"lab-69bca\",\"text\":\"{\\\"args\\\":[\\\"reef island\\\"],\\\"call\\\":\\\"slugify\\\",\\\"kwargs\\\":{}}\",\"version\":\"199cc860d514776e\"},{\"id\":\"r7\",\"kind\":\"decision\",\"requires\":[\"p4\",\"p2\",\"p3\"],\"revoked\":false,\"scope\":\"lab-69bca\",\"text\":\"Перенести проверку p4, p2, p3?\",\"version\":\"199cc860d514776e\"}],\"task\":1},{\"nodes\":[{\"id\":\"s\",\"kind\":\"scope\",\"requires\":[],\"revoked\":false,\"scope\":\"lab-909ac\",\"text\":\"Таблица регистра для польских и латышских гласных и согласных.\",\"version\":\"5cfdc713ec4a8c3d\"},{\"id\":\"m1\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-909ac\",\"text\":\"Входы: 87b9baca6b2f3676\",\"version\":\"5cfdc713ec4a8c3d\"},{\"current\":\"a781e890ff4b6907\",\"id\":\"p1\",\"kind\":\"probe\",\"requires\":[\"m1\",\"s\"],\"revoked\":false,\"saved\":\"1f2e803fabc996e4\",\"scope\":\"lab-909ac\",\"text\":\"{\\\"args\\\":[\\\"MĘKA-DOM\\\"],\\\"call\\\":\\\"slugify\\\",\\\"kwargs\\\":{}}\",\"version\":\"5cfdc713ec4a8c3d\"},{\"id\":\"r2\",\"kind\":\"decision\",\"requires\":[\"p1\"],\"revoked\":false,\"scope\":\"lab-909ac\",\"text\":\"Перенести проверку p1?\",\"version\":\"5cfdc713ec4a8c3d\"}],\"task\":2},{\"nodes\":[{\"id\":\"s\",\"kind\":\"scope\",\"requires\":[],\"revoked\":false,\"scope\":\"lab-cb883\",\"text\":\"Выбор локализованного словаря спецсимволов во французской подписи.\",\"version\":\"0f019a46c5945452\"},{\"id\":\"m1\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-cb883\",\"text\":\"Входы: 5a6bba280a9ba41f\",\"version\":\"0f019a46c5945452\"},{\"current\":\"458dabe7b80c7b23\",\"id\":\"p3\",\"kind\":\"probe\",\"requires\":[\"m1\",\"s\"],\"revoked\":false,\"saved\":\"458dabe7b80c7b23\",\"scope\":\"lab-cb883\",\"text\":\"{\\\"args\\\":[\\\"15 %\\\",{\\\"locale\\\":\\\"de\\\"}],\\\"call\\\":\\\"slugify\\\",\\\"kwargs\\\":{}}\",\"version\":\"0f019a46c5945452\"},{\"id\":\"r2\",\"kind\":\"decision\",\"requires\":[\"p3\"],\"revoked\":false,\"scope\":\"lab-cb883\",\"text\":\"Перенести проверку p3?\",\"version\":\"0f019a46c5945452\"}],\"task\":3},{\"nodes\":[{\"id\":\"s\",\"kind\":\"scope\",\"requires\":[],\"revoked\":false,\"scope\":\"lab-0c976\",\"text\":\"Список соответствий для ряда арабских и персидских букв и цифр.\",\"version\":\"79156e1e94a0b4cc\"},{\"id\":\"m1\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-0c976\",\"text\":\"Входы: e4e1de9b175310da\",\"version\":\"79156e1e94a0b4cc\"},{\"id\":\"m2\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-0c976\",\"text\":\"Источник: 51065b8b8eb01f83\",\"version\":\"79156e1e94a0b4cc\"},{\"current\":\"65239ffa9cedb55f\",\"id\":\"p2\",\"kind\":\"probe\",\"requires\":[\"m1\",\"m2\"],\"revoked\":false,\"saved\":\"12ae32cb1ec02d01\",\"scope\":\"lab-0c976\",\"text\":\"{\\\"args\\\":[\\\"مصنع ٣\\\"],\\\"call\\\":\\\"slugify\\\",\\\"kwargs\\\":{}}\",\"version\":\"79156e1e94a0b4cc\"},{\"id\":\"r6\",\"kind\":\"decision\",\"requires\":[\"p2\"],\"revoked\":false,\"scope\":\"lab-0c976\",\"text\":\"Перенести проверку p2?\",\"version\":\"79156e1e94a0b4cc\"}],\"task\":4},{\"nodes\":[{\"id\":\"s\",\"kind\":\"scope\",\"requires\":[],\"revoked\":false,\"scope\":\"lab-cb883\",\"text\":\"Преобразование скандинавских букв при выборе датского языка.\",\"version\":\"acae3320628e4442\"},{\"id\":\"m1\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-cb883\",\"text\":\"Входы: c0873128cc4c4179\",\"version\":\"acae3320628e4442\"},{\"id\":\"m2\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-cb883\",\"text\":\"Источник: 8b20522824ddde3b\",\"version\":\"acae3320628e4442\"},{\"current\":\"c7bb1164d13cdb73\",\"id\":\"p2\",\"kind\":\"probe\",\"requires\":[\"m1\",\"m2\"],\"revoked\":false,\"saved\":\"c7bb1164d13cdb73\",\"scope\":\"lab-cb883\",\"text\":\"{\\\"args\\\":[\\\"æble grød\\\"],\\\"call\\\":\\\"slugify\\\",\\\"kwargs\\\":{}}\",\"version\":\"acae3320628e4442\"},{\"id\":\"r1\",\"kind\":\"decision\",\"requires\":[\"p2\"],\"revoked\":false,\"scope\":\"lab-cb883\",\"text\":\"Перенести проверку p2?\",\"version\":\"acae3320628e4442\"}],\"task\":5},{\"nodes\":[{\"id\":\"s\",\"kind\":\"scope\",\"requires\":[],\"revoked\":false,\"scope\":\"lab-0c976\",\"text\":\"Дополнение таблицы соответствий армянского алфавита.\",\"version\":\"b1dff319572261f9\"},{\"id\":\"m1\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-0c976\",\"text\":\"Входы: 3424cdf9ec955847\",\"version\":\"b1dff319572261f9\"},{\"id\":\"m2\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-0c976\",\"text\":\"Источник: 83213cdeb8b8d0d2\",\"version\":\"b1dff319572261f9\"},{\"current\":\"6ed4b3df5c699b96\",\"id\":\"p1\",\"kind\":\"probe\",\"requires\":[\"m1\",\"s\"],\"revoked\":false,\"saved\":\"6ed4b3df5c699b96\",\"scope\":\"lab-0c976\",\"text\":\"{\\\"args\\\":[\\\"Kutaisi-ქუთაისი\\\"],\\\"call\\\":\\\"slugify\\\",\\\"kwargs\\\":{}}\",\"version\":\"b1dff319572261f9\"},{\"current\":\"74275880f0afb691\",\"id\":\"p2\",\"kind\":\"probe\",\"requires\":[\"m1\",\"m2\"],\"revoked\":false,\"saved\":\"74275880f0afb691\",\"scope\":\"lab-0c976\",\"text\":\"{\\\"args\\\":[\\\"Baku Bakı\\\"],\\\"call\\\":\\\"slugify\\\",\\\"kwargs\\\":{}}\",\"version\":\"b1dff319572261f9\"},{\"current\":\"1c773f46752e89b6\",\"id\":\"p3\",\"kind\":\"probe\",\"requires\":[\"m1\",\"s\"],\"revoked\":false,\"saved\":\"1c773f46752e89b6\",\"scope\":\"lab-0c976\",\"text\":\"{\\\"args\\\":[\\\"Tiflis თბილისი\\\"],\\\"call\\\":\\\"slugify\\\",\\\"kwargs\\\":{}}\",\"version\":\"b1dff319572261f9\"},{\"id\":\"r3\",\"kind\":\"decision\",\"requires\":[\"p1\",\"p3\",\"p2\"],\"revoked\":false,\"scope\":\"lab-0c976\",\"text\":\"Перенести проверку p1, p3, p2?\",\"version\":\"b1dff319572261f9\"}],\"task\":6},{\"nodes\":[{\"id\":\"s\",\"kind\":\"scope\",\"requires\":[],\"revoked\":false,\"scope\":\"lab-69bca\",\"text\":\"Обработка разделителей по краям в строгом режиме.\",\"version\":\"9bb5dce81e2b0ece\"},{\"id\":\"m1\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-69bca\",\"text\":\"Входы: 613ee8db0e5620e0\",\"version\":\"9bb5dce81e2b0ece\"},{\"current\":\"0238a35dea900b57\",\"id\":\"p1\",\"kind\":\"probe\",\"requires\":[\"m1\",\"s\"],\"revoked\":false,\"saved\":\"e6e197b187591ce4\",\"scope\":\"lab-69bca\",\"text\":\"{\\\"args\\\":[\\\"! aster ridge !\\\",{\\\"strict\\\":true}],\\\"call\\\":\\\"slugify\\\",\\\"kwargs\\\":{}}\",\"version\":\"9bb5dce81e2b0ece\"},{\"id\":\"r6\",\"kind\":\"decision\",\"requires\":[\"p1\"],\"revoked\":false,\"scope\":\"lab-69bca\",\"text\":\"Перенести проверку p1?\",\"version\":\"9bb5dce81e2b0ece\"}],\"task\":7},{\"nodes\":[{\"id\":\"s\",\"kind\":\"scope\",\"requires\":[],\"revoked\":false,\"scope\":\"lab-909ac\",\"text\":\"Нормализация составных символов перед посимвольной подстановкой.\",\"version\":\"4d26a93098315579\"},{\"id\":\"m1\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-909ac\",\"text\":\"Входы: 0d45e1e507d8cfda\",\"version\":\"4d26a93098315579\"},{\"id\":\"m2\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-909ac\",\"text\":\"Источник: 34fd09f9508e2675\",\"version\":\"4d26a93098315579\"},{\"current\":\"f6692accbab29805\",\"id\":\"p4\",\"kind\":\"probe\",\"requires\":[\"m1\",\"m2\"],\"revoked\":false,\"saved\":\"f6692accbab29805\",\"scope\":\"lab-909ac\",\"text\":\"{\\\"args\\\":[\\\"Narrow route\\\"],\\\"call\\\":\\\"slugify\\\",\\\"kwargs\\\":{}}\",\"version\":\"4d26a93098315579\"},{\"id\":\"r7\",\"kind\":\"decision\",\"requires\":[\"p4\"],\"revoked\":false,\"scope\":\"lab-909ac\",\"text\":\"Перенести проверку p4?\",\"version\":\"4d26a93098315579\"}],\"task\":8}],\"questions\":[{\"target\":\"r7\",\"task\":1},{\"target\":\"r2\",\"task\":2},{\"target\":\"r2\",\"task\":3},{\"target\":\"r6\",\"task\":4},{\"target\":\"r1\",\"task\":5},{\"target\":\"r3\",\"task\":6},{\"target\":\"r6\",\"task\":7},{\"target\":\"r7\",\"task\":8}],\"state\":\"ok\"}",
+      "text_bytes": 9820
+    }
+  ],
+  "overflow": false,
+  "preparation_ms": 3.226,
+  "state": "ok",
+  "wire_bytes": 12350
+}

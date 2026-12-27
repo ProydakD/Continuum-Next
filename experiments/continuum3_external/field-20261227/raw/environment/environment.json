@@ -1,0 +1,30 @@
+{
+  "clock": {
+    "implementation": "QueryPerformanceCounter()",
+    "resolution_s": 1e-07
+  },
+  "dependencies": {
+    "certifi": "2026.11.20",
+    "charset-normalizer": "3.5.3",
+    "idna": "3.22",
+    "regex": "2026.12.28",
+    "requests": "2.34.2",
+    "tiktoken": "0.12.0",
+    "urllib3": "2.8.1"
+  },
+  "engine": "CPython",
+  "git": "c853099725d0c320210fe4efa4dac33869977eb6",
+  "ide": "get_repositories(projectPath): project not open; Git/CLI fallback",
+  "local_estimator": "o200k_base, ordinary text, not model usage",
+  "machine": "AMD64",
+  "memory_writes": false,
+  "os_release": "11",
+  "platform": "Windows",
+  "python": "3.12.7",
+  "sqlite": "3.45.3",
+  "tools": {
+    "git": "git version 2.47.1.windows.1",
+    "node": "v24.15.0"
+  },
+  "utc": "2026-12-27T09:22:42.573Z"
+}

@@ -1,0 +1,454 @@
+{
+  "family": "slugify",
+  "split": "heldout",
+  "role": "heldout",
+  "domain": "URL label transliteration",
+  "url": "https://github.com/simov/slugify",
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "screened": "2026-12-27",
+  "head_at_screen": "8d8c538c53ddf5c1023c8b4769681bb53877746b",
+  "roots": [
+    "5c24e492621616a6abaef1b3de993f29aa4f175d"
+  ],
+  "events": [
+    {
+      "event": "0f38cdd0f83b",
+      "target_index": 0,
+      "kind": "locale",
+      "summary": "Преобразование скандинавских букв при выборе датского языка.",
+      "inputs": [
+        {
+          "call": "slugify",
+          "args": [
+            "Ålborg Øst",
+            {
+              "locale": "no"
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "æble grød"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "Lørdag",
+            {
+              "lower": true
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "Danish shelf"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "bbf3e0f2c1aaa362af8d86d73351d1ba66e98b4f",
+      "old_sha": "fbe6996b23c8c711aa1e799e587722d996c00fa8",
+      "commit_date": "2021-07-27",
+      "changed": [
+        "slugify.js"
+      ]
+    },
+    {
+      "event": "58ed6bf23558",
+      "target_index": 2,
+      "kind": "lexicon",
+      "summary": "Дополнение таблицы соответствий армянского алфавита.",
+      "inputs": [
+        {
+          "call": "slugify",
+          "args": [
+            "Kutaisi-ქუთაისი"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "Baku Bakı"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "Tiflis თბილისი"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "Yerevan 17"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "567954a03e2183562be361fafc782cf4a50788b5",
+      "old_sha": "7c2da34c34158ced4babf9cbab46e0738bef5614",
+      "commit_date": "2021-06-05",
+      "changed": [
+        "slugify.js"
+      ]
+    },
+    {
+      "event": "6869e7cb6638",
+      "target_index": 6,
+      "kind": "format",
+      "summary": "Управление пробелами по краям строки через параметр trim.",
+      "inputs": [
+        {
+          "call": "slugify",
+          "args": [
+            "  windy port  ",
+            {
+              "trim": false
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "map yard",
+            {
+              "trim": false
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "dock 8 ",
+            {
+              "trim": false
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "reef island"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "6e6ccd6e7cf206b552f70587e01fde4d2d4ae8da",
+      "old_sha": "b1eae14300e6c15baa75d73955c14f30ebf7a46c",
+      "commit_date": "2021-06-16",
+      "changed": [
+        "slugify.js"
+      ]
+    },
+    {
+      "event": "839c33d7ff8c",
+      "target_index": 1,
+      "kind": "case",
+      "summary": "Таблица регистра для польских и латышских гласных и согласных.",
+      "inputs": [
+        {
+          "call": "slugify",
+          "args": [
+            "MĘKA-DOM"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "Īss Ūdens",
+            {
+              "lower": true
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "Ķirbis!"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "Dry-run"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "8d8c538c53ddf5c1023c8b4769681bb53877746b",
+      "old_sha": "29e903d2a0fb4460e2af375aadabcdd3b54777fc",
+      "commit_date": "2026-06-29",
+      "changed": [
+        "slugify.js"
+      ]
+    },
+    {
+      "event": "a2c1de1bac52",
+      "target_index": 5,
+      "kind": "format",
+      "summary": "Обработка разделителей по краям в строгом режиме.",
+      "inputs": [
+        {
+          "call": "slugify",
+          "args": [
+            "! aster ridge !",
+            {
+              "strict": true
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "!orbit relay",
+            {
+              "strict": true
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "plain path",
+            {
+              "strict": true
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "river edge"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "f7a91b6823ffb40fe3a2f475d00fe913598b926c",
+      "old_sha": "6004784074a3883b2463c0e8d742dd077a9e2995",
+      "commit_date": "2021-05-11",
+      "changed": [
+        "slugify.js"
+      ]
+    },
+    {
+      "event": "cdb86539204f",
+      "target_index": 1,
+      "kind": "locale",
+      "summary": "Выбор локализованного словаря спецсимволов во французской подписи.",
+      "inputs": [
+        {
+          "call": "slugify",
+          "args": [
+            "grain & sel",
+            {
+              "locale": "fr"
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "ciel | mer",
+            {
+              "locale": "fr"
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "15 %",
+            {
+              "locale": "de"
+            }
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "forest path"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "9a9288f3385c926091a4262415471ef65955f2c7",
+      "old_sha": "d2646e97cf1bb3784b38dbf7ca4a45b1a925b110",
+      "commit_date": "2021-02-21",
+      "changed": [
+        "slugify.js"
+      ]
+    },
+    {
+      "event": "e856ecc3f7b2",
+      "target_index": 5,
+      "kind": "lexicon",
+      "summary": "Список соответствий для ряда арабских и персидских букв и цифр.",
+      "inputs": [
+        {
+          "call": "slugify",
+          "args": [
+            "کار ۴۲"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "مصنع ٣"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "كتب مشتری"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "Index 31"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "a7556e603e31236b07328769c7e1c42bdacd4de2",
+      "old_sha": "1142e000f2b99552afb13d4118acbc25177df140",
+      "commit_date": "2021-10-04",
+      "changed": [
+        "slugify.js"
+      ]
+    },
+    {
+      "event": "f501f46414f1",
+      "target_index": 6,
+      "kind": "case",
+      "summary": "Нормализация составных символов перед посимвольной подстановкой.",
+      "inputs": [
+        {
+          "call": "slugify",
+          "args": [
+            "café crème"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "niño azul"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "Fußweg Drei"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "slugify",
+          "args": [
+            "Narrow route"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "2df63f965aaf63844a51d3c3fab7704d83a31877",
+      "old_sha": "3afca8c0c7ba9abcc49285b0dd8ed054993575e5",
+      "commit_date": "2021-03-20",
+      "changed": [
+        "slugify.js"
+      ]
+    }
+  ],
+  "files": {
+    "29e903d2a0fb4460e2af375aadabcdd3b54777fc": {
+      "LICENSE": "8df3c23e3dfffa0d3d41c59fae5741ea3e2c50eb19c52a5d8912a68fdba554c2",
+      "slugify.js": "3b47b6f184ae98e958de5bd95a2cf6c8f82c84c6484188a54e204c63d2540696"
+    },
+    "8d8c538c53ddf5c1023c8b4769681bb53877746b": {
+      "LICENSE": "8df3c23e3dfffa0d3d41c59fae5741ea3e2c50eb19c52a5d8912a68fdba554c2",
+      "slugify.js": "e0e3255f157ba54ae1ad4c36836beffb08dd26dd81fa397a5b2cf191fa22e7fb"
+    },
+    "1142e000f2b99552afb13d4118acbc25177df140": {
+      "LICENSE": "8df3c23e3dfffa0d3d41c59fae5741ea3e2c50eb19c52a5d8912a68fdba554c2",
+      "slugify.js": "26e9e19bb56b81b7c1596e736f19ada9f459f740c0971445828bcacc718bfba2"
+    },
+    "a7556e603e31236b07328769c7e1c42bdacd4de2": {
+      "LICENSE": "8df3c23e3dfffa0d3d41c59fae5741ea3e2c50eb19c52a5d8912a68fdba554c2",
+      "slugify.js": "fc076755ff674fa3e227d926068c1b85b6ab00191592db3073a42472fbc22e28"
+    },
+    "fbe6996b23c8c711aa1e799e587722d996c00fa8": {
+      "LICENSE": "8df3c23e3dfffa0d3d41c59fae5741ea3e2c50eb19c52a5d8912a68fdba554c2",
+      "slugify.js": "619c95b0702c05ca720784cb9aef0067d2916b45a00ca04d08629c0bcda4abdc"
+    },
+    "bbf3e0f2c1aaa362af8d86d73351d1ba66e98b4f": {
+      "LICENSE": "8df3c23e3dfffa0d3d41c59fae5741ea3e2c50eb19c52a5d8912a68fdba554c2",
+      "slugify.js": "26e9e19bb56b81b7c1596e736f19ada9f459f740c0971445828bcacc718bfba2"
+    },
+    "b1eae14300e6c15baa75d73955c14f30ebf7a46c": {
+      "LICENSE": "8df3c23e3dfffa0d3d41c59fae5741ea3e2c50eb19c52a5d8912a68fdba554c2",
+      "slugify.js": "e9c8d2d1c551f39af43375d43c54dd8dfd148ee9663213f0adba9aa7f79f20d0"
+    },
+    "6e6ccd6e7cf206b552f70587e01fde4d2d4ae8da": {
+      "LICENSE": "8df3c23e3dfffa0d3d41c59fae5741ea3e2c50eb19c52a5d8912a68fdba554c2",
+      "slugify.js": "619c95b0702c05ca720784cb9aef0067d2916b45a00ca04d08629c0bcda4abdc"
+    },
+    "7c2da34c34158ced4babf9cbab46e0738bef5614": {
+      "LICENSE": "8df3c23e3dfffa0d3d41c59fae5741ea3e2c50eb19c52a5d8912a68fdba554c2",
+      "slugify.js": "9141a9f131e57aa7ba05b1257598b93ef3f6ce7756716791b55bf16844427bc1"
+    },
+    "567954a03e2183562be361fafc782cf4a50788b5": {
+      "LICENSE": "8df3c23e3dfffa0d3d41c59fae5741ea3e2c50eb19c52a5d8912a68fdba554c2",
+      "slugify.js": "e9c8d2d1c551f39af43375d43c54dd8dfd148ee9663213f0adba9aa7f79f20d0"
+    },
+    "6004784074a3883b2463c0e8d742dd077a9e2995": {
+      "LICENSE": "8df3c23e3dfffa0d3d41c59fae5741ea3e2c50eb19c52a5d8912a68fdba554c2",
+      "slugify.js": "01e51c95a83e6ab92357fa34d11bd469dd749e5d41e0c3da3e7b143ba9427cfc"
+    },
+    "f7a91b6823ffb40fe3a2f475d00fe913598b926c": {
+      "LICENSE": "8df3c23e3dfffa0d3d41c59fae5741ea3e2c50eb19c52a5d8912a68fdba554c2",
+      "slugify.js": "9141a9f131e57aa7ba05b1257598b93ef3f6ce7756716791b55bf16844427bc1"
+    },
+    "3afca8c0c7ba9abcc49285b0dd8ed054993575e5": {
+      "LICENSE": "8df3c23e3dfffa0d3d41c59fae5741ea3e2c50eb19c52a5d8912a68fdba554c2",
+      "slugify.js": "72d391bdfd6ca8304738603aeb247301ba19096e1aa8f24628a8b724d32526d3"
+    },
+    "2df63f965aaf63844a51d3c3fab7704d83a31877": {
+      "LICENSE": "8df3c23e3dfffa0d3d41c59fae5741ea3e2c50eb19c52a5d8912a68fdba554c2",
+      "slugify.js": "81a29429eb9d155a0e4c64bdc4632a27471e24ea2b24024ca4311db07d61f75a"
+    },
+    "d2646e97cf1bb3784b38dbf7ca4a45b1a925b110": {
+      "LICENSE": "8df3c23e3dfffa0d3d41c59fae5741ea3e2c50eb19c52a5d8912a68fdba554c2",
+      "slugify.js": "7722b277b19cce127238e4851e30ea88113f7fa3683966182735d414d33920ea"
+    },
+    "9a9288f3385c926091a4262415471ef65955f2c7": {
+      "LICENSE": "8df3c23e3dfffa0d3d41c59fae5741ea3e2c50eb19c52a5d8912a68fdba554c2",
+      "slugify.js": "ef5f46c15bb3d44ea74d1394097f6907a6917776e48695a050bc8ae014772dad"
+    }
+  }
+}

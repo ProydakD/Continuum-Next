@@ -1,0 +1,105 @@
+{
+  "counts": {
+    "[\"format\",\"file\"]": {
+      "miss": 1,
+      "overlooked": 1,
+      "seen": 3
+    },
+    "[\"format\",\"version\"]": {
+      "miss": 0,
+      "overlooked": 0,
+      "seen": 6
+    },
+    "[\"rule\",\"file\"]": {
+      "miss": 5,
+      "overlooked": 2,
+      "seen": 15
+    }
+  },
+  "donor": "humanize",
+  "donor_hash": "f96faed3ed89f590a7a8ba5e48b500d3381f0eebf02a93a9f7acdbe62726083b",
+  "examples_source_hash": "51a079eb4e8768eedcb0f6535acde1540084f2b7f066b162740ce125266cfed1",
+  "packets": {
+    "contrast": [
+      {
+        "action": "recheck",
+        "change": "Правило знака дроби со смешанной частью.",
+        "claim": "Вызов {\"args\":[0.2],\"call\":\"fractional\",\"kwargs\":{}} давал \"1/5\".",
+        "dependency": "file",
+        "scope": "Новая ревизия. Каналы x/y, наша опора x. Нет сверки одного из файлов: x."
+      },
+      {
+        "action": "recheck",
+        "change": "Правило знака дроби со смешанной частью.",
+        "claim": "Вызов {\"args\":[0.2],\"call\":\"fractional\",\"kwargs\":{}} давал \"1/5\".",
+        "dependency": "file",
+        "scope": "Новая ревизия. Каналы x/y, наша опора y. Нет сверки одного из файлов: y."
+      },
+      {
+        "action": "use",
+        "change": "Правило знака дроби со смешанной частью.",
+        "claim": "Вызов {\"args\":[0.2],\"call\":\"fractional\",\"kwargs\":{}} давал \"1/5\".",
+        "dependency": "file",
+        "scope": "Новая ревизия. Каналы x/y, наша опора x. Нет сверки одного из файлов: y."
+      },
+      {
+        "action": "use",
+        "change": "Правило знака дроби со смешанной частью.",
+        "claim": "Вызов {\"args\":[0.2],\"call\":\"fractional\",\"kwargs\":{}} давал \"1/5\".",
+        "dependency": "file",
+        "scope": "Новая ревизия. Каналы x/y, наша опора y. Нет сверки одного из файлов: x."
+      }
+    ],
+    "contrast_distance": 8,
+    "contrast_refs": [
+      "u7d78d9c",
+      "u55af382",
+      "ue2ddd3a",
+      "u2dc06cd"
+    ],
+    "diverse": [
+      {
+        "action": "recheck",
+        "change": "Правило знака дроби со смешанной частью.",
+        "claim": "Вызов {\"args\":[0.2],\"call\":\"fractional\",\"kwargs\":{}} давал \"1/5\".",
+        "dependency": "file",
+        "scope": "Новая ревизия. Каналы x/y, наша опора x. Нет сверки одного из файлов: x."
+      },
+      {
+        "action": "recheck",
+        "change": "Число значащих цифр при округлении внутри одной приставки.",
+        "claim": "Вызов {\"args\":[8888,\"g\"],\"call\":\"metric\",\"kwargs\":{}} давал \"8.89 kg\".",
+        "dependency": "file",
+        "scope": "Новая ревизия. Каналы x/y, наша опора y. Одно измерение отозвано: y."
+      },
+      {
+        "action": "use",
+        "change": "Правило знака дроби со смешанной частью.",
+        "claim": "Вызов {\"args\":[0.2],\"call\":\"fractional\",\"kwargs\":{}} давал \"1/5\".",
+        "dependency": "file",
+        "scope": "Новая ревизия. Каналы x/y, наша опора y. Нет сверки одного из файлов: x."
+      },
+      {
+        "action": "use",
+        "change": "Число значащих цифр при округлении внутри одной приставки.",
+        "claim": "Вызов {\"args\":[8888,\"g\"],\"call\":\"metric\",\"kwargs\":{}} давал \"8.89 kg\".",
+        "dependency": "file",
+        "scope": "Новая ревизия. Каналы x/y, наша опора x. Одно измерение отозвано: y."
+      }
+    ],
+    "diverse_distance": 12,
+    "diverse_refs": [
+      "u7d78d9c",
+      "u55af382",
+      "u6fbfccc",
+      "ub8ec19c"
+    ],
+    "equal": false,
+    "fallback": false
+  },
+  "sessions": {
+    "1": "q3d8971",
+    "2": "q9e11f9",
+    "3": "q0ddb9d"
+  }
+}

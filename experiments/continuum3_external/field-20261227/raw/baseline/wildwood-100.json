@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "revision": "c853099725d0c320210fe4efa4dac33869977eb6",
+  "inputs_sha256": "22db000924b8201335d7c23125f7630ccd988e766b37892c1b327ed02b944f20",
+  "scope": "Пересчёт по сохранённым scoped, read, outcomes и responses. Литералы взяты из файлов клиентов в указанной ревизии. Отдельно воспроизведено копирование с аналогом Book. Клиенты из fae365f и сессии модели заново не запускались.",
+  "traces_099": 12,
+  "clients": [
+    22,
+    33,
+    49,
+    64
+  ],
+  "fields": [
+    "recommended",
+    "ranked",
+    "snapshot",
+    "next_offset",
+    "observations",
+    "attempts",
+    "warnings",
+    "remaining_hypotheses"
+  ],
+  "pairs": 32,
+  "changed": 9,
+  "outcomes": {
+    "KeyError": 7,
+    "same": 23,
+    "TypeError": 1,
+    "result": 1
+  },
+  "costs": {
+    "call": {
+      "reruns": 32,
+      "miss": 0,
+      "extra": 23
+    },
+    "receipt": {
+      "reruns": 12,
+      "miss": 0,
+      "extra": 3
+    },
+    "literal": {
+      "reruns": 7,
+      "miss": 2,
+      "extra": 0
+    },
+    "a": {
+      "reruns": 7,
+      "miss": 3,
+      "extra": 1
+    },
+    "b": {
+      "reruns": 12,
+      "miss": 0,
+      "extra": 3
+    }
+  },
+  "missed_pairs": {
+    "call": [],
+    "receipt": [],
+    "literal": [
+      "33/ranked",
+      "33/remaining_hypotheses"
+    ],
+    "a": [
+      "33/remaining_hypotheses",
+      "64/ranked",
+      "64/snapshot"
+    ],
+    "b": []
+  },
+  "silent_copy_outside_32": {
+    "changed": true,
+    "keys_read": []
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "combined_experiment_required": false,
+  "distinct_heldout_events": 24,
+  "family_weights": "equal",
+  "heldout_families": {
+    "TinyColor": 8,
+    "python-markdown2": 8,
+    "slugify": 8
+  },
+  "ordered_counts": "candidate,control",
+  "product_permission": false,
+  "scope": "external_pilot_only",
+  "tracks": {
+    "A": {
+      "adequate": true,
+      "candidate": "contrast_targeted",
+      "control": "frequency_then_number",
+      "correct": [
+        59,
+        59
+      ],
+      "critical_events": 2,
+      "decision": "reject",
+      "eligible": 21,
+      "false_refusal": [
+        10,
+        12
+      ],
+      "guards": {
+        "distinct_examples": true,
+        "extra_benefit": false,
+        "no_more_false_refusals": true
+      },
+      "independent_events": 24,
+      "initial": [
+        52,
+        45
+      ],
+      "initial_critical": [
+        3,
+        7
+      ],
+      "n": 72,
+      "observed": {
+        "critical_pairs": {
+          "candidate": 2,
+          "control": 1
+        },
+        "events": 24,
+        "families": 3,
+        "macro": -2.3129646346357427e-18,
+        "omit_family": {
+          "TinyColor": -0.04166666666666667,
+          "python-markdown2": -0.020833333333333336,
+          "slugify": 0.0625
+        },
+        "pairs": 72,
+        "per_family": {
+          "TinyColor": 0.08333333333333333,
+          "python-markdown2": 0.041666666666666664,
+          "slugify": -0.125
+        },
+        "scope": "descriptive_only",
+        "track": "A",
+        "unit": "success_rate_difference",
+        "winning_families": 2
+      },
+      "threshold": 0.05,
+      "track": "A",
+      "valid": true
+    },
+    "B": {
+      "adequate": true,
+      "candidate": "joint",
+      "cold": -0.0054821096403171775,
+      "control": "full",
+      "critical_events": 0,
+      "decision": "reject",
+      "excess": [
+        66,
+        1008
+      ],
+      "fallback": 0,
+      "guards": {
+        "no_false_use": true,
+        "no_misses": true,
+        "vs_all": false
+      },
+      "independent_events": 24,
+      "measured_clients": [
+        786,
+        1728
+      ],
+      "n": 144,
+      "observed": {
+        "critical_pairs": {
+          "candidate": 0,
+          "control": 0
+        },
+        "events": 24,
+        "families": 3,
+        "macro": -0.16881491392328418,
+        "omit_family": {
+          "TinyColor": -0.15336545301582594,
+          "python-markdown2": -0.18287147169773668,
+          "slugify": -0.1702078170562899
+        },
+        "pairs": 144,
+        "per_family": {
+          "TinyColor": -0.19971383573820062,
+          "python-markdown2": -0.14070179837437916,
+          "slugify": -0.16602910765727275
+        },
+        "scope": "descriptive_only",
+        "track": "B",
+        "unit": "fraction_saved",
+        "winning_families": 0
+      },
+      "threshold": 0.15,
+      "track": "B",
+      "unique_changes": 120,
+      "unique_clients": 288,
+      "valid": true,
+      "warm": -0.33214771820625116
+    },
+    "C": {
+      "adequate": true,
+      "candidate": "combined",
+      "control": "target",
+      "correct": [
+        72,
+        72
+      ],
+      "critical_events": 0,
+      "decision": "reject",
+      "guards": {
+        "extra_benefit": false,
+        "lossless": true,
+        "no_silent_truncation": true
+      },
+      "independent_events": 24,
+      "input_tokens": [
+        38535,
+        38535
+      ],
+      "lossless_mismatches": 0,
+      "machine_incidents": 0,
+      "n": 72,
+      "observed": {
+        "critical_pairs": {
+          "candidate": 0,
+          "control": 0
+        },
+        "events": 24,
+        "families": 3,
+        "macro": 0.0,
+        "omit_family": {
+          "TinyColor": 0.0,
+          "python-markdown2": 0.0,
+          "slugify": 0.0
+        },
+        "pairs": 72,
+        "per_family": {
+          "TinyColor": 0.0,
+          "python-markdown2": 0.0,
+          "slugify": 0.0
+        },
+        "scope": "descriptive_only",
+        "track": "C",
+        "unit": "success_rate_difference",
+        "winning_families": 0
+      },
+      "reader_incidents": 0,
+      "threshold": 0.05,
+      "token_limit_per_session": 5120,
+      "track": "C",
+      "valid": true
+    }
+  },
+  "version": "2.7.4"
+}

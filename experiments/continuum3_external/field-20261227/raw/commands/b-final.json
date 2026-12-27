@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "-m",
+    "src.arm_b",
+    "run",
+    "--split",
+    "heldout",
+    "--repo",
+    "@repo"
+  ],
+  "end_utc": "2026-12-27T09:35:32.911Z",
+  "exit_code": 0,
+  "log_sha256": "717c14a7ade5ee0c19daa2553d78c108c3f8d23ec0ed23faa1d74b5f5bd21446",
+  "python": "3.12.7",
+  "start_utc": "2026-12-27T09:29:34.537Z"
+}

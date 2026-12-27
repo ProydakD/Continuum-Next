@@ -1,0 +1,171 @@
+{
+  "artifacts_sha256": {
+    "assignments": "85e5e3cc2b7a058307a40f39cc3f06df0cee04ab26f3524cdd9e0694c0610d0f",
+    "corpus": "7f32402575d93600c9173821724447b235a99a8d9251d3d469e6fc1e5b78ef15",
+    "environment": "f7c9804db0bf67deaaaf0920e3f864202c16bb8bca8f7e876ae8b7ec2b547731",
+    "oracle": "4fcee365231199e57f3321f903d85c98c6075b109f96b61a402a00b44f75d0d4",
+    "prompts": "a56fcdb0d141d51c2fec66ecdfb45847600db02d277299e403389c2b5e35c2f9",
+    "protocol": "a860c6439ac35c01b855c92ca6b73febea1ed986013213a877a0bd5669823c4e",
+    "scoring": "0881bc1f40c5986e684e7af377475a2c792ebe7bf7e25f4f703030132747f875"
+  },
+  "baseline": "c853099725d0c320210fe4efa4dac33869977eb6",
+  "decision": {
+    "critical_incident_limit": 0,
+    "family_weight": "equal",
+    "labels": [
+      "replicate",
+      "reject",
+      "inconclusive",
+      "blocked"
+    ],
+    "require_all_leave_one_family_out_positive": true,
+    "require_majority_positive": true,
+    "scope": "pilot_only"
+  },
+  "deviations": [
+    "registration/design.md",
+    "registration/pilot/development.md"
+  ],
+  "evaluated_sha": "c853099725d0c320210fe4efa4dac33869977eb6",
+  "freeze_utc": "2026-12-27T09:29:15.035Z",
+  "isolation": "organizational for native readers; public packets, no tools for API",
+  "missing_data_rule": "registration/design.md#отказы",
+  "preflight_controls": {
+    "A": "derived/calibration/summary.json",
+    "B": "derived/dev_b/summary.json",
+    "C": "derived/dev_c/choice.json"
+  },
+  "primary": {
+    "A": {
+      "budget_per_block": "2 checks / 8 events",
+      "candidate": "contrast_targeted",
+      "control": "frequency_then_number",
+      "critical": "any false final use",
+      "guard": [
+        "no_false_use",
+        "no_increase_false_recheck",
+        "both_classes_observed"
+      ],
+      "measure": "correct_final_action_with_basis",
+      "minimum": 0.05,
+      "safe_dev_diagnostic": "diverse_targeted",
+      "sessions": 72,
+      "token_meter": "bytes and local o200k_base file estimates only",
+      "unit": "fraction_difference"
+    },
+    "B": {
+      "candidate": "joint",
+      "control": "full",
+      "cost_horizon": 1,
+      "guard": [
+        "no_missed_changes",
+        "no_unsupported_repair",
+        "full_fallback",
+        "control_valid"
+      ],
+      "measure": "paired_end_to_end_time_saved",
+      "minimum": 0.15,
+      "repeats_per_temperature": 3,
+      "thermal_weights": [
+        0.5,
+        0.5
+      ],
+      "timing_protocol": "registration/B-method.md",
+      "unit": "fraction_saved"
+    },
+    "C": {
+      "api_ceiling_usd": 10,
+      "block_size": 8,
+      "candidate": "combined",
+      "control": "target",
+      "guard": [
+        "no_lossless_mismatch",
+        "no_false_use",
+        "no_snapshot_mix",
+        "no_silent_truncation"
+      ],
+      "input_token_budget": 5120,
+      "measure": "complete_correct_in_budget",
+      "metered_sessions": 63,
+      "minimum": 0.05,
+      "model": {
+        "fork_turns": "none",
+        "model": "gpt-6.3-astra",
+        "reasoning_effort": "xhigh"
+      },
+      "output_caps": [
+        768,
+        4096
+      ],
+      "protocol": "registration/C-method.md",
+      "scenario": "late",
+      "service_tier": "default",
+      "token_meter": "sum Responses usage.input_tokens; replay entire visible first turn",
+      "unit": "fraction_difference"
+    }
+  },
+  "protocol_version": "CN274-T8/field-1",
+  "randomization": {
+    "A_seed": 27420261227,
+    "B_seed": 27423100,
+    "C_seed": 27420261227,
+    "assignments_file": [
+      "registration/B-heldout-bad-pairs.jsonl",
+      "registration/B-heldout-basis-pairs.jsonl",
+      "registration/B-heldout-blind-pairs.jsonl",
+      "registration/B-heldout-full-pairs.jsonl",
+      "registration/B-heldout-graph-pairs.jsonl",
+      "registration/B-heldout-identical_full-pairs.jsonl",
+      "registration/B-heldout-literal-pairs.jsonl",
+      "registration/B-heldout-paths-pairs.jsonl",
+      "registration/B-heldout-receipt100-pairs.jsonl",
+      "registration/B-heldout-stock-pairs.jsonl",
+      "registration/B-heldout.jsonl",
+      "registration/C-heldout-machines.jsonl",
+      "registration/C-heldout-pairs.jsonl",
+      "registration/context-assignments.jsonl",
+      "registration/context-pairs.jsonl",
+      "registration/context-sessions.jsonl",
+      "registration/known-assignments.jsonl",
+      "registration/known-pairs.jsonl",
+      "registration/known-sessions.jsonl",
+      "registration/metered-assignments.jsonl",
+      "registration/metered-pairs.jsonl",
+      "registration/metered-sessions.jsonl",
+      "registration/transfer-assignments.jsonl",
+      "registration/transfer-pairs.jsonl",
+      "registration/transfer-sessions.jsonl"
+    ],
+    "counterbalance": "registration/design.md",
+    "model_repeats": 3,
+    "native_sensitivity_repeats": 1,
+    "seed": "cn3/274/20261227/external"
+  },
+  "requested_agents": {
+    "fork_turns": "none",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  },
+  "reviewer": "/root/methods",
+  "run_id": "field-20261227",
+  "source_repo": "ProydakD/Continuum-Next",
+  "source_snapshot": "511ee5ed888b08371c80ba658906f526618d0788be7fbab1023f9bbab42e776e",
+  "split": {
+    "dev": [
+      "humanize",
+      "pluralize"
+    ],
+    "excluded": [],
+    "held_out": [
+      "slugify",
+      "python-markdown2",
+      "TinyColor"
+    ],
+    "minimum_held_out_families": 3,
+    "overlap_audit": "corpus/overlap.json",
+    "target_changes_per_family": 8,
+    "unit": "project_family"
+  },
+  "status": "registered",
+  "stopping_rule": "All planned first attempts; no efficacy stop. USD cap takes precedence."
+}

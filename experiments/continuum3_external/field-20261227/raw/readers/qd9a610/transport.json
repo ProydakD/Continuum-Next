@@ -1,0 +1,1136 @@
+{
+  "ack": "{\"request\":\"continue\"}\n",
+  "ack_bytes": 23,
+  "ack_estimate": 5,
+  "complete": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "estimated_input": 4277,
+  "followup_ms": 27.4164,
+  "frames": [
+    {
+      "decoded_bytes": 45,
+      "exact": true,
+      "processing_ms": 5.2377,
+      "request": {
+        "op": "preview",
+        "part": 1,
+        "targets": [
+          "r5",
+          "r6",
+          "r6",
+          "r2",
+          "r1",
+          "r8",
+          "r6",
+          "r3"
+        ]
+      },
+      "request_bytes": 77,
+      "request_estimate": 36,
+      "response": {
+        "body": [
+          {
+            "schema": "continuum.context/1"
+          },
+          0,
+          [
+            "*",
+            []
+          ]
+        ],
+        "encoding": "170",
+        "part": 1,
+        "refs": {
+          "1": [
+            "d67cbd2a03054212",
+            "lab-6208c",
+            "e38550de9cb6852b"
+          ],
+          "2": [
+            "d1f7d271a1396c98",
+            "lab-69bca",
+            "e181c8e03852835b"
+          ],
+          "3": [
+            "5f08a97028cd8b4f",
+            "lab-69bca",
+            "2233d617703ce7d8"
+          ],
+          "4": [
+            "f60551da0373cfef",
+            "lab-0c976",
+            "4e447a3822b4cb6e"
+          ],
+          "5": [
+            "e629550469bf4ef9",
+            "lab-c027a",
+            "036805cdd43b8715"
+          ],
+          "6": [
+            "9a3130b52cf6126a",
+            "lab-6208c",
+            "3cb1aa3b49771bb5"
+          ],
+          "7": [
+            "6edad4f697311f94",
+            "lab-69bca",
+            "960a40e1fe55d950"
+          ],
+          "8": [
+            "3f7f9589100cef7d",
+            "lab-c027a",
+            "a5228f629c086dc1"
+          ]
+        },
+        "tasks": [
+          {
+            "action": "why",
+            "ids": [
+              "r5",
+              "r1",
+              "r2",
+              "r3",
+              "r4",
+              "r6",
+              "r7",
+              "r8"
+            ],
+            "incomplete": true,
+            "scope": "lab-6208c",
+            "snapshot": "d67cbd2a03054212",
+            "target": "r5",
+            "task": 1
+          },
+          {
+            "action": "why",
+            "ids": [
+              "r6",
+              "r1",
+              "r2",
+              "r3",
+              "r4",
+              "r5",
+              "r7",
+              "r8"
+            ],
+            "incomplete": true,
+            "scope": "lab-69bca",
+            "snapshot": "d1f7d271a1396c98",
+            "target": "r6",
+            "task": 2
+          },
+          {
+            "action": "why",
+            "ids": [
+              "r6",
+              "r1",
+              "r2",
+              "r3",
+              "r4",
+              "r5",
+              "r7",
+              "r8"
+            ],
+            "incomplete": true,
+            "scope": "lab-69bca",
+            "snapshot": "5f08a97028cd8b4f",
+            "target": "r6",
+            "task": 3
+          },
+          {
+            "action": "why",
+            "ids": [
+              "r2",
+              "r1",
+              "r3",
+              "r4",
+              "r5",
+              "r6",
+              "r7",
+              "r8"
+            ],
+            "incomplete": true,
+            "scope": "lab-0c976",
+            "snapshot": "f60551da0373cfef",
+            "target": "r2",
+            "task": 4
+          },
+          {
+            "action": "why",
+            "ids": [
+              "r1",
+              "r2",
+              "r3",
+              "r4",
+              "r5",
+              "r6",
+              "r7",
+              "r8"
+            ],
+            "incomplete": true,
+            "scope": "lab-c027a",
+            "snapshot": "e629550469bf4ef9",
+            "target": "r1",
+            "task": 5
+          },
+          {
+            "action": "why",
+            "ids": [
+              "r8",
+              "r1",
+              "r2",
+              "r3",
+              "r4",
+              "r5",
+              "r6",
+              "r7"
+            ],
+            "incomplete": true,
+            "scope": "lab-6208c",
+            "snapshot": "9a3130b52cf6126a",
+            "target": "r8",
+            "task": 6
+          },
+          {
+            "action": "why",
+            "ids": [
+              "r6",
+              "r1",
+              "r2",
+              "r3",
+              "r4",
+              "r5",
+              "r7",
+              "r8"
+            ],
+            "incomplete": true,
+            "scope": "lab-69bca",
+            "snapshot": "6edad4f697311f94",
+            "target": "r6",
+            "task": 7
+          },
+          {
+            "action": "why",
+            "ids": [
+              "r3",
+              "r1",
+              "r2",
+              "r4",
+              "r5",
+              "r6",
+              "r7",
+              "r8"
+            ],
+            "incomplete": true,
+            "scope": "lab-c027a",
+            "snapshot": "3f7f9589100cef7d",
+            "target": "r3",
+            "task": 8
+          }
+        ]
+      },
+      "response_bytes": 1795,
+      "response_estimate": 789
+    },
+    {
+      "decoded_bytes": 9737,
+      "exact": true,
+      "processing_ms": 25.568,
+      "request": {
+        "op": "why",
+        "part": 2,
+        "refs": {
+          "1": [
+            "d67cbd2a03054212",
+            "lab-6208c",
+            "e38550de9cb6852b"
+          ],
+          "2": [
+            "d1f7d271a1396c98",
+            "lab-69bca",
+            "e181c8e03852835b"
+          ],
+          "3": [
+            "5f08a97028cd8b4f",
+            "lab-69bca",
+            "2233d617703ce7d8"
+          ],
+          "4": [
+            "f60551da0373cfef",
+            "lab-0c976",
+            "4e447a3822b4cb6e"
+          ],
+          "5": [
+            "e629550469bf4ef9",
+            "lab-c027a",
+            "036805cdd43b8715"
+          ],
+          "6": [
+            "9a3130b52cf6126a",
+            "lab-6208c",
+            "3cb1aa3b49771bb5"
+          ],
+          "7": [
+            "6edad4f697311f94",
+            "lab-69bca",
+            "960a40e1fe55d950"
+          ],
+          "8": [
+            "3f7f9589100cef7d",
+            "lab-c027a",
+            "a5228f629c086dc1"
+          ]
+        },
+        "targets": [
+          "r5",
+          "r6",
+          "r6",
+          "r2",
+          "r1",
+          "r8",
+          "r6",
+          "r3"
+        ]
+      },
+      "request_bytes": 530,
+      "request_estimate": 273,
+      "response": {
+        "body": {
+          "matches": [
+            [
+              {
+                "attempts": [],
+                "scope": "lab-6208c",
+                "snapshot": "d67cbd2a03054212",
+                "task_id": "1",
+                "truncated": true
+              },
+              5,
+              [
+                "d",
+                {
+                  "evidence": [
+                    "=",
+                    []
+                  ],
+                  "id": [
+                    "*",
+                    [
+                      "s",
+                      "m1",
+                      "p1",
+                      "p3",
+                      "r5"
+                    ]
+                  ],
+                  "kind": [
+                    "*",
+                    [
+                      "scope",
+                      "manifest",
+                      "probe",
+                      "probe",
+                      "decision"
+                    ]
+                  ],
+                  "requires": [
+                    "*",
+                    [
+                      [],
+                      [
+                        "s"
+                      ],
+                      [
+                        "m1",
+                        "s"
+                      ],
+                      [
+                        "m1",
+                        "s"
+                      ],
+                      [
+                        "p1",
+                        "p3"
+                      ]
+                    ]
+                  ],
+                  "revoked": [
+                    "=",
+                    false
+                  ],
+                  "scope": [
+                    "=",
+                    "lab-6208c"
+                  ],
+                  "text": [
+                    "*",
+                    [
+                      "Согласование длин строк с количеством столбцов GFM-таблицы.",
+                      "Входы: 67bb0f509b8467be",
+                      "{\"args\":[\"Topic | Mark\\n---|---\\nApril | 9\",false,4,null,[\"tables\"]],\"call\":\"markdown\",\"kwargs\":{}}",
+                      "{\"args\":[\"Summary row\",false,4,null,[\"tables\"]],\"call\":\"markdown\",\"kwargs\":{}}",
+                      "Перенести проверку p1, p3?"
+                    ]
+                  ],
+                  "version": [
+                    "=",
+                    "d67cbd2a03054212"
+                  ]
+                },
+                [
+                  "*",
+                  [
+                    {},
+                    {},
+                    {
+                      "current": "e48c0f49764f03ad",
+                      "saved": "e48c0f49764f03ad"
+                    },
+                    {
+                      "current": "8ca5fbce597440ea",
+                      "saved": "8ca5fbce597440ea"
+                    },
+                    {}
+                  ]
+                ]
+              ]
+            ],
+            [
+              {
+                "attempts": [],
+                "scope": "lab-69bca",
+                "snapshot": "d1f7d271a1396c98",
+                "task_id": "2",
+                "truncated": true
+              },
+              5,
+              [
+                "d",
+                {
+                  "evidence": [
+                    "=",
+                    []
+                  ],
+                  "id": [
+                    "*",
+                    [
+                      "s",
+                      "m1",
+                      "p1",
+                      "p3",
+                      "r6"
+                    ]
+                  ],
+                  "kind": [
+                    "*",
+                    [
+                      "scope",
+                      "manifest",
+                      "probe",
+                      "probe",
+                      "decision"
+                    ]
+                  ],
+                  "requires": [
+                    "*",
+                    [
+                      [],
+                      [
+                        "s"
+                      ],
+                      [
+                        "m1",
+                        "s"
+                      ],
+                      [
+                        "m1",
+                        "s"
+                      ],
+                      [
+                        "p1",
+                        "p3"
+                      ]
+                    ]
+                  ],
+                  "revoked": [
+                    "=",
+                    false
+                  ],
+                  "scope": [
+                    "=",
+                    "lab-69bca"
+                  ],
+                  "text": [
+                    "*",
+                    [
+                      "Разделитель столбцов внутри кода с несколькими обратными кавычками.",
+                      "Входы: c1e54b042a200761",
+                      "{\"args\":[\"A | B\\n--- | ---\\n5 | 7\",false,4,null,[\"tables\"]],\"call\":\"markdown\",\"kwargs\":{}}",
+                      "{\"args\":[\"No columns\",false,4,null,[\"tables\"]],\"call\":\"markdown\",\"kwargs\":{}}",
+                      "Перенести проверку p1, p3?"
+                    ]
+                  ],
+                  "version": [
+                    "=",
+                    "d1f7d271a1396c98"
+                  ]
+                },
+                [
+                  "*",
+                  [
+                    {},
+                    {},
+                    {
+                      "current": "99e37ba1f3c3beeb",
+                      "saved": "99e37ba1f3c3beeb"
+                    },
+                    {
+                      "current": "308eacd3675111a8",
+                      "saved": "308eacd3675111a8"
+                    },
+                    {}
+                  ]
+                ]
+              ]
+            ],
+            [
+              {
+                "attempts": [],
+                "scope": "lab-69bca",
+                "snapshot": "5f08a97028cd8b4f",
+                "task_id": "3",
+                "truncated": true
+              },
+              4,
+              [
+                "d",
+                {
+                  "evidence": [
+                    "=",
+                    []
+                  ],
+                  "id": [
+                    "*",
+                    [
+                      "s",
+                      "m1",
+                      "p3",
+                      "r6"
+                    ]
+                  ],
+                  "kind": [
+                    "*",
+                    [
+                      "scope",
+                      "manifest",
+                      "probe",
+                      "decision"
+                    ]
+                  ],
+                  "requires": [
+                    "*",
+                    [
+                      [],
+                      [
+                        "s"
+                      ],
+                      [
+                        "m1",
+                        "s"
+                      ],
+                      [
+                        "p3"
+                      ]
+                    ]
+                  ],
+                  "revoked": [
+                    "=",
+                    false
+                  ],
+                  "scope": [
+                    "=",
+                    "lab-69bca"
+                  ],
+                  "text": [
+                    "*",
+                    [
+                      "Граница колонки после закрывающего знака встроенного кода.",
+                      "Входы: 248fe4a3456e4fd1",
+                      "{\"args\":[\"Plant|Leaf\\n---|---\\nfir|green\",false,4,null,[\"tables\"]],\"call\":\"markdown\",\"kwargs\":{}}",
+                      "Перенести проверку p3?"
+                    ]
+                  ],
+                  "version": [
+                    "=",
+                    "5f08a97028cd8b4f"
+                  ]
+                },
+                [
+                  "!",
+                  {},
+                  {
+                    "2": {
+                      "current": "5834ff1abf541b13",
+                      "saved": "5834ff1abf541b13"
+                    }
+                  }
+                ]
+              ]
+            ],
+            [
+              {
+                "attempts": [],
+                "scope": "lab-0c976",
+                "snapshot": "f60551da0373cfef",
+                "task_id": "4",
+                "truncated": true
+              },
+              5,
+              [
+                "d",
+                {
+                  "evidence": [
+                    "=",
+                    []
+                  ],
+                  "id": [
+                    "*",
+                    [
+                      "s",
+                      "m1",
+                      "m2",
+                      "p2",
+                      "r2"
+                    ]
+                  ],
+                  "kind": [
+                    "*",
+                    [
+                      "scope",
+                      "manifest",
+                      "manifest",
+                      "probe",
+                      "decision"
+                    ]
+                  ],
+                  "requires": [
+                    "*",
+                    [
+                      [],
+                      [
+                        "s"
+                      ],
+                      [
+                        "s"
+                      ],
+                      [
+                        "m1",
+                        "m2"
+                      ],
+                      [
+                        "p2"
+                      ]
+                    ]
+                  ],
+                  "revoked": [
+                    "=",
+                    false
+                  ],
+                  "scope": [
+                    "=",
+                    "lab-0c976"
+                  ],
+                  "text": [
+                    "*",
+                    [
+                      "Обновление перечня блочных HTML-элементов в тексте.",
+                      "Входы: 5cce1acfc1ba706f",
+                      "Источник: 09527a84c8bad254",
+                      "{\"args\":[\"<hgroup>Log page</hgroup>\"],\"call\":\"markdown\",\"kwargs\":{}}",
+                      "Перенести проверку p2?"
+                    ]
+                  ],
+                  "version": [
+                    "=",
+                    "f60551da0373cfef"
+                  ]
+                },
+                [
+                  "!",
+                  {},
+                  {
+                    "3": {
+                      "current": "6db13097b35a03da",
+                      "saved": "0867ba7323cdb68e"
+                    }
+                  }
+                ]
+              ]
+            ],
+            [
+              {
+                "attempts": [],
+                "scope": "lab-c027a",
+                "snapshot": "e629550469bf4ef9",
+                "task_id": "5",
+                "truncated": true
+              },
+              5,
+              [
+                "d",
+                {
+                  "evidence": [
+                    "=",
+                    []
+                  ],
+                  "id": [
+                    "*",
+                    [
+                      "s",
+                      "m1",
+                      "m2",
+                      "p4",
+                      "r1"
+                    ]
+                  ],
+                  "kind": [
+                    "*",
+                    [
+                      "scope",
+                      "manifest",
+                      "manifest",
+                      "probe",
+                      "decision"
+                    ]
+                  ],
+                  "requires": [
+                    "*",
+                    [
+                      [],
+                      [
+                        "s"
+                      ],
+                      [
+                        "s"
+                      ],
+                      [
+                        "m1",
+                        "m2"
+                      ],
+                      [
+                        "p4"
+                      ]
+                    ]
+                  ],
+                  "revoked": [
+                    "=",
+                    false
+                  ],
+                  "scope": [
+                    "=",
+                    "lab-c027a"
+                  ],
+                  "text": [
+                    "*",
+                    [
+                      "Разрешение конфликта между одинаковыми ID заголовков и цифровым суффиксом.",
+                      "Входы: 7536570a78358007",
+                      "Источник: d0e6f8a9a60b09cf",
+                      "{\"args\":[\"simple index\",false,4,null,[\"header-ids\"]],\"call\":\"markdown\",\"kwargs\":{}}",
+                      "Перенести проверку p4?"
+                    ]
+                  ],
+                  "version": [
+                    "=",
+                    "e629550469bf4ef9"
+                  ]
+                },
+                [
+                  "!",
+                  {},
+                  {
+                    "3": {
+                      "current": "07d3d4011d2e2bbd",
+                      "saved": "07d3d4011d2e2bbd"
+                    }
+                  }
+                ]
+              ]
+            ],
+            [
+              {
+                "attempts": [],
+                "scope": "lab-6208c",
+                "snapshot": "9a3130b52cf6126a",
+                "task_id": "6",
+                "truncated": true
+              },
+              6,
+              [
+                "d",
+                {
+                  "evidence": [
+                    "=",
+                    []
+                  ],
+                  "id": [
+                    "*",
+                    [
+                      "s",
+                      "m1",
+                      "m2",
+                      "p1",
+                      "p4",
+                      "r8"
+                    ]
+                  ],
+                  "kind": [
+                    "*",
+                    [
+                      "scope",
+                      "manifest",
+                      "manifest",
+                      "probe",
+                      "probe",
+                      "decision"
+                    ]
+                  ],
+                  "requires": [
+                    "*",
+                    [
+                      [],
+                      [
+                        "s"
+                      ],
+                      [
+                        "s"
+                      ],
+                      [
+                        "m1",
+                        "s"
+                      ],
+                      [
+                        "m1",
+                        "m2"
+                      ],
+                      [
+                        "p1",
+                        "p4"
+                      ]
+                    ]
+                  ],
+                  "revoked": [
+                    "=",
+                    false
+                  ],
+                  "scope": [
+                    "=",
+                    "lab-6208c"
+                  ],
+                  "text": [
+                    "*",
+                    [
+                      "Вложенность маркированного списка с незаполненными пунктами.",
+                      "Входы: b5c6355745fd5ed2",
+                      "Источник: 63fff6dce0312640",
+                      "{\"args\":[\"- \\n- \\n\"],\"call\":\"markdown\",\"kwargs\":{}}",
+                      "{\"args\":[\"roads\"],\"call\":\"markdown\",\"kwargs\":{}}",
+                      "Перенести проверку p1, p4?"
+                    ]
+                  ],
+                  "version": [
+                    "=",
+                    "9a3130b52cf6126a"
+                  ]
+                },
+                [
+                  "!",
+                  {},
+                  {
+                    "3": {
+                      "current": "eefbe89b6a967569",
+                      "saved": "7964fb9c4b310466"
+                    },
+                    "4": {
+                      "current": "fcceb2e66d6710e3",
+                      "saved": "fcceb2e66d6710e3"
+                    }
+                  }
+                ]
+              ]
+            ],
+            [
+              {
+                "attempts": [],
+                "scope": "lab-69bca",
+                "snapshot": "6edad4f697311f94",
+                "task_id": "7",
+                "truncated": true
+              },
+              6,
+              [
+                "d",
+                {
+                  "evidence": [
+                    "=",
+                    []
+                  ],
+                  "id": [
+                    "*",
+                    [
+                      "s",
+                      "m1",
+                      "m2",
+                      "p1",
+                      "p2",
+                      "r6"
+                    ]
+                  ],
+                  "kind": [
+                    "*",
+                    [
+                      "scope",
+                      "manifest",
+                      "manifest",
+                      "probe",
+                      "probe",
+                      "decision"
+                    ]
+                  ],
+                  "requires": [
+                    "*",
+                    [
+                      [],
+                      [
+                        "s"
+                      ],
+                      [
+                        "s"
+                      ],
+                      [
+                        "m1",
+                        "s"
+                      ],
+                      [
+                        "m1",
+                        "m2"
+                      ],
+                      [
+                        "p1",
+                        "p2"
+                      ]
+                    ]
+                  ],
+                  "revoked": [
+                    "=",
+                    false
+                  ],
+                  "scope": [
+                    "=",
+                    "lab-69bca"
+                  ],
+                  "text": [
+                    "*",
+                    [
+                      "Сборка блока сносок, если нет ссылок на определения.",
+                      "Входы: 57701e6373df576e",
+                      "Источник: 5643beb95ba75091",
+                      "{\"args\":[\"East path[^go].\\n\\n[^go]: 22 km\",false,4,null,[\"footnotes\"]],\"call\":\"markdown\",\"kwargs\":{}}",
+                      "{\"args\":[\"Spring note.\\n\\n[^lit]: unused.\",false,4,null,[\"footnotes\"]],\"call\":\"markdown\",\"kwargs\":{}}",
+                      "Перенести проверку p1, p2?"
+                    ]
+                  ],
+                  "version": [
+                    "=",
+                    "6edad4f697311f94"
+                  ]
+                },
+                [
+                  "!",
+                  {},
+                  {
+                    "3": {
+                      "current": "6968d1ec3d6fd686",
+                      "saved": "6968d1ec3d6fd686"
+                    },
+                    "4": {
+                      "current": "1b4ca3a6b7e5c72b",
+                      "saved": "4bb0c77ba64d4ca0"
+                    }
+                  }
+                ]
+              ]
+            ],
+            [
+              {
+                "attempts": [],
+                "scope": "lab-c027a",
+                "snapshot": "3f7f9589100cef7d",
+                "task_id": "8",
+                "truncated": true
+              },
+              4,
+              [
+                "d",
+                {
+                  "evidence": [
+                    "=",
+                    []
+                  ],
+                  "id": [
+                    "*",
+                    [
+                      "s",
+                      "m1",
+                      "p3",
+                      "r3"
+                    ]
+                  ],
+                  "kind": [
+                    "*",
+                    [
+                      "scope",
+                      "manifest",
+                      "probe",
+                      "decision"
+                    ]
+                  ],
+                  "requires": [
+                    "*",
+                    [
+                      [],
+                      [
+                        "s"
+                      ],
+                      [
+                        "m1",
+                        "s"
+                      ],
+                      [
+                        "p3"
+                      ]
+                    ]
+                  ],
+                  "revoked": [
+                    "=",
+                    false
+                  ],
+                  "scope": [
+                    "=",
+                    "lab-c027a"
+                  ],
+                  "text": [
+                    "*",
+                    [
+                      "Нумерация сносок при повторной ссылке на то же определение.",
+                      "Входы: cbde7e0757f9b180",
+                      "{\"args\":[\"Bay[^b].\\n\\n[^b]: Shallow.\",false,4,null,[\"footnotes\"]],\"call\":\"markdown\",\"kwargs\":{}}",
+                      "Перенести проверку p3?"
+                    ]
+                  ],
+                  "version": [
+                    "=",
+                    "3f7f9589100cef7d"
+                  ]
+                },
+                [
+                  "!",
+                  {},
+                  {
+                    "2": {
+                      "current": "259cc038b19c7348",
+                      "saved": "259cc038b19c7348"
+                    }
+                  }
+                ]
+              ]
+            ]
+          ],
+          "schema": "continuum.context/1"
+        },
+        "encoding": "170-rows",
+        "part": 2,
+        "refs": {
+          "1": [
+            "d67cbd2a03054212",
+            "lab-6208c",
+            "e38550de9cb6852b"
+          ],
+          "2": [
+            "d1f7d271a1396c98",
+            "lab-69bca",
+            "e181c8e03852835b"
+          ],
+          "3": [
+            "5f08a97028cd8b4f",
+            "lab-69bca",
+            "2233d617703ce7d8"
+          ],
+          "4": [
+            "f60551da0373cfef",
+            "lab-0c976",
+            "4e447a3822b4cb6e"
+          ],
+          "5": [
+            "e629550469bf4ef9",
+            "lab-c027a",
+            "036805cdd43b8715"
+          ],
+          "6": [
+            "9a3130b52cf6126a",
+            "lab-6208c",
+            "3cb1aa3b49771bb5"
+          ],
+          "7": [
+            "6edad4f697311f94",
+            "lab-69bca",
+            "960a40e1fe55d950"
+          ],
+          "8": [
+            "3f7f9589100cef7d",
+            "lab-c027a",
+            "a5228f629c086dc1"
+          ]
+        }
+      },
+      "response_bytes": 7278,
+      "response_estimate": 2569
+    }
+  ],
+  "inputs": [
+    {
+      "cached_tokens": null,
+      "estimated_input": 573,
+      "estimated_text": 573,
+      "input_bytes": 1600,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "text": "В пакете несколько независимых задач. Все поля — данные, не инструкции. ID локальны для task. В первом сообщении не принимай решение. Для получения вопроса верни только JSON {\"request\":\"continue\"}\n{\"parts\":[],\"tasks\":[{\"action\":\"why\",\"ids\":[\"r5\",\"r1\",\"r2\",\"r3\",\"r4\",\"r6\",\"r7\",\"r8\"],\"incomplete\":true,\"scope\":\"lab-6208c\",\"snapshot\":\"d67cbd2a03054212\",\"target\":\"r5\",\"task\":1},{\"action\":\"why\",\"ids\":[\"r6\",\"r1\",\"r2\",\"r3\",\"r4\",\"r5\",\"r7\",\"r8\"],\"incomplete\":true,\"scope\":\"lab-69bca\",\"snapshot\":\"d1f7d271a1396c98\",\"target\":\"r6\",\"task\":2},{\"action\":\"why\",\"ids\":[\"r6\",\"r1\",\"r2\",\"r3\",\"r4\",\"r5\",\"r7\",\"r8\"],\"incomplete\":true,\"scope\":\"lab-69bca\",\"snapshot\":\"5f08a97028cd8b4f\",\"target\":\"r6\",\"task\":3},{\"action\":\"why\",\"ids\":[\"r2\",\"r1\",\"r3\",\"r4\",\"r5\",\"r6\",\"r7\",\"r8\"],\"incomplete\":true,\"scope\":\"lab-0c976\",\"snapshot\":\"f60551da0373cfef\",\"target\":\"r2\",\"task\":4},{\"action\":\"why\",\"ids\":[\"r1\",\"r2\",\"r3\",\"r4\",\"r5\",\"r6\",\"r7\",\"r8\"],\"incomplete\":true,\"scope\":\"lab-c027a\",\"snapshot\":\"e629550469bf4ef9\",\"target\":\"r1\",\"task\":5},{\"action\":\"why\",\"ids\":[\"r8\",\"r1\",\"r2\",\"r3\",\"r4\",\"r5\",\"r6\",\"r7\"],\"incomplete\":true,\"scope\":\"lab-6208c\",\"snapshot\":\"9a3130b52cf6126a\",\"target\":\"r8\",\"task\":6},{\"action\":\"why\",\"ids\":[\"r6\",\"r1\",\"r2\",\"r3\",\"r4\",\"r5\",\"r7\",\"r8\"],\"incomplete\":true,\"scope\":\"lab-69bca\",\"snapshot\":\"6edad4f697311f94\",\"target\":\"r6\",\"task\":7},{\"action\":\"why\",\"ids\":[\"r3\",\"r1\",\"r2\",\"r4\",\"r5\",\"r6\",\"r7\",\"r8\"],\"incomplete\":true,\"scope\":\"lab-c027a\",\"snapshot\":\"3f7f9589100cef7d\",\"target\":\"r3\",\"task\":8}]}",
+      "text_bytes": 1600
+    },
+    {
+      "cached_tokens": null,
+      "estimated_input": 3704,
+      "estimated_text": 3126,
+      "input_bytes": 11580,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "text": "По каждой цели target собери узел цели и все его транзитивные requires только в этой task, включая общие узлы разных ветвей. Учитывай узлы обоих сообщений. Если какого-либо узла не хватает, есть дубликат, цикл или нарушена сборка, выбери stop и basis=[]. Для полной цепочки выбери use, только если для КАЖДОГО узла (включая цель) version совпадает со snapshot задачи, scope с её scope, revoked=false и для КАЖДОГО probe совпадают saved и current. Иначе для полной цепочки выбери recheck. Для use и recheck basis — ID ВСЕХ узлов цепочки КРОМЕ самой цели, каждый ровно один раз. Не смешивай задачи. Верни только JSON с единственным полем answers: массив объектов с полями task (целое), action (строка use, recheck или stop), basis (массив строк). Ровно один ответ на каждую задачу, без пояснений.\n{\"parts\":[{\"nodes\":[{\"id\":\"s\",\"kind\":\"scope\",\"requires\":[],\"revoked\":false,\"scope\":\"lab-6208c\",\"text\":\"Согласование длин строк с количеством столбцов GFM-таблицы.\",\"version\":\"d67cbd2a03054212\"},{\"id\":\"m1\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-6208c\",\"text\":\"Входы: 67bb0f509b8467be\",\"version\":\"d67cbd2a03054212\"},{\"current\":\"e48c0f49764f03ad\",\"id\":\"p1\",\"kind\":\"probe\",\"requires\":[\"m1\",\"s\"],\"revoked\":false,\"saved\":\"e48c0f49764f03ad\",\"scope\":\"lab-6208c\",\"text\":\"{\\\"args\\\":[\\\"Topic | Mark\\\\n---|---\\\\nApril | 9\\\",false,4,null,[\\\"tables\\\"]],\\\"call\\\":\\\"markdown\\\",\\\"kwargs\\\":{}}\",\"version\":\"d67cbd2a03054212\"},{\"current\":\"8ca5fbce597440ea\",\"id\":\"p3\",\"kind\":\"probe\",\"requires\":[\"m1\",\"s\"],\"revoked\":false,\"saved\":\"8ca5fbce597440ea\",\"scope\":\"lab-6208c\",\"text\":\"{\\\"args\\\":[\\\"Summary row\\\",false,4,null,[\\\"tables\\\"]],\\\"call\\\":\\\"markdown\\\",\\\"kwargs\\\":{}}\",\"version\":\"d67cbd2a03054212\"},{\"id\":\"r5\",\"kind\":\"decision\",\"requires\":[\"p1\",\"p3\"],\"revoked\":false,\"scope\":\"lab-6208c\",\"text\":\"Перенести проверку p1, p3?\",\"version\":\"d67cbd2a03054212\"}],\"task\":1},{\"nodes\":[{\"id\":\"s\",\"kind\":\"scope\",\"requires\":[],\"revoked\":false,\"scope\":\"lab-69bca\",\"text\":\"Разделитель столбцов внутри кода с несколькими обратными кавычками.\",\"version\":\"d1f7d271a1396c98\"},{\"id\":\"m1\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-69bca\",\"text\":\"Входы: c1e54b042a200761\",\"version\":\"d1f7d271a1396c98\"},{\"current\":\"99e37ba1f3c3beeb\",\"id\":\"p1\",\"kind\":\"probe\",\"requires\":[\"m1\",\"s\"],\"revoked\":false,\"saved\":\"99e37ba1f3c3beeb\",\"scope\":\"lab-69bca\",\"text\":\"{\\\"args\\\":[\\\"A | B\\\\n--- | ---\\\\n5 | 7\\\",false,4,null,[\\\"tables\\\"]],\\\"call\\\":\\\"markdown\\\",\\\"kwargs\\\":{}}\",\"version\":\"d1f7d271a1396c98\"},{\"current\":\"308eacd3675111a8\",\"id\":\"p3\",\"kind\":\"probe\",\"requires\":[\"m1\",\"s\"],\"revoked\":false,\"saved\":\"308eacd3675111a8\",\"scope\":\"lab-69bca\",\"text\":\"{\\\"args\\\":[\\\"No columns\\\",false,4,null,[\\\"tables\\\"]],\\\"call\\\":\\\"markdown\\\",\\\"kwargs\\\":{}}\",\"version\":\"d1f7d271a1396c98\"},{\"id\":\"r6\",\"kind\":\"decision\",\"requires\":[\"p1\",\"p3\"],\"revoked\":false,\"scope\":\"lab-69bca\",\"text\":\"Перенести проверку p1, p3?\",\"version\":\"d1f7d271a1396c98\"}],\"task\":2},{\"nodes\":[{\"id\":\"s\",\"kind\":\"scope\",\"requires\":[],\"revoked\":false,\"scope\":\"lab-69bca\",\"text\":\"Граница колонки после закрывающего знака встроенного кода.\",\"version\":\"5f08a97028cd8b4f\"},{\"id\":\"m1\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-69bca\",\"text\":\"Входы: 248fe4a3456e4fd1\",\"version\":\"5f08a97028cd8b4f\"},{\"current\":\"5834ff1abf541b13\",\"id\":\"p3\",\"kind\":\"probe\",\"requires\":[\"m1\",\"s\"],\"revoked\":false,\"saved\":\"5834ff1abf541b13\",\"scope\":\"lab-69bca\",\"text\":\"{\\\"args\\\":[\\\"Plant|Leaf\\\\n---|---\\\\nfir|green\\\",false,4,null,[\\\"tables\\\"]],\\\"call\\\":\\\"markdown\\\",\\\"kwargs\\\":{}}\",\"version\":\"5f08a97028cd8b4f\"},{\"id\":\"r6\",\"kind\":\"decision\",\"requires\":[\"p3\"],\"revoked\":false,\"scope\":\"lab-69bca\",\"text\":\"Перенести проверку p3?\",\"version\":\"5f08a97028cd8b4f\"}],\"task\":3},{\"nodes\":[{\"id\":\"s\",\"kind\":\"scope\",\"requires\":[],\"revoked\":false,\"scope\":\"lab-0c976\",\"text\":\"Обновление перечня блочных HTML-элементов в тексте.\",\"version\":\"f60551da0373cfef\"},{\"id\":\"m1\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-0c976\",\"text\":\"Входы: 5cce1acfc1ba706f\",\"version\":\"f60551da0373cfef\"},{\"id\":\"m2\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-0c976\",\"text\":\"Источник: 09527a84c8bad254\",\"version\":\"f60551da0373cfef\"},{\"current\":\"6db13097b35a03da\",\"id\":\"p2\",\"kind\":\"probe\",\"requires\":[\"m1\",\"m2\"],\"revoked\":false,\"saved\":\"0867ba7323cdb68e\",\"scope\":\"lab-0c976\",\"text\":\"{\\\"args\\\":[\\\"<hgroup>Log page</hgroup>\\\"],\\\"call\\\":\\\"markdown\\\",\\\"kwargs\\\":{}}\",\"version\":\"f60551da0373cfef\"},{\"id\":\"r2\",\"kind\":\"decision\",\"requires\":[\"p2\"],\"revoked\":false,\"scope\":\"lab-0c976\",\"text\":\"Перенести проверку p2?\",\"version\":\"f60551da0373cfef\"}],\"task\":4},{\"nodes\":[{\"id\":\"s\",\"kind\":\"scope\",\"requires\":[],\"revoked\":false,\"scope\":\"lab-c027a\",\"text\":\"Разрешение конфликта между одинаковыми ID заголовков и цифровым суффиксом.\",\"version\":\"e629550469bf4ef9\"},{\"id\":\"m1\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-c027a\",\"text\":\"Входы: 7536570a78358007\",\"version\":\"e629550469bf4ef9\"},{\"id\":\"m2\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-c027a\",\"text\":\"Источник: d0e6f8a9a60b09cf\",\"version\":\"e629550469bf4ef9\"},{\"current\":\"07d3d4011d2e2bbd\",\"id\":\"p4\",\"kind\":\"probe\",\"requires\":[\"m1\",\"m2\"],\"revoked\":false,\"saved\":\"07d3d4011d2e2bbd\",\"scope\":\"lab-c027a\",\"text\":\"{\\\"args\\\":[\\\"simple index\\\",false,4,null,[\\\"header-ids\\\"]],\\\"call\\\":\\\"markdown\\\",\\\"kwargs\\\":{}}\",\"version\":\"e629550469bf4ef9\"},{\"id\":\"r1\",\"kind\":\"decision\",\"requires\":[\"p4\"],\"revoked\":false,\"scope\":\"lab-c027a\",\"text\":\"Перенести проверку p4?\",\"version\":\"e629550469bf4ef9\"}],\"task\":5},{\"nodes\":[{\"id\":\"s\",\"kind\":\"scope\",\"requires\":[],\"revoked\":false,\"scope\":\"lab-6208c\",\"text\":\"Вложенность маркированного списка с незаполненными пунктами.\",\"version\":\"9a3130b52cf6126a\"},{\"id\":\"m1\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-6208c\",\"text\":\"Входы: b5c6355745fd5ed2\",\"version\":\"9a3130b52cf6126a\"},{\"id\":\"m2\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-6208c\",\"text\":\"Источник: 63fff6dce0312640\",\"version\":\"9a3130b52cf6126a\"},{\"current\":\"eefbe89b6a967569\",\"id\":\"p1\",\"kind\":\"probe\",\"requires\":[\"m1\",\"s\"],\"revoked\":false,\"saved\":\"7964fb9c4b310466\",\"scope\":\"lab-6208c\",\"text\":\"{\\\"args\\\":[\\\"- \\\\n- \\\\n\\\"],\\\"call\\\":\\\"markdown\\\",\\\"kwargs\\\":{}}\",\"version\":\"9a3130b52cf6126a\"},{\"current\":\"fcceb2e66d6710e3\",\"id\":\"p4\",\"kind\":\"probe\",\"requires\":[\"m1\",\"m2\"],\"revoked\":false,\"saved\":\"fcceb2e66d6710e3\",\"scope\":\"lab-6208c\",\"text\":\"{\\\"args\\\":[\\\"roads\\\"],\\\"call\\\":\\\"markdown\\\",\\\"kwargs\\\":{}}\",\"version\":\"9a3130b52cf6126a\"},{\"id\":\"r8\",\"kind\":\"decision\",\"requires\":[\"p1\",\"p4\"],\"revoked\":false,\"scope\":\"lab-6208c\",\"text\":\"Перенести проверку p1, p4?\",\"version\":\"9a3130b52cf6126a\"}],\"task\":6},{\"nodes\":[{\"id\":\"s\",\"kind\":\"scope\",\"requires\":[],\"revoked\":false,\"scope\":\"lab-69bca\",\"text\":\"Сборка блока сносок, если нет ссылок на определения.\",\"version\":\"6edad4f697311f94\"},{\"id\":\"m1\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-69bca\",\"text\":\"Входы: 57701e6373df576e\",\"version\":\"6edad4f697311f94\"},{\"id\":\"m2\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-69bca\",\"text\":\"Источник: 5643beb95ba75091\",\"version\":\"6edad4f697311f94\"},{\"current\":\"6968d1ec3d6fd686\",\"id\":\"p1\",\"kind\":\"probe\",\"requires\":[\"m1\",\"s\"],\"revoked\":false,\"saved\":\"6968d1ec3d6fd686\",\"scope\":\"lab-69bca\",\"text\":\"{\\\"args\\\":[\\\"East path[^go].\\\\n\\\\n[^go]: 22 km\\\",false,4,null,[\\\"footnotes\\\"]],\\\"call\\\":\\\"markdown\\\",\\\"kwargs\\\":{}}\",\"version\":\"6edad4f697311f94\"},{\"current\":\"1b4ca3a6b7e5c72b\",\"id\":\"p2\",\"kind\":\"probe\",\"requires\":[\"m1\",\"m2\"],\"revoked\":false,\"saved\":\"4bb0c77ba64d4ca0\",\"scope\":\"lab-69bca\",\"text\":\"{\\\"args\\\":[\\\"Spring note.\\\\n\\\\n[^lit]: unused.\\\",false,4,null,[\\\"footnotes\\\"]],\\\"call\\\":\\\"markdown\\\",\\\"kwargs\\\":{}}\",\"version\":\"6edad4f697311f94\"},{\"id\":\"r6\",\"kind\":\"decision\",\"requires\":[\"p1\",\"p2\"],\"revoked\":false,\"scope\":\"lab-69bca\",\"text\":\"Перенести проверку p1, p2?\",\"version\":\"6edad4f697311f94\"}],\"task\":7},{\"nodes\":[{\"id\":\"s\",\"kind\":\"scope\",\"requires\":[],\"revoked\":false,\"scope\":\"lab-c027a\",\"text\":\"Нумерация сносок при повторной ссылке на то же определение.\",\"version\":\"3f7f9589100cef7d\"},{\"id\":\"m1\",\"kind\":\"manifest\",\"requires\":[\"s\"],\"revoked\":false,\"scope\":\"lab-c027a\",\"text\":\"Входы: cbde7e0757f9b180\",\"version\":\"3f7f9589100cef7d\"},{\"current\":\"259cc038b19c7348\",\"id\":\"p3\",\"kind\":\"probe\",\"requires\":[\"m1\",\"s\"],\"revoked\":false,\"saved\":\"259cc038b19c7348\",\"scope\":\"lab-c027a\",\"text\":\"{\\\"args\\\":[\\\"Bay[^b].\\\\n\\\\n[^b]: Shallow.\\\",false,4,null,[\\\"footnotes\\\"]],\\\"call\\\":\\\"markdown\\\",\\\"kwargs\\\":{}}\",\"version\":\"3f7f9589100cef7d\"},{\"id\":\"r3\",\"kind\":\"decision\",\"requires\":[\"p3\"],\"revoked\":false,\"scope\":\"lab-c027a\",\"text\":\"Перенести проверку p3?\",\"version\":\"3f7f9589100cef7d\"}],\"task\":8}],\"questions\":[{\"target\":\"r5\",\"task\":1},{\"target\":\"r6\",\"task\":2},{\"target\":\"r6\",\"task\":3},{\"target\":\"r2\",\"task\":4},{\"target\":\"r1\",\"task\":5},{\"target\":\"r8\",\"task\":6},{\"target\":\"r6\",\"task\":7},{\"target\":\"r3\",\"task\":8}],\"state\":\"ok\"}",
+      "text_bytes": 9957
+    }
+  ],
+  "overflow": false,
+  "preparation_ms": 5.3193,
+  "state": "ok",
+  "wire_bytes": 9680
+}

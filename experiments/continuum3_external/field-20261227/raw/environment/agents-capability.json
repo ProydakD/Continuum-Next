@@ -1,0 +1,12 @@
+{
+  "accepted": "collaboration.spawn_agent returns task_name",
+  "discovery": "functions.list_agent_models",
+  "limitation": "Фактические model/effort в collaboration не возвращаются. У методолога было общее самоописание GPT-6.2 Astra, не удостоверяющее ни конфигурацию вызова, ни подмену.",
+  "runtime_confirmation": null,
+  "source": "functions.list_agent_models: gpt-6.3-astra / xhigh; collaboration.spawn_agent returned canonical task_name, not runtime metadata",
+  "supported_request": {
+    "fork_turns": "none",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "call_hash": "7860c4fefc5cd3ed7197a3186b96b4feec94160ad8bb84f2188aa65e84dc04c7",
+  "effort": "xhigh",
+  "finished": "2026-12-27T09:42:20.087Z",
+  "http": 200,
+  "incomplete": null,
+  "input_bytes": 10457,
+  "input_hash": "a3bd6100012b78087e5dd3822edc36ab72161b61ec93328ba118364fb92d7a73",
+  "latency_ms": 4230.924900039099,
+  "model": "gpt-6.3-astra",
+  "prep_ms": 49.48289995081723,
+  "reply_bytes": 485,
+  "reply_hash": "50eb1f4f4511734be7798fb8c34c39afab9db7fe619eb595a4e931283a21d1e6",
+  "request_bytes": 14202,
+  "request_hash": "7acae5307e728b5476bf8272d2a0406dd8f45f53446e07c096be336797702b4b",
+  "response_bytes": 6394,
+  "sent": "2026-12-27T09:42:15.856Z",
+  "status": "completed",
+  "tier": "default",
+  "usage": {
+    "input_tokens": 3951,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 3948
+    },
+    "output_tokens": 282,
+    "output_tokens_details": {
+      "reasoning_tokens": 80
+    },
+    "total_tokens": 4233
+  }
+}

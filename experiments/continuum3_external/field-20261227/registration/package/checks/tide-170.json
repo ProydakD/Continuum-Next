@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "revision": "c853099725d0c320210fe4efa4dac33869977eb6",
+  "inputs_sha256": "a82ad59dee74c41f189d6661cd4da959d53ce4ead33b8cb5e5144de72a67ae80",
+  "limit_bytes": 2048,
+  "additional_probes": {
+    "empty_matches": "IndexError",
+    "missing_null": "exact",
+    "lists": "exact",
+    "bool_int": "exact",
+    "rare_action": "exact"
+  },
+  "shared_tasks": 4,
+  "cases": {
+    "task_id": {
+      "measured": {
+        "compact": 6383,
+        "template": 4377,
+        "worlds": 2255,
+        "cards": 5,
+        "actions": {
+          "recheck": 10
+        },
+        "loss": 0
+      },
+      "native_bytes": 6962,
+      "exact": {
+        "compact": true,
+        "template": true,
+        "worlds": true
+      },
+      "matches_reference": true,
+      "use_on_expected_claims": true,
+      "saved_vs_best_pct": 48.48,
+      "plan_gain_met": true,
+      "within_limit": false,
+      "excess_bytes": 207
+    },
+    "control_id": {
+      "measured": {
+        "compact": 6148,
+        "template": 4757,
+        "worlds": 2752,
+        "cards": 5,
+        "actions": {
+          "use": 2,
+          "recheck": 8
+        },
+        "loss": 0
+      },
+      "native_bytes": 6699,
+      "exact": {
+        "compact": true,
+        "template": true,
+        "worlds": true
+      },
+      "matches_reference": true,
+      "use_on_expected_claims": true,
+      "saved_vs_best_pct": 42.15,
+      "plan_gain_met": true,
+      "within_limit": false,
+      "excess_bytes": 704
+    }
+  }
+}

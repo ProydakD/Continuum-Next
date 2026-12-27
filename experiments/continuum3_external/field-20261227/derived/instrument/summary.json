@@ -1,0 +1,119 @@
+{
+  "comparisons": {
+    "target": {
+      "critical_pairs": {
+        "candidate": 0,
+        "control": 0
+      },
+      "events": 8,
+      "families": 1,
+      "macro": 0.0,
+      "omit_family": {
+        "pluralize": null
+      },
+      "pairs": 8,
+      "per_family": {
+        "pluralize": 0.0
+      },
+      "scope": "descriptive_only",
+      "track": "C",
+      "unit": "success_rate_difference",
+      "winning_families": 0
+    }
+  },
+  "equality": [],
+  "factorial": {},
+  "methods": {
+    "combined": {
+      "critical": 0,
+      "decoded_bytes": 9821,
+      "delivered": 8,
+      "estimated_input": 4117,
+      "incomplete": 0,
+      "input_tokens": 4139,
+      "input_tokens_per_success": 517.375,
+      "n": 8,
+      "output_tokens": 321,
+      "overflow": 0,
+      "per_family": {
+        "pluralize": 8
+      },
+      "per_repeat": {
+        "1": 8
+      },
+      "processing_ms": {
+        "median": 27.656699999999997,
+        "n": 1,
+        "p95": 27.656699999999997,
+        "sum": 27.656699999999997
+      },
+      "rate": 1.0,
+      "sessions": 1,
+      "stops": 0,
+      "success": 8,
+      "transport_bytes": 9223,
+      "waiting_ms": {
+        "median": 8877.28050001897,
+        "n": 1,
+        "p95": 8877.28050001897,
+        "sum": 8877.28050001897
+      }
+    },
+    "target": {
+      "critical": 0,
+      "decoded_bytes": 9821,
+      "delivered": 8,
+      "estimated_input": 4117,
+      "incomplete": 0,
+      "input_tokens": 4139,
+      "input_tokens_per_success": 517.375,
+      "n": 8,
+      "output_tokens": 326,
+      "overflow": 0,
+      "per_family": {
+        "pluralize": 8
+      },
+      "per_repeat": {
+        "1": 8
+      },
+      "processing_ms": {
+        "median": 743.9765,
+        "n": 1,
+        "p95": 743.9765,
+        "sum": 743.9765
+      },
+      "rate": 1.0,
+      "sessions": 1,
+      "stops": 0,
+      "success": 8,
+      "transport_bytes": 12520,
+      "waiting_ms": {
+        "median": 9020.748899900354,
+        "n": 1,
+        "p95": 9020.748899900354,
+        "sum": 9020.748899900354
+      }
+    }
+  },
+  "primary": {
+    "critical_pairs": {
+      "candidate": 0,
+      "control": 0
+    },
+    "events": 8,
+    "families": 1,
+    "macro": 0.0,
+    "omit_family": {
+      "pluralize": null
+    },
+    "pairs": 8,
+    "per_family": {
+      "pluralize": 0.0
+    },
+    "scope": "descriptive_only",
+    "track": "C",
+    "unit": "success_rate_difference",
+    "winning_families": 0
+  },
+  "stage": "instrument"
+}

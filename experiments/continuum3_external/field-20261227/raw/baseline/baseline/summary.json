@@ -1,0 +1,70 @@
+{
+  "expected_revision": "c853099725d0c320210fe4efa4dac33869977eb6",
+  "python": "3.12.7",
+  "mcp": false,
+  "indexes": {
+    "wildwood": {
+      "сигнал": 37,
+      "отклонён": 45,
+      "смешанный": 18
+    },
+    "mirage": {
+      "смешанный": 25,
+      "сигнал": 32,
+      "отклонён": 43
+    },
+    "tide": {
+      "сигнал": 108,
+      "отклонён": 74,
+      "смешанный": 18
+    }
+  },
+  "tests": {
+    "selected": {
+      "passed": 175,
+      "skipped": 6
+    },
+    "stock": {
+      "passed": 39,
+      "skipped": 0
+    },
+    "capsule": {
+      "passed": 1,
+      "skipped": 0
+    }
+  },
+  "paging": {
+    "before": {
+      "modes": [
+        "store",
+        "cli"
+      ],
+      "mixed_count": 8,
+      "rejected_count": 0,
+      "passed": true
+    },
+    "after": {
+      "modes": [
+        "store",
+        "cli"
+      ],
+      "mixed_count": 16,
+      "rejected_count": 16,
+      "passed": true
+    }
+  },
+  "experiments": {
+    "wildwood/023": "matches recorded JSON",
+    "mirage/097": "matches recorded JSON",
+    "tide/121": "matches recorded JSON",
+    "tide/122": "matches recorded JSON",
+    "tide/123": "matches recorded JSON",
+    "tide/124": "matches recorded JSON",
+    "tide/164": "matches recorded JSON"
+  },
+  "wheel": {
+    "sha256": "1c70779c4a407ac9d7da1a53225ca011ec4c8ab9c5e088036568864c42099ac5",
+    "modules": 50,
+    "line_endings_only": []
+  }
+}

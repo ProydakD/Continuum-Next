@@ -1,0 +1,131 @@
+{
+  "comparisons": {
+    "target": {
+      "critical_pairs": {
+        "candidate": 0,
+        "control": 0
+      },
+      "events": 24,
+      "families": 3,
+      "macro": 0.0,
+      "omit_family": {
+        "TinyColor": 0.0,
+        "python-markdown2": 0.0,
+        "slugify": 0.0
+      },
+      "pairs": 24,
+      "per_family": {
+        "TinyColor": 0.0,
+        "python-markdown2": 0.0,
+        "slugify": 0.0
+      },
+      "scope": "descriptive_only",
+      "track": "C",
+      "unit": "success_rate_difference",
+      "winning_families": 0
+    }
+  },
+  "equality": [],
+  "factorial": {},
+  "methods": {
+    "combined": {
+      "critical": 0,
+      "decoded_bytes": 29779,
+      "delivered": 24,
+      "estimated_input": 12779,
+      "incomplete": 0,
+      "input_tokens": null,
+      "input_tokens_per_success": null,
+      "n": 24,
+      "output_tokens": null,
+      "overflow": 0,
+      "per_family": {
+        "TinyColor": 8,
+        "python-markdown2": 8,
+        "slugify": 8
+      },
+      "per_repeat": {
+        "1": 24
+      },
+      "processing_ms": {
+        "median": 64.5575,
+        "n": 3,
+        "p95": 885.9617000000001,
+        "sum": 1008.0989000000001
+      },
+      "rate": 1.0,
+      "sessions": 3,
+      "stops": 0,
+      "success": 24,
+      "transport_bytes": 28438,
+      "waiting_ms": {
+        "median": 77153.45999999999,
+        "n": 3,
+        "p95": 101295.57699999999,
+        "sum": 228665.94999999998
+      }
+    },
+    "target": {
+      "critical": 0,
+      "decoded_bytes": 29779,
+      "delivered": 24,
+      "estimated_input": 12779,
+      "incomplete": 0,
+      "input_tokens": null,
+      "input_tokens_per_success": null,
+      "n": 24,
+      "output_tokens": null,
+      "overflow": 0,
+      "per_family": {
+        "TinyColor": 8,
+        "python-markdown2": 8,
+        "slugify": 8
+      },
+      "per_repeat": {
+        "1": 24
+      },
+      "processing_ms": {
+        "median": 19.2968,
+        "n": 3,
+        "p95": 20.625,
+        "sum": 56.821799999999996
+      },
+      "rate": 1.0,
+      "sessions": 3,
+      "stops": 0,
+      "success": 24,
+      "transport_bytes": 37876,
+      "waiting_ms": {
+        "median": 84856.052,
+        "n": 3,
+        "p95": 116429.63,
+        "sum": 263798.077
+      }
+    }
+  },
+  "primary": {
+    "critical_pairs": {
+      "candidate": 0,
+      "control": 0
+    },
+    "events": 24,
+    "families": 3,
+    "macro": 0.0,
+    "omit_family": {
+      "TinyColor": 0.0,
+      "python-markdown2": 0.0,
+      "slugify": 0.0
+    },
+    "pairs": 24,
+    "per_family": {
+      "TinyColor": 0.0,
+      "python-markdown2": 0.0,
+      "slugify": 0.0
+    },
+    "scope": "descriptive_only",
+    "track": "C",
+    "unit": "success_rate_difference",
+    "winning_families": 0
+  },
+  "stage": "context"
+}

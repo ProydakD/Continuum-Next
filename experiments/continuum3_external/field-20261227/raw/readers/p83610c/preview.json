@@ -1,0 +1,604 @@
+{
+  "frame": {
+    "decoded_bytes": 5198,
+    "exact": true,
+    "processing_ms": 128.3128,
+    "request": {
+      "fit_compact": true,
+      "op": "read",
+      "part": 1
+    },
+    "request_bytes": 41,
+    "request_estimate": 15,
+    "response": {
+      "body": {
+        "matches": [
+          {
+            "attempts": [],
+            "checks": [],
+            "claims": {
+              "columns": [
+                "id",
+                "requires",
+                "text",
+                "current",
+                "kind",
+                "revoked",
+                "saved",
+                "scope",
+                "version"
+              ],
+              "rows": [
+                [
+                  "s",
+                  [],
+                  "Управление пробелами по краям строки через параметр trim.",
+                  null,
+                  "scope",
+                  false,
+                  null,
+                  "lab-69bca",
+                  "199cc860d514776e"
+                ],
+                [
+                  "m1",
+                  [
+                    "s"
+                  ],
+                  "Входы: 3edb4cf1efe8446b",
+                  null,
+                  "manifest",
+                  false,
+                  null,
+                  "lab-69bca",
+                  "199cc860d514776e"
+                ],
+                [
+                  "m2",
+                  [
+                    "s"
+                  ],
+                  "Источник: a1ec02e7594623c6",
+                  null,
+                  "manifest",
+                  false,
+                  null,
+                  "lab-69bca",
+                  "199cc860d514776e"
+                ],
+                [
+                  "p2",
+                  [
+                    "m1",
+                    "m2"
+                  ],
+                  "{\"args\":[\"map yard\",{\"trim\":false}],\"call\":\"slugify\",\"kwargs\":{}}",
+                  "595c23295175afed",
+                  "probe",
+                  false,
+                  "595c23295175afed",
+                  "lab-69bca",
+                  "199cc860d514776e"
+                ],
+                [
+                  "p4",
+                  [
+                    "m1",
+                    "m2"
+                  ],
+                  "{\"args\":[\"reef island\"],\"call\":\"slugify\",\"kwargs\":{}}",
+                  "2741935dca3f1ab1",
+                  "probe",
+                  false,
+                  "2741935dca3f1ab1",
+                  "lab-69bca",
+                  "199cc860d514776e"
+                ],
+                [
+                  "r1",
+                  [
+                    "p4",
+                    "p2"
+                  ],
+                  "Перенести проверку p4, p2?",
+                  null,
+                  "decision",
+                  false,
+                  null,
+                  "lab-69bca",
+                  "199cc860d514776e"
+                ]
+              ]
+            },
+            "evidence": {
+              "columns": [],
+              "rows": []
+            },
+            "scope": "lab-69bca",
+            "snapshot": "199cc860d514776e",
+            "task_id": "1",
+            "truncated": true
+          },
+          {
+            "attempts": [],
+            "checks": [],
+            "claims": {
+              "columns": [
+                "id",
+                "requires",
+                "text",
+                "current",
+                "kind",
+                "revoked",
+                "saved",
+                "scope",
+                "version"
+              ],
+              "rows": [
+                [
+                  "s",
+                  [],
+                  "Таблица регистра для польских и латышских гласных и согласных.",
+                  null,
+                  "scope",
+                  false,
+                  null,
+                  "lab-909ac",
+                  "5cfdc713ec4a8c3d"
+                ],
+                [
+                  "m1",
+                  [
+                    "s"
+                  ],
+                  "Входы: 87b9baca6b2f3676",
+                  null,
+                  "manifest",
+                  false,
+                  null,
+                  "lab-909ac",
+                  "5cfdc713ec4a8c3d"
+                ],
+                [
+                  "p3",
+                  [
+                    "m1",
+                    "s"
+                  ],
+                  "{\"args\":[\"Ķirbis!\"],\"call\":\"slugify\",\"kwargs\":{}}",
+                  "0e2fdf497379ff32",
+                  "probe",
+                  false,
+                  "e294d03ac185bd11",
+                  "lab-909ac",
+                  "5cfdc713ec4a8c3d"
+                ],
+                [
+                  "r1",
+                  [
+                    "p3"
+                  ],
+                  "Перенести проверку p3?",
+                  null,
+                  "decision",
+                  false,
+                  null,
+                  "lab-909ac",
+                  "5cfdc713ec4a8c3d"
+                ]
+              ]
+            },
+            "evidence": {
+              "columns": [],
+              "rows": []
+            },
+            "scope": "lab-909ac",
+            "snapshot": "5cfdc713ec4a8c3d",
+            "task_id": "2",
+            "truncated": true
+          },
+          {
+            "attempts": [],
+            "checks": [],
+            "claims": {
+              "columns": [
+                "id",
+                "requires",
+                "text",
+                "current",
+                "kind",
+                "revoked",
+                "saved",
+                "scope",
+                "version"
+              ],
+              "rows": [
+                [
+                  "s",
+                  [],
+                  "Выбор локализованного словаря спецсимволов во французской подписи.",
+                  null,
+                  "scope",
+                  false,
+                  null,
+                  "lab-cb883",
+                  "0f019a46c5945452"
+                ],
+                [
+                  "m1",
+                  [
+                    "s"
+                  ],
+                  "Входы: 5a6bba280a9ba41f",
+                  null,
+                  "manifest",
+                  false,
+                  null,
+                  "lab-cb883",
+                  "0f019a46c5945452"
+                ],
+                [
+                  "m2",
+                  [
+                    "s"
+                  ],
+                  "Источник: 8c183570e6bdfce4",
+                  null,
+                  "manifest",
+                  false,
+                  null,
+                  "lab-cb883",
+                  "0f019a46c5945452"
+                ],
+                [
+                  "p1",
+                  [
+                    "m1",
+                    "s"
+                  ],
+                  "{\"args\":[\"grain & sel\",{\"locale\":\"fr\"}],\"call\":\"slugify\",\"kwargs\":{}}",
+                  "a558569388c62f92",
+                  "probe",
+                  false,
+                  "0e0094d6a88da9d7",
+                  "lab-cb883",
+                  "0f019a46c5945452"
+                ],
+                [
+                  "p2",
+                  [
+                    "m1",
+                    "m2"
+                  ],
+                  "{\"args\":[\"ciel | mer\",{\"locale\":\"fr\"}],\"call\":\"slugify\",\"kwargs\":{}}",
+                  "debfdecb0cb9b8f9",
+                  "probe",
+                  false,
+                  "6313a92934f2efe2",
+                  "lab-cb883",
+                  "0f019a46c5945452"
+                ],
+                [
+                  "p4",
+                  [
+                    "m1",
+                    "m2"
+                  ],
+                  "{\"args\":[\"forest path\"],\"call\":\"slugify\",\"kwargs\":{}}",
+                  "621aec1ec673aaff",
+                  "probe",
+                  false,
+                  "621aec1ec673aaff",
+                  "lab-cb883",
+                  "0f019a46c5945452"
+                ],
+                [
+                  "r1",
+                  [
+                    "p4",
+                    "p1",
+                    "p2"
+                  ],
+                  "Перенести проверку p4, p1, p2?",
+                  null,
+                  "decision",
+                  false,
+                  null,
+                  "lab-cb883",
+                  "0f019a46c5945452"
+                ]
+              ]
+            },
+            "evidence": {
+              "columns": [],
+              "rows": []
+            },
+            "scope": "lab-cb883",
+            "snapshot": "0f019a46c5945452",
+            "task_id": "3",
+            "truncated": true
+          },
+          {
+            "attempts": [],
+            "checks": [],
+            "claims": {
+              "columns": [
+                "id",
+                "requires",
+                "text",
+                "current",
+                "kind",
+                "revoked",
+                "saved",
+                "scope",
+                "version"
+              ],
+              "rows": [
+                [
+                  "s",
+                  [],
+                  "Список соответствий для ряда арабских и персидских букв и цифр.",
+                  null,
+                  "scope",
+                  false,
+                  null,
+                  "lab-0c976",
+                  "79156e1e94a0b4cc"
+                ],
+                [
+                  "m1",
+                  [
+                    "s"
+                  ],
+                  "Входы: e4e1de9b175310da",
+                  null,
+                  "manifest",
+                  false,
+                  null,
+                  "lab-0c976",
+                  "79156e1e94a0b4cc"
+                ],
+                [
+                  "m2",
+                  [
+                    "s"
+                  ],
+                  "Источник: 51065b8b8eb01f83",
+                  null,
+                  "manifest",
+                  false,
+                  null,
+                  "lab-0c976",
+                  "79156e1e94a0b4cc"
+                ],
+                [
+                  "p4",
+                  [
+                    "m1",
+                    "m2"
+                  ],
+                  "{\"args\":[\"Index 31\"],\"call\":\"slugify\",\"kwargs\":{}}",
+                  "fa68a3cb293ec9cc",
+                  "probe",
+                  false,
+                  "fa68a3cb293ec9cc",
+                  "lab-0c976",
+                  "79156e1e94a0b4cc"
+                ],
+                [
+                  "r1",
+                  [
+                    "p4"
+                  ],
+                  "Перенести проверку p4?",
+                  null,
+                  "decision",
+                  false,
+                  null,
+                  "lab-0c976",
+                  "79156e1e94a0b4cc"
+                ]
+              ]
+            },
+            "evidence": {
+              "columns": [],
+              "rows": []
+            },
+            "scope": "lab-0c976",
+            "snapshot": "79156e1e94a0b4cc",
+            "task_id": "4",
+            "truncated": true
+          }
+        ],
+        "schema": "continuum.context-table/1"
+      },
+      "encoding": "compact",
+      "part": 1,
+      "refs": {
+        "1": [
+          "199cc860d514776e",
+          "lab-69bca",
+          "3cf97e4387925708"
+        ],
+        "2": [
+          "5cfdc713ec4a8c3d",
+          "lab-909ac",
+          "7a18e47bb5a6d6c2"
+        ],
+        "3": [
+          "0f019a46c5945452",
+          "lab-cb883",
+          "4e116fabb7b44fb6"
+        ],
+        "4": [
+          "79156e1e94a0b4cc",
+          "lab-0c976",
+          "09fcaa5a230a4234"
+        ],
+        "5": [
+          "acae3320628e4442",
+          "lab-cb883",
+          "017d6e38e3ce1d81"
+        ],
+        "6": [
+          "b1dff319572261f9",
+          "lab-0c976",
+          "fad381ed89dafb14"
+        ],
+        "7": [
+          "9bb5dce81e2b0ece",
+          "lab-69bca",
+          "92f48fb7e9ea7d2d"
+        ],
+        "8": [
+          "4d26a93098315579",
+          "lab-909ac",
+          "a1df98cc3c740c4a"
+        ]
+      },
+      "tasks": [
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-69bca",
+          "snapshot": "199cc860d514776e",
+          "task": 1
+        },
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-909ac",
+          "snapshot": "5cfdc713ec4a8c3d",
+          "task": 2
+        },
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-cb883",
+          "snapshot": "0f019a46c5945452",
+          "task": 3
+        },
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-0c976",
+          "snapshot": "79156e1e94a0b4cc",
+          "task": 4
+        },
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-cb883",
+          "snapshot": "acae3320628e4442",
+          "task": 5
+        },
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-0c976",
+          "snapshot": "b1dff319572261f9",
+          "task": 6
+        },
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-69bca",
+          "snapshot": "9bb5dce81e2b0ece",
+          "task": 7
+        },
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-909ac",
+          "snapshot": "4d26a93098315579",
+          "task": 8
+        }
+      ]
+    },
+    "response_bytes": 5874,
+    "response_estimate": 2252
+  },
+  "issued_utc": "2026-12-27T09:29:12.251Z",
+  "preparation_ms": 128.661,
+  "text_hash": "7f6f369aaadad818c18bc92b1e67e283dc85458070a425aa0cef348bbe4eef52"
+}

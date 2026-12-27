@@ -1,0 +1,146 @@
+{
+  "mirage_097": {
+    "distinct_cases": 16,
+    "errors_by_case": {
+      "2": 3,
+      "3": 2,
+      "4": 3,
+      "9": 3,
+      "11": 3,
+      "15": 3
+    },
+    "full": {
+      "checks": 12,
+      "errors": 17,
+      "hits": {
+        "first": 8,
+        "mail": 12,
+        "requested": 7,
+        "uniform": 4.25
+      }
+    },
+    "mail_hits_by_case": {
+      "2": 3,
+      "4": 3,
+      "9": 3,
+      "11": 3
+    },
+    "omit_recipient_fixed_mail": {
+      "p": {
+        "checks": 8,
+        "errors": 11,
+        "hits": {
+          "first": 5,
+          "mail": 8,
+          "requested": 6,
+          "uniform": 2.75
+        }
+      },
+      "q": {
+        "checks": 8,
+        "errors": 12,
+        "hits": {
+          "first": 6,
+          "mail": 8,
+          "requested": 5,
+          "uniform": 3.0
+        }
+      },
+      "r": {
+        "checks": 8,
+        "errors": 11,
+        "hits": {
+          "first": 5,
+          "mail": 8,
+          "requested": 3,
+          "uniform": 2.75
+        }
+      }
+    },
+    "post_hoc_hits": {
+      "first_four_as_presented": 4,
+      "frequency_then_id": 11
+    }
+  },
+  "snapshot": "c853099725d0c320210fe4efa4dac33869977eb6",
+  "tide_124": {
+    "distinct_cases": 32,
+    "errors_by_case": {
+      "x": {
+        "11011": 1
+      },
+      "y": {
+        "00000": 2,
+        "00010": 1,
+        "00100": 2,
+        "00110": 2,
+        "01000": 1,
+        "01010": 1,
+        "01100": 1,
+        "01110": 1,
+        "10000": 2,
+        "10010": 1,
+        "11000": 2,
+        "11010": 1
+      }
+    },
+    "full": {
+      "constant_errors": 40,
+      "x": {
+        "errors": 1,
+        "false_use": 1
+      },
+      "y": {
+        "errors": 17,
+        "false_use": 7
+      }
+    },
+    "identical_pair": "404",
+    "omit_pair": {
+      "404": {
+        "constant_errors": 30,
+        "x": {
+          "errors": 1,
+          "false_use": 1
+        },
+        "y": {
+          "errors": 17,
+          "false_use": 7
+        }
+      },
+      "405": {
+        "constant_errors": 30,
+        "x": {
+          "errors": 0,
+          "false_use": 0
+        },
+        "y": {
+          "errors": 10,
+          "false_use": 0
+        }
+      },
+      "406": {
+        "constant_errors": 30,
+        "x": {
+          "errors": 1,
+          "false_use": 1
+        },
+        "y": {
+          "errors": 12,
+          "false_use": 7
+        }
+      },
+      "407": {
+        "constant_errors": 30,
+        "x": {
+          "errors": 1,
+          "false_use": 1
+        },
+        "y": {
+          "errors": 12,
+          "false_use": 7
+        }
+      }
+    }
+  }
+}

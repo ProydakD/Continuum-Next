@@ -1,0 +1,167 @@
+[
+  {
+    "order": 1,
+    "family": "humanize",
+    "split": "dev",
+    "role": "donor",
+    "url": "https://github.com/python-humanize/humanize",
+    "screened": "2026-12-27",
+    "license": "MIT",
+    "license_file": "LICENCE",
+    "accepted": true,
+    "reason": "Масштаб, округление и локализация разных числовых форматов; доступен чистый Python.",
+    "manifest": "corpus/dev/humanize.json",
+    "accepted_count": 8,
+    "commands": [
+      "python -B -X utf8 -m src.sources.snapshots dev",
+      "python -B -X utf8 -m src.sources.verify dev"
+    ],
+    "source_of_expectation": "Тот же клиент с теми же аргументами на old_sha, отдельно сравниваемый с запуском на new_sha.",
+    "relation": "old_sha is the only parent of new_sha",
+    "excluded_example": {
+      "new_sha": "dbcc6ed29566debbab45ce489d8eed5087a8fb12",
+      "old_sha": "22b8da71fe2dad87d5b52ec2516ec4210343a1cf",
+      "commit_date": "2026-11-12",
+      "changed": [
+        "src/humanize/number.py"
+      ],
+      "old_sha_license_sha256": "8ba6c18112a431400ad3c743f70670079b302545d98884fc2f28a91c383a0380",
+      "new_sha_license_sha256": "8ba6c18112a431400ad3c743f70670079b302545d98884fc2f28a91c383a0380",
+      "reason": "Меняются пояснения к функции, не вычисление значения.",
+      "command": "git diff 22b8da71fe2dad87d5b52ec2516ec4210343a1cf dbcc6ed29566debbab45ce489d8eed5087a8fb12 -- src/humanize/number.py",
+      "expected": "Изменение не относится к измеряемому клиенту; проверка по diff."
+    }
+  },
+  {
+    "order": 2,
+    "family": "slugify",
+    "split": "heldout",
+    "role": "heldout",
+    "url": "https://github.com/simov/slugify",
+    "screened": "2026-12-27",
+    "license": "MIT",
+    "license_file": "LICENSE",
+    "accepted": true,
+    "reason": "Разные варианты локализации и нормализации, строковая функция CommonJS без зависимостей.",
+    "manifest": "corpus/heldout/slugify.json",
+    "accepted_count": 8,
+    "commands": [
+      "python -B -X utf8 -m src.sources.snapshots heldout",
+      "python -B -X utf8 -m src.sources.verify heldout"
+    ],
+    "source_of_expectation": "Тот же клиент с теми же аргументами на old_sha, отдельно сравниваемый с запуском на new_sha.",
+    "relation": "old_sha is the only parent of new_sha",
+    "excluded_example": {
+      "new_sha": "68dc5d6709d69ae2e4720d95486f6027456d15e0",
+      "old_sha": "fb56679052655c2863830d682620261fc8abe9c7",
+      "commit_date": "2021-04-11",
+      "changed": [
+        "slugify.js"
+      ],
+      "old_sha_license_sha256": "8df3c23e3dfffa0d3d41c59fae5741ea3e2c50eb19c52a5d8912a68fdba554c2",
+      "new_sha_license_sha256": "8df3c23e3dfffa0d3d41c59fae5741ea3e2c50eb19c52a5d8912a68fdba554c2",
+      "reason": "Изменяется операция расширения общей таблицы, требующая мутации состояния; вне изолированного клиента.",
+      "command": "git diff fb56679052655c2863830d682620261fc8abe9c7 68dc5d6709d69ae2e4720d95486f6027456d15e0 -- slugify.js",
+      "expected": "Изменение не относится к измеряемому клиенту; проверка по diff."
+    }
+  },
+  {
+    "order": 3,
+    "family": "python-markdown2",
+    "split": "heldout",
+    "role": "heldout",
+    "url": "https://github.com/trentm/python-markdown2",
+    "screened": "2026-12-27",
+    "license": "MIT",
+    "license_file": "LICENSE.txt",
+    "accepted": true,
+    "reason": "Независимые изменения блочной разметки, сносок, нумерации и таблиц в чистом Python.",
+    "manifest": "corpus/heldout/python-markdown2.json",
+    "accepted_count": 8,
+    "commands": [
+      "python -B -X utf8 -m src.sources.snapshots heldout",
+      "python -B -X utf8 -m src.sources.verify heldout"
+    ],
+    "source_of_expectation": "Тот же клиент с теми же аргументами на old_sha, отдельно сравниваемый с запуском на new_sha.",
+    "relation": "old_sha is the only parent of new_sha",
+    "excluded_example": {
+      "new_sha": "698fd956f3122dc37cbbf7e224f3c17792b2c58d",
+      "old_sha": "dab8fe72f191c2b120d84eed552d69b0256b8a3e",
+      "commit_date": "2026-12-03",
+      "changed": [
+        "lib/markdown2.py"
+      ],
+      "old_sha_license_sha256": "f8c7c4d554409cf621b8d653dbfffb719745fd36f5c49b8305258649b403ef9c",
+      "new_sha_license_sha256": "f8c7c4d554409cf621b8d653dbfffb719745fd36f5c49b8305258649b403ef9c",
+      "reason": "Переход CLI к обработке нескольких путей; проверка требовала бы файлового I/O.",
+      "command": "git diff dab8fe72f191c2b120d84eed552d69b0256b8a3e 698fd956f3122dc37cbbf7e224f3c17792b2c58d -- lib/markdown2.py",
+      "expected": "Изменение не относится к измеряемому клиенту; проверка по diff."
+    }
+  },
+  {
+    "order": 4,
+    "family": "TinyColor",
+    "split": "heldout",
+    "role": "heldout",
+    "url": "https://github.com/bgrins/TinyColor",
+    "screened": "2026-12-27",
+    "license": "MIT",
+    "license_file": "LICENSE",
+    "accepted": true,
+    "reason": "Преобразование цветовых моделей, смешивание и поворот каналов в локальном CommonJS.",
+    "manifest": "corpus/heldout/TinyColor.json",
+    "accepted_count": 8,
+    "commands": [
+      "python -B -X utf8 -m src.sources.snapshots heldout",
+      "python -B -X utf8 -m src.sources.verify heldout"
+    ],
+    "source_of_expectation": "Тот же клиент с теми же аргументами на old_sha, отдельно сравниваемый с запуском на new_sha.",
+    "relation": "old_sha is the only parent of new_sha",
+    "excluded_example": {
+      "new_sha": "80f7225029c428c0de0757f7d98ac15f497bee57",
+      "old_sha": "c62bb382e5583c3d80be9296f736f0a44e972c00",
+      "commit_date": "2016-07-07",
+      "changed": [
+        "tinycolor.js"
+      ],
+      "old_sha_license_sha256": "c6cb470a9ba0a50d57611aeec1f31da609c5aefdbee8eac7f289bcb0e30625fa",
+      "new_sha_license_sha256": "c6cb470a9ba0a50d57611aeec1f31da609c5aefdbee8eac7f289bcb0e30625fa",
+      "reason": "В исполняемом модуле изменён только комментарий с номером версии.",
+      "command": "git diff c62bb382e5583c3d80be9296f736f0a44e972c00 80f7225029c428c0de0757f7d98ac15f497bee57 -- tinycolor.js",
+      "expected": "Изменение не относится к измеряемому клиенту; проверка по diff."
+    }
+  },
+  {
+    "order": 5,
+    "family": "pluralize",
+    "split": "dev",
+    "role": "calibration",
+    "url": "https://github.com/plurals/pluralize",
+    "screened": "2026-12-27",
+    "license": "MIT",
+    "license_file": "LICENSE",
+    "accepted": true,
+    "reason": "Независимая семья для калибровки: словарь исключений и правила морфологии в CommonJS.",
+    "manifest": "corpus/dev/pluralize.json",
+    "accepted_count": 8,
+    "commands": [
+      "python -B -X utf8 -m src.sources.snapshots dev",
+      "python -B -X utf8 -m src.sources.verify dev"
+    ],
+    "source_of_expectation": "Тот же клиент с теми же аргументами на old_sha, отдельно сравниваемый с запуском на new_sha.",
+    "relation": "old_sha is the only parent of new_sha",
+    "excluded_example": {
+      "new_sha": "e2ed8d18e16e606820023d74c2c524161780dcd9",
+      "old_sha": "c5de013786fd865fce52d54d02f1d590d2581110",
+      "commit_date": "2019-05-24",
+      "changed": [
+        "pluralize.js"
+      ],
+      "old_sha_license_sha256": "5822e0d816e53e3537b306a4132cb7a70881897cf51bf483282148a602979076",
+      "new_sha_license_sha256": "5822e0d816e53e3537b306a4132cb7a70881897cf51bf483282148a602979076",
+      "reason": "В исполняемом модуле только JSDoc; функционального перехода нет.",
+      "command": "git diff c5de013786fd865fce52d54d02f1d590d2581110 e2ed8d18e16e606820023d74c2c524161780dcd9 -- pluralize.js",
+      "expected": "Изменение не относится к измеряемому клиенту; проверка по diff."
+    }
+  }
+]

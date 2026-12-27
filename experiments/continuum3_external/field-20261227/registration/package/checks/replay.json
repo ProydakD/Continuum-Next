@@ -1,0 +1,23 @@
+{
+  "revision": "c853099725d0c320210fe4efa4dac33869977eb6",
+  "input_files": 198,
+  "python": "3.12.16",
+  "baseline_summary_matches": true,
+  "matched_experiments": [
+    "wildwood/023",
+    "mirage/097",
+    "tide/121",
+    "tide/122",
+    "tide/123",
+    "tide/124",
+    "tide/164"
+  ],
+  "supplemental_checks": [
+    "transfer-sensitivity.json",
+    "wildwood-100.json",
+    "tide-170.json"
+  ],
+  "mcp": false,
+  "new_model_sessions": false,
+  "new_external_experiments": false
+}

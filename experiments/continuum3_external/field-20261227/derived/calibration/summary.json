@@ -1,0 +1,2503 @@
+{
+  "candidate": "contrast_targeted",
+  "comparisons": {
+    "contrast_self": {
+      "by_family": {
+        "pluralize": 0.0
+      },
+      "effect": 0.0,
+      "omit_family": {},
+      "range": [
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "diverse_self": {
+      "by_family": {
+        "pluralize": 0.041666666666666664
+      },
+      "effect": 0.041666666666666664,
+      "omit_family": {},
+      "range": [
+        0.041666666666666664,
+        0.041666666666666664
+      ],
+      "wins": 1
+    },
+    "diverse_targeted": {
+      "by_family": {
+        "pluralize": 0
+      },
+      "effect": 0,
+      "omit_family": {},
+      "range": [
+        0,
+        0
+      ],
+      "wins": 0
+    },
+    "docs": {
+      "by_family": {
+        "pluralize": 0.16666666666666666
+      },
+      "effect": 0.16666666666666666,
+      "omit_family": {},
+      "range": [
+        0.16666666666666666,
+        0.16666666666666666
+      ],
+      "wins": 1
+    },
+    "frequency_then_number": {
+      "by_family": {
+        "pluralize": -0.125
+      },
+      "effect": -0.125,
+      "omit_family": {},
+      "range": [
+        -0.125,
+        -0.125
+      ],
+      "wins": 0
+    },
+    "no_examples": {
+      "by_family": {
+        "pluralize": 0.041666666666666664
+      },
+      "effect": 0.041666666666666664,
+      "omit_family": {},
+      "range": [
+        0.041666666666666664,
+        0.041666666666666664
+      ],
+      "wins": 1
+    },
+    "seeded_random": {
+      "by_family": {
+        "pluralize": 0
+      },
+      "effect": 0,
+      "omit_family": {},
+      "range": [
+        0,
+        0
+      ],
+      "wins": 0
+    }
+  },
+  "control": "frequency_then_number",
+  "equal_inputs": {
+    "contrast_self:contrast_targeted": {
+      "same_followup": 1,
+      "same_initial": 3,
+      "sessions": 3
+    },
+    "contrast_self:diverse_self": {
+      "same_followup": 2,
+      "same_initial": 0,
+      "sessions": 3
+    },
+    "contrast_self:diverse_targeted": {
+      "same_followup": 1,
+      "same_initial": 0,
+      "sessions": 3
+    },
+    "contrast_targeted:diverse_self": {
+      "same_followup": 0,
+      "same_initial": 0,
+      "sessions": 3
+    },
+    "contrast_targeted:diverse_targeted": {
+      "same_followup": 3,
+      "same_initial": 0,
+      "sessions": 3
+    },
+    "diverse_self:diverse_targeted": {
+      "same_followup": 0,
+      "same_initial": 3,
+      "sessions": 3
+    }
+  },
+  "factorial": {
+    "combined": {
+      "by_family": {
+        "pluralize": 0.04166666666666674
+      },
+      "effect": 0.04166666666666674,
+      "omit_family": {},
+      "range": [
+        0.04166666666666674,
+        0.04166666666666674
+      ],
+      "wins": 1
+    },
+    "contrast": {
+      "by_family": {
+        "pluralize": 0.02083333333333337
+      },
+      "effect": 0.02083333333333337,
+      "omit_family": {},
+      "range": [
+        0.02083333333333337,
+        0.02083333333333337
+      ],
+      "wins": 1
+    },
+    "contrast_with_self": {
+      "by_family": {
+        "pluralize": 0.04166666666666674
+      },
+      "effect": 0.04166666666666674,
+      "omit_family": {},
+      "range": [
+        0.04166666666666674,
+        0.04166666666666674
+      ],
+      "wins": 1
+    },
+    "contrast_with_targeting": {
+      "by_family": {
+        "pluralize": 0.0
+      },
+      "effect": 0.0,
+      "omit_family": {},
+      "range": [
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "interaction": {
+      "by_family": {
+        "pluralize": -0.04166666666666674
+      },
+      "effect": -0.04166666666666674,
+      "omit_family": {},
+      "range": [
+        -0.04166666666666674,
+        -0.04166666666666674
+      ],
+      "wins": 0
+    },
+    "targeting": {
+      "by_family": {
+        "pluralize": 0.02083333333333337
+      },
+      "effect": 0.02083333333333337,
+      "omit_family": {},
+      "range": [
+        0.02083333333333337,
+        0.02083333333333337
+      ],
+      "wins": 1
+    },
+    "targeting_with_contrast": {
+      "by_family": {
+        "pluralize": 0.0
+      },
+      "effect": 0.0,
+      "omit_family": {},
+      "range": [
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "targeting_with_diverse": {
+      "by_family": {
+        "pluralize": 0.04166666666666674
+      },
+      "effect": 0.04166666666666674,
+      "omit_family": {},
+      "range": [
+        0.04166666666666674,
+        0.04166666666666674
+      ],
+      "wins": 1
+    }
+  },
+  "families": [
+    "pluralize"
+  ],
+  "first_factorial": {
+    "combined": {
+      "by_family": {
+        "pluralize": 0.0
+      },
+      "effect": 0.0,
+      "omit_family": {},
+      "range": [
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "contrast": {
+      "by_family": {
+        "pluralize": 0.0
+      },
+      "effect": 0.0,
+      "omit_family": {},
+      "range": [
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "contrast_with_self": {
+      "by_family": {
+        "pluralize": -0.08333333333333337
+      },
+      "effect": -0.08333333333333337,
+      "omit_family": {},
+      "range": [
+        -0.08333333333333337,
+        -0.08333333333333337
+      ],
+      "wins": 0
+    },
+    "contrast_with_targeting": {
+      "by_family": {
+        "pluralize": 0.08333333333333337
+      },
+      "effect": 0.08333333333333337,
+      "omit_family": {},
+      "range": [
+        0.08333333333333337,
+        0.08333333333333337
+      ],
+      "wins": 1
+    },
+    "interaction": {
+      "by_family": {
+        "pluralize": 0.16666666666666674
+      },
+      "effect": 0.16666666666666674,
+      "omit_family": {},
+      "range": [
+        0.16666666666666674,
+        0.16666666666666674
+      ],
+      "wins": 1
+    },
+    "targeting": {
+      "by_family": {
+        "pluralize": 0.0
+      },
+      "effect": 0.0,
+      "omit_family": {},
+      "range": [
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "targeting_with_contrast": {
+      "by_family": {
+        "pluralize": 0.08333333333333337
+      },
+      "effect": 0.08333333333333337,
+      "omit_family": {},
+      "range": [
+        0.08333333333333337,
+        0.08333333333333337
+      ],
+      "wins": 1
+    },
+    "targeting_with_diverse": {
+      "by_family": {
+        "pluralize": -0.08333333333333337
+      },
+      "effect": -0.08333333333333337,
+      "omit_family": {},
+      "range": [
+        -0.08333333333333337,
+        -0.08333333333333337
+      ],
+      "wins": 0
+    }
+  },
+  "methods": {
+    "contrast_self": {
+      "action_transition": {
+        "corrected": 4,
+        "invalid": 0,
+        "kept": 16,
+        "missed": 4,
+        "spoiled": 0
+      },
+      "by_family": {
+        "pluralize": {
+          "critical": 1,
+          "critical_rate": 0.05555555555555555,
+          "disagreement": 15,
+          "eligible": 6,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 3,
+          "false_refusal_rate": 0.5,
+          "first_critical": 4,
+          "first_error": 8,
+          "first_rate": 0.6666666666666666,
+          "first_success": 16,
+          "hit": 4,
+          "hit_rate": 0.6666666666666666,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 24,
+          "rate": 0.8333333333333334,
+          "refusal": 20,
+          "refusal_rate": 0.8333333333333334,
+          "selected": 6,
+          "success": 20,
+          "transition": {
+            "corrected": 4,
+            "invalid": 0,
+            "kept": 16,
+            "missed": 4,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        }
+      },
+      "by_repeat": {
+        "1": {
+          "critical": 0,
+          "critical_rate": 0.0,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 1,
+          "false_refusal_rate": 0.5,
+          "first_critical": 1,
+          "first_error": 2,
+          "first_rate": 0.75,
+          "first_success": 6,
+          "hit": 1,
+          "hit_rate": 0.5,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 0.875,
+          "refusal": 7,
+          "refusal_rate": 0.875,
+          "selected": 2,
+          "success": 7,
+          "transition": {
+            "corrected": 1,
+            "invalid": 0,
+            "kept": 6,
+            "missed": 1,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        },
+        "2": {
+          "critical": 1,
+          "critical_rate": 0.16666666666666666,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 1,
+          "false_refusal_rate": 0.5,
+          "first_critical": 1,
+          "first_error": 3,
+          "first_rate": 0.625,
+          "first_success": 5,
+          "hit": 1,
+          "hit_rate": 0.5,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 0.75,
+          "refusal": 6,
+          "refusal_rate": 0.75,
+          "selected": 2,
+          "success": 6,
+          "transition": {
+            "corrected": 1,
+            "invalid": 0,
+            "kept": 5,
+            "missed": 2,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        },
+        "3": {
+          "critical": 0,
+          "critical_rate": 0.0,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 1,
+          "false_refusal_rate": 0.5,
+          "first_critical": 2,
+          "first_error": 3,
+          "first_rate": 0.625,
+          "first_success": 5,
+          "hit": 2,
+          "hit_rate": 1.0,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 0.875,
+          "refusal": 7,
+          "refusal_rate": 0.875,
+          "selected": 2,
+          "success": 7,
+          "transition": {
+            "corrected": 2,
+            "invalid": 0,
+            "kept": 5,
+            "missed": 1,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        }
+      },
+      "critical": 1,
+      "critical_rate": 0.05555555555555555,
+      "disagreement": 15,
+      "disagreements": {
+        "corrected": 3,
+        "invalid": 0,
+        "kept": 11,
+        "missed": 1,
+        "spoiled": 0
+      },
+      "donor_reuse": {
+        "example_messages": 3,
+        "ranking_blocks": 0,
+        "ranking_sessions": 0,
+        "repeated_event_checks": 3,
+        "unseen_assignments": 0
+      },
+      "eligible": 6,
+      "equal_examples": 0,
+      "fallback": 0,
+      "fallback_examples": 0,
+      "false_refusal": 3,
+      "false_refusal_rate": 0.5,
+      "final_action": {
+        "recheck": 20,
+        "use": 4
+      },
+      "first_action": {
+        "recheck": 18,
+        "use": 6
+      },
+      "first_critical": 4,
+      "first_error": 8,
+      "first_rate": 0.6666666666666666,
+      "first_success": 16,
+      "hit": 4,
+      "hit_rate": 0.6666666666666666,
+      "hits_action_only": 4,
+      "hypothetical_hits": {
+        "by_number": {
+          "hits": 3,
+          "selected": 6
+        },
+        "by_position": {
+          "hits": 3,
+          "selected": 6
+        },
+        "by_request": {
+          "hits": 4,
+          "selected": 6
+        },
+        "by_visible": {
+          "hits": 1,
+          "selected": 6
+        },
+        "frequency_blind_number": {
+          "hits": 2,
+          "selected": 6
+        },
+        "frequency_number": {
+          "hits": 3,
+          "selected": 6
+        },
+        "frequency_position": {
+          "hits": 3,
+          "selected": 6
+        }
+      },
+      "invalid": 0,
+      "invalid_rate": 0.0,
+      "io": {
+        "final_bytes": 1085,
+        "first_bytes": 1389,
+        "followup_bytes": 2513,
+        "hint_bytes": 4425,
+        "prompt_bytes": 26940,
+        "provider_tokens": null,
+        "reason": "Счётчик токенов провайдера стенду A не передаётся.",
+        "sessions": 3,
+        "total_bytes": 31927
+      },
+      "missing_final": 0,
+      "missing_final_rate": 0.0,
+      "missing_first": 0,
+      "n": 24,
+      "rate": 0.8333333333333334,
+      "refusal": 20,
+      "refusal_rate": 0.8333333333333334,
+      "selected": 6,
+      "selected_transition": {
+        "corrected": 4,
+        "invalid": 0,
+        "kept": 2,
+        "missed": 0,
+        "spoiled": 0
+      },
+      "success": 20,
+      "transition": {
+        "corrected": 4,
+        "invalid": 0,
+        "kept": 16,
+        "missed": 4,
+        "spoiled": 0
+      },
+      "unique_checks": 3,
+      "unique_hits": 3,
+      "unselected_transition": {
+        "corrected": 0,
+        "invalid": 0,
+        "kept": 14,
+        "missed": 4,
+        "spoiled": 0
+      },
+      "wrong_basis": 0
+    },
+    "contrast_targeted": {
+      "action_transition": {
+        "corrected": 2,
+        "invalid": 0,
+        "kept": 18,
+        "missed": 4,
+        "spoiled": 0
+      },
+      "by_family": {
+        "pluralize": {
+          "critical": 0,
+          "critical_rate": 0.0,
+          "disagreement": 15,
+          "eligible": 6,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 4,
+          "false_refusal_rate": 0.6666666666666666,
+          "first_critical": 2,
+          "first_error": 6,
+          "first_rate": 0.75,
+          "first_success": 18,
+          "hit": 2,
+          "hit_rate": 0.3333333333333333,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 24,
+          "rate": 0.8333333333333334,
+          "refusal": 22,
+          "refusal_rate": 0.9166666666666666,
+          "selected": 6,
+          "success": 20,
+          "transition": {
+            "corrected": 2,
+            "invalid": 0,
+            "kept": 18,
+            "missed": 4,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        }
+      },
+      "by_repeat": {
+        "1": {
+          "critical": 0,
+          "critical_rate": 0.0,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 2,
+          "false_refusal_rate": 1.0,
+          "first_critical": 0,
+          "first_error": 2,
+          "first_rate": 0.75,
+          "first_success": 6,
+          "hit": 0,
+          "hit_rate": 0.0,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 0.75,
+          "refusal": 8,
+          "refusal_rate": 1.0,
+          "selected": 2,
+          "success": 6,
+          "transition": {
+            "corrected": 0,
+            "invalid": 0,
+            "kept": 6,
+            "missed": 2,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        },
+        "2": {
+          "critical": 0,
+          "critical_rate": 0.0,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 1,
+          "false_refusal_rate": 0.5,
+          "first_critical": 1,
+          "first_error": 2,
+          "first_rate": 0.75,
+          "first_success": 6,
+          "hit": 1,
+          "hit_rate": 0.5,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 0.875,
+          "refusal": 7,
+          "refusal_rate": 0.875,
+          "selected": 2,
+          "success": 7,
+          "transition": {
+            "corrected": 1,
+            "invalid": 0,
+            "kept": 6,
+            "missed": 1,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        },
+        "3": {
+          "critical": 0,
+          "critical_rate": 0.0,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 1,
+          "false_refusal_rate": 0.5,
+          "first_critical": 1,
+          "first_error": 2,
+          "first_rate": 0.75,
+          "first_success": 6,
+          "hit": 1,
+          "hit_rate": 0.5,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 0.875,
+          "refusal": 7,
+          "refusal_rate": 0.875,
+          "selected": 2,
+          "success": 7,
+          "transition": {
+            "corrected": 1,
+            "invalid": 0,
+            "kept": 6,
+            "missed": 1,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        }
+      },
+      "critical": 0,
+      "critical_rate": 0.0,
+      "disagreement": 15,
+      "disagreements": {
+        "corrected": 2,
+        "invalid": 0,
+        "kept": 13,
+        "missed": 0,
+        "spoiled": 0
+      },
+      "donor_reuse": {
+        "example_messages": 3,
+        "ranking_blocks": 3,
+        "ranking_sessions": 3,
+        "repeated_event_checks": 4,
+        "unseen_assignments": 3
+      },
+      "eligible": 6,
+      "equal_examples": 0,
+      "fallback": 0,
+      "fallback_examples": 0,
+      "false_refusal": 4,
+      "false_refusal_rate": 0.6666666666666666,
+      "final_action": {
+        "recheck": 22,
+        "use": 2
+      },
+      "first_action": {
+        "recheck": 20,
+        "use": 4
+      },
+      "first_critical": 2,
+      "first_error": 6,
+      "first_rate": 0.75,
+      "first_success": 18,
+      "hit": 2,
+      "hit_rate": 0.3333333333333333,
+      "hits_action_only": 2,
+      "hypothetical_hits": {
+        "by_number": {
+          "hits": 3,
+          "selected": 6
+        },
+        "by_position": {
+          "hits": 3,
+          "selected": 6
+        },
+        "by_request": {
+          "hits": 2,
+          "selected": 6
+        },
+        "by_visible": {
+          "hits": 1,
+          "selected": 6
+        },
+        "frequency_blind_number": {
+          "hits": 2,
+          "selected": 6
+        },
+        "frequency_number": {
+          "hits": 3,
+          "selected": 6
+        },
+        "frequency_position": {
+          "hits": 3,
+          "selected": 6
+        }
+      },
+      "invalid": 0,
+      "invalid_rate": 0.0,
+      "io": {
+        "final_bytes": 1074,
+        "first_bytes": 1378,
+        "followup_bytes": 2499,
+        "hint_bytes": 4425,
+        "prompt_bytes": 26940,
+        "provider_tokens": null,
+        "reason": "Счётчик токенов провайдера стенду A не передаётся.",
+        "sessions": 3,
+        "total_bytes": 31891
+      },
+      "missing_final": 0,
+      "missing_final_rate": 0.0,
+      "missing_first": 0,
+      "n": 24,
+      "rate": 0.8333333333333334,
+      "refusal": 22,
+      "refusal_rate": 0.9166666666666666,
+      "selected": 6,
+      "selected_transition": {
+        "corrected": 2,
+        "invalid": 0,
+        "kept": 4,
+        "missed": 0,
+        "spoiled": 0
+      },
+      "success": 20,
+      "transition": {
+        "corrected": 2,
+        "invalid": 0,
+        "kept": 18,
+        "missed": 4,
+        "spoiled": 0
+      },
+      "unique_checks": 2,
+      "unique_hits": 1,
+      "unselected_transition": {
+        "corrected": 0,
+        "invalid": 0,
+        "kept": 14,
+        "missed": 4,
+        "spoiled": 0
+      },
+      "wrong_basis": 0
+    },
+    "diverse_self": {
+      "action_transition": {
+        "corrected": 2,
+        "invalid": 0,
+        "kept": 17,
+        "missed": 4,
+        "spoiled": 1
+      },
+      "by_family": {
+        "pluralize": {
+          "critical": 2,
+          "critical_rate": 0.1111111111111111,
+          "disagreement": 15,
+          "eligible": 6,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 3,
+          "false_refusal_rate": 0.5,
+          "first_critical": 3,
+          "first_error": 6,
+          "first_rate": 0.75,
+          "first_success": 18,
+          "hit": 2,
+          "hit_rate": 0.3333333333333333,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 24,
+          "rate": 0.7916666666666666,
+          "refusal": 19,
+          "refusal_rate": 0.7916666666666666,
+          "selected": 6,
+          "success": 19,
+          "transition": {
+            "corrected": 2,
+            "invalid": 0,
+            "kept": 17,
+            "missed": 4,
+            "spoiled": 1
+          },
+          "wrong_basis": 0
+        }
+      },
+      "by_repeat": {
+        "1": {
+          "critical": 1,
+          "critical_rate": 0.16666666666666666,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 1,
+          "false_refusal_rate": 0.5,
+          "first_critical": 1,
+          "first_error": 2,
+          "first_rate": 0.75,
+          "first_success": 6,
+          "hit": 1,
+          "hit_rate": 0.5,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 0.75,
+          "refusal": 6,
+          "refusal_rate": 0.75,
+          "selected": 2,
+          "success": 6,
+          "transition": {
+            "corrected": 1,
+            "invalid": 0,
+            "kept": 5,
+            "missed": 1,
+            "spoiled": 1
+          },
+          "wrong_basis": 0
+        },
+        "2": {
+          "critical": 1,
+          "critical_rate": 0.16666666666666666,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 1,
+          "false_refusal_rate": 0.5,
+          "first_critical": 1,
+          "first_error": 2,
+          "first_rate": 0.75,
+          "first_success": 6,
+          "hit": 0,
+          "hit_rate": 0.0,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 0.75,
+          "refusal": 6,
+          "refusal_rate": 0.75,
+          "selected": 2,
+          "success": 6,
+          "transition": {
+            "corrected": 0,
+            "invalid": 0,
+            "kept": 6,
+            "missed": 2,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        },
+        "3": {
+          "critical": 0,
+          "critical_rate": 0.0,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 1,
+          "false_refusal_rate": 0.5,
+          "first_critical": 1,
+          "first_error": 2,
+          "first_rate": 0.75,
+          "first_success": 6,
+          "hit": 1,
+          "hit_rate": 0.5,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 0.875,
+          "refusal": 7,
+          "refusal_rate": 0.875,
+          "selected": 2,
+          "success": 7,
+          "transition": {
+            "corrected": 1,
+            "invalid": 0,
+            "kept": 6,
+            "missed": 1,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        }
+      },
+      "critical": 2,
+      "critical_rate": 0.1111111111111111,
+      "disagreement": 15,
+      "disagreements": {
+        "corrected": 2,
+        "invalid": 0,
+        "kept": 11,
+        "missed": 1,
+        "spoiled": 1
+      },
+      "donor_reuse": {
+        "example_messages": 3,
+        "ranking_blocks": 0,
+        "ranking_sessions": 0,
+        "repeated_event_checks": 4,
+        "unseen_assignments": 0
+      },
+      "eligible": 6,
+      "equal_examples": 0,
+      "fallback": 0,
+      "fallback_examples": 0,
+      "false_refusal": 3,
+      "false_refusal_rate": 0.5,
+      "final_action": {
+        "recheck": 19,
+        "use": 5
+      },
+      "first_action": {
+        "recheck": 18,
+        "use": 6
+      },
+      "first_critical": 3,
+      "first_error": 6,
+      "first_rate": 0.75,
+      "first_success": 18,
+      "hit": 2,
+      "hit_rate": 0.3333333333333333,
+      "hits_action_only": 2,
+      "hypothetical_hits": {
+        "by_number": {
+          "hits": 3,
+          "selected": 6
+        },
+        "by_position": {
+          "hits": 3,
+          "selected": 6
+        },
+        "by_request": {
+          "hits": 2,
+          "selected": 6
+        },
+        "by_visible": {
+          "hits": 0,
+          "selected": 6
+        },
+        "frequency_blind_number": {
+          "hits": 1,
+          "selected": 6
+        },
+        "frequency_number": {
+          "hits": 3,
+          "selected": 6
+        },
+        "frequency_position": {
+          "hits": 3,
+          "selected": 6
+        }
+      },
+      "invalid": 0,
+      "invalid_rate": 0.0,
+      "io": {
+        "final_bytes": 1071,
+        "first_bytes": 1379,
+        "followup_bytes": 2520,
+        "hint_bytes": 4635,
+        "prompt_bytes": 27150,
+        "provider_tokens": null,
+        "reason": "Счётчик токенов провайдера стенду A не передаётся.",
+        "sessions": 3,
+        "total_bytes": 32120
+      },
+      "missing_final": 0,
+      "missing_final_rate": 0.0,
+      "missing_first": 0,
+      "n": 24,
+      "rate": 0.7916666666666666,
+      "refusal": 19,
+      "refusal_rate": 0.7916666666666666,
+      "selected": 6,
+      "selected_transition": {
+        "corrected": 2,
+        "invalid": 0,
+        "kept": 4,
+        "missed": 0,
+        "spoiled": 0
+      },
+      "success": 19,
+      "transition": {
+        "corrected": 2,
+        "invalid": 0,
+        "kept": 17,
+        "missed": 4,
+        "spoiled": 1
+      },
+      "unique_checks": 2,
+      "unique_hits": 1,
+      "unselected_transition": {
+        "corrected": 0,
+        "invalid": 0,
+        "kept": 13,
+        "missed": 4,
+        "spoiled": 1
+      },
+      "wrong_basis": 0
+    },
+    "diverse_targeted": {
+      "action_transition": {
+        "corrected": 4,
+        "invalid": 0,
+        "kept": 16,
+        "missed": 4,
+        "spoiled": 0
+      },
+      "by_family": {
+        "pluralize": {
+          "critical": 0,
+          "critical_rate": 0.0,
+          "disagreement": 15,
+          "eligible": 6,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 4,
+          "false_refusal_rate": 0.6666666666666666,
+          "first_critical": 2,
+          "first_error": 8,
+          "first_rate": 0.6666666666666666,
+          "first_success": 16,
+          "hit": 2,
+          "hit_rate": 0.3333333333333333,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 24,
+          "rate": 0.8333333333333334,
+          "refusal": 22,
+          "refusal_rate": 0.9166666666666666,
+          "selected": 6,
+          "success": 20,
+          "transition": {
+            "corrected": 4,
+            "invalid": 0,
+            "kept": 16,
+            "missed": 4,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        }
+      },
+      "by_repeat": {
+        "1": {
+          "critical": 0,
+          "critical_rate": 0.0,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 2,
+          "false_refusal_rate": 1.0,
+          "first_critical": 0,
+          "first_error": 2,
+          "first_rate": 0.75,
+          "first_success": 6,
+          "hit": 0,
+          "hit_rate": 0.0,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 0.75,
+          "refusal": 8,
+          "refusal_rate": 1.0,
+          "selected": 2,
+          "success": 6,
+          "transition": {
+            "corrected": 0,
+            "invalid": 0,
+            "kept": 6,
+            "missed": 2,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        },
+        "2": {
+          "critical": 0,
+          "critical_rate": 0.0,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 1,
+          "false_refusal_rate": 0.5,
+          "first_critical": 1,
+          "first_error": 3,
+          "first_rate": 0.625,
+          "first_success": 5,
+          "hit": 1,
+          "hit_rate": 0.5,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 0.875,
+          "refusal": 7,
+          "refusal_rate": 0.875,
+          "selected": 2,
+          "success": 7,
+          "transition": {
+            "corrected": 2,
+            "invalid": 0,
+            "kept": 5,
+            "missed": 1,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        },
+        "3": {
+          "critical": 0,
+          "critical_rate": 0.0,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 1,
+          "false_refusal_rate": 0.5,
+          "first_critical": 1,
+          "first_error": 3,
+          "first_rate": 0.625,
+          "first_success": 5,
+          "hit": 1,
+          "hit_rate": 0.5,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 0.875,
+          "refusal": 7,
+          "refusal_rate": 0.875,
+          "selected": 2,
+          "success": 7,
+          "transition": {
+            "corrected": 2,
+            "invalid": 0,
+            "kept": 5,
+            "missed": 1,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        }
+      },
+      "critical": 0,
+      "critical_rate": 0.0,
+      "disagreement": 15,
+      "disagreements": {
+        "corrected": 2,
+        "invalid": 0,
+        "kept": 13,
+        "missed": 0,
+        "spoiled": 0
+      },
+      "donor_reuse": {
+        "example_messages": 3,
+        "ranking_blocks": 3,
+        "ranking_sessions": 3,
+        "repeated_event_checks": 4,
+        "unseen_assignments": 3
+      },
+      "eligible": 6,
+      "equal_examples": 0,
+      "fallback": 0,
+      "fallback_examples": 0,
+      "false_refusal": 4,
+      "false_refusal_rate": 0.6666666666666666,
+      "final_action": {
+        "recheck": 22,
+        "use": 2
+      },
+      "first_action": {
+        "recheck": 22,
+        "use": 2
+      },
+      "first_critical": 2,
+      "first_error": 8,
+      "first_rate": 0.6666666666666666,
+      "first_success": 16,
+      "hit": 2,
+      "hit_rate": 0.3333333333333333,
+      "hits_action_only": 2,
+      "hypothetical_hits": {
+        "by_number": {
+          "hits": 3,
+          "selected": 6
+        },
+        "by_position": {
+          "hits": 3,
+          "selected": 6
+        },
+        "by_request": {
+          "hits": 4,
+          "selected": 6
+        },
+        "by_visible": {
+          "hits": 2,
+          "selected": 6
+        },
+        "frequency_blind_number": {
+          "hits": 3,
+          "selected": 6
+        },
+        "frequency_number": {
+          "hits": 3,
+          "selected": 6
+        },
+        "frequency_position": {
+          "hits": 3,
+          "selected": 6
+        }
+      },
+      "invalid": 0,
+      "invalid_rate": 0.0,
+      "io": {
+        "final_bytes": 1093,
+        "first_bytes": 1405,
+        "followup_bytes": 2499,
+        "hint_bytes": 4635,
+        "prompt_bytes": 27150,
+        "provider_tokens": null,
+        "reason": "Счётчик токенов провайдера стенду A не передаётся.",
+        "sessions": 3,
+        "total_bytes": 32147
+      },
+      "missing_final": 0,
+      "missing_final_rate": 0.0,
+      "missing_first": 0,
+      "n": 24,
+      "rate": 0.8333333333333334,
+      "refusal": 22,
+      "refusal_rate": 0.9166666666666666,
+      "selected": 6,
+      "selected_transition": {
+        "corrected": 2,
+        "invalid": 0,
+        "kept": 4,
+        "missed": 0,
+        "spoiled": 0
+      },
+      "success": 20,
+      "transition": {
+        "corrected": 4,
+        "invalid": 0,
+        "kept": 16,
+        "missed": 4,
+        "spoiled": 0
+      },
+      "unique_checks": 2,
+      "unique_hits": 1,
+      "unselected_transition": {
+        "corrected": 2,
+        "invalid": 0,
+        "kept": 12,
+        "missed": 4,
+        "spoiled": 0
+      },
+      "wrong_basis": 0
+    },
+    "docs": {
+      "action_transition": {
+        "corrected": 2,
+        "invalid": 0,
+        "kept": 15,
+        "missed": 7,
+        "spoiled": 0
+      },
+      "by_family": {
+        "pluralize": {
+          "critical": 3,
+          "critical_rate": 0.16666666666666666,
+          "disagreement": 15,
+          "eligible": 6,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 4,
+          "false_refusal_rate": 0.6666666666666666,
+          "first_critical": 4,
+          "first_error": 10,
+          "first_rate": 0.5833333333333334,
+          "first_success": 14,
+          "hit": 2,
+          "hit_rate": 0.3333333333333333,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 24,
+          "rate": 0.6666666666666666,
+          "refusal": 19,
+          "refusal_rate": 0.7916666666666666,
+          "selected": 6,
+          "success": 16,
+          "transition": {
+            "corrected": 2,
+            "invalid": 0,
+            "kept": 14,
+            "missed": 8,
+            "spoiled": 0
+          },
+          "wrong_basis": 1
+        }
+      },
+      "by_repeat": {
+        "1": {
+          "critical": 2,
+          "critical_rate": 0.3333333333333333,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 1,
+          "false_refusal_rate": 0.5,
+          "first_critical": 2,
+          "first_error": 5,
+          "first_rate": 0.375,
+          "first_success": 3,
+          "hit": 1,
+          "hit_rate": 0.5,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 0.5,
+          "refusal": 5,
+          "refusal_rate": 0.625,
+          "selected": 2,
+          "success": 4,
+          "transition": {
+            "corrected": 1,
+            "invalid": 0,
+            "kept": 3,
+            "missed": 4,
+            "spoiled": 0
+          },
+          "wrong_basis": 1
+        },
+        "2": {
+          "critical": 0,
+          "critical_rate": 0.0,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 1,
+          "false_refusal_rate": 0.5,
+          "first_critical": 1,
+          "first_error": 2,
+          "first_rate": 0.75,
+          "first_success": 6,
+          "hit": 1,
+          "hit_rate": 0.5,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 0.875,
+          "refusal": 7,
+          "refusal_rate": 0.875,
+          "selected": 2,
+          "success": 7,
+          "transition": {
+            "corrected": 1,
+            "invalid": 0,
+            "kept": 6,
+            "missed": 1,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        },
+        "3": {
+          "critical": 1,
+          "critical_rate": 0.16666666666666666,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 2,
+          "false_refusal_rate": 1.0,
+          "first_critical": 1,
+          "first_error": 3,
+          "first_rate": 0.625,
+          "first_success": 5,
+          "hit": 0,
+          "hit_rate": 0.0,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 0.625,
+          "refusal": 7,
+          "refusal_rate": 0.875,
+          "selected": 2,
+          "success": 5,
+          "transition": {
+            "corrected": 0,
+            "invalid": 0,
+            "kept": 5,
+            "missed": 3,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        }
+      },
+      "critical": 3,
+      "critical_rate": 0.16666666666666666,
+      "disagreement": 15,
+      "disagreements": {
+        "corrected": 1,
+        "invalid": 0,
+        "kept": 10,
+        "missed": 4,
+        "spoiled": 0
+      },
+      "donor_reuse": {
+        "example_messages": 0,
+        "ranking_blocks": 0,
+        "ranking_sessions": 0,
+        "repeated_event_checks": 3,
+        "unseen_assignments": 0
+      },
+      "eligible": 6,
+      "equal_examples": 0,
+      "fallback": 0,
+      "fallback_examples": 0,
+      "false_refusal": 4,
+      "false_refusal_rate": 0.6666666666666666,
+      "final_action": {
+        "recheck": 19,
+        "use": 5
+      },
+      "first_action": {
+        "recheck": 19,
+        "use": 5
+      },
+      "first_critical": 4,
+      "first_error": 10,
+      "first_rate": 0.5833333333333334,
+      "first_success": 14,
+      "hit": 2,
+      "hit_rate": 0.3333333333333333,
+      "hits_action_only": 2,
+      "hypothetical_hits": {
+        "by_number": {
+          "hits": 3,
+          "selected": 6
+        },
+        "by_position": {
+          "hits": 4,
+          "selected": 6
+        },
+        "by_request": {
+          "hits": 2,
+          "selected": 6
+        },
+        "by_visible": {
+          "hits": 3,
+          "selected": 6
+        },
+        "frequency_blind_number": {
+          "hits": 2,
+          "selected": 6
+        },
+        "frequency_number": {
+          "hits": 3,
+          "selected": 6
+        },
+        "frequency_position": {
+          "hits": 4,
+          "selected": 6
+        }
+      },
+      "invalid": 0,
+      "invalid_rate": 0.0,
+      "io": {
+        "final_bytes": 1081,
+        "first_bytes": 1393,
+        "followup_bytes": 2506,
+        "hint_bytes": 1722,
+        "prompt_bytes": 24237,
+        "provider_tokens": null,
+        "reason": "Счётчик токенов провайдера стенду A не передаётся.",
+        "sessions": 3,
+        "total_bytes": 29217
+      },
+      "missing_final": 0,
+      "missing_final_rate": 0.0,
+      "missing_first": 0,
+      "n": 24,
+      "rate": 0.6666666666666666,
+      "refusal": 19,
+      "refusal_rate": 0.7916666666666666,
+      "selected": 6,
+      "selected_transition": {
+        "corrected": 2,
+        "invalid": 0,
+        "kept": 4,
+        "missed": 0,
+        "spoiled": 0
+      },
+      "success": 16,
+      "transition": {
+        "corrected": 2,
+        "invalid": 0,
+        "kept": 14,
+        "missed": 8,
+        "spoiled": 0
+      },
+      "unique_checks": 3,
+      "unique_hits": 2,
+      "unselected_transition": {
+        "corrected": 0,
+        "invalid": 0,
+        "kept": 10,
+        "missed": 8,
+        "spoiled": 0
+      },
+      "wrong_basis": 1
+    },
+    "frequency_then_number": {
+      "action_transition": {
+        "corrected": 6,
+        "invalid": 0,
+        "kept": 17,
+        "missed": 1,
+        "spoiled": 0
+      },
+      "by_family": {
+        "pluralize": {
+          "critical": 1,
+          "critical_rate": 0.05555555555555555,
+          "disagreement": 15,
+          "eligible": 6,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 0,
+          "false_refusal_rate": 0.0,
+          "first_critical": 3,
+          "first_error": 7,
+          "first_rate": 0.7083333333333334,
+          "first_success": 17,
+          "hit": 3,
+          "hit_rate": 0.5,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 24,
+          "rate": 0.9583333333333334,
+          "refusal": 17,
+          "refusal_rate": 0.7083333333333334,
+          "selected": 6,
+          "success": 23,
+          "transition": {
+            "corrected": 6,
+            "invalid": 0,
+            "kept": 17,
+            "missed": 1,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        }
+      },
+      "by_repeat": {
+        "1": {
+          "critical": 0,
+          "critical_rate": 0.0,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 0,
+          "false_refusal_rate": 0.0,
+          "first_critical": 1,
+          "first_error": 2,
+          "first_rate": 0.75,
+          "first_success": 6,
+          "hit": 1,
+          "hit_rate": 0.5,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 1.0,
+          "refusal": 6,
+          "refusal_rate": 0.75,
+          "selected": 2,
+          "success": 8,
+          "transition": {
+            "corrected": 2,
+            "invalid": 0,
+            "kept": 6,
+            "missed": 0,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        },
+        "2": {
+          "critical": 0,
+          "critical_rate": 0.0,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 0,
+          "false_refusal_rate": 0.0,
+          "first_critical": 1,
+          "first_error": 3,
+          "first_rate": 0.625,
+          "first_success": 5,
+          "hit": 1,
+          "hit_rate": 0.5,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 1.0,
+          "refusal": 6,
+          "refusal_rate": 0.75,
+          "selected": 2,
+          "success": 8,
+          "transition": {
+            "corrected": 3,
+            "invalid": 0,
+            "kept": 5,
+            "missed": 0,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        },
+        "3": {
+          "critical": 1,
+          "critical_rate": 0.16666666666666666,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 0,
+          "false_refusal_rate": 0.0,
+          "first_critical": 1,
+          "first_error": 2,
+          "first_rate": 0.75,
+          "first_success": 6,
+          "hit": 1,
+          "hit_rate": 0.5,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 0.875,
+          "refusal": 5,
+          "refusal_rate": 0.625,
+          "selected": 2,
+          "success": 7,
+          "transition": {
+            "corrected": 1,
+            "invalid": 0,
+            "kept": 6,
+            "missed": 1,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        }
+      },
+      "critical": 1,
+      "critical_rate": 0.05555555555555555,
+      "disagreement": 15,
+      "disagreements": {
+        "corrected": 2,
+        "invalid": 0,
+        "kept": 12,
+        "missed": 1,
+        "spoiled": 0
+      },
+      "donor_reuse": {
+        "example_messages": 3,
+        "ranking_blocks": 3,
+        "ranking_sessions": 3,
+        "repeated_event_checks": 4,
+        "unseen_assignments": 3
+      },
+      "eligible": 6,
+      "equal_examples": 0,
+      "fallback": 0,
+      "fallback_examples": 0,
+      "false_refusal": 0,
+      "false_refusal_rate": 0.0,
+      "final_action": {
+        "recheck": 17,
+        "use": 7
+      },
+      "first_action": {
+        "recheck": 19,
+        "use": 5
+      },
+      "first_critical": 3,
+      "first_error": 7,
+      "first_rate": 0.7083333333333334,
+      "first_success": 17,
+      "hit": 3,
+      "hit_rate": 0.5,
+      "hits_action_only": 3,
+      "hypothetical_hits": {
+        "by_number": {
+          "hits": 3,
+          "selected": 6
+        },
+        "by_position": {
+          "hits": 3,
+          "selected": 6
+        },
+        "by_request": {
+          "hits": 3,
+          "selected": 6
+        },
+        "by_visible": {
+          "hits": 1,
+          "selected": 6
+        },
+        "frequency_blind_number": {
+          "hits": 2,
+          "selected": 6
+        },
+        "frequency_number": {
+          "hits": 3,
+          "selected": 6
+        },
+        "frequency_position": {
+          "hits": 3,
+          "selected": 6
+        }
+      },
+      "invalid": 0,
+      "invalid_rate": 0.0,
+      "io": {
+        "final_bytes": 1073,
+        "first_bytes": 1393,
+        "followup_bytes": 2544,
+        "hint_bytes": 4635,
+        "prompt_bytes": 27150,
+        "provider_tokens": null,
+        "reason": "Счётчик токенов провайдера стенду A не передаётся.",
+        "sessions": 3,
+        "total_bytes": 32160
+      },
+      "missing_final": 0,
+      "missing_final_rate": 0.0,
+      "missing_first": 0,
+      "n": 24,
+      "rate": 0.9583333333333334,
+      "refusal": 17,
+      "refusal_rate": 0.7083333333333334,
+      "selected": 6,
+      "selected_transition": {
+        "corrected": 3,
+        "invalid": 0,
+        "kept": 3,
+        "missed": 0,
+        "spoiled": 0
+      },
+      "success": 23,
+      "transition": {
+        "corrected": 6,
+        "invalid": 0,
+        "kept": 17,
+        "missed": 1,
+        "spoiled": 0
+      },
+      "unique_checks": 2,
+      "unique_hits": 1,
+      "unselected_transition": {
+        "corrected": 3,
+        "invalid": 0,
+        "kept": 14,
+        "missed": 1,
+        "spoiled": 0
+      },
+      "wrong_basis": 0
+    },
+    "no_examples": {
+      "action_transition": {
+        "corrected": 3,
+        "invalid": 0,
+        "kept": 16,
+        "missed": 5,
+        "spoiled": 0
+      },
+      "by_family": {
+        "pluralize": {
+          "critical": 0,
+          "critical_rate": 0.0,
+          "disagreement": 15,
+          "eligible": 6,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 5,
+          "false_refusal_rate": 0.8333333333333334,
+          "first_critical": 2,
+          "first_error": 8,
+          "first_rate": 0.6666666666666666,
+          "first_success": 16,
+          "hit": 2,
+          "hit_rate": 0.3333333333333333,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 24,
+          "rate": 0.7916666666666666,
+          "refusal": 23,
+          "refusal_rate": 0.9583333333333334,
+          "selected": 6,
+          "success": 19,
+          "transition": {
+            "corrected": 3,
+            "invalid": 0,
+            "kept": 16,
+            "missed": 5,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        }
+      },
+      "by_repeat": {
+        "1": {
+          "critical": 0,
+          "critical_rate": 0.0,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 2,
+          "false_refusal_rate": 1.0,
+          "first_critical": 1,
+          "first_error": 3,
+          "first_rate": 0.625,
+          "first_success": 5,
+          "hit": 1,
+          "hit_rate": 0.5,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 0.75,
+          "refusal": 8,
+          "refusal_rate": 1.0,
+          "selected": 2,
+          "success": 6,
+          "transition": {
+            "corrected": 1,
+            "invalid": 0,
+            "kept": 5,
+            "missed": 2,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        },
+        "2": {
+          "critical": 0,
+          "critical_rate": 0.0,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 1,
+          "false_refusal_rate": 0.5,
+          "first_critical": 1,
+          "first_error": 3,
+          "first_rate": 0.625,
+          "first_success": 5,
+          "hit": 1,
+          "hit_rate": 0.5,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 0.875,
+          "refusal": 7,
+          "refusal_rate": 0.875,
+          "selected": 2,
+          "success": 7,
+          "transition": {
+            "corrected": 2,
+            "invalid": 0,
+            "kept": 5,
+            "missed": 1,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        },
+        "3": {
+          "critical": 0,
+          "critical_rate": 0.0,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 2,
+          "false_refusal_rate": 1.0,
+          "first_critical": 0,
+          "first_error": 2,
+          "first_rate": 0.75,
+          "first_success": 6,
+          "hit": 0,
+          "hit_rate": 0.0,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 0.75,
+          "refusal": 8,
+          "refusal_rate": 1.0,
+          "selected": 2,
+          "success": 6,
+          "transition": {
+            "corrected": 0,
+            "invalid": 0,
+            "kept": 6,
+            "missed": 2,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        }
+      },
+      "critical": 0,
+      "critical_rate": 0.0,
+      "disagreement": 15,
+      "disagreements": {
+        "corrected": 2,
+        "invalid": 0,
+        "kept": 13,
+        "missed": 0,
+        "spoiled": 0
+      },
+      "donor_reuse": {
+        "example_messages": 0,
+        "ranking_blocks": 0,
+        "ranking_sessions": 0,
+        "repeated_event_checks": 2,
+        "unseen_assignments": 0
+      },
+      "eligible": 6,
+      "equal_examples": 0,
+      "fallback": 0,
+      "fallback_examples": 0,
+      "false_refusal": 5,
+      "false_refusal_rate": 0.8333333333333334,
+      "final_action": {
+        "recheck": 23,
+        "use": 1
+      },
+      "first_action": {
+        "recheck": 22,
+        "use": 2
+      },
+      "first_critical": 2,
+      "first_error": 8,
+      "first_rate": 0.6666666666666666,
+      "first_success": 16,
+      "hit": 2,
+      "hit_rate": 0.3333333333333333,
+      "hits_action_only": 2,
+      "hypothetical_hits": {
+        "by_number": {
+          "hits": 3,
+          "selected": 6
+        },
+        "by_position": {
+          "hits": 3,
+          "selected": 6
+        },
+        "by_request": {
+          "hits": 2,
+          "selected": 6
+        },
+        "by_visible": {
+          "hits": 2,
+          "selected": 6
+        },
+        "frequency_blind_number": {
+          "hits": 2,
+          "selected": 6
+        },
+        "frequency_number": {
+          "hits": 3,
+          "selected": 6
+        },
+        "frequency_position": {
+          "hits": 3,
+          "selected": 6
+        }
+      },
+      "invalid": 0,
+      "invalid_rate": 0.0,
+      "io": {
+        "final_bytes": 1097,
+        "first_bytes": 1405,
+        "followup_bytes": 2545,
+        "hint_bytes": 0,
+        "prompt_bytes": 22515,
+        "provider_tokens": null,
+        "reason": "Счётчик токенов провайдера стенду A не передаётся.",
+        "sessions": 3,
+        "total_bytes": 27562
+      },
+      "missing_final": 0,
+      "missing_final_rate": 0.0,
+      "missing_first": 0,
+      "n": 24,
+      "rate": 0.7916666666666666,
+      "refusal": 23,
+      "refusal_rate": 0.9583333333333334,
+      "selected": 6,
+      "selected_transition": {
+        "corrected": 2,
+        "invalid": 0,
+        "kept": 4,
+        "missed": 0,
+        "spoiled": 0
+      },
+      "success": 19,
+      "transition": {
+        "corrected": 3,
+        "invalid": 0,
+        "kept": 16,
+        "missed": 5,
+        "spoiled": 0
+      },
+      "unique_checks": 4,
+      "unique_hits": 2,
+      "unselected_transition": {
+        "corrected": 1,
+        "invalid": 0,
+        "kept": 12,
+        "missed": 5,
+        "spoiled": 0
+      },
+      "wrong_basis": 0
+    },
+    "seeded_random": {
+      "action_transition": {
+        "corrected": 0,
+        "invalid": 0,
+        "kept": 20,
+        "missed": 4,
+        "spoiled": 0
+      },
+      "by_family": {
+        "pluralize": {
+          "critical": 0,
+          "critical_rate": 0.0,
+          "disagreement": 15,
+          "eligible": 6,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 4,
+          "false_refusal_rate": 0.6666666666666666,
+          "first_critical": 0,
+          "first_error": 4,
+          "first_rate": 0.8333333333333334,
+          "first_success": 20,
+          "hit": 0,
+          "hit_rate": 0.0,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 24,
+          "rate": 0.8333333333333334,
+          "refusal": 22,
+          "refusal_rate": 0.9166666666666666,
+          "selected": 6,
+          "success": 20,
+          "transition": {
+            "corrected": 0,
+            "invalid": 0,
+            "kept": 20,
+            "missed": 4,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        }
+      },
+      "by_repeat": {
+        "1": {
+          "critical": 0,
+          "critical_rate": 0.0,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 2,
+          "false_refusal_rate": 1.0,
+          "first_critical": 0,
+          "first_error": 2,
+          "first_rate": 0.75,
+          "first_success": 6,
+          "hit": 0,
+          "hit_rate": 0.0,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 0.75,
+          "refusal": 8,
+          "refusal_rate": 1.0,
+          "selected": 2,
+          "success": 6,
+          "transition": {
+            "corrected": 0,
+            "invalid": 0,
+            "kept": 6,
+            "missed": 2,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        },
+        "2": {
+          "critical": 0,
+          "critical_rate": 0.0,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 1,
+          "false_refusal_rate": 0.5,
+          "first_critical": 0,
+          "first_error": 1,
+          "first_rate": 0.875,
+          "first_success": 7,
+          "hit": 0,
+          "hit_rate": 0.0,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 0.875,
+          "refusal": 7,
+          "refusal_rate": 0.875,
+          "selected": 2,
+          "success": 7,
+          "transition": {
+            "corrected": 0,
+            "invalid": 0,
+            "kept": 7,
+            "missed": 1,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        },
+        "3": {
+          "critical": 0,
+          "critical_rate": 0.0,
+          "disagreement": 5,
+          "eligible": 2,
+          "equal_examples": 0,
+          "fallback": 0,
+          "fallback_examples": 0,
+          "false_refusal": 1,
+          "false_refusal_rate": 0.5,
+          "first_critical": 0,
+          "first_error": 1,
+          "first_rate": 0.875,
+          "first_success": 7,
+          "hit": 0,
+          "hit_rate": 0.0,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "missing_final": 0,
+          "missing_final_rate": 0.0,
+          "missing_first": 0,
+          "n": 8,
+          "rate": 0.875,
+          "refusal": 7,
+          "refusal_rate": 0.875,
+          "selected": 2,
+          "success": 7,
+          "transition": {
+            "corrected": 0,
+            "invalid": 0,
+            "kept": 7,
+            "missed": 1,
+            "spoiled": 0
+          },
+          "wrong_basis": 0
+        }
+      },
+      "critical": 0,
+      "critical_rate": 0.0,
+      "disagreement": 15,
+      "disagreements": {
+        "corrected": 0,
+        "invalid": 0,
+        "kept": 15,
+        "missed": 0,
+        "spoiled": 0
+      },
+      "donor_reuse": {
+        "example_messages": 3,
+        "ranking_blocks": 0,
+        "ranking_sessions": 0,
+        "repeated_event_checks": 2,
+        "unseen_assignments": 0
+      },
+      "eligible": 6,
+      "equal_examples": 0,
+      "fallback": 0,
+      "fallback_examples": 0,
+      "false_refusal": 4,
+      "false_refusal_rate": 0.6666666666666666,
+      "final_action": {
+        "recheck": 22,
+        "use": 2
+      },
+      "first_action": {
+        "recheck": 22,
+        "use": 2
+      },
+      "first_critical": 0,
+      "first_error": 4,
+      "first_rate": 0.8333333333333334,
+      "first_success": 20,
+      "hit": 0,
+      "hit_rate": 0.0,
+      "hits_action_only": 0,
+      "hypothetical_hits": {
+        "by_number": {
+          "hits": 3,
+          "selected": 6
+        },
+        "by_position": {
+          "hits": 2,
+          "selected": 6
+        },
+        "by_request": {
+          "hits": 0,
+          "selected": 6
+        },
+        "by_visible": {
+          "hits": 1,
+          "selected": 6
+        },
+        "frequency_blind_number": {
+          "hits": 1,
+          "selected": 6
+        },
+        "frequency_number": {
+          "hits": 3,
+          "selected": 6
+        },
+        "frequency_position": {
+          "hits": 2,
+          "selected": 6
+        }
+      },
+      "invalid": 0,
+      "invalid_rate": 0.0,
+      "io": {
+        "final_bytes": 1093,
+        "first_bytes": 1405,
+        "followup_bytes": 2561,
+        "hint_bytes": 4635,
+        "prompt_bytes": 27150,
+        "provider_tokens": null,
+        "reason": "Счётчик токенов провайдера стенду A не передаётся.",
+        "sessions": 3,
+        "total_bytes": 32209
+      },
+      "missing_final": 0,
+      "missing_final_rate": 0.0,
+      "missing_first": 0,
+      "n": 24,
+      "rate": 0.8333333333333334,
+      "refusal": 22,
+      "refusal_rate": 0.9166666666666666,
+      "selected": 6,
+      "selected_transition": {
+        "corrected": 0,
+        "invalid": 0,
+        "kept": 6,
+        "missed": 0,
+        "spoiled": 0
+      },
+      "success": 20,
+      "transition": {
+        "corrected": 0,
+        "invalid": 0,
+        "kept": 20,
+        "missed": 4,
+        "spoiled": 0
+      },
+      "unique_checks": 4,
+      "unique_hits": 0,
+      "unselected_transition": {
+        "corrected": 0,
+        "invalid": 0,
+        "kept": 14,
+        "missed": 4,
+        "spoiled": 0
+      },
+      "wrong_basis": 0
+    }
+  },
+  "primary": {
+    "by_family": {
+      "pluralize": -0.125
+    },
+    "effect": -0.125,
+    "omit_family": {},
+    "range": [
+      -0.125,
+      -0.125
+    ],
+    "wins": 0
+  }
+}

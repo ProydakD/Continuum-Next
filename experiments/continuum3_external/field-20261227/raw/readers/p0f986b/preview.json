@@ -1,0 +1,206 @@
+{
+  "frame": {
+    "decoded_bytes": 45,
+    "exact": true,
+    "processing_ms": 4.4696,
+    "request": {
+      "op": "preview",
+      "part": 1
+    },
+    "request_bytes": 25,
+    "request_estimate": 9,
+    "response": {
+      "body": {
+        "matches": [],
+        "schema": "continuum.context/1"
+      },
+      "encoding": "native",
+      "part": 1,
+      "refs": {
+        "1": [
+          "9bb5dce81e2b0ece",
+          "lab-69bca",
+          "92f48fb7e9ea7d2d"
+        ],
+        "2": [
+          "b1dff319572261f9",
+          "lab-0c976",
+          "fad381ed89dafb14"
+        ],
+        "3": [
+          "acae3320628e4442",
+          "lab-cb883",
+          "017d6e38e3ce1d81"
+        ],
+        "4": [
+          "0f019a46c5945452",
+          "lab-cb883",
+          "4e116fabb7b44fb6"
+        ],
+        "5": [
+          "79156e1e94a0b4cc",
+          "lab-0c976",
+          "09fcaa5a230a4234"
+        ],
+        "6": [
+          "199cc860d514776e",
+          "lab-69bca",
+          "3cf97e4387925708"
+        ],
+        "7": [
+          "4d26a93098315579",
+          "lab-909ac",
+          "a1df98cc3c740c4a"
+        ],
+        "8": [
+          "5cfdc713ec4a8c3d",
+          "lab-909ac",
+          "7a18e47bb5a6d6c2"
+        ]
+      },
+      "tasks": [
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-69bca",
+          "snapshot": "9bb5dce81e2b0ece",
+          "task": 1
+        },
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-0c976",
+          "snapshot": "b1dff319572261f9",
+          "task": 2
+        },
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-cb883",
+          "snapshot": "acae3320628e4442",
+          "task": 3
+        },
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-cb883",
+          "snapshot": "0f019a46c5945452",
+          "task": 4
+        },
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-0c976",
+          "snapshot": "79156e1e94a0b4cc",
+          "task": 5
+        },
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-69bca",
+          "snapshot": "199cc860d514776e",
+          "task": 6
+        },
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-909ac",
+          "snapshot": "4d26a93098315579",
+          "task": 7
+        },
+        {
+          "action": "wait",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-909ac",
+          "snapshot": "5cfdc713ec4a8c3d",
+          "task": 8
+        }
+      ]
+    },
+    "response_bytes": 1694,
+    "response_estimate": 748
+  },
+  "issued_utc": "2026-12-27T09:29:09.842Z",
+  "preparation_ms": 4.5774,
+  "text_hash": "0e09b0edcdc06d224ce627dc15741f8707f3b369097ab745545a24797689dfa5"
+}

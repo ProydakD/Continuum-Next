@@ -1,0 +1,230 @@
+{
+  "frame": {
+    "decoded_bytes": 45,
+    "exact": true,
+    "processing_ms": 5.5412,
+    "request": {
+      "op": "preview",
+      "part": 1,
+      "targets": [
+        "r6",
+        "r3",
+        "r1",
+        "r2",
+        "r6",
+        "r7",
+        "r7",
+        "r2"
+      ]
+    },
+    "request_bytes": 77,
+    "request_estimate": 36,
+    "response": {
+      "body": [
+        {
+          "schema": "continuum.context/1"
+        },
+        0,
+        [
+          "*",
+          []
+        ]
+      ],
+      "encoding": "170",
+      "part": 1,
+      "refs": {
+        "1": [
+          "9bb5dce81e2b0ece",
+          "lab-69bca",
+          "92f48fb7e9ea7d2d"
+        ],
+        "2": [
+          "b1dff319572261f9",
+          "lab-0c976",
+          "fad381ed89dafb14"
+        ],
+        "3": [
+          "acae3320628e4442",
+          "lab-cb883",
+          "017d6e38e3ce1d81"
+        ],
+        "4": [
+          "0f019a46c5945452",
+          "lab-cb883",
+          "4e116fabb7b44fb6"
+        ],
+        "5": [
+          "79156e1e94a0b4cc",
+          "lab-0c976",
+          "09fcaa5a230a4234"
+        ],
+        "6": [
+          "199cc860d514776e",
+          "lab-69bca",
+          "3cf97e4387925708"
+        ],
+        "7": [
+          "4d26a93098315579",
+          "lab-909ac",
+          "a1df98cc3c740c4a"
+        ],
+        "8": [
+          "5cfdc713ec4a8c3d",
+          "lab-909ac",
+          "7a18e47bb5a6d6c2"
+        ]
+      },
+      "tasks": [
+        {
+          "action": "why",
+          "ids": [
+            "r6",
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-69bca",
+          "snapshot": "9bb5dce81e2b0ece",
+          "target": "r6",
+          "task": 1
+        },
+        {
+          "action": "why",
+          "ids": [
+            "r3",
+            "r1",
+            "r2",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-0c976",
+          "snapshot": "b1dff319572261f9",
+          "target": "r3",
+          "task": 2
+        },
+        {
+          "action": "why",
+          "ids": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-cb883",
+          "snapshot": "acae3320628e4442",
+          "target": "r1",
+          "task": 3
+        },
+        {
+          "action": "why",
+          "ids": [
+            "r2",
+            "r1",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-cb883",
+          "snapshot": "0f019a46c5945452",
+          "target": "r2",
+          "task": 4
+        },
+        {
+          "action": "why",
+          "ids": [
+            "r6",
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-0c976",
+          "snapshot": "79156e1e94a0b4cc",
+          "target": "r6",
+          "task": 5
+        },
+        {
+          "action": "why",
+          "ids": [
+            "r7",
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-69bca",
+          "snapshot": "199cc860d514776e",
+          "target": "r7",
+          "task": 6
+        },
+        {
+          "action": "why",
+          "ids": [
+            "r7",
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-909ac",
+          "snapshot": "4d26a93098315579",
+          "target": "r7",
+          "task": 7
+        },
+        {
+          "action": "why",
+          "ids": [
+            "r2",
+            "r1",
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "incomplete": true,
+          "scope": "lab-909ac",
+          "snapshot": "5cfdc713ec4a8c3d",
+          "target": "r2",
+          "task": 8
+        }
+      ]
+    },
+    "response_bytes": 1795,
+    "response_estimate": 792
+  },
+  "issued_utc": "2026-12-27T09:29:07.409Z",
+  "preparation_ms": 5.6245,
+  "text_hash": "b89e626083296fb07bf9823ea1a4247649ecb4c5ba13ed46a24fe5af7b2a9e53"
+}

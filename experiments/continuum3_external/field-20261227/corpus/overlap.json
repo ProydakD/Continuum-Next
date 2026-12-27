@@ -1,0 +1,333 @@
+{
+  "counts": {
+    "TinyColor": {
+      "call": 4,
+      "code_files": 13,
+      "code_paths": 1,
+      "input": 32,
+      "kinds": 5,
+      "primary_argument": 8,
+      "revisions": 14,
+      "root_commits": 1,
+      "scenario": 8,
+      "summary": 8,
+      "urls": 1,
+      "windows": 13049
+    },
+    "humanize": {
+      "call": 5,
+      "code_files": 21,
+      "code_paths": 3,
+      "input": 32,
+      "kinds": 5,
+      "primary_argument": 8,
+      "revisions": 14,
+      "root_commits": 1,
+      "scenario": 8,
+      "summary": 8,
+      "urls": 1,
+      "windows": 8500
+    },
+    "pluralize": {
+      "call": 2,
+      "code_files": 12,
+      "code_paths": 1,
+      "input": 30,
+      "kinds": 2,
+      "primary_argument": 8,
+      "revisions": 14,
+      "root_commits": 1,
+      "scenario": 8,
+      "summary": 8,
+      "urls": 1,
+      "windows": 4817
+    },
+    "python-markdown2": {
+      "call": 1,
+      "code_files": 14,
+      "code_paths": 1,
+      "input": 32,
+      "kinds": 4,
+      "primary_argument": 8,
+      "revisions": 16,
+      "root_commits": 1,
+      "scenario": 8,
+      "summary": 8,
+      "urls": 1,
+      "windows": 50634
+    },
+    "slugify": {
+      "call": 1,
+      "code_files": 11,
+      "code_paths": 1,
+      "input": 32,
+      "kinds": 4,
+      "primary_argument": 8,
+      "revisions": 16,
+      "root_commits": 1,
+      "scenario": 8,
+      "summary": 8,
+      "urls": 1,
+      "windows": 6939
+    }
+  },
+  "history": {
+    "base": "c853099725d0c320210fe4efa4dac33869977eb6",
+    "files_with_match_nonzero": {},
+    "long_primary_arguments_scanned": 19,
+    "scanned_files": {
+      ".cjs": 8,
+      ".json": 97,
+      ".md": 1077,
+      ".mjs": 9,
+      ".py": 1198
+    }
+  },
+  "pairs": [
+    {
+      "intersections": {
+        "call": 0,
+        "code_files": 0,
+        "code_paths": 0,
+        "input": 0,
+        "kinds": 3,
+        "primary_argument": 0,
+        "revisions": 0,
+        "root_commits": 0,
+        "scenario": 0,
+        "summary": 0,
+        "urls": 0,
+        "windows": 0
+      },
+      "pair": [
+        "TinyColor",
+        "humanize"
+      ],
+      "shared_vocabulary": [
+        "format",
+        "precision",
+        "rounding"
+      ],
+      "window_fraction_of_smaller": 0.0
+    },
+    {
+      "intersections": {
+        "call": 0,
+        "code_files": 0,
+        "code_paths": 0,
+        "input": 0,
+        "kinds": 1,
+        "primary_argument": 0,
+        "revisions": 0,
+        "root_commits": 0,
+        "scenario": 0,
+        "summary": 0,
+        "urls": 0,
+        "windows": 0
+      },
+      "pair": [
+        "TinyColor",
+        "pluralize"
+      ],
+      "shared_vocabulary": [
+        "lexicon"
+      ],
+      "window_fraction_of_smaller": 0.0
+    },
+    {
+      "intersections": {
+        "call": 0,
+        "code_files": 0,
+        "code_paths": 0,
+        "input": 0,
+        "kinds": 2,
+        "primary_argument": 0,
+        "revisions": 0,
+        "root_commits": 0,
+        "scenario": 0,
+        "summary": 0,
+        "urls": 0,
+        "windows": 0
+      },
+      "pair": [
+        "TinyColor",
+        "python-markdown2"
+      ],
+      "shared_vocabulary": [
+        "format",
+        "lexicon"
+      ],
+      "window_fraction_of_smaller": 0.0
+    },
+    {
+      "intersections": {
+        "call": 0,
+        "code_files": 0,
+        "code_paths": 0,
+        "input": 0,
+        "kinds": 2,
+        "primary_argument": 0,
+        "revisions": 0,
+        "root_commits": 0,
+        "scenario": 0,
+        "summary": 0,
+        "urls": 0,
+        "windows": 0
+      },
+      "pair": [
+        "TinyColor",
+        "slugify"
+      ],
+      "shared_vocabulary": [
+        "format",
+        "lexicon"
+      ],
+      "window_fraction_of_smaller": 0.0
+    },
+    {
+      "intersections": {
+        "call": 0,
+        "code_files": 0,
+        "code_paths": 0,
+        "input": 0,
+        "kinds": 0,
+        "primary_argument": 0,
+        "revisions": 0,
+        "root_commits": 0,
+        "scenario": 0,
+        "summary": 0,
+        "urls": 0,
+        "windows": 0
+      },
+      "pair": [
+        "humanize",
+        "pluralize"
+      ],
+      "shared_vocabulary": [],
+      "window_fraction_of_smaller": 0.0
+    },
+    {
+      "intersections": {
+        "call": 0,
+        "code_files": 0,
+        "code_paths": 0,
+        "input": 0,
+        "kinds": 1,
+        "primary_argument": 0,
+        "revisions": 0,
+        "root_commits": 0,
+        "scenario": 0,
+        "summary": 0,
+        "urls": 0,
+        "windows": 0
+      },
+      "pair": [
+        "humanize",
+        "python-markdown2"
+      ],
+      "shared_vocabulary": [
+        "format"
+      ],
+      "window_fraction_of_smaller": 0.0
+    },
+    {
+      "intersections": {
+        "call": 0,
+        "code_files": 0,
+        "code_paths": 0,
+        "input": 0,
+        "kinds": 2,
+        "primary_argument": 0,
+        "revisions": 0,
+        "root_commits": 0,
+        "scenario": 0,
+        "summary": 0,
+        "urls": 0,
+        "windows": 0
+      },
+      "pair": [
+        "humanize",
+        "slugify"
+      ],
+      "shared_vocabulary": [
+        "format",
+        "locale"
+      ],
+      "window_fraction_of_smaller": 0.0
+    },
+    {
+      "intersections": {
+        "call": 0,
+        "code_files": 0,
+        "code_paths": 0,
+        "input": 0,
+        "kinds": 1,
+        "primary_argument": 0,
+        "revisions": 0,
+        "root_commits": 0,
+        "scenario": 0,
+        "summary": 0,
+        "urls": 0,
+        "windows": 0
+      },
+      "pair": [
+        "pluralize",
+        "python-markdown2"
+      ],
+      "shared_vocabulary": [
+        "lexicon"
+      ],
+      "window_fraction_of_smaller": 0.0
+    },
+    {
+      "intersections": {
+        "call": 0,
+        "code_files": 0,
+        "code_paths": 0,
+        "input": 0,
+        "kinds": 1,
+        "primary_argument": 0,
+        "revisions": 0,
+        "root_commits": 0,
+        "scenario": 0,
+        "summary": 0,
+        "urls": 0,
+        "windows": 0
+      },
+      "pair": [
+        "pluralize",
+        "slugify"
+      ],
+      "shared_vocabulary": [
+        "lexicon"
+      ],
+      "window_fraction_of_smaller": 0.0
+    },
+    {
+      "intersections": {
+        "call": 0,
+        "code_files": 0,
+        "code_paths": 0,
+        "input": 0,
+        "kinds": 2,
+        "primary_argument": 0,
+        "revisions": 0,
+        "root_commits": 0,
+        "scenario": 0,
+        "summary": 0,
+        "urls": 0,
+        "windows": 0
+      },
+      "pair": [
+        "python-markdown2",
+        "slugify"
+      ],
+      "shared_vocabulary": [
+        "format",
+        "lexicon"
+      ],
+      "window_fraction_of_smaller": 0.0
+    }
+  ],
+  "width": 40
+}

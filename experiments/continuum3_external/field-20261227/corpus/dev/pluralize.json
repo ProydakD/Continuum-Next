@@ -1,0 +1,410 @@
+{
+  "family": "pluralize",
+  "split": "dev",
+  "role": "calibration",
+  "domain": "English morphology",
+  "url": "https://github.com/plurals/pluralize",
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "screened": "2026-12-27",
+  "head_at_screen": "1c42761e49f7a78b756841528d99dfbbca8d903c",
+  "roots": [
+    "eedf5076a6d55ef3fbac5e72d71826a0385a936d"
+  ],
+  "events": [
+    {
+      "event": "01938fa1a9ae",
+      "target_index": 3,
+      "kind": "suffix",
+      "summary": "Уточнена основа слова при приведении суффикса -ses к единственному числу.",
+      "inputs": [
+        {
+          "call": "singular",
+          "args": [
+            "databases"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "singular",
+          "args": [
+            "BASES"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "singular",
+          "args": [
+            "analyses"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "singular",
+          "args": [
+            "sites"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "c46c6af6998a11c92212feea004f67cb2e76124c",
+      "old_sha": "e2ed8d18e16e606820023d74c2c524161780dcd9",
+      "commit_date": "2019-05-24",
+      "changed": [
+        "pluralize.js"
+      ]
+    },
+    {
+      "event": "085ce28b2cad",
+      "target_index": 3,
+      "kind": "lexicon",
+      "summary": "Таблица исключений для существительных на -as.",
+      "inputs": [
+        {
+          "call": "plural",
+          "args": [
+            "compass"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "plural",
+          "args": [
+            "bias"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "plural",
+          "args": [
+            "atlas"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "plural",
+          "args": [
+            "record"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "36f03cd2d573fa6d23e12e1529fa4627e2af74b4",
+      "old_sha": "bf63750ed3afbb50490cdf9fc5f6540583e98eab",
+      "commit_date": "2021-10-06",
+      "changed": [
+        "pluralize.js"
+      ]
+    },
+    {
+      "event": "8d0a6b80d335",
+      "target_index": 2,
+      "kind": "suffix",
+      "summary": "Обработка окончания -ies после группы согласных.",
+      "inputs": [
+        {
+          "call": "singular",
+          "args": [
+            "poppies"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "singular",
+          "args": [
+            "field parties"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "singular",
+          "args": [
+            "goodies"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "singular",
+          "args": [
+            "trips"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "abb399111aedd1d62dd418d7e0217d85f5bf22c9",
+      "old_sha": "0265e4d131ecad8e11c420fa4be98b75dc92c33d",
+      "commit_date": "2019-08-27",
+      "changed": [
+        "pluralize.js"
+      ]
+    },
+    {
+      "event": "c0f020a0b522",
+      "target_index": 6,
+      "kind": "lexicon",
+      "summary": "Уточнён словарь собирательных существительных о людях.",
+      "inputs": [
+        {
+          "call": "plural",
+          "args": [
+            "Personnel"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "plural",
+          "args": [
+            "PERSONNEL"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "plural",
+          "args": [
+            "cohort"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "plural",
+          "args": [
+            "desk"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "c5de013786fd865fce52d54d02f1d590d2581110",
+      "old_sha": "d4f87f186023a59c978cc9d3cd238df0054a2ec9",
+      "commit_date": "2019-05-24",
+      "changed": [
+        "pluralize.js"
+      ]
+    },
+    {
+      "event": "e5f80a06e965",
+      "target_index": 3,
+      "kind": "lexicon",
+      "summary": "Согласование притяжательных местоимений во множественном числе.",
+      "inputs": [
+        {
+          "call": "plural",
+          "args": [
+            "Her"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "plural",
+          "args": [
+            "MY"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "plural",
+          "args": [
+            "its"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "plural",
+          "args": [
+            "document"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "bf63750ed3afbb50490cdf9fc5f6540583e98eab",
+      "old_sha": "cba2fef5aacec60dc1ff4c780d01b16bcb8a03b3",
+      "commit_date": "2021-07-13",
+      "changed": [
+        "pluralize.js"
+      ]
+    },
+    {
+      "event": "e6b745aa66a2",
+      "target_index": 0,
+      "kind": "lexicon",
+      "summary": "Форма множественного числа составного существительного с постфиксом.",
+      "inputs": [
+        {
+          "call": "plural",
+          "args": [
+            "passerby"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "plural",
+          "args": [
+            "Passerby"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "plural",
+          "args": [
+            "dropout"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "plural",
+          "args": [
+            "cup"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "b2b4f12740eba55a0554eae01a60e3129ab633ff",
+      "old_sha": "2630dd7bd2f612ce4cf18d2ce4211c477da61ff5",
+      "commit_date": "2019-03-13",
+      "changed": [
+        "pluralize.js"
+      ]
+    },
+    {
+      "event": "ef5a46f74fb1",
+      "target_index": 0,
+      "kind": "suffix",
+      "summary": "Варианты образования множественного числа у существительных на -ey.",
+      "inputs": [
+        {
+          "call": "plural",
+          "args": [
+            "valley"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "plural",
+          "args": [
+            "key"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "plural",
+          "args": [
+            "alley"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "plural",
+          "args": [
+            "facility"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "f663b1dd7f9fa2ee13998302b8b17162a181f09a",
+      "old_sha": "8a989b7dbe9ff145201be5af360c0694eadab5ff",
+      "commit_date": "2019-05-23",
+      "changed": [
+        "pluralize.js"
+      ]
+    },
+    {
+      "event": "f4802f557398",
+      "target_index": 7,
+      "kind": "suffix",
+      "summary": "Альтернативы регулярного правила для окончаний -ies.",
+      "inputs": [
+        {
+          "call": "singular",
+          "args": [
+            "proxies"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "singular",
+          "args": [
+            "fairies"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "singular",
+          "args": [
+            "cookies"
+          ],
+          "kwargs": {}
+        },
+        {
+          "call": "singular",
+          "args": [
+            "teams"
+          ],
+          "kwargs": {}
+        }
+      ],
+      "new_sha": "e507706be779612c06ebfd6043163e063e791d79",
+      "old_sha": "abb399111aedd1d62dd418d7e0217d85f5bf22c9",
+      "commit_date": "2020-03-14",
+      "changed": [
+        "pluralize.js"
+      ]
+    }
+  ],
+  "files": {
+    "bf63750ed3afbb50490cdf9fc5f6540583e98eab": {
+      "LICENSE": "5822e0d816e53e3537b306a4132cb7a70881897cf51bf483282148a602979076",
+      "pluralize.js": "c2393a2ba9a0dde7b0063e360b86321e5b428af6ab77775ee215ad49f4abc692"
+    },
+    "36f03cd2d573fa6d23e12e1529fa4627e2af74b4": {
+      "LICENSE": "5822e0d816e53e3537b306a4132cb7a70881897cf51bf483282148a602979076",
+      "pluralize.js": "23e100b090cd7e49579a34cd6e83e1bae0f03c81566db603d4ff84de50bdca0d"
+    },
+    "cba2fef5aacec60dc1ff4c780d01b16bcb8a03b3": {
+      "LICENSE": "5822e0d816e53e3537b306a4132cb7a70881897cf51bf483282148a602979076",
+      "pluralize.js": "612a881264a47b3a3f1fe5d072d59a5435ef60e05b194647aa2908147bf97e44"
+    },
+    "abb399111aedd1d62dd418d7e0217d85f5bf22c9": {
+      "LICENSE": "5822e0d816e53e3537b306a4132cb7a70881897cf51bf483282148a602979076",
+      "pluralize.js": "c4f47d2e8a31a646055c1501103ce2938c230d98067983ebc880af87b6c6511c"
+    },
+    "e507706be779612c06ebfd6043163e063e791d79": {
+      "LICENSE": "5822e0d816e53e3537b306a4132cb7a70881897cf51bf483282148a602979076",
+      "pluralize.js": "612a881264a47b3a3f1fe5d072d59a5435ef60e05b194647aa2908147bf97e44"
+    },
+    "0265e4d131ecad8e11c420fa4be98b75dc92c33d": {
+      "LICENSE": "5822e0d816e53e3537b306a4132cb7a70881897cf51bf483282148a602979076",
+      "pluralize.js": "9bf6ffd9399792e846298560533c359f9225117ef3f670891a9610f1d293635c"
+    },
+    "e2ed8d18e16e606820023d74c2c524161780dcd9": {
+      "LICENSE": "5822e0d816e53e3537b306a4132cb7a70881897cf51bf483282148a602979076",
+      "pluralize.js": "e958f94be6b2f058f86187eb565ad7aaa2cfbc2502a908800c54fa1d06e1c4c3"
+    },
+    "c46c6af6998a11c92212feea004f67cb2e76124c": {
+      "LICENSE": "5822e0d816e53e3537b306a4132cb7a70881897cf51bf483282148a602979076",
+      "pluralize.js": "9bf6ffd9399792e846298560533c359f9225117ef3f670891a9610f1d293635c"
+    },
+    "d4f87f186023a59c978cc9d3cd238df0054a2ec9": {
+      "LICENSE": "5822e0d816e53e3537b306a4132cb7a70881897cf51bf483282148a602979076",
+      "pluralize.js": "dcb4244b3a22fe2b8c9c255595e3c2fa950a44f6c021c60a2738b6b0ebbd5f15"
+    },
+    "c5de013786fd865fce52d54d02f1d590d2581110": {
+      "LICENSE": "5822e0d816e53e3537b306a4132cb7a70881897cf51bf483282148a602979076",
+      "pluralize.js": "b4d4ab8db0bbcaff7bb995e79590c19bd644c77b5846ee7724773bd2c5d6b723"
+    },
+    "8a989b7dbe9ff145201be5af360c0694eadab5ff": {
+      "LICENSE": "5822e0d816e53e3537b306a4132cb7a70881897cf51bf483282148a602979076",
+      "pluralize.js": "378a3ab439c716750f6a37c37af483a3d55185ff28fcb43ef177291f7420a6a1"
+    },
+    "f663b1dd7f9fa2ee13998302b8b17162a181f09a": {
+      "LICENSE": "5822e0d816e53e3537b306a4132cb7a70881897cf51bf483282148a602979076",
+      "pluralize.js": "45d30267529de9eb345e26333cc584f3cab2b6272ef18391958b917286603542"
+    },
+    "2630dd7bd2f612ce4cf18d2ce4211c477da61ff5": {
+      "LICENSE": "5822e0d816e53e3537b306a4132cb7a70881897cf51bf483282148a602979076",
+      "pluralize.js": "39aad6d928c265433ba937e150deee3671a45f8d9cb0f94bdfdbd5ff30eabc8c"
+    },
+    "b2b4f12740eba55a0554eae01a60e3129ab633ff": {
+      "LICENSE": "5822e0d816e53e3537b306a4132cb7a70881897cf51bf483282148a602979076",
+      "pluralize.js": "1769f4cd25450c4f0732d747654fc3818e83cba50636862020dee06633a9c426"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "-m",
+    "src.metered",
+    "run",
+    "--stage",
+    "metered",
+    "--turn",
+    "1",
+    "--env-file",
+    "@repo/.env",
+    "--accept-usd",
+    "10"
+  ],
+  "end_utc": "2026-12-27T09:38:03.243Z",
+  "exit_code": 0,
+  "log_sha256": "82aa1a1d7bf353a29fc082b7f030a4418b6b24630544fa335cb5d69bd3ee6144",
+  "python": "3.12.7",
+  "start_utc": "2026-12-27T09:36:14.783Z"
+}
