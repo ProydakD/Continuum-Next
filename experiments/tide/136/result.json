@@ -1,0 +1,52 @@
+{
+  "states": [
+    {
+      "A": "supported",
+      "B": "supported"
+    },
+    {
+      "A": "supported",
+      "B": "supported"
+    },
+    {
+      "A": "supported",
+      "B": "supported"
+    }
+  ],
+  "clone": [
+    {
+      "r0": "supported",
+      "r2": "supported"
+    },
+    {
+      "r0": "supported",
+      "r2": "supported"
+    },
+    {
+      "r0": "supported",
+      "r2": "supported"
+    }
+  ],
+  "actions": [
+    [
+      "recheck"
+    ],
+    [
+      "use"
+    ],
+    [
+      "recheck"
+    ]
+  ],
+  "projected": [
+    [
+      "recheck"
+    ],
+    [
+      "recheck"
+    ],
+    [
+      "recheck"
+    ]
+  ]
+}
