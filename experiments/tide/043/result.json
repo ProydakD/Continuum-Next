@@ -1,0 +1,37 @@
+{
+  "train": 31,
+  "city": {
+    "pairs": 22,
+    "retained": 280,
+    "stale": 6,
+    "stable": 441,
+    "changed": 118,
+    "errors": [
+      "hypothesis_states",
+      "next_offset",
+      "offset"
+    ]
+  },
+  "last": {
+    "pairs": 22,
+    "retained": 439,
+    "stale": 89,
+    "stable": 441,
+    "changed": 118,
+    "errors": [
+      "attempts",
+      "hypothesis_states",
+      "next_offset",
+      "observations",
+      "offset",
+      "ranked",
+      "reason",
+      "recommended",
+      "remaining_hypotheses",
+      "skipped",
+      "tie_breaker",
+      "totals",
+      "warnings"
+    ]
+  }
+}
