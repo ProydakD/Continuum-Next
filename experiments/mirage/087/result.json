@@ -1,0 +1,29 @@
+{
+  "clock": {
+    "errors": {
+      "frozen": 3,
+      "old": 3,
+      "variables": 0
+    },
+    "final": {
+      "clock": "contested",
+      "sla": "needs_review"
+    },
+    "total": 6,
+    "valid": 3
+  },
+  "export": {
+    "errors": {
+      "frozen": 6,
+      "old": 6,
+      "variables": 0
+    },
+    "final": {
+      "count": "stale",
+      "format": "supported",
+      "match": "needs_revalidation"
+    },
+    "total": 14,
+    "valid": 8
+  }
+}
