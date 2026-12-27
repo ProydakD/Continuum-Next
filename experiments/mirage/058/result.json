@@ -1,0 +1,10 @@
+{
+  "baseline_errors": 7,
+  "compatible": {
+    "o.get('project_version') if 'rule' in t and o['claim'] != 'rule' else o.get('project_version') or t.get('version')": 3,
+    "o.get('project_version') if 'rule' in t and o['claim'] != 'rule' else o.get('project_version', t.get('version'))": 0,
+    "o.get('project_version') if 'rule' in t else o.get('project_version') or t.get('version')": 3,
+    "o.get('project_version') if 'rule' in t else o.get('project_version', t.get('version'))": 1
+  },
+  "holdout": 9
+}
