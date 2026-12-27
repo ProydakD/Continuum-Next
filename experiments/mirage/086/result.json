@@ -1,0 +1,54 @@
+{
+  "cases": [
+    {
+      "codes": [
+        0,
+        0
+      ],
+      "expected": true,
+      "mode": "normal"
+    },
+    {
+      "codes": [
+        1,
+        1
+      ],
+      "expected": false,
+      "mode": "normal"
+    },
+    {
+      "codes": [
+        1,
+        0
+      ],
+      "expected": false,
+      "mode": "normal"
+    },
+    {
+      "codes": [
+        1,
+        1
+      ],
+      "expected": false,
+      "mode": "normal"
+    },
+    {
+      "codes": [
+        1,
+        1
+      ],
+      "expected": false,
+      "mode": "normal"
+    },
+    {
+      "codes": [
+        2,
+        0
+      ],
+      "expected": false,
+      "mode": "crash"
+    }
+  ],
+  "joint_errors": 0,
+  "last_errors": 2
+}
