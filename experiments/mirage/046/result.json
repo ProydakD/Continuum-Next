@@ -1,0 +1,36 @@
+{
+  "cancellation": {
+    "acks": {
+      "missed": 0,
+      "tail_ticks": 82,
+      "traces": 24
+    },
+    "reads": {
+      "missed": 0,
+      "tail_ticks": 30,
+      "traces": 24
+    },
+    "ttl": {
+      "missed": 0,
+      "tail_ticks": 22,
+      "traces": 24
+    }
+  },
+  "normal": {
+    "acks": {
+      "missed": 0,
+      "tail_ticks": 0,
+      "traces": 12
+    },
+    "reads": {
+      "missed": 4,
+      "tail_ticks": 0,
+      "traces": 12
+    },
+    "ttl": {
+      "missed": 3,
+      "tail_ticks": 4,
+      "traces": 12
+    }
+  }
+}
