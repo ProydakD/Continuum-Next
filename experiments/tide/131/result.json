@@ -1,0 +1,53 @@
+{
+  "recipe": [
+    [
+      [
+        "c",
+        0
+      ],
+      [
+        "+",
+        1,
+        0
+      ],
+      [
+        "c",
+        2,
+        0
+      ],
+      [
+        "+",
+        3,
+        2
+      ]
+    ],
+    [
+      [
+        "-",
+        4,
+        0
+      ]
+    ]
+  ],
+  "original": [
+    {
+      "clock": "supported",
+      "sla": "supported"
+    },
+    {
+      "clock": "contested",
+      "sla": "needs_review"
+    }
+  ],
+  "clone": [
+    {
+      "n0": "supported",
+      "n2": "supported"
+    },
+    {
+      "n0": "contested",
+      "n2": "needs_review"
+    }
+  ],
+  "standalone": false
+}
