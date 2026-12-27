@@ -4,13 +4,19 @@ import json
 
 episodes = import_module("experiments.tide.085.run").episodes
 from pathlib import Path
+import subprocess
 import ast
 
 lab = import_module("experiments.tide.089.run")
 train = [seq for version, _, names in episodes()
          if not version and (seq := list(lab.gaps(names)))]
 by_file = defaultdict(list)
-for path in sorted(Path("tests_transfer6").glob("test_*.py"), key=lambda p: p.name):
+# Совпадающие по маске локальные файлы не входят в отложенную выборку.
+tracked = subprocess.check_output(
+    ["git", "ls-tree", "-r", "--name-only", "30130542195075236973af375968b5cc1ff6d5e9", "tests_transfer6"],
+    encoding="utf-8").splitlines()
+for path in sorted((Path(p) for p in tracked if Path(p).match("tests_transfer6/test_*.py")),
+                   key=lambda p: p.name):
     for fn in ast.walk(ast.parse(path.read_text(encoding="utf-8-sig"))):
         if not isinstance(fn, ast.FunctionDef) or not fn.name.startswith("test_"):
             continue
