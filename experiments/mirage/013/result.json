@@ -1,0 +1,74 @@
+{
+  "Claim": {
+    "controls": [
+      [
+        0,
+        7,
+        "FFFFFFFFNNNNNNNN"
+      ],
+      [
+        7,
+        0,
+        "FNFNFNFNFNFNFNFN"
+      ]
+    ],
+    "expert_x10": [
+      0,
+      7,
+      "FFFFFFFFNNNNNNNN"
+    ],
+    "layouts": 1430,
+    "minimax": [
+      3,
+      4,
+      "FFFNNNFFFFFNNNNN"
+    ],
+    "names": [
+      "kind",
+      "id",
+      "text",
+      "requires",
+      "alternatives",
+      "scope",
+      "test",
+      "complete_basis"
+    ]
+  },
+  "Evidence": {
+    "controls": [
+      [
+        0,
+        9,
+        "FFFFFFFFFFNNNNNNNNNN"
+      ],
+      [
+        9,
+        0,
+        "FNFNFNFNFNFNFNFNFNFN"
+      ]
+    ],
+    "expert_x10": [
+      0,
+      9,
+      "FFFFFFFFFFNNNNNNNNNN"
+    ],
+    "layouts": 16796,
+    "minimax": [
+      4,
+      5,
+      "FFFFNNNNFFFFFFNNNNNN"
+    ],
+    "names": [
+      "kind",
+      "id",
+      "claim",
+      "stance",
+      "source",
+      "text",
+      "sha256",
+      "version",
+      "conditions",
+      "project_version"
+    ]
+  }
+}

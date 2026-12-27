@@ -1,0 +1,68 @@
+{
+  "one": {
+    "clean": {
+      "correct": 12,
+      "refused": 0,
+      "silent": 0
+    },
+    "first_flip": {
+      "correct": 0,
+      "refused": 0,
+      "silent": 12
+    },
+    "lose_negation": {
+      "correct": 6,
+      "refused": 0,
+      "silent": 6
+    },
+    "swap": {
+      "correct": 0,
+      "refused": 0,
+      "silent": 12
+    }
+  },
+  "twice": {
+    "clean": {
+      "correct": 12,
+      "refused": 0,
+      "silent": 0
+    },
+    "first_flip": {
+      "correct": 0,
+      "refused": 12,
+      "silent": 0
+    },
+    "lose_negation": {
+      "correct": 6,
+      "refused": 0,
+      "silent": 6
+    },
+    "swap": {
+      "correct": 0,
+      "refused": 0,
+      "silent": 12
+    }
+  },
+  "voices": {
+    "clean": {
+      "correct": 12,
+      "refused": 0,
+      "silent": 0
+    },
+    "first_flip": {
+      "correct": 0,
+      "refused": 12,
+      "silent": 0
+    },
+    "lose_negation": {
+      "correct": 0,
+      "refused": 12,
+      "silent": 0
+    },
+    "swap": {
+      "correct": 0,
+      "refused": 0,
+      "silent": 12
+    }
+  }
+}
