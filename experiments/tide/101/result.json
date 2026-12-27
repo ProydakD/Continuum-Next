@@ -1,0 +1,32 @@
+{
+  "rule": {
+    "text": "text",
+    "version": "version",
+    "conditions": "conditions",
+    "cost": "risk",
+    "hypotheses": "hypotheses",
+    "experiment": "id"
+  },
+  "learned": {
+    "correct": 15,
+    "errors": [
+      "text",
+      "text",
+      "text"
+    ]
+  },
+  "simple": {
+    "correct": 9,
+    "errors": [
+      "cost",
+      "seconds",
+      "text",
+      "cost",
+      "seconds",
+      "text",
+      "cost",
+      "seconds",
+      "text"
+    ]
+  }
+}
