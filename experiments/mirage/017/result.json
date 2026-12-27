@@ -1,0 +1,22 @@
+{
+  "depends=False compound=False": {
+    "control": 16,
+    "incorrect": 0,
+    "reviews": 12
+  },
+  "depends=False compound=True": {
+    "control": 16,
+    "incorrect": 0,
+    "reviews": 12
+  },
+  "depends=True compound=False": {
+    "control": 16,
+    "incorrect": 0,
+    "reviews": 12
+  },
+  "depends=True compound=True": {
+    "control": 16,
+    "incorrect": 4,
+    "reviews": 12
+  }
+}
