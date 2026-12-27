@@ -1,0 +1,32 @@
+{
+  "training": {
+    "keep": [
+      [
+        "head",
+        "next_step",
+        "result",
+        "revision",
+        "updated_seq"
+      ],
+      [
+        "checkpointed"
+      ]
+    ],
+    "renew": [
+      [
+        "head",
+        "lease_until",
+        "revision",
+        "updated_seq"
+      ],
+      [
+        "lease_renewed"
+      ]
+    ]
+  },
+  "exact": [
+    1,
+    6
+  ],
+  "collisions": 2
+}
