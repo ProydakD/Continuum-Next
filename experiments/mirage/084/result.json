@@ -1,0 +1,19 @@
+{
+  "expected": [
+    "clock",
+    "sla"
+  ],
+  "observed": {
+    "footer_edit": [],
+    "footer_insert": [],
+    "inline_edit": [
+      "clock",
+      "sla"
+    ],
+    "inline_insert": [
+      "clock",
+      "sla"
+    ]
+  },
+  "trials_per_mode": 3
+}
