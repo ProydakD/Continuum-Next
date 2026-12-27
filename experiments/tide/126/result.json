@@ -1,0 +1,56 @@
+{
+  "single": {
+    "joins": [
+      {
+        "false": 128,
+        "total": 256
+      },
+      {
+        "false": 128,
+        "total": 256
+      },
+      {
+        "false": 224,
+        "total": 256
+      },
+      {
+        "false": 0,
+        "total": 256
+      }
+    ],
+    "survival": {
+      "pairs": 1,
+      "kept": 16384,
+      "total": 65536
+    }
+  },
+  "chain": {
+    "joins": [
+      {
+        "false": 57344,
+        "total": 65536
+      },
+      {
+        "false": 49152,
+        "total": 65536
+      },
+      {
+        "false": 57344,
+        "total": 65536
+      },
+      {
+        "false": 49152,
+        "total": 65536
+      },
+      {
+        "false": 65024,
+        "total": 65536
+      }
+    ],
+    "survival": {
+      "pairs": 6,
+      "kept": 2936012800,
+      "total": 4294967296
+    }
+  }
+}
