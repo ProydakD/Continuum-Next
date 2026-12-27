@@ -1,0 +1,53 @@
+{
+  "guarded": [
+    [
+      "aclock"
+    ],
+    [
+      "asla",
+      "bclock"
+    ],
+    [
+      "bsla",
+      "cclock"
+    ]
+  ],
+  "guarded_classes": 6,
+  "graphs": 5,
+  "batches": 15,
+  "single_only": [
+    [
+      "aclock"
+    ],
+    [
+      "asla"
+    ],
+    [
+      "bclock"
+    ],
+    [
+      "bsla"
+    ]
+  ],
+  "suite": [
+    [
+      "aclock"
+    ],
+    [
+      "bclock"
+    ],
+    [
+      "asla",
+      "bsla"
+    ]
+  ],
+  "correct": 5,
+  "unknown": "cclock",
+  "key": {
+    "needs_review|supported|supported": "aclock",
+    "needs_review|supported|needs_review": "asla",
+    "supported|needs_review|supported": "bclock",
+    "supported|needs_review|needs_review": "bsla",
+    "supported|supported|supported": "cclock"
+  }
+}
