@@ -1,0 +1,18 @@
+{
+  "cases": 4032,
+  "methods": {
+    "any": {
+      "lost": 0,
+      "stale": 1984
+    },
+    "cascade": {
+      "lost": 1984,
+      "stale": 0
+    },
+    "sets": {
+      "lost": 0,
+      "stale": 0
+    }
+  },
+  "peak_terms": 7
+}

@@ -1,0 +1,52 @@
+{
+  "distinct": {
+    "direct": 8,
+    "matrix": {
+      "dev": [
+        "e",
+        "f"
+      ],
+      "prod": [
+        "a",
+        "b"
+      ],
+      "qa": [
+        "g",
+        "h"
+      ],
+      "stage": [
+        "c",
+        "d"
+      ]
+    },
+    "no_question": 0,
+    "unique": 8
+  },
+  "shared": {
+    "direct": 12,
+    "matrix": {
+      "dev": [
+        "a",
+        "e",
+        "f"
+      ],
+      "prod": [
+        "a",
+        "b",
+        "c"
+      ],
+      "qa": [
+        "a",
+        "e",
+        "f"
+      ],
+      "stage": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    "no_question": 0,
+    "unique": 2
+  }
+}

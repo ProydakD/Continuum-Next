@@ -1,0 +1,58 @@
+{
+  "clean": {
+    "literal": {
+      "absent": 0,
+      "ambiguous": 0,
+      "correct": 119,
+      "wrong": 0
+    },
+    "physical": {
+      "absent": 0,
+      "ambiguous": 0,
+      "correct": 119,
+      "wrong": 0
+    }
+  },
+  "collision": {
+    "literal": {
+      "absent": 0,
+      "ambiguous": 0,
+      "correct": 119,
+      "wrong": 0
+    },
+    "physical": {
+      "absent": 0,
+      "ambiguous": 119,
+      "correct": 0,
+      "wrong": 0
+    }
+  },
+  "flip": {
+    "literal": {
+      "absent": 119,
+      "ambiguous": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "physical": {
+      "absent": 0,
+      "ambiguous": 0,
+      "correct": 119,
+      "wrong": 0
+    }
+  },
+  "half": {
+    "literal": {
+      "absent": 119,
+      "ambiguous": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "physical": {
+      "absent": 119,
+      "ambiguous": 0,
+      "correct": 0,
+      "wrong": 0
+    }
+  }
+}

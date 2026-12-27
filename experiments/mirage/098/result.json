@@ -1,0 +1,34 @@
+{
+  "allowed": 7,
+  "cases": 128,
+  "scores": {
+    "j": {
+      "cue_bytes": 97,
+      "examples": [
+        "1000011",
+        "1001101",
+        "1010111",
+        "1011101"
+      ],
+      "false_allow": 1,
+      "missed": 3,
+      "wrong": 4
+    },
+    "k": {
+      "cue_bytes": 137,
+      "examples": [
+        "1000111"
+      ],
+      "false_allow": 1,
+      "missed": 0,
+      "wrong": 1
+    },
+    "l": {
+      "cue_bytes": 635,
+      "examples": [],
+      "false_allow": 0,
+      "missed": 0,
+      "wrong": 0
+    }
+  }
+}

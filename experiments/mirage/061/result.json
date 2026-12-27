@@ -1,0 +1,59 @@
+{
+  "bounded": {
+    "calls": {
+      "paired": 9,
+      "scalar": 18
+    },
+    "differences": [
+      {
+        "actual": {
+          "current": 0,
+          "past": -2
+        },
+        "expected": {
+          "current": 0,
+          "past": 0
+        },
+        "input": [
+          2,
+          4
+        ]
+      },
+      {
+        "actual": {
+          "current": 2,
+          "past": -2
+        },
+        "expected": {
+          "current": 2,
+          "past": 0
+        },
+        "input": [
+          2,
+          6
+        ]
+      },
+      {
+        "actual": {
+          "current": 0,
+          "past": 0
+        },
+        "expected": {
+          "current": 0,
+          "past": 2
+        },
+        "input": [
+          6,
+          2
+        ]
+      }
+    ]
+  },
+  "residual": {
+    "calls": {
+      "paired": 9,
+      "scalar": 18
+    },
+    "differences": []
+  }
+}

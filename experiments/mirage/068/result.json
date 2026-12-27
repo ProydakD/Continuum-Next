@@ -1,0 +1,50 @@
+{
+  "equal": {
+    "serial": {
+      "count": 48,
+      "switches": 18,
+      "total_wait": 112,
+      "unused": 160,
+      "worst": 4
+    },
+    "sliced": {
+      "count": 48,
+      "switches": 144,
+      "total_wait": 112,
+      "unused": 160,
+      "worst": 4
+    }
+  },
+  "expires": {
+    "serial": {
+      "count": 48,
+      "switches": 0,
+      "total_wait": 152,
+      "unused": 200,
+      "worst": 4
+    },
+    "sliced": {
+      "count": 48,
+      "switches": 144,
+      "total_wait": 152,
+      "unused": 200,
+      "worst": 4
+    }
+  },
+  "unequal": {
+    "serial": {
+      "count": 48,
+      "switches": 51,
+      "total_wait": 128,
+      "unused": 160,
+      "worst": 8
+    },
+    "sliced": {
+      "count": 48,
+      "switches": 144,
+      "total_wait": 128,
+      "unused": 160,
+      "worst": 8
+    }
+  }
+}

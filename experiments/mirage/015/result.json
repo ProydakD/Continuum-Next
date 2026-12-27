@@ -1,0 +1,39 @@
+{
+  "echo": {
+    "ambiguous_pairs": 5,
+    "distinct": 30,
+    "total": 34,
+    "unique": 27,
+    "worst": [
+      "confirm_impact",
+      "claim_task",
+      "renew_lease"
+    ]
+  },
+  "length": {
+    "ambiguous_pairs": 45,
+    "distinct": 14,
+    "total": 34,
+    "unique": 5,
+    "worst": [
+      "suggest",
+      "confirm_impact",
+      "scan",
+      "retire_rule",
+      "claim_task",
+      "renew_lease",
+      "archive_projects"
+    ]
+  },
+  "required": {
+    "ambiguous_pairs": 7,
+    "distinct": 28,
+    "total": 34,
+    "unique": 23,
+    "worst": [
+      "confirm_impact",
+      "claim_task",
+      "renew_lease"
+    ]
+  }
+}

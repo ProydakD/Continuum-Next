@@ -1,0 +1,64 @@
+{
+  "closed": {
+    "known_allowed": {
+      "accepted": 1,
+      "counterexamples": []
+    },
+    "known_not_forbidden": {
+      "accepted": 1,
+      "counterexamples": []
+    },
+    "not_known_forbidden": {
+      "accepted": 2,
+      "counterexamples": [
+        [
+          "allow",
+          "deny"
+        ]
+      ]
+    }
+  },
+  "open": {
+    "known_allowed": {
+      "accepted": 1,
+      "counterexamples": []
+    },
+    "known_not_forbidden": {
+      "accepted": 3,
+      "counterexamples": [
+        [
+          "pending"
+        ],
+        [
+          "allow",
+          "pending"
+        ]
+      ]
+    },
+    "not_known_forbidden": {
+      "accepted": 6,
+      "counterexamples": [
+        [
+          "pending"
+        ],
+        [
+          "allow",
+          "deny"
+        ],
+        [
+          "allow",
+          "pending"
+        ],
+        [
+          "deny",
+          "pending"
+        ],
+        [
+          "allow",
+          "deny",
+          "pending"
+        ]
+      ]
+    }
+  }
+}

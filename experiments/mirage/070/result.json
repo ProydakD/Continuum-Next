@@ -1,0 +1,45 @@
+{
+  "cases": 162,
+  "errors": 65,
+  "examples": {
+    "literal": {
+      "actual": 0,
+      "target": 1,
+      "trace": [
+        [
+          "temp",
+          "1"
+        ],
+        [
+          "temp",
+          "1"
+        ],
+        [
+          "keep",
+          "1"
+        ]
+      ]
+    },
+    "relative": {
+      "actual": 2,
+      "target": 1,
+      "trace": [
+        [
+          "temp",
+          "1"
+        ],
+        [
+          "temp",
+          "1"
+        ],
+        [
+          "keep",
+          "+"
+        ]
+      ]
+    }
+  },
+  "lost_intent": 65,
+  "snapshot_errors": 162,
+  "undo_writes": 119
+}

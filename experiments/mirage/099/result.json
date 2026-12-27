@@ -1,0 +1,455 @@
+{
+  "english": {
+    "bytes": 337,
+    "counts": {
+      "hit": 12,
+      "miss": 4,
+      "rejected": 2,
+      "wrong": 2
+    },
+    "trials": [
+      {
+        "chosen": "docs:03",
+        "gold": "docs:03",
+        "number": 1,
+        "panel": "search-transfer",
+        "status": "hit"
+      },
+      {
+        "chosen": null,
+        "gold": "spec:11",
+        "number": 2,
+        "panel": "search-cases",
+        "status": "miss"
+      },
+      {
+        "chosen": "docs:02",
+        "gold": "docs:02",
+        "number": 3,
+        "panel": "search-transfer",
+        "status": "hit"
+      },
+      {
+        "chosen": null,
+        "gold": "spec:14",
+        "number": 4,
+        "panel": "search-cases",
+        "status": "miss"
+      },
+      {
+        "chosen": "spec:03",
+        "gold": "spec:01",
+        "number": 5,
+        "panel": "search-cases",
+        "status": "wrong"
+      },
+      {
+        "chosen": "spec:10",
+        "gold": "spec:10",
+        "number": 6,
+        "panel": "search-cases",
+        "status": "hit"
+      },
+      {
+        "chosen": null,
+        "gold": "spec:13",
+        "number": 7,
+        "panel": "search-cases",
+        "status": "miss"
+      },
+      {
+        "chosen": "spec:08",
+        "gold": "spec:08",
+        "number": 8,
+        "panel": "search-cases",
+        "status": "hit"
+      },
+      {
+        "chosen": "spec:07",
+        "gold": "spec:07",
+        "number": 9,
+        "panel": "search-cases",
+        "status": "hit"
+      },
+      {
+        "chosen": "spec:09",
+        "gold": "spec:09",
+        "number": 10,
+        "panel": "search-cases",
+        "status": "hit"
+      },
+      {
+        "chosen": "spec:01",
+        "gold": "spec:01",
+        "number": 11,
+        "panel": "search-cases",
+        "status": "hit"
+      },
+      {
+        "chosen": "spec:03",
+        "gold": "spec:01",
+        "number": 12,
+        "panel": "search-cases",
+        "status": "wrong"
+      },
+      {
+        "chosen": "spec:02",
+        "gold": "spec:02",
+        "number": 13,
+        "panel": "search-cases",
+        "status": "hit"
+      },
+      {
+        "chosen": "docs:01",
+        "gold": "docs:01",
+        "number": 14,
+        "panel": "search-transfer",
+        "status": "hit"
+      },
+      {
+        "chosen": null,
+        "gold": null,
+        "number": 15,
+        "panel": "search-transfer",
+        "status": "rejected"
+      },
+      {
+        "chosen": null,
+        "gold": null,
+        "number": 16,
+        "panel": "search-transfer",
+        "status": "rejected"
+      },
+      {
+        "chosen": null,
+        "gold": "docs:05",
+        "number": 17,
+        "panel": "search-transfer",
+        "status": "miss"
+      },
+      {
+        "chosen": "docs:06",
+        "gold": "docs:06",
+        "number": 18,
+        "panel": "search-transfer",
+        "status": "hit"
+      },
+      {
+        "chosen": "spec:01",
+        "gold": "spec:01",
+        "number": 19,
+        "panel": "search-cases",
+        "status": "hit"
+      },
+      {
+        "chosen": "docs:04",
+        "gold": "docs:04",
+        "number": 20,
+        "panel": "search-transfer",
+        "status": "hit"
+      }
+    ]
+  },
+  "object": {
+    "bytes": 46,
+    "counts": {
+      "hit": 5,
+      "miss": 8,
+      "rejected": 1,
+      "wrong": 6
+    },
+    "trials": [
+      {
+        "chosen": "docs:03",
+        "gold": "docs:03",
+        "number": 1,
+        "panel": "search-transfer",
+        "status": "hit"
+      },
+      {
+        "chosen": null,
+        "gold": "spec:11",
+        "number": 2,
+        "panel": "search-cases",
+        "status": "miss"
+      },
+      {
+        "chosen": null,
+        "gold": "docs:02",
+        "number": 3,
+        "panel": "search-transfer",
+        "status": "miss"
+      },
+      {
+        "chosen": "spec:09",
+        "gold": "spec:14",
+        "number": 4,
+        "panel": "search-cases",
+        "status": "wrong"
+      },
+      {
+        "chosen": null,
+        "gold": "spec:01",
+        "number": 5,
+        "panel": "search-cases",
+        "status": "miss"
+      },
+      {
+        "chosen": "spec:05",
+        "gold": "spec:10",
+        "number": 6,
+        "panel": "search-cases",
+        "status": "wrong"
+      },
+      {
+        "chosen": "spec:09",
+        "gold": "spec:13",
+        "number": 7,
+        "panel": "search-cases",
+        "status": "wrong"
+      },
+      {
+        "chosen": null,
+        "gold": "spec:08",
+        "number": 8,
+        "panel": "search-cases",
+        "status": "miss"
+      },
+      {
+        "chosen": "spec:07",
+        "gold": "spec:07",
+        "number": 9,
+        "panel": "search-cases",
+        "status": "hit"
+      },
+      {
+        "chosen": "spec:09",
+        "gold": "spec:09",
+        "number": 10,
+        "panel": "search-cases",
+        "status": "hit"
+      },
+      {
+        "chosen": null,
+        "gold": "spec:01",
+        "number": 11,
+        "panel": "search-cases",
+        "status": "miss"
+      },
+      {
+        "chosen": null,
+        "gold": "spec:01",
+        "number": 12,
+        "panel": "search-cases",
+        "status": "miss"
+      },
+      {
+        "chosen": "spec:06",
+        "gold": "spec:02",
+        "number": 13,
+        "panel": "search-cases",
+        "status": "wrong"
+      },
+      {
+        "chosen": "docs:01",
+        "gold": "docs:01",
+        "number": 14,
+        "panel": "search-transfer",
+        "status": "hit"
+      },
+      {
+        "chosen": "docs:08",
+        "gold": null,
+        "number": 15,
+        "panel": "search-transfer",
+        "status": "wrong"
+      },
+      {
+        "chosen": null,
+        "gold": null,
+        "number": 16,
+        "panel": "search-transfer",
+        "status": "rejected"
+      },
+      {
+        "chosen": "docs:05",
+        "gold": "docs:05",
+        "number": 17,
+        "panel": "search-transfer",
+        "status": "hit"
+      },
+      {
+        "chosen": null,
+        "gold": "docs:06",
+        "number": 18,
+        "panel": "search-transfer",
+        "status": "miss"
+      },
+      {
+        "chosen": null,
+        "gold": "spec:01",
+        "number": 19,
+        "panel": "search-cases",
+        "status": "miss"
+      },
+      {
+        "chosen": "docs:09",
+        "gold": "docs:04",
+        "number": 20,
+        "panel": "search-transfer",
+        "status": "wrong"
+      }
+    ]
+  },
+  "words": {
+    "bytes": 2805,
+    "counts": {
+      "hit": 1,
+      "miss": 16,
+      "rejected": 2,
+      "wrong": 1
+    },
+    "trials": [
+      {
+        "chosen": null,
+        "gold": "docs:03",
+        "number": 1,
+        "panel": "search-transfer",
+        "status": "miss"
+      },
+      {
+        "chosen": null,
+        "gold": "spec:11",
+        "number": 2,
+        "panel": "search-cases",
+        "status": "miss"
+      },
+      {
+        "chosen": null,
+        "gold": "docs:02",
+        "number": 3,
+        "panel": "search-transfer",
+        "status": "miss"
+      },
+      {
+        "chosen": null,
+        "gold": "spec:14",
+        "number": 4,
+        "panel": "search-cases",
+        "status": "miss"
+      },
+      {
+        "chosen": "spec:03",
+        "gold": "spec:01",
+        "number": 5,
+        "panel": "search-cases",
+        "status": "wrong"
+      },
+      {
+        "chosen": null,
+        "gold": "spec:10",
+        "number": 6,
+        "panel": "search-cases",
+        "status": "miss"
+      },
+      {
+        "chosen": null,
+        "gold": "spec:13",
+        "number": 7,
+        "panel": "search-cases",
+        "status": "miss"
+      },
+      {
+        "chosen": null,
+        "gold": "spec:08",
+        "number": 8,
+        "panel": "search-cases",
+        "status": "miss"
+      },
+      {
+        "chosen": null,
+        "gold": "spec:07",
+        "number": 9,
+        "panel": "search-cases",
+        "status": "miss"
+      },
+      {
+        "chosen": null,
+        "gold": "spec:09",
+        "number": 10,
+        "panel": "search-cases",
+        "status": "miss"
+      },
+      {
+        "chosen": null,
+        "gold": "spec:01",
+        "number": 11,
+        "panel": "search-cases",
+        "status": "miss"
+      },
+      {
+        "chosen": null,
+        "gold": "spec:01",
+        "number": 12,
+        "panel": "search-cases",
+        "status": "miss"
+      },
+      {
+        "chosen": "spec:02",
+        "gold": "spec:02",
+        "number": 13,
+        "panel": "search-cases",
+        "status": "hit"
+      },
+      {
+        "chosen": null,
+        "gold": "docs:01",
+        "number": 14,
+        "panel": "search-transfer",
+        "status": "miss"
+      },
+      {
+        "chosen": null,
+        "gold": null,
+        "number": 15,
+        "panel": "search-transfer",
+        "status": "rejected"
+      },
+      {
+        "chosen": null,
+        "gold": null,
+        "number": 16,
+        "panel": "search-transfer",
+        "status": "rejected"
+      },
+      {
+        "chosen": null,
+        "gold": "docs:05",
+        "number": 17,
+        "panel": "search-transfer",
+        "status": "miss"
+      },
+      {
+        "chosen": null,
+        "gold": "docs:06",
+        "number": 18,
+        "panel": "search-transfer",
+        "status": "miss"
+      },
+      {
+        "chosen": null,
+        "gold": "spec:01",
+        "number": 19,
+        "panel": "search-cases",
+        "status": "miss"
+      },
+      {
+        "chosen": null,
+        "gold": "docs:04",
+        "number": 20,
+        "panel": "search-transfer",
+        "status": "miss"
+      }
+    ]
+  }
+}

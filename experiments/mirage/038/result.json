@@ -1,0 +1,16 @@
+{
+  "1": {
+    "control_bytes": 8192,
+    "file_bytes": 10240,
+    "read_bytes": 10240,
+    "seeks": 512,
+    "versions": 512
+  },
+  "32": {
+    "control_bytes": 8192,
+    "file_bytes": 10240,
+    "read_bytes": 320,
+    "seeks": 16,
+    "versions": 16
+  }
+}

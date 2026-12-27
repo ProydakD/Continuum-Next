@@ -1,0 +1,66 @@
+{
+  "change": {
+    "frames": [
+      {
+        "errors": {
+          "blackout": 1,
+          "frozen": 2,
+          "overlay": 0
+        },
+        "target": [
+          "b"
+        ]
+      },
+      {
+        "errors": {
+          "blackout": 3,
+          "frozen": 0,
+          "overlay": 0
+        },
+        "target": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    ],
+    "original": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  "steady": {
+    "frames": [
+      {
+        "errors": {
+          "blackout": 0,
+          "frozen": 0,
+          "overlay": 0
+        },
+        "target": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      {
+        "errors": {
+          "blackout": 0,
+          "frozen": 0,
+          "overlay": 0
+        },
+        "target": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    ],
+    "original": [
+      "a",
+      "b",
+      "c"
+    ]
+  }
+}

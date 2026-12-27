@@ -1,0 +1,53 @@
+{
+  "WeakKeyDictionary": [
+    {
+      "after_close": [],
+      "live_hit": true,
+      "while_open": [
+        2
+      ]
+    },
+    {
+      "after_close": [
+        3
+      ],
+      "live_hit": true,
+      "while_open": [
+        2,
+        3
+      ]
+    }
+  ],
+  "dict": [
+    {
+      "after_close": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "live_hit": true,
+      "while_open": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "after_close": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "live_hit": true,
+      "while_open": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

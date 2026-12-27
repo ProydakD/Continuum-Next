@@ -1,0 +1,28 @@
+{
+  "debt": {
+    "cases": 1024,
+    "errors": 0,
+    "example": null,
+    "negative": 320
+  },
+  "limited": {
+    "cases": 1024,
+    "errors": 179,
+    "example": {
+      "changes": [
+        -2,
+        -2,
+        -1,
+        -1
+      ],
+      "kept": {
+        "3": -1
+      },
+      "replay": 0,
+      "rest": {},
+      "revoke": 2,
+      "shortcut": 1
+    },
+    "negative": 75
+  }
+}
