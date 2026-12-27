@@ -1,0 +1,57 @@
+{
+  "depths": [
+    2
+  ],
+  "foreign": {
+    "correct": 6,
+    "wrong": 0,
+    "policies": 8
+  },
+  "trials": [
+    {
+      "i": 2,
+      "local": 8,
+      "joint": {
+        "correct": 8,
+        "wrong": 0,
+        "policies": 6
+      }
+    },
+    {
+      "i": 3,
+      "local": 12,
+      "joint": {
+        "correct": 12,
+        "wrong": 0,
+        "policies": 4
+      }
+    },
+    {
+      "i": 5,
+      "local": 10,
+      "joint": {
+        "correct": 10,
+        "wrong": 0,
+        "policies": 4
+      }
+    },
+    {
+      "i": 6,
+      "local": 8,
+      "joint": {
+        "correct": 8,
+        "wrong": 0,
+        "policies": 3
+      }
+    },
+    {
+      "i": 7,
+      "local": 12,
+      "joint": {
+        "correct": 12,
+        "wrong": 0,
+        "policies": 4
+      }
+    }
+  ]
+}
