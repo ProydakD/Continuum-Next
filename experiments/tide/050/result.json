@@ -1,0 +1,37 @@
+{
+  "order": [
+    "ranked",
+    "skipped",
+    "attempts",
+    "warnings",
+    "remaining_hypotheses",
+    "excluded_hypotheses",
+    "hypothesis_states",
+    "excluded_by_attempts",
+    "skipped_as_repeat",
+    "observations"
+  ],
+  "scores": {
+    "walk": {
+      "fixed": 77,
+      "moved": 77,
+      "errors": 0,
+      "queries": 24,
+      "total": 154
+    },
+    "alphabet": {
+      "fixed": 89,
+      "moved": 89,
+      "errors": 0,
+      "queries": 24,
+      "total": 178
+    },
+    "city": {
+      "fixed": 24,
+      "moved": 53,
+      "errors": 0,
+      "queries": 24,
+      "total": 87
+    }
+  }
+}
