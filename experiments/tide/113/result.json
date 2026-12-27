@@ -1,0 +1,53 @@
+{
+  "use_extension": false,
+  "cases": {
+    "clock": {
+      "direct": [
+        "clock"
+      ],
+      "extended": [
+        "clock",
+        "sla"
+      ],
+      "actual": [
+        "clock",
+        "sla"
+      ]
+    },
+    "export": {
+      "direct": [
+        "count",
+        "format",
+        "match"
+      ],
+      "extended": [
+        "count",
+        "format",
+        "match"
+      ],
+      "actual": [
+        "count",
+        "match"
+      ]
+    },
+    "task_id": {
+      "direct": [
+        "client",
+        "schema"
+      ],
+      "extended": [
+        "client",
+        "schema"
+      ],
+      "actual": [
+        "client",
+        "schema"
+      ]
+    },
+    "control_id": {
+      "direct": [],
+      "extended": [],
+      "actual": []
+    }
+  }
+}
