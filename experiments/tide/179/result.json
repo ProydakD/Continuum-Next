@@ -1,0 +1,44 @@
+{
+  "e5/pilot/common": {
+    "pairs": 120,
+    "errors": 0,
+    "flips": 8,
+    "example": [
+      [
+        "order",
+        "no-acceptance",
+        "5/13"
+      ]
+    ]
+  },
+  "replay/pilot/common": {
+    "pairs": 45,
+    "errors": 0,
+    "flips": 0,
+    "example": []
+  },
+  "e5/long/own": {
+    "pairs": 120,
+    "errors": 0,
+    "flips": 11,
+    "example": [
+      [
+        "order",
+        "no-acceptance",
+        "257/737"
+      ]
+    ]
+  },
+  "replay/long/own": {
+    "pairs": 45,
+    "errors": 0,
+    "flips": 0,
+    "example": []
+  },
+  "confirmation/study/long/own": {
+    "pairs": 3,
+    "errors": 0,
+    "flips": 0,
+    "example": []
+  }
+}
