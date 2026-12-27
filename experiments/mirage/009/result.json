@@ -1,0 +1,61 @@
+{
+  "prefixes": {
+    "applied": "Изменения зарегистрированы ·",
+    "preview": "Предпросмотр, без записи ·",
+    "repeated": "Уже применено, повторных записей нет ·",
+    "unchanged": "Изменений нет ·"
+  },
+  "scores": {
+    "clean": {
+      "learned": {
+        "abstain": 0,
+        "correct": 8,
+        "wrong": 0
+      },
+      "literal": {
+        "abstain": 8,
+        "correct": 0,
+        "wrong": 0
+      },
+      "separator": {
+        "abstain": 0,
+        "correct": 8,
+        "wrong": 0
+      }
+    },
+    "cropped": {
+      "learned": {
+        "abstain": 3,
+        "correct": 1,
+        "wrong": 0
+      },
+      "literal": {
+        "abstain": 4,
+        "correct": 0,
+        "wrong": 0
+      },
+      "separator": {
+        "abstain": 3,
+        "correct": 1,
+        "wrong": 0
+      }
+    },
+    "decoy": {
+      "learned": {
+        "abstain": 12,
+        "correct": 0,
+        "wrong": 0
+      },
+      "literal": {
+        "abstain": 12,
+        "correct": 0,
+        "wrong": 0
+      },
+      "separator": {
+        "abstain": 0,
+        "correct": 12,
+        "wrong": 0
+      }
+    }
+  }
+}
