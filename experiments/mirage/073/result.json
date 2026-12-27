@@ -1,0 +1,35 @@
+{
+  "frequent": {
+    "hits": 3,
+    "pairs": [
+      "itertools+re",
+      "hashlib+subprocess",
+      "ast+tempfile",
+      "ast+sys",
+      "hashlib+sys",
+      "contextlib+subprocess",
+      "functools+subprocess",
+      "ast+io",
+      "copy+io",
+      "functools+tempfile"
+    ]
+  },
+  "meet": {
+    "hits": 0,
+    "pairs": [
+      "itertools+re",
+      "copy+io",
+      "fractions+re",
+      "fractions+types",
+      "itertools+types",
+      "copy+unittest",
+      "copy+zipfile",
+      "fractions+importlib",
+      "importlib+io",
+      "importlib+zipfile"
+    ]
+  },
+  "new": 27,
+  "pool": 119,
+  "reachable": 6
+}
