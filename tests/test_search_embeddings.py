@@ -47,6 +47,43 @@ class LocalEncoder(unittest.TestCase):
         self.outside = self.store.create_task("doctor", "in another project", "plan", workspace="foreign")["id"]
         self.model = FixtureEncoder("first")
 
+    def test_cyrillic_floor_changes_filter_and_page_without_reindex(self):
+        profile = self.root / "retrieval.json"
+        policy = {"fingerprint": "first", "min_cosine": 0.30}
+        profile.write_text(json.dumps(policy), encoding="utf-8")
+        query = "OpenGL текстуры"
+        options = dict(semantic=True, require_match=True)
+        with (patch.object(embeddings, "load", return_value=self.model),
+              patch.object(self.model, "similarity", return_value=0.45)):
+            self.store.rebuild_index()
+            first = self.store.context(query, limit=1, page="first", **options)
+            self.assertTrue(first["next_page"])
+            policy["min_cosine_cyrillic"] = 0.67
+            profile.write_text(json.dumps(policy), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "restart"):
+                self.store.context(query, page=first["next_page"], **options)
+
+            self.model.calls.clear()
+            english = self.store.context("OpenGL textures", **options)
+            mixed = self.store.context(query, **options)
+            self.assertEqual(self.model.calls, ["OpenGL textures", query])
+            self.assertEqual(english["encoder"]["min_cosine"], 0.30)
+            self.assertEqual(len(english["matches"]), 2)
+            self.assertEqual(mixed["encoder"]["min_cosine"], 0.67)
+            self.assertEqual(mixed["match_status"], "insufficient")
+            self.assertEqual(mixed, self.store.context(query, full_scan=True, **options))
+            self.assertEqual(self.store.context("Їжак", **options)["matches"], [])
+            self.assertEqual(self.store.context("OpenGL textures", full_scan=True, **options), english)
+
+    def test_invalid_cyrillic_floor_rejects_the_profile_for_any_query(self):
+        profile = self.root / "retrieval.json"
+        with patch.object(embeddings, "load", return_value=self.model):
+            for value in (True, None, "0.5", 0.29, 1.0):
+                policy = {"fingerprint": "first", "min_cosine": 0.42, "min_cosine_cyrillic": value}
+                profile.write_text(json.dumps(policy), encoding="utf-8")
+                with self.subTest(value=value), self.assertRaisesRegex(embeddings.EncoderError, "retrieval.json"):
+                    self.store.context("ocean", semantic=True)
+
     def test_upgrade_builds_requested_vectors_only_on_the_copy(self):
         target = self.root / "upgraded.db"
         before = self.store.audit()

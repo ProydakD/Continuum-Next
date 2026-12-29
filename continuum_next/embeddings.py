@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
+import unicodedata
 from collections.abc import Callable, Iterable
 from functools import lru_cache
 from hashlib import sha256
@@ -32,11 +33,18 @@ def _floor(directory: Path, fingerprint: str, text: str) -> float:
         if not path.is_file() or path.is_symlink() or path.stat().st_size > 1024:
             raise ValueError
         spec = json.loads(path.read_bytes(), object_pairs_hook=unique_fields)
-        if not isinstance(spec, dict) or set(spec) != {"fingerprint", "min_cosine"}:
+        if not isinstance(spec, dict) or spec.get("fingerprint") != fingerprint:
+            raise ValueError
+        if spec.keys() - {"min_cosine_cyrillic"} != {"fingerprint", "min_cosine"}:
             raise ValueError
         floor = spec["min_cosine"]
-        if spec["fingerprint"] != fingerprint or type(floor) is not float or not 0.3 <= floor < 1:
+        cyrillic = spec.get("min_cosine_cyrillic", floor)
+        # Проверяем весь профиль, даже если этот запрос использует только один из порогов.
+        if any(type(value) is not float or not 0.3 <= value < 1 for value in (floor, cyrillic)):
             raise ValueError
+        if cyrillic != floor and any(
+                char.isalpha() and "CYRILLIC" in unicodedata.name(char, "") for char in text):
+            return cyrillic
         return floor
     except (ValueError, OSError, RecursionError) as exc:
         raise EncoderError("invalid or outdated retrieval.json for this encoder") from exc
