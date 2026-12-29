@@ -1,0 +1,14 @@
+{
+  "checkpoint": "notebook-ready",
+  "utc": "2026-12-28T05:48:18.069879+00:00",
+  "status": "Dev1 25/25 полных перезаписей, на 24 переходах с прежними строками ни одна длинная строка или SHA входной версии не пережили переход. У 8 прежних шагов с лагом >10 были уникальные слова, на S25 не обнаружены. 7/7 тестов.",
+  "next": "Проверить экстракцию после закрытия исторических рядов.",
+  "blockers": "Дословность не смысловое содержание. Никаких изменений B.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/notebook-design.json": "0b5d9ae8a7c7abb8856e391f917e67e9ee4a11ae4095c0280b85c1579f3f16b4",
+    "analysis/notebook.py": "b8d71ca3a5cf951c0e06529bd3b553265efba68f0b44d6fc7aaebd3fa774cc6d",
+    "tests/test_notebook.py": "358fbed0e8f1e77f3417e110eac1b3f69105d8372a92203820ada4e85479d925",
+    "export/dev1/notebook.jsonl": "ac1ed302ece0fe05932e749e251aa2bba4b7968f9501334fec96cc5e62980fd7"
+  }
+}

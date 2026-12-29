@@ -1,0 +1,13 @@
+{
+  "checkpoint": "behavior-complete",
+  "utc": "2026-12-27T21:22:23.029683+00:00",
+  "status": "132 paired positive inputs, 86 transferable negatives, 83 discriminating, 71 despite different earlier file bytes",
+  "next": "report scope including runtime failures and lost discrimination",
+  "blockers": "not model usage",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/behavior-frozen.json": "4850210fcc1f79b36fc8cb3f26c67805e766ca8015ed56418bc17223d1e2eea0",
+    "export/hist02/behavior-checks.jsonl": "107f78fba24762c6a59a80daf9481fc8101cc6fb774749b778baa501dc28d125",
+    "tests/test_anchors.py": "3c9fe1589346459659acc5eeadb56db8379d9ed45256066990c899e8957cd1eb"
+  }
+}

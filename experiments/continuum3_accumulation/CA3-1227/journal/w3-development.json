@@ -1,0 +1,17 @@
+{
+  "checkpoint": "w3-development",
+  "utc": "2026-12-27T16:33:26.691410+00:00",
+  "status": "4 judged successes; 4 refusal checks passed; no API",
+  "next": "dev1 barrier 1, plus blinded review in progress",
+  "blockers": "no field sealed; follow journal; every profile fresh, no repeats",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/calibration.md": "1fc3f09fe99174cffe7c3421c209f19ee26279b65dab476f2b3e6e862f1f5dc0",
+    "journal/freeze-dev1.json": "9adde2567ec2c1b220e41b618d44a4c02b791635ebab570d2cb3cc49708cc143",
+    "journal/cal1-001.json": "04204d7eeea55d833c15e0ee79b1aae1b1fb03cf5079c8e399abe2013b63a71e",
+    "journal/ref1-001.json": "604149cf8df5458856a6005d9ecb3dcd9c8786807b1f0a96a58a944bcb6f3ab5",
+    "roles/corpus/SHA256SUMS": "1c69185e39fa431b3aeb0a568764058fa318541186e8f7ff31aecb4c37ffab8e",
+    "evidence/cal1-resources.json": "65af2b5465d937d26ba001c5ad2ec42fa602c00f6b23b94e684060808bab34b4",
+    "evidence/ref1-resources.json": "189f37774f92febf77922c1111d123565209e64d38f9acafb952982cf0cdc468"
+  }
+}

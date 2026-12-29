@@ -1,0 +1,16 @@
+{
+  "checkpoint": "lookup-qualified",
+  "utc": "2026-12-28T05:44:29.547620+00:00",
+  "status": "1 102 обращения на двух наборах чистых копий реальной dev1 S25: диагностика запущена и пересчитана. 11/11 тестов. Пять несовпадений набора маркеров C из 217, целевое попадание не изменилось.",
+  "next": "Повторить измерение на окончательном S200 исторического ряда после его полного закрытия и построения карты.",
+  "blockers": "Не является оценкой памяти по коду. У B непрерывные точные строки соответствуют единственному шагу, проверить перезапись.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/lookup-length.json": "b9b816a3590369fc7198983061c655d36b9685aebd50d532dd4c321a13f5c826",
+    "analysis/lookup.py": "ca85e65bae631a398f13442364e3690e01e7bbe4898601d43fd79801a6f92f22",
+    "analysis/lookup_local.py": "ce1e280994f8a07312b172d4d6b578d3f14465bef79618651936929ca73456e6",
+    "tests/test_lookup.py": "aa45d0f7fdaa018724e480df85e7f6cbdc382ef2d6e3b013da491741cc937a39",
+    "export/dev1/lookup-v2/inputs.json": "a5ab71971449d564067602673a008d1762e458290d81b96d2bdb6f97fa0c8768",
+    "export/dev1/lookup-v2/sessions.jsonl": "a1c7907406cf5be2b0bbcb09e8a7fdda166994752708a9584a0c65ac3eb8ff77"
+  }
+}

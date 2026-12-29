@@ -1,0 +1,218 @@
+{
+  "006-0": {
+    "batch_sha256": "7190ebc861e5c7d90d2196c20976d49b4205ea53ed5134bc1c44e3479d6aee37",
+    "outcomes": {
+      "alternative": {
+        "extra.py": "pass"
+      },
+      "reference": {
+        "extra.py": "pass"
+      },
+      "visible": {
+        "extra.py": "TypeError"
+      },
+      "wrong": {
+        "extra.py": "AssertionError"
+      }
+    }
+  },
+  "007-0": {
+    "batch_sha256": "9e68a990dbb3f27f6bb47c64b6818cf67484de8821914c6a15f225f72e0de475",
+    "outcomes": {
+      "alternative": {
+        "extra.py": "pass"
+      },
+      "reference": {
+        "extra.py": "pass"
+      },
+      "visible": {
+        "extra.py": "TypeError"
+      },
+      "wrong": {
+        "extra.py": "AssertionError"
+      }
+    }
+  },
+  "010-3": {
+    "batch_sha256": "aa2cc907aa6f0946ad8e5e6b9451ec1f9cd60c01e7950a1ff8723577c7378002",
+    "outcomes": {
+      "alternative": {
+        "extra.py": "pass"
+      },
+      "reference": {
+        "extra.py": "pass"
+      },
+      "visible": {
+        "extra.py": "AssertionError"
+      },
+      "wrong": {
+        "extra.py": "AssertionError"
+      }
+    }
+  },
+  "010-4": {
+    "batch_sha256": "b3bb70461a94bcf5a3d8131de2378bfd8b4b3020b4c3cda040b3a7fd6e67a90a",
+    "outcomes": {
+      "alternative": {
+        "extra.py": "pass"
+      },
+      "reference": {
+        "extra.py": "pass"
+      },
+      "visible": {
+        "extra.py": "AssertionError"
+      },
+      "wrong": {
+        "extra.py": "AssertionError"
+      }
+    }
+  },
+  "010-8": {
+    "batch_sha256": "4aea794168cdb4c45c82f1eb2cc2edebcc069e2dd38907434d76743cf420f225",
+    "outcomes": {
+      "alternative": {
+        "extra.py": "pass"
+      },
+      "reference": {
+        "extra.py": "pass"
+      },
+      "visible": {
+        "extra.py": "TypeError"
+      },
+      "wrong": {
+        "extra.py": "AssertionError"
+      }
+    }
+  },
+  "015-0": {
+    "batch_sha256": "c40a89b8402b9971394e4949394dbfee39105e6bd8ee4b82dfb825218a061dd8",
+    "outcomes": {
+      "alternative": {
+        "extra.py": "pass"
+      },
+      "reference": {
+        "extra.py": "pass"
+      },
+      "visible": {
+        "extra.py": "TypeError"
+      },
+      "wrong": {
+        "extra.py": "AssertionError"
+      }
+    }
+  },
+  "018-0": {
+    "batch_sha256": "51bddcabf8c75476de42eabe8e2f5c42f76709f502f95e402ef7d9275fc103ac",
+    "outcomes": {
+      "alternative": {
+        "extra.py": "pass"
+      },
+      "reference": {
+        "extra.py": "pass"
+      },
+      "visible": {
+        "extra.py": "TypeError"
+      },
+      "wrong": {
+        "extra.py": "AssertionError"
+      }
+    }
+  },
+  "025-1": {
+    "batch_sha256": "115254bb4ed657a45ec6ec88a24c3f2e3472ac8c3d79e3b3e4a410f7c5bbc8fe",
+    "outcomes": {
+      "alternative": {
+        "extra.py": "pass"
+      },
+      "mutation": {
+        "extra.py": "AssertionError"
+      },
+      "reference": {
+        "extra.py": "pass"
+      },
+      "visible": {
+        "extra.py": "TypeError"
+      },
+      "wrong": {
+        "extra.py": "AssertionError"
+      }
+    }
+  },
+  "025-3": {
+    "batch_sha256": "810ed52881acf4d92a1c08ae529366051f5fc2361ad71932588e09e13b001410",
+    "outcomes": {
+      "alternative": {
+        "extra.py": "pass"
+      },
+      "mutation": {
+        "extra.py": "AssertionError"
+      },
+      "reference": {
+        "extra.py": "pass"
+      },
+      "visible": {
+        "extra.py": "ValueError"
+      },
+      "wrong": {
+        "extra.py": "ValueError"
+      }
+    }
+  },
+  "025-5": {
+    "batch_sha256": "e6c6f3e515bec4b02e9b7cee65ddf8e808ba4fd81a70397088824717350f3d7b",
+    "outcomes": {
+      "alternative": {
+        "extra.py": "pass"
+      },
+      "mutation": {
+        "extra.py": "AssertionError"
+      },
+      "reference": {
+        "extra.py": "pass"
+      },
+      "visible": {
+        "extra.py": "TypeError"
+      },
+      "wrong": {
+        "extra.py": "AssertionError"
+      }
+    }
+  },
+  "025-6": {
+    "batch_sha256": "c23ce7c17a950fb188a02488abf4ca07f807c0a7a81dc895279df9baf202db45",
+    "outcomes": {
+      "alternative": {
+        "extra.py": "pass"
+      },
+      "reference": {
+        "extra.py": "pass"
+      },
+      "visible": {
+        "extra.py": "TypeError"
+      },
+      "wrong": {
+        "extra.py": "AssertionError"
+      }
+    }
+  },
+  "025-8": {
+    "batch_sha256": "c6bfb9390f789b7638ff0a504f06cdcd07dcd278ff04a6a85b917537c9015fd6",
+    "outcomes": {
+      "alternative": {
+        "extra.py": "pass"
+      },
+      "mutation": {
+        "extra.py": "AssertionError"
+      },
+      "reference": {
+        "extra.py": "pass"
+      },
+      "visible": {
+        "extra.py": "TypeError"
+      },
+      "wrong": {
+        "extra.py": "TypeError"
+      }
+    }
+  }
+}

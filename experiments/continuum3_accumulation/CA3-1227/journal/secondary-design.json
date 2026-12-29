@@ -1,0 +1,16 @@
+{
+  "checkpoint": "secondary-design",
+  "utc": "2026-12-28T05:49:47.397550+00:00",
+  "status": "До открытия рядов: дополнительная проверка закрытых первых ответов отдельно от исходного успеха.",
+  "next": "Заморозить маски и программы исполненных контролей.",
+  "blockers": "Вызовов моделей нет. Незавершённые правки не исполнять.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/secondary.md": "328b85032b1b41368953f477c4dbcd9079c7b14ecafbfda5899571f6b9c67037",
+    "journal/oracle05-fix.json": "ceee0cd1572c67d4aada11c486d6acb297548a27d83c73fb4dd3bb88ab998798",
+    "journal/oracle02-review.json": "4a10ee85ba5e7fc4159d1c8cc1d4665909fe46573c87e0194a8d08d66779c1bb",
+    "roles/sensitivity_p02/RULES.md": "a98b5a08476c2de8e9897ab9095c1d690431b756204c5d80f17ddfc75cd3e4f3",
+    "roles/sensitivity_p02/PLAN.md": "0ca10d03d6b08b322bb6e169161e7a337e16ff9fd5561e720fb39f6f7d045b5d",
+    "roles/sensitivity_p02/EXTENSION.md": "bae6e4e20ac501a3a6f2f64ec7a0eb12fab8ec1896d7741e3ce353e729fd6170"
+  }
+}

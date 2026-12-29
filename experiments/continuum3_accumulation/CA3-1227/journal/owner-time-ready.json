@@ -1,0 +1,17 @@
+{
+  "checkpoint": "owner-time-ready",
+  "utc": "2026-12-28T10:47:53.644849+00:00",
+  "status": "19 тестов временных границ и состава. Исходная проверка получает только фактически допустимый префикс. Третья копия и новый объём отдельны.",
+  "next": "Снимки до принятия решения. Ни одного нового запроса до проверки условий дополнительного времени.",
+  "blockers": "Прежняя граница не сдвигается задним числом.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/owner-time-rule.json": "a885df9e8485720a286e57bcf7646d00b118dfab89fbf8a9861d1b39fbfa0d50",
+    "journal/terminal-rule.json": "2e509f9b57a191dfa2b4a9dd70efd59463c37d9bbc7c2778d4185b0b08a84a9e",
+    "journal/timing-confirmed.json": "dc2858bf7d6b15a5f31402144f19525d006446ff6dd08c2e37377213ae6649c2",
+    "reg/owner-window.md": "5a833ac4bd3f1462defbce85cbcf88c61ca6ca055861279d9a88573292f2e4b7",
+    "analysis/owner_window.py": "0eefba87288c508489e2bdc24eb6a885faa38d240ea1f030d16135531848503f",
+    "bin/timecut_owner.py": "2df83ae421efdd2ac97b9070c0903e5f59253290e5f854227e621bc4c5003cc4",
+    "tests/test_owner_window.py": "578d8590034aa89f0b6cd0dcb01a2a007404236757a25706d27eb7698af064c4"
+  }
+}

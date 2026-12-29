@@ -1,0 +1,125 @@
+{
+  "chronology": {
+    "gap_before_pr_lt_day": 178,
+    "gap_before_pr_lt_hour": 24,
+    "gap_before_pr_lt_minute": 1,
+    "pr_before_first_visible_git": 800
+  },
+  "deviations": [
+    {
+      "rank": 7,
+      "reason": "native_template"
+    },
+    {
+      "rank": 37,
+      "reason": "outside_core_stub"
+    },
+    {
+      "rank": 252,
+      "reason": "native_template"
+    }
+  ],
+  "import_witness": {
+    "direct_queries": 17028,
+    "pyx_paths": 1548,
+    "revisions": 1548,
+    "unbuilt_alternatives_absent": 7740
+  },
+  "latest_200_without_direct": 8,
+  "marker_vs_direct": {
+    "marker_direct": 750,
+    "marker_no_direct": 2,
+    "no_marker_no_direct": 48
+  },
+  "technical_inputs": {
+    "bootstrap_distinct": {
+      "pandas/_libs/__init__.py": 1,
+      "pandas/_libs/meson.build": 1,
+      "pyproject.toml": 3,
+      "setup.py": 2
+    },
+    "corroborating_lines": {
+      "pandas/_libs/__init__.py": [
+        16
+      ],
+      "pandas/_libs/meson.build": [
+        82,
+        84,
+        114
+      ],
+      "setup.py": [
+        655,
+        661
+      ]
+    },
+    "parser_importable_file_absent": 6,
+    "parser_source_present": 6,
+    "snapshots": 6
+  },
+  "witness_groups": [
+    {
+      "first_imports": [
+        [
+          "pandas/__init__.py",
+          49,
+          "pandas.core.api"
+        ],
+        [
+          "pandas/core/api.py",
+          7,
+          "pandas._libs.missing"
+        ]
+      ],
+      "first_setup": 470,
+      "module": "pandas._libs.missing",
+      "newest_rank": 1,
+      "oldest_rank": 495
+    },
+    {
+      "first_imports": [
+        [
+          "pandas/__init__.py",
+          56,
+          "pandas.core.api"
+        ],
+        [
+          "pandas/core/api.py",
+          13,
+          "pandas.core.algorithms"
+        ],
+        [
+          "pandas/core/algorithms.py",
+          12,
+          "pandas._libs.tslib"
+        ]
+      ],
+      "first_setup": 604,
+      "module": "pandas._libs.tslib",
+      "newest_rank": 496,
+      "oldest_rank": 793
+    },
+    {
+      "first_imports": [
+        [
+          "pandas/__init__.py",
+          40,
+          "pandas.core.api"
+        ],
+        [
+          "pandas/core/api.py",
+          7,
+          "pandas.core.algorithms"
+        ],
+        [
+          "pandas/core/algorithms.py",
+          38,
+          "pandas.hashtable"
+        ]
+      ],
+      "first_setup": 477,
+      "module": "pandas.hashtable",
+      "newest_rank": 794,
+      "oldest_rank": 800
+    }
+  ]
+}

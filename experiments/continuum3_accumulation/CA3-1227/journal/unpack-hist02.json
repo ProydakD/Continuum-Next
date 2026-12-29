@@ -1,0 +1,13 @@
+{
+  "checkpoint": "unpack-hist02",
+  "utc": "2026-12-28T17:52:04.189226+00:00",
+  "status": "Чистая проверка rehearsal с 1350 выдачами, без активной диагностики. PASS 2896 файлов, 120 расчётных, локальные привязки и тесты.",
+  "next": "Сверить текстовое представление и отдельный закрытый диагностический ряд.",
+  "blockers": "Промежуточный опыт, не поставка.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "evidence/practice10.unpack.json": "5a98e42fc7b603392500e609cf589e2287cc26a48e5af8c519f800adf63448db",
+    "journal/supplement-hist02.json": "b980dbaad1a0de05c9333d6bee3df4f94bfaef78a2ddc82c08c0e531403d2a75",
+    "journal/sql-verdict-links.json": "89f6edd38d26a6a79def3557168efcf232bb64cd5740715492bc68d4521ef5ea"
+  }
+}

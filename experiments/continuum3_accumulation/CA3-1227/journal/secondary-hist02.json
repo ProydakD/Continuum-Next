@@ -1,0 +1,23 @@
+{
+  "checkpoint": "secondary-hist02",
+  "utc": "2026-12-28T06:02:44.425544+00:00",
+  "status": "Независимая калибровка hist02 до раскрытия: заморожено решение о применимости по позициям. Условия исходной приёмки неизменны.",
+  "next": "Применить только к сохранённым после закрытия первым завершённым сдачам; результаты отдельны от успеха.",
+  "blockers": "Не оценка распространённости всех ошибок.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/secondary-design.json": "b44d3030da61ac271d109ce740146e48bc2b75917cbf681a4488d9302c45f073",
+    "analysis/supplement.py": "754cf7aee609eb940b9ea397621d0ad477f564425d69c48617e5121ee01bab73",
+    "analysis/supplement_local.py": "5d81d8b1bd1897272efb510ef3d1ce587566d576583407d16f3f44e27a9bdfd0",
+    "tests/test_supplement.py": "2805082f70617d3006e4c4883c4040d4da70719245faeabd3bb27bd4e16d9994",
+    "roles/sensitivity_p02/SHA256SUMS": "bc06a66240b844165bbbe881163c80411bed26ddc5a87bc2591eaa3a7e794640",
+    "roles/sensitivity_p02/README.md": "872c721997af44c13a90090a1d009ee03f10b9074b1ea56086b06061078423e2",
+    "roles/sensitivity_p02/secondary.py": "90a82c9bf6e1fab12503a1114dc1524c3d4dc979c0dedd9624fbfa098e10760b",
+    "roles/sensitivity_p02/secondary.lock.json": "42dc8bb8608adda110eee034fafd29c1df20792b276b68e4dfd2d02e7f29d56e",
+    "roles/sensitivity_p02/mask.jsonl": "218ab11d3d38f7db9f63d22ffff1614c2e376b0867774246e598ae21de9d7b1f",
+    "roles/sensitivity_p02/statistics.json": "b720a28b31e1be07ff3d4020a675ce2ed87da080b41d8af8f9b73c37a996a62c",
+    "roles/sensitivity_p02/receipts.jsonl": "0d1a86018a57f2d8becbe3e875f0e7fc18cd98f8070c790b0caf7b3388604cc3",
+    "roles/sensitivity_p02/contrast.jsonl": "114894d8158e7beb83d6561eb7f97f43e1eb78ab0393ef88d2c6afd4e210230f",
+    "roles/sensitivity_p02/explain.sealed.json": "3d7aaf0fde1d6126b0d5fd406c562b90eb9fa363084e15fd36d7e30a074b3760"
+  }
+}

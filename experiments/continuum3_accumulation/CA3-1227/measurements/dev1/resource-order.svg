@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1016" viewBox="0 0 1240 1016" role="img" aria-labelledby="name detail">
+<title id="name">more-itertools  /  когда D тратит меньше при не худшем результате</title><desc id="detail">Каждая полоска — от первого шага до 200-го. Условия: меньше ресурса, не меньше решений, не больше устаревших применений. Расход времени не равен денежной окупаемости. Эквивалент — оценка по тарифу, не сумма оплаты. Неопределённость не заменена нулём.</desc>
+<rect width="1240" height="1016" fill="#f3f6f7"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#182c40">
+<text x="42.00" y="49.00" text-anchor="start" font-size="27" font-weight="700" fill="#182c40">more-itertools  /  когда D тратит меньше при не худшем результате</text>
+<text x="42.00" y="81.00" text-anchor="start" font-size="16" font-weight="400" fill="#182c40">Каждая полоска — от первого шага до 200-го. Условия: меньше ресурса, не меньше решений, не больше устаревших применений.</text>
+<text x="42.00" y="985.00" text-anchor="start" font-size="15" font-weight="400" fill="#182c40">Расход времени не равен денежной окупаемости. Эквивалент — оценка по тарифу, не сумма оплаты. Неопределённость не заменена нулём.</text>
+<rect x="42.00" y="103" width="23.00" height="13" fill="#007260"/>
+<text x="75.00" y="115.00" text-anchor="start" font-size="15" font-weight="600" fill="#182c40">Выполнено</text>
+<rect x="256.00" y="103" width="23.00" height="13" fill="#b55827"/>
+<text x="289.00" y="115.00" text-anchor="start" font-size="15" font-weight="600" fill="#182c40">Не выполнено</text>
+<rect x="513.00" y="103" width="23.00" height="13" fill="#768ba0"/>
+<text x="546.00" y="115.00" text-anchor="start" font-size="15" font-weight="600" fill="#182c40">Неизвестно</text>
+<rect x="743.00" y="103" width="23.00" height="13" fill="#e6ebef"/>
+<text x="776.00" y="115.00" text-anchor="start" font-size="15" font-weight="600" fill="#182c40">Нет данных</text>
+<rect x="32" y="146" width="1174" height="253" rx="10" fill="#ffffff"/>
+<text x="52.00" y="181.00" text-anchor="start" font-size="20" font-weight="650" fill="#182c40">Суммарное время</text>
+<text x="1154.00" y="181.00" text-anchor="end" font-size="14" font-weight="400" fill="#506477">Выполнено / всего</text>
+<text x="52.00" y="228.00" text-anchor="start" font-size="17" font-weight="600" fill="#182c40">D − A</text>
+<rect x="166.00" y="208" width="840.00" height="27" fill="#e6ebef"/>
+<rect x="166.00" y="208" width="105.00" height="27" fill="#b55827"/>
+<text x="1154.00" y="228.00" text-anchor="end" font-size="16" font-weight="600" fill="#182c40">0 / 25</text>
+<text x="52.00" y="282.00" text-anchor="start" font-size="17" font-weight="600" fill="#182c40">D − B</text>
+<rect x="166.00" y="262" width="840.00" height="27" fill="#e6ebef"/>
+<rect x="166.00" y="262" width="105.00" height="27" fill="#b55827"/>
+<text x="1154.00" y="282.00" text-anchor="end" font-size="16" font-weight="600" fill="#182c40">0 / 25</text>
+<text x="52.00" y="336.00" text-anchor="start" font-size="17" font-weight="600" fill="#182c40">D − C</text>
+<rect x="166.00" y="316" width="840.00" height="27" fill="#e6ebef"/>
+<rect x="166.00" y="316" width="105.00" height="27" fill="#b55827"/>
+<text x="1154.00" y="336.00" text-anchor="end" font-size="16" font-weight="600" fill="#182c40">0 / 25</text>
+<path d="M168.10,353.00 L168.10,360.00" stroke="#687d91" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="168.10" y="379.00" text-anchor="middle" font-size="13" font-weight="400" fill="#51697b">1</text>
+<path d="M205.90,353.00 L205.90,360.00" stroke="#687d91" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="205.90" y="379.00" text-anchor="middle" font-size="13" font-weight="400" fill="#51697b">10</text>
+<path d="M268.90,353.00 L268.90,360.00" stroke="#687d91" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="268.90" y="379.00" text-anchor="middle" font-size="13" font-weight="400" fill="#51697b">25</text>
+<path d="M373.90,353.00 L373.90,360.00" stroke="#687d91" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="373.90" y="379.00" text-anchor="middle" font-size="13" font-weight="400" fill="#51697b">50</text>
+<path d="M583.90,353.00 L583.90,360.00" stroke="#687d91" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="583.90" y="379.00" text-anchor="middle" font-size="13" font-weight="400" fill="#51697b">100</text>
+<path d="M793.90,353.00 L793.90,360.00" stroke="#687d91" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="793.90" y="379.00" text-anchor="middle" font-size="13" font-weight="400" fill="#51697b">150</text>
+<path d="M1003.90,353.00 L1003.90,360.00" stroke="#687d91" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="1003.90" y="379.00" text-anchor="middle" font-size="13" font-weight="400" fill="#51697b">200</text>
+<rect x="32" y="418" width="1174" height="253" rx="10" fill="#ffffff"/>
+<text x="52.00" y="453.00" text-anchor="start" font-size="20" font-weight="650" fill="#182c40">Входные и выходные токены</text>
+<text x="1154.00" y="453.00" text-anchor="end" font-size="14" font-weight="400" fill="#506477">Выполнено / всего</text>
+<text x="52.00" y="500.00" text-anchor="start" font-size="17" font-weight="600" fill="#182c40">D − A</text>
+<rect x="166.00" y="480" width="840.00" height="27" fill="#e6ebef"/>
+<rect x="166.00" y="480" width="105.00" height="27" fill="#b55827"/>
+<text x="1154.00" y="500.00" text-anchor="end" font-size="16" font-weight="600" fill="#182c40">0 / 25</text>
+<text x="52.00" y="554.00" text-anchor="start" font-size="17" font-weight="600" fill="#182c40">D − B</text>
+<rect x="166.00" y="534" width="840.00" height="27" fill="#e6ebef"/>
+<rect x="166.00" y="534" width="105.00" height="27" fill="#b55827"/>
+<text x="1154.00" y="554.00" text-anchor="end" font-size="16" font-weight="600" fill="#182c40">0 / 25</text>
+<text x="52.00" y="608.00" text-anchor="start" font-size="17" font-weight="600" fill="#182c40">D − C</text>
+<rect x="166.00" y="588" width="840.00" height="27" fill="#e6ebef"/>
+<rect x="166.00" y="588" width="105.00" height="27" fill="#b55827"/>
+<text x="1154.00" y="608.00" text-anchor="end" font-size="16" font-weight="600" fill="#182c40">0 / 25</text>
+<path d="M168.10,625.00 L168.10,632.00" stroke="#687d91" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="168.10" y="651.00" text-anchor="middle" font-size="13" font-weight="400" fill="#51697b">1</text>
+<path d="M205.90,625.00 L205.90,632.00" stroke="#687d91" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="205.90" y="651.00" text-anchor="middle" font-size="13" font-weight="400" fill="#51697b">10</text>
+<path d="M268.90,625.00 L268.90,632.00" stroke="#687d91" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="268.90" y="651.00" text-anchor="middle" font-size="13" font-weight="400" fill="#51697b">25</text>
+<path d="M373.90,625.00 L373.90,632.00" stroke="#687d91" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="373.90" y="651.00" text-anchor="middle" font-size="13" font-weight="400" fill="#51697b">50</text>
+<path d="M583.90,625.00 L583.90,632.00" stroke="#687d91" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="583.90" y="651.00" text-anchor="middle" font-size="13" font-weight="400" fill="#51697b">100</text>
+<path d="M793.90,625.00 L793.90,632.00" stroke="#687d91" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="793.90" y="651.00" text-anchor="middle" font-size="13" font-weight="400" fill="#51697b">150</text>
+<path d="M1003.90,625.00 L1003.90,632.00" stroke="#687d91" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="1003.90" y="651.00" text-anchor="middle" font-size="13" font-weight="400" fill="#51697b">200</text>
+<rect x="32" y="690" width="1174" height="253" rx="10" fill="#ffffff"/>
+<text x="52.00" y="725.00" text-anchor="start" font-size="20" font-weight="650" fill="#182c40">Эквивалент затрат по тарифу</text>
+<text x="1154.00" y="725.00" text-anchor="end" font-size="14" font-weight="400" fill="#506477">Выполнено / всего</text>
+<text x="52.00" y="772.00" text-anchor="start" font-size="17" font-weight="600" fill="#182c40">D − A</text>
+<rect x="166.00" y="752" width="840.00" height="27" fill="#e6ebef"/>
+<rect x="166.00" y="752" width="105.00" height="27" fill="#b55827"/>
+<text x="1154.00" y="772.00" text-anchor="end" font-size="16" font-weight="600" fill="#182c40">0 / 25</text>
+<text x="52.00" y="826.00" text-anchor="start" font-size="17" font-weight="600" fill="#182c40">D − B</text>
+<rect x="166.00" y="806" width="840.00" height="27" fill="#e6ebef"/>
+<rect x="166.00" y="806" width="105.00" height="27" fill="#b55827"/>
+<text x="1154.00" y="826.00" text-anchor="end" font-size="16" font-weight="600" fill="#182c40">0 / 25</text>
+<text x="52.00" y="880.00" text-anchor="start" font-size="17" font-weight="600" fill="#182c40">D − C</text>
+<rect x="166.00" y="860" width="840.00" height="27" fill="#e6ebef"/>
+<rect x="166.00" y="860" width="105.00" height="27" fill="#b55827"/>
+<text x="1154.00" y="880.00" text-anchor="end" font-size="16" font-weight="600" fill="#182c40">0 / 25</text>
+<path d="M168.10,897.00 L168.10,904.00" stroke="#687d91" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="168.10" y="923.00" text-anchor="middle" font-size="13" font-weight="400" fill="#51697b">1</text>
+<path d="M205.90,897.00 L205.90,904.00" stroke="#687d91" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="205.90" y="923.00" text-anchor="middle" font-size="13" font-weight="400" fill="#51697b">10</text>
+<path d="M268.90,897.00 L268.90,904.00" stroke="#687d91" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="268.90" y="923.00" text-anchor="middle" font-size="13" font-weight="400" fill="#51697b">25</text>
+<path d="M373.90,897.00 L373.90,904.00" stroke="#687d91" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="373.90" y="923.00" text-anchor="middle" font-size="13" font-weight="400" fill="#51697b">50</text>
+<path d="M583.90,897.00 L583.90,904.00" stroke="#687d91" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="583.90" y="923.00" text-anchor="middle" font-size="13" font-weight="400" fill="#51697b">100</text>
+<path d="M793.90,897.00 L793.90,904.00" stroke="#687d91" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="793.90" y="923.00" text-anchor="middle" font-size="13" font-weight="400" fill="#51697b">150</text>
+<path d="M1003.90,897.00 L1003.90,904.00" stroke="#687d91" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="1003.90" y="923.00" text-anchor="middle" font-size="13" font-weight="400" fill="#51697b">200</text>
+</g></svg>

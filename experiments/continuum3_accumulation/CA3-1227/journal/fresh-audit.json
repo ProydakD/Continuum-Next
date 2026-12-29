@@ -1,0 +1,15 @@
+{
+  "checkpoint": "fresh-audit",
+  "utc": "2026-12-28T16:29:27.804625+00:00",
+  "status": "Сохранён исходный независимый расчёт audit_fresh до сопоставления.",
+  "next": "Сопоставить 28 полей по ID и агрегаты.",
+  "blockers": "Не заменять независимую версию при расхождении.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "roles/audit_fresh/SHA256SUMS": "ffa1a11a82df3976a37495b8e6c83e79d61621bdf3e6f0adc21741ed1b48348f",
+    "roles/audit_fresh/rows.jsonl": "97b777734b4bc1e8eebacfd1af665799154e48afddc2b578768af06bfdf75fa1",
+    "roles/audit_fresh/report.json": "fd0137f26cc044e0928a3811d4105f7de225f79e39c7d0faa963dd5133099ca1",
+    "roles/audit_fresh/README.md": "2a3bda89007a73fffba4f83770513ab2098974dceec02e16721cc1565aab4c19",
+    "roles/audit_fresh/audit.py": "eeda801307fef75f610ea7142ee37ca28d0a2226b66f127fdc9d40cf76dbab64"
+  }
+}

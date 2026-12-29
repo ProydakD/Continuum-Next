@@ -1,0 +1,16 @@
+{
+  "checkpoint": "temporal-prefix",
+  "utc": "2026-12-28T14:08:16.006736+00:00",
+  "status": "По первоначальному времени 997/1080, по запасу прежнего срока 1022/1080. Старое позднее окно отклонено: 198 из 200. Обе копии и общий префикс 754 совпали. По новому разрешению допустимы только 58 оставшихся ID после 14:10.",
+  "next": "С 231-го барьера по тому же плану. Полноту и метрики предыдущего окна показывать отдельно.",
+  "blockers": "Без вызовов до наступления срока, без повторных попыток, только обычный ресурс.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/owner-cut.json": "55ae6b6746090ef0245fad0df2bf1b7ee916226b49e5b679b10664ff47f8a3c5",
+    "journal/terminal-cut.json": "1dc98092dfb7d58591299af065f87d51e36d13d0f838f694de15ce816ddea149",
+    "journal/schedule-cut.json": "72bd7b64e4093ece9738c65577091ff91c59b160f6dc0cf8d9ba8c79dda1a354",
+    "journal/owner-time-ready.json": "4f4d844ee3ebf889abc9d3d6d975acacc209827aead485c8a7bd8681704d5dd0",
+    "journal/hist02-230.json": "c3a6ebaee5154e2c92d257c8cf61f4a1020c5f3d85fe269cbf1b59c5fe0d112b",
+    "evidence/practice09.unpack.json": "98a4d2bbf0984b78e19d1a4296d9283bbbba2e140dfe58d87c877f6841ff6f1b"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "checkpoint": "last-gap-plan",
+  "utc": "2026-12-29T02:58:47.513517+00:00",
+  "status": "Проверка специфики единственного engine_error в 2430 начисленных назначениях. Правила сравнения, 4/4 теста.",
+  "next": "Сопоставить 2430 исходных хешей и хронологию остановки.",
+  "blockers": "Только наблюдаемые события. Запрет запуска недосданного кода.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/last-gap.md": "d9ba3f1358b5216bed89bc4e329ad322ff5fb43f487b40296d2fd5b67e927fb2",
+    "tests/test_last_gap.py": "9564439b32994202aa3cced7df2f219d54442523436dde861b0323447700fe77",
+    "analysis/last_gap.py": "80c88820409995ec95e341beb3da729bfdd952b76dad4535e862b3eab1ef7caa",
+    "journal/hist05-closed.json": "5f7f9686807eefe91d7e946f91f163384b4bc0752eb8014a2d88b7d3d5464637",
+    "journal/counter233-projection.json": "2a4ba57eb98e632c0c988c205bc9020bd9e3ff23409a4a76b6b184aacbf27b40"
+  }
+}

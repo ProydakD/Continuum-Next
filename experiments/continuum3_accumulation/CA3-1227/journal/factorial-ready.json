@@ -1,0 +1,16 @@
+{
+  "checkpoint": "factorial-ready",
+  "utc": "2026-12-27T20:52:46.514377+00:00",
+  "status": "Smoke2 new profiles, explicit limit and equality of requested, focused and returned task",
+  "next": "execute series1 across all 4 cells",
+  "blockers": "not model history",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/factorial-design.json": "9e291853edb0fb49c5aa9cce5a0174d66b1e66897ec6b7f7fe47a46082a6426e",
+    "analysis/factorial.py": "c00450e24f60a0415f107ed9fc6810fc05085fecdb1eec9b8ef3ca51234ac29c",
+    "analysis/retention.py": "f4161c243712ea76ab7b722bece58d0c843538523aad51c53efa569107af2185",
+    "reg/basis-smoke.md": "fceeeae7550e690b079d4baa766b8f933617047f2b7a3dbfba01998cb955fcac",
+    "export/factorial/smoke1/ordinary.jsonl": "79ede8e74440873e977e88f5fa022ac732c58877f8971b72c70f0cb80550bcf8",
+    "export/factorial/smoke2/run.json": "7506ea8d7fae546c63c53530c455814a29190a6bfb9c81e843bd87a11eee561a"
+  }
+}

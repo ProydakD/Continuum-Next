@@ -1,0 +1,15 @@
+{
+  "checkpoint": "price-limits",
+  "utc": "2026-12-27T21:15:06.228129+00:00",
+  "status": "All-cases resource thresholds with unknown tails; complete-pair cache and reinstall sensitivity kept separate",
+  "next": "apply unchanged on historical close",
+  "blockers": "not subscription charges",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/cost-limits.md": "84bbb84474d3c2f029600fd24200e0997b05bf6fe6edd7c21050c016d46bf098",
+    "analysis/limits.py": "10ee46f982eb983cbf0b37f23062baeb024e68f8462af02190acc6ab0ea30dbb",
+    "tests/test_limits.py": "126aae00e99d8c304ca791408340b7fcb272e0af847448cd241935b78978c3b4",
+    "reg/rates.json": "4e332641dd9d3052666d7f421790c26b257e3d6d1025c3c41afce1f108e89185",
+    "evidence/install-rehearsal.json": "ef4681450a76e24f5ed0149a45157c08c2f6186593857e18f1e97f5250f4a18f"
+  }
+}

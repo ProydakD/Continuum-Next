@@ -1,0 +1,16 @@
+{
+  "checkpoint": "screening-transport",
+  "utc": "2026-12-28T15:09:07.260951+00:00",
+  "status": "Техническая остановка ослепления до выдачи эксперту: совпадения только на JSON-экранировании. 4 контрольных теста. Проверка также фактических полей и ключей.",
+  "next": "Ни одного изменения описи или содержимого. Независимая досылка квитанции только после проверки фактических значений.",
+  "blockers": "Судьям нельзя передавать ключи, лишние части или незавершённую маску.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/screening-transport.md": "c9abdffedf69323418130d9085a94948d53326a8ad5b871fb0833acf803a97c9",
+    "analysis/mask_screen.py": "4906c5af02c674f1548326b3417f537b0ca47c240e4f6e2c54137b5d13958f9b",
+    "analysis/blind.py": "a0dd2031dbb5e32d261053657c6f342299746a224b71f83d069172707c5b6150",
+    "tests/test_mask_screen.py": "dc0adcd5f45e00480c335e3ea9096743cf1e59d49522ae9d1a85a0f66b4aadf9",
+    "journal/hist-calculation.json": "1cf9df56edb44402f27a45accfd5d352a8924a5357d5dd8e8dcf1a52795cc7ba",
+    "journal/freeze-fresh02.json": "37fa4cbaa1b1cf3ce5fe3e75d8b2e64ff4a1f1194a1466571955fe8852072621"
+  }
+}

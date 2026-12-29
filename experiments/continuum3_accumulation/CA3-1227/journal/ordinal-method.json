@@ -1,0 +1,13 @@
+{
+  "checkpoint": "ordinal-method",
+  "utc": "2026-12-28T18:27:55.822026+00:00",
+  "status": "Явные положительные и отрицательные границы на трёх физических прокси. Выполнены 4096 сочетаний интервалов.",
+  "next": "Сравнить с полностью определёнными исходными префиксами.",
+  "blockers": "После просмотра hist02; до раскрытия hist05. Не окупаемость в деньгах.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/ordinal-bounds.md": "0579db7a5237b2cd020d3569a14d89277f07fde6a30e227018f14ffcc705cc31",
+    "analysis/ordinal.py": "a85717251613be70978130fc24b04322c76043d3000367e24c8d5f1950e086fd",
+    "tests/test_ordinal.py": "59f094b42d764aa3c905143ccc78ebc21fbbc397608be2698a2391723a8fc977"
+  }
+}

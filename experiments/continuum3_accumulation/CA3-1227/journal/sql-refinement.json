@@ -1,0 +1,15 @@
+{
+  "checkpoint": "sql-refinement",
+  "utc": "2026-12-28T18:20:15.948831+00:00",
+  "status": "SQLFluff: иное упрощение входа меняет вывод на двух полных парах. Из 62 условий 3 с явным предписанием. Совпало 12/12 контролей обоих читателей. Первая полная распаковка 1350 выдач проверена.",
+  "next": "Закончить диагностику ESLint и независимые проверки; остальные запуски только офлайн.",
+  "blockers": "Разведочный разбор. Поле из нескольких семейств не сформировано.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/unpack-hist02.json": "023f21f0914157d17752c4e1602f514ee5a38bd586d8ca75fc0f276cee96c751",
+    "journal/clue-q-done.json": "16d53cb7b8682ddea06dec2d9ae6742ad77dc7176c93ea8ca5d32fb6ffb486e6",
+    "journal/boundary-done.json": "c8e5a8ee5418dffda139826307fd0debd2f54a8e800ca26f4c3e0a983e3eac0e",
+    "journal/public-cases-applied-done.json": "d938e75987d198ae243927c6eed549f795a378a8f511bfd183df65e50367a886",
+    "journal/supplement-hist02.json": "b980dbaad1a0de05c9333d6bee3df4f94bfaef78a2ddc82c08c0e531403d2a75"
+  }
+}

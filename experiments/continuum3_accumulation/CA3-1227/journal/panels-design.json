@@ -1,0 +1,18 @@
+{
+  "checkpoint": "panels-design",
+  "utc": "2026-12-27T21:04:08.893407+00:00",
+  "status": "Capacity 200 anonymized IDs per independent reviewer, one initial opinion per side; third reviewer only on disagreements. Lossless reconstruction tested.",
+  "next": "on close, freeze mask, prepare blind packets; independent count separate",
+  "blockers": "same rubric and unknowns, no group information",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/historical-panels.md": "a123637a53f20f128ae9281936b61d61220dcee1daecd3ab959ec304263e9c8b",
+    "reg/mask.md": "d51e3c8aca2cf097dc31851af8d248cc84d77ab33fb3d40b3a32f019fd8b1339",
+    "reg/judging.md": "ce2baddfaac53f478132b4c463a66f7059b0b0dfe3f5ca1b732b63f79eaa5b29",
+    "reg/audit-interface.md": "a8deb2d9c24e0098becc7e749ff7ca90ac13667d06bf571ec4ace170a97a3832",
+    "analysis/panels.py": "2b43a2a051f13bf981f5e3d24eb41615953a302be4e621ffe35ff593851913b7",
+    "tests/test_panels.py": "c27ea5dccc43a1d9ac39c191705f8ed1e012b14d51c88d0112e0b29c02d50e74",
+    "analysis/replay_batch.py": "43a4b36630c759487e9d2c0eb2b39d67b21f51f6e17ca469e0616c74ef615207",
+    "journal/repeat-procedure.json": "d374b7ac3d86cddd20622df462ba69adc6a3847b1f0f67bcebd523e752b58302"
+  }
+}

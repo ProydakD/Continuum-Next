@@ -1,0 +1,71 @@
+{
+  "after": "c36629255a9eead752f6a4b511161f0c7259dcc1598b6b96bc7ed7e3f4d9559a",
+  "attempt": "a001",
+  "before": "a44e20b46e5161996a46c6a3d2fd4e7d1d1b35675c0dbaaa21368845c63cd561",
+  "code": 0,
+  "control": {
+    "no_pandas": true,
+    "python": "3.12.0",
+    "stage": "environment_ok",
+    "versions": {
+      "dateutil": "2.8.2",
+      "numpy": "1.26.1",
+      "pytz": "2023.3.post1",
+      "six": "1.16.0",
+      "tzdata": "2023.3"
+    }
+  },
+  "elapsed_ms": 23809,
+  "ended": "2026-12-28T06:02:04.441986+00:00",
+  "events": "29875ccf348c671063aa70a93a43d5cb73c5549c58db42e016d89b39465b577a",
+  "expanded": 296810424,
+  "expected": {
+    "instances": "-+++",
+    "message_gate": "-+--",
+    "positive": "++++",
+    "semantic": "-+-+"
+  },
+  "frozen": "ea35c72b24bb4b98bf52fbfd0ce9a0f0794c6f1a30c17d0b8e717531f76f8862",
+  "groups": 13,
+  "image_id": "sha256:e7eb637a371cde6969075753238611dfda78dc9eeea4b5790708ebf4f1addee7",
+  "matched": true,
+  "module_vectors": {
+    "instances": [
+      "-+++",
+      "-+++",
+      "-+++"
+    ],
+    "message_gate": [
+      "-+--",
+      "-+--",
+      "-+--"
+    ],
+    "positive": [
+      "++++",
+      "++++",
+      "++++"
+    ],
+    "semantic": [
+      "-+-+",
+      "-+-+",
+      "-+-+"
+    ]
+  },
+  "reader": {
+    "adapter": "b2c694575dce805a68d01a0dfe5bba97ebdf5972f08630ffceccc581955f2f82",
+    "adjustment": "frozen.cases[].label == plan.cases[].case",
+    "original_sha256": "f4724525aa9f75fafb4c6341e6cae5578f89f179e4c648f0a0c56c9c0fc53455"
+  },
+  "rows": 40,
+  "stable_groups": 13,
+  "stages": {
+    "module": {
+      "measured": 12
+    },
+    "package": {
+      "blocked_own_extension": 27
+    }
+  },
+  "started": "2026-12-28T06:01:40.632802+00:00",
+  "status": "technical_only"
+}

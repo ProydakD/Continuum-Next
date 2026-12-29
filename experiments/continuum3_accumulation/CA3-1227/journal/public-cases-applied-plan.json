@@ -1,0 +1,20 @@
+{
+  "checkpoint": "public-cases-applied-plan",
+  "utc": "2026-12-28T16:52:01.586242+00:00",
+  "status": "Связаны 159 входов, отпечаток очереди 7cb6986f1bdbcd942db94e95c285996bcd67e086c340fa3a1fc60c7ab6741d0f. Проверки схемы и происхождения пройдены.",
+  "next": "Выполнить один локальный прогон приёмки всех позиций на первых копиях.",
+  "blockers": "Никаких обращений к моделям или БД.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/public-sql-inputs.json": "221627feb2a06e2c0453345c313108397883e6c519d7b18d597663a6d9e6560a",
+    "journal/public-tasks.json": "e54ecfb56e1eab4f0ab72454ac98766737de359912d1c5629cec44eaf212118d",
+    "reg/public-bridge.md": "d7dcde8af791f45ce2ae65c264ab9c877e0580a32dbf873c681138e7960e0d19",
+    "analysis/public_applications.py": "5d4e7ace32f59e90f886f8010226b9c2a43c238e91ec0443c941a548d3b5ca2b",
+    "analysis/public_scoring.py": "ed233af0257f4ced5776d6e937978b186f6aaf10d4b5da26581c61226ea0ed46",
+    "analysis/public_tasks.py": "26c98bd274d0df52f66528b285449ca7f2bc772dc433b4a526cf6e7519929fc1",
+    "analysis/check_previous.py": "f1d406db611fbda3df37878422910b5d723543f2941531c06914232358dafdc1",
+    "tests/test_postcase.py": "55412246c535482e352f45cd29aaabacc50c666fd91fac3e2b52180d4c8c396f",
+    "roles/field_p02/rule_judge.py": "f8d8f5679e7e9240e76ae6c8c1ccd79b72b5d8836fee1443f5dfd3da3da9eb0a",
+    "roles/field_p02/judge.py": "62a625cba863aaa306defb732a95d0929b9c3d4ed84bbabac690aab419066fa1"
+  }
+}

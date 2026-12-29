@@ -1,0 +1,24 @@
+{
+  "checkpoint": "probe-check-hist05",
+  "utc": "2026-12-28T08:26:43.598911+00:00",
+  "status": "Независимая содержательная калибровка и маска на 5×8. До исходов.",
+  "next": "Сверить соответствие и выполнить два повтора только на закрытых сдачах отмеченных проб.",
+  "blockers": "Без переоценки первичной приёмки.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/probe-check-plans.json": "e61aebfedf08e735792a4380648b32bf6c7eedfd6afc4dedefbfedce7691d64d",
+    "journal/probe-check-code.json": "6f7edcd0d0e64f7550351e66bf902eb88ae514fc05ba453615921111d7dcb7a9",
+    "roles/review_probes_p05/SHA256SUMS": "1fdc8b9d1a7e3621e9e7e2628d9177a84b7867c4de1e0a09c41e0d168161727d",
+    "roles/review_probes_p05/README.md": "e64a13168144d4528c6fd4de7bb01ffc5941cd7d7b5bd20c59c98897af5d2e85",
+    "roles/review_probes_p05/PLAN.md": "43c3f0ba4c5dd50104ff82449c29ce6bc16ec92c1a558389278d53ab1ab2f461",
+    "roles/review_probes_p05/secondary.py": "aa54d5054c01018f2c97ed722b829a5e56e862e09cdeb67f15e82bbc34b3267c",
+    "roles/review_probes_p05/portable.py": "0df38e5d1113df0816a0209b16109e0a240005f3880fa5df422648975ee1a6b1",
+    "roles/review_probes_p05/mask.json": "0f173b108fd6384c78b513dc9e1e9171b6b2f7f6484fc33b86aa7eb80f0dd5df",
+    "roles/review_probes_p05/summary.json": "dd163253389b2f7207ea986713365634b8ac7278e99655ff7098cf4486dafa13",
+    "roles/review_probes_p05/observations.jsonl": "5e1962f7c77374f23bf53f5dcb7da9215cf8e72018fcd5cd9d87d885fde07557",
+    "roles/review_probes_p05/seal.json": "fa76177efa710cc06ec73114bc8c100a013d7ac0592e53bf7e53b777318a4a2a",
+    "roles/review_probes_p05/register.jsonl": "3e4e84120f866df0cd5f5142c15ad98deb9be8aac38e241dc2513e88d9a5b3df",
+    "roles/review_probes_p05/pairing.json": "744023fd9afaf6f9c2308f39dc010ab52082061fec5c9edb9f26f349b3d4702b",
+    "roles/review_probes_p05/POSITIONS.md": "994787e6cf24a338fe9655ef4ba81f2465c32dd206c258a21d6e197e4ffd04ea"
+  }
+}

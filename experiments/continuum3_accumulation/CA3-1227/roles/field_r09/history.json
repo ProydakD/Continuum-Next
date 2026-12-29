@@ -1,0 +1,76 @@
+{
+  "bridges": 18895,
+  "commits_introduced": {
+    "1": 800
+  },
+  "dedup": {
+    "duplicate_issue": 5,
+    "duplicate_patch": 1,
+    "keep": 889,
+    "title_not_cleared": 9
+  },
+  "deviations": {
+    "native_template": 2,
+    "outside_core_stub": 1
+  },
+  "different_numstat_vs_no_indent_heuristic": {},
+  "dispositions_sha256": "05a12bacd88029af94814ba1a6d3f189f4ec88b869dc54b4be370a6f5125d264",
+  "event_sha256": "9a8d8c4e59e72d7cda26eb60de5a59bc08524cefd51c54835b66b0b22c4ac2a5",
+  "first_parent": 35325,
+  "in_window": 23710,
+  "license_sha256_counts": {
+    "07490b1699caa6c8a0df8ba43095c37b86a514d3de3b5ee53071de503dcb107e": 196,
+    "3d5a1b336b9cf62830ce8db1a36ecc7699eb97aeb6855809bbe1c671f92de0b3": 24,
+    "533eb6d0b98e5be3ddd12dce97be35dd11282f5c47cdf8d08c81756fd5d70a26": 88,
+    "79e4e818a662c6c02b052499bd6ededa18e780d3c026339834cc09455fea6ced": 309,
+    "7bf27faeb4fa590bb20ec143e8951bd668bef78934e9d7a28ec926fc0d2d1ed0": 95,
+    "989582be44f5d226df5d9bf8fe394a2333804c36ba96107aa2bde92d00b3ee9f": 88
+  },
+  "merged_head_unavailable": 800,
+  "min_gap_to_git_seconds": 7560,
+  "min_gap_to_pr_seconds": 20,
+  "mining": {
+    "candidate": 2244,
+    "churn": 557,
+    "code_test_limits": 398,
+    "compiled_or_configuration": 3874,
+    "excluded_patch": 571,
+    "excluded_topic": 223,
+    "files": 1467,
+    "infrastructure_or_meta": 44,
+    "no_test_signal": 181,
+    "nonbehavioral": 17,
+    "nontext_or_rename": 348,
+    "other_source": 428,
+    "outside_window": 11615,
+    "possible_rename": 50,
+    "scope_or_no_tests": 9217,
+    "topic_patch": 567,
+    "topic_path": 3524
+  },
+  "opening_equals_closing_head": 109,
+  "opening_head_unavailable": 800,
+  "patches_checked": 800,
+  "peripheral_suffixes": {
+    ".in": 2,
+    ".pyi": 1,
+    ".rst": 581,
+    ".txt": 183
+  },
+  "screening": {
+    "ambiguous": 59,
+    "no_explicit_prior_issue": 1281,
+    "review_pool": 904
+  },
+  "strict": 800,
+  "strict_end": 1702148864,
+  "strict_start": 1476959134,
+  "timing": {
+    "direct_no_pr_clock": 6,
+    "hour_bound_not_before_pr": 51,
+    "missing_or_ambiguous_opening": 32,
+    "prior_to_git_and_pr": 800
+  },
+  "timing_checked": 800,
+  "unique_license_files": 6
+}

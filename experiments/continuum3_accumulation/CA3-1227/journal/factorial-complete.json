@@ -1,0 +1,16 @@
+{
+  "checkpoint": "factorial-complete",
+  "utc": "2026-12-27T21:01:14.175240+00:00",
+  "status": "800 Store tasks and 1540 direct reads over the 200 source transitions. With full basis and watch, 29 of 541 file claims surfaced on five snapshots: all and only byte-stable ones.",
+  "next": "Relate changed bytes to behavior on exactly the same technical dependencies",
+  "blockers": "No inference on retrieval or acceptance",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/factorial-ready.json": "c53164805f3d5551c427c103af7f761d9b4347447860a625a34d61ebbaa2964f",
+    "export/factorial/series1/run.json": "59a9a5d87a61d51a026321bed32e0d71938c9711edd698a2711730e4c4b0476e",
+    "export/factorial/series1/ordinary.jsonl": "91ea3ed325d2916a61f2a783c3161642c58347dbc81afc1b8e3deeff1c5add82",
+    "export/factorial/series1/complete.jsonl": "8dd5d1ccf2cd3bdbaed9084f6d415952099752eb9872e163c0dac702d5f55333",
+    "export/factorial/series1/ordinary_watch.jsonl": "1af08ec92b4b98a455b31f326108315ba535ab7c04ce2e443332565bad9451ab",
+    "export/factorial/series1/complete_watch.jsonl": "52b06bc60a5f0462a1ba9d5120eff493f1c42aa8963ff223916ec756dbffb944"
+  }
+}

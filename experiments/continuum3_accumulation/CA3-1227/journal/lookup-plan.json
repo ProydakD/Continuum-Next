@@ -1,0 +1,14 @@
+{
+  "checkpoint": "lookup-plan",
+  "utc": "2026-12-28T05:34:17.500824+00:00",
+  "status": "До открытия исторических рядов: проверить различие адресного и самостоятельного доступа в реальных профилях.",
+  "next": "Проверка на закрытой dev1; запуск только на полных снимках после закрытия историй.",
+  "blockers": "Без новых назначений, расходов API и изменений профилей.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/lookup.md": "bad02dd635c4b6ba5ce34cf02e88989c3e094a0cc6219fdaf85655a9600d6367",
+    "reg/metadata.md": "b3c0388d5525f3bb3f91f0a7378501cdaaeb6791f44255d9e58c33536f111287",
+    "analysis/metadata_trace.py": "b2650806e0e79a1313bef7ee4a66699e708fb59abe89060eebe37888bbe59acc",
+    "analysis/lineage.py": "a8e99cfc287b8300ca16cf92766d0792486cff671ae771bc508e98ad6c7df278"
+  }
+}

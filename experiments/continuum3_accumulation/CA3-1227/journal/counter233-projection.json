@@ -1,0 +1,15 @@
+{
+  "checkpoint": "counter233-projection",
+  "utc": "2026-12-29T02:27:41.117714+00:00",
+  "status": "Офлайн-пересчёт нижней границы привязан по ID, двум хешам первичных счётчиков, хешу метрики, событиям, неизменной программе исходной проверки. 6/6 тестов прошли.",
+  "next": "Использовать только после закрытия hist05. Сверка независимой ведомости.",
+  "blockers": "Самостоятельно взять все события без исправлений. Отдельно проверять нижние границы.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/recovery233-done.json": "6437ef4929fe2ad2a1f13d20b79028119f85ba12c64188f55d6936b8c24eb836",
+    "evidence/counter233.json": "fd11a5eee1a390a61e9f26672750817664591f15e0b537f2a00046a0f43aaf9e",
+    "analysis/receipt233.py": "d0160c3065858999c80178588633a15ea67941085e5107532a3bcd359c26d5a1",
+    "tests/test_recovery233.py": "8f9184e4cbb13bb37a2f191fde7fbdc65b6534e88ac85726fc47ae4c51338197",
+    "analysis/facts.py": "9c7ebf2835dd48912b3fbed5ba048eb67899a5960c47e469cc63d53469795ab4"
+  }
+}

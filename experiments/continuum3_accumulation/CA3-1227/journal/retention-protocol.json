@@ -1,0 +1,20 @@
+{
+  "checkpoint": "retention-protocol",
+  "utc": "2026-12-27T19:55:56.030778+00:00",
+  "status": "Unblinded inputs only: 480 source views verified; supplementary transfer test before any historical series output",
+  "next": "test named historic dependencies on late snapshots first",
+  "blockers": "not semantic proof; no change in criteria",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/retention.md": "ff17896a6b576bad4ddf61a1db74614e1d2ad572fc28fdbfb60ae0cac9ac686a",
+    "reg/compatibility.md": "5c6dca614011d4779a88fa44016a60950d5fa0da78a5c9648c646f24ba8ae654",
+    "analysis/retention.py": "f4161c243712ea76ab7b722bece58d0c843538523aad51c53efa569107af2185",
+    "analysis/basis.py": "da6ac8a0607af4f331b80d00e5c99c4279862c7b6fd21ece8746eb22bb4e3d23",
+    "export/dev1/basis-slices.jsonl": "00dcd675b8ff73bfa0e18a61405fcf918c1f6099f30ba186e267db3113a5a201",
+    "export/dev1/basis-markers.jsonl": "aa6760845bc5403dd02ba2c2a7f806f501fb9a39513e1c9f913c0ccaae0fb34b",
+    "export/hist02/source-revisions.jsonl": "a6a0a58e130d3a110c82f908a6c1f4e350b5f59d03930b4534bf1580220477a6",
+    "export/hist05/source-revisions.jsonl": "3e08f0c07e36dd0862a4668827499808b8276c0f655acdb7f475c83c037d8fe1",
+    "journal/freeze-hist02.json": "db75ded446b70c97d087df7e2c04710ddde29144e8e2f386c35ce579ba1d8eaa",
+    "journal/devpanel-own.json": "97ecd209b1db819a76b4d8e19745caa607dc2f657ff42e4ae6c1ea78436a85c3"
+  }
+}

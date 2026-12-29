@@ -1,0 +1,28 @@
+{
+  "scope": "disposable persistence checks only",
+  "research_result": false,
+  "required_versions": {
+    "mempalace": "3.12.0",
+    "chromadb": "1.5.9",
+    "continuum_next": "2.7.4"
+  },
+  "checks": {
+    "A": "no external store, not tested",
+    "B": {
+      "fresh_process_reads": 2,
+      "foreign_profile_misses": 2
+    },
+    "C": {
+      "fresh_process_reads": 2,
+      "foreign_profile_misses": 2
+    },
+    "D": {
+      "fresh_process_reads": 2,
+      "foreign_profile_misses": 2,
+      "r2_recheck_text_hidden": 2
+    }
+  },
+  "C_mode": "sqlite_exact.add with fixed vector, lexical_search only",
+  "D_mode": "CLI parser/execute, auto, remember/recall, explicit versions",
+  "status": "PASS"
+}

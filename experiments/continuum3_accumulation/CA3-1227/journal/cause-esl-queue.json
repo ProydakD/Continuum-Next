@@ -1,0 +1,14 @@
+{
+  "checkpoint": "cause-esl-queue",
+  "utc": "2026-12-29T03:24:00.012289+00:00",
+  "status": "Выборка проверки передачи причины подготовлена по замороженному правилу.",
+  "next": "Независимая разметка без предшествующих оценок.",
+  "blockers": "Не новый тур голосования.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/causal-protocol.json": "b910fdfd5610ee5b4489018d5a2e6be66de77e0f4b82d11ff255f4c3ef140732",
+    "journal/esl-reviewed.json": "43a053c34eff4bfd0263a96c94f5400744c68cbbc4f0de9358eb83cebc2ce8b0",
+    "export/review/eslpanel/consensus.jsonl": "5c2e9c289e076b21dd1249e2db8a8cc9c03f1abeda3bb855550e75c41df2b0ca",
+    "private/cause_esl/list.jsonl": "52310537dab265b6c973d86c731c2d381488ed9b7a57245873d5dc0e51cc169e"
+  }
+}

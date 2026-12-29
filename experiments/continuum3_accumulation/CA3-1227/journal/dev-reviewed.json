@@ -1,0 +1,18 @@
+{
+  "checkpoint": "dev-reviewed",
+  "utc": "2026-12-27T20:48:37.115654+00:00",
+  "status": "Two blind panels: 214 + 214 rows; 212 disputed rows reviewed independently; numeric audit reconciled",
+  "next": "inspect ambiguous evidence and prepare portable tables",
+  "blockers": "development only; ambiguity is not evidence of failure",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/dev-third.json": "ebe683f3b731a310cd346a6f5b9d8a714df275152db9d67e07e890400b71331c",
+    "journal/dev-recount.json": "6c4f889b51c536674657da0d30d25cff572032ed7e3144ca878b175ff031b4ae",
+    "export/review/devpanel/summary.json": "d087b8c9eebbb60fd35a43350cf7956fbfbae39466c928caafcb3b0417d78016",
+    "export/review/devpanel/consensus.jsonl": "6c6adadbe008d76d51615cd6661b00c4797cd2b84d0c2b9b43219e5abb249c91",
+    "export/review/devpanel/source.json": "f1589d3362914d79d605eda27577800936350b9befc14fa9b9b7365ccb6633d7",
+    "export/review/devpanel/one.jsonl": "8b2d631aa3a9834c3a42ef2cc101c407aaeb2ff3971e99363b8a926739fcc474",
+    "export/review/devpanel/two.jsonl": "bff863791c3fba1bf4145edc82b685338e3c8f9197d0a8b1fcbd0d3d84636cf4",
+    "export/review/devpanel/third.jsonl": "541e2a2b3c7da8107822e9079c1bfed7fffbbbd1ff8cd157a6e8083655376a0e"
+  }
+}

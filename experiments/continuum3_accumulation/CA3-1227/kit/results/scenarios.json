@@ -1,0 +1,72 @@
+{
+  "cases": {
+    "equal": {
+      "D_vs_B_main_pp": 0.0,
+      "D_vs_D0_final_pp": 0.0,
+      "D_vs_D10_final_pp": 0.0,
+      "checkpoints": [
+        10,
+        25,
+        50,
+        100,
+        200
+      ],
+      "history_growth_pp": 0.0,
+      "roles": {
+        "main": 4000,
+        "probe": 1200,
+        "rebuild": 200
+      },
+      "rows": 5400,
+      "schedule_hash": "69cb8b1a99c10ea7f286e29ad92a97e8ce468dd4f8c22d689fb84028605b91c7",
+      "status": "PASS",
+      "synthetic_projects": 5
+    },
+    "growth": {
+      "D_vs_B_main_pp": 12.5,
+      "D_vs_D0_final_pp": 37.5,
+      "D_vs_D10_final_pp": 37.5,
+      "checkpoints": [
+        10,
+        25,
+        50,
+        100,
+        200
+      ],
+      "history_growth_pp": 25.0,
+      "roles": {
+        "main": 4000,
+        "probe": 1200,
+        "rebuild": 200
+      },
+      "rows": 5400,
+      "schedule_hash": "fab790fc81da775f0b826a40b0274df6ceb6a356d82088f481dcd892127a025d",
+      "status": "PASS",
+      "synthetic_projects": 5
+    },
+    "recent": {
+      "D_vs_B_main_pp": 0.0,
+      "D_vs_D0_final_pp": 25.0,
+      "D_vs_D10_final_pp": 0.0,
+      "checkpoints": [
+        10,
+        25,
+        50,
+        100,
+        200
+      ],
+      "history_growth_pp": 0.0,
+      "roles": {
+        "main": 4000,
+        "probe": 1200,
+        "rebuild": 200
+      },
+      "rows": 5400,
+      "schedule_hash": "8a1a2f07755f474bfdfa8e10ef5d9ec107826e15f90a79802ce9498c86dc00e4",
+      "status": "PASS",
+      "synthetic_projects": 5
+    }
+  },
+  "research_result": false,
+  "scope": "synthetic calculator tests only"
+}

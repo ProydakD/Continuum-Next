@@ -1,0 +1,23 @@
+SYNTHETIC UNIT TESTS ONLY / NO LIVE ASSIGNMENTS
+py -3.12 -B roles/runner/test_ledger.py
+Python 3.12.7
+ledger.py SHA-256 6d29123995e64400de89c2c0b9f516ceb9efd08b3a535616c30090ff3cd2c6c3
+test_ledger.py SHA-256 2424af0a487a50b596d7f187d6d2d4373bfe670798e268615a6a21feed723eb6
+test_a_never_writes (__main__.TestLedger.test_a_never_writes) ... ok
+test_bad_primary_time_counters_and_configuration (__main__.TestLedger.test_bad_primary_time_counters_and_configuration) ... ok
+test_bound_primary_and_external_results (__main__.TestLedger.test_bound_primary_and_external_results) ... ok
+test_check_actual_inputs (__main__.TestLedger.test_check_actual_inputs) ... ok
+test_closed_profile_includes_index_and_wal (__main__.TestLedger.test_closed_profile_includes_index_and_wal) ... ok
+test_control_snapshots (__main__.TestLedger.test_control_snapshots) ... ok
+test_corruption_after_clean_close_is_detected (__main__.TestLedger.test_corruption_after_clean_close_is_detected) ... ok
+test_exact_dev_prefix_order_and_barrier (__main__.TestLedger.test_exact_dev_prefix_order_and_barrier) ... ok
+test_independent_project_barriers_and_sessions (__main__.TestLedger.test_independent_project_barriers_and_sessions) ... ok
+test_plan_rejects_reidentified_foreign_branch_or_case (__main__.TestLedger.test_plan_rejects_reidentified_foreign_branch_or_case) ... ok
+test_provenance_copy_and_matching_primary (__main__.TestLedger.test_provenance_copy_and_matching_primary) ... ok
+test_recovery_explicit_loss_only_and_unknown_charges (__main__.TestLedger.test_recovery_explicit_loss_only_and_unknown_charges) ... ok
+test_wrong_resume_plan_missing_database_and_truncated_anchor (__main__.TestLedger.test_wrong_resume_plan_missing_database_and_truncated_anchor) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.294s
+
+OK

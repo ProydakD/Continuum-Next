@@ -1,0 +1,668 @@
+{
+  "artifacts": {
+    "trace.jsonl": "028af0220b172eac7d9abb8cdd88187807ea430802c87eb88178861c2945b266"
+  },
+  "completion": {
+    "usage": {
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 421126,
+      "inputTokens": 451609,
+      "outputTokens": 10989,
+      "reasoningOutputTokens": 4909,
+      "totalTokens": 462598
+    }
+  },
+  "id": "0ef6bf6dd2f7fabb96d8bc5e057e9224ae506aa525c31dfc96ab890c4d8a060b",
+  "metering": {
+    "cache_write": 0,
+    "cached_input": 421126,
+    "engine_receipts": 32,
+    "input_tokens": 451609,
+    "output_tokens": 10989,
+    "reasoning_subset": 4909,
+    "shadow_deci_microusd": 8518744
+  },
+  "run": "hist02",
+  "usage": [
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 1011,
+        "outputTokens": 31,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 1042
+      },
+      "ms": 1798443096341,
+      "seq": 5,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 1011,
+        "outputTokens": 31,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 1042
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 1642,
+        "outputTokens": 30,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 1672
+      },
+      "ms": 1798443098735,
+      "seq": 8,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 2653,
+        "outputTokens": 61,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 2714
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 1639,
+        "inputTokens": 3101,
+        "outputTokens": 39,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 3140
+      },
+      "ms": 1798443100828,
+      "seq": 11,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 1639,
+        "inputTokens": 5754,
+        "outputTokens": 100,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 5854
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 3098,
+        "inputTokens": 5204,
+        "outputTokens": 39,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 5243
+      },
+      "ms": 1798443103445,
+      "seq": 14,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 4737,
+        "inputTokens": 10958,
+        "outputTokens": 139,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 11097
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 5201,
+        "inputTokens": 5729,
+        "outputTokens": 31,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 5760
+      },
+      "ms": 1798443106229,
+      "seq": 17,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 9938,
+        "inputTokens": 16687,
+        "outputTokens": 170,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 16857
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 5726,
+        "inputTokens": 5792,
+        "outputTokens": 223,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 6015
+      },
+      "ms": 1798443114517,
+      "seq": 20,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 15664,
+        "inputTokens": 22479,
+        "outputTokens": 393,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 22872
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 5789,
+        "inputTokens": 6444,
+        "outputTokens": 86,
+        "reasoningOutputTokens": 50,
+        "totalTokens": 6530
+      },
+      "ms": 1798443119447,
+      "seq": 23,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 21453,
+        "inputTokens": 28923,
+        "outputTokens": 479,
+        "reasoningOutputTokens": 50,
+        "totalTokens": 29402
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 6441,
+        "inputTokens": 6562,
+        "outputTokens": 39,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 6601
+      },
+      "ms": 1798443121917,
+      "seq": 26,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 27894,
+        "inputTokens": 35485,
+        "outputTokens": 518,
+        "reasoningOutputTokens": 50,
+        "totalTokens": 36003
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 6559,
+        "inputTokens": 8463,
+        "outputTokens": 36,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 8499
+      },
+      "ms": 1798443124084,
+      "seq": 29,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 34453,
+        "inputTokens": 43948,
+        "outputTokens": 554,
+        "reasoningOutputTokens": 50,
+        "totalTokens": 44502
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 8460,
+        "inputTokens": 8531,
+        "outputTokens": 33,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 8564
+      },
+      "ms": 1798443126140,
+      "seq": 32,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 42913,
+        "inputTokens": 52479,
+        "outputTokens": 587,
+        "reasoningOutputTokens": 50,
+        "totalTokens": 53066
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 8528,
+        "inputTokens": 8774,
+        "outputTokens": 39,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 8813
+      },
+      "ms": 1798443128275,
+      "seq": 35,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 51441,
+        "inputTokens": 61253,
+        "outputTokens": 626,
+        "reasoningOutputTokens": 50,
+        "totalTokens": 61879
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 8771,
+        "inputTokens": 9350,
+        "outputTokens": 82,
+        "reasoningOutputTokens": 48,
+        "totalTokens": 9432
+      },
+      "ms": 1798443131721,
+      "seq": 38,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 60212,
+        "inputTokens": 70603,
+        "outputTokens": 708,
+        "reasoningOutputTokens": 98,
+        "totalTokens": 71311
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 9347,
+        "inputTokens": 9898,
+        "outputTokens": 37,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 9935
+      },
+      "ms": 1798443134174,
+      "seq": 41,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 69559,
+        "inputTokens": 80501,
+        "outputTokens": 745,
+        "reasoningOutputTokens": 98,
+        "totalTokens": 81246
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 9895,
+        "inputTokens": 12049,
+        "outputTokens": 59,
+        "reasoningOutputTokens": 38,
+        "totalTokens": 12108
+      },
+      "ms": 1798443139358,
+      "seq": 44,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 79454,
+        "inputTokens": 92550,
+        "outputTokens": 804,
+        "reasoningOutputTokens": 136,
+        "totalTokens": 93354
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 12046,
+        "inputTokens": 12190,
+        "outputTokens": 185,
+        "reasoningOutputTokens": 146,
+        "totalTokens": 12375
+      },
+      "ms": 1798443144525,
+      "seq": 47,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 91500,
+        "inputTokens": 104740,
+        "outputTokens": 989,
+        "reasoningOutputTokens": 282,
+        "totalTokens": 105729
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 12187,
+        "inputTokens": 13850,
+        "outputTokens": 275,
+        "reasoningOutputTokens": 90,
+        "totalTokens": 14125
+      },
+      "ms": 1798443152052,
+      "seq": 50,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 103687,
+        "inputTokens": 118590,
+        "outputTokens": 1264,
+        "reasoningOutputTokens": 372,
+        "totalTokens": 119854
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 12187,
+        "inputTokens": 13850,
+        "outputTokens": 275,
+        "reasoningOutputTokens": 90,
+        "totalTokens": 14125
+      },
+      "ms": 1798443161757,
+      "seq": 51,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 103687,
+        "inputTokens": 118590,
+        "outputTokens": 1264,
+        "reasoningOutputTokens": 372,
+        "totalTokens": 119854
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14205,
+        "inputTokens": 14208,
+        "outputTokens": 422,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14630
+      },
+      "ms": 1798443175841,
+      "seq": 54,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 117892,
+        "inputTokens": 132798,
+        "outputTokens": 1686,
+        "reasoningOutputTokens": 372,
+        "totalTokens": 134484
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14205,
+        "inputTokens": 16019,
+        "outputTokens": 717,
+        "reasoningOutputTokens": 295,
+        "totalTokens": 16736
+      },
+      "ms": 1798443194658,
+      "seq": 57,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 132097,
+        "inputTokens": 148817,
+        "outputTokens": 2403,
+        "reasoningOutputTokens": 667,
+        "totalTokens": 151220
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 16016,
+        "inputTokens": 17498,
+        "outputTokens": 415,
+        "reasoningOutputTokens": 207,
+        "totalTokens": 17913
+      },
+      "ms": 1798443212439,
+      "seq": 60,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 148113,
+        "inputTokens": 166315,
+        "outputTokens": 2818,
+        "reasoningOutputTokens": 874,
+        "totalTokens": 169133
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 17495,
+        "inputTokens": 18008,
+        "outputTokens": 533,
+        "reasoningOutputTokens": 500,
+        "totalTokens": 18541
+      },
+      "ms": 1798443224516,
+      "seq": 63,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 165608,
+        "inputTokens": 184323,
+        "outputTokens": 3351,
+        "reasoningOutputTokens": 1374,
+        "totalTokens": 187674
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 18005,
+        "inputTokens": 18734,
+        "outputTokens": 52,
+        "reasoningOutputTokens": 15,
+        "totalTokens": 18786
+      },
+      "ms": 1798443227563,
+      "seq": 66,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 183613,
+        "inputTokens": 203057,
+        "outputTokens": 3403,
+        "reasoningOutputTokens": 1389,
+        "totalTokens": 206460
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 18731,
+        "inputTokens": 19544,
+        "outputTokens": 1191,
+        "reasoningOutputTokens": 950,
+        "totalTokens": 20735
+      },
+      "ms": 1798443256748,
+      "seq": 69,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 202344,
+        "inputTokens": 222601,
+        "outputTokens": 4594,
+        "reasoningOutputTokens": 2339,
+        "totalTokens": 227195
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 19541,
+        "inputTokens": 21065,
+        "outputTokens": 1153,
+        "reasoningOutputTokens": 1118,
+        "totalTokens": 22218
+      },
+      "ms": 1798443281818,
+      "seq": 72,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 221885,
+        "inputTokens": 243666,
+        "outputTokens": 5747,
+        "reasoningOutputTokens": 3457,
+        "totalTokens": 249413
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 21062,
+        "inputTokens": 22250,
+        "outputTokens": 1180,
+        "reasoningOutputTokens": 421,
+        "totalTokens": 23430
+      },
+      "ms": 1798443307564,
+      "seq": 75,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 242947,
+        "inputTokens": 265916,
+        "outputTokens": 6927,
+        "reasoningOutputTokens": 3878,
+        "totalTokens": 272843
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 22247,
+        "inputTokens": 23557,
+        "outputTokens": 531,
+        "reasoningOutputTokens": 8,
+        "totalTokens": 24088
+      },
+      "ms": 1798443325318,
+      "seq": 78,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 265194,
+        "inputTokens": 289473,
+        "outputTokens": 7458,
+        "reasoningOutputTokens": 3886,
+        "totalTokens": 296931
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 23554,
+        "inputTokens": 24686,
+        "outputTokens": 227,
+        "reasoningOutputTokens": 14,
+        "totalTokens": 24913
+      },
+      "ms": 1798443331674,
+      "seq": 81,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 288748,
+        "inputTokens": 314159,
+        "outputTokens": 7685,
+        "reasoningOutputTokens": 3900,
+        "totalTokens": 321844
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 24683,
+        "inputTokens": 25045,
+        "outputTokens": 521,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 25566
+      },
+      "ms": 1798443347513,
+      "seq": 84,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 313431,
+        "inputTokens": 339204,
+        "outputTokens": 8206,
+        "reasoningOutputTokens": 3900,
+        "totalTokens": 347410
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 25042,
+        "inputTokens": 26116,
+        "outputTokens": 993,
+        "reasoningOutputTokens": 546,
+        "totalTokens": 27109
+      },
+      "ms": 1798443373043,
+      "seq": 87,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 338473,
+        "inputTokens": 365320,
+        "outputTokens": 9199,
+        "reasoningOutputTokens": 4446,
+        "totalTokens": 374519
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 26113,
+        "inputTokens": 27946,
+        "outputTokens": 527,
+        "reasoningOutputTokens": 377,
+        "totalTokens": 28473
+      },
+      "ms": 1798443385502,
+      "seq": 90,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 364586,
+        "inputTokens": 393266,
+        "outputTokens": 9726,
+        "reasoningOutputTokens": 4823,
+        "totalTokens": 402992
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 27943,
+        "inputTokens": 28600,
+        "outputTokens": 1071,
+        "reasoningOutputTokens": 13,
+        "totalTokens": 29671
+      },
+      "ms": 1798443412780,
+      "seq": 93,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 392529,
+        "inputTokens": 421866,
+        "outputTokens": 10797,
+        "reasoningOutputTokens": 4836,
+        "totalTokens": 432663
+      }
+    },
+    {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 28597,
+        "inputTokens": 29743,
+        "outputTokens": 192,
+        "reasoningOutputTokens": 73,
+        "totalTokens": 29935
+      },
+      "ms": 1798443418677,
+      "seq": 94,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 421126,
+        "inputTokens": 451609,
+        "outputTokens": 10989,
+        "reasoningOutputTokens": 4909,
+        "totalTokens": 462598
+      }
+    }
+  ]
+}

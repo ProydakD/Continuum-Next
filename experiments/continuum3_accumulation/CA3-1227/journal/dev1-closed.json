@@ -1,0 +1,14 @@
+{
+  "checkpoint": "dev1-closed",
+  "utc": "2026-12-27T19:38:51.117632+00:00",
+  "status": "Development: 41/41 barriers, 206 sealed before scores and expert annotation",
+  "next": "reconstruct observations; lock both independent votes, blind third where required",
+  "blockers": "not field; independent historical dispatcher separate",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/dev1-041.json": "27dc7f9691621afa9d96baa3f568328f0f9716ea2b177feb5a6f84bb9295361e",
+    "raw/dev1/sealed.jsonl": "204ccc5224ee9389646c85b961c545b65b4582add420f5ac00958991eafea04a",
+    "journal/freeze-dev1.json": "9adde2567ec2c1b220e41b618d44a4c02b791635ebab570d2cb3cc49708cc143",
+    "journal/dev1-s1.json": "6d773ddb24d67420b95f69236bb6941d921db18f28e505d9b77e24b8e56a5a8d"
+  }
+}

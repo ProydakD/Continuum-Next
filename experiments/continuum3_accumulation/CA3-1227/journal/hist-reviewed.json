@@ -1,0 +1,15 @@
+{
+  "checkpoint": "hist-reviewed",
+  "utc": "2026-12-28T16:19:18.243115+00:00",
+  "status": "Завершены две слепые оценки всех первичек, третья по расхождениям и независимый пересчёт.",
+  "next": "Сопоставить с уточняющей диагностикой.",
+  "blockers": "Без замены исходных правил.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/hist-third.json": "7180429b6d7b990eb2fe3223fd639bad48727e6f31a71f84fddd8ec9b3e30801",
+    "journal/hist-recount.json": "63017f3f2a782e3de9cf9dd6537c5958d74547c3265e72bf8906b8088c49cc7b",
+    "export/review/histpanel/consensus.jsonl": "5a1d1bd857d4406d949c3db4ff5f8b0b9085b5ccf7b29f96e407ef94dc743d83",
+    "export/review/histpanel/summary.json": "2a735e34acfec343104f5f8b9d73990735e7eefc8ee2aec4932eb54d8eefdd9c",
+    "export/review/histpanel/source.json": "4569f4e536a6a2a021394fe392211acbc1f9ab28b5742b7b3655153d30cffb86"
+  }
+}

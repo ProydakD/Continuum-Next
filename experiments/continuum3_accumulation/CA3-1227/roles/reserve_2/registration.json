@@ -1,0 +1,41 @@
+{
+  "utc": "2026-12-28T04:41:38.065907+00:00",
+  "source_sha256": {
+    "roles/corpus/protocol.json": "d11fff374bff5e02125215a21f31ebb2613fa25390e1df444590092e66554c99",
+    "roles/corpus/reserve.json": "196349811cb41a158f569a9f9e9551e4498d02caf81490e59ad9ebbd3e029934",
+    "reg/continuation.md": "1998860d075230c81bef9fdd6fdcdcde311a6cffed32fa391e15a8b2a11b1c81"
+  },
+  "families": {
+    "r08": [
+      "pydata/xarray",
+      "Apache-2.0",
+      "python"
+    ],
+    "r09": [
+      "pandas-dev/pandas",
+      "BSD-3-Clause",
+      "python"
+    ],
+    "r10": [
+      "babel/babel",
+      "MIT",
+      "node"
+    ],
+    "r11": [
+      "microsoft/TypeScript",
+      "Apache-2.0",
+      "node"
+    ],
+    "r12": [
+      "astropy/astropy",
+      "BSD-3-Clause",
+      "python"
+    ],
+    "r13": [
+      "typescript-eslint/typescript-eslint",
+      "MIT",
+      "node"
+    ]
+  },
+  "limit_bytes": 8000000000
+}

@@ -1,0 +1,258 @@
+--- reg/hist02/engine/ledger.py
++++ fresh/f_ledger.py
+@@ -85,69 +85,16 @@
+ 
+ 
+ def _validate_plan(plan, stage):
+-    """Проверяем переданную последовательность; недостающие назначения никогда не порождаем."""
+-    _check(stage in ("synthetic", "dev", "field"), "invalid stage")
+-    _check(isinstance(plan, list) and (plan or stage == "dev"), "expected plan list")
+-    families = defaultdict(list)
+-    tasks, ids, freezes = set(), set(), set()
+-    for p in plan:
+-        _check(type(p) is dict and p.keys() == PLAN_FIELDS, "plan schema")
+-        _check(all(_hash(p[k]) for k in (*INPUTS, "freeze", "id")), "plan hashes")
+-        _check(p["id"] == _digest({k: v for k, v in p.items() if k != "id"}) and p["id"] not in ids,
+-               "changed or duplicate plan id")
+-        ids.add(p["id"])
+-        freezes.add(p["freeze"])
+-        project = p["project"]
+-        _check(_text(project) and re.fullmatch("[a-z0-9_-]{1,48}", project) and
+-               project.startswith("sim-") == (stage == "synthetic"), "project or stage")
+-        _check(all(_integer(p[k]) for k in ("step", "slot", "wave", "position")) and
+-               1 <= p["step"] <= 200 and 0 <= p["slot"] <= 8 and p["wave"] > 0 and
+-               p["position"] > 0 and p["stratum"] in STRATA, "plan coordinates")
+-        families[project].append(p)
+-    _check(len(freezes) <= 1 and (stage != "field" or len(families) >= 3), "freeze or family count")
+-
+-    for rows in families.values():
+-        previous, positions, seen_arms = {}, {}, defaultdict(set)
+-        snapshots, main, strata = {}, set(), defaultdict(Counter)
+-        last = None
+-        for p in rows:
+-            t, slot, wave, arm = (p[k] for k in ("step", "slot", "wave", "arm"))
+-            k = next((end for end in K[1:] if end - 9 <= t <= end), None)
+-            roles = ARMS | ({"D0", "D10"} if slot else {"D10"} if k else set())
+-            _check((not slot or t in K) and arm in roles and arm not in seen_arms[wave] and
+-                   positions.get(wave, 0) < p["position"] <= len(roles), "arm, slot or position")
+-            seen_arms[wave].add(arm)
+-            positions[wave] = p["position"]
+-            _check(p["role"] == ("probe" if slot else "rebuild" if arm == "D10" else "main"), "role")
+-            if stage != "dev":
+-                _check(wave == t + 8 * sum(end < t for end in K) + slot, "wrong wave")
+-            if last and last["wave"] == wave:
+-                _check(all(last[key] == p[key] for key in (*INPUTS, "step", "slot", "stratum")),
+-                       "different inputs within wave")
+-            else:
+-                _check(not last or (last["wave"] < wave and (last["step"], last["slot"]) < (t, slot)),
+-                       "nonchronological plan")
+-                _check(p["task"] not in tasks, "repeated task")
+-                tasks.add(p["task"])
+-                state = t if slot else t - 1
+-                _check(snapshots.setdefault(state, p["snapshot"]) == p["snapshot"], "wrong S(k)")
+-                if slot:
+-                    strata[t][p["stratum"]] += 1
+-                else:
+-                    _check(p["snapshot"] not in main, "reused main state")
+-                    main.add(p["snapshot"])
+-            last = p
+-            # Новая ветвь на каждом интервале восстановления. В первой точке D10 — копия D.
+-            source = "D" if slot and t == 10 and arm == "D10" else arm
+-            branch = (source, k if source == "D10" else None)
+-            _check(p["parent"] == previous.get(branch), "foreign, stale or missing parent")
+-            if not slot and arm != "A":
+-                previous[branch] = p["id"]
+-        _check(snapshots.get(200) not in main, "final probe before task 200")
+-        if stage != "dev":
+-            _check(len(rows) == 1080 and all(strata[t] == Counter({s: 2 for s in STRATA}) for t in K),
+-                   "incomplete schedule or probe balance")
+-    return families
++    from freshset import check_plan
++    _check(stage=="dev", "supplemental block only")
++    return check_plan(plan)
++
++
++def _imported(parent_id):
++    if not parent_id:
++        return None
++    from f_core import external
++    return external()[parent_id]
+ 
+ 
+ def _primary(record):
+@@ -212,7 +159,7 @@
+             _check(prev["issue"]["started_ms"] <= start, "start order")
+             if prev["plan"]["wave"] != p["wave"]:
+                 _check(not self.open_count[project] and self.latest_end[project] <= start, "wave barrier")
+-        parent = self.records.get(p["parent"])
++        parent = _imported(p["parent"])
+         _check(not parent or parent["state"] == "sealed", "unsealed parent")
+         expected = (parent["after"], parent["physical_after"]) if parent else (EMPTY, EMPTY)
+         _check((payload["before"], payload["physical_before"]) == expected, "wrong source snapshot")
+--- reg/hist02/engine/worker.py
++++ fresh/f_worker.py
+@@ -55,7 +55,7 @@
+     trace=trace_writer(folder/'trace.jsonl')
+     times={'thread_start':ms()}
+     trace('issued',issue)
+-    checkout=root/'checkout'
++    checkout=LAB/'raw'/'hist02'/'checkout'
+     request_text,hints,files,allowed_files,public=specification
+     check({key:sha(text.encode()) for key,text in files.items()}==issue['visible'],'changed input')
+     previous=row['parent']
+@@ -73,7 +73,7 @@
+         check(physical(profile)==initial,'copy mismatch')
+         times['copy_end']=ms()
+         template=(ENGINE/'READER.txt').read_text('utf8')
+-        arm=row['arm']
++        arm='D' if row['arm']=='U' else row['arm']
+         with App(tmp/'host',timeout=120) as app:
+             times['memory_start']=ms()
+             with memory(arm,checkout,profile,row['snapshot']) as adapter:
+--- reg/hist02/engine/dispatch.py
++++ fresh/f_dispatch.py
+@@ -9,13 +9,15 @@
+ import tempfile
+ import time
+ 
++sys.path.insert(0,str(Path(__file__).resolve().parent))
++import f_core
+ import actions
+ from common import EMPTY, check, data, digest, durable, emit, filehash, inventory, load, ms, save, sha
+ from cost import meter
+-from ledger import Ledger
+-from plan import LAB, provider, read_card, reopen
++from f_ledger import Ledger
++from f_core import LAB, provider, read_card, reopen
+ from transport import App, CONFIG
+-from worker import owner_state, receipt_dir, recover, run_one
++from f_worker import owner_state, receipt_dir, recover, run_one
+ 
+ 
+ def assess(root,row,mode,record,prepared):
+@@ -84,23 +86,8 @@
+     prepared=read_card(row['step'],row['slot'])
+     meta,blobs,report,entry=prepared
+     check(mode=='historical' and all(all(r[k]==meta[k] for k in ('task','snapshot','judge')) for r in block),'mixed wave')
+-    directory=root/'checkout'
+-    check(directory.is_dir() and not directory.is_symlink() and not directory.is_junction(),'missing original folder')
+-    index=root/'checkout-files.json'
+-    known=load(index) if index.is_file() else {}
+-    stored=inventory(directory)
+-    desired=meta['visible']
+-    for name,value in stored.items():
+-        check(value in (known.get(name),desired.get(name)),'unexpected file on input')
+-    for name in sorted(stored.keys()-desired.keys()):
+-        path=directory/name
+-        check(path.resolve().is_relative_to(directory.resolve()) and path.stat().st_nlink==1,'wrong old path')
+-        path.unlink()
+-    for name in sorted(desired):
+-        if stored.get(name)!=desired[name]:
+-            durable(directory/name,blobs[name],replace=True)
+-    check(inventory(directory)==desired,'checkout mismatch')
+-    save(index,desired,replace=True)
++    directory=LAB/'raw/hist02/checkout'
++    check(directory.resolve()==directory and inventory(directory)==meta['visible'],'unchanged S200 required')
+     def public(edits,extra):
+         return provider(entry).public(entry['key'],edits,extra)
+     work=(report['task'],report['hints'],{n:v.decode() for n,v in blobs.items()},report['allowed'],public)
+@@ -128,7 +115,7 @@
+             # Не расходовать остаток, без которого невозможно независимое закрытие.
+             limits=app.req('account/rateLimits/read',{})['rateLimits']
+             windows=[limits[k] for k in ('primary','secondary') if limits.get(k)]
+-            check(windows and all(w['usedPercent']<92 for w in windows),'protect independent assessment reserve')
++            check(windows and all(w['usedPercent']<=60 for w in windows),'protect independent assessment reserve')
+ 
+ 
+ def execute_wave(root,log,block,mode):
+@@ -138,12 +125,13 @@
+     meta,text,prepared=prepare(root,mode,block)
+     if needed:
+         capacity()
++        f_core.allow(root)
+         with ThreadPoolExecutor(max_workers=len(needed)) as pool:
+             jobs={}
+             for row in needed:
+                 parent=row['parent']
+                 initial=owner_state(root,parent)
+-                logical=EMPTY if parent is None else log.snapshot(log.record(parent)['after'])
++                logical=f_core.origin(parent,initial)
+                 rid=row['id']
+                 issue=dict(assignment=rid,task=row['task'],snapshot=row['snapshot'],judge=row['judge'],
+                            visible=meta['visible'],session=secrets.token_hex(10),started_ms=ms(),
+@@ -159,11 +147,11 @@
+                 except Exception as exc:
+                     errors.append((row['id'],type(exc).__name__,str(exc)[:240]))
+             if errors: raise RuntimeError(errors)
+-        check(inventory(root/'checkout')==meta['visible'],'unexpected mutation between arms')
++        check(inventory(LAB/'raw/hist02/checkout')==meta['visible'],'unexpected mutation between arms')
+     check(all(log.state(r['id']) in ('response_saved','judged','sealed') for r in block),'waiting for first responses')
+     # Ключи и оценки доступны судьям только после неизменяемой сдачи всеми участниками волны.
+     judge_and_close(root,block,log,mode,prepared)
+-    check(inventory(root/'checkout')==meta['visible'],'unexpected mutation after assessment')
++    check(inventory(LAB/'raw/hist02/checkout')==meta['visible'],'unexpected mutation after assessment')
+     snapshot(root,log,block)
+     check(all(log.record(r['id'])['result']['status'] in ('judged','refused','timeout') for r in block),'invalid chain')
+ 
+@@ -174,9 +162,10 @@
+     parser.add_argument('--execute', action='store_true',help='Only included Codex usage; no API.')
+     parser.add_argument('--through',type=int,default=1,help='Last authorized wave, inclusive')
+     parser.add_argument('--reconcile',action='store_true',help='Only recover previously saved answers without models.')
+-    parser.add_argument('--stop-before',type=int,help='UTC Unix seconds, leave last 425 s for wave completion')
++    parser.add_argument('--stop-before',type=int,help='UTC Unix seconds, six-hour minimum before the delivery reserve')
+     opt=parser.parse_args()
+     check(opt.run.isascii() and opt.run.isalnum() and not(opt.execute and opt.reconcile),'arguments')
++    check(not opt.execute or opt.stop_before and 0<opt.stop_before<=1798510018,'protected reserve')
+     design,plan=reopen(opt.run)
+     mode=design['mode']
+     root=LAB/'raw'/opt.run
+@@ -200,7 +189,7 @@
+             if not opt.execute or wave>opt.through:
+                 print('Next barrier:',wave,[(r['id'][:10],log.state(r['id'])) for r in block],flush=True)
+                 break
+-            if opt.stop_before and int(time.time())+425>=opt.stop_before:
++            if opt.stop_before and int(time.time())+21600>=opt.stop_before:
+                 print('Paused before fixed delivery reserve',wave,flush=True)
+                 break
+             execute_wave(root,log,block,mode)
+--- analysis/collect.py
++++ fresh/f_collect.py
+@@ -9,7 +9,8 @@
+ import sys
+ 
+ ROOT=Path.cwd()
+-sys.path.insert(0,str(ROOT/'lab'))
++sys.path.insert(0,str(Path(__file__).resolve().parent))
++from f_core import external,reopen
+ from common import check,data,digest,rows,emit,load,save,sha,inventory,durable,EMPTY,filehash,nbytes,physical
+ 
+ COUNTS=('input_tokens','cached_input','output_tokens','cost_microusd','memory_microusd',
+@@ -19,7 +20,7 @@
+         'mempalace_add_drawer','mempalace_update_drawer'}
+ MEM=('handoff_','mempalace_','continuum_')
+ KINDS={'A':(),'B':('handoff_',),'C':('mempalace_',),
+-       'D':('continuum_',),'D0':('continuum_',),'D10':('continuum_',)}
++       'U':('continuum_',),'D':('continuum_',),'D0':('continuum_',),'D10':('continuum_',)}
+ 
+ 
+ def act_counts(obj):
+@@ -174,7 +175,7 @@
+     response=record['response']
+     writes=response['writes']
+     if p['parent']:
+-        previous=log.primary(p['parent'])
++        previous=external()[p['parent']]
+         check(record['before']==previous['after'] and record['physical_before']==previous['physical_after'],'broken parent')
+     else:
+         check(record['before']==record['physical_before']==sha(EMPTY),'nonempty initial state')
+@@ -258,8 +259,8 @@
+     plan=rows(source/'plan.jsonl')
+     # Эта команда никогда не запускает рабочий движок и не выполняет данные проектов.
+     check(inventory(source)==load(ROOT/'journal'/('freeze-'+run+'.json'))['files'],'changed registration')
+-    check((ROOT/'lab/ledger.py').read_bytes()==(source/'engine/ledger.py').read_bytes(),'ledger implementation drift')
+-    from ledger import Ledger
++    reopen(run)
++    from f_ledger import Ledger
+     anchors=sorted((ROOT/'journal').glob(f'{run}-[0-9][0-9][0-9].json'))
+     with Ledger(root/'ledger.sqlite',plan,anchor=load(anchors[-1]),resume=True) as log:
+         log.verify_results(rows(root/'sealed.jsonl'))

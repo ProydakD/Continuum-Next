@@ -1,0 +1,14 @@
+{
+  "checkpoint": "previous-subset",
+  "utc": "2026-12-27T21:23:12.057526+00:00",
+  "status": "Separate sensitivity on stable negative controls; no changes to 126 comparison or primary success",
+  "next": "evaluate all eligible submitted branches after close",
+  "blockers": "exploratory control selection",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "analysis/anchor_subset.py": "7fe6e29923583651466849e89e3a3c5352fb8690c909d7c970bc449f0aeb81ac",
+    "reg/behavior-subset.md": "dcb15363e5e07358a69bd382e38c23fd56996fcf3c32668755893d6319204ab1",
+    "journal/behavior-complete.json": "77592bc04b95a4608eda1bfa6f5e724e2c331ce1caa0b2ba573aaa2563af1110",
+    "analysis/paired_preservation.py": "af7426edc663152768e89368ba0af723e17d8a33350d192e0fd240d7e2fa6b76"
+  }
+}

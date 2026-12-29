@@ -1,0 +1,111 @@
+{
+  "bytes": 90642297,
+  "cases": [
+    {
+      "files": 296,
+      "label": "c001",
+      "mode": "package",
+      "repeats": 3,
+      "variants": [
+        "before",
+        "reference",
+        "wrong"
+      ]
+    },
+    {
+      "files": 296,
+      "label": "c006",
+      "mode": "package",
+      "repeats": 3,
+      "variants": [
+        "before",
+        "reference",
+        "wrong"
+      ]
+    },
+    {
+      "files": 296,
+      "label": "c008",
+      "mode": "package",
+      "repeats": 3,
+      "variants": [
+        "before",
+        "reference",
+        "wrong"
+      ]
+    },
+    {
+      "files": 1,
+      "label": "c155",
+      "mode": "module",
+      "repeats": 3,
+      "variants": [
+        "before",
+        "reference",
+        "wrong",
+        "alternative"
+      ]
+    }
+  ],
+  "files": {
+    "bundle.py": "b3d6d762cf0e104205a7a75faed802904aee748e7a24395b7a15c762de09ed18",
+    "child.py": "d2b6acad149ec0cd369a2ff391c334a0dfc79274bbb593f4c58be5e263926b43",
+    "dependencies.json": "1fd24896bcc162a6504f645f68cc1e49e6c67a5f053effa4323d8c1049c865d7",
+    "dispatch.py": "363372eccc6edb702719fadd14b686a227f003754edeba0616af0a7aed5157af",
+    "fetch.py": "1c8e2ce39b2590c7cf885ff56d97c9c489fb9f1a41621bee747ed43b35c245f0",
+    "field.py": "02187927f5697f81d07b836fa7c48f47d6cf7a32e78d002fbc04902e2011cb9b",
+    "history.json": "fef3fd2a6c470619fe9766ac1c7bb199c6b0335dbb68309c8147854be5f7378e",
+    "history.py": "17e2e48d3d4e246d1e668b536eaf03098ead13d8def0cedcb6082c3dcfde7f7e",
+    "inputs.json": "86383b23b32aced175a3982d2ada57692f16733836fb59e36b354d7f0df386dd",
+    "isolate.py": "a9757168395e3d013c010db200391e51010df07516c88e882f6ffd7e2d45b7f0",
+    "native-dispositions.jsonl": "50cdef30230cae93c61c8cd7afaede0b9f1f01216d314d5ddfa228e666a96cee",
+    "native.json": "0a8e6c38958df921e5a6b7668f1ddcc54863778f6601ffbdbe608c1c0bed7b7e",
+    "native.py": "d0e48c16c08af5f318ce8a784b5829bc6039d3e48ae391711372b34015b242a2",
+    "registration.md": "4b4b8f425a650e9af92be7143fef599f6f725a70f085ff5bdfe73fd01ce865d5",
+    "selection.md": "e9445ad92771e40a2e25bace1c35800f43def70719386883e044c2c2d7fe097e",
+    "verify.py": "f4724525aa9f75fafb4c6341e6cae5578f89f179e4c648f0a0c56c9c0fc53455"
+  },
+  "image_name": "python:3.13-slim-bookworm",
+  "limits": [
+    "--pull=never",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--pids-limit=128",
+    "--user=65534:65534",
+    "--cpus=1",
+    "--memory=1536m",
+    "--memory-swap=1536m",
+    "--tmpfs=/tool:rw,exec,nosuid,nodev,size=640m,mode=1777",
+    "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=256m,mode=1777",
+    "-i",
+    "--rm"
+  ],
+  "payload": "aa61e675a31e9bf7ea29e20f7cef554315a3f15077b3df862fdae84bd4126ca8",
+  "plan": "ba8ba1248533c50ec7b002960304c8dd2f417c17e4526e13e1b8c0c46a340e3b",
+  "private": {
+    "cases/c001/judge.py": "fd93ee36ec4da82a38dc90ded63e1d13c282ad40c22ac4206a28cbee243efa9b",
+    "cases/c001/meta.json": "814d9195384da73499be627bfe2939c264ec169eeda5afed50455dbce8846c43",
+    "cases/c001/reference.json": "929eced968e26cbd0532eb1007992006b1539772203f187aedf07c451a48082a",
+    "cases/c001/task.txt": "77e1aa354b2553c11e84d4f2afcb1667365027c7c419c15d71e508d22e943042",
+    "cases/c001/visible/manifest.json": "5c17aa3fd0da90cd511ce7f0e28df203f3242c248e4e45f30c53c40ab692657b",
+    "cases/c006/judge.py": "7cf068189fbcdaa4f55a6d858e635ee7bb867d7eef4a56485930b5f7b382a484",
+    "cases/c006/meta.json": "28beabc9738a791dd1a72262a87f311fd3ccdca5cc2424b947d3f8eb49b36a30",
+    "cases/c006/reference.json": "045d2e57653a152c0c1a3e8f39de8174b49df8cf96ddc248c3a866c9b451ba16",
+    "cases/c006/task.txt": "73f4fc54a33c87ce6a26511728bde2d9d790efe69bf3a713eb026423470ecb49",
+    "cases/c006/visible/manifest.json": "446c00e6e48e1f33b7e620e1b82eded7788d617daa80b9fd47f7e94c94afd9ee",
+    "cases/c008/judge.py": "7b92e94aa4f70c0ddb84ee8fbb6d9fd427d8c9f7307b4307287c02d3e0bd3810",
+    "cases/c008/meta.json": "0e6812b85fffb8eaa94486730a83da0075acde03912112d77e8f868ed953ffca",
+    "cases/c008/reference.json": "21ec671e4098d6e017c7bca3102453b758795645f6b3cb900ecedb69a0f561c8",
+    "cases/c008/task.txt": "f727ef6b6ad201c67226f922df212e1edeb3c020834f63564c6730bdb49dc2ca",
+    "cases/c008/visible/manifest.json": "658f7905c6b9c75ba665ab59a48d62175b348b36261531d6065b62e8afd8404f",
+    "cases/c155/judge.py": "741223b4f03096d7066892e434910037a0c5c48dc6ef9e35da4877b0423274b1",
+    "cases/c155/meta.json": "b333726ae763e71f686c1d6f59f8901bdce2302ee6878b7835e350151d63f04e",
+    "cases/c155/reference.json": "9edd33a186779d8fef16817367e6b95310fa6a12a8f8d60e2a5ed2fc73cf4997",
+    "cases/c155/task.txt": "5931c3bccf70e0ff589b217d8b7baf7c529d436d91115f64b069dc922ad88c04",
+    "cases/c155/visible/manifest.json": "c226fa6b3cb7a81299454b6223131b77ff15123a60f171f039917bdcda74f129",
+    "cases/mutations.json": "f247df8fd882a8fea53b800d98e2918cd0db1ac6c55b7a4584a0f18e0b0773cf"
+  },
+  "utc": "2026-12-28T05:46:25.303493+00:00"
+}

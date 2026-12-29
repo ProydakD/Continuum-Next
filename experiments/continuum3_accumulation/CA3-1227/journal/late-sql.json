@@ -1,0 +1,14 @@
+{
+  "checkpoint": "late-sql",
+  "utc": "2026-12-28T20:09:36.019827+00:00",
+  "status": "Закрыта проверка порядка загрузки: 2382 запуска реестра, 60 одиночных. Получены границы для интерпретации ранее принятых решений; первичные исходы сохранены.",
+  "next": "Контрольная сборка и закрытие второй диагностической серии.",
+  "blockers": "Послерезультатная совместимость отдельно от основного эффекта.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/dialect-first-done.json": "37863ea06e1e24e816593ed3aad73b4910958812499cc7defb08fb5d1846dc9f",
+    "journal/dialect-done.json": "6c2f889a210d3258f73e7f245a83851eb0e9f9df8879c0c3ab114e28a2f1d252",
+    "journal/ordinal-method.json": "383d0c55e4edec5c895fc8280bb0b806a09c292900bf03b3ba929f9bdb5b5df0",
+    "evidence/practice11.unpack.json": "a10628e4e5c8d3a5e3bd0b029ed93a887c655a2f7cc243533de7b892e69e27a4"
+  }
+}

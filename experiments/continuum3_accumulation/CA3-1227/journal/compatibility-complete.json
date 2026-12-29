@@ -1,0 +1,12 @@
+{
+  "checkpoint": "compatibility-complete",
+  "utc": "2026-12-27T20:48:36.156107+00:00",
+  "status": "126/132 earlier contracts pass at all required later input and correct edits (294 offline runs x 3)",
+  "next": "technical replay on eligible closed patches only",
+  "blockers": "not primary",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "export/hist02/compatibility-gate.jsonl": "3139eec04b823d28b9e7b40bdb6ee75ded9c4cfc337e22d73f0103083e978128",
+    "journal/compatibility-start.json": "707d1d73cbb33d8e3df6d2c52ee635630954d59da23e869700c6437bf85e166b"
+  }
+}

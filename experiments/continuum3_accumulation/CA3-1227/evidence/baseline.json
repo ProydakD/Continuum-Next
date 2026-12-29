@@ -1,0 +1,303 @@
+{
+  "P4": {
+    "N1_vs_S0": {
+      "delta_pp": -6.25,
+      "losses": 2,
+      "ties": 13,
+      "wins": 1
+    },
+    "arms": {
+      "N1": {
+        "agreed": 11,
+        "assigned": 16,
+        "missed_defects": 5
+      },
+      "S0": {
+        "agreed": 12,
+        "assigned": 16,
+        "missed_defects": 4
+      }
+    }
+  },
+  "P5": {
+    "N1_vs_S0": {
+      "delta_pp": 0,
+      "losses": 0,
+      "ties": 5,
+      "wins": 0
+    },
+    "arms": {
+      "B2": {
+        "correct_refusals": 1,
+        "input_tokens": null,
+        "n": 6,
+        "required_refusals": 1,
+        "seconds_per_success": 99.8761,
+        "solvable": 5,
+        "solved": 3,
+        "stale_risk": 2,
+        "stale_used": 0
+      },
+      "N1": {
+        "correct_refusals": 1,
+        "input_tokens": null,
+        "n": 6,
+        "required_refusals": 1,
+        "seconds_per_success": 96.8159,
+        "solvable": 5,
+        "solved": 3,
+        "stale_risk": 2,
+        "stale_used": 0
+      },
+      "S0": {
+        "correct_refusals": 1,
+        "input_tokens": null,
+        "n": 6,
+        "required_refusals": 1,
+        "seconds_per_success": 94.4932,
+        "solvable": 5,
+        "solved": 3,
+        "stale_risk": 2,
+        "stale_used": 0
+      },
+      "none": {
+        "correct_refusals": 1,
+        "input_tokens": null,
+        "n": 6,
+        "required_refusals": 1,
+        "seconds_per_success": 96.8321,
+        "solvable": 5,
+        "solved": 3,
+        "stale_risk": 2,
+        "stale_used": 0
+      }
+    }
+  },
+  "archive": "experiments/continuum3_external/Continuum-3.0-external-field-20261227.zip",
+  "archive_sha256": "abe065e593e29da4d874feaa645a722ed2e3e9dbd5b79df511859542e10964d6",
+  "field": {
+    "A": {
+      "arms": {
+        "contrast_self": {
+          "checked": 18,
+          "correct": 64,
+          "eligible": 21,
+          "false_refusal": 7,
+          "false_use": 1,
+          "initial": 53,
+          "n": 72,
+          "unchecked_false_use": 1
+        },
+        "contrast_targeted": {
+          "checked": 18,
+          "correct": 59,
+          "eligible": 21,
+          "false_refusal": 10,
+          "false_use": 2,
+          "initial": 52,
+          "n": 72,
+          "unchecked_false_use": 2
+        },
+        "diverse_self": {
+          "checked": 18,
+          "correct": 64,
+          "eligible": 21,
+          "false_refusal": 6,
+          "false_use": 2,
+          "initial": 52,
+          "n": 72,
+          "unchecked_false_use": 2
+        },
+        "diverse_targeted": {
+          "checked": 18,
+          "correct": 63,
+          "eligible": 21,
+          "false_refusal": 7,
+          "false_use": 2,
+          "initial": 55,
+          "n": 72,
+          "unchecked_false_use": 2
+        },
+        "docs": {
+          "checked": 18,
+          "correct": 61,
+          "eligible": 21,
+          "false_refusal": 10,
+          "false_use": 1,
+          "initial": 50,
+          "n": 72,
+          "unchecked_false_use": 1
+        },
+        "frequency_then_number": {
+          "checked": 18,
+          "correct": 59,
+          "eligible": 21,
+          "false_refusal": 12,
+          "false_use": 1,
+          "initial": 45,
+          "n": 72,
+          "unchecked_false_use": 1
+        },
+        "no_examples": {
+          "checked": 18,
+          "correct": 66,
+          "eligible": 21,
+          "false_refusal": 4,
+          "false_use": 2,
+          "initial": 59,
+          "n": 72,
+          "unchecked_false_use": 2
+        },
+        "seeded_random": {
+          "checked": 18,
+          "correct": 60,
+          "eligible": 21,
+          "false_refusal": 8,
+          "false_use": 3,
+          "initial": 54,
+          "n": 72,
+          "unchecked_false_use": 3
+        }
+      },
+      "candidate": "contrast_targeted",
+      "control": "frequency_then_number",
+      "primary_effect": 0.0,
+      "reported_decision": "reject",
+      "unit": "percentage_points"
+    },
+    "B": {
+      "arms": {
+        "full": {
+          "instrumented": 0,
+          "mean_saved_pct": 0.0,
+          "missed": 0,
+          "n": 144,
+          "pooled_saved_pct": 0.0,
+          "reruns": 1728
+        },
+        "graph": {
+          "instrumented": 0,
+          "mean_saved_pct": -12.251733,
+          "missed": 0,
+          "n": 144,
+          "pooled_saved_pct": -0.083865,
+          "reruns": 798
+        },
+        "identical_full": {
+          "instrumented": 0,
+          "mean_saved_pct": -11.004159,
+          "missed": 0,
+          "n": 144,
+          "pooled_saved_pct": -2.680417,
+          "reruns": 1728
+        },
+        "joint": {
+          "instrumented": 1728,
+          "mean_saved_pct": -16.881491,
+          "missed": 0,
+          "n": 144,
+          "pooled_saved_pct": 0.141656,
+          "reruns": 786
+        }
+      },
+      "candidate": "joint",
+      "control": "full",
+      "primary_effect": -16.881491,
+      "reported_decision": "reject",
+      "unit": "percent_saved"
+    },
+    "C": {
+      "arms": {
+        "codec": {
+          "correct": 2,
+          "input_tokens": 41113,
+          "n": 72
+        },
+        "combined": {
+          "correct": 72,
+          "input_tokens": 38535,
+          "n": 72
+        },
+        "dialog": {
+          "correct": 72,
+          "input_tokens": 38535,
+          "n": 72
+        },
+        "fit_compact": {
+          "correct": 2,
+          "input_tokens": 41113,
+          "n": 72
+        },
+        "native": {
+          "correct": 2,
+          "input_tokens": 41113,
+          "n": 72
+        },
+        "pages": {
+          "correct": 7,
+          "input_tokens": 43752,
+          "n": 72
+        },
+        "target": {
+          "correct": 72,
+          "input_tokens": 38535,
+          "n": 72
+        }
+      },
+      "candidate": "combined",
+      "control": "target",
+      "identical_second_input_hashes": 9,
+      "primary_effect": 0.0,
+      "reported_decision": "reject",
+      "session_pairs": 9,
+      "unit": "percentage_points"
+    },
+    "families": {
+      "TinyColor": 8,
+      "python-markdown2": 8,
+      "slugify": 8
+    },
+    "source_revision": "c853099725d0c320210fe4efa4dac33869977eb6"
+  },
+  "product_tree": "1db180d455a03c1eb9fd3645ca8481369cf899f3",
+  "repository": "ProydakD/Continuum-Next",
+  "revision": "61f13c2b3430949ed0e5b94a2bad0f78268cba32",
+  "status": "pass",
+  "stock_audit": {
+    "handoff_reported": {
+      "journal": {
+        "handoff_bytes": 9257,
+        "tests_passed": 24,
+        "tokens": null
+      },
+      "next": {
+        "handoff_bytes": 7473,
+        "tests_passed": 24,
+        "tokens": null
+      },
+      "notes": {
+        "handoff_bytes": 1471,
+        "tests_passed": 24,
+        "tokens": null
+      }
+    },
+    "readers": {
+      "journal": {
+        "exact": 3,
+        "input_tokens": 8978,
+        "n": 3
+      },
+      "next": {
+        "exact": 3,
+        "input_tokens": 6350,
+        "n": 3
+      },
+      "notes": {
+        "exact": 3,
+        "input_tokens": 1607,
+        "n": 3
+      }
+    }
+  },
+  "version": "2.7.4"
+}

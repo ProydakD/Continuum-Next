@@ -1,0 +1,30 @@
+test_duplicates_cannot_replace_missing_rows (test_baseline.BaselineTests.test_duplicates_cannot_replace_missing_rows) ... ok
+test_invalid_repo_does_not_leak_path (test_baseline.BaselineTests.test_invalid_repo_does_not_leak_path) ... ok
+test_paired_savings_can_disagree_with_total_time (test_baseline.BaselineTests.test_paired_savings_can_disagree_with_total_time) ... ok
+test_bad_numbers (test_study.StudyTests.test_bad_numbers) ... ok
+test_bad_snapshot_even_if_resealed (test_study.StudyTests.test_bad_snapshot_even_if_resealed) ... ok
+test_case_hash (test_study.StudyTests.test_case_hash) ... ok
+test_empty_profile (test_study.StudyTests.test_empty_profile) ... ok
+test_equal_with_all_failures_counted (test_study.StudyTests.test_equal_with_all_failures_counted) ... ok
+test_fresh_sessions (test_study.StudyTests.test_fresh_sessions) ... ok
+test_growth (test_study.StudyTests.test_growth) ... ok
+test_incomplete_cost (test_study.StudyTests.test_incomplete_cost) ... ok
+test_missing_and_duplicate (test_study.StudyTests.test_missing_and_duplicate) ... ok
+test_no_cross_arm_memory (test_study.StudyTests.test_no_cross_arm_memory) ... ok
+test_no_fake_field (test_study.StudyTests.test_no_fake_field) ... ok
+test_no_future_or_swapped_input (test_study.StudyTests.test_no_future_or_swapped_input) ... ok
+test_no_invalid_pass (test_study.StudyTests.test_no_invalid_pass) ... ok
+test_no_observation_update (test_study.StudyTests.test_no_observation_update) ... ok
+test_paired_project_resampling (test_study.StudyTests.test_paired_project_resampling) ... ok
+test_payback_reversal (test_study.StudyTests.test_payback_reversal) ... ok
+test_private_metadata_is_not_a_case (test_study.StudyTests.test_private_metadata_is_not_a_case) ... ok
+test_project_weights_and_loo (test_study.StudyTests.test_project_weights_and_loo) ... ok
+test_recent_advantage_does_not_imply_history (test_study.StudyTests.test_recent_advantage_does_not_imply_history) ... ok
+test_schedule (test_study.StudyTests.test_schedule) ... ok
+test_timeout_remains_in_denominator (test_study.StudyTests.test_timeout_remains_in_denominator) ... ok
+test_zero_success (test_study.StudyTests.test_zero_success) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.860s
+
+OK

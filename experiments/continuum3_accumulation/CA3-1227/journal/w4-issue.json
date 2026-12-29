@@ -1,0 +1,23 @@
+{
+  "checkpoint": "w4-issue",
+  "utc": "2026-12-27T18:04:54.157801+00:00",
+  "status": "Approved previously registered single historical case after 600 of 600 witness runs and 80 feasible control witnesses",
+  "next": "hist02 240 barriers 1080 fresh assignments; stop by 2026-12-28T13:40:00Z or ordinary reserve",
+  "blockers": "Does not qualify as a 3-family pilot. No API",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/w4-qualification.json": "854df701a262b059780e8ec9fcb28d425f9b54ed4ff593a91a76b4135132c173",
+    "journal/admit-hist02.json": "4ad47cf19fdf8ce64cddbfc8e3f3c1bf4e8e40eec1059b358ab86ee2cf3ffc3b",
+    "journal/freeze-hist02.json": "db75ded446b70c97d087df7e2c04710ddde29144e8e2f386c35ce579ba1d8eaa",
+    "journal/hist02-000.json": "bad7d34f30cb11459ee256f4127237358ccd6a31eac17b7b4dfca607e47d3843",
+    "reg/hist02/protocol.json": "ab1cf210fc1824f4d87e6402087b098a27735503a3f6a0eaf04d0c29538e11c3",
+    "reg/hist02/design.json": "86dee715f6bef6d611ded431a3b91613a78c526e4ccc6f18058fe1512737bf62",
+    "reg/hist02/plan.jsonl": "6dfeda1439a6ea12ae428764fb9477ce6dd5cf2da0b9a6d4d6019255701884cd",
+    "export/hist02/cards.jsonl": "10c5540c952c847e6967b5263d90ad3347d743bb5201590b55c68f66389d281e",
+    "export/hist02/transitions.jsonl": "52d8c629186cc3f93d080df9b0131fa02a0d72a38d452875fdde824c99f281b7",
+    "reg/scale.md": "b09a3397c86e83a7adf6f8b661239052e359c4088b033f7c45d08a65b90b9e37",
+    "evidence/open-qualified.json": "b73b53534e5b8284958d5e6be735146c4aa331f92246cde467a928ff263b78d7",
+    "evidence/witness-p02-bridge1/summary.json": "03a0e4a2fa080267a0b25076ff885014b8de098e4716850c85f084641eec7738",
+    "evidence/probe-scope-p02-one/summary.json": "7007f5216a8a7f26a99aae81728ecdd385953caa84f57d3e3aa18aef96bce3fa"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "checkpoint": "esl-admit",
+  "utc": "2026-12-28T14:58:27.477905+00:00",
+  "status": "Закрыта исходная серия, технический сбор проверен; фильтр обычного ресурса пройден при резерве 40 процентов, 20 ГиБ и 6 часов. Диагностическая история ESLint, действующий предел 1798510018.",
+  "next": "Исполнить по прежнему плану с 1-й волны, без отдельной оплаты. При изменении внешней границы действовать по diagnostic-clock.md.",
+  "blockers": "Не включать в подтверждающую оценку.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/esl-readiness.json": "7406afe96d53b8fdda08c312f4ef5394d5fa01b2b746669a574ad5c0f2d5a45d",
+    "journal/esl-reg.json": "524ff7b135bd346c77b526467ba1b858be45d1b549935dba84bf40cc6347c92a",
+    "journal/hist02-closed.json": "bcf911483b3bb2ec6095f406c9761b916473c0a878af3fafac2413bd53995a5c",
+    "export/hist02/attestation.json": "54d088734469d53f9a5e8d46bc4e53b62d625e8397cb21fdd668bcde0cef9c67",
+    "journal/owner-time-rule.json": "a885df9e8485720a286e57bcf7646d00b118dfab89fbf8a9861d1b39fbfa0d50",
+    "journal/hist05-000.json": "912464b05a98949dadfe8364bb50afb2e96f5dd9fa5bd1bd886da8cff47ea795"
+  }
+}

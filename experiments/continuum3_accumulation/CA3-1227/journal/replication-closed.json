@@ -1,0 +1,18 @@
+{
+  "checkpoint": "replication-closed",
+  "utc": "2026-12-29T04:39:21.396978+00:00",
+  "status": "Независимая новая распаковка: 3380 файлов. Автономно 179 материалов совпали; отдельный пересчёт из исходных строк 2216 назначений, 1626 связей с родителями. Восемь из восьми повторных судов совпали. Скрипт проверяющего повторно воспроизвёл весь JSON побайтно.",
+  "next": "Сверить защиту и окончательный частичный архив.",
+  "blockers": "Независим расчёт, не повтор модели. Условия допуска нового поля и полной оплаты не выполнены.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/ready-replication.json": "4f4a3893f000553a3a9fc2d21fd6d116a592679c817cef4eb8ff7f1660cc9820",
+    "journal/next-projection.json": "151b69b4bb2534d0f5f0c5a8825a8dec175cd75208b1e13e24ca379ee85d612d",
+    "roles/replication/README.md": "8cd3a5d797c31a1b85c411d1d14220d84526dc03cf1d0512548c35ffa436794c",
+    "roles/replication/recount.py": "a8b56cdec22a056c90da29851825f88075c52d5657f60a1395812630ca1dc665",
+    "roles/replication/recount.json": "5e3b83414c406b1c84a24d680275c6e752e40236b8448e9496774b8fd1bb269f",
+    "roles/replication/replay.jsonl": "ed54854f11b9dd094d18eef18c7120cdb707bfcc81aad43e49c3fa86f1e1e918",
+    "roles/replication/receipt.json": "f0a969124eab4e3641b9d9744bd9510f6cd8936553d1ec934be92d3d6b3c09e3",
+    "roles/replication/SHA256SUMS": "b3b3cd0cabe539d8a75e82c59486b4e497177d6496fb222e6f3413f44a31abc4"
+  }
+}

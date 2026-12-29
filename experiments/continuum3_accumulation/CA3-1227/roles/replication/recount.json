@@ -1,0 +1,1682 @@
+{
+  "hist02": {
+    "n": 1080,
+    "V": 1046,
+    "unknown_price": 1080,
+    "missing_usage": [
+      [
+        "main",
+        10,
+        0,
+        "C"
+      ],
+      [
+        "main",
+        10,
+        0,
+        "D"
+      ],
+      [
+        "main",
+        13,
+        0,
+        "C"
+      ],
+      [
+        "main",
+        16,
+        0,
+        "B"
+      ],
+      [
+        "main",
+        78,
+        0,
+        "B"
+      ],
+      [
+        "main",
+        120,
+        0,
+        "C"
+      ],
+      [
+        "main",
+        135,
+        0,
+        "B"
+      ],
+      [
+        "main",
+        168,
+        0,
+        "B"
+      ],
+      [
+        "main",
+        196,
+        0,
+        "B"
+      ]
+    ],
+    "status": {
+      "judged": 1070,
+      "timeout": 9,
+      "refused": 1
+    },
+    "roles": {
+      "main": 800,
+      "probe": 240,
+      "rebuild": 40
+    },
+    "parent_links": 793,
+    "critical": {
+      "0": 1059,
+      "None": 21
+    },
+    "critical_unknown_on_accepted": 0,
+    "success_with_contract_flag": 62,
+    "costs": {
+      "A": {
+        "V": 194,
+        "n": 200,
+        "calls": {
+          "missing": 0,
+          "observed": 4909,
+          "per_V": 25.304123711340207
+        },
+        "mem_calls": {
+          "missing": 0,
+          "observed": 0,
+          "per_V": 0.0
+        },
+        "elapsed_ms": {
+          "missing": 0,
+          "observed": 43972739,
+          "per_V": 226663.6030927835
+        },
+        "input_tokens": {
+          "missing": 0,
+          "observed": 70364870,
+          "per_V": 362705.5154639175
+        },
+        "output_tokens": {
+          "missing": 0,
+          "observed": 1430129,
+          "per_V": 7371.798969072165
+        },
+        "cached_input": {
+          "missing": 0,
+          "observed": 65523051,
+          "per_V": 337747.6855670103
+        },
+        "shadow_deci_microusd": {
+          "missing": 0,
+          "observed": 1221489324,
+          "per_V": 6296336.721649485
+        },
+        "cost_microusd": {
+          "missing": 200,
+          "observed": null,
+          "per_V": null
+        },
+        "memory_microusd": {
+          "missing": 200,
+          "observed": null,
+          "per_V": null
+        },
+        "api_microusd": {
+          "missing": 0,
+          "observed": 0,
+          "per_V": 0.0
+        }
+      },
+      "B": {
+        "V": 190,
+        "n": 200,
+        "calls": {
+          "missing": 0,
+          "observed": 6016,
+          "per_V": 31.66315789473684
+        },
+        "mem_calls": {
+          "missing": 0,
+          "observed": 1524,
+          "per_V": 8.021052631578947
+        },
+        "elapsed_ms": {
+          "missing": 0,
+          "observed": 55837340,
+          "per_V": 293880.7368421053
+        },
+        "input_tokens": {
+          "missing": 5,
+          "observed": 119940023,
+          "per_V": null
+        },
+        "output_tokens": {
+          "missing": 5,
+          "observed": 1773614,
+          "per_V": null
+        },
+        "cached_input": {
+          "missing": 5,
+          "observed": 113541472,
+          "per_V": null
+        },
+        "shadow_deci_microusd": {
+          "missing": 5,
+          "observed": 1675495568,
+          "per_V": null
+        },
+        "cost_microusd": {
+          "missing": 200,
+          "observed": null,
+          "per_V": null
+        },
+        "memory_microusd": {
+          "missing": 200,
+          "observed": null,
+          "per_V": null
+        },
+        "api_microusd": {
+          "missing": 0,
+          "observed": 0,
+          "per_V": 0.0
+        }
+      },
+      "C": {
+        "V": 192,
+        "n": 200,
+        "calls": {
+          "missing": 0,
+          "observed": 5768,
+          "per_V": 30.041666666666668
+        },
+        "mem_calls": {
+          "missing": 0,
+          "observed": 697,
+          "per_V": 3.6302083333333335
+        },
+        "elapsed_ms": {
+          "missing": 0,
+          "observed": 59320325,
+          "per_V": 308960.0260416667
+        },
+        "input_tokens": {
+          "missing": 3,
+          "observed": 103256415,
+          "per_V": null
+        },
+        "output_tokens": {
+          "missing": 3,
+          "observed": 1825711,
+          "per_V": null
+        },
+        "cached_input": {
+          "missing": 3,
+          "observed": 97325115,
+          "per_V": null
+        },
+        "shadow_deci_microusd": {
+          "missing": 3,
+          "observed": 1594088860,
+          "per_V": null
+        },
+        "cost_microusd": {
+          "missing": 200,
+          "observed": null,
+          "per_V": null
+        },
+        "memory_microusd": {
+          "missing": 200,
+          "observed": null,
+          "per_V": null
+        },
+        "api_microusd": {
+          "missing": 0,
+          "observed": 0,
+          "per_V": 0.0
+        }
+      },
+      "D": {
+        "V": 192,
+        "n": 200,
+        "calls": {
+          "missing": 0,
+          "observed": 5465,
+          "per_V": 28.463541666666668
+        },
+        "mem_calls": {
+          "missing": 0,
+          "observed": 925,
+          "per_V": 4.817708333333333
+        },
+        "elapsed_ms": {
+          "missing": 0,
+          "observed": 48896558,
+          "per_V": 254669.57291666666
+        },
+        "input_tokens": {
+          "missing": 1,
+          "observed": 87579978,
+          "per_V": null
+        },
+        "output_tokens": {
+          "missing": 1,
+          "observed": 1530534,
+          "per_V": null
+        },
+        "cached_input": {
+          "missing": 1,
+          "observed": 82151370,
+          "per_V": null
+        },
+        "shadow_deci_microusd": {
+          "missing": 1,
+          "observed": 1375107720,
+          "per_V": null
+        },
+        "cost_microusd": {
+          "missing": 200,
+          "observed": null,
+          "per_V": null
+        },
+        "memory_microusd": {
+          "missing": 200,
+          "observed": null,
+          "per_V": null
+        },
+        "api_microusd": {
+          "missing": 0,
+          "observed": 0,
+          "per_V": 0.0
+        }
+      }
+    },
+    "main": {
+      "A": {
+        "n": 200,
+        "W": 1,
+        "L": 3,
+        "both1": 191,
+        "both0": 5,
+        "pp": -1.0,
+        "disagree_pct": 2.0
+      },
+      "B": {
+        "n": 200,
+        "W": 6,
+        "L": 4,
+        "both1": 186,
+        "both0": 4,
+        "pp": 1.0,
+        "disagree_pct": 5.0
+      },
+      "C": {
+        "n": 200,
+        "W": 3,
+        "L": 3,
+        "both1": 189,
+        "both0": 5,
+        "pp": 0.0,
+        "disagree_pct": 3.0
+      }
+    },
+    "Q": 1.0,
+    "first": {
+      "n": 50,
+      "W": 1,
+      "L": 1,
+      "both1": 48,
+      "both0": 0,
+      "pp": 0.0,
+      "disagree_pct": 4.0
+    },
+    "last": {
+      "n": 50,
+      "W": 3,
+      "L": 0,
+      "both1": 46,
+      "both0": 1,
+      "pp": 6.0,
+      "disagree_pct": 6.0
+    },
+    "L": 6.0,
+    "probes": {
+      "10": {
+        "A": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "B": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "C": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "D0": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "D10": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        }
+      },
+      "25": {
+        "A": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "B": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "C": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "D0": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "D10": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        }
+      },
+      "50": {
+        "A": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "B": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "C": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "D0": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "D10": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        }
+      },
+      "100": {
+        "A": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "B": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "C": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "D0": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "D10": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        }
+      },
+      "200": {
+        "A": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "B": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "C": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "D0": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "D10": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        }
+      }
+    },
+    "H": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "M": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "G": 0.0,
+    "savings_per_V_pct": {
+      "calls": 10.105170933067365,
+      "mem_calls": 39.936707130358705,
+      "elapsed_ms": 13.342543082878478,
+      "shadow_deci_microusd": null,
+      "cost_microusd": null
+    }
+  },
+  "hist05": {
+    "n": 1080,
+    "V": 815,
+    "unknown_price": 1080,
+    "missing_usage": [
+      [
+        "probe",
+        200,
+        1,
+        "D0"
+      ]
+    ],
+    "status": {
+      "judged": 1079,
+      "timeout": 1
+    },
+    "roles": {
+      "main": 800,
+      "probe": 240,
+      "rebuild": 40
+    },
+    "parent_links": 793,
+    "critical": {
+      "0": 1059,
+      "None": 21
+    },
+    "critical_unknown_on_accepted": 0,
+    "success_with_contract_flag": 4,
+    "costs": {
+      "A": {
+        "V": 138,
+        "n": 200,
+        "calls": {
+          "missing": 0,
+          "observed": 2305,
+          "per_V": 16.702898550724637
+        },
+        "mem_calls": {
+          "missing": 0,
+          "observed": 0,
+          "per_V": 0.0
+        },
+        "elapsed_ms": {
+          "missing": 0,
+          "observed": 18570388,
+          "per_V": 134568.02898550723
+        },
+        "input_tokens": {
+          "missing": 0,
+          "observed": 17805740,
+          "per_V": 129027.10144927536
+        },
+        "output_tokens": {
+          "missing": 0,
+          "observed": 559880,
+          "per_V": 4057.1014492753625
+        },
+        "cached_input": {
+          "missing": 0,
+          "observed": 15677359,
+          "per_V": 113604.05072463768
+        },
+        "shadow_deci_microusd": {
+          "missing": 0,
+          "observed": 456931916,
+          "per_V": 3311100.84057971
+        },
+        "cost_microusd": {
+          "missing": 200,
+          "observed": null,
+          "per_V": null
+        },
+        "memory_microusd": {
+          "missing": 200,
+          "observed": null,
+          "per_V": null
+        },
+        "api_microusd": {
+          "missing": 0,
+          "observed": 0,
+          "per_V": 0.0
+        }
+      },
+      "B": {
+        "V": 138,
+        "n": 200,
+        "calls": {
+          "missing": 0,
+          "observed": 4395,
+          "per_V": 31.847826086956523
+        },
+        "mem_calls": {
+          "missing": 0,
+          "observed": 1835,
+          "per_V": 13.297101449275363
+        },
+        "elapsed_ms": {
+          "missing": 0,
+          "observed": 29382639,
+          "per_V": 212917.6739130435
+        },
+        "input_tokens": {
+          "missing": 0,
+          "observed": 59758878,
+          "per_V": 433035.347826087
+        },
+        "output_tokens": {
+          "missing": 0,
+          "observed": 882070,
+          "per_V": 6391.811594202899
+        },
+        "cached_input": {
+          "missing": 0,
+          "observed": 55569072,
+          "per_V": 402674.4347826087
+        },
+        "shadow_deci_microusd": {
+          "missing": 0,
+          "observed": 910288768,
+          "per_V": 6596295.420289855
+        },
+        "cost_microusd": {
+          "missing": 200,
+          "observed": null,
+          "per_V": null
+        },
+        "memory_microusd": {
+          "missing": 200,
+          "observed": null,
+          "per_V": null
+        },
+        "api_microusd": {
+          "missing": 0,
+          "observed": 0,
+          "per_V": 0.0
+        }
+      },
+      "C": {
+        "V": 135,
+        "n": 200,
+        "calls": {
+          "missing": 0,
+          "observed": 3293,
+          "per_V": 24.392592592592592
+        },
+        "mem_calls": {
+          "missing": 0,
+          "observed": 739,
+          "per_V": 5.474074074074074
+        },
+        "elapsed_ms": {
+          "missing": 0,
+          "observed": 29661104,
+          "per_V": 219711.88148148148
+        },
+        "input_tokens": {
+          "missing": 0,
+          "observed": 38322773,
+          "per_V": 283872.3925925926
+        },
+        "output_tokens": {
+          "missing": 0,
+          "observed": 869453,
+          "per_V": 6440.392592592592
+        },
+        "cached_input": {
+          "missing": 0,
+          "observed": 34877993,
+          "per_V": 258355.5037037037
+        },
+        "shadow_deci_microusd": {
+          "missing": 0,
+          "observed": 762875572,
+          "per_V": 5650930.162962963
+        },
+        "cost_microusd": {
+          "missing": 200,
+          "observed": null,
+          "per_V": null
+        },
+        "memory_microusd": {
+          "missing": 200,
+          "observed": null,
+          "per_V": null
+        },
+        "api_microusd": {
+          "missing": 0,
+          "observed": 0,
+          "per_V": 0.0
+        }
+      },
+      "D": {
+        "V": 137,
+        "n": 200,
+        "calls": {
+          "missing": 0,
+          "observed": 3428,
+          "per_V": 25.021897810218977
+        },
+        "mem_calls": {
+          "missing": 0,
+          "observed": 970,
+          "per_V": 7.08029197080292
+        },
+        "elapsed_ms": {
+          "missing": 0,
+          "observed": 27730628,
+          "per_V": 202413.34306569342
+        },
+        "input_tokens": {
+          "missing": 0,
+          "observed": 34139611,
+          "per_V": 249194.24087591242
+        },
+        "output_tokens": {
+          "missing": 0,
+          "observed": 814253,
+          "per_V": 5943.4525547445255
+        },
+        "cached_input": {
+          "missing": 0,
+          "observed": 30902267,
+          "per_V": 225563.99270072993
+        },
+        "shadow_deci_microusd": {
+          "missing": 0,
+          "observed": 708297788,
+          "per_V": 5170056.846715328
+        },
+        "cost_microusd": {
+          "missing": 200,
+          "observed": null,
+          "per_V": null
+        },
+        "memory_microusd": {
+          "missing": 200,
+          "observed": null,
+          "per_V": null
+        },
+        "api_microusd": {
+          "missing": 0,
+          "observed": 0,
+          "per_V": 0.0
+        }
+      }
+    },
+    "main": {
+      "A": {
+        "n": 200,
+        "W": 3,
+        "L": 4,
+        "both1": 134,
+        "both0": 59,
+        "pp": -0.5,
+        "disagree_pct": 3.5
+      },
+      "B": {
+        "n": 200,
+        "W": 1,
+        "L": 2,
+        "both1": 136,
+        "both0": 61,
+        "pp": -0.5,
+        "disagree_pct": 1.5
+      },
+      "C": {
+        "n": 200,
+        "W": 3,
+        "L": 1,
+        "both1": 134,
+        "both0": 62,
+        "pp": 1.0,
+        "disagree_pct": 2.0
+      }
+    },
+    "Q": -0.5,
+    "first": {
+      "n": 50,
+      "W": 0,
+      "L": 0,
+      "both1": 33,
+      "both0": 17,
+      "pp": 0.0,
+      "disagree_pct": 0.0
+    },
+    "last": {
+      "n": 50,
+      "W": 0,
+      "L": 0,
+      "both1": 32,
+      "both0": 18,
+      "pp": 0.0,
+      "disagree_pct": 0.0
+    },
+    "L": 0.0,
+    "probes": {
+      "10": {
+        "A": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "B": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "C": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "D0": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "D10": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        }
+      },
+      "25": {
+        "A": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "B": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "C": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "D0": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "D10": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        }
+      },
+      "50": {
+        "A": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "B": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "C": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "D0": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "D10": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        }
+      },
+      "100": {
+        "A": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "B": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "C": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "D0": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "D10": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        }
+      },
+      "200": {
+        "A": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "B": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "C": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        },
+        "D0": {
+          "n": 8,
+          "W": 1,
+          "L": 0,
+          "both1": 7,
+          "both0": 0,
+          "pp": 12.5,
+          "disagree_pct": 12.5
+        },
+        "D10": {
+          "n": 8,
+          "W": 0,
+          "L": 0,
+          "both1": 8,
+          "both0": 0,
+          "pp": 0.0,
+          "disagree_pct": 0.0
+        }
+      }
+    },
+    "H": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "M": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      12.5
+    ],
+    "G": 0.0,
+    "savings_per_V_pct": {
+      "calls": 21.432948855285126,
+      "mem_calls": 46.75311760377097,
+      "elapsed_ms": 4.933517567752544,
+      "shadow_deci_microusd": 21.621811679135728,
+      "cost_microusd": null
+    }
+  },
+  "fresh02": {
+    "n": 56,
+    "V": 56,
+    "unknown_price": 56,
+    "missing_usage": [],
+    "status": {
+      "judged": 56
+    },
+    "roles": {
+      "probe": 56
+    },
+    "parent_links": 40,
+    "critical": {
+      "0": 56
+    },
+    "critical_unknown_on_accepted": 0,
+    "success_with_contract_flag": 0,
+    "costs": {
+      "A": {
+        "V": 8,
+        "n": 8,
+        "calls": {
+          "missing": 0,
+          "observed": 156,
+          "per_V": 19.5
+        },
+        "mem_calls": {
+          "missing": 0,
+          "observed": 0,
+          "per_V": 0.0
+        },
+        "elapsed_ms": {
+          "missing": 0,
+          "observed": 1331572,
+          "per_V": 166446.5
+        },
+        "input_tokens": {
+          "missing": 0,
+          "observed": 1367869,
+          "per_V": 170983.625
+        },
+        "output_tokens": {
+          "missing": 0,
+          "observed": 30542,
+          "per_V": 3817.75
+        },
+        "cached_input": {
+          "missing": 0,
+          "observed": 1258516,
+          "per_V": 157314.5
+        },
+        "shadow_deci_microusd": {
+          "missing": 0,
+          "observed": 25999104,
+          "per_V": 3249888.0
+        },
+        "cost_microusd": {
+          "missing": 8,
+          "observed": null,
+          "per_V": null
+        },
+        "memory_microusd": {
+          "missing": 8,
+          "observed": null,
+          "per_V": null
+        },
+        "api_microusd": {
+          "missing": 0,
+          "observed": 0,
+          "per_V": 0.0
+        }
+      },
+      "B": {
+        "V": 8,
+        "n": 8,
+        "calls": {
+          "missing": 0,
+          "observed": 242,
+          "per_V": 30.25
+        },
+        "mem_calls": {
+          "missing": 0,
+          "observed": 93,
+          "per_V": 11.625
+        },
+        "elapsed_ms": {
+          "missing": 0,
+          "observed": 1886769,
+          "per_V": 235846.125
+        },
+        "input_tokens": {
+          "missing": 0,
+          "observed": 4238838,
+          "per_V": 529854.75
+        },
+        "output_tokens": {
+          "missing": 0,
+          "observed": 45959,
+          "per_V": 5744.875
+        },
+        "cached_input": {
+          "missing": 0,
+          "observed": 4035017,
+          "per_V": 504377.125
+        },
+        "shadow_deci_microusd": {
+          "missing": 0,
+          "observed": 50829348,
+          "per_V": 6353668.5
+        },
+        "cost_microusd": {
+          "missing": 8,
+          "observed": null,
+          "per_V": null
+        },
+        "memory_microusd": {
+          "missing": 8,
+          "observed": null,
+          "per_V": null
+        },
+        "api_microusd": {
+          "missing": 0,
+          "observed": 0,
+          "per_V": 0.0
+        }
+      },
+      "C": {
+        "V": 8,
+        "n": 8,
+        "calls": {
+          "missing": 0,
+          "observed": 211,
+          "per_V": 26.375
+        },
+        "mem_calls": {
+          "missing": 0,
+          "observed": 33,
+          "per_V": 4.125
+        },
+        "elapsed_ms": {
+          "missing": 0,
+          "observed": 2070554,
+          "per_V": 258819.25
+        },
+        "input_tokens": {
+          "missing": 0,
+          "observed": 3119849,
+          "per_V": 389981.125
+        },
+        "output_tokens": {
+          "missing": 0,
+          "observed": 48104,
+          "per_V": 6013.0
+        },
+        "cached_input": {
+          "missing": 0,
+          "observed": 2926647,
+          "per_V": 365830.875
+        },
+        "shadow_deci_microusd": {
+          "missing": 0,
+          "observed": 46404348,
+          "per_V": 5800543.5
+        },
+        "cost_microusd": {
+          "missing": 8,
+          "observed": null,
+          "per_V": null
+        },
+        "memory_microusd": {
+          "missing": 8,
+          "observed": null,
+          "per_V": null
+        },
+        "api_microusd": {
+          "missing": 0,
+          "observed": 0,
+          "per_V": 0.0
+        }
+      },
+      "D": {
+        "V": 8,
+        "n": 8,
+        "calls": {
+          "missing": 0,
+          "observed": 210,
+          "per_V": 26.25
+        },
+        "mem_calls": {
+          "missing": 0,
+          "observed": 44,
+          "per_V": 5.5
+        },
+        "elapsed_ms": {
+          "missing": 0,
+          "observed": 1790041,
+          "per_V": 223755.125
+        },
+        "input_tokens": {
+          "missing": 0,
+          "observed": 2854558,
+          "per_V": 356819.75
+        },
+        "output_tokens": {
+          "missing": 0,
+          "observed": 44297,
+          "per_V": 5537.125
+        },
+        "cached_input": {
+          "missing": 0,
+          "observed": 2674008,
+          "per_V": 334251.0
+        },
+        "shadow_deci_microusd": {
+          "missing": 0,
+          "observed": 42858832,
+          "per_V": 5357354.0
+        },
+        "cost_microusd": {
+          "missing": 8,
+          "observed": null,
+          "per_V": null
+        },
+        "memory_microusd": {
+          "missing": 8,
+          "observed": null,
+          "per_V": null
+        },
+        "api_microusd": {
+          "missing": 0,
+          "observed": 0,
+          "per_V": 0.0
+        }
+      },
+      "D0": {
+        "V": 8,
+        "n": 8,
+        "calls": {
+          "missing": 0,
+          "observed": 199,
+          "per_V": 24.875
+        },
+        "mem_calls": {
+          "missing": 0,
+          "observed": 40,
+          "per_V": 5.0
+        },
+        "elapsed_ms": {
+          "missing": 0,
+          "observed": 1784738,
+          "per_V": 223092.25
+        },
+        "input_tokens": {
+          "missing": 0,
+          "observed": 2188820,
+          "per_V": 273602.5
+        },
+        "output_tokens": {
+          "missing": 0,
+          "observed": 43625,
+          "per_V": 5453.125
+        },
+        "cached_input": {
+          "missing": 0,
+          "observed": 2041156,
+          "per_V": 255144.5
+        },
+        "shadow_deci_microusd": {
+          "missing": 0,
+          "observed": 37427744,
+          "per_V": 4678468.0
+        },
+        "cost_microusd": {
+          "missing": 8,
+          "observed": null,
+          "per_V": null
+        },
+        "memory_microusd": {
+          "missing": 8,
+          "observed": null,
+          "per_V": null
+        },
+        "api_microusd": {
+          "missing": 0,
+          "observed": 0,
+          "per_V": 0.0
+        }
+      },
+      "D10": {
+        "V": 8,
+        "n": 8,
+        "calls": {
+          "missing": 0,
+          "observed": 205,
+          "per_V": 25.625
+        },
+        "mem_calls": {
+          "missing": 0,
+          "observed": 38,
+          "per_V": 4.75
+        },
+        "elapsed_ms": {
+          "missing": 0,
+          "observed": 1807388,
+          "per_V": 225923.5
+        },
+        "input_tokens": {
+          "missing": 0,
+          "observed": 2577586,
+          "per_V": 322198.25
+        },
+        "output_tokens": {
+          "missing": 0,
+          "observed": 44593,
+          "per_V": 5574.125
+        },
+        "cached_input": {
+          "missing": 0,
+          "observed": 2401218,
+          "per_V": 300152.25
+        },
+        "shadow_deci_microusd": {
+          "missing": 0,
+          "observed": 41551512,
+          "per_V": 5193939.0
+        },
+        "cost_microusd": {
+          "missing": 8,
+          "observed": null,
+          "per_V": null
+        },
+        "memory_microusd": {
+          "missing": 8,
+          "observed": null,
+          "per_V": null
+        },
+        "api_microusd": {
+          "missing": 0,
+          "observed": 0,
+          "per_V": 0.0
+        }
+      },
+      "U": {
+        "V": 8,
+        "n": 8,
+        "calls": {
+          "missing": 0,
+          "observed": 201,
+          "per_V": 25.125
+        },
+        "mem_calls": {
+          "missing": 0,
+          "observed": 40,
+          "per_V": 5.0
+        },
+        "elapsed_ms": {
+          "missing": 0,
+          "observed": 1803126,
+          "per_V": 225390.75
+        },
+        "input_tokens": {
+          "missing": 0,
+          "observed": 2621512,
+          "per_V": 327689.0
+        },
+        "output_tokens": {
+          "missing": 0,
+          "observed": 44003,
+          "per_V": 5500.375
+        },
+        "cached_input": {
+          "missing": 0,
+          "observed": 2447987,
+          "per_V": 305998.375
+        },
+        "shadow_deci_microusd": {
+          "missing": 0,
+          "observed": 41275148,
+          "per_V": 5159393.5
+        },
+        "cost_microusd": {
+          "missing": 8,
+          "observed": null,
+          "per_V": null
+        },
+        "memory_microusd": {
+          "missing": 8,
+          "observed": null,
+          "per_V": null
+        },
+        "api_microusd": {
+          "missing": 0,
+          "observed": 0,
+          "per_V": 0.0
+        }
+      }
+    },
+    "pairs": {
+      "D-A": {
+        "n": 8,
+        "W": 0,
+        "L": 0,
+        "both1": 8,
+        "both0": 0,
+        "pp": 0.0,
+        "disagree_pct": 0.0
+      },
+      "D-B": {
+        "n": 8,
+        "W": 0,
+        "L": 0,
+        "both1": 8,
+        "both0": 0,
+        "pp": 0.0,
+        "disagree_pct": 0.0
+      },
+      "D-C": {
+        "n": 8,
+        "W": 0,
+        "L": 0,
+        "both1": 8,
+        "both0": 0,
+        "pp": 0.0,
+        "disagree_pct": 0.0
+      },
+      "D-D0": {
+        "n": 8,
+        "W": 0,
+        "L": 0,
+        "both1": 8,
+        "both0": 0,
+        "pp": 0.0,
+        "disagree_pct": 0.0
+      },
+      "D-D10": {
+        "n": 8,
+        "W": 0,
+        "L": 0,
+        "both1": 8,
+        "both0": 0,
+        "pp": 0.0,
+        "disagree_pct": 0.0
+      },
+      "D-U": {
+        "n": 8,
+        "W": 0,
+        "L": 0,
+        "both1": 8,
+        "both0": 0,
+        "pp": 0.0,
+        "disagree_pct": 0.0
+      },
+      "U-A": {
+        "n": 8,
+        "W": 0,
+        "L": 0,
+        "both1": 8,
+        "both0": 0,
+        "pp": 0.0,
+        "disagree_pct": 0.0
+      },
+      "U-B": {
+        "n": 8,
+        "W": 0,
+        "L": 0,
+        "both1": 8,
+        "both0": 0,
+        "pp": 0.0,
+        "disagree_pct": 0.0
+      },
+      "U-C": {
+        "n": 8,
+        "W": 0,
+        "L": 0,
+        "both1": 8,
+        "both0": 0,
+        "pp": 0.0,
+        "disagree_pct": 0.0
+      },
+      "U-D": {
+        "n": 8,
+        "W": 0,
+        "L": 0,
+        "both1": 8,
+        "both0": 0,
+        "pp": 0.0,
+        "disagree_pct": 0.0
+      },
+      "U-D0": {
+        "n": 8,
+        "W": 0,
+        "L": 0,
+        "both1": 8,
+        "both0": 0,
+        "pp": 0.0,
+        "disagree_pct": 0.0
+      },
+      "U-D10": {
+        "n": 8,
+        "W": 0,
+        "L": 0,
+        "both1": 8,
+        "both0": 0,
+        "pp": 0.0,
+        "disagree_pct": 0.0
+      }
+    }
+  },
+  "checks": {
+    "unique_assignments": 2216,
+    "unique_sessions": 2216,
+    "common_start": true,
+    "probe_states_preserved": true,
+    "points": [
+      10,
+      25,
+      50,
+      100,
+      200
+    ]
+  }
+}

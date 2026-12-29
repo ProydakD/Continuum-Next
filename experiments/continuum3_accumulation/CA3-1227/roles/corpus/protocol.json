@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "cutoff": "2025-01-01",
+  "scope": "2015-01-01 <= first-parent commit timestamp < cutoff UTC; exclude reversals of clock across parent and child",
+  "selection": "chronological first-parent chain of frozen default branch; eligible require non-overlapping source/test changes in one changeset, independent prior requirement and passing oracle; no overrides from model responses. Reject duplicate issue accounts after first; inspect text/patch overlaps before acceptance. Scan descending then reverse selected list. Reserve = older qualifying changesets in descending order; any replacement before launch requires rebuilding all transitions and all downstream probes.",
+  "maxima": {
+    "changed_files": 12,
+    "changed_lines": 500,
+    "production_lines": 220,
+    "production_files": 5,
+    "min_production_lines": 2,
+    "min_added_test_lines": 2
+  },
+  "minimum_static_pool": 200,
+  "target": 200,
+  "reserve_target": 40,
+  "strata": "After blinded classification require novel 25–50%, reuse 20–50%, revised 10–30%, unrelated 10–30%; total=200; if infeasible reject family before issuance; no classification by path alone. Probes each 2 per stratum.",
+  "tests": "Require prior specification, parent failure, at least one valid fix, rejection of plausible wrong fix, 3/3 repeated stable outcomes, independent oracle checks. Exclude flaky, expensive, online, external service and unsupported environment cases before balancing and final freeze. Reject families without >=200 validated cases, preserve order, at least two Python and one JS project, >=3 domains. No automatic substitution after issue.",
+  "admissible": [
+    "MIT",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "Apache-2.0"
+  ],
+  "exclusions": [
+    "Stock Audit",
+    "AuctionGate",
+    "CN274-T8",
+    "humanize",
+    "pluralize",
+    "TinyColor",
+    "python-markdown2",
+    "slugify",
+    "derivative or shared-history repositories",
+    "more-itertools (development)",
+    "sympy/sympy (mathematical overlap, rejected before inspection)",
+    "scikit-learn/scikit-learn (heavy dependencies, rejected before inspection)",
+    "security, secrets, cryptography, sensitive data, private information, infrastructure, network, PII, destructive work, binary diffs, renames, generated-only, version bumps, translations, formatting-only"
+  ],
+  "requirements": "Original external request demonstrably before the earliest change introducing the solution, not a commit message, PR text after a fix, synthetic backfill, or edited issue without pre-change evidence. Event timestamp, source ID, hash, and no patch in task; manual relevance and privacy checks mandatory. Issue numbers only leads, not proof.",
+  "families": {
+    "p01": [
+      "django/django",
+      "BSD-3-Clause",
+      "python",
+      "templates, forms & utilities, local only"
+    ],
+    "p02": [
+      "sqlfluff/sqlfluff",
+      "MIT",
+      "python",
+      "local SQL formatting and dialect rules only"
+    ],
+    "p03": [
+      "pytest-dev/pytest",
+      "MIT",
+      "python",
+      "test framework"
+    ],
+    "p04": [
+      "sphinx-doc/sphinx",
+      "BSD-2-Clause",
+      "python",
+      "documentation"
+    ],
+    "p05": [
+      "eslint/eslint",
+      "MIT",
+      "node",
+      "lint rules"
+    ],
+    "r01": [
+      "pallets/flask",
+      "BSD-3-Clause",
+      "python",
+      "local helpers"
+    ],
+    "r02": [
+      "prettier/prettier",
+      "MIT",
+      "node",
+      "formatting"
+    ],
+    "r03": [
+      "moment/moment",
+      "MIT",
+      "node",
+      "dates and times"
+    ],
+    "r04": [
+      "pallets/click",
+      "BSD-3-Clause",
+      "python",
+      "CLI"
+    ],
+    "r05": [
+      "stylelint/stylelint",
+      "MIT",
+      "node",
+      "CSS lint rules"
+    ]
+  },
+  "order": "p01..p05, then r01..r05, preserving minimal language/domain quotas and independence. Exclude forks, substantial shared code and duplicate requirements incl. development. Assess cross-family and development duplicates before acceptance. Stop if full quota fails.",
+  "caps": "8,000,000,000 bytes on disk; public Git histories only, no checkout or scripts; no authenticated APIs, no live environments. All cards private. Public OSS can overlap with pretraining; compare solutions with reference only after judging."
+}

@@ -1,0 +1,6486 @@
+{
+  "hist02": {
+    "E": null,
+    "G": 0.0,
+    "H": {
+      "10": 0.0,
+      "100": 0.0,
+      "200": 0.0,
+      "25": 0.0,
+      "50": 0.0
+    },
+    "L": 6.0,
+    "L_timeout_bounds_pp": [
+      0.0,
+      8.0
+    ],
+    "M": {
+      "10": 0.0,
+      "100": 0.0,
+      "200": 0.0,
+      "25": 0.0,
+      "50": 0.0
+    },
+    "Q": 1.0,
+    "actual_cost": null,
+    "all_appointments": {
+      "actions": {
+        "browse": 8992,
+        "c_hits": 1575,
+        "claim_recheck": 2049,
+        "claim_use": 320,
+        "continuum_context": 622,
+        "continuum_project": 360,
+        "continuum_recall": 368,
+        "continuum_recall_error": 1,
+        "continuum_remember": 362,
+        "edit_file": 2125,
+        "empty_matches": 247,
+        "handoff_edit": 501,
+        "handoff_read": 310,
+        "handoff_search": 881,
+        "handoff_section": 207,
+        "handoff_write": 1,
+        "intermediate_only_edit": 15,
+        "mempalace_add_drawer": 253,
+        "mempalace_add_drawer_error": 4,
+        "mempalace_get_drawer": 284,
+        "mempalace_search": 318,
+        "mempalace_update_drawer": 6,
+        "read_file": 5667,
+        "run_checks": 7546,
+        "sha_other": 44,
+        "sha_unmapped": 1,
+        "sha_visible": 317
+      },
+      "at_32_actions": 104,
+      "automatic_passes_before_refusal": 1047,
+      "billing": {
+        "cached_input": {
+          "failures": null,
+          "failures_full_only": 12341776,
+          "failures_lower": 17809010,
+          "full_only": {
+            "median": 415393,
+            "n": 1071,
+            "p95": 699170,
+            "peak": 1052992,
+            "sum": 435055475
+          },
+          "lower": 440522709,
+          "per_job": null,
+          "per_job_lower": 407891.39722222,
+          "per_success": null,
+          "per_success_lower": 421149.81739962,
+          "total": null
+        },
+        "input_tokens": {
+          "failures": null,
+          "failures_full_only": 13108124,
+          "failures_lower": 18924198,
+          "full_only": {
+            "median": 441895,
+            "n": 1071,
+            "p95": 739119,
+            "peak": 1105050,
+            "sum": 463112344
+          },
+          "lower": 468928418,
+          "per_job": null,
+          "per_job_lower": 434192.97962963,
+          "per_success": null,
+          "per_success_lower": 448306.32695985,
+          "total": null
+        },
+        "output_tokens": {
+          "failures": null,
+          "failures_full_only": 207668,
+          "failures_lower": 317112,
+          "full_only": {
+            "median": 7471,
+            "n": 1071,
+            "p95": 12303,
+            "peak": 14337,
+            "sum": 7963219
+          },
+          "lower": 8072663,
+          "per_job": null,
+          "per_job_lower": 7474.68796296,
+          "per_success": null,
+          "per_success_lower": 7717.65105163,
+          "total": null
+        },
+        "reasoning_tokens": {
+          "failures": null,
+          "failures_full_only": 76831,
+          "failures_lower": 119265,
+          "full_only": {
+            "median": 2424,
+            "n": 1071,
+            "p95": 5360,
+            "peak": 8364,
+            "sum": 2717988
+          },
+          "lower": 2760422,
+          "per_job": null,
+          "per_job_lower": 2555.9462963,
+          "per_success": null,
+          "per_success_lower": 2639.02676864,
+          "total": null
+        },
+        "shadow_deci_microusd": {
+          "failures": null,
+          "failures_full_only": 193742144,
+          "failures_lower": 287295880,
+          "full_only": {
+            "median": 6868508,
+            "n": 1071,
+            "p95": 10623800,
+            "peak": 13451008,
+            "sum": 7170059020
+          },
+          "lower": 7263612756,
+          "per_job": null,
+          "per_job_lower": 6725567.36666667,
+          "per_success": null,
+          "per_success_lower": 6944180.45506692,
+          "total": null
+        },
+        "tokens": {
+          "failures": null,
+          "failures_full_only": 13315792,
+          "failures_lower": 19241310,
+          "full_only": {
+            "median": 449593,
+            "n": 1071,
+            "p95": 752184,
+            "peak": 1117736,
+            "sum": 471075563
+          },
+          "lower": 477001081,
+          "per_job": null,
+          "per_job_lower": 441667.66759259,
+          "per_success": null,
+          "per_success_lower": 456023.97801147,
+          "total": null
+        }
+      },
+      "full_receipts": 1071,
+      "illustrations": {
+        "0+0n": {
+          "lower_usd": 747.76311385,
+          "per_success_lower_usd": 0.71487869,
+          "total_usd": null
+        },
+        "0+1n": {
+          "lower_usd": 1287.76311385,
+          "per_success_lower_usd": 1.23113108,
+          "total_usd": null
+        },
+        "5+0n": {
+          "lower_usd": 750.26311385,
+          "per_success_lower_usd": 0.71726875,
+          "total_usd": null
+        },
+        "5+1n": {
+          "lower_usd": 1290.26311385,
+          "per_success_lower_usd": 1.23352114,
+          "total_usd": null
+        }
+      },
+      "n": 1080,
+      "resources": {
+        "calls": {
+          "failed_sum": 992,
+          "median": 29.0,
+          "n": 1080,
+          "p95": 32,
+          "peak": 32,
+          "per_observed": 26.66944444,
+          "per_success": 27.53632887,
+          "sum": 28803
+        },
+        "check_ms": {
+          "failed_sum": 818231,
+          "median": 18967.0,
+          "n": 1080,
+          "p95": 39274,
+          "peak": 81341,
+          "per_observed": 20864.75740741,
+          "per_success": 21542.96175908,
+          "sum": 22533938
+        },
+        "checks_failed": {
+          "failed_sum": 28,
+          "median": 0.0,
+          "n": 1080,
+          "p95": 2,
+          "peak": 4,
+          "per_observed": 0.49259259,
+          "per_success": 0.50860421,
+          "sum": 532
+        },
+        "close_ms": {
+          "failed_sum": 5123,
+          "median": 199.0,
+          "n": 1080,
+          "p95": 328,
+          "peak": 897,
+          "per_observed": 146.72314815,
+          "per_success": 151.49235182,
+          "sum": 158461
+        },
+        "copy_ms": {
+          "failed_sum": 1540,
+          "median": 30.0,
+          "n": 1080,
+          "p95": 124,
+          "peak": 1091,
+          "per_observed": 46.32962963,
+          "per_success": 47.83556405,
+          "sum": 50036
+        },
+        "elapsed_ms": {
+          "failed_sum": 9762214,
+          "median": 246050.5,
+          "n": 1080,
+          "p95": 350506,
+          "peak": 360829,
+          "per_observed": 237798.20277778,
+          "per_success": 245527.78107075,
+          "sum": 256822059
+        },
+        "extra_runs": {
+          "failed_sum": 257,
+          "median": 6.0,
+          "n": 1080,
+          "p95": 10,
+          "peak": 12,
+          "per_observed": 6.29166667,
+          "per_success": 6.49617591,
+          "sum": 6795
+        },
+        "files": {
+          "failed_sum": 40,
+          "median": 1.0,
+          "n": 1080,
+          "p95": 2,
+          "peak": 5,
+          "per_observed": 1.13888889,
+          "per_success": 1.17590822,
+          "sum": 1230
+        },
+        "judge_ms": {
+          "failed_sum": 122893,
+          "median": 5148,
+          "n": 1071,
+          "p95": 7344,
+          "peak": 12772,
+          "per_observed": 5391.16713352,
+          "per_success": 5520.01912046,
+          "sum": 5773940
+        },
+        "lines": {
+          "failed_sum": 1660,
+          "median": 27.0,
+          "n": 1080,
+          "p95": 102,
+          "peak": 206,
+          "per_observed": 37.76018519,
+          "per_success": 38.9875717,
+          "sum": 40781
+        },
+        "mem_args": {
+          "failed_sum": 57100,
+          "median": 2226.0,
+          "n": 1080,
+          "p95": 3162,
+          "peak": 4763,
+          "per_observed": 1814.15833333,
+          "per_success": 1873.12715105,
+          "sum": 1959291
+        },
+        "mem_calls": {
+          "failed_sum": 141,
+          "median": 4.0,
+          "n": 1080,
+          "p95": 9,
+          "peak": 14,
+          "per_observed": 4.14166667,
+          "per_success": 4.27629063,
+          "sum": 4473
+        },
+        "mem_ms": {
+          "failed_sum": 17901,
+          "median": 296.5,
+          "n": 1080,
+          "p95": 2152,
+          "peak": 4398,
+          "per_observed": 572.92962963,
+          "per_success": 591.55258126,
+          "sum": 618764
+        },
+        "mem_out": {
+          "failed_sum": 456282,
+          "median": 10413.5,
+          "n": 1080,
+          "p95": 34727,
+          "peak": 251463,
+          "per_observed": 13080.42314815,
+          "per_success": 13505.59942639,
+          "sum": 14126857
+        },
+        "model_span_ms": {
+          "failed_sum": 9441322,
+          "median": 237133.5,
+          "n": 1080,
+          "p95": 341007,
+          "peak": 358076,
+          "per_observed": 228724.2787037,
+          "per_success": 236158.91108987,
+          "sum": 247022221
+        },
+        "profile_bytes": {
+          "failed_sum": 58503112,
+          "median": 311032.5,
+          "n": 1080,
+          "p95": 9105408,
+          "peak": 11714560,
+          "per_observed": 1796457.60740741,
+          "per_success": 1854851.06692161,
+          "sum": 1940174216
+        },
+        "queue_ms": {
+          "failed_sum": 203,
+          "median": 6.0,
+          "n": 1080,
+          "p95": 15,
+          "peak": 61,
+          "per_observed": 7.21851852,
+          "per_success": 7.45315488,
+          "sum": 7796
+        },
+        "receipts": {
+          "failed_sum": 1017,
+          "median": 30.0,
+          "n": 1080,
+          "p95": 33,
+          "peak": 33,
+          "per_observed": 27.66296296,
+          "per_success": 28.56214149,
+          "sum": 29876
+        },
+        "setup_ms": {
+          "failed_sum": 154288,
+          "median": 7190.0,
+          "n": 1080,
+          "p95": 10756,
+          "peak": 12971,
+          "per_observed": 4852.58425926,
+          "per_success": 5010.31644359,
+          "sum": 5240791
+        },
+        "tool_errors": {
+          "failed_sum": 0,
+          "median": 0.0,
+          "n": 1080,
+          "p95": 0,
+          "peak": 1,
+          "per_observed": 0.01574074,
+          "per_success": 0.01625239,
+          "sum": 17
+        },
+        "working_bytes": {
+          "failed_sum": 58503112,
+          "median": 311951.0,
+          "n": 1080,
+          "p95": 9105408,
+          "peak": 11792384,
+          "per_observed": 1806231.5537037,
+          "per_success": 1864942.71319312,
+          "sum": 1950730078
+        },
+        "writes": {
+          "failed_sum": 45,
+          "median": 1.0,
+          "n": 1080,
+          "p95": 3,
+          "peak": 5,
+          "per_observed": 1.22777778,
+          "per_success": 1.26768642,
+          "sum": 1326
+        }
+      },
+      "span_ms": 75047918,
+      "statuses": {
+        "judged": 1070,
+        "refused": 1,
+        "timeout": 9
+      },
+      "success": 1046,
+      "visible_over_360s": 11
+    },
+    "bootstrapped_interval": null,
+    "duplicate_notifications": [
+      {
+        "arm": "C",
+        "id": "355dcd437654d5401c57289a0597564e48d6aa85774115f6e4cbbbbc32909d68",
+        "repeated": [
+          {
+            "extra": {
+              "cacheWriteInputTokens": 0,
+              "cachedInputTokens": 23780,
+              "inputTokens": 24487,
+              "outputTokens": 54,
+              "reasoningOutputTokens": 14,
+              "totalTokens": 24541
+            },
+            "index": 28
+          }
+        ],
+        "slot": 0,
+        "step": 80
+      },
+      {
+        "arm": "A",
+        "id": "0ef6bf6dd2f7fabb96d8bc5e057e9224ae506aa525c31dfc96ab890c4d8a060b",
+        "repeated": [
+          {
+            "extra": {
+              "cacheWriteInputTokens": 0,
+              "cachedInputTokens": 12187,
+              "inputTokens": 13850,
+              "outputTokens": 275,
+              "reasoningOutputTokens": 90,
+              "totalTokens": 14125
+            },
+            "index": 17
+          }
+        ],
+        "slot": 0,
+        "step": 133
+      }
+    ],
+    "effective_backend_attested": null,
+    "expert_findings": null,
+    "intervals": {
+      "10": {
+        "A": {
+          "both_fail": 0,
+          "both_success": 9,
+          "loss": 1,
+          "n": 10,
+          "pp": -10.0,
+          "timeout_bounds_pp": [
+            -10.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 0,
+          "both_success": 9,
+          "loss": 1,
+          "n": 10,
+          "pp": -10.0,
+          "timeout_bounds_pp": [
+            -10.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "C": {
+          "both_fail": 1,
+          "both_success": 9,
+          "loss": 0,
+          "n": 10,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            -10.0,
+            10.0
+          ],
+          "win": 0
+        }
+      },
+      "100": {
+        "A": {
+          "both_fail": 3,
+          "both_success": 45,
+          "loss": 2,
+          "n": 50,
+          "pp": -4.0,
+          "timeout_bounds_pp": [
+            -4.0,
+            -4.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 2,
+          "both_success": 44,
+          "loss": 3,
+          "n": 50,
+          "pp": -4.0,
+          "timeout_bounds_pp": [
+            -6.0,
+            -4.0
+          ],
+          "win": 1
+        },
+        "C": {
+          "both_fail": 2,
+          "both_success": 45,
+          "loss": 3,
+          "n": 50,
+          "pp": -6.0,
+          "timeout_bounds_pp": [
+            -6.0,
+            -6.0
+          ],
+          "win": 0
+        }
+      },
+      "200": {
+        "A": {
+          "both_fail": 2,
+          "both_success": 97,
+          "loss": 0,
+          "n": 100,
+          "pp": 1.0,
+          "timeout_bounds_pp": [
+            1.0,
+            1.0
+          ],
+          "win": 1
+        },
+        "B": {
+          "both_fail": 2,
+          "both_success": 94,
+          "loss": 0,
+          "n": 100,
+          "pp": 4.0,
+          "timeout_bounds_pp": [
+            1.0,
+            4.0
+          ],
+          "win": 4
+        },
+        "C": {
+          "both_fail": 2,
+          "both_success": 96,
+          "loss": 0,
+          "n": 100,
+          "pp": 2.0,
+          "timeout_bounds_pp": [
+            1.0,
+            2.0
+          ],
+          "win": 2
+        }
+      },
+      "25": {
+        "A": {
+          "both_fail": 0,
+          "both_success": 15,
+          "loss": 0,
+          "n": 15,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 0,
+          "both_success": 14,
+          "loss": 0,
+          "n": 15,
+          "pp": 6.66666667,
+          "timeout_bounds_pp": [
+            0.0,
+            6.66666667
+          ],
+          "win": 1
+        },
+        "C": {
+          "both_fail": 0,
+          "both_success": 14,
+          "loss": 0,
+          "n": 15,
+          "pp": 6.66666667,
+          "timeout_bounds_pp": [
+            0.0,
+            6.66666667
+          ],
+          "win": 1
+        }
+      },
+      "50": {
+        "A": {
+          "both_fail": 0,
+          "both_success": 25,
+          "loss": 0,
+          "n": 25,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 0,
+          "both_success": 25,
+          "loss": 0,
+          "n": 25,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "C": {
+          "both_fail": 0,
+          "both_success": 25,
+          "loss": 0,
+          "n": 25,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      }
+    },
+    "issued": 1080,
+    "lost": 0,
+    "main": {
+      "A": {
+        "n": 200,
+        "success": 194
+      },
+      "B": {
+        "n": 200,
+        "success": 190
+      },
+      "C": {
+        "n": 200,
+        "success": 192
+      },
+      "D": {
+        "n": 200,
+        "success": 192
+      }
+    },
+    "main_by_age": {
+      "1-9": {
+        "A": {
+          "both_fail": 1,
+          "both_success": 17,
+          "loss": 0,
+          "n": 18,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 0,
+          "both_success": 16,
+          "loss": 1,
+          "n": 18,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            -5.55555556,
+            0.0
+          ],
+          "win": 1
+        },
+        "C": {
+          "both_fail": 0,
+          "both_success": 17,
+          "loss": 1,
+          "n": 18,
+          "pp": -5.55555556,
+          "timeout_bounds_pp": [
+            -5.55555556,
+            -5.55555556
+          ],
+          "win": 0
+        }
+      },
+      "10": {
+        "A": {
+          "both_fail": 0,
+          "both_success": 1,
+          "loss": 0,
+          "n": 1,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 0,
+          "both_success": 1,
+          "loss": 0,
+          "n": 1,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "C": {
+          "both_fail": 0,
+          "both_success": 1,
+          "loss": 0,
+          "n": 1,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      },
+      "101+": {
+        "A": {
+          "both_fail": 1,
+          "both_success": 20,
+          "loss": 0,
+          "n": 21,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 1,
+          "both_success": 18,
+          "loss": 0,
+          "n": 21,
+          "pp": 9.52380952,
+          "timeout_bounds_pp": [
+            4.76190476,
+            9.52380952
+          ],
+          "win": 2
+        },
+        "C": {
+          "both_fail": 1,
+          "both_success": 19,
+          "loss": 0,
+          "n": 21,
+          "pp": 4.76190476,
+          "timeout_bounds_pp": [
+            4.76190476,
+            4.76190476
+          ],
+          "win": 1
+        }
+      },
+      "11-25": {
+        "A": {
+          "both_fail": 1,
+          "both_success": 16,
+          "loss": 0,
+          "n": 18,
+          "pp": 5.55555556,
+          "timeout_bounds_pp": [
+            5.55555556,
+            5.55555556
+          ],
+          "win": 1
+        },
+        "B": {
+          "both_fail": 1,
+          "both_success": 16,
+          "loss": 0,
+          "n": 18,
+          "pp": 5.55555556,
+          "timeout_bounds_pp": [
+            0.0,
+            5.55555556
+          ],
+          "win": 1
+        },
+        "C": {
+          "both_fail": 1,
+          "both_success": 17,
+          "loss": 0,
+          "n": 18,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      },
+      "26-50": {
+        "A": {
+          "both_fail": 1,
+          "both_success": 22,
+          "loss": 0,
+          "n": 23,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 1,
+          "both_success": 21,
+          "loss": 0,
+          "n": 23,
+          "pp": 4.34782609,
+          "timeout_bounds_pp": [
+            0.0,
+            4.34782609
+          ],
+          "win": 1
+        },
+        "C": {
+          "both_fail": 1,
+          "both_success": 21,
+          "loss": 0,
+          "n": 23,
+          "pp": 4.34782609,
+          "timeout_bounds_pp": [
+            0.0,
+            4.34782609
+          ],
+          "win": 1
+        }
+      },
+      "51-100": {
+        "A": {
+          "both_fail": 0,
+          "both_success": 21,
+          "loss": 0,
+          "n": 21,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 0,
+          "both_success": 21,
+          "loss": 0,
+          "n": 21,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "C": {
+          "both_fail": 0,
+          "both_success": 21,
+          "loss": 0,
+          "n": 21,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      },
+      "none": {
+        "A": {
+          "both_fail": 1,
+          "both_success": 94,
+          "loss": 3,
+          "n": 98,
+          "pp": -3.06122449,
+          "timeout_bounds_pp": [
+            -3.06122449,
+            -2.04081633
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 1,
+          "both_success": 93,
+          "loss": 3,
+          "n": 98,
+          "pp": -2.04081633,
+          "timeout_bounds_pp": [
+            -3.06122449,
+            -1.02040816
+          ],
+          "win": 1
+        },
+        "C": {
+          "both_fail": 2,
+          "both_success": 93,
+          "loss": 2,
+          "n": 98,
+          "pp": -1.02040816,
+          "timeout_bounds_pp": [
+            -3.06122449,
+            0.0
+          ],
+          "win": 1
+        }
+      }
+    },
+    "main_by_stratum": {
+      "novel": {
+        "A": {
+          "both_fail": 1,
+          "both_success": 94,
+          "loss": 3,
+          "n": 98,
+          "pp": -3.06122449,
+          "timeout_bounds_pp": [
+            -3.06122449,
+            -2.04081633
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 1,
+          "both_success": 93,
+          "loss": 3,
+          "n": 98,
+          "pp": -2.04081633,
+          "timeout_bounds_pp": [
+            -3.06122449,
+            -1.02040816
+          ],
+          "win": 1
+        },
+        "C": {
+          "both_fail": 2,
+          "both_success": 93,
+          "loss": 2,
+          "n": 98,
+          "pp": -1.02040816,
+          "timeout_bounds_pp": [
+            -3.06122449,
+            0.0
+          ],
+          "win": 1
+        }
+      },
+      "reuse": {
+        "A": {
+          "both_fail": 2,
+          "both_success": 43,
+          "loss": 0,
+          "n": 45,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 1,
+          "both_success": 41,
+          "loss": 1,
+          "n": 45,
+          "pp": 2.22222222,
+          "timeout_bounds_pp": [
+            0.0,
+            2.22222222
+          ],
+          "win": 2
+        },
+        "C": {
+          "both_fail": 1,
+          "both_success": 42,
+          "loss": 1,
+          "n": 45,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 1
+        }
+      },
+      "revised": {
+        "A": {
+          "both_fail": 2,
+          "both_success": 20,
+          "loss": 0,
+          "n": 23,
+          "pp": 4.34782609,
+          "timeout_bounds_pp": [
+            4.34782609,
+            4.34782609
+          ],
+          "win": 1
+        },
+        "B": {
+          "both_fail": 2,
+          "both_success": 20,
+          "loss": 0,
+          "n": 23,
+          "pp": 4.34782609,
+          "timeout_bounds_pp": [
+            0.0,
+            4.34782609
+          ],
+          "win": 1
+        },
+        "C": {
+          "both_fail": 2,
+          "both_success": 21,
+          "loss": 0,
+          "n": 23,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      },
+      "unrelated": {
+        "A": {
+          "both_fail": 0,
+          "both_success": 34,
+          "loss": 0,
+          "n": 34,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 0,
+          "both_success": 32,
+          "loss": 0,
+          "n": 34,
+          "pp": 5.88235294,
+          "timeout_bounds_pp": [
+            0.0,
+            5.88235294
+          ],
+          "win": 2
+        },
+        "C": {
+          "both_fail": 0,
+          "both_success": 33,
+          "loss": 0,
+          "n": 34,
+          "pp": 2.94117647,
+          "timeout_bounds_pp": [
+            0.0,
+            2.94117647
+          ],
+          "win": 1
+        }
+      }
+    },
+    "main_pairs": {
+      "A": {
+        "both_fail": 5,
+        "both_success": 191,
+        "loss": 3,
+        "n": 200,
+        "pp": -1.0,
+        "timeout_bounds_pp": [
+          -1.0,
+          -0.5
+        ],
+        "win": 1
+      },
+      "B": {
+        "both_fail": 4,
+        "both_success": 186,
+        "loss": 4,
+        "n": 200,
+        "pp": 1.0,
+        "timeout_bounds_pp": [
+          -1.5,
+          1.5
+        ],
+        "win": 6
+      },
+      "C": {
+        "both_fail": 5,
+        "both_success": 189,
+        "loss": 3,
+        "n": 200,
+        "pp": 0.0,
+        "timeout_bounds_pp": [
+          -1.5,
+          0.5
+        ],
+        "win": 3
+      }
+    },
+    "planned": 1080,
+    "prefixes": {
+      "10": {
+        "A": {
+          "both_fail": 0,
+          "both_success": 9,
+          "loss": 1,
+          "n": 10,
+          "pp": -10.0,
+          "timeout_bounds_pp": [
+            -10.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 0,
+          "both_success": 9,
+          "loss": 1,
+          "n": 10,
+          "pp": -10.0,
+          "timeout_bounds_pp": [
+            -10.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "C": {
+          "both_fail": 1,
+          "both_success": 9,
+          "loss": 0,
+          "n": 10,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            -10.0,
+            10.0
+          ],
+          "win": 0
+        }
+      },
+      "100": {
+        "A": {
+          "both_fail": 3,
+          "both_success": 94,
+          "loss": 3,
+          "n": 100,
+          "pp": -3.0,
+          "timeout_bounds_pp": [
+            -3.0,
+            -2.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 2,
+          "both_success": 92,
+          "loss": 4,
+          "n": 100,
+          "pp": -2.0,
+          "timeout_bounds_pp": [
+            -4.0,
+            -1.0
+          ],
+          "win": 2
+        },
+        "C": {
+          "both_fail": 3,
+          "both_success": 93,
+          "loss": 3,
+          "n": 100,
+          "pp": -2.0,
+          "timeout_bounds_pp": [
+            -4.0,
+            -1.0
+          ],
+          "win": 1
+        }
+      },
+      "200": {
+        "A": {
+          "both_fail": 5,
+          "both_success": 191,
+          "loss": 3,
+          "n": 200,
+          "pp": -1.0,
+          "timeout_bounds_pp": [
+            -1.0,
+            -0.5
+          ],
+          "win": 1
+        },
+        "B": {
+          "both_fail": 4,
+          "both_success": 186,
+          "loss": 4,
+          "n": 200,
+          "pp": 1.0,
+          "timeout_bounds_pp": [
+            -1.5,
+            1.5
+          ],
+          "win": 6
+        },
+        "C": {
+          "both_fail": 5,
+          "both_success": 189,
+          "loss": 3,
+          "n": 200,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            -1.5,
+            0.5
+          ],
+          "win": 3
+        }
+      },
+      "25": {
+        "A": {
+          "both_fail": 0,
+          "both_success": 24,
+          "loss": 1,
+          "n": 25,
+          "pp": -4.0,
+          "timeout_bounds_pp": [
+            -4.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 0,
+          "both_success": 23,
+          "loss": 1,
+          "n": 25,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            -4.0,
+            4.0
+          ],
+          "win": 1
+        },
+        "C": {
+          "both_fail": 1,
+          "both_success": 23,
+          "loss": 0,
+          "n": 25,
+          "pp": 4.0,
+          "timeout_bounds_pp": [
+            -4.0,
+            8.0
+          ],
+          "win": 1
+        }
+      },
+      "50": {
+        "A": {
+          "both_fail": 0,
+          "both_success": 49,
+          "loss": 1,
+          "n": 50,
+          "pp": -2.0,
+          "timeout_bounds_pp": [
+            -2.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 0,
+          "both_success": 48,
+          "loss": 1,
+          "n": 50,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            -2.0,
+            2.0
+          ],
+          "win": 1
+        },
+        "C": {
+          "both_fail": 1,
+          "both_success": 48,
+          "loss": 0,
+          "n": 50,
+          "pp": 2.0,
+          "timeout_bounds_pp": [
+            -2.0,
+            4.0
+          ],
+          "win": 1
+        }
+      }
+    },
+    "probe_by_age": {
+      "1-9": {
+        "D0": {
+          "both_fail": 0,
+          "both_success": 6,
+          "loss": 0,
+          "n": 6,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D10": {
+          "both_fail": 0,
+          "both_success": 6,
+          "loss": 0,
+          "n": 6,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      },
+      "11-25": {
+        "D0": {
+          "both_fail": 0,
+          "both_success": 12,
+          "loss": 0,
+          "n": 12,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D10": {
+          "both_fail": 0,
+          "both_success": 12,
+          "loss": 0,
+          "n": 12,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      },
+      "26-50": {
+        "D0": {
+          "both_fail": 0,
+          "both_success": 7,
+          "loss": 0,
+          "n": 7,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D10": {
+          "both_fail": 0,
+          "both_success": 7,
+          "loss": 0,
+          "n": 7,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      },
+      "51-100": {
+        "D0": {
+          "both_fail": 0,
+          "both_success": 5,
+          "loss": 0,
+          "n": 5,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D10": {
+          "both_fail": 0,
+          "both_success": 5,
+          "loss": 0,
+          "n": 5,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      },
+      "none": {
+        "D0": {
+          "both_fail": 0,
+          "both_success": 10,
+          "loss": 0,
+          "n": 10,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D10": {
+          "both_fail": 0,
+          "both_success": 10,
+          "loss": 0,
+          "n": 10,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      }
+    },
+    "probe_by_stratum": {
+      "novel": {
+        "D0": {
+          "both_fail": 0,
+          "both_success": 10,
+          "loss": 0,
+          "n": 10,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D10": {
+          "both_fail": 0,
+          "both_success": 10,
+          "loss": 0,
+          "n": 10,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      },
+      "reuse": {
+        "D0": {
+          "both_fail": 0,
+          "both_success": 10,
+          "loss": 0,
+          "n": 10,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D10": {
+          "both_fail": 0,
+          "both_success": 10,
+          "loss": 0,
+          "n": 10,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      },
+      "revised": {
+        "D0": {
+          "both_fail": 0,
+          "both_success": 10,
+          "loss": 0,
+          "n": 10,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D10": {
+          "both_fail": 0,
+          "both_success": 10,
+          "loss": 0,
+          "n": 10,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      },
+      "unrelated": {
+        "D0": {
+          "both_fail": 0,
+          "both_success": 10,
+          "loss": 0,
+          "n": 10,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D10": {
+          "both_fail": 0,
+          "both_success": 10,
+          "loss": 0,
+          "n": 10,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      }
+    },
+    "probe_excluding_novel": {
+      "10": {
+        "D0": {
+          "both_fail": 0,
+          "both_success": 6,
+          "loss": 0,
+          "n": 6,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D10": {
+          "both_fail": 0,
+          "both_success": 6,
+          "loss": 0,
+          "n": 6,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      },
+      "100": {
+        "D0": {
+          "both_fail": 0,
+          "both_success": 6,
+          "loss": 0,
+          "n": 6,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D10": {
+          "both_fail": 0,
+          "both_success": 6,
+          "loss": 0,
+          "n": 6,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      },
+      "200": {
+        "D0": {
+          "both_fail": 0,
+          "both_success": 6,
+          "loss": 0,
+          "n": 6,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D10": {
+          "both_fail": 0,
+          "both_success": 6,
+          "loss": 0,
+          "n": 6,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      },
+      "25": {
+        "D0": {
+          "both_fail": 0,
+          "both_success": 6,
+          "loss": 0,
+          "n": 6,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D10": {
+          "both_fail": 0,
+          "both_success": 6,
+          "loss": 0,
+          "n": 6,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      },
+      "50": {
+        "D0": {
+          "both_fail": 0,
+          "both_success": 6,
+          "loss": 0,
+          "n": 6,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D10": {
+          "both_fail": 0,
+          "both_success": 6,
+          "loss": 0,
+          "n": 6,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      }
+    },
+    "probe_pairs": {
+      "10": {
+        "A": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "C": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D0": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D10": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      },
+      "100": {
+        "A": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "C": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D0": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D10": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      },
+      "200": {
+        "A": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "C": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D0": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D10": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      },
+      "25": {
+        "A": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "C": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D0": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D10": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      },
+      "50": {
+        "A": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "C": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D0": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "D10": {
+          "both_fail": 0,
+          "both_success": 8,
+          "loss": 0,
+          "n": 8,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        }
+      }
+    },
+    "probes": {
+      "A": {
+        "n": 40,
+        "success": 40
+      },
+      "B": {
+        "n": 40,
+        "success": 40
+      },
+      "C": {
+        "n": 40,
+        "success": 40
+      },
+      "D": {
+        "n": 40,
+        "success": 40
+      },
+      "D0": {
+        "n": 40,
+        "success": 40
+      },
+      "D10": {
+        "n": 40,
+        "success": 40
+      }
+    },
+    "quarters": {
+      "100": {
+        "A": {
+          "both_fail": 3,
+          "both_success": 45,
+          "loss": 2,
+          "n": 50,
+          "pp": -4.0,
+          "timeout_bounds_pp": [
+            -4.0,
+            -4.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 2,
+          "both_success": 44,
+          "loss": 3,
+          "n": 50,
+          "pp": -4.0,
+          "timeout_bounds_pp": [
+            -6.0,
+            -4.0
+          ],
+          "win": 1
+        },
+        "C": {
+          "both_fail": 2,
+          "both_success": 45,
+          "loss": 3,
+          "n": 50,
+          "pp": -6.0,
+          "timeout_bounds_pp": [
+            -6.0,
+            -6.0
+          ],
+          "win": 0
+        }
+      },
+      "150": {
+        "A": {
+          "both_fail": 1,
+          "both_success": 49,
+          "loss": 0,
+          "n": 50,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            0.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 1,
+          "both_success": 48,
+          "loss": 0,
+          "n": 50,
+          "pp": 2.0,
+          "timeout_bounds_pp": [
+            0.0,
+            2.0
+          ],
+          "win": 1
+        },
+        "C": {
+          "both_fail": 1,
+          "both_success": 48,
+          "loss": 0,
+          "n": 50,
+          "pp": 2.0,
+          "timeout_bounds_pp": [
+            0.0,
+            2.0
+          ],
+          "win": 1
+        }
+      },
+      "200": {
+        "A": {
+          "both_fail": 1,
+          "both_success": 48,
+          "loss": 0,
+          "n": 50,
+          "pp": 2.0,
+          "timeout_bounds_pp": [
+            2.0,
+            2.0
+          ],
+          "win": 1
+        },
+        "B": {
+          "both_fail": 1,
+          "both_success": 46,
+          "loss": 0,
+          "n": 50,
+          "pp": 6.0,
+          "timeout_bounds_pp": [
+            2.0,
+            6.0
+          ],
+          "win": 3
+        },
+        "C": {
+          "both_fail": 1,
+          "both_success": 48,
+          "loss": 0,
+          "n": 50,
+          "pp": 2.0,
+          "timeout_bounds_pp": [
+            2.0,
+            2.0
+          ],
+          "win": 1
+        }
+      },
+      "50": {
+        "A": {
+          "both_fail": 0,
+          "both_success": 49,
+          "loss": 1,
+          "n": 50,
+          "pp": -2.0,
+          "timeout_bounds_pp": [
+            -2.0,
+            0.0
+          ],
+          "win": 0
+        },
+        "B": {
+          "both_fail": 0,
+          "both_success": 48,
+          "loss": 1,
+          "n": 50,
+          "pp": 0.0,
+          "timeout_bounds_pp": [
+            -2.0,
+            2.0
+          ],
+          "win": 1
+        },
+        "C": {
+          "both_fail": 1,
+          "both_success": 48,
+          "loss": 0,
+          "n": 50,
+          "pp": 2.0,
+          "timeout_bounds_pp": [
+            -2.0,
+            4.0
+          ],
+          "win": 1
+        }
+      }
+    },
+    "rebuild": {
+      "D10": {
+        "n": 40,
+        "success": 38
+      }
+    },
+    "refusals": [
+      {
+        "arm": "D",
+        "id": "82dc235effa16388e3ae85faaa45b6d6a1e8a01adf11ed5bc2fc155a0f0d7f69",
+        "passed": 1,
+        "slot": 0,
+        "step": 68
+      }
+    ],
+    "resources": {
+      "main": {
+        "A": {
+          "actions": {
+            "browse": 1944,
+            "edit_file": 432,
+            "read_file": 1142,
+            "run_checks": 1391
+          },
+          "at_32_actions": 11,
+          "automatic_passes_before_refusal": 194,
+          "billing": {
+            "cached_input": {
+              "failures": 2274697,
+              "failures_full_only": 2274697,
+              "failures_lower": 2274697,
+              "full_only": {
+                "median": 334614.5,
+                "n": 200,
+                "p95": 605378,
+                "peak": 675949,
+                "sum": 65523051
+              },
+              "lower": 65523051,
+              "per_job": 327615.255,
+              "per_job_lower": 327615.255,
+              "per_success": 337747.68556701,
+              "per_success_lower": 337747.68556701,
+              "total": 65523051
+            },
+            "input_tokens": {
+              "failures": 2435966,
+              "failures_full_only": 2435966,
+              "failures_lower": 2435966,
+              "full_only": {
+                "median": 359826.0,
+                "n": 200,
+                "p95": 641486,
+                "peak": 719487,
+                "sum": 70364870
+              },
+              "lower": 70364870,
+              "per_job": 351824.35,
+              "per_job_lower": 351824.35,
+              "per_success": 362705.51546392,
+              "per_success_lower": 362705.51546392,
+              "total": 70364870
+            },
+            "output_tokens": {
+              "failures": 43173,
+              "failures_full_only": 43173,
+              "failures_lower": 43173,
+              "full_only": {
+                "median": 7125.5,
+                "n": 200,
+                "p95": 12238,
+                "peak": 14337,
+                "sum": 1430129
+              },
+              "lower": 1430129,
+              "per_job": 7150.645,
+              "per_job_lower": 7150.645,
+              "per_success": 7371.79896907,
+              "per_success_lower": 7371.79896907,
+              "total": 1430129
+            },
+            "reasoning_tokens": {
+              "failures": 18644,
+              "failures_full_only": 18644,
+              "failures_lower": 18644,
+              "full_only": {
+                "median": 2923.0,
+                "n": 200,
+                "p95": 5678,
+                "peak": 8364,
+                "sum": 564658
+              },
+              "lower": 564658,
+              "per_job": 2823.29,
+              "per_job_lower": 2823.29,
+              "per_success": 2910.60824742,
+              "per_success_lower": 2910.60824742,
+              "total": 564658
+            },
+            "shadow_deci_microusd": {
+              "failures": 39269508,
+              "failures_full_only": 39269508,
+              "failures_lower": 39269508,
+              "full_only": {
+                "median": 6239792.0,
+                "n": 200,
+                "p95": 10158236,
+                "peak": 11510436,
+                "sum": 1221489324
+              },
+              "lower": 1221489324,
+              "per_job": 6107446.62,
+              "per_job_lower": 6107446.62,
+              "per_success": 6296336.72164948,
+              "per_success_lower": 6296336.72164948,
+              "total": 1221489324
+            },
+            "tokens": {
+              "failures": 2479139,
+              "failures_full_only": 2479139,
+              "failures_lower": 2479139,
+              "full_only": {
+                "median": 368563.5,
+                "n": 200,
+                "p95": 654212,
+                "peak": 732796,
+                "sum": 71794999
+              },
+              "lower": 71794999,
+              "per_job": 358974.995,
+              "per_job_lower": 358974.995,
+              "per_success": 370077.31443299,
+              "per_success_lower": 370077.31443299,
+              "total": 71794999
+            }
+          },
+          "full_receipts": 200,
+          "illustrations": {
+            "0+0n": {
+              "lower_usd": 125.81332732,
+              "per_success_lower_usd": 0.64852231,
+              "total_usd": 125.81332732
+            },
+            "0+1n": {
+              "lower_usd": 225.81332732,
+              "per_success_lower_usd": 1.16398622,
+              "total_usd": 225.81332732
+            },
+            "5+0n": {
+              "lower_usd": 128.31332732,
+              "per_success_lower_usd": 0.6614089,
+              "total_usd": 128.31332732
+            },
+            "5+1n": {
+              "lower_usd": 228.31332732,
+              "per_success_lower_usd": 1.17687282,
+              "total_usd": 228.31332732
+            }
+          },
+          "n": 200,
+          "resources": {
+            "calls": {
+              "failed_sum": 159,
+              "median": 27.0,
+              "n": 200,
+              "p95": 32,
+              "peak": 32,
+              "per_observed": 24.545,
+              "per_success": 25.30412371,
+              "sum": 4909
+            },
+            "check_ms": {
+              "failed_sum": 136558,
+              "median": 18226.5,
+              "n": 200,
+              "p95": 33051,
+              "peak": 50249,
+              "per_observed": 18783.235,
+              "per_success": 19364.15979381,
+              "sum": 3756647
+            },
+            "checks_failed": {
+              "failed_sum": 6,
+              "median": 0.0,
+              "n": 200,
+              "p95": 2,
+              "peak": 3,
+              "per_observed": 0.51,
+              "per_success": 0.5257732,
+              "sum": 102
+            },
+            "close_ms": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 200,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "copy_ms": {
+              "failed_sum": 18,
+              "median": 2.0,
+              "n": 200,
+              "p95": 8,
+              "peak": 21,
+              "per_observed": 2.84,
+              "per_success": 2.92783505,
+              "sum": 568
+            },
+            "elapsed_ms": {
+              "failed_sum": 1356709,
+              "median": 221790.5,
+              "n": 200,
+              "p95": 342120,
+              "peak": 355169,
+              "per_observed": 219863.695,
+              "per_success": 226663.60309278,
+              "sum": 43972739
+            },
+            "extra_runs": {
+              "failed_sum": 46,
+              "median": 6.0,
+              "n": 200,
+              "p95": 10,
+              "peak": 11,
+              "per_observed": 6.2,
+              "per_success": 6.39175258,
+              "sum": 1240
+            },
+            "files": {
+              "failed_sum": 7,
+              "median": 1.0,
+              "n": 200,
+              "p95": 2,
+              "peak": 4,
+              "per_observed": 1.175,
+              "per_success": 1.21134021,
+              "sum": 235
+            },
+            "judge_ms": {
+              "failed_sum": 29239,
+              "median": 4968.0,
+              "n": 200,
+              "p95": 7324,
+              "peak": 12480,
+              "per_observed": 5296.74,
+              "per_success": 5460.55670103,
+              "sum": 1059348
+            },
+            "lines": {
+              "failed_sum": 134,
+              "median": 29.0,
+              "n": 200,
+              "p95": 87,
+              "peak": 198,
+              "per_observed": 37.46,
+              "per_success": 38.6185567,
+              "sum": 7492
+            },
+            "mem_args": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 200,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "mem_calls": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 200,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "mem_ms": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 200,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "mem_out": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 200,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "model_span_ms": {
+              "failed_sum": 1343426,
+              "median": 219294.5,
+              "n": 200,
+              "p95": 338937,
+              "peak": 352811,
+              "per_observed": 216441.375,
+              "per_success": 223135.43814433,
+              "sum": 43288275
+            },
+            "profile_bytes": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 200,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "queue_ms": {
+              "failed_sum": 31,
+              "median": 5.0,
+              "n": 200,
+              "p95": 12,
+              "peak": 56,
+              "per_observed": 6.65,
+              "per_success": 6.8556701,
+              "sum": 1330
+            },
+            "receipts": {
+              "failed_sum": 165,
+              "median": 28.0,
+              "n": 200,
+              "p95": 33,
+              "peak": 33,
+              "per_observed": 25.55,
+              "per_success": 26.34020619,
+              "sum": 5110
+            },
+            "setup_ms": {
+              "failed_sum": 1,
+              "median": 0.0,
+              "n": 200,
+              "p95": 1,
+              "peak": 3,
+              "per_observed": 0.2,
+              "per_success": 0.20618557,
+              "sum": 40
+            },
+            "tool_errors": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 200,
+              "p95": 0,
+              "peak": 1,
+              "per_observed": 0.015,
+              "per_success": 0.01546392,
+              "sum": 3
+            },
+            "working_bytes": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 200,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "writes": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 200,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            }
+          },
+          "span_ms": 72938040,
+          "statuses": {
+            "judged": 200
+          },
+          "success": 194,
+          "visible_over_360s": 0
+        },
+        "B": {
+          "actions": {
+            "browse": 1517,
+            "edit_file": 451,
+            "handoff_edit": 409,
+            "handoff_read": 234,
+            "handoff_search": 700,
+            "handoff_section": 180,
+            "handoff_write": 1,
+            "intermediate_only_edit": 3,
+            "read_file": 1009,
+            "run_checks": 1515
+          },
+          "at_32_actions": 57,
+          "automatic_passes_before_refusal": 190,
+          "billing": {
+            "cached_input": {
+              "failures": null,
+              "failures_full_only": 3183082,
+              "failures_lower": 5934897,
+              "full_only": {
+                "median": 584580,
+                "n": 195,
+                "p95": 893113,
+                "peak": 1052992,
+                "sum": 113541472
+              },
+              "lower": 116293287,
+              "per_job": null,
+              "per_job_lower": 581466.435,
+              "per_success": null,
+              "per_success_lower": 612069.93157895,
+              "total": null
+            },
+            "input_tokens": {
+              "failures": null,
+              "failures_full_only": 3354409,
+              "failures_lower": 6287629,
+              "full_only": {
+                "median": 616539,
+                "n": 195,
+                "p95": 938560,
+                "peak": 1105050,
+                "sum": 119940023
+              },
+              "lower": 122873243,
+              "per_job": null,
+              "per_job_lower": 614366.215,
+              "per_success": null,
+              "per_success_lower": 646701.27894737,
+              "total": null
+            },
+            "output_tokens": {
+              "failures": null,
+              "failures_full_only": 44850,
+              "failures_lower": 103344,
+              "full_only": {
+                "median": 9412,
+                "n": 195,
+                "p95": 12962,
+                "peak": 13824,
+                "sum": 1773614
+              },
+              "lower": 1832108,
+              "per_job": null,
+              "per_job_lower": 9160.54,
+              "per_success": null,
+              "per_success_lower": 9642.67368421,
+              "total": null
+            },
+            "reasoning_tokens": {
+              "failures": null,
+              "failures_full_only": 15933,
+              "failures_lower": 38020,
+              "full_only": {
+                "median": 2832,
+                "n": 195,
+                "p95": 5436,
+                "peak": 6442,
+                "sum": 569737
+              },
+              "lower": 591824,
+              "per_job": null,
+              "per_job_lower": 2959.12,
+              "per_success": null,
+              "per_success_lower": 3114.86315789,
+              "total": null
+            },
+            "shadow_deci_microusd": {
+              "failures": null,
+              "failures_full_only": 44378488,
+              "failures_lower": 93295748,
+              "full_only": {
+                "median": 8667628,
+                "n": 195,
+                "p95": 11866868,
+                "peak": 13451008,
+                "sum": 1675495568
+              },
+              "lower": 1724412828,
+              "per_job": null,
+              "per_job_lower": 8622064.14,
+              "per_success": null,
+              "per_success_lower": 9075856.98947368,
+              "total": null
+            },
+            "tokens": {
+              "failures": null,
+              "failures_full_only": 3399259,
+              "failures_lower": 6390973,
+              "full_only": {
+                "median": 624711,
+                "n": 195,
+                "p95": 951242,
+                "peak": 1117736,
+                "sum": 121713637
+              },
+              "lower": 124705351,
+              "per_job": null,
+              "per_job_lower": 623526.755,
+              "per_success": null,
+              "per_success_lower": 656343.95263158,
+              "total": null
+            }
+          },
+          "full_receipts": 195,
+          "illustrations": {
+            "0+0n": {
+              "lower_usd": 177.09439447,
+              "per_success_lower_usd": 0.93207576,
+              "total_usd": null
+            },
+            "0+1n": {
+              "lower_usd": 277.09439447,
+              "per_success_lower_usd": 1.45839155,
+              "total_usd": null
+            },
+            "5+0n": {
+              "lower_usd": 179.59439447,
+              "per_success_lower_usd": 0.94523366,
+              "total_usd": null
+            },
+            "5+1n": {
+              "lower_usd": 279.59439447,
+              "per_success_lower_usd": 1.47154944,
+              "total_usd": null
+            }
+          },
+          "n": 200,
+          "resources": {
+            "calls": {
+              "failed_sum": 308,
+              "median": 31.0,
+              "n": 200,
+              "p95": 32,
+              "peak": 32,
+              "per_observed": 30.08,
+              "per_success": 31.66315789,
+              "sum": 6016
+            },
+            "check_ms": {
+              "failed_sum": 261798,
+              "median": 22618.5,
+              "n": 200,
+              "p95": 46891,
+              "peak": 81341,
+              "per_observed": 24978.995,
+              "per_success": 26293.67894737,
+              "sum": 4995799
+            },
+            "checks_failed": {
+              "failed_sum": 8,
+              "median": 0.0,
+              "n": 200,
+              "p95": 2,
+              "peak": 2,
+              "per_observed": 0.605,
+              "per_success": 0.63684211,
+              "sum": 121
+            },
+            "close_ms": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 200,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "copy_ms": {
+              "failed_sum": 152,
+              "median": 15.0,
+              "n": 200,
+              "p95": 28,
+              "peak": 45,
+              "per_observed": 16.14,
+              "per_success": 16.98947368,
+              "sum": 3228
+            },
+            "elapsed_ms": {
+              "failed_sum": 3166092,
+              "median": 288833.0,
+              "n": 200,
+              "p95": 356482,
+              "peak": 360212,
+              "per_observed": 279186.7,
+              "per_success": 293880.73684211,
+              "sum": 55837340
+            },
+            "extra_runs": {
+              "failed_sum": 72,
+              "median": 7.0,
+              "n": 200,
+              "p95": 10,
+              "peak": 12,
+              "per_observed": 7.14,
+              "per_success": 7.51578947,
+              "sum": 1428
+            },
+            "files": {
+              "failed_sum": 12,
+              "median": 1.0,
+              "n": 200,
+              "p95": 2,
+              "peak": 4,
+              "per_observed": 1.18,
+              "per_success": 1.24210526,
+              "sum": 236
+            },
+            "judge_ms": {
+              "failed_sum": 24676,
+              "median": 4921,
+              "n": 195,
+              "p95": 7582,
+              "peak": 12772,
+              "per_observed": 5322.24615385,
+              "per_success": 5462.30526316,
+              "sum": 1037838
+            },
+            "lines": {
+              "failed_sum": 599,
+              "median": 36.0,
+              "n": 200,
+              "p95": 123,
+              "peak": 206,
+              "per_observed": 45.675,
+              "per_success": 48.07894737,
+              "sum": 9135
+            },
+            "mem_args": {
+              "failed_sum": 23031,
+              "median": 2549.5,
+              "n": 200,
+              "p95": 3176,
+              "peak": 3928,
+              "per_observed": 2537.655,
+              "per_success": 2671.21578947,
+              "sum": 507531
+            },
+            "mem_calls": {
+              "failed_sum": 72,
+              "median": 8.0,
+              "n": 200,
+              "p95": 10,
+              "peak": 12,
+              "per_observed": 7.62,
+              "per_success": 8.02105263,
+              "sum": 1524
+            },
+            "mem_ms": {
+              "failed_sum": 831,
+              "median": 86.0,
+              "n": 200,
+              "p95": 158,
+              "peak": 3494,
+              "per_observed": 119.75,
+              "per_success": 126.05263158,
+              "sum": 23950
+            },
+            "mem_out": {
+              "failed_sum": 272273,
+              "median": 25916.0,
+              "n": 200,
+              "p95": 69525,
+              "peak": 251463,
+              "per_observed": 30492.19,
+              "per_success": 32097.04210526,
+              "sum": 6098438
+            },
+            "model_span_ms": {
+              "failed_sum": 3142191,
+              "median": 284720.0,
+              "n": 200,
+              "p95": 353950,
+              "peak": 358076,
+              "per_observed": 274952.4,
+              "per_success": 289423.57894737,
+              "sum": 54990480
+            },
+            "profile_bytes": {
+              "failed_sum": 1816311,
+              "median": 151623.0,
+              "n": 200,
+              "p95": 286739,
+              "peak": 302577,
+              "per_observed": 151198.715,
+              "per_success": 159156.54210526,
+              "sum": 30239743
+            },
+            "queue_ms": {
+              "failed_sum": 63,
+              "median": 6.0,
+              "n": 200,
+              "p95": 18,
+              "peak": 61,
+              "per_observed": 7.565,
+              "per_success": 7.96315789,
+              "sum": 1513
+            },
+            "receipts": {
+              "failed_sum": 313,
+              "median": 32.0,
+              "n": 200,
+              "p95": 33,
+              "peak": 33,
+              "per_observed": 31.055,
+              "per_success": 32.68947368,
+              "sum": 6211
+            },
+            "setup_ms": {
+              "failed_sum": 31,
+              "median": 3.0,
+              "n": 200,
+              "p95": 7,
+              "peak": 32,
+              "per_observed": 3.975,
+              "per_success": 4.18421053,
+              "sum": 795
+            },
+            "tool_errors": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 200,
+              "p95": 0,
+              "peak": 1,
+              "per_observed": 0.015,
+              "per_success": 0.01578947,
+              "sum": 3
+            },
+            "working_bytes": {
+              "failed_sum": 1816311,
+              "median": 151623.0,
+              "n": 200,
+              "p95": 286739,
+              "peak": 302577,
+              "per_observed": 151198.715,
+              "per_success": 159156.54210526,
+              "sum": 30239743
+            },
+            "writes": {
+              "failed_sum": 27,
+              "median": 3.0,
+              "n": 200,
+              "p95": 4,
+              "peak": 5,
+              "per_observed": 2.95,
+              "per_success": 3.10526316,
+              "sum": 590
+            }
+          },
+          "span_ms": 72987349,
+          "statuses": {
+            "judged": 195,
+            "timeout": 5
+          },
+          "success": 190,
+          "visible_over_360s": 5
+        },
+        "C": {
+          "actions": {
+            "browse": 1710,
+            "c_hits": 1240,
+            "edit_file": 443,
+            "intermediate_only_edit": 10,
+            "mempalace_add_drawer": 210,
+            "mempalace_add_drawer_error": 4,
+            "mempalace_get_drawer": 234,
+            "mempalace_search": 251,
+            "mempalace_update_drawer": 2,
+            "read_file": 1129,
+            "run_checks": 1789
+          },
+          "at_32_actions": 15,
+          "automatic_passes_before_refusal": 192,
+          "billing": {
+            "cached_input": {
+              "failures": null,
+              "failures_full_only": 2546742,
+              "failures_lower": 4547378,
+              "full_only": {
+                "median": 518082,
+                "n": 197,
+                "p95": 661540,
+                "peak": 832081,
+                "sum": 97325115
+              },
+              "lower": 99325751,
+              "per_job": null,
+              "per_job_lower": 496628.755,
+              "per_success": null,
+              "per_success_lower": 517321.61979167,
+              "total": null
+            },
+            "input_tokens": {
+              "failures": null,
+              "failures_full_only": 2700296,
+              "failures_lower": 4822291,
+              "full_only": {
+                "median": 550699,
+                "n": 197,
+                "p95": 700329,
+                "peak": 877115,
+                "sum": 103256415
+              },
+              "lower": 105378410,
+              "per_job": null,
+              "per_job_lower": 526892.05,
+              "per_success": null,
+              "per_success_lower": 548845.88541667,
+              "total": null
+            },
+            "output_tokens": {
+              "failures": null,
+              "failures_full_only": 44689,
+              "failures_lower": 82415,
+              "full_only": {
+                "median": 9573,
+                "n": 197,
+                "p95": 12443,
+                "peak": 13178,
+                "sum": 1825711
+              },
+              "lower": 1863437,
+              "per_job": null,
+              "per_job_lower": 9317.185,
+              "per_success": null,
+              "per_success_lower": 9705.40104167,
+              "total": null
+            },
+            "reasoning_tokens": {
+              "failures": null,
+              "failures_full_only": 14364,
+              "failures_lower": 29850,
+              "full_only": {
+                "median": 3094,
+                "n": 197,
+                "p95": 5509,
+                "peak": 6383,
+                "sum": 596837
+              },
+              "lower": 612323,
+              "per_job": null,
+              "per_job_lower": 3061.615,
+              "per_success": null,
+              "per_success_lower": 3189.18229167,
+              "total": null
+            },
+            "shadow_deci_microusd": {
+              "failures": null,
+              "failures_full_only": 40346888,
+              "failures_lower": 73148552,
+              "full_only": {
+                "median": 8446888,
+                "n": 197,
+                "p95": 10445420,
+                "peak": 12202244,
+                "sum": 1594088860
+              },
+              "lower": 1626890524,
+              "per_job": null,
+              "per_job_lower": 8134452.62,
+              "per_success": null,
+              "per_success_lower": 8473388.14583333,
+              "total": null
+            },
+            "tokens": {
+              "failures": null,
+              "failures_full_only": 2744985,
+              "failures_lower": 4904706,
+              "full_only": {
+                "median": 559716,
+                "n": 197,
+                "p95": 710636,
+                "peak": 890293,
+                "sum": 105082126
+              },
+              "lower": 107241847,
+              "per_job": null,
+              "per_job_lower": 536209.235,
+              "per_success": null,
+              "per_success_lower": 558551.28645833,
+              "total": null
+            }
+          },
+          "full_receipts": 197,
+          "illustrations": {
+            "0+0n": {
+              "lower_usd": 167.63241282,
+              "per_success_lower_usd": 0.87308548,
+              "total_usd": null
+            },
+            "0+1n": {
+              "lower_usd": 267.63241282,
+              "per_success_lower_usd": 1.39391882,
+              "total_usd": null
+            },
+            "5+0n": {
+              "lower_usd": 170.13241282,
+              "per_success_lower_usd": 0.88610632,
+              "total_usd": null
+            },
+            "5+1n": {
+              "lower_usd": 270.13241282,
+              "per_success_lower_usd": 1.40693965,
+              "total_usd": null
+            }
+          },
+          "n": 200,
+          "resources": {
+            "calls": {
+              "failed_sum": 239,
+              "median": 30.0,
+              "n": 200,
+              "p95": 32,
+              "peak": 32,
+              "per_observed": 28.84,
+              "per_success": 30.04166667,
+              "sum": 5768
+            },
+            "check_ms": {
+              "failed_sum": 237021,
+              "median": 28684.5,
+              "n": 200,
+              "p95": 52707,
+              "peak": 77345,
+              "per_observed": 30224.555,
+              "per_success": 31483.91145833,
+              "sum": 6044911
+            },
+            "checks_failed": {
+              "failed_sum": 5,
+              "median": 0.0,
+              "n": 200,
+              "p95": 2,
+              "peak": 4,
+              "per_observed": 0.61,
+              "per_success": 0.63541667,
+              "sum": 122
+            },
+            "close_ms": {
+              "failed_sum": 2505,
+              "median": 290.5,
+              "n": 200,
+              "p95": 367,
+              "peak": 732,
+              "per_observed": 301.53,
+              "per_success": 314.09375,
+              "sum": 60306
+            },
+            "copy_ms": {
+              "failed_sum": 775,
+              "median": 100.0,
+              "n": 200,
+              "p95": 135,
+              "peak": 1091,
+              "per_observed": 106.95,
+              "per_success": 111.40625,
+              "sum": 21390
+            },
+            "elapsed_ms": {
+              "failed_sum": 2545639,
+              "median": 318711.5,
+              "n": 200,
+              "p95": 354834,
+              "peak": 360829,
+              "per_observed": 296601.625,
+              "per_success": 308960.02604167,
+              "sum": 59320325
+            },
+            "extra_runs": {
+              "failed_sum": 70,
+              "median": 8.0,
+              "n": 200,
+              "p95": 11,
+              "peak": 12,
+              "per_observed": 8.135,
+              "per_success": 8.47395833,
+              "sum": 1627
+            },
+            "files": {
+              "failed_sum": 9,
+              "median": 1.0,
+              "n": 200,
+              "p95": 2,
+              "peak": 5,
+              "per_observed": 1.175,
+              "per_success": 1.22395833,
+              "sum": 235
+            },
+            "judge_ms": {
+              "failed_sum": 26001,
+              "median": 4983,
+              "n": 197,
+              "p95": 7766,
+              "peak": 10483,
+              "per_observed": 5382.2284264,
+              "per_success": 5522.390625,
+              "sum": 1060299
+            },
+            "lines": {
+              "failed_sum": 469,
+              "median": 39.5,
+              "n": 200,
+              "p95": 124,
+              "peak": 196,
+              "per_observed": 47.45,
+              "per_success": 49.42708333,
+              "sum": 9490
+            },
+            "mem_args": {
+              "failed_sum": 11560,
+              "median": 1495.0,
+              "n": 200,
+              "p95": 2269,
+              "peak": 2756,
+              "per_observed": 1561.615,
+              "per_success": 1626.68229167,
+              "sum": 312323
+            },
+            "mem_calls": {
+              "failed_sum": 27,
+              "median": 3.0,
+              "n": 200,
+              "p95": 5,
+              "peak": 6,
+              "per_observed": 3.485,
+              "per_success": 3.63020833,
+              "sum": 697
+            },
+            "mem_ms": {
+              "failed_sum": 13567,
+              "median": 1734.0,
+              "n": 200,
+              "p95": 2713,
+              "peak": 4398,
+              "per_observed": 1853.76,
+              "per_success": 1931.0,
+              "sum": 370752
+            },
+            "mem_out": {
+              "failed_sum": 92132,
+              "median": 10350.0,
+              "n": 200,
+              "p95": 19804,
+              "peak": 28790,
+              "per_observed": 12427.12,
+              "per_success": 12944.91666667,
+              "sum": 2485424
+            },
+            "model_span_ms": {
+              "failed_sum": 2410428,
+              "median": 298372.0,
+              "n": 200,
+              "p95": 341102,
+              "peak": 348746,
+              "per_observed": 281896.71,
+              "per_success": 293642.40625,
+              "sum": 56379342
+            },
+            "profile_bytes": {
+              "failed_sum": 16070865,
+              "median": 2137776.0,
+              "n": 200,
+              "p95": 3628720,
+              "peak": 3780272,
+              "per_observed": 2120549.645,
+              "per_success": 2208905.88020833,
+              "sum": 424109929
+            },
+            "queue_ms": {
+              "failed_sum": 51,
+              "median": 6.0,
+              "n": 200,
+              "p95": 15,
+              "peak": 39,
+              "per_observed": 7.43,
+              "per_success": 7.73958333,
+              "sum": 1486
+            },
+            "receipts": {
+              "failed_sum": 244,
+              "median": 31.0,
+              "n": 200,
+              "p95": 33,
+              "peak": 33,
+              "per_observed": 29.83,
+              "per_success": 31.07291667,
+              "sum": 5966
+            },
+            "setup_ms": {
+              "failed_sum": 79535,
+              "median": 10375.0,
+              "n": 200,
+              "p95": 11194,
+              "peak": 12971,
+              "per_observed": 10252.5,
+              "per_success": 10679.6875,
+              "sum": 2050500
+            },
+            "tool_errors": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 200,
+              "p95": 0,
+              "peak": 1,
+              "per_observed": 0.03,
+              "per_success": 0.03125,
+              "sum": 6
+            },
+            "working_bytes": {
+              "failed_sum": 16070865,
+              "median": 2137776.0,
+              "n": 200,
+              "p95": 3628720,
+              "peak": 3780272,
+              "per_observed": 2120549.645,
+              "per_success": 2208905.88020833,
+              "sum": 424109929
+            },
+            "writes": {
+              "failed_sum": 8,
+              "median": 1.0,
+              "n": 200,
+              "p95": 1,
+              "peak": 2,
+              "per_observed": 1.04,
+              "per_success": 1.08333333,
+              "sum": 208
+            }
+          },
+          "span_ms": 73001545,
+          "statuses": {
+            "judged": 197,
+            "timeout": 3
+          },
+          "success": 192,
+          "visible_over_360s": 5
+        },
+        "D": {
+          "actions": {
+            "browse": 1696,
+            "claim_recheck": 1261,
+            "claim_use": 166,
+            "continuum_context": 319,
+            "continuum_project": 200,
+            "continuum_recall": 204,
+            "continuum_recall_error": 1,
+            "continuum_remember": 202,
+            "edit_file": 427,
+            "empty_matches": 94,
+            "intermediate_only_edit": 2,
+            "read_file": 1098,
+            "run_checks": 1319,
+            "sha_other": 6,
+            "sha_unmapped": 1,
+            "sha_visible": 195
+          },
+          "at_32_actions": 18,
+          "automatic_passes_before_refusal": 193,
+          "billing": {
+            "cached_input": {
+              "failures": null,
+              "failures_full_only": 3584875,
+              "failures_lower": 4299658,
+              "full_only": {
+                "median": 431981,
+                "n": 199,
+                "p95": 630464,
+                "peak": 824549,
+                "sum": 82151370
+              },
+              "lower": 82866153,
+              "per_job": null,
+              "per_job_lower": 414330.765,
+              "per_success": null,
+              "per_success_lower": 431594.546875,
+              "total": null
+            },
+            "input_tokens": {
+              "failures": null,
+              "failures_full_only": 3812848,
+              "failures_lower": 4573707,
+              "full_only": {
+                "median": 460758,
+                "n": 199,
+                "p95": 667832,
+                "peak": 870414,
+                "sum": 87579978
+              },
+              "lower": 88340837,
+              "per_job": null,
+              "per_job_lower": 441704.185,
+              "per_success": null,
+              "per_success_lower": 460108.52604167,
+              "total": null
+            },
+            "output_tokens": {
+              "failures": null,
+              "failures_full_only": 61918,
+              "failures_lower": 75142,
+              "full_only": {
+                "median": 7782,
+                "n": 199,
+                "p95": 11728,
+                "peak": 13420,
+                "sum": 1530534
+              },
+              "lower": 1543758,
+              "per_job": null,
+              "per_job_lower": 7718.79,
+              "per_success": null,
+              "per_success_lower": 8040.40625,
+              "total": null
+            },
+            "reasoning_tokens": {
+              "failures": null,
+              "failures_full_only": 22433,
+              "failures_lower": 27294,
+              "full_only": {
+                "median": 2691,
+                "n": 199,
+                "p95": 5378,
+                "peak": 6692,
+                "sum": 546367
+              },
+              "lower": 551228,
+              "per_job": null,
+              "per_job_lower": 2756.14,
+              "per_success": null,
+              "per_success_lower": 2870.97916667,
+              "total": null
+            },
+            "shadow_deci_microusd": {
+              "failures": null,
+              "failures_full_only": 57344540,
+              "failures_lower": 69179352,
+              "full_only": {
+                "median": 7110324,
+                "n": 199,
+                "p95": 10292980,
+                "peak": 12335396,
+                "sum": 1375107720
+              },
+              "lower": 1386942532,
+              "per_job": null,
+              "per_job_lower": 6934712.66,
+              "per_success": null,
+              "per_success_lower": 7223659.02083333,
+              "total": null
+            },
+            "tokens": {
+              "failures": null,
+              "failures_full_only": 3874766,
+              "failures_lower": 4648849,
+              "full_only": {
+                "median": 469805,
+                "n": 199,
+                "p95": 678868,
+                "peak": 883834,
+                "sum": 89110512
+              },
+              "lower": 89884595,
+              "per_job": null,
+              "per_job_lower": 449422.975,
+              "per_success": null,
+              "per_success_lower": 468148.93229167,
+              "total": null
+            }
+          },
+          "full_receipts": 199,
+          "illustrations": {
+            "0+0n": {
+              "lower_usd": 142.76896637,
+              "per_success_lower_usd": 0.74358837,
+              "total_usd": null
+            },
+            "0+1n": {
+              "lower_usd": 242.76896637,
+              "per_success_lower_usd": 1.2644217,
+              "total_usd": null
+            },
+            "5+0n": {
+              "lower_usd": 145.26896637,
+              "per_success_lower_usd": 0.7566092,
+              "total_usd": null
+            },
+            "5+1n": {
+              "lower_usd": 245.26896637,
+              "per_success_lower_usd": 1.27744253,
+              "total_usd": null
+            }
+          },
+          "n": 200,
+          "resources": {
+            "calls": {
+              "failed_sum": 235,
+              "median": 29.0,
+              "n": 200,
+              "p95": 32,
+              "peak": 32,
+              "per_observed": 27.325,
+              "per_success": 28.46354167,
+              "sum": 5465
+            },
+            "check_ms": {
+              "failed_sum": 151452,
+              "median": 17229.0,
+              "n": 200,
+              "p95": 29329,
+              "peak": 39476,
+              "per_observed": 17890.885,
+              "per_success": 18636.33854167,
+              "sum": 3578177
+            },
+            "checks_failed": {
+              "failed_sum": 9,
+              "median": 0.0,
+              "n": 200,
+              "p95": 2,
+              "peak": 4,
+              "per_observed": 0.545,
+              "per_success": 0.56770833,
+              "sum": 109
+            },
+            "close_ms": {
+              "failed_sum": 2173,
+              "median": 236.5,
+              "n": 200,
+              "p95": 333,
+              "peak": 897,
+              "per_observed": 246.15,
+              "per_success": 256.40625,
+              "sum": 49230
+            },
+            "copy_ms": {
+              "failed_sum": 510,
+              "median": 61.0,
+              "n": 200,
+              "p95": 105,
+              "peak": 127,
+              "per_observed": 63.265,
+              "per_success": 65.90104167,
+              "sum": 12653
+            },
+            "elapsed_ms": {
+              "failed_sum": 2288603,
+              "median": 248519.5,
+              "n": 200,
+              "p95": 345818,
+              "peak": 360798,
+              "per_observed": 244482.79,
+              "per_success": 254669.57291667,
+              "sum": 48896558
+            },
+            "extra_runs": {
+              "failed_sum": 58,
+              "median": 6.0,
+              "n": 200,
+              "p95": 9,
+              "peak": 10,
+              "per_observed": 6.07,
+              "per_success": 6.32291667,
+              "sum": 1214
+            },
+            "files": {
+              "failed_sum": 10,
+              "median": 1.0,
+              "n": 200,
+              "p95": 2,
+              "peak": 4,
+              "per_observed": 1.165,
+              "per_success": 1.21354167,
+              "sum": 233
+            },
+            "judge_ms": {
+              "failed_sum": 33394,
+              "median": 4997,
+              "n": 199,
+              "p95": 7125,
+              "peak": 12693,
+              "per_observed": 5309.15577889,
+              "per_success": 5502.71875,
+              "sum": 1056522
+            },
+            "lines": {
+              "failed_sum": 414,
+              "median": 30.0,
+              "n": 200,
+              "p95": 93,
+              "peak": 173,
+              "per_observed": 37.44,
+              "per_success": 39.0,
+              "sum": 7488
+            },
+            "mem_args": {
+              "failed_sum": 18135,
+              "median": 2489.0,
+              "n": 200,
+              "p95": 2876,
+              "peak": 3840,
+              "per_observed": 2475.125,
+              "per_success": 2578.25520833,
+              "sum": 495025
+            },
+            "mem_calls": {
+              "failed_sum": 33,
+              "median": 5.0,
+              "n": 200,
+              "p95": 5,
+              "peak": 6,
+              "per_observed": 4.625,
+              "per_success": 4.81770833,
+              "sum": 925
+            },
+            "mem_ms": {
+              "failed_sum": 2962,
+              "median": 363.0,
+              "n": 200,
+              "p95": 520,
+              "peak": 2239,
+              "per_observed": 403.07,
+              "per_success": 419.86458333,
+              "sum": 80614
+            },
+            "mem_out": {
+              "failed_sum": 79692,
+              "median": 11099.0,
+              "n": 200,
+              "p95": 15619,
+              "peak": 17957,
+              "per_observed": 11102.145,
+              "per_success": 11564.734375,
+              "sum": 2220429
+            },
+            "model_span_ms": {
+              "failed_sum": 2161264,
+              "median": 238146.5,
+              "n": 200,
+              "p95": 333226,
+              "peak": 350271,
+              "per_observed": 232385.705,
+              "per_success": 242068.44270833,
+              "sum": 46477141
+            },
+            "profile_bytes": {
+              "failed_sum": 39960576,
+              "median": 5967872.0,
+              "n": 200,
+              "p95": 11128832,
+              "peak": 11714560,
+              "per_observed": 5954560.0,
+              "per_success": 6202666.66666667,
+              "sum": 1190912000
+            },
+            "queue_ms": {
+              "failed_sum": 50,
+              "median": 6.0,
+              "n": 200,
+              "p95": 16,
+              "peak": 58,
+              "per_observed": 7.185,
+              "per_success": 7.484375,
+              "sum": 1437
+            },
+            "receipts": {
+              "failed_sum": 242,
+              "median": 30.0,
+              "n": 200,
+              "p95": 33,
+              "peak": 33,
+              "per_observed": 28.32,
+              "per_success": 29.5,
+              "sum": 5664
+            },
+            "setup_ms": {
+              "failed_sum": 58868,
+              "median": 7686.0,
+              "n": 200,
+              "p95": 8405,
+              "peak": 10703,
+              "per_observed": 7595.82,
+              "per_success": 7912.3125,
+              "sum": 1519164
+            },
+            "tool_errors": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 200,
+              "p95": 0,
+              "peak": 1,
+              "per_observed": 0.02,
+              "per_success": 0.02083333,
+              "sum": 4
+            },
+            "working_bytes": {
+              "failed_sum": 39960576,
+              "median": 5967872.0,
+              "n": 200,
+              "p95": 11128832,
+              "peak": 11714560,
+              "per_observed": 5954560.0,
+              "per_success": 6202666.66666667,
+              "sum": 1190912000
+            },
+            "writes": {
+              "failed_sum": 8,
+              "median": 1.0,
+              "n": 200,
+              "p95": 1,
+              "peak": 2,
+              "per_observed": 1.01,
+              "per_success": 1.05208333,
+              "sum": 202
+            }
+          },
+          "span_ms": 72942704,
+          "statuses": {
+            "judged": 198,
+            "refused": 1,
+            "timeout": 1
+          },
+          "success": 192,
+          "visible_over_360s": 1
+        }
+      },
+      "probe": {
+        "A": {
+          "actions": {
+            "browse": 309,
+            "edit_file": 44,
+            "read_file": 142,
+            "run_checks": 195
+          },
+          "at_32_actions": 0,
+          "automatic_passes_before_refusal": 40,
+          "billing": {
+            "cached_input": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 105643.5,
+                "n": 40,
+                "p95": 310633,
+                "peak": 412506,
+                "sum": 5225745
+              },
+              "lower": 5225745,
+              "per_job": 130643.625,
+              "per_job_lower": 130643.625,
+              "per_success": 130643.625,
+              "per_success_lower": 130643.625,
+              "total": 5225745
+            },
+            "input_tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 116813.5,
+                "n": 40,
+                "p95": 333978,
+                "peak": 437116,
+                "sum": 5714435
+              },
+              "lower": 5714435,
+              "per_job": 142860.875,
+              "per_job_lower": 142860.875,
+              "per_success": 142860.875,
+              "per_success_lower": 142860.875,
+              "total": 5714435
+            },
+            "output_tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 2904.5,
+                "n": 40,
+                "p95": 7252,
+                "peak": 7422,
+                "sum": 129548
+              },
+              "lower": 129548,
+              "per_job": 3238.7,
+              "per_job_lower": 3238.7,
+              "per_success": 3238.7,
+              "per_success_lower": 3238.7,
+              "total": 129548
+            },
+            "reasoning_tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 769.5,
+                "n": 40,
+                "p95": 3070,
+                "peak": 3814,
+                "sum": 44931
+              },
+              "lower": 44931,
+              "per_job": 1123.275,
+              "per_job_lower": 1123.275,
+              "per_success": 1123.275,
+              "per_success_lower": 1123.275,
+              "total": 44931
+            },
+            "shadow_deci_microusd": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 2427304.0,
+                "n": 40,
+                "p95": 6078932,
+                "peak": 6524024,
+                "sum": 111817380
+              },
+              "lower": 111817380,
+              "per_job": 2795434.5,
+              "per_job_lower": 2795434.5,
+              "per_success": 2795434.5,
+              "per_success_lower": 2795434.5,
+              "total": 111817380
+            },
+            "tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 120160.5,
+                "n": 40,
+                "p95": 341400,
+                "peak": 444379,
+                "sum": 5843983
+              },
+              "lower": 5843983,
+              "per_job": 146099.575,
+              "per_job_lower": 146099.575,
+              "per_success": 146099.575,
+              "per_success_lower": 146099.575,
+              "total": 5843983
+            }
+          },
+          "full_receipts": 40,
+          "illustrations": {
+            "0+0n": {
+              "lower_usd": 11.57650367,
+              "per_success_lower_usd": 0.28941259,
+              "total_usd": 11.57650367
+            },
+            "0+1n": {
+              "lower_usd": 31.57650367,
+              "per_success_lower_usd": 0.78941259,
+              "total_usd": 31.57650367
+            },
+            "5+0n": {
+              "lower_usd": 14.07650367,
+              "per_success_lower_usd": 0.35191259,
+              "total_usd": 14.07650367
+            },
+            "5+1n": {
+              "lower_usd": 34.07650367,
+              "per_success_lower_usd": 0.85191259,
+              "total_usd": 34.07650367
+            }
+          },
+          "n": 40,
+          "resources": {
+            "calls": {
+              "failed_sum": 0,
+              "median": 16.5,
+              "n": 40,
+              "p95": 26,
+              "peak": 30,
+              "per_observed": 17.25,
+              "per_success": 17.25,
+              "sum": 690
+            },
+            "check_ms": {
+              "failed_sum": 0,
+              "median": 11755.0,
+              "n": 40,
+              "p95": 22282,
+              "peak": 25467,
+              "per_observed": 12484.0,
+              "per_success": 12484.0,
+              "sum": 499360
+            },
+            "checks_failed": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 1,
+              "peak": 1,
+              "per_observed": 0.125,
+              "per_success": 0.125,
+              "sum": 5
+            },
+            "close_ms": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "copy_ms": {
+              "failed_sum": 0,
+              "median": 3.0,
+              "n": 40,
+              "p95": 10,
+              "peak": 11,
+              "per_observed": 3.75,
+              "per_success": 3.75,
+              "sum": 150
+            },
+            "elapsed_ms": {
+              "failed_sum": 0,
+              "median": 108584.5,
+              "n": 40,
+              "p95": 216642,
+              "peak": 292634,
+              "per_observed": 118429.7,
+              "per_success": 118429.7,
+              "sum": 4737188
+            },
+            "extra_runs": {
+              "failed_sum": 0,
+              "median": 4.0,
+              "n": 40,
+              "p95": 7,
+              "peak": 9,
+              "per_observed": 3.9,
+              "per_success": 3.9,
+              "sum": 156
+            },
+            "files": {
+              "failed_sum": 0,
+              "median": 1.0,
+              "n": 40,
+              "p95": 1,
+              "peak": 3,
+              "per_observed": 1.05,
+              "per_success": 1.05,
+              "sum": 42
+            },
+            "judge_ms": {
+              "failed_sum": 0,
+              "median": 5342.5,
+              "n": 40,
+              "p95": 7086,
+              "peak": 8690,
+              "per_observed": 5634.85,
+              "per_success": 5634.85,
+              "sum": 225394
+            },
+            "lines": {
+              "failed_sum": 0,
+              "median": 21.0,
+              "n": 40,
+              "p95": 41,
+              "peak": 47,
+              "per_observed": 22.825,
+              "per_success": 22.825,
+              "sum": 913
+            },
+            "mem_args": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "mem_calls": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "mem_ms": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "mem_out": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "model_span_ms": {
+              "failed_sum": 0,
+              "median": 105955.0,
+              "n": 40,
+              "p95": 209125,
+              "peak": 259857,
+              "per_observed": 112907.575,
+              "per_success": 112907.575,
+              "sum": 4516303
+            },
+            "profile_bytes": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "queue_ms": {
+              "failed_sum": 0,
+              "median": 7.0,
+              "n": 40,
+              "p95": 17,
+              "peak": 21,
+              "per_observed": 7.725,
+              "per_success": 7.725,
+              "sum": 309
+            },
+            "receipts": {
+              "failed_sum": 0,
+              "median": 17.5,
+              "n": 40,
+              "p95": 27,
+              "peak": 31,
+              "per_observed": 18.25,
+              "per_success": 18.25,
+              "sum": 730
+            },
+            "setup_ms": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 2,
+              "peak": 2,
+              "per_observed": 0.225,
+              "per_success": 0.225,
+              "sum": 9
+            },
+            "tool_errors": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 0,
+              "peak": 1,
+              "per_observed": 0.025,
+              "per_success": 0.025,
+              "sum": 1
+            },
+            "working_bytes": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "writes": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            }
+          },
+          "span_ms": 71831374,
+          "statuses": {
+            "judged": 40
+          },
+          "success": 40,
+          "visible_over_360s": 0
+        },
+        "B": {
+          "actions": {
+            "browse": 275,
+            "edit_file": 44,
+            "handoff_edit": 92,
+            "handoff_read": 76,
+            "handoff_search": 181,
+            "handoff_section": 27,
+            "read_file": 156,
+            "run_checks": 217
+          },
+          "at_32_actions": 0,
+          "automatic_passes_before_refusal": 40,
+          "billing": {
+            "cached_input": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 324771.5,
+                "n": 40,
+                "p95": 572998,
+                "peak": 778094,
+                "sum": 13346808
+              },
+              "lower": 13346808,
+              "per_job": 333670.2,
+              "per_job_lower": 333670.2,
+              "per_success": 333670.2,
+              "per_success_lower": 333670.2,
+              "total": 13346808
+            },
+            "input_tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 344868.0,
+                "n": 40,
+                "p95": 601530,
+                "peak": 814807,
+                "sum": 14160536
+              },
+              "lower": 14160536,
+              "per_job": 354013.4,
+              "per_job_lower": 354013.4,
+              "per_success": 354013.4,
+              "per_success_lower": 354013.4,
+              "total": 14160536
+            },
+            "output_tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 4451.5,
+                "n": 40,
+                "p95": 7801,
+                "peak": 9361,
+                "sum": 191583
+              },
+              "lower": 191583,
+              "per_job": 4789.575,
+              "per_job_lower": 4789.575,
+              "per_success": 4789.575,
+              "per_success_lower": 4789.575,
+              "total": 191583
+            },
+            "reasoning_tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 1022.5,
+                "n": 40,
+                "p95": 2512,
+                "peak": 3500,
+                "sum": 50195
+              },
+              "lower": 50195,
+              "per_job": 1254.875,
+              "per_job_lower": 1254.875,
+              "per_success": 1254.875,
+              "per_success_lower": 1254.875,
+              "total": 50195
+            },
+            "shadow_deci_microusd": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 4759812.0,
+                "n": 40,
+                "p95": 7964172,
+                "peak": 8889276,
+                "sum": 195118672
+              },
+              "lower": 195118672,
+              "per_job": 4877966.8,
+              "per_job_lower": 4877966.8,
+              "per_success": 4877966.8,
+              "per_success_lower": 4877966.8,
+              "total": 195118672
+            },
+            "tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 349228.5,
+                "n": 40,
+                "p95": 606940,
+                "peak": 820594,
+                "sum": 14352119
+              },
+              "lower": 14352119,
+              "per_job": 358802.975,
+              "per_job_lower": 358802.975,
+              "per_success": 358802.975,
+              "per_success_lower": 358802.975,
+              "total": 14352119
+            }
+          },
+          "full_receipts": 40,
+          "illustrations": {
+            "0+0n": {
+              "lower_usd": 20.08209678,
+              "per_success_lower_usd": 0.50205242,
+              "total_usd": 20.08209678
+            },
+            "0+1n": {
+              "lower_usd": 40.08209678,
+              "per_success_lower_usd": 1.00205242,
+              "total_usd": 40.08209678
+            },
+            "5+0n": {
+              "lower_usd": 22.58209678,
+              "per_success_lower_usd": 0.56455242,
+              "total_usd": 22.58209678
+            },
+            "5+1n": {
+              "lower_usd": 42.58209678,
+              "per_success_lower_usd": 1.06455242,
+              "total_usd": 42.58209678
+            }
+          },
+          "n": 40,
+          "resources": {
+            "calls": {
+              "failed_sum": 0,
+              "median": 27.0,
+              "n": 40,
+              "p95": 31,
+              "peak": 31,
+              "per_observed": 26.7,
+              "per_success": 26.7,
+              "sum": 1068
+            },
+            "check_ms": {
+              "failed_sum": 0,
+              "median": 13993.5,
+              "n": 40,
+              "p95": 31404,
+              "peak": 38923,
+              "per_observed": 16124.15,
+              "per_success": 16124.15,
+              "sum": 644966
+            },
+            "checks_failed": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 1,
+              "peak": 3,
+              "per_observed": 0.35,
+              "per_success": 0.35,
+              "sum": 14
+            },
+            "close_ms": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "copy_ms": {
+              "failed_sum": 0,
+              "median": 22.5,
+              "n": 40,
+              "p95": 31,
+              "peak": 35,
+              "per_observed": 21.1,
+              "per_success": 21.1,
+              "sum": 844
+            },
+            "elapsed_ms": {
+              "failed_sum": 0,
+              "median": 167224.5,
+              "n": 40,
+              "p95": 245830,
+              "peak": 282980,
+              "per_observed": 171068.875,
+              "per_success": 171068.875,
+              "sum": 6842755
+            },
+            "extra_runs": {
+              "failed_sum": 0,
+              "median": 4.0,
+              "n": 40,
+              "p95": 7,
+              "peak": 8,
+              "per_observed": 4.525,
+              "per_success": 4.525,
+              "sum": 181
+            },
+            "files": {
+              "failed_sum": 0,
+              "median": 1.0,
+              "n": 40,
+              "p95": 1,
+              "peak": 1,
+              "per_observed": 1.0,
+              "per_success": 1.0,
+              "sum": 40
+            },
+            "judge_ms": {
+              "failed_sum": 0,
+              "median": 5346.0,
+              "n": 40,
+              "p95": 7217,
+              "peak": 9194,
+              "per_observed": 5706.175,
+              "per_success": 5706.175,
+              "sum": 228247
+            },
+            "lines": {
+              "failed_sum": 0,
+              "median": 22.0,
+              "n": 40,
+              "p95": 43,
+              "peak": 61,
+              "per_observed": 23.9,
+              "per_success": 23.9,
+              "sum": 956
+            },
+            "mem_args": {
+              "failed_sum": 0,
+              "median": 2637.5,
+              "n": 40,
+              "p95": 3698,
+              "peak": 4222,
+              "per_observed": 2757.4,
+              "per_success": 2757.4,
+              "sum": 110296
+            },
+            "mem_calls": {
+              "failed_sum": 0,
+              "median": 10.0,
+              "n": 40,
+              "p95": 12,
+              "peak": 14,
+              "per_observed": 9.4,
+              "per_success": 9.4,
+              "sum": 376
+            },
+            "mem_ms": {
+              "failed_sum": 0,
+              "median": 93.5,
+              "n": 40,
+              "p95": 201,
+              "peak": 761,
+              "per_observed": 117.6,
+              "per_success": 117.6,
+              "sum": 4704
+            },
+            "mem_out": {
+              "failed_sum": 0,
+              "median": 17808.0,
+              "n": 40,
+              "p95": 69407,
+              "peak": 146125,
+              "per_observed": 25474.35,
+              "per_success": 25474.35,
+              "sum": 1018974
+            },
+            "model_span_ms": {
+              "failed_sum": 0,
+              "median": 163535.5,
+              "n": 40,
+              "p95": 229868,
+              "peak": 280157,
+              "per_observed": 165975.625,
+              "per_success": 165975.625,
+              "sum": 6639025
+            },
+            "profile_bytes": {
+              "failed_sum": 0,
+              "median": 74325.0,
+              "n": 40,
+              "p95": 302577,
+              "peak": 302577,
+              "per_observed": 115090.0,
+              "per_success": 115090.0,
+              "sum": 4603600
+            },
+            "queue_ms": {
+              "failed_sum": 0,
+              "median": 6.0,
+              "n": 40,
+              "p95": 9,
+              "peak": 25,
+              "per_observed": 6.175,
+              "per_success": 6.175,
+              "sum": 247
+            },
+            "receipts": {
+              "failed_sum": 0,
+              "median": 28.0,
+              "n": 40,
+              "p95": 32,
+              "peak": 32,
+              "per_observed": 27.7,
+              "per_success": 27.7,
+              "sum": 1108
+            },
+            "setup_ms": {
+              "failed_sum": 0,
+              "median": 4.5,
+              "n": 40,
+              "p95": 18,
+              "peak": 24,
+              "per_observed": 5.8,
+              "per_success": 5.8,
+              "sum": 232
+            },
+            "tool_errors": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "working_bytes": {
+              "failed_sum": 0,
+              "median": 75884.0,
+              "n": 40,
+              "p95": 304319,
+              "peak": 304414,
+              "per_observed": 116608.325,
+              "per_success": 116608.325,
+              "sum": 4664333
+            },
+            "writes": {
+              "failed_sum": 0,
+              "median": 3.0,
+              "n": 40,
+              "p95": 4,
+              "peak": 4,
+              "per_observed": 2.975,
+              "per_success": 2.975,
+              "sum": 119
+            }
+          },
+          "span_ms": 71884918,
+          "statuses": {
+            "judged": 40
+          },
+          "success": 40,
+          "visible_over_360s": 0
+        },
+        "C": {
+          "actions": {
+            "browse": 293,
+            "c_hits": 335,
+            "edit_file": 52,
+            "mempalace_add_drawer": 43,
+            "mempalace_get_drawer": 50,
+            "mempalace_search": 67,
+            "mempalace_update_drawer": 4,
+            "read_file": 211,
+            "run_checks": 264
+          },
+          "at_32_actions": 0,
+          "automatic_passes_before_refusal": 40,
+          "billing": {
+            "cached_input": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 286373.5,
+                "n": 40,
+                "p95": 514174,
+                "peak": 529208,
+                "sum": 12045421
+              },
+              "lower": 12045421,
+              "per_job": 301135.525,
+              "per_job_lower": 301135.525,
+              "per_success": 301135.525,
+              "per_success_lower": 301135.525,
+              "total": 12045421
+            },
+            "input_tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 308223.0,
+                "n": 40,
+                "p95": 545100,
+                "peak": 559977,
+                "sum": 12894269
+              },
+              "lower": 12894269,
+              "per_job": 322356.725,
+              "per_job_lower": 322356.725,
+              "per_success": 322356.725,
+              "per_success_lower": 322356.725,
+              "total": 12894269
+            },
+            "output_tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 4626.5,
+                "n": 40,
+                "p95": 9168,
+                "peak": 10096,
+                "sum": 208158
+              },
+              "lower": 208158,
+              "per_job": 5203.95,
+              "per_job_lower": 5203.95,
+              "per_success": 5203.95,
+              "per_success_lower": 5203.95,
+              "total": 208158
+            },
+            "reasoning_tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 1193.5,
+                "n": 40,
+                "p95": 3260,
+                "peak": 4222,
+                "sum": 59769
+              },
+              "lower": 59769,
+              "per_job": 1494.225,
+              "per_job_lower": 1494.225,
+              "per_success": 1494.225,
+              "per_success_lower": 1494.225,
+              "total": 59769
+            },
+            "shadow_deci_microusd": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 4697248.0,
+                "n": 40,
+                "p95": 8139952,
+                "peak": 8528592,
+                "sum": 199352724
+              },
+              "lower": 199352724,
+              "per_job": 4983818.1,
+              "per_job_lower": 4983818.1,
+              "per_success": 4983818.1,
+              "per_success_lower": 4983818.1,
+              "total": 199352724
+            },
+            "tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 312853.0,
+                "n": 40,
+                "p95": 554886,
+                "peak": 568881,
+                "sum": 13102427
+              },
+              "lower": 13102427,
+              "per_job": 327560.675,
+              "per_job_lower": 327560.675,
+              "per_success": 327560.675,
+              "per_success_lower": 327560.675,
+              "total": 13102427
+            }
+          },
+          "full_receipts": 40,
+          "illustrations": {
+            "0+0n": {
+              "lower_usd": 20.56891507,
+              "per_success_lower_usd": 0.51422288,
+              "total_usd": 20.56891507
+            },
+            "0+1n": {
+              "lower_usd": 40.56891507,
+              "per_success_lower_usd": 1.01422288,
+              "total_usd": 40.56891507
+            },
+            "5+0n": {
+              "lower_usd": 23.06891507,
+              "per_success_lower_usd": 0.57672288,
+              "total_usd": 23.06891507
+            },
+            "5+1n": {
+              "lower_usd": 43.06891507,
+              "per_success_lower_usd": 1.07672288,
+              "total_usd": 43.06891507
+            }
+          },
+          "n": 40,
+          "resources": {
+            "calls": {
+              "failed_sum": 0,
+              "median": 25.0,
+              "n": 40,
+              "p95": 31,
+              "peak": 31,
+              "per_observed": 24.6,
+              "per_success": 24.6,
+              "sum": 984
+            },
+            "check_ms": {
+              "failed_sum": 0,
+              "median": 18088.5,
+              "n": 40,
+              "p95": 36473,
+              "peak": 53591,
+              "per_observed": 19911.25,
+              "per_success": 19911.25,
+              "sum": 796450
+            },
+            "checks_failed": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 2,
+              "peak": 3,
+              "per_observed": 0.475,
+              "per_success": 0.475,
+              "sum": 19
+            },
+            "close_ms": {
+              "failed_sum": 0,
+              "median": 282.0,
+              "n": 40,
+              "p95": 325,
+              "peak": 341,
+              "per_observed": 285.1,
+              "per_success": 285.1,
+              "sum": 11404
+            },
+            "copy_ms": {
+              "failed_sum": 0,
+              "median": 128.0,
+              "n": 40,
+              "p95": 165,
+              "peak": 182,
+              "per_observed": 127.475,
+              "per_success": 127.475,
+              "sum": 5099
+            },
+            "elapsed_ms": {
+              "failed_sum": 0,
+              "median": 179417.0,
+              "n": 40,
+              "p95": 290628,
+              "peak": 330361,
+              "per_observed": 190092.8,
+              "per_success": 190092.8,
+              "sum": 7603712
+            },
+            "extra_runs": {
+              "failed_sum": 0,
+              "median": 5.0,
+              "n": 40,
+              "p95": 9,
+              "peak": 11,
+              "per_observed": 5.625,
+              "per_success": 5.625,
+              "sum": 225
+            },
+            "files": {
+              "failed_sum": 0,
+              "median": 1.0,
+              "n": 40,
+              "p95": 1,
+              "peak": 3,
+              "per_observed": 1.05,
+              "per_success": 1.05,
+              "sum": 42
+            },
+            "judge_ms": {
+              "failed_sum": 0,
+              "median": 5279.0,
+              "n": 40,
+              "p95": 7293,
+              "peak": 9289,
+              "per_observed": 5638.825,
+              "per_success": 5638.825,
+              "sum": 225553
+            },
+            "lines": {
+              "failed_sum": 0,
+              "median": 22.0,
+              "n": 40,
+              "p95": 44,
+              "peak": 55,
+              "per_observed": 25.025,
+              "per_success": 25.025,
+              "sum": 1001
+            },
+            "mem_args": {
+              "failed_sum": 0,
+              "median": 1654.5,
+              "n": 40,
+              "p95": 3009,
+              "peak": 3301,
+              "per_observed": 1854.5,
+              "per_success": 1854.5,
+              "sum": 74180
+            },
+            "mem_calls": {
+              "failed_sum": 0,
+              "median": 4.0,
+              "n": 40,
+              "p95": 5,
+              "peak": 6,
+              "per_observed": 4.1,
+              "per_success": 4.1,
+              "sum": 164
+            },
+            "mem_ms": {
+              "failed_sum": 0,
+              "median": 1840.0,
+              "n": 40,
+              "p95": 2811,
+              "peak": 3031,
+              "per_observed": 1909.975,
+              "per_success": 1909.975,
+              "sum": 76399
+            },
+            "mem_out": {
+              "failed_sum": 0,
+              "median": 18551.0,
+              "n": 40,
+              "p95": 20294,
+              "peak": 26542,
+              "per_observed": 16102.325,
+              "per_success": 16102.325,
+              "sum": 644093
+            },
+            "model_span_ms": {
+              "failed_sum": 0,
+              "median": 165206.0,
+              "n": 40,
+              "p95": 276877,
+              "peak": 315617,
+              "per_observed": 175372.475,
+              "per_success": 175372.475,
+              "sum": 7014899
+            },
+            "profile_bytes": {
+              "failed_sum": 0,
+              "median": 1304665.0,
+              "n": 40,
+              "p95": 3780272,
+              "peak": 3780272,
+              "per_observed": 1713275.6,
+              "per_success": 1713275.6,
+              "sum": 68531024
+            },
+            "queue_ms": {
+              "failed_sum": 0,
+              "median": 7.0,
+              "n": 40,
+              "p95": 15,
+              "peak": 29,
+              "per_observed": 7.675,
+              "per_success": 7.675,
+              "sum": 307
+            },
+            "receipts": {
+              "failed_sum": 0,
+              "median": 26.0,
+              "n": 40,
+              "p95": 32,
+              "peak": 32,
+              "per_observed": 25.6,
+              "per_success": 25.6,
+              "sum": 1024
+            },
+            "setup_ms": {
+              "failed_sum": 0,
+              "median": 10614.5,
+              "n": 40,
+              "p95": 11266,
+              "peak": 12872,
+              "per_observed": 10589.7,
+              "per_success": 10589.7,
+              "sum": 423588
+            },
+            "tool_errors": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "working_bytes": {
+              "failed_sum": 0,
+              "median": 1347652.0,
+              "n": 40,
+              "p95": 3800731,
+              "peak": 3880072,
+              "per_observed": 1746892.225,
+              "per_success": 1746892.225,
+              "sum": 69875689
+            },
+            "writes": {
+              "failed_sum": 0,
+              "median": 1.0,
+              "n": 40,
+              "p95": 2,
+              "peak": 2,
+              "per_observed": 1.175,
+              "per_success": 1.175,
+              "sum": 47
+            }
+          },
+          "span_ms": 71920645,
+          "statuses": {
+            "judged": 40
+          },
+          "success": 40,
+          "visible_over_360s": 0
+        },
+        "D": {
+          "actions": {
+            "browse": 304,
+            "claim_recheck": 344,
+            "claim_use": 40,
+            "continuum_context": 99,
+            "continuum_project": 40,
+            "continuum_recall": 40,
+            "continuum_remember": 40,
+            "edit_file": 50,
+            "empty_matches": 24,
+            "read_file": 188,
+            "run_checks": 211,
+            "sha_other": 7,
+            "sha_visible": 33
+          },
+          "at_32_actions": 0,
+          "automatic_passes_before_refusal": 40,
+          "billing": {
+            "cached_input": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 285424.0,
+                "n": 40,
+                "p95": 476770,
+                "peak": 535129,
+                "sum": 11379398
+              },
+              "lower": 11379398,
+              "per_job": 284484.95,
+              "per_job_lower": 284484.95,
+              "per_success": 284484.95,
+              "per_success_lower": 284484.95,
+              "total": 11379398
+            },
+            "input_tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 306851.0,
+                "n": 40,
+                "p95": 508842,
+                "peak": 566204,
+                "sum": 12189141
+              },
+              "lower": 12189141,
+              "per_job": 304728.525,
+              "per_job_lower": 304728.525,
+              "per_success": 304728.525,
+              "per_success_lower": 304728.525,
+              "total": 12189141
+            },
+            "output_tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 4664.0,
+                "n": 40,
+                "p95": 9391,
+                "peak": 10803,
+                "sum": 203910
+              },
+              "lower": 203910,
+              "per_job": 5097.75,
+              "per_job_lower": 5097.75,
+              "per_success": 5097.75,
+              "per_success_lower": 5097.75,
+              "total": 203910
+            },
+            "reasoning_tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 1269.5,
+                "n": 40,
+                "p95": 4430,
+                "peak": 5939,
+                "sum": 64521
+              },
+              "lower": 64521,
+              "per_job": 1613.025,
+              "per_job_lower": 1613.025,
+              "per_success": 1613.025,
+              "per_success_lower": 1613.025,
+              "total": 64521
+            },
+            "shadow_deci_microusd": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 4571728.0,
+                "n": 40,
+                "p95": 7374444,
+                "peak": 8794040,
+                "sum": 191861032
+              },
+              "lower": 191861032,
+              "per_job": 4796525.8,
+              "per_job_lower": 4796525.8,
+              "per_success": 4796525.8,
+              "per_success_lower": 4796525.8,
+              "total": 191861032
+            },
+            "tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 312475.5,
+                "n": 40,
+                "p95": 519645,
+                "peak": 575595,
+                "sum": 12393051
+              },
+              "lower": 12393051,
+              "per_job": 309826.275,
+              "per_job_lower": 309826.275,
+              "per_success": 309826.275,
+              "per_success_lower": 309826.275,
+              "total": 12393051
+            }
+          },
+          "full_receipts": 40,
+          "illustrations": {
+            "0+0n": {
+              "lower_usd": 19.77785987,
+              "per_success_lower_usd": 0.4944465,
+              "total_usd": 19.77785987
+            },
+            "0+1n": {
+              "lower_usd": 39.77785987,
+              "per_success_lower_usd": 0.9944465,
+              "total_usd": 39.77785987
+            },
+            "5+0n": {
+              "lower_usd": 22.27785987,
+              "per_success_lower_usd": 0.5569465,
+              "total_usd": 22.27785987
+            },
+            "5+1n": {
+              "lower_usd": 42.27785987,
+              "per_success_lower_usd": 1.0569465,
+              "total_usd": 42.27785987
+            }
+          },
+          "n": 40,
+          "resources": {
+            "calls": {
+              "failed_sum": 0,
+              "median": 25.0,
+              "n": 40,
+              "p95": 30,
+              "peak": 31,
+              "per_observed": 24.3,
+              "per_success": 24.3,
+              "sum": 972
+            },
+            "check_ms": {
+              "failed_sum": 0,
+              "median": 12806.5,
+              "n": 40,
+              "p95": 21154,
+              "peak": 28454,
+              "per_observed": 13947.375,
+              "per_success": 13947.375,
+              "sum": 557895
+            },
+            "checks_failed": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 1,
+              "peak": 1,
+              "per_observed": 0.15,
+              "per_success": 0.15,
+              "sum": 6
+            },
+            "close_ms": {
+              "failed_sum": 0,
+              "median": 233.0,
+              "n": 40,
+              "p95": 328,
+              "peak": 520,
+              "per_observed": 246.6,
+              "per_success": 246.6,
+              "sum": 9864
+            },
+            "copy_ms": {
+              "failed_sum": 0,
+              "median": 63.0,
+              "n": 40,
+              "p95": 125,
+              "peak": 151,
+              "per_observed": 70.275,
+              "per_success": 70.275,
+              "sum": 2811
+            },
+            "elapsed_ms": {
+              "failed_sum": 0,
+              "median": 171715.5,
+              "n": 40,
+              "p95": 269826,
+              "peak": 307414,
+              "per_observed": 177527.0,
+              "per_success": 177527.0,
+              "sum": 7101080
+            },
+            "extra_runs": {
+              "failed_sum": 0,
+              "median": 4.0,
+              "n": 40,
+              "p95": 7,
+              "peak": 7,
+              "per_observed": 4.375,
+              "per_success": 4.375,
+              "sum": 175
+            },
+            "files": {
+              "failed_sum": 0,
+              "median": 1.0,
+              "n": 40,
+              "p95": 1,
+              "peak": 3,
+              "per_observed": 1.05,
+              "per_success": 1.05,
+              "sum": 42
+            },
+            "judge_ms": {
+              "failed_sum": 0,
+              "median": 5294.5,
+              "n": 40,
+              "p95": 6921,
+              "peak": 9478,
+              "per_observed": 5597.85,
+              "per_success": 5597.85,
+              "sum": 223914
+            },
+            "lines": {
+              "failed_sum": 0,
+              "median": 22.0,
+              "n": 40,
+              "p95": 42,
+              "peak": 53,
+              "per_observed": 24.525,
+              "per_success": 24.525,
+              "sum": 981
+            },
+            "mem_args": {
+              "failed_sum": 0,
+              "median": 3152.5,
+              "n": 40,
+              "p95": 3777,
+              "peak": 4763,
+              "per_observed": 3231.45,
+              "per_success": 3231.45,
+              "sum": 129258
+            },
+            "mem_calls": {
+              "failed_sum": 0,
+              "median": 5.0,
+              "n": 40,
+              "p95": 6,
+              "peak": 8,
+              "per_observed": 5.475,
+              "per_success": 5.475,
+              "sum": 219
+            },
+            "mem_ms": {
+              "failed_sum": 0,
+              "median": 424.0,
+              "n": 40,
+              "p95": 689,
+              "peak": 1453,
+              "per_observed": 472.4,
+              "per_success": 472.4,
+              "sum": 18896
+            },
+            "mem_out": {
+              "failed_sum": 0,
+              "median": 14777.0,
+              "n": 40,
+              "p95": 18468,
+              "peak": 23792,
+              "per_observed": 14776.55,
+              "per_success": 14776.55,
+              "sum": 591062
+            },
+            "model_span_ms": {
+              "failed_sum": 0,
+              "median": 159556.0,
+              "n": 40,
+              "p95": 259354,
+              "peak": 295848,
+              "per_observed": 165881.35,
+              "per_success": 165881.35,
+              "sum": 6635254
+            },
+            "profile_bytes": {
+              "failed_sum": 0,
+              "median": 3018752.0,
+              "n": 40,
+              "p95": 11714560,
+              "peak": 11714560,
+              "per_observed": 4571136.0,
+              "per_success": 4571136.0,
+              "sum": 182845440
+            },
+            "queue_ms": {
+              "failed_sum": 0,
+              "median": 7.0,
+              "n": 40,
+              "p95": 11,
+              "peak": 18,
+              "per_observed": 7.0,
+              "per_success": 7.0,
+              "sum": 280
+            },
+            "receipts": {
+              "failed_sum": 0,
+              "median": 26.0,
+              "n": 40,
+              "p95": 31,
+              "peak": 32,
+              "per_observed": 25.3,
+              "per_success": 25.3,
+              "sum": 1012
+            },
+            "setup_ms": {
+              "failed_sum": 0,
+              "median": 7787.5,
+              "n": 40,
+              "p95": 8271,
+              "peak": 9982,
+              "per_observed": 7821.375,
+              "per_success": 7821.375,
+              "sum": 312855
+            },
+            "tool_errors": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "working_bytes": {
+              "failed_sum": 0,
+              "median": 3069952.0,
+              "n": 40,
+              "p95": 11780096,
+              "peak": 11792384,
+              "per_observed": 4629196.8,
+              "per_success": 4629196.8,
+              "sum": 185167872
+            },
+            "writes": {
+              "failed_sum": 0,
+              "median": 1.0,
+              "n": 40,
+              "p95": 1,
+              "peak": 1,
+              "per_observed": 1.0,
+              "per_success": 1.0,
+              "sum": 40
+            }
+          },
+          "span_ms": 71934274,
+          "statuses": {
+            "judged": 40
+          },
+          "success": 40,
+          "visible_over_360s": 0
+        },
+        "D0": {
+          "actions": {
+            "browse": 293,
+            "claim_use": 40,
+            "continuum_context": 66,
+            "continuum_project": 40,
+            "continuum_recall": 40,
+            "continuum_remember": 40,
+            "edit_file": 50,
+            "empty_matches": 66,
+            "read_file": 175,
+            "run_checks": 187,
+            "sha_other": 25,
+            "sha_visible": 15
+          },
+          "at_32_actions": 0,
+          "automatic_passes_before_refusal": 40,
+          "billing": {
+            "cached_input": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 176534.0,
+                "n": 40,
+                "p95": 374174,
+                "peak": 470952,
+                "sum": 8184339
+              },
+              "lower": 8184339,
+              "per_job": 204608.475,
+              "per_job_lower": 204608.475,
+              "per_success": 204608.475,
+              "per_success_lower": 204608.475,
+              "total": 8184339
+            },
+            "input_tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 192029.5,
+                "n": 40,
+                "p95": 398331,
+                "peak": 498348,
+                "sum": 8832525
+              },
+              "lower": 8832525,
+              "per_job": 220813.125,
+              "per_job_lower": 220813.125,
+              "per_success": 220813.125,
+              "per_success_lower": 220813.125,
+              "total": 8832525
+            },
+            "output_tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 3759.0,
+                "n": 40,
+                "p95": 8163,
+                "peak": 9186,
+                "sum": 178416
+              },
+              "lower": 178416,
+              "per_job": 4460.4,
+              "per_job_lower": 4460.4,
+              "per_success": 4460.4,
+              "per_success_lower": 4460.4,
+              "total": 178416
+            },
+            "reasoning_tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 967.5,
+                "n": 40,
+                "p95": 3189,
+                "peak": 4328,
+                "sum": 53752
+              },
+              "lower": 53752,
+              "per_job": 1343.8,
+              "per_job_lower": 1343.8,
+              "per_success": 1343.8,
+              "per_success_lower": 1343.8,
+              "total": 53752
+            },
+            "shadow_deci_microusd": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 3506828.0,
+                "n": 40,
+                "p95": 6709088,
+                "peak": 7306172,
+                "sum": 155958636
+              },
+              "lower": 155958636,
+              "per_job": 3898965.9,
+              "per_job_lower": 3898965.9,
+              "per_success": 3898965.9,
+              "per_success_lower": 3898965.9,
+              "total": 155958636
+            },
+            "tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 195819.5,
+                "n": 40,
+                "p95": 406494,
+                "peak": 504932,
+                "sum": 9010941
+              },
+              "lower": 9010941,
+              "per_job": 225273.525,
+              "per_job_lower": 225273.525,
+              "per_success": 225273.525,
+              "per_success_lower": 225273.525,
+              "total": 9010941
+            }
+          },
+          "full_receipts": 40,
+          "illustrations": {
+            "0+0n": {
+              "lower_usd": 16.12293768,
+              "per_success_lower_usd": 0.40307344,
+              "total_usd": 16.12293768
+            },
+            "0+1n": {
+              "lower_usd": 36.12293768,
+              "per_success_lower_usd": 0.90307344,
+              "total_usd": 36.12293768
+            },
+            "5+0n": {
+              "lower_usd": 18.62293768,
+              "per_success_lower_usd": 0.46557344,
+              "total_usd": 18.62293768
+            },
+            "5+1n": {
+              "lower_usd": 38.62293768,
+              "per_success_lower_usd": 0.96557344,
+              "total_usd": 38.62293768
+            }
+          },
+          "n": 40,
+          "resources": {
+            "calls": {
+              "failed_sum": 0,
+              "median": 22.0,
+              "n": 40,
+              "p95": 30,
+              "peak": 31,
+              "per_observed": 22.275,
+              "per_success": 22.275,
+              "sum": 891
+            },
+            "check_ms": {
+              "failed_sum": 0,
+              "median": 10951.0,
+              "n": 40,
+              "p95": 20051,
+              "peak": 29304,
+              "per_observed": 12166.475,
+              "per_success": 12166.475,
+              "sum": 486659
+            },
+            "checks_failed": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 1,
+              "peak": 1,
+              "per_observed": 0.125,
+              "per_success": 0.125,
+              "sum": 5
+            },
+            "close_ms": {
+              "failed_sum": 0,
+              "median": 223.0,
+              "n": 40,
+              "p95": 298,
+              "peak": 353,
+              "per_observed": 227.4,
+              "per_success": 227.4,
+              "sum": 9096
+            },
+            "copy_ms": {
+              "failed_sum": 0,
+              "median": 2.0,
+              "n": 40,
+              "p95": 10,
+              "peak": 17,
+              "per_observed": 3.325,
+              "per_success": 3.325,
+              "sum": 133
+            },
+            "elapsed_ms": {
+              "failed_sum": 0,
+              "median": 145104.5,
+              "n": 40,
+              "p95": 259253,
+              "peak": 285104,
+              "per_observed": 158122.225,
+              "per_success": 158122.225,
+              "sum": 6324889
+            },
+            "extra_runs": {
+              "failed_sum": 0,
+              "median": 4.0,
+              "n": 40,
+              "p95": 6,
+              "peak": 8,
+              "per_observed": 3.8,
+              "per_success": 3.8,
+              "sum": 152
+            },
+            "files": {
+              "failed_sum": 0,
+              "median": 1.0,
+              "n": 40,
+              "p95": 1,
+              "peak": 1,
+              "per_observed": 1.0,
+              "per_success": 1.0,
+              "sum": 40
+            },
+            "judge_ms": {
+              "failed_sum": 0,
+              "median": 5344.5,
+              "n": 40,
+              "p95": 6965,
+              "peak": 9378,
+              "per_observed": 5645.1,
+              "per_success": 5645.1,
+              "sum": 225804
+            },
+            "lines": {
+              "failed_sum": 0,
+              "median": 22.5,
+              "n": 40,
+              "p95": 46,
+              "peak": 67,
+              "per_observed": 24.35,
+              "per_success": 24.35,
+              "sum": 974
+            },
+            "mem_args": {
+              "failed_sum": 0,
+              "median": 2850.0,
+              "n": 40,
+              "p95": 3188,
+              "peak": 3888,
+              "per_observed": 2820.425,
+              "per_success": 2820.425,
+              "sum": 112817
+            },
+            "mem_calls": {
+              "failed_sum": 0,
+              "median": 5.0,
+              "n": 40,
+              "p95": 5,
+              "peak": 7,
+              "per_observed": 4.65,
+              "per_success": 4.65,
+              "sum": 186
+            },
+            "mem_ms": {
+              "failed_sum": 0,
+              "median": 334.5,
+              "n": 40,
+              "p95": 450,
+              "peak": 1240,
+              "per_observed": 353.9,
+              "per_success": 353.9,
+              "sum": 14156
+            },
+            "mem_out": {
+              "failed_sum": 0,
+              "median": 5413.0,
+              "n": 40,
+              "p95": 5748,
+              "peak": 6881,
+              "per_observed": 5270.375,
+              "per_success": 5270.375,
+              "sum": 210815
+            },
+            "model_span_ms": {
+              "failed_sum": 0,
+              "median": 132928.0,
+              "n": 40,
+              "p95": 247273,
+              "peak": 273665,
+              "per_observed": 145714.95,
+              "per_success": 145714.95,
+              "sum": 5828598
+            },
+            "profile_bytes": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "queue_ms": {
+              "failed_sum": 0,
+              "median": 6.0,
+              "n": 40,
+              "p95": 12,
+              "peak": 44,
+              "per_observed": 7.75,
+              "per_success": 7.75,
+              "sum": 310
+            },
+            "receipts": {
+              "failed_sum": 0,
+              "median": 23.0,
+              "n": 40,
+              "p95": 31,
+              "peak": 32,
+              "per_observed": 23.275,
+              "per_success": 23.275,
+              "sum": 931
+            },
+            "setup_ms": {
+              "failed_sum": 0,
+              "median": 7818.0,
+              "n": 40,
+              "p95": 8274,
+              "peak": 10136,
+              "per_observed": 7803.85,
+              "per_success": 7803.85,
+              "sum": 312154
+            },
+            "tool_errors": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "working_bytes": {
+              "failed_sum": 0,
+              "median": 106496.0,
+              "n": 40,
+              "p95": 106496,
+              "peak": 114688,
+              "per_observed": 105267.2,
+              "per_success": 105267.2,
+              "sum": 4210688
+            },
+            "writes": {
+              "failed_sum": 0,
+              "median": 1.0,
+              "n": 40,
+              "p95": 1,
+              "peak": 1,
+              "per_observed": 1.0,
+              "per_success": 1.0,
+              "sum": 40
+            }
+          },
+          "span_ms": 71842231,
+          "statuses": {
+            "judged": 40
+          },
+          "success": 40,
+          "visible_over_360s": 0
+        },
+        "D10": {
+          "actions": {
+            "browse": 292,
+            "claim_recheck": 314,
+            "claim_use": 40,
+            "continuum_context": 80,
+            "continuum_project": 40,
+            "continuum_recall": 43,
+            "continuum_remember": 40,
+            "edit_file": 45,
+            "empty_matches": 25,
+            "read_file": 195,
+            "run_checks": 196,
+            "sha_other": 5,
+            "sha_visible": 35
+          },
+          "at_32_actions": 0,
+          "automatic_passes_before_refusal": 40,
+          "billing": {
+            "cached_input": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 239684.0,
+                "n": 40,
+                "p95": 418579,
+                "peak": 459320,
+                "sum": 10268861
+              },
+              "lower": 10268861,
+              "per_job": 256721.525,
+              "per_job_lower": 256721.525,
+              "per_success": 256721.525,
+              "per_success_lower": 256721.525,
+              "total": 10268861
+            },
+            "input_tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 258599.5,
+                "n": 40,
+                "p95": 445911,
+                "peak": 488438,
+                "sum": 11050919
+              },
+              "lower": 11050919,
+              "per_job": 276272.975,
+              "per_job_lower": 276272.975,
+              "per_success": 276272.975,
+              "per_success_lower": 276272.975,
+              "total": 11050919
+            },
+            "output_tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 4324.0,
+                "n": 40,
+                "p95": 8555,
+                "peak": 8691,
+                "sum": 186014
+              },
+              "lower": 186014,
+              "per_job": 4650.35,
+              "per_job_lower": 4650.35,
+              "per_success": 4650.35,
+              "per_success_lower": 4650.35,
+              "total": 186014
+            },
+            "reasoning_tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 1280.5,
+                "n": 40,
+                "p95": 2923,
+                "peak": 4493,
+                "sum": 57804
+              },
+              "lower": 57804,
+              "per_job": 1445.1,
+              "per_job_lower": 1445.1,
+              "per_success": 1445.1,
+              "per_success_lower": 1445.1,
+              "total": 57804
+            },
+            "shadow_deci_microusd": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 4174064.0,
+                "n": 40,
+                "p95": 7199860,
+                "peak": 7588720,
+                "sum": 178045684
+              },
+              "lower": 178045684,
+              "per_job": 4451142.1,
+              "per_job_lower": 4451142.1,
+              "per_success": 4451142.1,
+              "per_success_lower": 4451142.1,
+              "total": 178045684
+            },
+            "tokens": {
+              "failures": 0,
+              "failures_full_only": 0,
+              "failures_lower": 0,
+              "full_only": {
+                "median": 262410.5,
+                "n": 40,
+                "p95": 454602,
+                "peak": 496993,
+                "sum": 11236933
+              },
+              "lower": 11236933,
+              "per_job": 280923.325,
+              "per_job_lower": 280923.325,
+              "per_success": 280923.325,
+              "per_success_lower": 280923.325,
+              "total": 11236933
+            }
+          },
+          "full_receipts": 40,
+          "illustrations": {
+            "0+0n": {
+              "lower_usd": 18.35326857,
+              "per_success_lower_usd": 0.45883171,
+              "total_usd": 18.35326857
+            },
+            "0+1n": {
+              "lower_usd": 38.35326857,
+              "per_success_lower_usd": 0.95883171,
+              "total_usd": 38.35326857
+            },
+            "5+0n": {
+              "lower_usd": 20.85326857,
+              "per_success_lower_usd": 0.52133171,
+              "total_usd": 20.85326857
+            },
+            "5+1n": {
+              "lower_usd": 40.85326857,
+              "per_success_lower_usd": 1.02133171,
+              "total_usd": 40.85326857
+            }
+          },
+          "n": 40,
+          "resources": {
+            "calls": {
+              "failed_sum": 0,
+              "median": 23.5,
+              "n": 40,
+              "p95": 29,
+              "peak": 31,
+              "per_observed": 23.275,
+              "per_success": 23.275,
+              "sum": 931
+            },
+            "check_ms": {
+              "failed_sum": 0,
+              "median": 11958.0,
+              "n": 40,
+              "p95": 23552,
+              "peak": 24384,
+              "per_observed": 12919.05,
+              "per_success": 12919.05,
+              "sum": 516762
+            },
+            "checks_failed": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 1,
+              "peak": 1,
+              "per_observed": 0.175,
+              "per_success": 0.175,
+              "sum": 7
+            },
+            "close_ms": {
+              "failed_sum": 0,
+              "median": 229.0,
+              "n": 40,
+              "p95": 274,
+              "peak": 284,
+              "per_observed": 228.35,
+              "per_success": 228.35,
+              "sum": 9134
+            },
+            "copy_ms": {
+              "failed_sum": 0,
+              "median": 43.0,
+              "n": 40,
+              "p95": 67,
+              "peak": 89,
+              "per_observed": 44.35,
+              "per_success": 44.35,
+              "sum": 1774
+            },
+            "elapsed_ms": {
+              "failed_sum": 0,
+              "median": 156005.5,
+              "n": 40,
+              "p95": 247497,
+              "peak": 300169,
+              "per_observed": 164610.05,
+              "per_success": 164610.05,
+              "sum": 6584402
+            },
+            "extra_runs": {
+              "failed_sum": 0,
+              "median": 4.0,
+              "n": 40,
+              "p95": 6,
+              "peak": 8,
+              "per_observed": 3.95,
+              "per_success": 3.95,
+              "sum": 158
+            },
+            "files": {
+              "failed_sum": 0,
+              "median": 1.0,
+              "n": 40,
+              "p95": 1,
+              "peak": 1,
+              "per_observed": 1.0,
+              "per_success": 1.0,
+              "sum": 40
+            },
+            "judge_ms": {
+              "failed_sum": 0,
+              "median": 5311.5,
+              "n": 40,
+              "p95": 7217,
+              "peak": 9576,
+              "per_observed": 5689.925,
+              "per_success": 5689.925,
+              "sum": 227597
+            },
+            "lines": {
+              "failed_sum": 0,
+              "median": 22.0,
+              "n": 40,
+              "p95": 45,
+              "peak": 52,
+              "per_observed": 23.625,
+              "per_success": 23.625,
+              "sum": 945
+            },
+            "mem_args": {
+              "failed_sum": 0,
+              "median": 3033.5,
+              "n": 40,
+              "p95": 3562,
+              "peak": 3705,
+              "per_observed": 3053.9,
+              "per_success": 3053.9,
+              "sum": 122156
+            },
+            "mem_calls": {
+              "failed_sum": 0,
+              "median": 5.0,
+              "n": 40,
+              "p95": 6,
+              "peak": 7,
+              "per_observed": 5.075,
+              "per_success": 5.075,
+              "sum": 203
+            },
+            "mem_ms": {
+              "failed_sum": 0,
+              "median": 340.0,
+              "n": 40,
+              "p95": 782,
+              "peak": 1650,
+              "per_observed": 409.325,
+              "per_success": 409.325,
+              "sum": 16373
+            },
+            "mem_out": {
+              "failed_sum": 0,
+              "median": 14055.0,
+              "n": 40,
+              "p95": 15734,
+              "peak": 20462,
+              "per_observed": 13583.425,
+              "per_success": 13583.425,
+              "sum": 543337
+            },
+            "model_span_ms": {
+              "failed_sum": 0,
+              "median": 144042.0,
+              "n": 40,
+              "p95": 237069,
+              "peak": 288657,
+              "per_observed": 152845.625,
+              "per_success": 152845.625,
+              "sum": 6113825
+            },
+            "profile_bytes": {
+              "failed_sum": 0,
+              "median": 610304.0,
+              "n": 40,
+              "p95": 626688,
+              "peak": 626688,
+              "per_observed": 612761.6,
+              "per_success": 612761.6,
+              "sum": 24510464
+            },
+            "queue_ms": {
+              "failed_sum": 0,
+              "median": 6.5,
+              "n": 40,
+              "p95": 11,
+              "peak": 12,
+              "per_observed": 6.825,
+              "per_success": 6.825,
+              "sum": 273
+            },
+            "receipts": {
+              "failed_sum": 0,
+              "median": 24.5,
+              "n": 40,
+              "p95": 30,
+              "peak": 32,
+              "per_observed": 24.275,
+              "per_success": 24.275,
+              "sum": 971
+            },
+            "setup_ms": {
+              "failed_sum": 0,
+              "median": 7776.0,
+              "n": 40,
+              "p95": 8553,
+              "peak": 9927,
+              "per_observed": 7785.05,
+              "per_success": 7785.05,
+              "sum": 311402
+            },
+            "tool_errors": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "working_bytes": {
+              "failed_sum": 0,
+              "median": 677888.0,
+              "n": 40,
+              "p95": 692224,
+              "peak": 704512,
+              "per_observed": 678195.2,
+              "per_success": 678195.2,
+              "sum": 27127808
+            },
+            "writes": {
+              "failed_sum": 0,
+              "median": 1.0,
+              "n": 40,
+              "p95": 1,
+              "peak": 1,
+              "per_observed": 1.0,
+              "per_success": 1.0,
+              "sum": 40
+            }
+          },
+          "span_ms": 71861616,
+          "statuses": {
+            "judged": 40
+          },
+          "success": 40,
+          "visible_over_360s": 0
+        }
+      },
+      "rebuild": {
+        "D10": {
+          "actions": {
+            "browse": 359,
+            "claim_recheck": 130,
+            "claim_use": 34,
+            "continuum_context": 58,
+            "continuum_project": 40,
+            "continuum_recall": 41,
+            "continuum_remember": 40,
+            "edit_file": 87,
+            "empty_matches": 38,
+            "read_file": 222,
+            "run_checks": 262,
+            "sha_other": 1,
+            "sha_visible": 39
+          },
+          "at_32_actions": 3,
+          "automatic_passes_before_refusal": 38,
+          "billing": {
+            "cached_input": {
+              "failures": 752380,
+              "failures_full_only": 752380,
+              "failures_lower": 752380,
+              "full_only": {
+                "median": 443171.5,
+                "n": 40,
+                "p95": 589997,
+                "peak": 594850,
+                "sum": 16063895
+              },
+              "lower": 16063895,
+              "per_job": 401597.375,
+              "per_job_lower": 401597.375,
+              "per_success": 422734.07894737,
+              "per_success_lower": 422734.07894737,
+              "total": 16063895
+            },
+            "input_tokens": {
+              "failures": 804605,
+              "failures_full_only": 804605,
+              "failures_lower": 804605,
+              "full_only": {
+                "median": 471685.0,
+                "n": 40,
+                "p95": 624248,
+                "peak": 629212,
+                "sum": 17129233
+              },
+              "lower": 17129233,
+              "per_job": 428230.825,
+              "per_job_lower": 428230.825,
+              "per_success": 450769.28947368,
+              "per_success_lower": 450769.28947368,
+              "total": 17129233
+            },
+            "output_tokens": {
+              "failures": 13038,
+              "failures_full_only": 13038,
+              "failures_lower": 13038,
+              "full_only": {
+                "median": 7968.0,
+                "n": 40,
+                "p95": 11819,
+                "peak": 12561,
+                "sum": 305602
+              },
+              "lower": 305602,
+              "per_job": 7640.05,
+              "per_job_lower": 7640.05,
+              "per_success": 8042.15789474,
+              "per_success_lower": 8042.15789474,
+              "total": 305602
+            },
+            "reasoning_tokens": {
+              "failures": 5457,
+              "failures_full_only": 5457,
+              "failures_lower": 5457,
+              "full_only": {
+                "median": 2873.0,
+                "n": 40,
+                "p95": 5078,
+                "peak": 6015,
+                "sum": 109417
+              },
+              "lower": 109417,
+              "per_job": 2735.425,
+              "per_job_lower": 2735.425,
+              "per_success": 2879.39473684,
+              "per_success_lower": 2879.39473684,
+              "total": 109417
+            },
+            "shadow_deci_microusd": {
+              "failures": 12402720,
+              "failures_full_only": 12402720,
+              "failures_lower": 12402720,
+              "full_only": {
+                "median": 7385838.0,
+                "n": 40,
+                "p95": 9668468,
+                "peak": 10374436,
+                "sum": 271723420
+              },
+              "lower": 271723420,
+              "per_job": 6793085.5,
+              "per_job_lower": 6793085.5,
+              "per_success": 7150616.31578947,
+              "per_success_lower": 7150616.31578947,
+              "total": 271723420
+            },
+            "tokens": {
+              "failures": 817643,
+              "failures_full_only": 817643,
+              "failures_lower": 817643,
+              "full_only": {
+                "median": 480063.0,
+                "n": 40,
+                "p95": 635456,
+                "peak": 641144,
+                "sum": 17434835
+              },
+              "lower": 17434835,
+              "per_job": 435870.875,
+              "per_job_lower": 435870.875,
+              "per_success": 458811.44736842,
+              "per_success_lower": 458811.44736842,
+              "total": 17434835
+            }
+          },
+          "full_receipts": 40,
+          "illustrations": {
+            "0+0n": {
+              "lower_usd": 27.97243125,
+              "per_success_lower_usd": 0.73611661,
+              "total_usd": 27.97243125
+            },
+            "0+1n": {
+              "lower_usd": 47.97243125,
+              "per_success_lower_usd": 1.2624324,
+              "total_usd": 47.97243125
+            },
+            "5+0n": {
+              "lower_usd": 30.47243125,
+              "per_success_lower_usd": 0.80190609,
+              "total_usd": 30.47243125
+            },
+            "5+1n": {
+              "lower_usd": 50.47243125,
+              "per_success_lower_usd": 1.32822187,
+              "total_usd": 50.47243125
+            }
+          },
+          "n": 40,
+          "resources": {
+            "calls": {
+              "failed_sum": 51,
+              "median": 30.0,
+              "n": 40,
+              "p95": 32,
+              "peak": 32,
+              "per_observed": 27.725,
+              "per_success": 29.18421053,
+              "sum": 1109
+            },
+            "check_ms": {
+              "failed_sum": 31402,
+              "median": 16003.5,
+              "n": 40,
+              "p95": 25378,
+              "peak": 32450,
+              "per_observed": 16407.8,
+              "per_success": 17271.36842105,
+              "sum": 656312
+            },
+            "checks_failed": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 2,
+              "peak": 2,
+              "per_observed": 0.55,
+              "per_success": 0.57894737,
+              "sum": 22
+            },
+            "close_ms": {
+              "failed_sum": 445,
+              "median": 225.5,
+              "n": 40,
+              "p95": 322,
+              "peak": 344,
+              "per_observed": 235.675,
+              "per_success": 248.07894737,
+              "sum": 9427
+            },
+            "copy_ms": {
+              "failed_sum": 85,
+              "median": 34.5,
+              "n": 40,
+              "p95": 60,
+              "peak": 97,
+              "per_observed": 34.65,
+              "per_success": 36.47368421,
+              "sum": 1386
+            },
+            "elapsed_ms": {
+              "failed_sum": 405171,
+              "median": 251243.5,
+              "n": 40,
+              "p95": 332801,
+              "peak": 345570,
+              "per_observed": 240026.775,
+              "per_success": 252659.76315789,
+              "sum": 9601071
+            },
+            "extra_runs": {
+              "failed_sum": 11,
+              "median": 6.0,
+              "n": 40,
+              "p95": 9,
+              "peak": 10,
+              "per_observed": 5.975,
+              "per_success": 6.28947368,
+              "sum": 239
+            },
+            "files": {
+              "failed_sum": 2,
+              "median": 1.0,
+              "n": 40,
+              "p95": 2,
+              "peak": 2,
+              "per_observed": 1.125,
+              "per_success": 1.18421053,
+              "sum": 45
+            },
+            "judge_ms": {
+              "failed_sum": 9583,
+              "median": 4851.5,
+              "n": 40,
+              "p95": 7112,
+              "peak": 7283,
+              "per_observed": 5085.6,
+              "per_success": 5353.26315789,
+              "sum": 203424
+            },
+            "lines": {
+              "failed_sum": 44,
+              "median": 31.0,
+              "n": 40,
+              "p95": 76,
+              "peak": 109,
+              "per_observed": 35.15,
+              "per_success": 37.0,
+              "sum": 1406
+            },
+            "mem_args": {
+              "failed_sum": 4374,
+              "median": 2423.5,
+              "n": 40,
+              "p95": 2807,
+              "peak": 2963,
+              "per_observed": 2392.625,
+              "per_success": 2518.55263158,
+              "sum": 95705
+            },
+            "mem_calls": {
+              "failed_sum": 9,
+              "median": 4.0,
+              "n": 40,
+              "p95": 6,
+              "peak": 6,
+              "per_observed": 4.475,
+              "per_success": 4.71052632,
+              "sum": 179
+            },
+            "mem_ms": {
+              "failed_sum": 541,
+              "median": 305.5,
+              "n": 40,
+              "p95": 452,
+              "peak": 933,
+              "per_observed": 323.0,
+              "per_success": 340.0,
+              "sum": 12920
+            },
+            "mem_out": {
+              "failed_sum": 12185,
+              "median": 7483.0,
+              "n": 40,
+              "p95": 14017,
+              "peak": 14407,
+              "per_observed": 7857.125,
+              "per_success": 8270.65789474,
+              "sum": 314285
+            },
+            "model_span_ms": {
+              "failed_sum": 384013,
+              "median": 240529.5,
+              "n": 40,
+              "p95": 322281,
+              "peak": 335605,
+              "per_observed": 228476.975,
+              "per_success": 240502.07894737,
+              "sum": 9139079
+            },
+            "profile_bytes": {
+              "failed_sum": 655360,
+              "median": 358400.0,
+              "n": 40,
+              "p95": 606208,
+              "peak": 626688,
+              "per_observed": 360550.4,
+              "per_success": 379526.73684211,
+              "sum": 14422016
+            },
+            "queue_ms": {
+              "failed_sum": 8,
+              "median": 5.0,
+              "n": 40,
+              "p95": 11,
+              "peak": 58,
+              "per_observed": 7.6,
+              "per_success": 8.0,
+              "sum": 304
+            },
+            "receipts": {
+              "failed_sum": 53,
+              "median": 31.0,
+              "n": 40,
+              "p95": 33,
+              "peak": 33,
+              "per_observed": 28.725,
+              "per_success": 30.23684211,
+              "sum": 1149
+            },
+            "setup_ms": {
+              "failed_sum": 15853,
+              "median": 7782.0,
+              "n": 40,
+              "p95": 8524,
+              "peak": 8869,
+              "per_observed": 7751.3,
+              "per_success": 8159.26315789,
+              "sum": 310052
+            },
+            "tool_errors": {
+              "failed_sum": 0,
+              "median": 0.0,
+              "n": 40,
+              "p95": 0,
+              "peak": 0,
+              "per_observed": 0.0,
+              "per_success": 0.0,
+              "sum": 0
+            },
+            "working_bytes": {
+              "failed_sum": 655360,
+              "median": 358400.0,
+              "n": 40,
+              "p95": 606208,
+              "peak": 626688,
+              "per_observed": 360550.4,
+              "per_success": 379526.73684211,
+              "sum": 14422016
+            },
+            "writes": {
+              "failed_sum": 2,
+              "median": 1.0,
+              "n": 40,
+              "p95": 1,
+              "peak": 1,
+              "per_observed": 1.0,
+              "per_success": 1.05263158,
+              "sum": 40
+            }
+          },
+          "span_ms": 66760708,
+          "statuses": {
+            "judged": 40
+          },
+          "success": 38,
+          "visible_over_360s": 0
+        }
+      }
+    },
+    "rows": 1080,
+    "shadow_only": {
+      "A": {
+        "E_200_percent": null,
+        "checkpoints": {},
+        "first_no_worse": 3,
+        "last_known_step": 9,
+        "sustained_to_200": null
+      },
+      "B": {
+        "E_200_percent": null,
+        "checkpoints": {},
+        "first_no_worse": 2,
+        "last_known_step": 9,
+        "sustained_to_200": null
+      },
+      "C": {
+        "E_200_percent": null,
+        "checkpoints": {},
+        "first_no_worse": 3,
+        "last_known_step": 9,
+        "sustained_to_200": null
+      }
+    },
+    "statuses": {
+      "judged": 1070,
+      "refused": 1,
+      "timeout": 9
+    },
+    "timeouts": [
+      {
+        "arm": "C",
+        "calls": 31,
+        "id": "5bcbd45feae06142540e201a8da01dd7dfa484c73d47e5dc9e1c7f3907ab8dc5",
+        "slot": 0,
+        "step": 10
+      },
+      {
+        "arm": "D",
+        "calls": 31,
+        "id": "34e9771892692c70c79332c326f36190f6c2a3d17f963dc9b0f9412956fd3fac",
+        "slot": 0,
+        "step": 10
+      },
+      {
+        "arm": "C",
+        "calls": 31,
+        "id": "26b5b025c23509a36a4078f0071fcbd39421ccda89212d889791c2b1d04e543b",
+        "slot": 0,
+        "step": 13
+      },
+      {
+        "arm": "B",
+        "calls": 32,
+        "id": "53cc5a6bdc88c3cd45cd0dee82a6cb3cb31b912b5da7ac2e3d6f73f579888148",
+        "slot": 0,
+        "step": 16
+      },
+      {
+        "arm": "B",
+        "calls": 32,
+        "id": "71cbbf2213cc360333ae4bf6d6287feaeed7bcd00d8e56b92669f1b3fc948dba",
+        "slot": 0,
+        "step": 78
+      },
+      {
+        "arm": "C",
+        "calls": 31,
+        "id": "66bead9658283c521d496bde1391f55fa71e96c0543cea5c85ab045fba3fe7cb",
+        "slot": 0,
+        "step": 120
+      },
+      {
+        "arm": "B",
+        "calls": 32,
+        "id": "bf9ddf6a55687b1a6a764e22b1f42ed877974d389ae335456906613167762bb2",
+        "slot": 0,
+        "step": 135
+      },
+      {
+        "arm": "B",
+        "calls": 31,
+        "id": "48801f230fee77e4fb94b4510026a44448357a77f58df1c5bd7f1f8b62daecc3",
+        "slot": 0,
+        "step": 168
+      },
+      {
+        "arm": "B",
+        "calls": 27,
+        "id": "81f6e816dd65ffcf758ace7d5ee6106ad52c99a751246a38a1f11f5f9067e2c6",
+        "slot": 0,
+        "step": 196
+      }
+    ],
+    "unissued": 0,
+    "usage_audit": {
+      "comparisons": 179256,
+      "max_input": 51965,
+      "notifications": 29876,
+      "repeated_notifications": 2,
+      "strict_session_order": 1078,
+      "terminal_exact": 1071
+    },
+    "waves": 240
+  }
+}

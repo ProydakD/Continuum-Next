@@ -1,0 +1,14 @@
+{
+  "checkpoint": "metadata-contract",
+  "utc": "2026-12-27T21:26:00.614957+00:00",
+  "status": "Correction: head is the chain head, not a title; conditions may be visible with recheck",
+  "next": "trace condition exposure, no changes to judgments",
+  "blockers": "marker presence not semantic transfer",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/metadata.md": "b3c0388d5525f3bb3f91f0a7378501cdaaeb6791f44255d9e58c33536f111287",
+    "reg/retention.md": "ff17896a6b576bad4ddf61a1db74614e1d2ad572fc28fdbfb60ae0cac9ac686a",
+    "analysis/lineage.py": "a8e99cfc287b8300ca16cf92766d0792486cff671ae771bc508e98ad6c7df278",
+    "analysis/basis.py": "da6ac8a0607af4f331b80d00e5c99c4279862c7b6fd21ece8746eb22bb4e3d23"
+  }
+}

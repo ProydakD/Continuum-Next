@@ -1,0 +1,67 @@
+{
+  "run": "hist02",
+  "wave": 165,
+  "step": 133,
+  "anchor": "dbec3955b37440dd919c364c99a9ea38e226042be861187436235ec09e091fa0",
+  "states": {
+    "sealed": 750,
+    "judged": 1,
+    "response_saved": 3,
+    "planned": 326
+  },
+  "events": 4089,
+  "head": "555021c28def148408ca34d9ad174261d9d7effae53bfbe9d8f25a5925b00fab",
+  "utc": "2026-12-28T08:02:56.725324+00:00",
+  "id": "0ef6bf6dd2f7fabb96d8bc5e057e9224ae506aa525c31dfc96ab890c4d8a060b",
+  "events_duplicated": [
+    50,
+    51
+  ],
+  "bill": {
+    "last": {
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 12187,
+      "inputTokens": 13850,
+      "outputTokens": 275,
+      "reasoningOutputTokens": 90,
+      "totalTokens": 14125
+    },
+    "total": {
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 103687,
+      "inputTokens": 118590,
+      "outputTokens": 1264,
+      "reasoningOutputTokens": 372,
+      "totalTokens": 119854
+    }
+  },
+  "artifacts": {
+    "raw/hist02/ledger.sqlite": "5eaf92db08222befd084b73b863830a46b12fcdbdc078b565a20dd529aa77c4c",
+    "raw/hist02/sealed.jsonl": "e449f4d8b59257cd5108a779bf89e982c5b607124b8846ca33af11932f7480d1",
+    "journal/hist02-164.json": "828607994db0e67ed1233b5866de5a97b1ed853242d16081d8a431e548679fa8",
+    "raw/hist02/packets/0ef6bf6dd2f7fabb96d8/response.json": "39468b2e562ab9fb8ebdc7da06003610de24ce648470515b92b9b059908c10e8",
+    "raw/hist02/packets/0ef6bf6dd2f7fabb96d8/trace.jsonl": "028af0220b172eac7d9abb8cdd88187807ea430802c87eb88178861c2945b266",
+    "raw/hist02/packets/0ef6bf6dd2f7fabb96d8/patch.diff": "933775c6969f57ee70db8507dde48c4f6bb07fe6b57c452e6eba12c47dcf47d1",
+    "raw/hist02/packets/0ef6bf6dd2f7fabb96d8/physical.manifest": "45abe602ca17770ac7205952a797a2c015d12a0ee7432d43c44d50de02113b92",
+    "raw/hist02/packets/0ef6bf6dd2f7fabb96d8/verdict.json": "250075b56794742cab8441bb8d5e5e95a1c38a96b7f88db78ea0f58ed5b40a84",
+    "raw/hist02/packets/0ef6bf6dd2f7fabb96d8/changes.json": "0d40bb8ff1781d546b009b5c46f30f8f3a6c689e87c76fd2efaffe1c088cb128",
+    "raw/hist02/packets/661fbd38037127ea7a52/response.json": "a920683ee4f7ee1c59ff1c405e1233d1177f269bd4cf78f6b4515e2a5f32af32",
+    "raw/hist02/packets/661fbd38037127ea7a52/trace.jsonl": "96a5d1ee432c878f2b13c3df5993d5b4d0abbfc9e69aa85a287db73baddf0d18",
+    "raw/hist02/packets/661fbd38037127ea7a52/patch.diff": "0177baa97765f88b9f1575f070b4afcdaa9595a1c1038ea86c41b41743b58154",
+    "raw/hist02/packets/661fbd38037127ea7a52/physical.manifest": "c04942bc255927459a7e354a73e10ab60b020d0f4912abe260355a1114211327",
+    "raw/hist02/packets/661fbd38037127ea7a52/verdict.json": "6ae6855e95f23d53f2f4580a3fb69b683215cee05ced37924cdbbd6fe1eef2b3",
+    "raw/hist02/packets/661fbd38037127ea7a52/changes.json": "d8fb098bb8bc074ce47d84cba6208d5f79025ca3177d213c08a30c3da4460184",
+    "raw/hist02/packets/d23c5994c1f2688c2879/response.json": "4b94886f56a6a0218387e508f4b080779e4221014b35a1dc5d4407b2ff82f913",
+    "raw/hist02/packets/d23c5994c1f2688c2879/trace.jsonl": "b975ec04476040acdced61698d22bfda9543d1ba5eb8f604ea19367583254265",
+    "raw/hist02/packets/d23c5994c1f2688c2879/patch.diff": "6c61018b0c9986c1a38bb838eec47135a21669704b7ae74d9e2f2d20ebbfa941",
+    "raw/hist02/packets/d23c5994c1f2688c2879/physical.manifest": "984ad5b3c1530287ea3b474aac7fe74906641260fc6b734074ed06e54c52700f",
+    "raw/hist02/packets/d23c5994c1f2688c2879/verdict.json": "0be58a3e2e90239f2447cec50799343ee3f7a4b77dd97702730076f50b186250",
+    "raw/hist02/packets/d23c5994c1f2688c2879/changes.json": "281fb131ceee8329aea0005406de2c3a6e0b1cc62ffad2797f67aefe730977a0",
+    "raw/hist02/packets/46047334775af6963dac/response.json": "30f880960976a9a1c0e32c741f7aa968d2adfce494b0be497afcef6f839c2d8a",
+    "raw/hist02/packets/46047334775af6963dac/trace.jsonl": "d5463591c7ed244ac5bbe1db85d283ba1acbdfae598f50141369d1ae1a17b3e4",
+    "raw/hist02/packets/46047334775af6963dac/patch.diff": "50f5348d75bfd45779cd969bf851ad4b07fec5760b84482ee2ab6a7ef5233a24",
+    "raw/hist02/packets/46047334775af6963dac/physical.manifest": "bb5f036c1c1a814bacdc6c884800b1295c7188dccb5c7a97b2eac950ee043226",
+    "raw/hist02/packets/46047334775af6963dac/verdict.json": "ca19f5484d5a172ab1f4f6fe35ed0b5cd73d39065b3d1bdc1136d16d636adcb9",
+    "raw/hist02/packets/46047334775af6963dac/changes.json": "e930b20025124bee4c488784fb5bac3f0ed3ce6ac67824a97d2de90300d05730"
+  }
+}

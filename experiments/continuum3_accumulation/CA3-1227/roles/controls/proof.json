@@ -1,0 +1,634 @@
+{
+  "utc": "2026-12-27T16:22:02.777012+00:00",
+  "hashes": {
+    "controls.py": "44795e97f1eb42eaf7e44fe982626c6c2d89519f932d463ac45500798a0e462e",
+    "test_controls.py": "1a240d1fb2678c4aee14c6cdeb2fb08d720d2528a50266e0f652d899a17970c6",
+    "handoff.md": "99b80824f1df1d1ac1be57ea017c3c6385777305f320e715453694f626c40521",
+    "MiniLM": {
+      "config.json": "b567c7d5a55b636c95186aaf993f9a8920842b7e05a9e703e68b23cab2c3a670",
+      "model.onnx": "4f148ba8ae9c2c7fbee4af2b132db8d06c6a6545b47fc83bbb98c3d22b8393e6",
+      "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "tokenizer.json": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0",
+      "tokenizer_config.json": "7702051bbc4953b94d47fa1d61b42ed4cbb3c71b501a8dd7183a823f8bea1f20",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    }
+  },
+  "sessions": [
+    {
+      "arm": "A",
+      "profile": "absent",
+      "calls_ms": [
+        [
+          "handoff_read",
+          0.005
+        ]
+      ],
+      "start_ms": 0.045,
+      "stop_ms": 0.003,
+      "bytes_after_close": 0
+    },
+    {
+      "arm": "B",
+      "profile": "note",
+      "calls_ms": [
+        [
+          "handoff_read",
+          1.177
+        ],
+        [
+          "handoff_search",
+          0.184
+        ],
+        [
+          "handoff_section",
+          5.677
+        ],
+        [
+          "handoff_section",
+          5.698
+        ],
+        [
+          "handoff_search",
+          1.191
+        ],
+        [
+          "handoff_edit",
+          6.937
+        ],
+        [
+          "handoff_search",
+          0.862
+        ],
+        [
+          "handoff_search",
+          0.209
+        ],
+        [
+          "handoff_read",
+          0.623
+        ],
+        [
+          "handoff_read",
+          0.625
+        ],
+        [
+          "handoff_edit",
+          0.573
+        ],
+        [
+          "handoff_read",
+          1.141
+        ],
+        [
+          "handoff_write",
+          0.024
+        ],
+        [
+          "handoff_read",
+          0.844
+        ]
+      ],
+      "start_ms": 6.931,
+      "stop_ms": 0.012,
+      "bytes_after_close": 958
+    },
+    {
+      "arm": "B",
+      "profile": "separate",
+      "calls_ms": [
+        [
+          "handoff_read",
+          0.92
+        ],
+        [
+          "handoff_write",
+          2.187
+        ]
+      ],
+      "start_ms": 6.318,
+      "stop_ms": 0.002,
+      "bytes_after_close": 59
+    },
+    {
+      "arm": "B",
+      "profile": "note",
+      "calls_ms": [
+        [
+          "handoff_read",
+          0.363
+        ],
+        [
+          "handoff_write",
+          3.716
+        ]
+      ],
+      "start_ms": 1.995,
+      "stop_ms": 0.003,
+      "bytes_after_close": 70
+    },
+    {
+      "arm": "B",
+      "profile": "note",
+      "calls_ms": [
+        [
+          "handoff_read",
+          0.625
+        ],
+        [
+          "handoff_search",
+          0.683
+        ]
+      ],
+      "start_ms": 3.995,
+      "stop_ms": 0.003,
+      "bytes_after_close": 70
+    },
+    {
+      "arm": "C",
+      "profile": "first",
+      "calls_ms": [
+        [
+          "mempalace_search",
+          4.167
+        ],
+        [
+          "mempalace_search",
+          0.016
+        ],
+        [
+          "mempalace_add_drawer",
+          0.051
+        ],
+        [
+          "mempalace_add_drawer",
+          1613.308
+        ],
+        [
+          "mempalace_add_drawer",
+          448.183
+        ],
+        [
+          "mempalace_add_drawer",
+          448.519
+        ],
+        [
+          "mempalace_add_drawer",
+          1319.921
+        ],
+        [
+          "mempalace_add_drawer",
+          1305.787
+        ],
+        [
+          "mempalace_add_drawer",
+          626.328
+        ],
+        [
+          "mempalace_add_drawer",
+          520.895
+        ],
+        [
+          "mempalace_add_drawer",
+          592.91
+        ],
+        [
+          "mempalace_add_drawer",
+          1575.744
+        ],
+        [
+          "mempalace_add_drawer",
+          405.634
+        ],
+        [
+          "mempalace_add_drawer",
+          1390.875
+        ],
+        [
+          "mempalace_add_drawer",
+          355.229
+        ],
+        [
+          "mempalace_add_drawer",
+          448.494
+        ],
+        [
+          "mempalace_add_drawer",
+          1854.819
+        ],
+        [
+          "mempalace_add_drawer",
+          1177.959
+        ],
+        [
+          "mempalace_add_drawer",
+          350.549
+        ],
+        [
+          "mempalace_add_drawer",
+          1129.48
+        ],
+        [
+          "mempalace_add_drawer",
+          287.854
+        ],
+        [
+          "mempalace_add_drawer",
+          974.95
+        ],
+        [
+          "mempalace_add_drawer",
+          1070.039
+        ],
+        [
+          "mempalace_add_drawer",
+          342.558
+        ],
+        [
+          "mempalace_add_drawer",
+          503.068
+        ]
+      ],
+      "start_ms": 8530.854,
+      "status": {
+        "backend": "chroma",
+        "versions": {
+          "mempalace": "3.12.0",
+          "chromadb": "1.5.9"
+        }
+      },
+      "test_only_status_ms": 20.661,
+      "status_end": {
+        "backend": "chroma",
+        "embedding_device": "cpu",
+        "total_drawers": 22,
+        "versions": {
+          "mempalace": "3.12.0",
+          "chromadb": "1.5.9"
+        }
+      },
+      "stop_ms": 488.075,
+      "bytes_after_close": 426429
+    },
+    {
+      "arm": "C",
+      "profile": "restart",
+      "calls_ms": [
+        [
+          "mempalace_search",
+          1433.329
+        ],
+        [
+          "mempalace_get_drawer",
+          27.662
+        ],
+        [
+          "mempalace_search",
+          418.751
+        ],
+        [
+          "mempalace_search",
+          263.736
+        ],
+        [
+          "mempalace_search",
+          290.088
+        ],
+        [
+          "mempalace_update_drawer",
+          613.864
+        ]
+      ],
+      "start_ms": 13014.717,
+      "status": {
+        "backend": "chroma",
+        "embedding_device": "cpu",
+        "total_drawers": 22,
+        "versions": {
+          "mempalace": "3.12.0",
+          "chromadb": "1.5.9"
+        }
+      },
+      "test_only_status_ms": 86.806,
+      "status_end": {
+        "backend": "chroma",
+        "embedding_device": "cpu",
+        "total_drawers": 22,
+        "versions": {
+          "mempalace": "3.12.0",
+          "chromadb": "1.5.9"
+        }
+      },
+      "stop_ms": 633.005,
+      "bytes_after_close": 430975
+    },
+    {
+      "arm": "C",
+      "profile": "other",
+      "calls_ms": [
+        [
+          "mempalace_search",
+          2.604
+        ],
+        [
+          "mempalace_add_drawer",
+          2040.52
+        ],
+        [
+          "mempalace_get_drawer",
+          761.639
+        ],
+        [
+          "mempalace_get_drawer",
+          4.12
+        ],
+        [
+          "mempalace_search",
+          308.166
+        ]
+      ],
+      "start_ms": 9814.095,
+      "status": {
+        "backend": "chroma",
+        "versions": {
+          "mempalace": "3.12.0",
+          "chromadb": "1.5.9"
+        }
+      },
+      "test_only_status_ms": 59.765,
+      "status_end": {
+        "backend": "chroma",
+        "embedding_device": "cpu",
+        "total_drawers": 1,
+        "versions": {
+          "mempalace": "3.12.0",
+          "chromadb": "1.5.9"
+        }
+      },
+      "stop_ms": 853.772,
+      "bytes_after_close": 356797
+    },
+    {
+      "arm": "C",
+      "profile": "revised",
+      "calls_ms": [
+        [
+          "mempalace_get_drawer",
+          4.187
+        ],
+        [
+          "mempalace_get_drawer",
+          401.7
+        ],
+        [
+          "mempalace_search",
+          901.998
+        ]
+      ],
+      "start_ms": 13150.652,
+      "status": {
+        "backend": "chroma",
+        "embedding_device": "cpu",
+        "total_drawers": 22,
+        "versions": {
+          "mempalace": "3.12.0",
+          "chromadb": "1.5.9"
+        }
+      },
+      "test_only_status_ms": 41.845,
+      "status_end": {
+        "backend": "chroma",
+        "embedding_device": "cpu",
+        "total_drawers": 22,
+        "versions": {
+          "mempalace": "3.12.0",
+          "chromadb": "1.5.9"
+        }
+      },
+      "stop_ms": 500.81,
+      "bytes_after_close": 430975
+    }
+  ],
+  "checks": {
+    "A": {
+      "operations": 0,
+      "profile": false
+    },
+    "B": {
+      "initial_titles": 6,
+      "reopened": true,
+      "edit": true,
+      "replace": true,
+      "isolated": true
+    },
+    "reject_bad_weights": true,
+    "C": {
+      "drawers": 22,
+      "sidecar": {
+        "model_name": "minilm",
+        "dimension": 0
+      },
+      "chroma_dimension": 384,
+      "search": {
+        "wing": "project",
+        "limit": 5,
+        "candidate_strategy": "union"
+      },
+      "semantic": {
+        "query": "motorcar repair mechanic",
+        "overlap": [],
+        "target": "Garage fixes broken automobiles.",
+        "vector_pool": 15,
+        "metric": "cosine",
+        "top": [
+          {
+            "drawer_id": "drawer_project_engine_d370968f8c18a67b9afb5717",
+            "matched_via": "drawer",
+            "distance": 0.4647,
+            "similarity": 0.535,
+            "bm25_score": 0.0
+          },
+          {
+            "drawer_id": "drawer_project_engine_7d0469277ba92555cf4593ae",
+            "matched_via": "drawer",
+            "distance": 0.7459,
+            "similarity": 0.254,
+            "bm25_score": 0.0
+          },
+          {
+            "drawer_id": "drawer_project_engine_039aa1d0e7606127fa9d312d",
+            "matched_via": "drawer",
+            "distance": 0.8167,
+            "similarity": 0.183,
+            "bm25_score": 0.0
+          },
+          {
+            "drawer_id": "drawer_project_engine_cff9afe2c621baae8d9b211e",
+            "matched_via": "drawer",
+            "distance": 0.8219,
+            "similarity": 0.178,
+            "bm25_score": 0.0
+          },
+          {
+            "drawer_id": "drawer_project_engine_b89d9dba92949fdfcd8e82b9",
+            "matched_via": "drawer",
+            "distance": 0.8431,
+            "similarity": 0.157,
+            "bm25_score": 0.0
+          }
+        ]
+      },
+      "lexical": {
+        "query": "swimming ocean sea tanker fishing boats lake distant ships water blue reusable",
+        "overlap": [
+          "reusable"
+        ],
+        "target": "Workers share reusable construction plans.",
+        "vector_pool": 15,
+        "metric": "cosine",
+        "top": [
+          {
+            "drawer_id": "drawer_project_engine_6ab4a63df18473d32486df64",
+            "matched_via": "bm25_backend",
+            "distance": null,
+            "similarity": null,
+            "bm25_score": 1.585
+          },
+          {
+            "drawer_id": "drawer_project_engine_bafa22fdd62770a28a312b5f",
+            "matched_via": "drawer",
+            "distance": 0.5345,
+            "similarity": 0.466,
+            "bm25_score": 0.0
+          },
+          {
+            "drawer_id": "drawer_project_engine_c97d3c226cb3ca919f84a558",
+            "matched_via": "drawer",
+            "distance": 0.5575,
+            "similarity": 0.442,
+            "bm25_score": 0.0
+          },
+          {
+            "drawer_id": "drawer_project_engine_6d0d348be7241afd7fbeb908",
+            "matched_via": "drawer",
+            "distance": 0.5896,
+            "similarity": 0.41,
+            "bm25_score": 0.0
+          },
+          {
+            "drawer_id": "drawer_project_engine_918dd377c9e8faf82bbafd8d",
+            "matched_via": "drawer",
+            "distance": 0.6038,
+            "similarity": 0.396,
+            "bm25_score": 0.0
+          }
+        ]
+      },
+      "without_keyword": {
+        "vector_pool": 15,
+        "metric": "cosine",
+        "top": [
+          {
+            "drawer_id": "drawer_project_engine_bafa22fdd62770a28a312b5f",
+            "matched_via": "drawer",
+            "distance": 0.5174,
+            "similarity": 0.483,
+            "bm25_score": 0.0
+          },
+          {
+            "drawer_id": "drawer_project_engine_6d0d348be7241afd7fbeb908",
+            "matched_via": "drawer",
+            "distance": 0.5433,
+            "similarity": 0.457,
+            "bm25_score": 0.0
+          },
+          {
+            "drawer_id": "drawer_project_engine_c97d3c226cb3ca919f84a558",
+            "matched_via": "drawer",
+            "distance": 0.5523,
+            "similarity": 0.448,
+            "bm25_score": 0.0
+          },
+          {
+            "drawer_id": "drawer_project_engine_918dd377c9e8faf82bbafd8d",
+            "matched_via": "drawer",
+            "distance": 0.561,
+            "similarity": 0.439,
+            "bm25_score": 0.0
+          },
+          {
+            "drawer_id": "drawer_project_engine_7d0469277ba92555cf4593ae",
+            "matched_via": "drawer",
+            "distance": 0.5937,
+            "similarity": 0.406,
+            "bm25_score": 0.0
+          }
+        ]
+      },
+      "vector_only_candidates": {
+        "vector_pool": 20,
+        "metric": "cosine",
+        "top": [
+          {
+            "drawer_id": "drawer_project_engine_bafa22fdd62770a28a312b5f",
+            "matched_via": "drawer",
+            "distance": 0.5345,
+            "similarity": 0.466,
+            "bm25_score": 0.0
+          },
+          {
+            "drawer_id": "drawer_project_engine_c97d3c226cb3ca919f84a558",
+            "matched_via": "drawer",
+            "distance": 0.5575,
+            "similarity": 0.442,
+            "bm25_score": 0.0
+          },
+          {
+            "drawer_id": "drawer_project_engine_6d0d348be7241afd7fbeb908",
+            "matched_via": "drawer",
+            "distance": 0.5896,
+            "similarity": 0.41,
+            "bm25_score": 0.0
+          },
+          {
+            "drawer_id": "drawer_project_engine_918dd377c9e8faf82bbafd8d",
+            "matched_via": "drawer",
+            "distance": 0.6038,
+            "similarity": 0.396,
+            "bm25_score": 0.0
+          },
+          {
+            "drawer_id": "drawer_project_engine_e3d448bef141858cbe92c16b",
+            "matched_via": "drawer",
+            "distance": 0.6321,
+            "similarity": 0.368,
+            "bm25_score": 0.0
+          }
+        ]
+      },
+      "restored_update_id": "drawer_project_engine_d370968f8c18a67b9afb5717",
+      "separate_id": "drawer_project_engine_285a9c24645518c111088d3f",
+      "bidirectional_isolation": true,
+      "frozen_file_count": 9,
+      "snapshot_equal": true,
+      "unique_homes": 4
+    }
+  },
+  "load_only": {
+    "python": "3.12.11",
+    "packages": {
+      "mempalace": "3.12.0",
+      "chromadb": "1.5.9",
+      "tokenizers": "0.22.2",
+      "onnxruntime": "1.32.0"
+    },
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "import_and_construct_ms": 7772.187,
+    "onnx_and_tokenizer_ms": 757.985,
+    "environment_copy_hash_ms": 349.622
+  },
+  "elapsed_ms": 84183.549,
+  "raw_sha256": "993a8c3818d48fe193317be5e58cc73f167ad30afe5d59bca06c1364654527e0",
+  "result": "PASS"
+}

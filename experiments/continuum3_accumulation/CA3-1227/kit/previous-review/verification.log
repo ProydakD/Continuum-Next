@@ -1,0 +1,17 @@
+linux Python 3.12.16
+SHA256SUMS: 2868 files, exact membership
+OK registration/package/scripts/verify.py: Ran 10 tests in 0.013s; OK; OK: 38 listed files, baseline and A/B/C summaries. No repository replay.
+OK -m audit.check_records: Historical outputs: seven JSON + three checks; inventory unchanged; Agent records 186; Checkpoints, chronology, roles, preview barriers and raw attempts: OK; Observation records: 10208 in 11 streams
+OK -m src.oracle.release verify: verify: 9 файлов, SHA-256 OK
+OK audit/reference/review.py: reference records: OK; evidence_sha256=28b12700f3c562068f4f5b32088cd05a3fcfd2a1d75ed4ba8e9887417a151957
+OK -m audit.adjudicate verify: Independent action and reasons: 24 / 24
+OK -m src.testsuite: Ran 65 tests in 1.156s; OK (skipped=1); Fixed o200k_base test inputs: 87 offline vectors
+OK -m src.replay: A=reject (-0.000000) B=reject (-0.168815) C=reject (0.000000); Byte-identical tables: 99
+OK registration/package/scripts/paired.py A registration/transfer-pairs.jsonl derived/transfer/observed-frequency_then_number.jsonl: pairs=72, families=3, macro=-2.312964635e-18
+OK registration/package/scripts/paired.py B registration/B-heldout-full-pairs.jsonl derived/heldout_b/full-observed.jsonl: pairs=144, families=3, macro=-0.1688149139
+OK registration/package/scripts/paired.py C registration/metered-pairs.jsonl derived/metered/observed-target.jsonl: pairs=72, families=3, macro=0
+OK -m audit.describe: Descriptive tables: 20
+OK audit/countercases/replay.py: C synthetic: split snapshots -> ok/complete with stale refs; original-source scoring rejects; Counterexamples reproduced (not an admission).
+OK audit/independent/check.py: 3764 comparisons, 0 differences
+OK -m audit.technical: Repeated stand: 1584 B blocks; 2310 C blocks
+PASS: 99 tables; independent audit 3764/3764; decisions A=reject, B=reject, C=reject ; all original files intact

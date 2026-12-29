@@ -1,0 +1,81 @@
+{
+  "run": "hist05",
+  "wave": 233,
+  "step": 200,
+  "slot": 1,
+  "anchor": "9e9ba74c42f86c9ed026e3598bd5eb72e291045557c740ab8e146368a8ac1fb9",
+  "states": {
+    "sealed": 1035,
+    "judged": 1,
+    "response_saved": 2,
+    "planned": 42
+  },
+  "events": 5227,
+  "head": "dc99c030afb27e34b6efebc4d4fd6a28812d801e7ca2c3b8687980803311fcad",
+  "utc": "2026-12-29T02:21:37.699607+00:00",
+  "id": "144a5f3a39a018350f9b2b900a739c55eca32140f024d8e264bb53e0c03dbb6a",
+  "events_duplicated": [
+    38,
+    39
+  ],
+  "bill": {
+    "last": {
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 10427,
+      "inputTokens": 10780,
+      "outputTokens": 733,
+      "reasoningOutputTokens": 108,
+      "totalTokens": 11513
+    },
+    "total": {
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 65434,
+      "inputTokens": 76247,
+      "outputTokens": 2786,
+      "reasoningOutputTokens": 1171,
+      "totalTokens": 79033
+    }
+  },
+  "receipt_kind": "usage_lower_bound",
+  "artifacts": {
+    "raw/hist05/ledger.sqlite": "dd0f75d629ae6196479ed0ce5541169ee639ac7b83051ac4fc520c0457b57ed9",
+    "raw/hist05/sealed.jsonl": "cc0f1aa844c7af07ec28379ccaac316db572166fc9d831a4b9ed409cc3d2c5db",
+    "journal/hist05-232.json": "a81236afa3431829c255ac4dd1396259b00121d2d25557c7b7a41f68c7cc27c4",
+    "raw/hist05/packets/d2a25004f572f532d300/response.json": "8869d16af6e79f344fab829361b5695db2aab54c89d9e39107951d79d2b3f842",
+    "raw/hist05/packets/d2a25004f572f532d300/trace.jsonl": "be024e8859915098d2c502de5aa7b164db2294747fb2ab95ed19ddc85b64a75e",
+    "raw/hist05/packets/d2a25004f572f532d300/patch.diff": "7614599cdc6a5b256a853b1c09f57385805e200e10cadb5dc3f3768b2af08f07",
+    "raw/hist05/packets/d2a25004f572f532d300/physical.manifest": "45abe602ca17770ac7205952a797a2c015d12a0ee7432d43c44d50de02113b92",
+    "raw/hist05/packets/d2a25004f572f532d300/verdict.json": "72388748c47849ab3b23228d77607b1bfa2bd37c02ca597f82d4bbd29fb4c977",
+    "raw/hist05/packets/d2a25004f572f532d300/changes.json": "e3582d0081c09941d9a2983c524337fa4065411170cb597d9c903848c527a2fd",
+    "raw/hist05/packets/1d73d8b2d08fb163dc67/response.json": "7c4b8bd88bbb93e075b8456952a0ec65ff32d7234af3f50dd204b305902465dc",
+    "raw/hist05/packets/1d73d8b2d08fb163dc67/trace.jsonl": "cd45e2f361ae5075e5bd463a680804193663dcbb9d219ef4bece5b79c74dc814",
+    "raw/hist05/packets/1d73d8b2d08fb163dc67/patch.diff": "9a1962937074e5f50cae88076bb53a84b806d06aa3909e7b4100d7361331a7be",
+    "raw/hist05/packets/1d73d8b2d08fb163dc67/physical.manifest": "0a248d3f210333e9e65dbada8ea5be112f778bd32ef6a0b628250bd5a283b41a",
+    "raw/hist05/packets/1d73d8b2d08fb163dc67/verdict.json": "cb4ed10f5c944a4baeffa3c45220ea12285d2bd10676abfe147ac90c3c8fcbbe",
+    "raw/hist05/packets/1d73d8b2d08fb163dc67/changes.json": "79b42cbbe9509e3adf4560169ec9324c6222334452f7e87bb693a6929c62168c",
+    "raw/hist05/packets/8dd79c7c394698f6028c/response.json": "1078362efd15f7e067ae48f2a6649c62c7db4b7649f1a1f5c21e70dce08c06a1",
+    "raw/hist05/packets/8dd79c7c394698f6028c/trace.jsonl": "88e8d9ff3cf3a20a41d56c6b6149f1687c48f691c9038ec6336999e3e6b9ea12",
+    "raw/hist05/packets/8dd79c7c394698f6028c/patch.diff": "e459d35b88110ba8765fcb367fdd0a91aedb7d1e34affcfbbda73420b64467f8",
+    "raw/hist05/packets/8dd79c7c394698f6028c/physical.manifest": "5a66969c9237b6b602bbe1b5579d4592a29f1d60163077c0fe386eb8d78b81d2",
+    "raw/hist05/packets/8dd79c7c394698f6028c/verdict.json": "eab6afd5add8462f423ff60099f38f0d7dac9e758d22dd40b386c8cbacdc8726",
+    "raw/hist05/packets/8dd79c7c394698f6028c/changes.json": "33c824a7c295b172c06f5a981052fc047e7510d149c07d36377c1d25da26b4f1",
+    "raw/hist05/packets/144a5f3a39a018350f9b/response.json": "f4b0773d882ca26ed73778d40671a5c969e68ab1f48aee320126ddd845c96fae",
+    "raw/hist05/packets/144a5f3a39a018350f9b/trace.jsonl": "1702e1ab0dad71678bd254a56c9632f4ba6c2117e25d780b7bdf49527dd9dcba",
+    "raw/hist05/packets/144a5f3a39a018350f9b/patch.diff": "168751daa2f431c46a2d8d48044fcc6ae69e030e39187d95f860f5aad5491907",
+    "raw/hist05/packets/144a5f3a39a018350f9b/physical.manifest": "45abe602ca17770ac7205952a797a2c015d12a0ee7432d43c44d50de02113b92",
+    "raw/hist05/packets/144a5f3a39a018350f9b/verdict.json": "ea5d09935e7d6228a3853dfd8354e548fef3365e761229fb24d1fcaeffa91b84",
+    "raw/hist05/packets/144a5f3a39a018350f9b/changes.json": "34e93367335f3e07f25fe0ef05bf3b973cf81de724a14fbcb64d03df28133f4a",
+    "raw/hist05/packets/2df9f72ed62e7ecece95/response.json": "5f68bed38a05bfdabdf43d1b7b536766dfec71b5617ec4b2b6801caaa5dee587",
+    "raw/hist05/packets/2df9f72ed62e7ecece95/trace.jsonl": "0974a9724a8186f84697788bd9a08308ce00ecc415d8ade902fdb1cb1c7e802e",
+    "raw/hist05/packets/2df9f72ed62e7ecece95/patch.diff": "d097a26aad5d2b28663c0a0b60c88b9dd065abdb0f00b99eed29111881bc7c39",
+    "raw/hist05/packets/2df9f72ed62e7ecece95/physical.manifest": "f6791239c4bb08f67bc0060e99043bd62ae0d858e1fdc0afb2aa02f786b4cfa1",
+    "raw/hist05/packets/2df9f72ed62e7ecece95/verdict.json": "530eb85d8a63f4973920353fc1a2ef5b5580e5bf8e5c2a2577c5a9568aaf8769",
+    "raw/hist05/packets/2df9f72ed62e7ecece95/changes.json": "08378dcfbecf6f8f9b956ced1588d79be555ac6eaca6def810f07418c85ec471",
+    "raw/hist05/packets/be7ca3fa19c1826179bb/response.json": "e7235bed90f3455637773e62eed1ffd38253999b778946c5d78968043c9dfd30",
+    "raw/hist05/packets/be7ca3fa19c1826179bb/trace.jsonl": "db7eac493dce237c92d8c32362e8f6e40b375a3d0296e138fac49403ab37ee14",
+    "raw/hist05/packets/be7ca3fa19c1826179bb/patch.diff": "62b1c66a16e6ad48c4eb30aaa405497e0bdaca5eb7e59daa84bee7de808bb856",
+    "raw/hist05/packets/be7ca3fa19c1826179bb/physical.manifest": "4a671ec73bb31746e062f58d99923ea97633ba2d8479840f63e686fc1b6889c6",
+    "raw/hist05/packets/be7ca3fa19c1826179bb/verdict.json": "4c05ffc223e186be1dd595ed3392d0c87a847484bd9554a71bd3d5f5c4e88d7b",
+    "raw/hist05/packets/be7ca3fa19c1826179bb/changes.json": "0b2f2d94df9edd1cc2e5319308933fa016b76a402bd26dd011d631538d6faf49"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "checkpoint": "screening2",
+  "utc": "2026-12-28T05:24:53.325052+00:00",
+  "status": "Сверены 25+192 файлов нового резерва, 75 пар, 1 770 предварительных источников, 2 пула выше порога, квота 2 Python и 1 Node не набрана. Prettier: повтор 17 постановок и 143 связей, 2 опровержения и 1 неверный пакет, 7/7 локальных тестов.",
+  "next": "Техническая проверка r09/r11 без выдачи. До раскрытия p05 — контроль объективности.",
+  "blockers": "Нет права менять допуски, квоты и оплату.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/continuation-screen.md": "d9f48ecf65a3001a314dbbfdad06ecd47c19b1ea88860e0f4d3f47aa952d86de",
+    "roles/reserve_2/SHA256SUMS": "a199fe3eacd44a387ab9290d0467dc534db63667fac7bdd3650d0052d12efd7a",
+    "roles/reserve_2/README.md": "a3562dd2ea184db0b1bc37565b26ec9a374de9826bf488735ee8200c63f96da0",
+    "roles/reserve_2/verification.json": "6c92b9f368d3dfe70f054c5f664d07a231d13f3168eb51ce82e1aa3679e0dc72",
+    "roles/adjudicate_r02/SHA256SUMS": "6e5e2a3a61caee7a51740bd8b9cc38450261fb3d68612e1a187ac2ccc4f8e8e3",
+    "roles/adjudicate_r02/summary.json": "677e71070e0c8da0d155a39ec42e7ea189af12df03535fe5296b60ddb16266a6",
+    "roles/adjudicate_r02/README.md": "56e2debe1cb990d3eac99ecd4e8505ecfee426d861ada20ad581492f4719aed6",
+    "journal/new-reserve.json": "812e5d23a8fd382efc943d52dc7755c2e9aa479a97432aaa21e1b938b4db189a",
+    "journal/esl-reg.json": "524ff7b135bd346c77b526467ba1b858be45d1b549935dba84bf40cc6347c92a"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "checkpoint": "timing-confirmed",
+  "utc": "2026-12-28T08:12:37.147723+00:00",
+  "status": "Независимый методолог рекомендовал не компенсировать техническую остановку. Возражение принято. Обе исходные границы и условия допуска без изменений.",
+  "next": "Проверять состав по каждому ID перед поздними пробами. Если нет полного S200, не выдавать.",
+  "blockers": "Потеря окна возможна, внешний срок не отменяет правило.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "roles/timing_review/README.md": "dd24663f1d070122a5d91cca94ca3fa72bed2c0f8b0a02af26c16e7ce6cb05a5",
+    "journal/terminal-rule.json": "2e509f9b57a191dfa2b4a9dd70efd59463c37d9bbc7c2778d4185b0b08a84a9e",
+    "journal/counter165-projection.json": "e42f47d1019fe6ddcf31a238bc6cc80b6e0a39f3623544acfef63c04d3432373",
+    "analysis/time_membership.py": "68308d16eaa40ea24fe3308465f999ee38804447e062de82fb1d6d1e0294760b",
+    "tests/test_time_membership.py": "4eab502c72b739b71bf300ab17a9e2740f4c8c48d42ad83ca4e95941e711bcaa"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "asof": "2026-12-27T16:04:51Z",
+  "policy": "shadow-v1-full-cost-unavailable",
+  "api_max_usd": 10,
+  "api_dispatch_enabled": false,
+  "client": "Codex included ordinary usage only; unary fresh thread per job; stop before exhausting allowance",
+  "source": "https://developers.openai.com/api/docs/pricing/",
+  "model": "gpt-6.3-astra",
+  "unit": "USD per 1M tokens; illustration, not invoice",
+  "tier": "standard",
+  "limit_input_short": 272000,
+  "short": {
+    "input": 8,
+    "cache_read": 0.4,
+    "output": 40,
+    "cache_write_30m": 10,
+    "cache_write_12h": 20
+  },
+  "long": {
+    "input": 16,
+    "cache_read": 0.8,
+    "output": 60
+  },
+  "missing": "suppress shadow price for any unknown I/O, cache-write or long context in observed jobs; no inferred subscription price",
+  "sensitivity": {
+    "compute_hour": 0.3,
+    "human_hour": 30,
+    "source": "illustrative assumptions only, not actual power, salary or equipment rates; missing human/setup costs not zero"
+  }
+}

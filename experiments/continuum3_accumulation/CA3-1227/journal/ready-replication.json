@@ -1,0 +1,18 @@
+{
+  "checkpoint": "ready-replication",
+  "utc": "2026-12-29T04:27:41.377479+00:00",
+  "status": "Кандидат candidate01 34f12409a74ca0b5b0a7d5db1ea96284f228c72af5a5d85173b8ba4f666fd9fd. Чистая распаковка, пересчёт, первичные связи и проверки пройдены.",
+  "next": "Независимая сверка из отдельной распаковки, воспроизведение обоих знаков в обоих случаях, рекомендация владельцу.",
+  "blockers": "Проверяющему не передавались дополнительные данные; это не повторная выдача заданий.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "evidence/candidate01.unpack.json": "7653ed7496972ca6dc58dbb1064f4c0c1465d6a5e1ea4ef8c0055b7b4320441e",
+    "evidence/candidate01.manifest.txt": "e8c6f4b532e7835e548acf470de26420aadea7d6c66686dc8e1514184db5f449",
+    "reg/replication-check.md": "dceff6ea373c8e5ac882201eb82a67e10c723581dc4b76efe53649a6679bb6b4",
+    "journal/js-suites-done.json": "e8644e0ef000e9a5aa798afb6965e429dfd8c05423f02e2b946c751133545c29",
+    "journal/js-public-done.json": "215689b4844a981845a9aa20e3502c05ae1aa3d791728cb32e0fac2a1492ffc4",
+    "journal/js-boundaries-done.json": "9f1fe40b8a06f2657317ae06d26dc44425abed39e3c2edb4e0ba740ad89b2668",
+    "journal/composite-evidence.json": "1c011245e9c98c094d3138bf290c528510e7a74e0deb473519430fcd6d45b95a",
+    "journal/cause-esl-done.json": "79979b941a1ed9ef54dfaf84754eb6faf36ef863f93402562c176331a78e0b79"
+  }
+}

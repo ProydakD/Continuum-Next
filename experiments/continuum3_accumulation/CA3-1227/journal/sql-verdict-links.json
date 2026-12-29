@@ -1,0 +1,16 @@
+{
+  "checkpoint": "sql-verdict-links",
+  "utc": "2026-12-28T17:02:17.783779+00:00",
+  "status": "Проверены 1136 неповторяющихся первых ответов и полных числовых свидетельств.",
+  "next": "Сопоставить новый диагностический ряд тем же интерфейсом.",
+  "blockers": "Внутренний хеш успеха не является идентификатором назначения.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/fresh-reviewed.json": "7eee7a0d20ba8ad22071e5ff9f3505bad25b872a2bd91159c01794758a22c47f",
+    "journal/hist-reviewed.json": "57a63264d60864b63749d2afe3c77f21c762e16b9a4cc225d0ba4f3e76626b30",
+    "analysis/verdict_receipts.py": "34b52642bf71d62ae8e3f81d44026be2e1a8cc3e6b84b8f4c2e204245b5ef238",
+    "tests/test_verdict_receipts.py": "e9646f50838951269b3682cac381811936130373453af26ad8355b9c87d926e1",
+    "export/hist02/test-receipts.jsonl": "0c277e2c1a39110902464ac38bd4ba506ae0f339a09bfd4cae9cc855c8bf4b95",
+    "export/fresh02/test-receipts.jsonl": "8899a1098eb2dfb753c110eb8c393ffb987ca0bf72a7c78b8ff7d60b64867935"
+  }
+}

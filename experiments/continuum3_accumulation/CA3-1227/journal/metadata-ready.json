@@ -1,0 +1,16 @@
+{
+  "checkpoint": "metadata-ready",
+  "utc": "2026-12-27T22:06:42.980226+00:00",
+  "status": "В открытой разработке все 1328 head — хеши, 0 title. В 85 из 86 позиций с целевым ID старше 10: recheck без claim.text, но есть точные условия первоначальной сессии длиной от 32 символов. 9 проверок.",
+  "next": "Повторить на закрытой истории, не изменяя оценки.",
+  "blockers": "Длина не доказывает полезности или применения",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "analysis/metadata_trace.py": "b2650806e0e79a1313bef7ee4a66699e708fb59abe89060eebe37888bbe59acc",
+    "tests/test_metadata.py": "01d57e1553e75ed5a1ddc80b14addee64e23a11e1f6754b379c44ea35339adac",
+    "export/cal1/metadata-calls.jsonl": "fc4ef97ea7bf6a33bddf1f44dc37dffe8d8ca42674eb41c92640c71707186c42",
+    "export/ref1/metadata-calls.jsonl": "3b3a083bdc6900fa626697bd12bac943a45301e5664ab24e2d11dcafcee33b26",
+    "export/dev1/metadata-calls.jsonl": "a927494a3512a007b50976c513e912372b7d61e1a555b78b9378572795f5ac06",
+    "journal/metadata-contract.json": "49da9ff2b9c198d08528f979142fcd5d8d500903eb4f378702a2e989b1db306a"
+  }
+}

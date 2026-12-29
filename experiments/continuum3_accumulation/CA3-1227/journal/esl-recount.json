@@ -1,0 +1,13 @@
+{
+  "checkpoint": "esl-recount",
+  "utc": "2026-12-29T03:02:37.380188+00:00",
+  "status": "Независимо восстановлены 1080 строк; совпали все 30240 значений и согласованные агрегаты.",
+  "next": "Отдельно показать качественные споры и технические исключения.",
+  "blockers": "Сверка автоматической приёмки не доказывает полноценности тестов.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/esl-audit.json": "1ee98f516d29d387623fc95911009a5ad8a056b72ab8845d66aa694eae4657f6",
+    "journal/esl-calculation.json": "961239bb59cf30d6bc71fb16d75846a5aa12aee38916f52dbec8c6157d1ffbec",
+    "export/control/eslpanel/comparison.json": "1142acf70cc440790aa7d03c70e5bad18c75cef99dc35afae66d99f6d17bc396"
+  }
+}

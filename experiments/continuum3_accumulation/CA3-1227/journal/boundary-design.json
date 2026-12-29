@@ -1,0 +1,18 @@
+{
+  "checkpoint": "boundary-design",
+  "utc": "2026-12-28T17:50:48.956251+00:00",
+  "status": "Локализация двух контрастов и двух проверок сохранения после раскрытия. Сетка и фазы опечатаны, 7/7 локальных тестов.",
+  "next": "Зафиксировать матрицу привязок, запустить в изоляции.",
+  "blockers": "Не первичный критерий и не новая модельная попытка.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/boundary-grid.md": "060fbd0e02ad4d9d5b10d599c405a51036e42553bcebe55374c98516c7a3f5ea",
+    "analysis/boundary_grid.py": "69368cf95621bd5bf8e9e3944d85e88590321630f3cf2c868ea4802cdf661f1d",
+    "analysis/boundary_local.py": "e6d9b6360c6c6e6ebe9a60dc28d71793295737e49994bfa1ef99f4c704971a03",
+    "tests/test_grid.py": "4705929b960c146d374830c1b67fad4b9e6f3c16bd87b22e4bbc8e7cf3115d3b",
+    "journal/public-cases-applied-done.json": "d938e75987d198ae243927c6eed549f795a378a8f511bfd183df65e50367a886",
+    "export/hist02/public-followup.jsonl": "d075690766830a81102099155905091e519eb80450ecf5701415622ad6958618",
+    "export/hist02/secondary.jsonl": "03a8576d64920b093a2eb463eba877d8301dbf4e792931d011cfa6b1b7d7878b",
+    "journal/per-check-complete.json": "330ae3eaf42b6e94ef2892328d96bdd1b8ce69aafb18af4ec2119cbcdaf91925"
+  }
+}

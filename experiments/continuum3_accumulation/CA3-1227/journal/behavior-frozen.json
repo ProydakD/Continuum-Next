@@ -1,0 +1,15 @@
+{
+  "checkpoint": "behavior-frozen",
+  "utc": "2026-12-27T21:07:49.893277+00:00",
+  "status": "Fixed contrast projection on all 132 edges, 86 mechanically portable negatives, 40 unmatched, 6 ineligible",
+  "next": "independent offline behavioral tests",
+  "blockers": "recognition at the tested inputs, not semantic equivalence",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/behavior-plan.json": "8689b8f57f7a7ed6cc13dfec2ca1cca7dc6c8bd21834cdfac84466f7f4e1d841",
+    "analysis/anchors.py": "067f5160af541933dcc2b85814020c069a70aceb6da471d7f5675a0bd4faae74",
+    "export/hist02/behavior-inputs.jsonl": "d5638482c09f28f8cb8d7937ac94a7734b917ec029bdfc3903f380527af91ff7",
+    "analysis/check_previous.py": "f1d406db611fbda3df37878422910b5d723543f2941531c06914232358dafdc1",
+    "analysis/compatibility.py": "0e88985ecc4531569658dea720da8aa31ec4d08857e5bb83646ade179563d24e"
+  }
+}

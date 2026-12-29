@@ -1,0 +1,200 @@
+830 reports Retiring the legacy resultlog reporter for 2.8
+980 display Local variable values shortened despite double verbosity in ini
+1029 files Working tree writes on a read-only mount under 2.8
+1073 plugins Unusual plugin objects triggering a crash
+1190 warnings Irregular results from the deprecated_call helper
+1198 output Pastebin publishing option failure on Python 3
+1204 collection Integer type assertion failure during discovery in 2.8
+1265 helpers Usability of pytester line matching API
+1316 reports String representation of failure reports without pytrace
+1489 fixtures Incorrect fixture cleanup dependencies with automatic use or dynamic lookup
+1558 collection Class handling for the __test__ attribute
+1723 cli Retirement of string argument lists to the main entry point
+1822 import Module scope importorskip failure in 3.0
+1849 fixtures Rejection of empty fixture lists by 3.0
+1857 parameters Integer parameter identifiers no longer accepted
+1888 rewrite Missing find_spec on the assertion import hook
+1904 traceback Hidden frames still appearing for linked exceptions
+1905 parameters Unicode parameter identifiers failing on Python 2 with 3.0.2
+1953 fixtures Parameter loss in an extended fixture
+1965 exceptions Memory growth around raises checks in release 3.0.2
+1976 collection Missing stack traces for import failures while collecting tests
+1998 plugins Encoding failure during plugin load error handling
+1999 cli Help unavailable when addoption declares mandatory input
+2004 cli Option parsing with a second equals sign inside the value
+2064 debug Error starting the IPython debugger
+2078 config Non-directory value supplied for confcutdir
+2105 config Missing testpaths entry during ini overrides
+2185 rewrite Plugin declarations not triggering file rewriting
+2256 assertions Ellipsis persisting in failures at triple verbosity
+2270 fixtures Visibility of plugin properties inside its own fixture
+2281 display Extra trailing spaces without a configuration file
+2336 import Handling of module loading errors
+2369 collection Discovery from modules with no Python source files
+2375 capture Standard input encoding changed by capsys
+2434 doctest Unicode example decoding failures on Python 2
+2441 warnings Pending deprecations missed by deprecated_call block
+2469 warnings Intermittent loss of warnings in deprecated_call context
+2486 traceback Missing recursion position during stack shortening in 3.1.2
+2555 logging Stream handler representation conflict with encoded output
+2562 warnings Excessive warnings about obsolete yield tests
+2731 display Argument display with mixed Unicode and encoded values
+2758 markers Equality side effects on marker decorators
+2818 rewrite Support for syntax tree changes in Python 3.7
+2856 config Marker parsing altered by spare ini spaces
+2942 fixtures Exception for an xfail mark used as fixture input
+2956 encoding Missing encode method on long integers in release 3.3.0
+3033 capture File descriptor capture failure under 3.3.1
+3052 debug Output suppression while debugging with pdb
+3103 cli Test paths after configuration overrides causing a usage failure
+3203 display Progress stuck at zero percent when capture is selected
+3260 cache Custom cache location setting ignored
+3297 logging Captured text surviving a log record reset
+3396 doctest Implicit namespace incompatibility during example checking
+3519 cache Documentation file for the cache folder
+3533 reports Special character quoting in JUnit XML
+3539 rewrite Reloading modules after assertion transformation
+3554 reports CallInfo display before object construction completes
+3610 debug Starting a debugging session at test entry
+3671 markers Warning filter marker reported as unknown
+3720 fixtures Static function requests for class instance access
+3763 assertions Byte message type failure on Python 3
+3775 plugins Unknown hook validation during plugin import
+3804 exceptions Hang when processing linked errors
+3816 logging Teardown messages despite hidden captured output
+3853 display Superfluous failed-first notification after a clean run
+3883 display Missing cases in classic console style after 3.4
+3899 plugins Usage error for packages containing plugins
+3952 reports Relative placement of failure details and the brief summary
+3975 compatibility Retirement of legacy im_func references
+3999 assertions Non-ASCII object representation breaking failure display
+4063 reports Omitting empty setup and cleanup from duration listings
+4066 collection Unexpected indentation of a documented test function
+4179 files Missing latest-run link from the temporary directory factory
+4243 warnings Wrong argument count for a warning call in 3.9.2
+4265 cli Coverage arguments passed via default options to a single file
+4324 documentation Parameter examples mixing expected errors and normal returns
+4386 exceptions Internal failure binding the context from raises in 3.7
+4412 rewrite Test failure specific to transformed assertions
+4425 files Missing temporary folder after migration to pathlib
+4435 exceptions Generated code exposed by unusual raises call traces
+4667 reports Use of the test status hook in concise summaries
+4675 assertions Recursive rich comparisons for dataclasses and attrs
+4676 compatibility Retirement of the legacy fixture name attribute
+4739 parameters Internal failure for identifier callbacks returning nonstrings
+4810 logging Logging from a test result reporting hook
+4861 capture Unexpected acceptance of binary data by captured streams
+5039 debug Custom debugger class regression in 4.4
+5092 parameters Ignored skip and xfail annotations in nested parameter sets
+5115 warnings Internal failure for warnings in the configure hook
+5192 display Less failure detail with single verbosity enabled
+5196 collection Following declaration sequence on Python beyond 3.6
+5257 capture Encoded stream mode incorrectly marked binary
+5260 rewrite Unclear transformed failure message for bytes
+5330 config Test path settings ignored under tox
+5354 collection Unexplained skips in release 4.6.0
+5358 collection Matplotlib test discovery failing to unpack a null value
+5390 compatibility Parent instance inaccessible from unittest cases in 4.2
+5524 files Simultaneous base temporary directory creation error
+5606 collection Array patching causing value errors during discovery
+5751 import Import crash on Python 3.5.0
+5906 fixtures Crash after interruption while showing setup details
+6082 doctest Missing locations for examples in property definitions
+6189 reports Dot removed before a bracket in the report header
+6240 logging Duplicate standard error messages following logging in skipif
+6267 display Shortening logic that increases printed length
+6301 rewrite Rewriting modules without dist-info metadata
+6433 logging Warning requested for logging failures
+6505 helpers Singular and plural result keys changed in 5.3
+6682 documentation Customizing abbreviated assertion output
+6856 config Notice for unrecognized configuration keys
+6871 capture Print failures with the binary capture fixture
+6906 display Turning off syntax coloring with Pygments present
+6924 compatibility Support for isolated asynchronous unittest cases after 5.4
+6956 import Internal traceback for nested conftest loading errors
+7024 tests Intermittent failure in the test call duration check
+7076 reports Incorrect skip paths pointing above the working folder
+7126 fixtures Byte warnings for parameters during setup display
+7128 cli Less detail in standard version output
+7145 display Internal failure when object formatting raises
+7150 debug Conftest loading errors blocking pdb entry
+7259 packaging Removing the external py dependency
+7385 reports More informative JUnit failure diagnostics
+7393 compatibility Reporting unexpected unittest passes as XPASS
+7431 logging Switching off individual loggers via CLI
+7467 logging Creation of missing folders for log destinations
+7475 display Windows terminal output decoding failure around 6.0
+7489 exceptions Clarity of raises pattern mismatch diagnostics
+7527 assertions Showing field labels in named tuple comparisons
+7569 logging Log level retained after caplog teardown
+7662 reports Missing time zone in JUnit report dates
+7686 display Appearance of generated case names under 6.0.1
+7701 collection Clarity of the discovery-only summary
+7707 reports Failure rendering one-line tracebacks with JUnit reporting
+7792 markers Marker behavior with multiple base classes
+7807 config Root directory selection changed in 6.1
+7814 compatibility Benchmark plugin breakage after 6.1
+7815 fixtures Incorrect deprecation notice on fillfixtures calls
+7913 tests Postmortem unittest debugging check hanging under pexpect
+7951 files Crash on cyclic symbolic links
+8061 collection Inherited static test methods failing
+8132 assertions Approximate comparisons changing behavior after 6.1.2
+8384 markers Argument handling differences between skip and skipif
+8464 config Explicit config file selects incorrect root
+8548 logging Lost color for precision formatted level names
+8646 exceptions Diagnostics for empty tuples in raises and warns
+8796 doctest Internal failure marking an example skipped within a context
+9113 helpers Counting deselected outcomes in pytester assertions
+9205 cache Dictionary order lost in cached configuration
+9353 assertions Boolean values treated as numbers by approx
+9355 assertions Extra source line shown for Python 3.9 failures
+9362 assertions Array inspection failure inside dataclasses
+9391 compatibility Missing code attribute on a setup module in prerelease
+9471 helpers Compatibility of the new deselection count in outcome checks
+9486 collection Loss of instance field on module and class nodes
+9536 display Shortened skip explanations despite increased verbosity
+9610 compatibility Constructor failure over missing test method argument
+9626 collection Incorrect terminal total after discovery failures
+9644 warnings More detail for resource lifecycle warnings
+9645 import Package discovery regression with conftest and importlib paths
+9692 assertions Approximate comparisons on unordered sets
+9726 assertions Missing numpy module error following approx failure
+9730 config Invalid parent TOML causing immediate exit
+9767 markers Unexpected unknown slow mark notices under 7.1
+9873 display Color for the concise results section
+9877 logging Captured record lookup conflicting with log clearing
+9917 assertions Missing tuple formatting in approx diagnostics
+10150 capture Absent readability method on disabled input stream
+10337 import Missing parent attributes under importlib module loading
+10381 cli Overriding the option for local variable display
+10441 exceptions Support for matching expected grouped errors
+10447 fixtures Inherited fixture declaration unreachable in 7.2
+10457 reports Omitted test name on fixture-triggered skip summaries
+10525 collection Different treatment of class and static methods
+10533 assertions Division by zero comparing mappings via approx
+10558 config Unexpected fallback handling for config option retrieval
+10592 cli Internal error requesting cache display alongside help
+10617 rewrite Stronger set inequality comparison diagnostics
+10626 cli Error requesting help with fixture display
+10654 exceptions Conditional exception assertion helper request
+10701 warnings Incorrect warning selection during recorder pop
+10702 assertions Approx subtracting a missing value from a float
+10710 reports Time fields requested for reportlog records
+10831 display Literal null printed with pytrace off and one-line traces
+10940 display Horizontal alignment of progress indicators
+10991 logging Fractional second support in log date formatting
+11013 config Warning for unmatched test discovery paths
+11031 cli Alternate long option for selecting an ini file
+11054 cache Last-failed filtering not skipping packaged files
+11104 collection Changes involving conftest and discovery paths in 7.3.2
+11233 reports Output for expected failures and unexpected passes under report options
+11239 rewrite Assignment expression affecting a different test variable
+11306 import Repeated module execution
+11311 config Assertion triggered by a pythonpath ini override
+11314 logging File format not falling back to default log style
+11387 display Independent controls for output detail
+11475 import Module identity conflict in installed src layout with importlib doctests
+11520 assertions Color in the complete comparison diff
+11610 logging Context-based filtering for captured logs
+11639 display Per-case verbosity setting
+11710 collection Untrimmed exception stacks during test discovery

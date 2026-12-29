@@ -1,0 +1,17 @@
+{
+  "checkpoint": "w1-interface",
+  "utc": "2026-12-27T16:08:19.222679+00:00",
+  "status": "open: selection and scenarios registered; development 1-10 available",
+  "next": "w2 adapters, journal; w1 continues blind acquisition",
+  "blockers": "no field subjects issued; no memory profiles carried in; do not generate answers until frozen",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "kit/SHA256SUMS": "333e859d5120ee64ab82424d446a365d08ec84ae6d27205b2fe4550250495aa3",
+    "roles/corpus/protocol.json": "d11fff374bff5e02125215a21f31ebb2613fa25390e1df444590092e66554c99",
+    "roles/method/scenarios.json": "1d627a7bc2586fd96fe3a3aa8a64a20ac7476741ba27f1e48a645309c632e4b9",
+    "roles/method/power.py": "cabb0b056cfbe11b33881cae355d6662ebfddd8959a1d6457e2d12fbb46d9cdc",
+    "reg/bridge.md": "503c3dc0ce0044f599e88b4bad6e8743c24a452b4fc0ac6250d70237d361bfc9",
+    "private/oracle/cases/010-0/meta.json": "6ae5017e6d347ea8f49eaa0ac0d0725ca6902b8dd08badd88ae4153844c6ed3b",
+    "evidence/before.json": "773f7fc9d2c201c251a243fcf37d025677bbe6cbe32f63add60b6926162c8a9c"
+  }
+}

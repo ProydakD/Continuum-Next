@@ -1,0 +1,13 @@
+{
+  "checkpoint": "hist-recount",
+  "utc": "2026-12-28T15:18:22.527200+00:00",
+  "status": "Независимо восстановлены 1080 строк; совпали все 30240 значений и согласованные агрегаты.",
+  "next": "Отдельно показать качественные споры и технические исключения.",
+  "blockers": "Сверка автоматической приёмки не доказывает полноценности тестов.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/hist-audit.json": "6ee310a8d48ca2f4de1989fd689b0bd3ceb0addf5734a7e88fc2569b71a5e122",
+    "journal/hist-calculation.json": "1cf9df56edb44402f27a45accfd5d352a8924a5357d5dd8e8dcf1a52795cc7ba",
+    "export/control/histpanel/comparison.json": "e5c8d19481ba907a124f6bfbf0eb4808651edb08c97af2d2145dec48e1bba9ae"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "stage": "synthetic",
+  "flags": [
+    "NOT_FIELD_DATA",
+    "MODEL_NOT_VERIFIED"
+  ],
+  "projects": 3,
+  "seed": 274200,
+  "draws": 10000,
+  "exploratory_only": true,
+  "percentile_95": {
+    "H200": [
+      37.5,
+      37.5
+    ],
+    "M200": [
+      37.5,
+      37.5
+    ],
+    "G": [
+      25.0,
+      25.0
+    ],
+    "Q": [
+      12.5,
+      12.5
+    ],
+    "E": [
+      19.999999999999996,
+      19.999999999999996
+    ]
+  },
+  "note": "Whole families, floor indices. Small samples cannot establish equivalence."
+}

@@ -1,0 +1,20 @@
+{
+  "checkpoint": "diagnostic-cut-rule",
+  "utc": "2026-12-28T16:40:04.717455+00:00",
+  "status": "До раскрытия ESLint: внешнее время 29.12 16:37:04 UTC, 150 минут резерва. 8/8 тестов.",
+  "next": "Сохранить прежнюю границу при остановке, даже в случае полного ряда.",
+  "blockers": "Новое время не является разрешением на платежи или повтор.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/diagnostic-cut.md": "270f8f8fd6354cdf87b39a7dd3951c39f0411017b8816261c69cae47b7c76588",
+    "reg/diagnostic-clock.md": "848b8edbc0475fc349932c2ca8a5ce74d7c44b019c5ed72b386d977253b2dd4b",
+    "journal/esl-reg.json": "524ff7b135bd346c77b526467ba1b858be45d1b549935dba84bf40cc6347c92a",
+    "bin/timecut_esl.py": "20d57caa565b2d2d412e042f255a4f7c002fa67ae5c380f6eea762d3a9e7ac59",
+    "analysis/diagnostic_cut.py": "02fdf8b55298268739010017d2a8f5f3176ad83ace62a2bfde5d7cccd6311323",
+    "analysis/time_membership.py": "68308d16eaa40ea24fe3308465f999ee38804447e062de82fb1d6d1e0294760b",
+    "bin/status.py": "93737effa060be5a201d9ef0f8086b1ee988e38bdeb1d89adaa52dc5d75ad2a9",
+    "tests/test_diagnostic_cut.py": "eb70df3ca6f0d9aa9e00638b006be18f3f0c8abb2a34a333b029e4ca4aac336c",
+    "analysis/administrative.py": "00e5e09330ba73aa52b910428dab59988fe48fcee8cc08baebca4e4eb499f6ef",
+    "reg/hist05/plan.jsonl": "35ce5e4de7cab88394be093c5434a5d5668c901a697c19b918ba8b71988f6f87"
+  }
+}

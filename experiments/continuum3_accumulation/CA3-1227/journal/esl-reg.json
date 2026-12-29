@@ -1,0 +1,17 @@
+{
+  "checkpoint": "esl-reg",
+  "utc": "2026-12-28T04:45:24.553229+00:00",
+  "status": "Второй диагностический ряд только после первого основного случая. Основание — доступное новое окно. 240/240 входов сверены при маскировке, новая панель 3/3 и прежняя 5/5 тестов.",
+  "next": "Проверить реальную доступность ресурса после остановки SQLFluff.",
+  "blockers": "Дефицит доли пересмотров остаётся. Не включать в поле. Без дополнительных оплат.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/diagnostic-clock.md": "848b8edbc0475fc349932c2ca8a5ce74d7c44b019c5ed72b386d977253b2dd4b",
+    "analysis/eslpanels.py": "f8014f82baa0510c0a31943a1986f56964d46bee8e809acd377ad0de647c245f",
+    "tests/test_sequences.py": "95445f061b4e6024f8094ca9c7d8101681e6ed3f9d14b933ec982b6ae0d0e843",
+    "journal/freeze-hist05.json": "7b00511f8c79501184c065171503c7e936e0c496b42ddef353526a21731dcec2",
+    "journal/hist05-000.json": "912464b05a98949dadfe8364bb50afb2e96f5dd9fa5bd1bd886da8cff47ea795",
+    "journal/new-reserve.json": "812e5d23a8fd382efc943d52dc7755c2e9aa479a97432aaa21e1b938b4db189a",
+    "journal/panels-design.json": "afeb34cb8ebe533ee1de33b41fe6170e451322f060728dc1e3f26f5577cb0ab5"
+  }
+}

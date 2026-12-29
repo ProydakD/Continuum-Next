@@ -1,0 +1,15 @@
+{
+  "checkpoint": "dev-audit",
+  "utc": "2026-12-27T19:55:06.440167+00:00",
+  "status": "Primary independent ledger 214 rows before comparison",
+  "next": "Compare automatic columns at all IDs",
+  "blockers": "expert review pending",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "roles/audit/SHA256SUMS": "854cc7b10f789ff8a79590543b6db0e346d3249161445a9b7c104f0328338b03",
+    "roles/audit/rows.jsonl": "1c18d37da464bf6d7dc2ee031c331eec4c436a7ca3a6821ed056f80783d1614f",
+    "roles/audit/report.json": "eb0f6ae5634493b6b0235d11dfcfd82c17cd821c7f8146691807b693795247ba",
+    "roles/audit/README.md": "3a5084823082ba92c4666dd0d61c137f4d77b5155ad18cb1a5b0f53db2693881",
+    "journal/devpanel-own.json": "97ecd209b1db819a76b4d8e19745caa607dc2f657ff42e4ae6c1ea78436a85c3"
+  }
+}

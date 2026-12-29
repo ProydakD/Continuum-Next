@@ -1,0 +1,28 @@
+{
+  "checkpoint": "fresh-tech",
+  "utc": "2026-12-28T08:27:05.391219+00:00",
+  "status": "Отдельный контроль S200: проверены авторские варианты и регистрация, 11/11 технических тестов нового расчёта, 5/5 файлов воспроизводимой специализации, 24 варианта на статической проверке.",
+  "next": "Один раз проверить открытые действия на одном S200 для 8 задач, затем опечатать 56 новых назначений.",
+  "blockers": "Фактическая выдача только при целом исходном случае и сохранённом резерве, по одному исполнителю на назначение, не часть основного критерия.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/fresh-initial.json": "72beeaace335e37ad6c86dc612a740ba3d20aee6696a70b3e95cbd13a0c70072",
+    "journal/counter165-projection.json": "e42f47d1019fe6ddcf31a238bc6cc80b6e0a39f3623544acfef63c04d3432373",
+    "journal/timing-confirmed.json": "dc2858bf7d6b15a5f31402144f19525d006446ff6dd08c2e37377213ae6649c2",
+    "roles/fresh_p02/SHA256SUMS": "222613fcbc31b36a72322a819d2888f6f3a253c7750a315a1230fb554a8a826c",
+    "roles/fresh_p02/README.md": "137d06340f60ea2e4aee6f186426c57319fec8e04c82b828883b749cfb86fbe7",
+    "roles/fresh_p02/portable.py": "decf26b03084d98af792256c716d2160092887f66008a9d4643a96117c9327c3",
+    "fresh/f_core.py": "f801fd61a828fee38ccf0818e5905ff7dd673aa5fbbe0efbbc6bb0332d2e2f78",
+    "fresh/f_register.py": "fcf9924cb8def6fe12660efb9dd7a5d50822c5dc0e864d2da302b2c09e2325cd",
+    "fresh/f_status.py": "2cbc8ac48974738ffc01af1db15ce1cbda6fe73e190b51ddd046add3c792e84d",
+    "fresh/f_closed.py": "4b4871816db6d6e90f7b100a2aefa64b6b28305534a7aa4b3a49750328485a67",
+    "fresh/f_dispatch.py": "6883a7127652d5d73b4818a96a15aec32337120f5e0f1911c43c993016cd8748",
+    "fresh/f_worker.py": "0f3b623269390cf213eeee7433cf712e15aeb46f37deae945f713491cae8c6f8",
+    "fresh/f_ledger.py": "79dcfa6be16772fa369d1d47b83d66b9175b707dda850605e49d18d9e949ba81",
+    "fresh/f_collect.py": "f6717eef6991fab92fc8a3d38b6c534bba884f4dab6bf39c2f20c812d3652fee",
+    "fresh/engine.patch.txt": "4135abb3e655c12843f32e840b9720d46466c713febda753381e4aa5c872969e",
+    "bin/fresh_build.py": "5db2209f0d2e8cf20da1252b5d242becd8b50b13b4a392fb519d026b914f9da6",
+    "analysis/freshset.py": "4be171f767a7766139ce2093d74fd139cdee341134a5597a63c657d8e25a3aa1",
+    "tests/test_fresh.py": "002542313c7ec00aeb655d670c20dbf990811ef806f0f77a7ae90410b356f251"
+  }
+}

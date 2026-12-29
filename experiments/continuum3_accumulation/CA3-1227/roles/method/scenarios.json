@@ -1,0 +1,35 @@
+{
+  "scope": "design_only_no_project_observations",
+  "seed": 274201,
+  "pilot_draws": 16000,
+  "grid_draws": 5000,
+  "probe_grid": [3, 5, 10, 20, 40, 60, 80, 100, 120, 160, 200, 240, 280, 320, 400, 480, 640],
+  "main_grid": [5, 10, 20, 40, 80, 120],
+  "nominal_target": 0.80,
+  "probe_strata": ["reuse", "revised", "unrelated", "novel"],
+  "noise": {
+    "base":    {"discordance": 0.32, "m_discordance": 0.40, "family": 0.060, "wave": 0.035, "d_rate": 0.67, "offsets": [0.08, -0.02, 0.00, -0.06]},
+    "quiet":   {"discordance": 0.21, "m_discordance": 0.26, "family": 0.030, "wave": 0.015, "d_rate": 0.70, "offsets": [0.04, -0.01, 0.00, -0.03]},
+    "noisy":   {"discordance": 0.44, "m_discordance": 0.48, "family": 0.120, "wave": 0.070, "d_rate": 0.58, "offsets": [0.08, -0.02, 0.00, -0.06]},
+    "ceiling": {"discordance": 0.06, "m_discordance": 0.07, "family": 0.010, "wave": 0.005, "d_rate": 0.95, "offsets": [0.01, 0.00, 0.00, -0.01]}
+  },
+  "probes": {
+    "equal":         {"noise": "base", "h50": 0.00, "h200": 0.00, "m200": 0.00, "flat": true},
+    "recent":        {"noise": "base", "h50": 0.00, "h200": 0.00, "m200": 0.15, "flat": true},
+    "saturation":    {"noise": "base", "h50": 0.10, "h200": 0.10, "m200": 0.15},
+    "catch_up":      {"noise": "base", "h50": -0.12, "h200": -0.02, "m200": 0.03},
+    "growth":        {"noise": "base", "h50": 0.05, "h200": 0.10, "m200": 0.15, "grid_slots": [8,16,32]},
+    "growth_fast":   {"noise": "base", "h50": 0.00, "h200": 0.10, "m200": 0.15, "grid_slots": [8]},
+    "growth_quiet":  {"noise": "quiet", "h50": 0.05, "h200": 0.10, "m200": 0.15, "grid_slots": [8]},
+    "growth_noisy":  {"noise": "noisy", "h50": 0.05, "h200": 0.10, "m200": 0.15, "grid_slots": [8]},
+    "ceiling":       {"noise": "ceiling", "h50": 0.01, "h200": 0.02, "m200": 0.03}
+  },
+  "main_noise": {"d_rate": 0.68, "d_shift": 0.05, "discordance": 0.30, "family": 0.06, "block": 0.06, "cost_spread": 0.09},
+  "main": {
+    "equal":       {"q": 0.00, "cost_ratio": 1.00},
+    "boundary":    {"q": 0.10, "cost_ratio": 1.22, "grid": true},
+    "quality":     {"q": 0.14, "cost_ratio": 1.16, "grid": true},
+    "saving":      {"q": 0.03, "cost_ratio": 0.83, "grid": true},
+    "missing":     {"q": 0.14, "cost_ratio": 1.16, "cost_missing_per_assignment": 0.0005}
+  }
+}

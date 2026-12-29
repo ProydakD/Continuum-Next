@@ -1,0 +1,14 @@
+{
+  "checkpoint": "esl-calculation",
+  "utc": "2026-12-29T02:45:39.394751+00:00",
+  "status": "Первичный расчёт назначений зафиксирован; независимому аудитору он не передаётся.",
+  "next": "Независимый пересчёт из первички.",
+  "blockers": "Сопоставить только после фиксации второго расчёта.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "export/control/eslpanel/orchestrator.jsonl": "533ab7c13114675925b21580d79375d1bda687ca7d9549209e2a02d68a01967e",
+    "export/control/eslpanel/report.json": "d6deadd2bd2ee5d486719c98ae56f538231332c664418b97fa78876154d543b5",
+    "export/hist05/attestation.json": "81309990a063e2021cf2c585e609656ba7f9c9c44c1b02517c3cf1c1c6cb7d65",
+    "journal/hist05-closed.json": "5f7f9686807eefe91d7e946f91f163384b4bc0752eb8014a2d88b7d3d5464637"
+  }
+}

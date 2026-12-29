@@ -1,0 +1,13 @@
+{
+  "checkpoint": "finish-retained",
+  "utc": "2026-12-27T20:48:36.413195+00:00",
+  "status": "76 new tasks; 54/71 observed conflicts reproduced with basis_unconfirmed on matching attempts",
+  "next": "assess reporting overhead and technical controls",
+  "blockers": "development only, 24 unmatched calls and one prior task not replayed",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/finish-protocol.json": "857ca04987508de2920ae73eea0eea03de2292bfb49eb77b6ed372fb53b8a42b",
+    "export/dev1/finish-repeat.jsonl": "ee88ccdb1ef24a5998a5a29207e455a4dcc1e6511f0d601606512753192fa8d7",
+    "export/dev1/finish-unavailable.jsonl": "3222507ef3f0bc6e1336e72230a1286849f9c6d3b0c457b20a9e5e30a908b28b"
+  }
+}

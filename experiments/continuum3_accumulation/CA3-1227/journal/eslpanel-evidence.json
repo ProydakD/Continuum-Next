@@ -1,0 +1,21 @@
+{
+  "checkpoint": "eslpanel-evidence",
+  "utc": "2026-12-29T03:22:16.812050+00:00",
+  "status": "Первичные проекции и повторная проверка из запечатанного журнала.",
+  "next": "Сверить независимо с ответами и заключениями.",
+  "blockers": "Это не дополнительные модельные попытки.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "export/hist05/lineage.jsonl": "ecc3b5a8e4b55257b2efdbedaf3e468fcf086eb30cad5d99c5d7ebb41f24fb42",
+    "export/hist05/memory.jsonl": "54139b76f8383de259b3622df6dc2853da926683e7af999b6495aaa1b92a2101",
+    "export/hist05/similarity.jsonl": "f3e148924d92d8e3495c7f3d54b3c2942a7852e115b221c1a73e65dca15ad1c2",
+    "export/hist05/metadata-calls.jsonl": "efdff4e3b50e46b79dd1e8eb6b791648c7fd915faa897c90287600906c482464",
+    "export/hist05/repeat.jsonl": "4be88fdebc8c23504170cd0ec686e0ac65c1850a839308733f4aebe75a07ec7d",
+    "journal/eslpanel-own.json": "715beb15f9aa680c5732e406b81911dae5c43999f95163c7f8dde542d88a32f3",
+    "export/hist05/basis-markers.jsonl": "51419ebd8864bd7d0634b9ac2bdc48a82a980a8703314479aecf3cc22364f338",
+    "export/hist05/finish-policy.jsonl": "5c5e71599b0271fc17fed01d4ea2d4470ac001c9d2a423a955e5d644b5083dbe",
+    "export/hist05/notebook.jsonl": "fb99eeaa19fdbd62664ce2faa56dc92673381ea97a547c2efa59b8b5d33499fd",
+    "journal/notebook-ready.json": "403ae26755833cfea5c7d4c1c4f8f996fdae598c6b83fe3f5773a38e7266915d",
+    "export/hist05/test-receipts.jsonl": "05d0480d128f5d1ede471b4e63adb88c960e34f0522a3e21186db9066a4b2280"
+  }
+}

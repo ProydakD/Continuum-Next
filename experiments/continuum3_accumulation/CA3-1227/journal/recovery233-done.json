@@ -1,0 +1,12 @@
+{
+  "checkpoint": "recovery233-done",
+  "utc": "2026-12-29T02:24:56.416998+00:00",
+  "status": "Добавлено 5 событий: один счётчик и два сохранённых решения с их счётчиками. Совпали 39 артефактов и 1032-строчный префикс. 1038 закрыты; у 42 невыданных нет пакетов.",
+  "next": "Продолжать с барьера 234 по исходным условиям второго окна.",
+  "blockers": "Никакого изменения ответов и повторных выдач. Сверить разбивку ресурсов независимо.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/recovery233-plan.json": "0bb10cbad697cc5ba191e1dff73b5e35f0407f30de698479edaf205120406123",
+    "journal/hist05-233.json": "9cd41d525aa670e85a696ed69aceb869f6145f23a4b0ed5c5bf73f8c288b4aba"
+  }
+}

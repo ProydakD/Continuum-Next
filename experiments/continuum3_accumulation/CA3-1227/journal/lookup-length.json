@@ -1,0 +1,19 @@
+{
+  "checkpoint": "lookup-length",
+  "utc": "2026-12-28T05:39:38.643727+00:00",
+  "status": "До исторических результатов: v1 67 обращений B, первый P длиной 256 отклонён C. Подтверждена верхняя общая граница 250.",
+  "next": "Применить 250 для всех; отдельные свежие копии.",
+  "blockers": "Технический опыт, не исполнители.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/lookup-v2.md": "b5b1850523c97362c7b30a7768ef81f35f3cfd5e8ff214d74c1716e0c0f5316b",
+    "journal/lookup-plan.json": "cd0a6a7ce9c7da062c052a81ab5e800675eea8ff8f28e59f7babcf9dc2a83a89",
+    "export/dev1/lookup/inputs.json": "7fa8e4715ded79a8e5a037e7b902cf5881233c0e00ad62f30a74bf60103387ce",
+    "export/dev1/lookup/B-1.jsonl": "4594e2fed0c0f1d9863cf9c471fbe67599865af82c51c6e862e4708789d8aa8b",
+    "export/dev1/lookup/C-1.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "export/dev1/lookup/sessions.jsonl": "5a0e7d2eb4279040c4aee7da6ffd6ddeed1239fe719576e3c97ff106dc69b578",
+    "evidence/lookup-v1/lookup.py": "9585d681ad87843418010b657bae99fe067943a01e55644e2607cd4c9314d944",
+    "evidence/lookup-v1/lookup_local.py": "330e3330b8bc340282c48323fbd1fe9323ad026b235b35b5f2e991c2c95eb416",
+    "evidence/lookup-v1/lookup-debug1.json": "04ed89b8af929242bcfc5ad5ef62c9374663e182a61d57ca21af7d7b1256d948"
+  }
+}

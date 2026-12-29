@@ -1,0 +1,18 @@
+{
+  "checkpoint": "dialect-design",
+  "utc": "2026-12-28T18:10:45.952399+00:00",
+  "status": "Задана повторяемая проверка других диалектов на всей истории SQLFluff. 4/4 технических теста.",
+  "next": "Шесть технических запусков на входах 1,27,200.",
+  "blockers": "Разведочный анализ после раскрытия и найденного сбоя A27.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/boundary-done.json": "c8e5a8ee5418dffda139826307fd0debd2f54a8e800ca26f4c3e0a983e3eac0e",
+    "journal/supplement-hist02.json": "b980dbaad1a0de05c9333d6bee3df4f94bfaef78a2ddc82c08c0e531403d2a75",
+    "reg/dialect-scope.md": "c3752d3e181544e26edc04ac54b250322b392fdf7e230cc2c0f9b404d8bbc1e4",
+    "analysis/dialect_scope.py": "46facb01d19f7ebbdfb748916db717c080958ab9fe45411e103a00f6f8b0c831",
+    "analysis/dialect_local.py": "87b1dec66ab6c9edc2f2d3755b602152bb4b9ac82d9087465e9a394e74e0123f",
+    "tests/test_dialects.py": "d96af4718b4c87f5403b36617599e7d44356b246637fcca86b72da671f539722",
+    "analysis/public_applications.py": "5d4e7ace32f59e90f886f8010226b9c2a43c238e91ec0443c941a548d3b5ca2b",
+    "analysis/check_previous.py": "f1d406db611fbda3df37878422910b5d723543f2941531c06914232358dafdc1"
+  }
+}

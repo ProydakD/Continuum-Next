@@ -1,0 +1,1 @@
+{"kind":"delivery","lab":"CA3-1227","measured":["cal1","ref1","dev1","hist02","hist05","fresh02"],"omitted":{},"panels":[{"auditor":"audit","runs":["cal1","ref1","dev1"],"suite":"devpanel"},{"auditor":"audit_hist","runs":["hist02"],"suite":"histpanel"},{"auditor":"audit_esl","runs":["hist05"],"suite":"eslpanel"},{"auditor":"audit_fresh","runs":["fresh02"],"suite":"freshpanel"}]}

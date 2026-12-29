@@ -1,0 +1,17 @@
+{
+  "checkpoint": "probe-check-plans",
+  "utc": "2026-12-28T06:44:51.154890+00:00",
+  "status": "Both independent probe protocols and input seals fixed prior to Docker and prior to outcome release.",
+  "next": "Leave roles blinded, release Docker serially after main calibration.",
+  "blockers": "Secondary, no changes to primary outcomes.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "roles/review_probes_p02/PLAN.md": "9855a3cc1bfa53882e13e716a5ce949b45bf0ec3a20a3e800aa917c24e183bc3",
+    "roles/review_probes_p02/REGISTER.json": "ae3cae98d9bbd74c5b493ee3ccf8650dcfce0184dcf422394f676870df855014",
+    "roles/review_probes_p05/PLAN.md": "43c3f0ba4c5dd50104ff82449c29ce6bc16ec92c1a558389278d53ab1ab2f461",
+    "roles/review_probes_p05/seal.json": "fa76177efa710cc06ec73114bc8c100a013d7ac0592e53bf7e53b777318a4a2a",
+    "roles/review_probes_p05/register.jsonl": "3e4e84120f866df0cd5f5142c15ad98deb9be8aac38e241dc2513e88d9a5b3df",
+    "roles/review_probes_p05/comparison.jsonl": "e14694003a8eb7d528f1bdb99919e18027018e18c20731ecfe12575efc75ba66",
+    "roles/review_probes_p05/pairing.json": "744023fd9afaf6f9c2308f39dc010ab52082061fec5c9edb9f26f349b3d4702b"
+  }
+}

@@ -1,0 +1,18 @@
+# Снимок CA3-1227 сверяется с ZIP по SHA-256. Нормализация байтов недопустима.
+CA3-1227/** -text
+
+# В сохранённых unified diff одиночный пробел обозначает пустую строку контекста.
+CA3-1227/evidence/counter104.patch.txt whitespace=-blank-at-eol
+CA3-1227/evidence/counter165.patch.txt whitespace=-blank-at-eol
+CA3-1227/fresh/engine.patch.txt whitespace=-blank-at-eol
+CA3-1227/reg/fresh02/engine/engine.patch.txt whitespace=-blank-at-eol
+
+# Только перечисленные неизменяемые оригиналы и проекции: пробелы входят в зафиксированные контрольные суммы.
+CA3-1227/RESUME.md whitespace=-blank-at-eol
+CA3-1227/projections/reg/field-bridge.md whitespace=-blank-at-eol
+CA3-1227/reg/fresh.md whitespace=-blank-at-eol
+CA3-1227/reg/historical.md whitespace=-blank-at-eol
+CA3-1227/reg/judging.md whitespace=-blank-at-eol
+CA3-1227/reg/registration.md whitespace=-blank-at-eol
+CA3-1227/roles/audit/README.md whitespace=-blank-at-eof
+CA3-1227/roles/audit/audit.py whitespace=-blank-at-eof

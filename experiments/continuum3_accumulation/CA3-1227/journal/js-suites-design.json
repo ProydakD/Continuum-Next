@@ -1,0 +1,18 @@
+{
+  "checkpoint": "js-suites-design",
+  "utc": "2026-12-29T03:28:12.442501+00:00",
+  "status": "После раскрытия. Согласованы две проекции тестового файла и классификация первой остановки. Технический пуск S и R (1,68,124): 12/12, 7/7 тестов кода.",
+  "next": "Запечатать опись и применить только на завершённых ответах.",
+  "blockers": "Не меняет главный критерий или календарь. Для assert без сообщения используется имя кадра assertMessageMatches; строка стека не выгружается.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/js-suites.md": "5c4d000aeadf63dace24e5a584b62ec66030b2937d1bb02ba9735df30af2885e",
+    "analysis/esl_samples.py": "1a891bb3d26ce5239d0b7de58486768262d3582077932c57137e8a0983b211bc",
+    "analysis/esl_recheck.py": "81f541f27a44ac081b68cfeb0a3bd17e340d54ba855040201c1e11cc0ad8c7e9",
+    "analysis/esl_local.py": "2f4895527e0ca44c8b8b0a137bc7eac0b47b0dcfe241f6b2bf4f33ba05a4c079",
+    "tests/test_esl_recheck.py": "c90f16d9db17bb006bf74984c1fb6ae459a4aec93998f23c0de550451ebfd55d",
+    "journal/eslpanel-evidence.json": "56ce51caab8a0233b15a373cba3c2856179f1f11368d5c6d84d3eb25bde78e62",
+    "journal/esl-reviewed.json": "43a053c34eff4bfd0263a96c94f5400744c68cbbc4f0de9358eb83cebc2ce8b0",
+    "roles/sensitivity_p05/suites.jsonl": "31fb21c5dce79053e9b7d9bb567dc09812e2f160a12903ce5d3e2927adbb4d19"
+  }
+}

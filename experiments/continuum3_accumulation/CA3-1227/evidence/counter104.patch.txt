@@ -1,0 +1,33 @@
+--- evidence/facts-at-gate.py
++++ analysis/facts.py
+@@ -188,6 +188,21 @@
+     return 80*(u['input']-u['cached'])+4*u['cached']+400*u['output']
+ 
+ 
++def receipt_increments(r):
++    # reg/recovery104.md: единственная техническая поправка, не удаляет первичную квитанцию.
++    bills=r['usage']
++    if r.get('id')!='355dcd437654d5401c57289a0597564e48d6aa85774115f6e4cbbbbc32909d68':
++        return bills
++    check(r['run']=='hist02' and len(bills)==31 and
++          r['artifacts']['trace.jsonl']=='e24576704ddb8ae950b7fd6369f9c8980dee231e74d3134d78288d71a1b4fcb6' and
++          digest(bills)=='406c5bbed6f52e1e620adfc045d446f6fe714027e9142275dfa193f32cf490c4',
++          'different usage notification history at 104')
++    a,b=[e for e in bills if e['seq'] in (83,84)]
++    check((a['seq'],b['seq'])==(83,84) and a['ms']<b['ms'] and
++          a['last']==b['last'] and a['total']==b['total'],'different duplicate')
++    return [e for e in bills if e['seq']!=84]
++
++
+ def receipts(r):
+     bills=r['usage']
+     last=r['completion']['usage']
+@@ -196,7 +211,7 @@
+           'final counter mismatch')
+     total={}
+     eligible=True
+-    for b in bills:
++    for b in receipt_increments(r):
+         for label in ('last','total'):
+             v=b[label]
+             check(all(type(x) is int and x>=0 or x is None for x in v.values()),'negative usage')

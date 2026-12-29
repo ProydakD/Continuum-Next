@@ -1,0 +1,16 @@
+{
+  "checkpoint": "terminal-rule",
+  "utc": "2026-12-28T07:18:45.208936+00:00",
+  "status": "Без изменения исходного и резервного срезов запланирован отдельный учёт возможной недостающей восьмёрки уже готового S200, только после 14:10. Только данные календаря закрытых барьеров.",
+  "next": "Зафиксировать обе остановки в исходных границах перед любым решением о новых пробах. Не открывать исходы до окончательного завершения.",
+  "blockers": "При неполной основной истории, предыдущей выдаче или любом блокирующем событии послесрочных назначений нет.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/terminal-grace.md": "ed0f101fd524c96a79d19f6084301d888257348d41a06a316e2b7d0836b6ff92",
+    "journal/schedule-rule.json": "c0adafca2f323b6c684bad78b6e9c78defca204bcdb6ae57091e91c5838d013b",
+    "journal/new-reserve.json": "812e5d23a8fd382efc943d52dc7755c2e9aa479a97432aaa21e1b938b4db189a",
+    "bin/timecut_terminal.py": "c6d27aad59e018eb3349b5b9d4f85f69733503ae240e1e942756c9d70e133a1f",
+    "analysis/terminal_window.py": "19f0507d283d168f092d2d27291d7109a3d616ab883fe4038fa9018e55c46226",
+    "tests/test_terminal_window.py": "fe09038ec17eaba677ec166ddb312875d48d4870990b2e8c711f3a960c0296d2"
+  }
+}

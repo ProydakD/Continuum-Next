@@ -1,0 +1,12 @@
+{
+  "checkpoint": "rehearsal-pack",
+  "utc": "2026-12-27T18:53:00.882422+00:00",
+  "status": "Rehearsal: archive extracted; 1691 files checked, eight first worker receipts; six profiles; typed controls and offline unit tests",
+  "next": "Repeat on closed development series and again on release",
+  "blockers": "First rehearsal caught a missing scratch directory for negative fixture tests; fixed in staging process",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "evidence/install-rehearsal.json": "ef4681450a76e24f5ed0149a45157c08c2f6186593857e18f1e97f5250f4a18f",
+    "evidence/practice02.unpack.json": "54e66163d8f2c76d068288f521ee12a7adfb4e0ade6e5f3c8e980405e5c01bba"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "checkpoint": "counter165-projection",
+  "utc": "2026-12-28T08:06:44.033014+00:00",
+  "status": "Два конкретных повтора уведомлений опознаны по SHA-256 трасс и всей последовательности. Проверены 54 хеша двух остановок, 37/37 тестов.",
+  "next": "Пересчитать после остановки, не сообщая результаты независимому аудитору.",
+  "blockers": "Никакой пересдачи.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/recovery165-done.json": "44b3ddc32ddd8993889ec532335a6851c1019b5c92930a4ca89847a01b3b6a19",
+    "journal/counter104-projection.json": "f8e6ddc553871f23555bd11210b252d51ad320b4f74f559add73d25796046051",
+    "evidence/counter165.patch.txt": "4d921a99b3e7a1400f9c929ae43a1d3f93df8667d7bf00f24fa37118d0198a2c",
+    "evidence/counter165.json": "8923037f46618f0b2ca7251b4f6fe0cdfdec98aacc67df8ebad06356f751bdfb",
+    "evidence/facts-at104.py": "7d8525626e02812562a84b1953aaea8a95e9e842d7da5093718fc561d2325af8",
+    "evidence/recovery-at104.py": "32705e4ae795916cb042cf4d158489c462b02eabfad09c153163051cafa7bb6a",
+    "analysis/facts.py": "9c7ebf2835dd48912b3fbed5ba048eb67899a5960c47e469cc63d53469795ab4",
+    "analysis/recovery.py": "47c624dbd6139ec51a10586a9dfc64b518bd604131c0586802330d4f92a3b65d",
+    "tests/test_recovery165.py": "3f6ef90176ad6996d9709b850430dc5b099cabddefe513be630578b74e933e7a"
+  }
+}

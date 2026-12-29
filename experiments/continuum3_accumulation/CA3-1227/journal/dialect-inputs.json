@@ -1,0 +1,13 @@
+{
+  "checkpoint": "dialect-inputs",
+  "utc": "2026-12-28T18:11:39.193760+00:00",
+  "status": "200 срезов, 2382 привязки на прямой и обратный порядок. Отбор зафиксирован.",
+  "next": "Систематическая изолированная проверка в один поток.",
+  "blockers": "Не сравнение на независимых задачах, не переоценка.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/dialect-smoke.json": "6694f30e9be2c28724c8f73ff03c1ab076d6b3f24b18566128df5e2eee1736bc",
+    "export/hist02/dialect-registry.jsonl": "1fee58eff4bc85cea161ed3acb9357c1f8d0d92f17f0b0961e6cd8a3d80c0277",
+    "export/hist02/dialect-plan.jsonl": "143bde3ca543b3410b200f911b716e53bdf69bd95793f91ce186a1824ed4c01d"
+  }
+}

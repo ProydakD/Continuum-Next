@@ -1,0 +1,17 @@
+{
+  "checkpoint": "recovery233-plan",
+  "utc": "2026-12-29T02:23:56.768482+00:00",
+  "status": "Дубль квитанции на 233 подтверждён на копии. 13 уведомлений, 12 приращений, только нижняя граница.",
+  "next": "Один счётчик, штатная сверка оставшихся двух сохранённых решений.",
+  "blockers": "Никакой повторной выдачи. Должен быть независимый пересчёт.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/diagnostic-cut.json": "0314a358a24c5520450bf80b429077e34f80917890b90e531e24a540b836a6c4",
+    "journal/hist05-232.json": "a81236afa3431829c255ac4dd1396259b00121d2d25557c7b7a41f68c7cc27c4",
+    "bin/capture233.py": "9ee3715f78acf3e83461dc07c7286cc66481ddb4ea3def8105aa1786311ace4c",
+    "bin/recover233.py": "fb68a06df387ea55f3f6468a9e3a8d24484869c62ebe93673797105bd8396da7",
+    "reg/recovery233.md": "736df65f3b57fef8c0e25e1a636ab1d26ff147efe17a6b5d2a609332198545e2",
+    "evidence/stop233.json": "858de77b9476801a949009f79072d381654cb2a19cd19e3a40c526a9bb4df658",
+    "evidence/counter233.json": "fd11a5eee1a390a61e9f26672750817664591f15e0b537f2a00046a0f43aaf9e"
+  }
+}

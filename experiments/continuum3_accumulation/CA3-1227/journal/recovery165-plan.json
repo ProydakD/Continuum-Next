@@ -1,0 +1,14 @@
+{
+  "checkpoint": "recovery165-plan",
+  "utc": "2026-12-28T08:03:29.951268+00:00",
+  "status": "На копии подтверждено повторное уведомление без прироста. Сохранены 32 исходные квитанции.",
+  "next": "Дополнить только учёт и сверить остаток волны.",
+  "blockers": "Повторная выдача исключена.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/recovery165.md": "7486b325d3285a97172666ea9df3e3a0dd14dd2d15d4b9b54767d007f5d3681d",
+    "bin/recover165.py": "33606774b7d3d56f3dc705101e8ea019d873c8178253da7cf9b13905cb5f75e8",
+    "evidence/stop165.json": "d3e752969f620d891edba2b10831a997d5d7ec1aa2b006707b94997bca16fb76",
+    "journal/hist02-164.json": "828607994db0e67ed1233b5866de5a97b1ed853242d16081d8a431e548679fa8"
+  }
+}

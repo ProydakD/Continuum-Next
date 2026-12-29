@@ -1,0 +1,16 @@
+{
+  "checkpoint": "w2-bridge",
+  "utc": "2026-12-27T16:28:17.767409+00:00",
+  "status": "preflight passed, app-server isolation demonstrated on transport01",
+  "next": "cal1: 4 separate sessions",
+  "blockers": "field holds; zero live task rows; technical and synthetic only",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "roles/controls/proof.json": "a0c0fd1f9017d861339af0b7330d3a6d3820de1027ecadb7a9ced5909451f324",
+    "roles/continuum/probe.report.json": "9260b794459cb49c04f07f85b17325e5ddce781d2715c5812e59d4449621af34",
+    "roles/runner/recovery.synthetic.json": "6ad72280a92ef4bd6694567fb72196d9fce1921ef205bbcac650ed3c01af50f3",
+    "raw/transport01/trace.jsonl": "40a7e1ae499ffeff942f49ff7830682c27a111194fa735f0fb5c860eff366d0d",
+    "journal/freeze-cal1.json": "3c7781ebb3b05256c32f0984056831505f9ea1c291dfbe9f07ddf39d18f88aaa",
+    "reg/registration.md": "e5c555d5c96caaaff2838d21c2ea67e57d8770d2e65a37f70ce3f01abec563ad"
+  }
+}

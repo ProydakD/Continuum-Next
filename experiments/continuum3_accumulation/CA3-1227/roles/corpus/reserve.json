@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "prior_protocol": "d11fff374bff5e02125215a21f31ebb2613fa25390e1df444590092e66554c99",
+  "trigger": "Static discovery only: among eight inspected families only p02, p03, p05 have >=200 issue-backed leads before semantic and runtime checks. p04 has a mixed license file. No model outcomes observed. No changes to initial family order or quotas.",
+  "families": {
+    "r06": [
+      "python/mypy",
+      "MIT",
+      "python",
+      "local type checker, inference, parsing and ordinary .test fixture edits; no compiled or online tasks"
+    ],
+    "r07": [
+      "pydantic/pydantic",
+      "MIT",
+      "python",
+      "model construction and local validation only before 2022-01-01; exclude network and native code"
+    ]
+  },
+  "order": "r06 then r07 only after r01..r05, same general criteria. No historical cutoff relaxation or quota relaxation."
+}

@@ -1,0 +1,14 @@
+{
+  "checkpoint": "cause-sql-queue",
+  "utc": "2026-12-28T16:34:44.065039+00:00",
+  "status": "Выборка проверки передачи причины подготовлена по замороженному правилу.",
+  "next": "Независимая разметка без предшествующих оценок.",
+  "blockers": "Не новый тур голосования.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/causal-protocol.json": "b910fdfd5610ee5b4489018d5a2e6be66de77e0f4b82d11ff255f4c3ef140732",
+    "journal/hist-reviewed.json": "57a63264d60864b63749d2afe3c77f21c762e16b9a4cc225d0ba4f3e76626b30",
+    "export/review/histpanel/consensus.jsonl": "5a1d1bd857d4406d949c3db4ff5f8b0b9085b5ccf7b29f96e407ef94dc743d83",
+    "private/cause_sql/list.jsonl": "07cb70c0dbda679b4ef7dfb25e259ef0d0389be111aaccbb43f947884c289c0c"
+  }
+}

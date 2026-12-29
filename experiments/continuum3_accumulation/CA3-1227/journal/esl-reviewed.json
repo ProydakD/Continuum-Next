@@ -1,0 +1,15 @@
+{
+  "checkpoint": "esl-reviewed",
+  "utc": "2026-12-29T03:23:59.010126+00:00",
+  "status": "Завершены две слепые оценки всех первичек, третья по расхождениям и независимый пересчёт.",
+  "next": "Сопоставить с уточняющей диагностикой.",
+  "blockers": "Без замены исходных правил.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/esl-third.json": "dd876a61990903c3dbb2c83f7315524493bfa3f0501bb022160d65d050f9bb51",
+    "journal/esl-recount.json": "2779489b59fcc499dd37d695eb1ce9bd03dafb61c874fa1ecdcdca9a13c80c53",
+    "export/review/eslpanel/consensus.jsonl": "5c2e9c289e076b21dd1249e2db8a8cc9c03f1abeda3bb855550e75c41df2b0ca",
+    "export/review/eslpanel/summary.json": "0d11e2caf19946318fe1a5b5a763428da240bac9542fe55bf803a2bf4d9b5e9f",
+    "export/review/eslpanel/source.json": "00bcae1cde22673986717dedbd47fe6cd8748c57aa5af579f831657bc0a2052f"
+  }
+}

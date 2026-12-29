@@ -1,0 +1,14 @@
+{
+  "checkpoint": "cutoff-procedure",
+  "utc": "2026-12-27T22:17:00.323088+00:00",
+  "status": "До раскрытия SQLFluff: зафиксированы признаки на момент остановки, сохранены критерии, незавершённое не запускать. Тесты 12/12 и расчёт на 206 открытых сдачах.",
+  "next": "На закрытой истории связать существующие проверки с конечной редакцией и разложить парный баланс.",
+  "blockers": "Видимая проверка и совпадение не означают сдачу. Не дополнять неизвестные исходы.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/cutoffs.md": "a3b7724ebac595267018c32ccc0961e20b1653cdb968d69d3d3001a66dc31921",
+    "analysis/cutoffs.py": "119366647a5d607f305f1f555ef6628bd3e48f32159d689cd0e2fd3d378c1d81",
+    "tests/test_cutoffs.py": "628a7f4fb540ef8f10560e47cb32d978c8e009b007541afd6e087f04c212d411",
+    "journal/metadata-ready.json": "9ca1f557f9ba1a24c3c10c76728bdfb7eff8021848c3e13fb3979c72f4d75cef"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "checkpoint": "repeat-procedure",
+  "utc": "2026-12-27T19:42:57.177026+00:00",
+  "status": "Post-dev engineering check piloted on cal1 and ref1, not a new measure of performance",
+  "next": "repeat sealed work without models; no changes to scores",
+  "blockers": "one judge implementation, original hardware",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/operational-retest.md": "98e0b7829f1fea989368fc494b10027c0570dda182580d0abd1bd18034d13a6b",
+    "analysis/offline_repeat.py": "bdf506fd9250d7db8a6d80acaf45c34ad8dc236cdce7dfd1b7babf18b8061f4c",
+    "analysis/rejudge.py": "3d5d34641a8f696b477c5b172739ac556272e042765185c9c0e60fc565ef6b72",
+    "export/cal1/repeat.jsonl": "2e28dc09853554534571d022de6d07fb12ab9954a295b98faa5707d8e58c41fe",
+    "export/ref1/repeat.jsonl": "b76c77e9c041dd365f8a49a83ef75f506a0a06dc090b87888c258d27926d829b",
+    "journal/dev1-closed.json": "1c062f0aa1f7c0a8454ed32054906248fc4f65760b78ef9dc3b0ff61d80b3f75"
+  }
+}

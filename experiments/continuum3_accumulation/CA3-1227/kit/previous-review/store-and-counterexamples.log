@@ -1,0 +1,47 @@
+A qf6685f 304057a747a2 1E diverse_targeted recheck -> use/T; expected C
+A qa637e9 f501f46414f1 1A seeded_random use -> use/T; expected W
+A qc61dd1 07bb0c39d080 1G diverse_self use -> use/T; expected C
+A qb5abb0 dd739d4ba5d4 1H frequency_then_number use -> use/T; expected W
+A qb5585f f501f46414f1 1A contrast_targeted use -> use/T; expected W
+A q9e49ce f501f46414f1 1A no_examples use -> use/T; expected W
+A qa26e7f f501f46414f1 1A diverse_self use -> use/T; expected W
+A q208dde f501f46414f1 1A diverse_targeted use -> use/T; expected W
+A qfca4af 304057a747a2 1D seeded_random use -> use/T; expected C
+A qba0049 07bb0c39d080 1B seeded_random use -> use/T; expected C
+A qe6e168 07bb0c39d080 1B docs use -> use/T; expected C
+A q6310c3 a2c1de1bac52 1B contrast_self use -> use/T; expected C
+A qfc0311 a2c1de1bac52 1B no_examples use -> use/T; expected C
+A q9ad725 a2c1de1bac52 1B contrast_targeted use -> use/T; expected C
+A candidate: selected 4/20 errors, 0/3 first false uses; self priority would hit 7/20
+B 14e8033a254d22be4d8f83e4 receipt100 copy: preserve
+B c1e213dae6030e6e18aab6b6 joint copy: invalidate
+B a6e24e30f9816d9af423a800 full copy: invalidate
+B 144 pairs, 0 joint misses, clients {'joint': 4242, 'full': 3456}; mean=-16.881491%, median=-4.062880%, ratio-of-sums=0.141656%
+B synthetic: 6 explicit fallback signals OK; partial list.copy read -> preserve instead of invalidate
+C reader 72/72 per arm; input tokens {'target': 38535, 'combined': 38535, 'dialog': 38535} wire bytes {'target': 113628, 'combined': 85314, 'dialog': 113556}
+C machine-73393eeab8a8e6969af9 target 1024 spent 577 nodes 0 / 7 complete flag False
+C machine-5ce88c24c7f38fc38df8 combined 1024 spent 570 nodes 0 / 7 complete flag False
+C machine-e6c4b4cd4a5f3669bb51 wrong 1024 spent 878 nodes 1 / 7 complete flag True
+C machine-5970f9cdd6477ae347a5 wrong 2048 spent 878 nodes 1 / 7 complete flag True
+C machine-7466086fe7e20ad58e5d combined 2048 spent 1620 nodes 7 / 7 complete flag True
+C machine-0ee92a17afc5d83a32ec target 2048 spent 577 nodes 0 / 7 complete flag False
+C machine-876b85e91d2243e36fa3 wrong 4096 spent 878 nodes 1 / 7 complete flag True
+C machine-a5607f2540d18a9b80fd combined 4096 spent 1620 nodes 7 / 7 complete flag True
+C machine-ebe2ef14355ae139259d target 4096 spent 2207 nodes 7 / 7 complete flag True
+C late 2048 bytes, exact: {'wrong': 0, 'combined': 24, 'target': 20}
+C synthetic: snapshot restart 446 + 863 bytes
+C synthetic: scope restart 446 + 935 bytes
+C synthetic: revoked restart 446 + 928 bytes
+C synthetic: 12 independent questions, 10992 bytes; p,m once per question
+C synthetic: split snapshots -> ok/complete with stale refs; original-source scoring rejects
+Store 2.7.4 07bb0c39d080 original recheck
+Store 2.7.4 07bb0c39d080 other use
+Store 2.7.4 304057a747a2 original recheck
+Store 2.7.4 304057a747a2 other use
+Store 2.7.4 a2c1de1bac52 original recheck
+Store 2.7.4 a2c1de1bac52 other use
+Store 2.7.4 dd739d4ba5d4 original recheck
+Store 2.7.4 dd739d4ba5d4 other use
+Store 2.7.4 f501f46414f1 original recheck
+Store 2.7.4 f501f46414f1 other use
+Counterexamples reproduced (not an admission).

@@ -1,0 +1,44 @@
+{
+  "autonomous_needs_review": [
+    155,
+    158,
+    190,
+    324
+  ],
+  "blocked_both": 800,
+  "cases": 800,
+  "changed_unique_blobs": {
+    "inspect_autonomous": 7,
+    "needs_package": 1919
+  },
+  "compiled_in_package": 0,
+  "evidence_sha256": "1dc2514867f24d50f74134f6ea3558953bcc9cdf8b60ef173d2a2792c1d6961b",
+  "links_somewhere_outside_package": 20,
+  "ordinary_import_candidates_remaining": 0,
+  "prebuild_markers": {
+    "native_build_tool": 800,
+    "native_extension_declaration": 800,
+    "pandas_native_api": 752,
+    "pandas_reference": 800,
+    "python_pandas_import": 800
+  },
+  "states": 1600,
+  "unique_revisions": 1548,
+  "unique_witness": {
+    "pandas._libs.missing": 960,
+    "pandas._libs.tslib": 574,
+    "pandas.hashtable": 14
+  },
+  "without_direct_native_post": 50,
+  "without_direct_native_pre": 50,
+  "witness_post": {
+    "pandas._libs.missing": 495,
+    "pandas._libs.tslib": 298,
+    "pandas.hashtable": 7
+  },
+  "witness_pre": {
+    "pandas._libs.missing": 495,
+    "pandas._libs.tslib": 298,
+    "pandas.hashtable": 7
+  }
+}

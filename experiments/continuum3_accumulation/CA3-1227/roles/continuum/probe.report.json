@@ -1,0 +1,142 @@
+{
+  "versions": {
+    "git_head": "61f13c2b3430949ed0e5b94a2bad0f78268cba32",
+    "continuum_next": "2.7.4",
+    "mcp": "2.3.0",
+    "python": "3.12.11",
+    "matched_python_files": 50,
+    "package_manifest_sha256": "d1258a7fd7d6527de3101459989077fba4643158bf4c9500d2ac0a497cf71aef"
+  },
+  "adapter_sha256": "0e0f087c55be44122c1c93716a906422bdf7bb5aefe1ec42f1f6d79f264c3c03",
+  "test_sha256": "37f08e0963a7d2d2446c8b6537b5cb4ee55577572aa7cc33f7836ac33a756836",
+  "normal_task_revisions": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "proposal": "proposed",
+  "old_source_sha256": "b9c40ede2f3a7925e4d9e12ae5e5bdb6f8e465f775135b25da7839a3c7073954",
+  "checked_retries": [
+    "deduplicated_note",
+    "stale_claim_revision_rejected"
+  ],
+  "project_version_only": {
+    "action": "recheck",
+    "reasons": [
+      "version_different",
+      "no_matching_observation"
+    ]
+  },
+  "changed_source": {
+    "new_source_sha256": "43044bb29ee829eab6a540005cf614e8828a6ac43fa52eb5e71073218c3083db",
+    "without_watch": "use",
+    "after_explicit_verification": "recheck",
+    "state": "stale",
+    "after_withdrawal": "exclude"
+  },
+  "correction_after_restart": [
+    "exclude",
+    "use"
+  ],
+  "sessions": [
+    {
+      "arm": "D",
+      "initialized": false,
+      "version": "522b8eb5b0382c02e3ae45fefb2a40709409bbc9100e6d0ec689b92bd7bc4e6e",
+      "rpc_requests": 17,
+      "startup_seconds": 7.671,
+      "total_seconds": 8.953,
+      "returncode": 0
+    },
+    {
+      "arm": "D10",
+      "initialized": true,
+      "version": "522b8eb5b0382c02e3ae45fefb2a40709409bbc9100e6d0ec689b92bd7bc4e6e",
+      "rpc_requests": 7,
+      "startup_seconds": 9.203,
+      "total_seconds": 9.75,
+      "returncode": 0
+    },
+    {
+      "arm": "D0",
+      "initialized": false,
+      "version": "522b8eb5b0382c02e3ae45fefb2a40709409bbc9100e6d0ec689b92bd7bc4e6e",
+      "rpc_requests": 6,
+      "startup_seconds": 8.422,
+      "total_seconds": 8.891,
+      "returncode": 0
+    },
+    {
+      "arm": "D0",
+      "initialized": false,
+      "version": "522b8eb5b0382c02e3ae45fefb2a40709409bbc9100e6d0ec689b92bd7bc4e6e",
+      "rpc_requests": 5,
+      "startup_seconds": 7.468,
+      "total_seconds": 7.828,
+      "returncode": 0
+    },
+    {
+      "arm": "D10",
+      "initialized": false,
+      "version": "522b8eb5b0382c02e3ae45fefb2a40709409bbc9100e6d0ec689b92bd7bc4e6e",
+      "rpc_requests": 5,
+      "startup_seconds": 8.265,
+      "total_seconds": 8.593,
+      "returncode": 0
+    },
+    {
+      "arm": "D",
+      "initialized": true,
+      "version": "51e2c93ec9dc02eea1d7697b5e970400627a99277fa5cd4bc8838a2690a0bc35",
+      "rpc_requests": 8,
+      "startup_seconds": 7.594,
+      "total_seconds": 8.016,
+      "returncode": 0
+    },
+    {
+      "arm": "D",
+      "initialized": true,
+      "version": "522b8eb5b0382c02e3ae45fefb2a40709409bbc9100e6d0ec689b92bd7bc4e6e",
+      "rpc_requests": 11,
+      "startup_seconds": 7.094,
+      "total_seconds": 7.86,
+      "returncode": 0
+    },
+    {
+      "arm": "D",
+      "initialized": true,
+      "version": "aa9b511c5ce50c7c7b887ed4d2e3927fe5c41d699c4cf89514d336d2f9cf710a",
+      "rpc_requests": 6,
+      "startup_seconds": 7.484,
+      "total_seconds": 7.859,
+      "returncode": 0
+    },
+    {
+      "arm": "D10",
+      "initialized": true,
+      "version": "aa9b511c5ce50c7c7b887ed4d2e3927fe5c41d699c4cf89514d336d2f9cf710a",
+      "rpc_requests": 5,
+      "startup_seconds": 7.078,
+      "total_seconds": 7.438,
+      "returncode": 0
+    }
+  ],
+  "interface_sha256": "a1dd354aad5b8c6180959e3f63a59afb481ac71b543f18d6d65717e7d44c600c",
+  "distinct_project_checkout_workspace_tuples": 1,
+  "distinct_ephemeral_homes_removed": 9,
+  "snapshot_preserved": true,
+  "cold_restart": {
+    "D0": 2,
+    "D10": 1,
+    "warm_D0_rejected": true
+  },
+  "corrupt_profile": "EOF before initialize reply; no fallback to empty history",
+  "same_path_replaced_anchor_rejected": true,
+  "trace": {
+    "file": "trace-v15bvq2i.jsonl",
+    "sha256": "8c8fe5cfc061c5d1445ac27c848c2906878bfef3a843abc51ba375721be15cf1"
+  },
+  "result": "PASS"
+}

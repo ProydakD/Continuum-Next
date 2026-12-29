@@ -1,0 +1,15 @@
+{
+  "checkpoint": "tech-reserve-lock",
+  "utc": "2026-12-28T05:47:04.462419+00:00",
+  "status": "До Docker r09 и r11 сопоставлены 800 и 499 хронологических связок. Правила и первые технические пакеты проверяющих.",
+  "next": "Измерить выполнимость в одной последовательной изоляции на роль.",
+  "blockers": "Допуск не изменён. Содержимое исходников локально.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "roles/field_r09/registration.md": "4b4b8f425a650e9af92be7143fef599f6f725a70f085ff5bdfe73fd01ce865d5",
+    "roles/field_r09/frozen.json": "ea35c72b24bb4b98bf52fbfd0ce9a0f0794c6f1a30c17d0b8e717531f76f8862",
+    "roles/field_r11/registration.md": "28908f06882586aff0db69496405385d64760e287962264b9071168585c5a580",
+    "roles/field_r11/lock.json": "f9d305f17b1e92f34a6defee7092d7889fd24a8f103370173046210361db3919",
+    "journal/screening2.json": "a2373de70717e569d6530cd2542902b03ccbd364f1136dd6b9e598a88532a5fb"
+  }
+}

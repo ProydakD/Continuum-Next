@@ -1,0 +1,21 @@
+{
+  "checkpoint": "hist02-closed",
+  "utc": "2026-12-28T14:56:45.136295+00:00",
+  "status": "Выдача остановлена до раскрытия итогов. Закрыто 1080 из 1080 сессий; последний барьер 240.",
+  "next": "Сверить назначения и раскрыть обезличенные материалы.",
+  "blockers": "Индивидуальный случай, не пять семейств.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/hist02-240.json": "4168b2ea4ef85fa060cf264c17278d80d9230d7a141a995e5206bb60cc3d0112",
+    "raw/hist02/sealed.jsonl": "1c3e98600939dbb7584a378c3de16fe01c9d968c646c0878a4e7fcf57994a4e4",
+    "journal/freeze-hist02.json": "db75ded446b70c97d087df7e2c04710ddde29144e8e2f386c35ce579ba1d8eaa",
+    "journal/cutoff-procedure.json": "655bd06fc99080656c1b204c7dbe4bcd7cbe298cec89ec13dff6d08168cc04fd",
+    "journal/schedule-cut.json": "72bd7b64e4093ece9738c65577091ff91c59b160f6dc0cf8d9ba8c79dda1a354",
+    "journal/schedule-rule.json": "c0adafca2f323b6c684bad78b6e9c78defca204bcdb6ae57091e91c5838d013b",
+    "journal/terminal-cut.json": "1dc98092dfb7d58591299af065f87d51e36d13d0f838f694de15ce816ddea149",
+    "journal/terminal-rule.json": "2e509f9b57a191dfa2b4a9dd70efd59463c37d9bbc7c2778d4185b0b08a84a9e",
+    "journal/timing-confirmed.json": "dc2858bf7d6b15a5f31402144f19525d006446ff6dd08c2e37377213ae6649c2",
+    "journal/owner-cut.json": "55ae6b6746090ef0245fad0df2bf1b7ee916226b49e5b679b10664ff47f8a3c5",
+    "journal/owner-time-ready.json": "4f4d844ee3ebf889abc9d3d6d975acacc209827aead485c8a7bd8681704d5dd0"
+  }
+}

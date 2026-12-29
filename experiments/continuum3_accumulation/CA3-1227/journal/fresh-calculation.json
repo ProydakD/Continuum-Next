@@ -1,0 +1,15 @@
+{
+  "checkpoint": "fresh-calculation",
+  "utc": "2026-12-28T16:16:10.662876+00:00",
+  "status": "Автоматическая ведомость свежей проверки закрыта до сопоставления.",
+  "next": "Передать только первичные данные новому аудитору.",
+  "blockers": "Не смешивать с основной.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "export/fresh02/primary.jsonl": "440780eecb10f7f41f789e4d07559e6bfd8edc85dcfe5ed8a39ca61f14d8233a",
+    "export/fresh02/sealed.jsonl": "7f7693069f23526acc608d90573de9b15a16f184389a789173ad472bd92dbbae",
+    "export/fresh02/log.jsonl": "1330b1c7cc82b0ce1052dac32788f45e2d8a1e40a74aedcfb1b12197583e0704",
+    "export/control/freshpanel/orchestrator.jsonl": "97b777734b4bc1e8eebacfd1af665799154e48afddc2b578768af06bfdf75fa1",
+    "export/control/freshpanel/report.json": "26788bb3f1b06bab9ca3f42aa98576e24071e7e005aedf4282cc00cc768b75f4"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "checkpoint": "recovery104-plan",
+  "utc": "2026-12-28T02:27:01.968564+00:00",
+  "status": "Воспроизведён сбой сверки токенов на копии. 31 оповещение, 30 приращений.",
+  "next": "Закрыть счётчик и сверить сохранённые квитанции.",
+  "blockers": "Повторная выдача исключена.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/recovery104.md": "1c1f3f542d4589bb91f90c3c238bdf16a70780b774569e9f3d2c8472c953ff95",
+    "bin/recover104.py": "4be28aaa691cea2811ba79b35ee60dcb3cbcb6f8d9e7500f5cd62fddf286d5e6",
+    "evidence/stop104.json": "09d04f1ef9f2d8c38750dff31e1e236c6baf125a68ad467f5843dcd8906350c0",
+    "journal/hist02-103.json": "b23e1b23f6e4fb3da27b574951797d3d5acc2ee5284e8b1247bd45528aa5d22b"
+  }
+}

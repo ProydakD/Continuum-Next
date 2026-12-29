@@ -1,0 +1,18 @@
+{
+  "checkpoint": "schedule-rule",
+  "utc": "2026-12-28T02:36:15.687706+00:00",
+  "status": "До раскрытия. Сначала прежняя административная остановка, сохранить её префикс. Отдельно зарегистрирован резерв максимум 30 минут для хвоста того же плана.",
+  "next": "По остановке снять оба среза, перед любым продолжением сверить технические условия и квоту.",
+  "blockers": "Только предусмотренные невыпущенные ID при полном выполнении условий, минимум 105 минут на приёмку и передачу.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/last-checkpoint.md": "3b5ef4ce65c2ec16b054cc6406fadee08669a4b1d77f31ddef9dfd02de823fbf",
+    "reg/scale.md": "b09a3397c86e83a7adf6f8b661239052e359c4088b033f7c45d08a65b90b9e37",
+    "bin/timecut.py": "f1dcb3f4229837fc93faf9fdc0d015e809216f28487c617825c3256df8b46dd4",
+    "analysis/administrative.py": "00e5e09330ba73aa52b910428dab59988fe48fcee8cc08baebca4e4eb499f6ef",
+    "tests/test_administrative.py": "05caea56c904d332479611a6b433d6611fdff4b8cdffe3d4ee522434c03ce7f2",
+    "evidence/practice07.unpack.json": "7d6b08e51560dccf0144dea3dbc6579674c0e254dec3acda130e5e4e7d646483",
+    "journal/hist02-105.json": "343a07823c892e8cc25609816b459b05bf7f6c6a703b3271d3efe9107898d9d6",
+    "journal/counter104-projection.json": "f8e6ddc553871f23555bd11210b252d51ad320b4f74f559add73d25796046051"
+  }
+}

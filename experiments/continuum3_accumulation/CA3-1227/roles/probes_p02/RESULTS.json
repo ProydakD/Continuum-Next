@@ -1,0 +1,108 @@
+{
+  "audit_file": "audits/c075cccad1f7cbcb5bfa3af459bd3c220d6121707f5279212e85a664dd041868.json",
+  "bounds_tests": 8,
+  "bridge_manifest": "48b025a67478103f879e0b818de437aa31210334dce258fd8368dfc11e16cfb4",
+  "case_vectors": 200,
+  "control_containers": 160,
+  "expected": 40,
+  "milestones": [
+    {
+      "attempts": 96,
+      "base_key": "p02-30059833d53870c4",
+      "containers": 32,
+      "control_ms": [
+        7467,
+        12488
+      ],
+      "median_container_elapsed_ms": 9251.0,
+      "probes": 8,
+      "prompt_utf8_bytes": 5766,
+      "snapshot": "5445efe5f251c0cf1a1a08be7d022183724bc6eaf38ffd6f2c5be2cfadf9626c",
+      "step": 10,
+      "tests": 40
+    },
+    {
+      "attempts": 96,
+      "base_key": "p02-c80324d5692776fd",
+      "containers": 32,
+      "control_ms": [
+        5966,
+        10226
+      ],
+      "median_container_elapsed_ms": 6922.0,
+      "probes": 8,
+      "prompt_utf8_bytes": 5989,
+      "snapshot": "825b5168a795c3c6b4f4cf8441f5b944bd73ff531f3e8c43e6e796ddc9e43e3a",
+      "step": 25,
+      "tests": 40
+    },
+    {
+      "attempts": 96,
+      "base_key": "p02-2cfc0acf58c86d34",
+      "containers": 32,
+      "control_ms": [
+        5616,
+        9420
+      ],
+      "median_container_elapsed_ms": 7873.5,
+      "probes": 8,
+      "prompt_utf8_bytes": 5826,
+      "snapshot": "9a9af609cde683a44f6c6228e1f4a663a47696f3b2e149abb37082f277c8ffe7",
+      "step": 50,
+      "tests": 40
+    },
+    {
+      "attempts": 96,
+      "base_key": "p02-0cde90dcd302c70b",
+      "containers": 32,
+      "control_ms": [
+        4998,
+        8593
+      ],
+      "median_container_elapsed_ms": 5619.0,
+      "probes": 8,
+      "prompt_utf8_bytes": 6031,
+      "snapshot": "dfffcc7f5bdb90b29c51de82f7795a568b94107667f2047f34211bbc7d881c6a",
+      "step": 100,
+      "tests": 40
+    },
+    {
+      "attempts": 96,
+      "base_key": "after:p02-190c4946f5a5b8a4",
+      "containers": 32,
+      "control_ms": [
+        7774,
+        13380
+      ],
+      "median_container_elapsed_ms": 10500.5,
+      "probes": 8,
+      "prompt_utf8_bytes": 5975,
+      "snapshot": "018cece4962a6fce7daa87b22a854b862a535ba77ce742424f29e9e18edb2ac9",
+      "step": 200,
+      "tests": 40
+    }
+  ],
+  "outcomes": {
+    "alternate": 120,
+    "baseline": 120,
+    "reference": 120,
+    "wrong": 120
+  },
+  "proof_file": "evidence/primary1/proof-c0c374ee780a0fc482139bed5c0a525639f2ad3633bf5e3739824aa82266aa8c.json",
+  "proof_sha256": "c0c374ee780a0fc482139bed5c0a525639f2ad3633bf5e3739824aa82266aa8c",
+  "rejected_conditions": [
+    "baseline:missing",
+    "wrong:behavior-N"
+  ],
+  "review_method": "offline Docker, three fresh interpreters per control; not model evaluation",
+  "revision": "7e4f403f6e30756f1cafb2224f55a6dade854bc9e8a9d05a2b9e45c2fd6b8cf1",
+  "scripted_repetitions": 480,
+  "smoke_file": "audits/d4d88c066c562d518beb36a23c2edf1610c0cc6f882d2da40de0c14ff53a9a0c.json",
+  "source": "primary.jsonl",
+  "source_sha256": "1790b4e159902c6d15a21a7e415ddaec337c13b29c116d3a0ea5c5a28b3816fa",
+  "successful_conditions": [
+    "reference",
+    "alternate"
+  ],
+  "verified": 40
+}

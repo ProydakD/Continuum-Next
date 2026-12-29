@@ -1,0 +1,14 @@
+{
+  "checkpoint": "dialect-first-plan",
+  "utc": "2026-12-28T20:04:27.812700+00:00",
+  "status": "Сбой при создании анализатора помимо A27 у C и D на шаге 11: пять пар шаг–диалект, везде оба контроля и все четыре сдачи, дважды. 60 разных ID и 3/3 теста.",
+  "next": "Запустить 60 раз отдельно, не меняя первый вердикт.",
+  "blockers": "Диагностика после просмотра широкой проверки.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/dialect-done.json": "6c2f889a210d3258f73e7f245a83851eb0e9f9df8879c0c3ab114e28a2f1d252",
+    "reg/dialect-first.md": "21ddcf7f93f12efed5d8db15600fe9706d1affcf6b84df3e4bfe7223e25c5c09",
+    "analysis/dialect_first.py": "7bdd319d8bf14c6675d00eb04b1f7dd964a12f9169189b6c192017bd38f0bb98",
+    "tests/test_dialect_first.py": "fe099787cbf5afe165ba3d95fa50cb0bae5b5f46de5524e6927b3b12a595891f"
+  }
+}

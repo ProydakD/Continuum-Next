@@ -1,0 +1,18 @@
+{
+  "checkpoint": "repeat-followup-plan",
+  "utc": "2026-12-28T16:28:43.366904+00:00",
+  "status": "Повтор не совпал в 5 из 1080 случаев, в двух задачах S50. У всех 5 хеш нестабильного кода.",
+  "next": "Проверить все шесть вариантов в обоих заданиях и оба положительных контроля.",
+  "blockers": "Только диагностика после раскрытия исхода и подтверждения всех 16 входов.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/repeat-instability.md": "62def573f7dbcbe23398ef40cdb1270d06f573816a1d04c8a0a6c2a0175a8230",
+    "analysis/repeat_study.py": "4c63895af0774ba4d770934b2f62fc6d45fd13b1a01be7e45fb16ae0c017507e",
+    "analysis/witness.py": "8b165ba4d9f577565728d700bf3c0a1e2af39f099f9423badb48e17cfb2d4c51",
+    "tests/test_repeat_study.py": "6ef9650b336f3d74b36838f70ed4aac5f467b624869afef4cc155d1ae6e7b5f0",
+    "journal/histpanel-evidence.json": "8413fd942190c09332a57dfcb024a1e5a0b885ee9b7df307c7d07100b87f8db6",
+    "journal/hist-reviewed.json": "57a63264d60864b63749d2afe3c77f21c762e16b9a4cc225d0ba4f3e76626b30",
+    "evidence/probe-scope-p02-one/scope.jsonl": "01d67af34d479fae96d7ab83cf94d3695d0d00a999c515e86d79dcb90d264df2",
+    "export/hist02/repeat.jsonl": "95eb76d59a26bff040b8353ee2f468bc64c58f99ff160b754f7eb276dd690098"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "checkpoint": "upkeep-freeze",
+  "utc": "2026-12-27T18:29:27.196393+00:00",
+  "status": "Mechanism only, not a series; 200 independently hashed register entries, 9 real MCP profiles",
+  "next": "Run once without model access",
+  "blockers": "No task conclusions",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/upkeep.md": "1ebcedd965734cebe1a50735f78535f7c075aab2251ad6d63b5eaf6e76555a5d",
+    "analysis/upkeep.py": "2712c87f9413fc8998507b0c08dfd0ba5ef44daeedba5debafed8446a42df5e8",
+    "lab/dmemory.py": "0e0f087c55be44122c1c93716a906422bdf7bb5aefe1ec42f1f6d79f264c3c03",
+    "lab/common.py": "9d4545344d548b02979ddcb122957ea313556fbfcb6a7a8f5792b0330d5966cb",
+    "roles/depth/entries.jsonl": "fea8b7e1b0e0477b38abf070688e7863b27a27b7ecc2f0a0b2ffbaaa9e57d387"
+  }
+}

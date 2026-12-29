@@ -1,0 +1,14 @@
+{
+  "checkpoint": "probe-check-applied-hist02",
+  "utc": "2026-12-28T16:36:24.190306+00:00",
+  "status": "Два вызова к каждому доступному закрытому ответу выборки. Без обращений к моделям.",
+  "next": "Отдельные границы для H и M без подмены основных.",
+  "blockers": "Проверка среза, не всеобщая гарантия.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "journal/probe-check-hist02.json": "946b9e02104c26af440951cc98a023b91a831c62cf4b3f78277e07c225c216ed",
+    "export/hist02/attestation.json": "54d088734469d53f9a5e8d46bc4e53b62d625e8397cb21fdd668bcde0cef9c67",
+    "export/hist02/similarity.jsonl": "93b747b2523163afd2746d9f9bd08c909fe39f9dbb5963f1529560dd31d604d8",
+    "export/hist02/probe-quality.jsonl": "8339e1989ac92d41aeb730cb11be864131051873ebd8ae8c34dcd5e36cabf696"
+  }
+}

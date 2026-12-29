@@ -1,0 +1,14 @@
+{
+  "checkpoint": "hist-calculation",
+  "utc": "2026-12-28T14:57:59.562453+00:00",
+  "status": "Первичный расчёт назначений зафиксирован; независимому аудитору он не передаётся.",
+  "next": "Независимый пересчёт из первички.",
+  "blockers": "Сопоставить только после фиксации второго расчёта.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "export/control/histpanel/orchestrator.jsonl": "81a93a48be76af166b872a7a64aeaad8dcd6432da8a270348fceeab9d73652ae",
+    "export/control/histpanel/report.json": "efc34e3e62f0584e6da3f2854f9abae187c0bea1bf4263e3ee954dd860233286",
+    "export/hist02/attestation.json": "54d088734469d53f9a5e8d46bc4e53b62d625e8397cb21fdd668bcde0cef9c67",
+    "journal/hist02-closed.json": "bcf911483b3bb2ec6095f406c9761b916473c0a878af3fafac2413bd53995a5c"
+  }
+}

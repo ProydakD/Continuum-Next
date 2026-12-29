@@ -1,0 +1,22 @@
+{
+  "checkpoint": "w4-qualification",
+  "utc": "2026-12-27T18:02:19.567910+00:00",
+  "status": "Fresh live development: 18 barriers, 88 sessions, 30 stored profiles; temporal controls verified; no campaign",
+  "next": "Complete p02 witness gate then individual case only; dev1 on isolated barriers",
+  "blockers": "One balanced family; full price unavailable; no backend attestation",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "evidence/open-qualified.json": "b73b53534e5b8284958d5e6be735146c4aa331f92246cde467a928ff263b78d7",
+    "evidence/controls.json": "a3b48ed15a721361bf0553640bdba63e6d34d640d43f4b85c8b8e257787bc529",
+    "reg/analysis.md": "3e6834e0abf3f9fd4b29aa9863209fb3866da8d31ab2b2fec3b3c5fce9e6b228",
+    "reg/scale.md": "b09a3397c86e83a7adf6f8b661239052e359c4088b033f7c45d08a65b90b9e37",
+    "reg/admission.md": "4855e32c8ef3e58fe2d370e33c4cdeeb64d48aee3f228c5dea63d42c5cbb58f1",
+    "reg/historical.md": "cb54c2bee704bd2f52a2a076e41e3da025522d2940292b51a94f270f99e61304",
+    "reg/judging.md": "ce2baddfaac53f478132b4c463a66f7059b0b0dfe3f5ca1b732b63f79eaa5b29",
+    "journal/freeze-hist05.json": "7b00511f8c79501184c065171503c7e936e0c496b42ddef353526a21731dcec2",
+    "analysis/qualification.py": "2605801f183d1aec1c17830d363ab48fa6e6cfd033a50797582f4337b8ea56e9",
+    "analysis/controls.py": "42c302517af6ccc7a0dad875330507e2441dd5e3b29cdd0bc65dd3a594baaa06",
+    "analysis/facts.py": "57046da68e81df40144a4758e8808a816d1c720f2c099c4f9f23cb6fd36fa3bc",
+    "journal/dev1-018.json": "c572f7d5bcf2385c7e51814aab16fd2d12f3532fadf4fe4ee1763820d5b9db8e"
+  }
+}

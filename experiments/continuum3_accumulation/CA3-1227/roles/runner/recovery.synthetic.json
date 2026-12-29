@@ -1,0 +1,355 @@
+{
+  "label": "SYNTHETIC ONLY / no workers, model, memory adapters or judge",
+  "python": "3.12.7",
+  "started_utc": "2026-12-27T16:19:13.347390+00:00",
+  "elapsed_s": 29.056,
+  "ledger_sha256": "6d29123995e64400de89c2c0b9f516ceb9efd08b3a535616c30090ff3cd2c6c3",
+  "test_sha256": "d293f712c0ed7b01c3c68efb4485f441ff60179f7e07619bbf90b43cfcaf89f6",
+  "restarts": 26,
+  "duplicate_issues_rejected": 21,
+  "crash_boundaries": [
+    {
+      "step": 10,
+      "slot": 1,
+      "wave": 11,
+      "position": 1,
+      "state": "planned",
+      "id": "044d6bf523b6b5425e7bb6af5427a7365e12f64b289fdd30413f832d188d8052",
+      "events": 1240,
+      "head": "79d89d295cb1e5ac42ac7e75270cce9b26fb276015d67d5fd56f2fe860151f1b",
+      "exit_code": 73
+    },
+    {
+      "step": 10,
+      "slot": 1,
+      "wave": 11,
+      "position": 1,
+      "state": "issued",
+      "id": "044d6bf523b6b5425e7bb6af5427a7365e12f64b289fdd30413f832d188d8052",
+      "events": 1241,
+      "head": "dfd8df9af3dc8f0487a3054088840b11452612c4d044a27a4e4fd336d7d363ca",
+      "exit_code": 73
+    },
+    {
+      "step": 10,
+      "slot": 1,
+      "wave": 11,
+      "position": 1,
+      "state": "response_saved",
+      "id": "044d6bf523b6b5425e7bb6af5427a7365e12f64b289fdd30413f832d188d8052",
+      "events": 1262,
+      "head": "271d718d777cad1e80fb55da7ce5eef080ea8c8bf48679f630e59a0e5da5fb58",
+      "exit_code": 73
+    },
+    {
+      "step": 10,
+      "slot": 1,
+      "wave": 11,
+      "position": 1,
+      "state": "judged",
+      "id": "044d6bf523b6b5425e7bb6af5427a7365e12f64b289fdd30413f832d188d8052",
+      "events": 1263,
+      "head": "8cb6bfe157691c322bb5c98a9fe07bfc2c96549dba36cfdcdfe20cccbea7b4fb",
+      "exit_code": 73
+    },
+    {
+      "step": 10,
+      "slot": 1,
+      "wave": 11,
+      "position": 1,
+      "state": "sealed",
+      "id": "044d6bf523b6b5425e7bb6af5427a7365e12f64b289fdd30413f832d188d8052",
+      "events": 1264,
+      "head": "6e93ee518929bb1f2170f4fd1af35e2a1d23f6fab300857bf1d96971d3197689",
+      "exit_code": 73
+    },
+    {
+      "step": 25,
+      "slot": 1,
+      "wave": 34,
+      "position": 1,
+      "state": "planned",
+      "id": "36b49b75ac430b5cf225e36e876f3130b5ab97e1b20c5b13429c476c2151163a",
+      "events": 1712,
+      "head": "1443f4612e0643525558a8758704f9fd4d3719546c0715969a752888f6c9c0b9",
+      "exit_code": 73
+    },
+    {
+      "step": 25,
+      "slot": 1,
+      "wave": 34,
+      "position": 1,
+      "state": "issued",
+      "id": "36b49b75ac430b5cf225e36e876f3130b5ab97e1b20c5b13429c476c2151163a",
+      "events": 1713,
+      "head": "fe374217c46e5a7b5181378a0d618befd5424431c542866bc1d2cb3c13e34ad8",
+      "exit_code": 73
+    },
+    {
+      "step": 25,
+      "slot": 1,
+      "wave": 34,
+      "position": 1,
+      "state": "response_saved",
+      "id": "36b49b75ac430b5cf225e36e876f3130b5ab97e1b20c5b13429c476c2151163a",
+      "events": 1734,
+      "head": "551d6fe3232dc5f38803dc47647c666e39f34a06338dd2eafb5d81fc7331eb59",
+      "exit_code": 73
+    },
+    {
+      "step": 25,
+      "slot": 1,
+      "wave": 34,
+      "position": 1,
+      "state": "judged",
+      "id": "36b49b75ac430b5cf225e36e876f3130b5ab97e1b20c5b13429c476c2151163a",
+      "events": 1735,
+      "head": "34d7b70533e19f842c151570dbaaa28d60d0d45b62dcaa154b2f1037cfbbfbc5",
+      "exit_code": 73
+    },
+    {
+      "step": 25,
+      "slot": 1,
+      "wave": 34,
+      "position": 1,
+      "state": "sealed",
+      "id": "36b49b75ac430b5cf225e36e876f3130b5ab97e1b20c5b13429c476c2151163a",
+      "events": 1736,
+      "head": "63754456a7a82808ca3bb4bb5feb73c9794c7fa39c191c45613569bb132a0f8b",
+      "exit_code": 73
+    },
+    {
+      "step": 50,
+      "slot": 1,
+      "wave": 67,
+      "position": 1,
+      "state": "planned",
+      "id": "8166f0f7472482625fb455c913c5ae2dcd2558cd13d676d1db16bbaa72e73c9f",
+      "events": 2344,
+      "head": "8c758884f922f0029c89ccf6fada8525d15a7985857613246507a272890fd3ed",
+      "exit_code": 73
+    },
+    {
+      "step": 50,
+      "slot": 1,
+      "wave": 67,
+      "position": 1,
+      "state": "issued",
+      "id": "8166f0f7472482625fb455c913c5ae2dcd2558cd13d676d1db16bbaa72e73c9f",
+      "events": 2345,
+      "head": "5d77e319fd0eb8b2d34a004aa1509c13a3796b894ef1c6db120ef6afe88acde2",
+      "exit_code": 73
+    },
+    {
+      "step": 50,
+      "slot": 1,
+      "wave": 67,
+      "position": 1,
+      "state": "response_saved",
+      "id": "8166f0f7472482625fb455c913c5ae2dcd2558cd13d676d1db16bbaa72e73c9f",
+      "events": 2366,
+      "head": "a9fb89b2c4c88156230c2561be8e3887233fd9635e509b7993ef023b0cedc0c9",
+      "exit_code": 73
+    },
+    {
+      "step": 50,
+      "slot": 1,
+      "wave": 67,
+      "position": 1,
+      "state": "judged",
+      "id": "8166f0f7472482625fb455c913c5ae2dcd2558cd13d676d1db16bbaa72e73c9f",
+      "events": 2367,
+      "head": "d39eeeb1e3574b0a6426a948812b79979bd74dd97ccdb76dd1e47a53646a005c",
+      "exit_code": 73
+    },
+    {
+      "step": 50,
+      "slot": 1,
+      "wave": 67,
+      "position": 1,
+      "state": "sealed",
+      "id": "8166f0f7472482625fb455c913c5ae2dcd2558cd13d676d1db16bbaa72e73c9f",
+      "events": 2368,
+      "head": "01b8b6feeb3ec4056395858c73cf0c54479d862253650748a1d8ba0e23d7308a",
+      "exit_code": 73
+    },
+    {
+      "step": 100,
+      "slot": 1,
+      "wave": 125,
+      "position": 1,
+      "state": "planned",
+      "id": "359603beb517b17d96d09f61b86ec866132b76fd970a9835769a2393cd75bd46",
+      "events": 3376,
+      "head": "7286bed8922bacefa58617a43530806fc4cd771cf7ef2c75c022242d0c78ed9c",
+      "exit_code": 73
+    },
+    {
+      "step": 100,
+      "slot": 1,
+      "wave": 125,
+      "position": 1,
+      "state": "issued",
+      "id": "359603beb517b17d96d09f61b86ec866132b76fd970a9835769a2393cd75bd46",
+      "events": 3377,
+      "head": "cadee0040dd9bd39b9b16fef63fa22ab5fe8d72bb892b100ea2b2774d90def8a",
+      "exit_code": 73
+    },
+    {
+      "step": 100,
+      "slot": 1,
+      "wave": 125,
+      "position": 1,
+      "state": "response_saved",
+      "id": "359603beb517b17d96d09f61b86ec866132b76fd970a9835769a2393cd75bd46",
+      "events": 3398,
+      "head": "08ab9d6d4e1cd9f56dccff5762ae0f09f1a3d3b88c96f3202a13c7cc1e937ba6",
+      "exit_code": 73
+    },
+    {
+      "step": 100,
+      "slot": 1,
+      "wave": 125,
+      "position": 1,
+      "state": "judged",
+      "id": "359603beb517b17d96d09f61b86ec866132b76fd970a9835769a2393cd75bd46",
+      "events": 3399,
+      "head": "f1c9e3d806347013587fc469d1187ca1d6b7dce0852ad294e0c8c008f3c96d12",
+      "exit_code": 73
+    },
+    {
+      "step": 100,
+      "slot": 1,
+      "wave": 125,
+      "position": 1,
+      "state": "sealed",
+      "id": "359603beb517b17d96d09f61b86ec866132b76fd970a9835769a2393cd75bd46",
+      "events": 3400,
+      "head": "e172de6926a6e7deff110f92cf2001d75f47918d55831261da45000939a5aeb9",
+      "exit_code": 73
+    },
+    {
+      "step": 200,
+      "slot": 1,
+      "wave": 233,
+      "position": 1,
+      "state": "planned",
+      "id": "250b55a5dbc7f5fe64ba1a57c2e7e23564c02f72914402132be15047883a8526",
+      "events": 5208,
+      "head": "e6ba68c16e48d1fc51665dd60809d3deb3ce5f3e4f6a47c79c287c97d77e1159",
+      "exit_code": 73
+    },
+    {
+      "step": 200,
+      "slot": 1,
+      "wave": 233,
+      "position": 1,
+      "state": "issued",
+      "id": "250b55a5dbc7f5fe64ba1a57c2e7e23564c02f72914402132be15047883a8526",
+      "events": 5209,
+      "head": "246af38e35e571ab1b4087b4e59fbe58b256ce0e4198b414cc4141495075a8b3",
+      "exit_code": 73
+    },
+    {
+      "step": 200,
+      "slot": 1,
+      "wave": 233,
+      "position": 1,
+      "state": "response_saved",
+      "id": "250b55a5dbc7f5fe64ba1a57c2e7e23564c02f72914402132be15047883a8526",
+      "events": 5230,
+      "head": "1afb32a75b7720ffc4353b1e9adec03843bd29bca4093aac4a83dc7b7b3f1753",
+      "exit_code": 73
+    },
+    {
+      "step": 200,
+      "slot": 1,
+      "wave": 233,
+      "position": 1,
+      "state": "judged",
+      "id": "250b55a5dbc7f5fe64ba1a57c2e7e23564c02f72914402132be15047883a8526",
+      "events": 5231,
+      "head": "c79cf5b32e142155e8e1ea7a439e274e3428337b5e707efe8f324b989833d2fb",
+      "exit_code": 73
+    },
+    {
+      "step": 200,
+      "slot": 1,
+      "wave": 233,
+      "position": 1,
+      "state": "sealed",
+      "id": "250b55a5dbc7f5fe64ba1a57c2e7e23564c02f72914402132be15047883a8526",
+      "events": 5232,
+      "head": "35172fde03722989a40034d234bb0ea7ae61eb96b73cf46f7deca5b7d8fed70a",
+      "exit_code": 73
+    },
+    {
+      "step": 200,
+      "slot": 8,
+      "wave": 240,
+      "position": 1,
+      "state": "issued",
+      "id": "252dfc41b1952a3edbc79afc8aec249f1217de66c57137246aa5bed575ab5d92",
+      "events": 5377,
+      "head": "647e1ce001562ce93685fc7476a93aef2dc841b36f64e812ad1c0fe4a3e52333",
+      "exit_code": 73
+    }
+  ],
+  "summary": {
+    "stage": "synthetic",
+    "plan_sha256": "cbfcd700d462d55091613a34aa08ad47441641daf8c0595c83a4f685f427e6b9",
+    "assignments": 1080,
+    "events": 5400,
+    "head": "7ccc484e42e050ccb96493143266ee435ba405c8c60d86f1062ba04255c414db",
+    "states": {
+      "planned": 0,
+      "issued": 0,
+      "response_saved": 0,
+      "judged": 0,
+      "sealed": 1080
+    },
+    "sealed": 1080,
+    "lost": 1,
+    "snapshots": 1281,
+    "checkpoints": {
+      "10": {
+        "probes": 48,
+        "rebuild": 0,
+        "probes_immutable": true,
+        "d10_source": "D",
+        "d0_empty": true
+      },
+      "25": {
+        "probes": 48,
+        "rebuild": 10,
+        "probes_immutable": true,
+        "d10_source": "D10",
+        "d0_empty": true
+      },
+      "50": {
+        "probes": 48,
+        "rebuild": 10,
+        "probes_immutable": true,
+        "d10_source": "D10",
+        "d0_empty": true
+      },
+      "100": {
+        "probes": 48,
+        "rebuild": 10,
+        "probes_immutable": true,
+        "d10_source": "D10",
+        "d0_empty": true
+      },
+      "200": {
+        "probes": 48,
+        "rebuild": 10,
+        "probes_immutable": true,
+        "d10_source": "D10",
+        "d0_empty": true
+      }
+    },
+    "kit_validated": 1080,
+    "primary_receipts_checked": 1080,
+    "rows_sha256": "fdd391af292fcadc5e1df76fa0c09405f187cc50a8fe165ea9f7296c02f680e6"
+  }
+}

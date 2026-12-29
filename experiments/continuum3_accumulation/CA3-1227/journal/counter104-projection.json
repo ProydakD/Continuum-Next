@@ -1,0 +1,17 @@
+{
+  "checkpoint": "counter104-projection",
+  "utc": "2026-12-28T02:31:16.245836+00:00",
+  "status": "Один повтор уведомления. Первичная версия счётчика сохранена, воспроизведены точечная коррекция и 6 проверок, общие тесты анализа 27/27.",
+  "next": "Включить протокол и независимую проверку хода 104.",
+  "blockers": "Все первичные уведомления сохранены.",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "evidence/facts-at-gate.py": "57046da68e81df40144a4758e8808a816d1c720f2c099c4f9f23cb6fd36fa3bc",
+    "evidence/counter104.patch.txt": "7c68fbb30be4de76f9a8fa101f9048e6f588f90da1c2b2f15ccd59137ad2df88",
+    "evidence/counter104.json": "599431ca346907149035c1604b2304aeab8bfb6706997642cea399ee5bc4629f",
+    "analysis/facts.py": "7d8525626e02812562a84b1953aaea8a95e9e842d7da5093718fc561d2325af8",
+    "analysis/recovery.py": "32705e4ae795916cb042cf4d158489c462b02eabfad09c153163051cafa7bb6a",
+    "tests/test_recovery.py": "5708c4964f94b48f01d83e4b4e5efbe4274cb2bc93e0128b2d30754387a8a31b",
+    "journal/recovery104-done.json": "5e0f191b51cdafc745ab3f78367806601db6e5b92d39d74a34c05a44aa0cfcd3"
+  }
+}

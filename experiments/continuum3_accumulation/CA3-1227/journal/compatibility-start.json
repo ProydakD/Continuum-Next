@@ -1,0 +1,21 @@
+{
+  "checkpoint": "compatibility-start",
+  "utc": "2026-12-27T20:00:02.968653+00:00",
+  "status": "Verified 132 input combinations; prior hidden checks evaluated without model answers",
+  "next": "294 control containers before comparing patches",
+  "blockers": "secondary diagnostic only, never primary acceptance",
+  "billing": "No API authorization delegated. API spend $0; included usage value not separately billed or known.",
+  "frozen_files": {
+    "reg/compatibility.md": "5c6dca614011d4779a88fa44016a60950d5fa0da78a5c9648c646f24ba8ae654",
+    "journal/freeze-hist02.json": "db75ded446b70c97d087df7e2c04710ddde29144e8e2f386c35ce579ba1d8eaa",
+    "export/hist02/cards.jsonl": "10c5540c952c847e6967b5263d90ad3347d743bb5201590b55c68f66389d281e",
+    "export/hist02/source-revisions.jsonl": "a6a0a58e130d3a110c82f908a6c1f4e350b5f59d03930b4534bf1580220477a6",
+    "roles/bridge_p02/bridge.py": "e4783ebbc712708743d5e6e77c59108e882b3ba3ebcdf5e2e737f6d6ddd22c59",
+    "roles/bridge_p02/p02_io.py": "ccc84b12b1a0fce4e6718a961529afd2a92048079057234d8c59fcb78dfc8ecd",
+    "roles/probes_p02/probes.py": "84f83dfa6b58f967c40e917ad1f14643f618e94230d68a5fe1af826c27527023",
+    "analysis/check_previous.py": "f1d406db611fbda3df37878422910b5d723543f2941531c06914232358dafdc1",
+    "analysis/compatibility.py": "0e88985ecc4531569658dea720da8aa31ec4d08857e5bb83646ade179563d24e",
+    "evidence/probe-scope-p02-one/scope.jsonl": "01d67af34d479fae96d7ab83cf94d3695d0d00a999c515e86d79dcb90d264df2",
+    "analysis/probe_scope.py": "cef51bfb3d74b07ce87ba53930a058cb3595c79478928fb081019196da106a12"
+  }
+}
