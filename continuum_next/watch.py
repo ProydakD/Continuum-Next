@@ -10,7 +10,7 @@ from collections import Counter
 from hashlib import file_digest, sha256
 from pathlib import Path, PureWindowsPath
 
-from . import json_pointer
+from . import json_pointer, toml_key
 from .freshness import UNUSABLE
 from .impact import change
 from .ledger import DIGEST, canonical, check_fields, require_text, unique_fields
@@ -19,7 +19,7 @@ from .receipts import COMMIT, JOBS
 from .watch_file import FilesetError, measure_fileset, read_snapshot, validate_pattern
 
 _MAX_DATA = 16 * 1024 * 1024
-FRAGMENT_KINDS = frozenset({"openapi", "python_definition", "json_pointer"})
+FRAGMENT_KINDS = frozenset({"openapi", "python_definition", "json_pointer", "toml_key"})
 
 
 def _bytes(path: Path, limit: int) -> bytes:
@@ -195,13 +195,15 @@ class Watch:
                 required.add("symbol")
             elif kind == "json_pointer":
                 required.add("pointer")
+            elif kind == "toml_key":
+                required.add("key")
             elif kind == "fileset":
                 required.add("pattern")
             elif kind not in ("file", "git"):
                 raise ValueError("unknown watch source kind")
             check_fields(row, required, ("commit", "identity") if kind in JOBS else ())
             spec = {k: require_text(v, k, 1000 if k == "path" else 500) for k, v in row.items()
-                    if k not in ("property", "pointer")}
+                    if k not in ("property", "pointer", "key")}
             if kind == "json_pointer":
                 spec["pointer"] = json_pointer.validate_pointer(row["pointer"])
             if "identity" in spec and spec["identity"] not in ("suite", "suite+artifact"):
@@ -214,6 +216,8 @@ class Watch:
                 from .openapi import validate_fragment
 
                 spec["property"] = validate_fragment(spec, row["property"])
+            elif kind == "toml_key":
+                spec["key"] = toml_key.validate_key(row["key"])
             elif kind == "python_definition":
                 from .python_definition import validate_symbol
 
@@ -241,6 +245,7 @@ class Watch:
         self._cache = {}
         self._python_cache = {}
         self._json_cache = {}
+        self._toml_cache = {}
         self.stats = {}
 
     def check_profile(self) -> None:
@@ -275,7 +280,7 @@ class Watch:
             grouped.setdefault(paths[name], {}).setdefault(spec["kind"], []).append(index)
         fragments, digests = {}, {}
         limits = {"openapi": openapi.MAX_BYTES, "python_definition": python_definition.MAX_BYTES,
-                  "json_pointer": json_pointer.MAX_BYTES}
+                  "json_pointer": json_pointer.MAX_BYTES, "toml_key": toml_key.MAX_BYTES}
         for path, groups in grouped.items():
             limit = max(limits[kind] for kind in groups)
             source = read_snapshot(path, limit, stats)
@@ -288,11 +293,14 @@ class Watch:
             for kind, field, reader, cache in (
                 ("python_definition", "symbol", python_definition, self._python_cache),
                 ("json_pointer", "pointer", json_pointer, self._json_cache),
+                ("toml_key", "key", toml_key, self._toml_cache),
             ):
                 if kind not in groups:
                     continue
-                selectors = frozenset(self.sources[i][field] for i in groups[kind])
-                snapshot = reader.snapshot(source, selectors, cache, stats)
+                selectors = (self.sources[i][field] for i in groups[kind])
+                if kind == "toml_key":
+                    selectors = map(tuple, selectors)
+                snapshot = reader.snapshot(source, frozenset(selectors), cache, stats)
                 for index in groups[kind]:
                     fragments[index] = reader.measure(snapshot, self.sources[index])
                     fragments[index]["file_sha256"] = source.sha256

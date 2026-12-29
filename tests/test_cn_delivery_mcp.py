@@ -31,6 +31,13 @@ class DeliveryOverMCP(unittest.IsolatedAsyncioTestCase):
         specs = [spec(f"/{i}", source=f"field{i}") for i in range(96)]
         await self.check_scan_pages(specs, canonical(list(range(96))).encode())
 
+    async def test_scan_pages_include_all_toml_keys(self):
+        from test_toml_key import spec
+
+        specs = [spec("tool", f"key{i}", source=f"field{i}") for i in range(96)]
+        content = "".join(f"tool.key{i} = {i}\n" for i in range(96))
+        await self.check_scan_pages(specs, content.encode())
+
     async def test_scan_pages_include_filesets_and_reject_a_changed_set(self):
         from test_watch_fileset import spec
 
