@@ -101,28 +101,43 @@ def read_after(root, kind, before, after, symbols):
     card, = result["matches"]
     if card["truncated"] or len(card["claims"]) != len(ids):
         raise AssertionError("incomplete card")
+    if any(c["action"] not in ("use", "recheck") for c in card["claims"]):
+        raise AssertionError("unexpected action in paired comparison")
     return {ids[c["id"]] for c in card["claims"] if c["action"] == "use"}
 
 
 def compare(pairs, kind):
     counts = Counter()
     commits = set()
+    seen, uses = Counter(), Counter()
+    edited = set()
     for commit, path, before, after in pairs:
+        if before == after:
+            raise ValueError(f"{commit} {path}: identical modules")
         commits.add(commit)
         counts["files"] += 1
         old, new = reference(before), reference(after)
+        edited.update((path, name) for name in old.keys() & new.keys() if old[name] != new[name])
         names = sorted(old)
         for start in range(0, len(names), 16):
             group = names[start:start + 16]
             expected = {name for name in group if old[name] == new.get(name)}
             with tempfile.TemporaryDirectory() as work:
                 used = read_after(Path(work), kind, before, after, group)
+            seen.update((path, name) for name in group)
+            uses.update((path, name) for name in used)
             counts.update(definitions=len(group), unchanged=len(expected), use=len(used),
                           false_use=len(used - expected), unnecessary_recheck=len(expected - used))
             if used - expected or (kind != "file" and expected - used):
                 print("Check:", commit[:10], path, "false use", sorted(used - expected),
                       "unnecessary recheck", sorted(expected - used))
     counts["commits"] = len(commits)
+    # Дополнительное сравнение только на адресах, где хотя бы однажды изменилось тело.
+    counts["edited_addresses"] = len(edited)
+    counts["edited_samples"] = sum(seen[key] for key in edited)
+    counts["edited_use"] = sum(uses[key] for key in edited)
+    if counts["false_use"] or (kind != "file" and counts["use"] * 4 < counts["definitions"]):
+        raise AssertionError(counts)
     return dict(counts)
 
 
