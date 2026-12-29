@@ -20,7 +20,7 @@ def render_impact(result: dict) -> str:
         line = f"{row['source']} · {row['conditions']} · {row['state']}"
         if "file_count" in row:
             line += f" · файлов: {row['file_count']}"
-        elif row.get("kind") == "fileset" and "reason" in row:
+        elif row.get("kind") in ("fileset", "json_pointer") and "reason" in row:
             line += f" · {row['reason']}"
         lines.append(line)
     for change in result["changes"]:

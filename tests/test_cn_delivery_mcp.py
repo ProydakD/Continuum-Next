@@ -25,6 +25,12 @@ class DeliveryOverMCP(unittest.IsolatedAsyncioTestCase):
         code = "".join(f"def {item['symbol']}(): return 1\n" for item in specs).encode()
         await self.check_scan_pages(specs, code)
 
+    async def test_scan_pages_include_all_json_pointers(self):
+        from test_json_pointer import spec
+
+        specs = [spec(f"/{i}", source=f"field{i}") for i in range(96)]
+        await self.check_scan_pages(specs, canonical(list(range(96))).encode())
+
     async def test_scan_pages_include_filesets_and_reject_a_changed_set(self):
         from test_watch_fileset import spec
 

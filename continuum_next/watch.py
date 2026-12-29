@@ -10,6 +10,7 @@ from collections import Counter
 from hashlib import file_digest, sha256
 from pathlib import Path, PureWindowsPath
 
+from . import json_pointer
 from .freshness import UNUSABLE
 from .impact import change
 from .ledger import DIGEST, canonical, check_fields, require_text, unique_fields
@@ -18,7 +19,7 @@ from .receipts import COMMIT, JOBS
 from .watch_file import FilesetError, measure_fileset, read_snapshot, validate_pattern
 
 _MAX_DATA = 16 * 1024 * 1024
-FRAGMENT_KINDS = frozenset({"openapi", "python_definition"})
+FRAGMENT_KINDS = frozenset({"openapi", "python_definition", "json_pointer"})
 
 
 def _bytes(path: Path, limit: int) -> bytes:
@@ -192,13 +193,17 @@ class Watch:
                 required.update(("operation", "property", "assertion"))
             elif kind == "python_definition":
                 required.add("symbol")
+            elif kind == "json_pointer":
+                required.add("pointer")
             elif kind == "fileset":
                 required.add("pattern")
             elif kind not in ("file", "git"):
                 raise ValueError("unknown watch source kind")
             check_fields(row, required, ("commit", "identity") if kind in JOBS else ())
             spec = {k: require_text(v, k, 1000 if k == "path" else 500) for k, v in row.items()
-                    if k != "property"}
+                    if k not in ("property", "pointer")}
+            if kind == "json_pointer":
+                spec["pointer"] = json_pointer.validate_pointer(row["pointer"])
             if "identity" in spec and spec["identity"] not in ("suite", "suite+artifact"):
                 raise ValueError("watch identity must be suite or suite+artifact")
             if "commit" in spec and not COMMIT.fullmatch(spec["commit"]):
@@ -235,6 +240,7 @@ class Watch:
         self._has_filesets = any(spec["kind"] == "fileset" for spec in self.sources)
         self._cache = {}
         self._python_cache = {}
+        self._json_cache = {}
         self.stats = {}
 
     def check_profile(self) -> None:
@@ -268,8 +274,10 @@ class Watch:
                     paths[name] = None
             grouped.setdefault(paths[name], {}).setdefault(spec["kind"], []).append(index)
         fragments, digests = {}, {}
+        limits = {"openapi": openapi.MAX_BYTES, "python_definition": python_definition.MAX_BYTES,
+                  "json_pointer": json_pointer.MAX_BYTES}
         for path, groups in grouped.items():
-            limit = openapi.MAX_BYTES if "openapi" in groups else python_definition.MAX_BYTES
+            limit = max(limits[kind] for kind in groups)
             source = read_snapshot(path, limit, stats)
             if source.error != "file_too_large":
                 digests[path] = source.sha256
@@ -277,11 +285,16 @@ class Watch:
                 document = openapi.snapshot(path, self._cache, stats, source=source)
                 for index in groups["openapi"]:
                     fragments[index] = openapi.measure(document, self.sources[index])
-            if "python_definition" in groups:
-                symbols = frozenset(self.sources[i]["symbol"] for i in groups["python_definition"])
-                definitions = python_definition.snapshot(source, symbols, self._python_cache, stats)
-                for index in groups["python_definition"]:
-                    fragments[index] = python_definition.measure(definitions, self.sources[index])
+            for kind, field, reader, cache in (
+                ("python_definition", "symbol", python_definition, self._python_cache),
+                ("json_pointer", "pointer", json_pointer, self._json_cache),
+            ):
+                if kind not in groups:
+                    continue
+                selectors = frozenset(self.sources[i][field] for i in groups[kind])
+                snapshot = reader.snapshot(source, selectors, cache, stats)
+                for index in groups[kind]:
+                    fragments[index] = reader.measure(snapshot, self.sources[index])
                     fragments[index]["file_sha256"] = source.sha256
         stats["fragments"] = len(fragments)
         return fragments, digests
