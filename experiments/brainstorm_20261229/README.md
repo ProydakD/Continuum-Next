@@ -167,3 +167,24 @@ python -B -X utf8 -c "import sys,unittest; sys.path.insert(0,'tests'); unittest.
 **Решение** — принять `fileset` в `main` как явно подключаемый источник.
 Для повторения проверки нужны исходники этой ветки с изменением `d25f0257`.
 Лимит расходов $10, итог по платному API $0.
+
+## Выпуск 2.11.0 · 29 декабря
+
+Поддержка `fileset` вошла в [2.11.0](../../CHANGELOG.md#2110).
+Из Git-архива `f9fb9102f96609b6e7e38a01b9e584bbbcd4868b` и сверенных
+с ним файлов рабочей копии получены две одинаковые сборки
+[wheel](../../artifacts/cn-2110/wheel/continuum_next-2.11.0-py3-none-any.whl)
+по 253 982 байта. SHA-256 `905276b0045bc0941b73b4ebec45cfec96fcbeaf5767a3bf048c35cc9163882d`.
+
+* Windows, Python 3.13.9, pip 26.1.2, setuptools 78.1.0, wheel 0.45.1,
+  `SOURCE_DATE_EPOCH=1798544844`. Сборка через `python -I -B -m pip --isolated --disable-pip-version-check wheel --no-index --no-cache-dir --no-deps --no-build-isolation -w dist .`.
+* Проверены 58 строк `RECORD`, лицензия, зависимости, описание и точка
+  входа. Первое сравнение README выявило разницу переводов строк в
+  `METADATA` на Windows. После приведения CRLF к LF текст совпал.
+* В отдельном окружении прошли `pip check` и [сверка 52 модулей](../../tools/check_wheel_24.py)
+  с проверкой истории, аудита и перестройки индекса. CLI вернул `2.11.0`.
+  На установленном пакете прошли 40 тестов `watch`, `fileset`, Python и OpenAPI.
+  С подключённым дополнением MCP 2.3.0 прошли ещё четыре теста по stdio,
+  включая постраничное чтение с изменением набора между запросами.
+* На исходниках 2.11.0 прошли `tools/audit_release.py` и семь тестов
+  `test_watch_fileset.py`. Полный набор при смене версии не запускался.
