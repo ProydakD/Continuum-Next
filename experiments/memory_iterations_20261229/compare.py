@@ -35,10 +35,7 @@ def negatives(store, version):
     return sum(bool(search(store, query, version)) for query in UNRELATED)
 
 
-def issues(root, encoder, project):
-    folder = root / project
-    folder.mkdir()
-    store = ProjectStore(resolve_project(folder, root / "profile"), actor="study", encoder_dir=encoder)
+def record_issues(store, project):
     cases = json.loads(Path(__file__).with_name(project + ".json").read_bytes())
     targets = {}
     for case in cases:
@@ -49,12 +46,20 @@ def issues(root, encoder, project):
                              conditions=CONDITIONS, observation="Title recorded from the issue tracker.",
                              version="snapshot", project_version="v1")
         targets[query] = row["task_id"]
+    return targets
+
+
+def issues(root, encoder, project):
+    folder = root / project
+    folder.mkdir()
+    store = ProjectStore(resolve_project(folder, root / "profile"), actor="study", encoder_dir=encoder)
+    targets = record_issues(store, project)
     if encoder:
         store.rebuild_index(store.scope)
     hits = 0
     for query, target in targets.items():
         hits += any(c["task_id"] == target for c in search(store, query, "v1"))
-    print(project, hits, "/", len(cases), "unrelated", negatives(store, "v1"), flush=True)
+    print(project, hits, "/", len(targets), "unrelated", negatives(store, "v1"), flush=True)
 
 
 def populate(store, entries, stop, plan, ids):
@@ -116,10 +121,10 @@ def measure(root, encoder):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--encoder-dir", type=Path)
-    parser.add_argument("--calibrated", action="store_true")
+    parser.add_argument("--profile", choices=("default", "single", "split"), default="default")
     args = parser.parse_args()
-    if args.calibrated and not args.encoder_dir:
-        parser.error("vector options require --encoder-dir")
+    if args.profile != "default" and not args.encoder_dir:
+        parser.error("calibration requires --encoder-dir")
     with TemporaryDirectory() as work:
         root = Path(work).resolve()
         encoder = None
@@ -128,10 +133,11 @@ if __name__ == "__main__":
             encoder.mkdir()
             for name in ("model.onnx", "tokenizer.json"):
                 copyfile(args.encoder_dir / name, encoder / name)
-            if args.calibrated:
+            if args.profile != "default":
                 policy = dict(fingerprint=embeddings.load(encoder).fingerprint, min_cosine=0.30)
+                if args.profile == "split":
+                    policy["min_cosine_cyrillic"] = 0.67
                 (encoder / "retrieval.json").write_text(json.dumps(policy), encoding="utf-8")
         issues(root, encoder, "ruff")
-        if args.calibrated:
-            issues(root, encoder, "pandas")
+        issues(root, encoder, "pandas")
         measure(root, encoder)
