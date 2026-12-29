@@ -116,10 +116,9 @@ def measure(root, encoder):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--encoder-dir", type=Path)
-    parser.add_argument("--title-vector", action="store_true")
     parser.add_argument("--calibrated", action="store_true")
     args = parser.parse_args()
-    if (args.title_vector or args.calibrated) and not args.encoder_dir:
+    if args.calibrated and not args.encoder_dir:
         parser.error("vector options require --encoder-dir")
     with TemporaryDirectory() as work:
         root = Path(work).resolve()
@@ -129,12 +128,8 @@ if __name__ == "__main__":
             encoder.mkdir()
             for name in ("model.onnx", "tokenizer.json"):
                 copyfile(args.encoder_dir / name, encoder / name)
-            policy = {}
             if args.calibrated:
-                policy.update(fingerprint=embeddings.load(encoder).fingerprint, min_cosine=0.30)
-            if args.title_vector:
-                policy["title_vector"] = True
-            if policy:
+                policy = dict(fingerprint=embeddings.load(encoder).fingerprint, min_cosine=0.30)
                 (encoder / "retrieval.json").write_text(json.dumps(policy), encoding="utf-8")
         issues(root, encoder, "ruff")
         if args.calibrated:

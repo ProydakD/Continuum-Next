@@ -829,7 +829,7 @@ class Store:
                 report = staged_index.prepare(conn, workspace, lambda key: self._packet(conn, workspace, key),
                                               encoder_dir=self.encoder_dir)
                 if (self.encoder_dir is not None
-                        and not embeddings.matches_profile(self.encoder_dir, report["encoder"])):
+                        and embeddings.load(self.encoder_dir).fingerprint != report["encoder"]["fingerprint"]):
                     raise ConflictError("encoder changed during preparation; rebuild the index again")
                 if (not staged_index.acquire(conn, workspace)
                         or staged_index.vector_profile(conn, workspace) != profile):

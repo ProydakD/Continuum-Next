@@ -197,7 +197,7 @@ def rebuild(conn: sqlite3.Connection, workspace: str, read: Read, *,
     _seal(conn, workspace)
     result = {"workspace": workspace, "cursor": _cursor(conn, workspace), "tasks": len(tasks), "terms": terms}
     if writer:
-        result["encoder"] = writer.report()
+        result["encoder"] = {"fingerprint": writer.encoder.fingerprint, "vectors": writer.count}
     return result
 
 

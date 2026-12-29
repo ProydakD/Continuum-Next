@@ -14,7 +14,6 @@ from .ledger import canonical, unique_fields
 
 _TOKENS = 128
 _DIMENSIONS = 384
-_VECTOR_BYTES = 4 * _DIMENSIONS
 _MAX_CHARS = 8192
 _FORMAT = "continuum.bert-mean/1"
 _MAX_UNCACHED = 64
@@ -24,24 +23,21 @@ class EncoderError(ValueError):
     """Поиск по словам остаётся доступен при отсутствии модели или её кэша."""
 
 
-def _policy(directory: Path, fingerprint: str) -> dict:
+def _floor(directory: Path, fingerprint: str, text: str) -> float:
+    # Не переносим порог англоязычного MiniLM на откалиброванную многоязычную модель.
     path = directory / "retrieval.json"
     if not path.exists():
-        return {}
+        return 0.67 if re.search("[А-Яа-яЁё]", text) else 0.42
     try:
         if not path.is_file() or path.is_symlink() or path.stat().st_size > 1024:
             raise ValueError
         spec = json.loads(path.read_bytes(), object_pairs_hook=unique_fields)
-        if not isinstance(spec, dict) or not spec or type(spec.get("title_vector", False)) is not bool:
-            raise ValueError
-        if set(spec) == {"title_vector"}:
-            return spec
-        if set(spec) - {"title_vector"} != {"fingerprint", "min_cosine"}:
+        if not isinstance(spec, dict) or set(spec) != {"fingerprint", "min_cosine"}:
             raise ValueError
         floor = spec["min_cosine"]
         if spec["fingerprint"] != fingerprint or type(floor) is not float or not 0.3 <= floor < 1:
             raise ValueError
-        return spec
+        return floor
     except (ValueError, OSError, RecursionError) as exc:
         raise EncoderError("invalid or outdated retrieval.json for this encoder") from exc
 
@@ -129,37 +125,6 @@ def load(directory: str | Path) -> _Encoder:
     return _loaded(path, stamps)
 
 
-class _Representation:
-    """Модель и способ представления задачи фиксируются на время одного чтения или reindex."""
-
-    def __init__(self, directory: str | Path):
-        self.encoder = load(directory)
-        self.fingerprint = self.encoder.fingerprint
-        policy = _policy(Path(directory), self.fingerprint)
-        self.title_vector = policy.get("title_vector", False)
-        self.minimum = policy.get("min_cosine")
-        # Отдельный ключ защищает от смешивания режимов при смене настроек и публикации staged.
-        self.cache_key = self.fingerprint + (":title" if self.title_vector else "")
-        self.size = _VECTOR_BYTES * (2 if self.title_vector else 1)
-
-    def floor(self, text: str) -> float:
-        if self.minimum is not None:
-            return self.minimum
-        return 0.67 if re.search("[А-Яа-яЁё]", text) else 0.42
-
-    def encode(self, packet: dict) -> bytes:
-        vector = self.encoder.encode(_document(packet))
-        if self.title_vector:
-            vector += self.encoder.encode(packet["task"]["title"])
-        return vector
-
-    def score(self, query: bytes, vector: bytes) -> float:
-        score = self.encoder.similarity(query, vector[:_VECTOR_BYTES])
-        if self.title_vector:
-            score = max(score, self.encoder.similarity(query, vector[_VECTOR_BYTES:]))
-        return score
-
-
 def _checksum(workspace: str, task_id: str, head: str, model: str, vector: bytes) -> str:
     return sha256(canonical([workspace, task_id, head, model]).encode() + vector).hexdigest()
 
@@ -185,7 +150,7 @@ class Writer:
 
     def __init__(self, conn: sqlite3.Connection, directory: str | Path, *, staged: bool = False):
         self.conn = conn
-        self.representation = _Representation(directory)
+        self.encoder = load(directory)
         self.count = 0
         if staged:
             conn.execute("CREATE TEMP TABLE staged_vectors(workspace, task_id, head, model, vector, checksum)")
@@ -198,34 +163,21 @@ class Writer:
         task = packet["task"]
         if task.get("rule", {}).get("retired"):
             return
-        row = (task["workspace"], task["id"], task["head"], self.representation.cache_key,
-               self.representation.encode(packet))
+        row = (task["workspace"], task["id"], task["head"], self.encoder.fingerprint,
+               self.encoder.encode(_document(packet)))
         self.conn.execute(self.insert, (*row, _checksum(*row)))
         self.count += 1
-
-    def report(self) -> dict:
-        result = {"fingerprint": self.representation.fingerprint, "vectors": self.count}
-        if self.representation.title_vector:
-            result["title_vectors"] = self.count
-        return result
-
-
-def matches_profile(directory: str | Path, report: dict) -> bool:
-    profile = _Representation(directory)
-    return profile.fingerprint == report["fingerprint"] and profile.title_vector == ("title_vectors" in report)
 
 
 class Similarities:
     def __init__(self, directory: str | Path, text: str, full_scan: bool):
-        self.representation = _Representation(directory)
-        self.vector = self.representation.encoder.encode(text)
+        self.encoder = load(directory)
+        self.vector = self.encoder.encode(text)
         # Англоязычный MiniLM даёт завышенную близость для несвязанных русских
         # фраз. На кириллице консервативнее; основным остаётся поиск по словам.
-        self.floor = self.representation.floor(text)
-        self.info = {"format": _FORMAT, "fingerprint": self.representation.fingerprint, "dimensions": _DIMENSIONS,
+        self.floor = _floor(Path(directory), self.encoder.fingerprint, text)
+        self.info = {"format": _FORMAT, "fingerprint": self.encoder.fingerprint, "dimensions": _DIMENSIONS,
                      "min_cosine": self.floor}
-        if self.representation.title_vector:
-            self.info["title_vector"] = True
         self.full_scan = full_scan
         self.uncached = 0
         self.hits: dict[str, float] | None = None
@@ -248,7 +200,7 @@ class Similarities:
     def _encode(self, packet: dict) -> float:
         self.uncached += 1
         self._check_limit(self.uncached)
-        return self.representation.score(self.vector, self.representation.encode(packet))
+        return self.encoder.similarity(self.vector, self.encoder.encode(_document(packet)))
 
     def packet_score(self, packet: dict) -> float | None:
         if self.hits is not None:
@@ -269,16 +221,16 @@ class Similarities:
                 JOIN events e ON e.seq=s.updated_seq AND e.workspace=s.workspace AND e.task_id=s.task_id
                 LEFT JOIN search_vectors v ON v.workspace=s.workspace AND v.task_id=s.task_id
                     AND v.head=e.digest AND v.model=?
-                WHERE s.workspace=? AND s.retired=0""", (self.representation.cache_key, workspace))
+                WHERE s.workspace=? AND s.retired=0""", (self.encoder.fingerprint, workspace))
         else:
             rows = conn.execute("SELECT task_id, NULL, NULL, NULL FROM search_snapshots "
                                 "WHERE workspace=? AND retired=0",
                                 (workspace,))
         missing = []
         for key, head, vector, checksum in rows:
-            if (isinstance(vector, bytes) and len(vector) == self.representation.size
-                    and _checksum(workspace, key, head, self.representation.cache_key, vector) == checksum):
-                scores[key] = self.representation.score(self.vector, vector)
+            if (isinstance(vector, bytes) and len(vector) == 4 * _DIMENSIONS
+                    and _checksum(workspace, key, head, self.encoder.fingerprint, vector) == checksum):
+                scores[key] = self.encoder.similarity(self.vector, vector)
             else:
                 missing.append(key)
                 self._check_limit(len(missing))

@@ -13,7 +13,7 @@ import unittest
 from unittest.mock import patch
 
 from continuum_next.archive import Archive
-from continuum_next.embeddings import EncoderError, Similarities
+from continuum_next.embeddings import EncoderError, _floor
 from continuum_next.ledger import canonical
 from continuum_next.memory import ProjectStore
 from continuum_next.mempalace_import import import_drawers
@@ -238,15 +238,12 @@ class GlobalMemory(unittest.TestCase):
     def test_bad_encoder_does_not_disable_reading_or_saving(self):
         model = self.root / "model"
         model.mkdir()
-        encoder = SimpleNamespace(fingerprint="a", encode=lambda text: b"")
-        with patch("continuum_next.embeddings.load", return_value=encoder):
-            self.assertEqual(Similarities(model, "Заказ", False).floor, 0.67)
-            policy = {"fingerprint": "a", "min_cosine": 0.44}
-            (model / "retrieval.json").write_text(json.dumps(policy), encoding="utf-8")
-            self.assertEqual(Similarities(model, "Заказ", False).floor, 0.44)
-            encoder.fingerprint = "b"
-            with self.assertRaises(EncoderError):
-                Similarities(model, "Заказ", False)
+        self.assertEqual(_floor(model, "a", "Заказ"), 0.67)
+        policy = {"fingerprint": "a", "min_cosine": 0.44}
+        (model / "retrieval.json").write_text(json.dumps(policy), encoding="utf-8")
+        self.assertEqual(_floor(model, "a", "Заказ"), 0.44)
+        with self.assertRaises(EncoderError):
+            _floor(model, "b", "Заказ")
         store = ProjectStore(self.project, encoder_dir=model)
         saved = store.remember(**FACT)
         recall = store.recall("quantity")
