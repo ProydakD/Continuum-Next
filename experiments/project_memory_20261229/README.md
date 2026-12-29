@@ -135,3 +135,11 @@ python -B -X utf8 -m unittest discover -s tests -p test_cn_delivery_mcp.py -v
 python -B -X utf8 -c "from src.sources.snapshots import manifests, restore; restore(next(m for m in manifests('dev') if m['family']=='humanize'))"
 python -B -X utf8 -c "from src.sources.snapshots import manifests, restore; restore(next(m for m in manifests('heldout') if m['family']=='python-markdown2'))"
 ```
+
+## 08:54 · Выпуск 2.9.0
+
+Поддержка нового источника вошла в [2.9.0](../../CHANGELOG.md#290). Коммит исходников — `59758239e8f46bc102c42b75de3c2dcbb98844c6`. В первом проверочном прогоне рабочим каталогом выбрали `tests`. CLI потерял относительные пути к примерам, а дочерние процессы MCP завершались при старте. При повторе из корня чистого Git-архива прошли все 105 тестов CLI, MCP, watch и памяти. Ещё 33 проверки из `test_python_definition`, `test_cn_openapi` и `test_watch` повторили с прямым импортом из пакета.
+
+Две сборки на Windows из Git-архива и из побайтно сверенной рабочей копии дали одинаковый [wheel](../../artifacts/cn-290/wheel/continuum_next-2.9.0-py3-none-any.whl). В обоих случаях использовали чистый каталог с `continuum_next`, `README.md`, `LICENSE` и `pyproject.toml`, Python 3.13.9, pip 26.1.2, setuptools 78.1.0, wheel 0.45.1 и `SOURCE_DATE_EPOCH=1798534025`. Команда сборки — `python -I -B -m pip --isolated --disable-pip-version-check wheel --no-index --no-cache-dir --no-deps --no-build-isolation -w dist .`.
+
+Сверены 52 модуля, 58 строк `RECORD`, описание и зависимости пакета, лицензия, версия и точка входа CLI. Размер — 251 330 байт. SHA-256 — `d16bd925fa308cc190f3cd17f0f185446b4aafcb6f0951c0ac6ce4ebebb1893c`.
