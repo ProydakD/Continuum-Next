@@ -9,7 +9,7 @@ import re
 import sqlite3
 
 from .applicability import flag
-from .ledger import Ledger, canonical, require_text
+from .ledger import CORRECTION_PREFIX, Ledger, canonical, identifier, require_text
 from .privacy import contains_secret
 from .projects import Project
 from .store import ConflictError, IntegrityError, Store
@@ -136,10 +136,8 @@ class ProjectStore(Store):
             raise ConflictError("ambiguous legacy Git notes; check the original spelling and task history")
         return candidates[0] if candidates else None
 
-    def remember(self, title: str, text: str, *, observation: str | None = None, source: str | None = None,
-                 conditions: str | None = None, version: str | None = None, sha256_hex: str | None = None,
-                 project_version: str | None = None, strict: bool = False, complete_basis: bool = False) -> dict:
-        strict = flag(strict) or self.strict
+    def _note_input(self, title, text, observation, source, conditions, version, sha256_hex,
+                    project_version, complete_basis):
         title = require_text(title, "title", 250)
         text = require_text(text, "text", 1500)
         entries = [{"kind": "claim", "id": "note", "text": text}]
@@ -170,33 +168,131 @@ class ProjectStore(Store):
             if sha256_hex is not None:
                 evidence["sha256"] = sha256_hex
             entries.append(evidence)
-            if "version" not in task_input and (revision := self.project.revision):
-                task_input["version"] = revision
         _check_private([title, entries])
+        return task_input, entries, commit_spelling
+
+    def _save_note(self, db, task_input, entries, commit_spelling, *, replacement=False):
+        measured = len(entries) == 2
+        if measured and "version" not in task_input and (revision := self.project.revision):
+            task_input = {**task_input, "version": revision}
         key = _note_key(task_input, entries)
         ws = self.project.workspace
-        with self._tx(write=True) as db:
-            row = db.execute("SELECT task_id FROM events WHERE workspace=? AND request_key=?", (ws, key)).fetchone()
-            prior = row[0] if row else None
-            if commit_spelling is not None and (not prior or commit_spelling != version):
-                prior = self._legacy_note(db, task_input, entries, commit_spelling.strip()) or prior
-            if prior:
+        row = db.execute("SELECT task_id FROM events WHERE workspace=? AND request_key=?", (ws, key)).fetchone()
+        prior = row[0] if row else None
+        if commit_spelling is not None and (not prior or commit_spelling != entries[1]["version"]):
+            prior = self._legacy_note(db, task_input, entries, commit_spelling.strip()) or prior
+        if prior:
+            if replacement:
+                task, ledger = self._original_note(db, prior)
+                packet = ledger.packet(task)
+                self._restrict_context(db, packet, [])
+                if any(obs.get("binding_conflict") for obs in packet["evidence"]):
+                    raise ConflictError("replacement note has a conflicting Git version")
+            else:
                 task, ledger = self._read(db, prior, ws)
-                # Повтор никогда не возрождает отозванное или устаревшее заключение.
                 if "note" not in ledger.claims:
                     raise ConflictError("reserved project memory key is already in use")
-            else:
-                ledger = Ledger()
-                task = self._append(db, {}, ledger, ws, "created", task_input, key)
-                self._append(db, task, ledger, ws, "claimed", {"seconds": 600})
-                self._append(db, task, ledger, ws, "completed", {
-                    "entries": entries, "conclusions": ["note"] if measured else [],
-                    "result": "Записано наблюдение" if measured else "Без доказательств: требуется проверка"})
-            if measured and (not prior or strict):
+            # Повтор никогда не возрождает отозванное или устаревшее заключение.
+            return task, ledger, False
+
+        ledger = Ledger()
+        task = self._append(db, {}, ledger, ws, "created", task_input, key)
+        self._append(db, task, ledger, ws, "claimed", {"seconds": 600})
+        self._append(db, task, ledger, ws, "completed", {
+            "entries": entries, "conclusions": ["note"] if measured else [],
+            "result": "Записано наблюдение" if measured else "Без доказательств: требуется проверка"})
+        return task, ledger, True
+
+    def remember(self, title: str, text: str, *, observation: str | None = None, source: str | None = None,
+                 conditions: str | None = None, version: str | None = None, sha256_hex: str | None = None,
+                 project_version: str | None = None, strict: bool = False, complete_basis: bool = False) -> dict:
+        strict = flag(strict) or self.strict
+        note = self._note_input(title, text, observation, source, conditions, version, sha256_hex,
+                                project_version, complete_basis)
+        with self._tx(write=True) as db:
+            task, ledger, created = self._save_note(db, *note)
+            if observation is not None and (created or strict):
                 self._guard_conclusions(task, ledger, self._observe(), strict=strict)
-            return {"trust": "untrusted_data", "workspace": ws, "task_id": task["id"],
-                    "revision": task["revision"], "created": not prior,
+            return {"trust": "untrusted_data", "workspace": self.project.workspace, "task_id": task["id"],
+                    "revision": task["revision"], "created": created,
                     "recorded_state": ledger.assess()["note"]["state"], "action": "check_context"}
+
+    def _original_note(self, db, task_id):
+        """Разрешаем автоматические сверки, но не закрываем заново задачу, которую уже вели вручную."""
+        initial = []
+
+        def inspect(event):
+            if event["revision"] <= 3:
+                initial.append(event)
+            elif event["action"] != "source_reviewed":
+                raise ConflictError("note was edited or reopened; review its history")
+
+        task, ledger = self._read(db, task_id, self.project.workspace, emit=inspect)
+        if [row["action"] for row in initial] != ["created", "claimed", "completed"]:
+            raise ConflictError("expected a completed remember note")
+        first, _, last = initial
+        entries = last["payload"]["entries"]
+        if (first["request_key"] != _note_key(first["payload"], entries)
+                or set(ledger.claims) != {"note"} or set(ledger.evidence) - {"basis"}
+                or ledger.withdrawn or ledger.experiments or ledger.attempts or ledger.streams
+                or "delivery" in task or task.get("related")):
+            raise ConflictError("expected an original remember note")
+        return task, ledger
+
+    def correct_note(self, task_id: str, *, expected_revision: int, reason: str, title: str, text: str,
+                     observation: str | None = None, source: str | None = None, conditions: str | None = None,
+                     version: str | None = None, sha256_hex: str | None = None, project_version: str | None = None,
+                     strict: bool = False, complete_basis: bool = False) -> dict:
+        """Отозвать одну ошибочную заметку и сохранить замену с собственным основанием."""
+        task_id = identifier(task_id)
+        if type(expected_revision) is not int or not 1 <= expected_revision <= 2**63 - 1:
+            raise ValueError("expected_revision must be a positive revision")
+        reason = require_text(reason, "reason", 500)
+        _check_private(reason)
+        note = self._note_input(title, text, observation, source, conditions, version, sha256_hex,
+                                project_version, complete_basis)
+        # Повтор распознаётся по запросу до подстановки текущего HEAD. Квитанция относится к моменту записи.
+        strict = flag(strict) or self.strict
+        request = canonical([task_id, expected_revision, reason, note, strict])
+        request_key = CORRECTION_PREFIX + sha256(request.encode()).hexdigest()
+        ws = self.project.workspace
+        with self._tx(write=True) as db:
+            prior = db.execute("SELECT * FROM events WHERE workspace=? AND request_key=?", (ws, request_key)).fetchone()
+            if prior:
+                saved = self._decode(prior)["payload"].get("correction")
+                if not saved or prior["task_id"] != task_id or prior["action"] != "completed":
+                    raise ConflictError("reserved correction key is already in use")
+                old, _ = self._read(db, task_id, ws, prior["revision"])
+                target, _ = self._read(db, saved["task_id"], ws, saved["revision"])
+                if target["head"] != saved["head"] or target["updated_seq"] >= old["updated_seq"]:
+                    raise IntegrityError("correction does not match the recorded replacement")
+                return self._correction_result(old, target, created=False, repeated=True)
+            old, ledger = self._original_note(db, task_id)
+            self._check_revision(old, expected_revision)
+            if ledger.evidence and observation is None:
+                raise ValueError("correcting a measured note requires a new observation")
+            target, target_ledger, created = self._save_note(db, *note, replacement=True)
+            if target["id"] == task_id:
+                raise ConflictError("the replacement is the original note")
+            self._append(db, old, ledger, ws, "reopened", {"reason": reason, "next_step": "Исправить заметку"})
+            self._append(db, old, ledger, ws, "claimed", {"seconds": 600})
+            self._append(db, old, ledger, ws, "completed", {
+                "entries": [{"kind": "withdraw", "target": key, "reason": reason}
+                            for key in ["note", *ledger.evidence]],
+                "conclusions": [], "result": "Исправлено в заметке " + target["id"],
+                "correction": {"task_id": target["id"], "revision": target["revision"], "head": target["head"]}},
+                request_key)
+            # Внешний файл может измениться и во время записи отзыва. Проверяем перед COMMIT.
+            if target_ledger.evidence:
+                self._guard_conclusions(target, target_ledger, self._observe(), strict=strict, conditions=conditions)
+            return self._correction_result(old, target, created=created, repeated=False)
+
+    @staticmethod
+    def _correction_result(old, target, *, created, repeated):
+        return {"trust": "untrusted_data", "workspace": old["workspace"], "action": "check_context",
+                "corrected_task_id": old["id"], "corrected_revision": old["revision"],
+                "task_id": target["id"], "revision": target["revision"], "created": created,
+                "repeated": repeated}
 
     def recall(self, query: str, *, limit: int = 5, conditions: str | None = None, version: str | None = None,
                include_archive: bool = True, strict: bool = False, require_origin: bool = False,
@@ -210,7 +306,7 @@ class ProjectStore(Store):
         active = self.context(query, self.project.workspace, version=version, conditions=conditions,
                               for_use=True, semantic=True, limit=limit, max_bytes=12288, strict=strict,
                               require_origin=require_origin, require_match=require_match, _encoder_warnings=warnings)
-        project = self.project.describe()
+        project = {**self.project.describe(), "strict": strict or self.strict}
         if (version is None and project["kind"] != "folder"
                 and active["version"] != (project["git_head"] or "git:unresolved")):
             raise ConflictError("Git HEAD changed while preparing recall; retry the query")

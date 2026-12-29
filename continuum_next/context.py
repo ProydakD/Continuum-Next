@@ -47,7 +47,8 @@ def _match(packet: dict, focus: dict | None, terms: Query, version: str | None):
         fit = "unknown"
     else:
         fit = "same" if task["version"] == version else "different"
-    rank = terms.rank(relation, fit == "same", keys, title, task["updated_seq"], similarity)
+    rank = terms.rank(relation, fit == "same", keys, title, task["updated_seq"], similarity,
+                      superseded="superseded_by" in task)
     return rank, packet, relation, fit, claim_hits, terms, similarity
 
 
@@ -177,6 +178,8 @@ def _card(match: tuple, version: str | None, conditions: str | None, budget: int
             "status": task["status"], "version": task.get("version"), "relation": relation, "version_fit": fit,
             "claims": [], "attempts": [], "omitted_claims": len(rows), "omitted_attempts": len(attempts),
             "truncated": False}
+    if "superseded_by" in task:
+        card["superseded_by"] = task["superseded_by"]
     if for_use:
         # Заголовок, итог и следующий шаг — произвольный текст, а не проверенные утверждения.
         card.pop("title")

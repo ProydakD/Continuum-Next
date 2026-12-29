@@ -10,6 +10,7 @@ from .streams import apply_batch
 
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}")
 DIGEST = re.compile(r"[a-f0-9]{64}")
+CORRECTION_PREFIX = "memory:correct:"
 
 
 def require_complete_handoff(packet: dict, operation: str) -> None:

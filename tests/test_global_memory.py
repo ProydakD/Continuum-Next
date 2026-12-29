@@ -161,6 +161,30 @@ class GlobalMemory(unittest.TestCase):
         for change in ({"observation": "Новый замер"}, {"version": "c" * 40}, {"conditions": "CI"}):
             self.assertTrue(store.remember(**(FACT | {"version": "a" * 40} | change))["created"])
 
+    def test_correction_replay_survives_head_change_and_rejects_legacy_binding_conflict(self):
+        private = self.path / ".git"
+        private.mkdir()
+        head = private / "HEAD"
+        head.write_text("b" * 40, encoding="ascii")
+        project = resolve_project(self.path, self.home)
+        store = ProjectStore(project)
+        self.legacy_note(project, "A" * 40)
+        original = store.remember("Quantity", "Исходная трактовка")
+        request = dict(task_id=original["task_id"], expected_revision=3, reason="Уточнение")
+        head.write_text("a" * 40, encoding="ascii")
+        before = store.audit(project.workspace)
+        with self.assertRaises(ConflictError):
+            store.correct_note(**request, **{**FACT, "version": "a" * 40})
+        self.assertEqual(store.audit(project.workspace), before)
+        saved = store.correct_note(**request, **FACT)
+        head.write_text("c" * 40, encoding="ascii")
+        again = ProjectStore(resolve_project(self.path, self.home))
+        repeat = again.correct_note(**request, **FACT)
+        self.assertEqual(repeat, {**saved, "created": False, "repeated": True})
+        card = again.context(task_id=repeat["task_id"], workspace=project.workspace, for_use=True)["matches"][0]
+        self.assertEqual(card["claims"][0]["action"], "recheck")
+        self.assertEqual(again.audit(project.workspace)["tasks"], 3)
+
     def test_implicit_version_rejects_checkout_change_during_read(self):
         git_dir = self.path / ".git"
         git_dir.mkdir()
@@ -687,3 +711,16 @@ class GlobalMemory(unittest.TestCase):
         self.assertEqual(cli(self.sub, "backup", str(target))["backup"], str(target))
         from continuum_next import Store
         self.assertEqual(Store(target, create=False).audit(self.project.workspace), audit)
+
+        args = ["--strict", "correct-note", saved["task_id"], "Количество", "--rev", "3",
+                "--reason", "Исправлен тип", "--text", "Строка", "--observation", "В кавычках",
+                "--source", "schema", "--conditions", "local", "--version", "api-v1", "--project-version", "v1"]
+        corrected = cli(self.sub, *args)
+        repeat = ProjectStore(self.project).correct_note(
+            saved["task_id"], expected_revision=3, reason="Исправлен тип", title="Количество", text="Строка",
+            observation="В кавычках", source="schema", conditions="local", version="api-v1",
+            project_version="v1", strict=True)
+        self.assertEqual(repeat, {**corrected, "created": False, "repeated": True})
+        self.assertEqual(cli(self.path, "recall", "Пример")["current"]["matches"][0]["superseded_by"],
+                         corrected["task_id"])
+        cli(self.path, *args, "--text", "Другое исправление", status=3)

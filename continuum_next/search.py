@@ -412,12 +412,13 @@ class Query:
         return scores.get("id", 0), not self.explicit_names.isdisjoint(keys), len(scores), sum(scores.values())
 
     def rank(self, relation: str, same_version: bool, hits: set[str], title: set[str],
-             seq: int, similarity: float | None) -> tuple:
+             seq: int, similarity: float | None, *, superseded: bool = False) -> tuple:
         priority = {"focus": 3, "linked": 2, "search": 1}[relation]
         exact_path = relation == "search" and self.path_token in hits
         lexical = self.score(hits)
         if self.vectors is not None:
             exact, explicit, coverage, strength = lexical
             relevance = 3 * coverage + strength + 12 * (similarity or 0)
-            return priority, exact_path, exact, same_version, explicit, relevance, self.score(title), seq
-        return priority, exact_path, same_version, lexical, self.score(title), seq
+            return priority, exact_path, exact, same_version, explicit, relevance, self.score(title), not superseded, seq
+        # При равном совпадении отзыв записан позже замены, но не должен её вытеснять.
+        return priority, exact_path, same_version, lexical, self.score(title), not superseded, seq

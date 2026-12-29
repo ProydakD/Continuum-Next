@@ -36,19 +36,28 @@ def parser() -> argparse.ArgumentParser:
     bind = sub.add_parser("bind-archive", help="предпросмотр привязки точного раздела архива к проекту (--auto)")
     bind.add_argument("wing")
     bind.add_argument("--confirm", metavar="DIGEST", help="подтвердить просмотренную привязку")
-    recall = sub.add_parser("recall", help="актуальные выводы и отдельно архивные подсказки (--auto)")
+    recall = sub.add_parser("recall", help="актуальные выводы и отдельно архивные подсказки (--auto)",
+                            epilog="Для superseded_by проверьте context --task ID --for-use. При пропусках "
+                                   "повторите поиск через context QUERY --semantic --for-use --page first.")
     recall.add_argument("query")
     recall.add_argument("--limit", type=int, default=5)
     recall.add_argument("--conditions")
     recall.add_argument("--version")
     recall.add_argument("--no-archive", action="store_true")
     remember = sub.add_parser("remember", help="записать наблюдение или непроверенную заметку (--auto)")
-    remember.add_argument("title")
-    remember.add_argument("--project-version")
-    remember.add_argument("--complete-basis", action="store_true")
-    remember.add_argument("--text", required=True)
-    for field in ("observation", "source", "conditions", "version", "sha256"):
-        remember.add_argument("--" + field)
+    correct = sub.add_parser("correct-note", help="отозвать ошибочную заметку и записать замену за один раз (--auto)",
+                             description="Отзыв действует во всех рабочих копиях проекта. Для измеренной заметки "
+                                         "заново задайте --observation, --source, --conditions и --version или --sha256.")
+    correct.add_argument("task", help="ID исправляемой заметки remember")
+    correct.add_argument("--rev", required=True, type=int, help="прочитанная ревизия исходной заметки")
+    correct.add_argument("--reason", required=True, help="почему прежний вывод ошибочен")
+    for note in (remember, correct):
+        note.add_argument("title")
+        note.add_argument("--project-version")
+        note.add_argument("--complete-basis", action="store_true")
+        note.add_argument("--text", required=True)
+        for field in ("observation", "source", "conditions", "version", "sha256"):
+            note.add_argument("--" + field)
     sub.add_parser("init", help="создать или проверить локальную базу")
     sub.add_parser("serve", help="запустить локальный MCP по stdio")
     sub.add_parser("mcp-config", help="напечатать блок TOML для Codex, не менять конфигурацию")
@@ -295,7 +304,7 @@ def execute(args: argparse.Namespace) -> dict | None:
         project = resolve_project(Path.cwd(), args.home)
         args.db, args.workspace = project.db, project.workspace
     else:
-        if args.home is not None or cmd in ("project", "remember", "recall", "bind-archive"):
+        if args.home is not None or cmd in ("project", "remember", "correct-note", "recall", "bind-archive"):
             raise ValueError("для профиля текущего проекта укажите --auto")
         if args.db is None:
             args.db = DEFAULT_DB
@@ -361,10 +370,13 @@ def execute(args: argparse.Namespace) -> dict | None:
             return store.recall(args.query, version=args.version, conditions=args.conditions,
                                 limit=args.limit, include_archive=not args.no_archive,
                                 require_origin=args.require_origin, require_match=args.require_match)
-        if cmd == "remember":
-            return store.remember(args.title, args.text, observation=args.observation, source=args.source,
-                                  conditions=args.conditions, version=args.version, sha256_hex=args.sha256,
-                                  project_version=args.project_version, complete_basis=args.complete_basis)
+        if cmd in ("remember", "correct-note"):
+            note = dict(title=args.title, text=args.text, observation=args.observation, source=args.source,
+                        conditions=args.conditions, version=args.version, sha256_hex=args.sha256,
+                        project_version=args.project_version, complete_basis=args.complete_basis)
+            if cmd == "correct-note":
+                return store.correct_note(args.task, expected_revision=args.rev, reason=args.reason, **note)
+            return store.remember(**note)
     else:
         store = Store(args.db, actor=args.actor, watch=args.watch, encoder_dir=args.encoder_dir, create=create,
                       **options)

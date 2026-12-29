@@ -15,7 +15,7 @@ import uuid
 from . import applicability, impact, review_scope, rules, search_index
 from .embeddings import EncoderError
 from .watch import restrict
-from .ledger import Ledger, canonical, identifier, references, require_text
+from .ledger import CORRECTION_PREFIX, Ledger, canonical, identifier, references, require_text
 
 
 DEFAULT_DB = Path(".continuum-next") / "state.sqlite3"
@@ -128,6 +128,9 @@ def _apply(task: dict, ledger: Ledger, event: dict, conn: review_scope.Connectio
                 if blocked and not (replay_store is not None and body.get("review_view")):
                     raise ConflictError("unresolved conclusions: " + ", ".join(blocked))
                 task.update(status="done", next_step="", conclusions=conclusions)
+                if correction := body.get("correction"):
+                    task["superseded_by"] = identifier(correction["task_id"])
+                    task["related"] = [task["superseded_by"]]
                 if "delivery" in task:
                     # Старый писатель мог не знать политику. Не повышаем такую сдачу до проверенной.
                     task["completion"] = body.get("completion", "unverified")
@@ -740,6 +743,10 @@ class Store:
                                 heads=_workspace_heads(conn, workspace))
                 if require_origin or require_match:
                     snapshot.update(require_origin=require_origin, require_match=require_match)
+                # У клиентов до поддержки исправлений другой порядок равных совпадений.
+                if conn.execute("SELECT 1 FROM events WHERE workspace=? AND request_key GLOB ? "
+                                "AND action='completed' LIMIT 1", (workspace, CORRECTION_PREFIX + "*")).fetchone():
+                    snapshot["note_corrections"] = True
                 snapshot_key = _digest(snapshot)
             refresh = set(pending) | impact.scoped_tasks(conn, workspace)
 

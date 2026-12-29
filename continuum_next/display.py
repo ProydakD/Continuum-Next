@@ -64,6 +64,8 @@ def render_context(result: dict) -> str:
         lines.append(f"\n{card.get('title', 'Задача')} · {card['relation']} · {card['status']} · "
                      f"версия задачи {card['version'] or 'не задана'} ({card['version_fit']})")
         lines.append(f"{card['task_id']} · ревизия {card['revision']}")
+        if "superseded_by" in card:
+            lines.append("Заметка отозвана. Проверьте замену: " + card["superseded_by"])
         if card.get("required_conclusions"):
             lines.append("Обязательные выводы: " + ", ".join(card["required_conclusions"]))
             if card.get("completion"):

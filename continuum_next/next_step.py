@@ -241,6 +241,8 @@ def next_step(store, workspace, *, query: str, version: str, conditions: str, ma
             task = packet["task"]
             ref = dict(task_id=task["id"], revision=task["revision"], head=task["head"],
                        status=task["status"], recorded_version=task.get("version"))
+            if "superseded_by" in task:
+                ref["superseded_by"] = task["superseded_by"]
             if "completion" in task:
                 ref["completion"] = task["completion"]
             result.update(match_status="matched", task=ref, other_matches=omitted)

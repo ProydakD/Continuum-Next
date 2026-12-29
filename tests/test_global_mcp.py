@@ -49,6 +49,11 @@ class GlobalMCP(unittest.IsolatedAsyncioTestCase):
                     self.assertFalse(tool.annotations.destructive_hint)
                     self.assertFalse(tool.annotations.open_world_hint)
                     self.assertFalse({"path", "db", "cwd", "workspace", "home"} & tool.input_schema["properties"].keys())
+                correct = tools["continuum_correct_note"]
+                self.assertFalse(correct.annotations.read_only_hint)
+                self.assertTrue(correct.annotations.destructive_hint)
+                self.assertTrue(correct.annotations.idempotent_hint)
+                self.assertFalse(correct.annotations.open_world_hint)
                 info = await call("project")
                 self.assertFalse(info["initialized"])
                 self.assertEqual((await call("status"))["events"], 0)
@@ -70,6 +75,16 @@ class GlobalMCP(unittest.IsolatedAsyncioTestCase):
                 self.assertFalse((await call("remember", **fact))["created"])
                 claim = (await call("recall", query="Shipment"))["current"]["matches"][0]["claims"][0]
                 self.assertEqual((claim["action"], claim["text"]), ("use", fact["text"]))
+                fix = {**fact, "task_id": saved["task_id"], "expected_revision": saved["revision"],
+                       "reason": "Уточнение границы", "text": "Расчёт в начатых сутках"}
+                await call("correct_note", **{**fix, "expected_revision": True}, error=True)
+                corrected = await call("correct_note", **fix)
+                self.assertTrue((await call("correct_note", **fix))["repeated"])
+                await call("correct_note", **{**fix, "text": "Иная правка"}, error=True)
+                new, old = (await call("recall", query="Shipment"))["current"]["matches"]
+                self.assertEqual((new["task_id"], new["claims"][0]["text"]), (corrected["task_id"], fix["text"]))
+                self.assertEqual((old["superseded_by"], old["claims"][0]["action"]), (new["task_id"], "exclude"))
+                self.assertNotIn(fact["text"], str(old))
                 self.assertEqual((await call("bootstrap"))["tasks"][0]["id"], tid)
                 await call("claim_task", task_id=tid, expected_revision=2, error=True)
                 await call("claim_task", task_id=tid, expected_revision=3)

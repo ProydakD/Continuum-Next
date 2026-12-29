@@ -1,5 +1,9 @@
 # Изменения Continuum Next
 
+## В разработке
+
+- [Исправление заметки](docs/global-memory.md#как-исправить-заметку) через `correct-note`, `continuum_correct_note` и `ProjectStore.correct_note`. Отзыв и замена записываются вместе. В карточке отозванной заметки появился адрес `superseded_by`.
+
 ## 2.7.4
 
 - Расширенный `recommend` отвергает курсор с несовместимым порядком строк,
