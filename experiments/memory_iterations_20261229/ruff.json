@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://github.com/astral-sh/ruff/issues/14487",
+    "title": "F-string formatting adds unnecessary space after `**` operator",
+    "query": "Why does interpolation insert whitespace before the exponent?"
+  },
+  {
+    "url": "https://github.com/astral-sh/ruff/issues/14118",
+    "title": "Feature request: Allow Configurable Quote Styling for f-Strings in Python 3.12+",
+    "query": "Can nested expressions preserve their original delimiters under PEP 701?"
+  },
+  {
+    "url": "https://github.com/astral-sh/ruff/issues/7684",
+    "title": "Formatter: Keep right-hanging comments aligned",
+    "query": "Preserve vertical alignment of trailing hash marks across consecutive statements"
+  },
+  {
+    "url": "https://github.com/astral-sh/ruff/issues/9926",
+    "title": "Discrepancy between `format` and `check` for a long string literal",
+    "query": "Why does lint still flag oversized quoted text following automatic reflow?"
+  },
+  {
+    "url": "https://github.com/astral-sh/ruff/issues/11724",
+    "title": "Bug: formatting a multiline string twice gets changing results",
+    "query": "Second pass rewrites triple quoted text again"
+  },
+  {
+    "url": "https://github.com/astral-sh/ruff/issues/18952",
+    "title": "formatting empty lines in multi-line arrays",
+    "query": "Retain blank separators between grouped list elements"
+  },
+  {
+    "url": "https://github.com/astral-sh/ruff/issues/23609",
+    "title": "[I001]: Import block is un-sorted or un-formatted / inline comment",
+    "query": "Why does isort require exactly two spaces before trailing notes?"
+  },
+  {
+    "url": "https://github.com/astral-sh/ruff/issues/16609",
+    "title": "No way to autofix F401 errors in __init__.py",
+    "query": "Automatically remove unused imports from package initializers"
+  },
+  {
+    "url": "https://github.com/astral-sh/ruff/issues/24456",
+    "title": "I001 false positive triggered by `# noqa: F401` on an import within a multi-group block",
+    "query": "Suppressing unused names causes spurious sorting diagnostics across sections"
+  },
+  {
+    "url": "https://github.com/astral-sh/ruff/issues/1619",
+    "title": "False positive with F401 (imported but unused) for type comments",
+    "query": "Legacy typing annotations after hash marks cause mistaken dead import warnings"
+  },
+  {
+    "url": "https://github.com/astral-sh/ruff/issues/17455",
+    "title": "F401 false positive for forward references in TypeAliases",
+    "query": "Quoted class names inside alias definitions incorrectly flagged as unused imports"
+  },
+  {
+    "url": "https://github.com/astral-sh/ruff/issues/15749",
+    "title": "`format.exclude` doesn't respect directories, while global `extend-exclude` does",
+    "query": "Why are skipped folders still rewritten when configured per tool?"
+  }
+]
