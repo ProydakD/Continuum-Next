@@ -25,12 +25,21 @@ class DeliveryOverMCP(unittest.IsolatedAsyncioTestCase):
         code = "".join(f"def {item['symbol']}(): return 1\n" for item in specs).encode()
         await self.check_scan_pages(specs, code)
 
-    async def check_scan_pages(self, specs, content):
+    async def test_scan_pages_include_filesets_and_reject_a_changed_set(self):
+        from test_watch_fileset import spec
+
+        specs = [spec(source=f"part-{i}", pattern=f"part-{i}-*.sql") for i in range(32)]
+        await self.check_scan_pages(specs, b"SELECT 1", member="part-3-query.sql")
+
+    async def check_scan_pages(self, specs, content, *, member=None):
         from mcp import Client, StdioServerParameters
 
         with tempfile.TemporaryDirectory() as work:
             root = Path(work)
             db, source, profile = root / "trial.db", root / specs[0]["path"], root / "watch.json"
+            if member:
+                source.mkdir()
+                source = source / member
             source.write_bytes(content)
             profile.write_text(canonical(dict(workspace="lab", sources=specs)), encoding="utf-8")
             expected = Store(db, watch=profile).scan()

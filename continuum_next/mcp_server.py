@@ -485,9 +485,9 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
         """Preview changes to operator-configured --watch sources. No supplied paths or commands.
         review_scope: checkout (Git default), project, branch:NAME or release:ID:SHA256.
         Unavailable, wrong environment and old reports are not test failures. Follow next_offset with digest.
-        For fragments, concatenate each array in totals across all pages before interpreting change indexes."""
+        For fragments or filesets, concatenate each array in totals across all pages before interpreting change indexes."""
         report = store.with_review_scope(review_scope).scan(workspace)
-        if any(signal["kind"] in FRAGMENT_KINDS for signal in report["signals"]):
+        if any(signal["kind"] in FRAGMENT_KINDS or signal["kind"] == "fileset" for signal in report["signals"]):
             groups = tuple(k for k in ("signals", "changes", "tasks", "restorations", "receipt_tasks") if k in report)
             return _impact_page(report, offset, digest, groups)
         return _impact_page(report, offset, digest)

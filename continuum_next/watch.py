@@ -15,7 +15,7 @@ from .impact import change
 from .ledger import DIGEST, canonical, check_fields, require_text, unique_fields
 from .privacy import contains_secret
 from .receipts import COMMIT, JOBS
-from .watch_file import read_snapshot
+from .watch_file import FilesetError, measure_fileset, read_snapshot, validate_pattern
 
 _MAX_DATA = 16 * 1024 * 1024
 FRAGMENT_KINDS = frozenset({"openapi", "python_definition"})
@@ -192,6 +192,8 @@ class Watch:
                 required.update(("operation", "property", "assertion"))
             elif kind == "python_definition":
                 required.add("symbol")
+            elif kind == "fileset":
+                required.add("pattern")
             elif kind not in ("file", "git"):
                 raise ValueError("unknown watch source kind")
             check_fields(row, required, ("commit", "identity") if kind in JOBS else ())
@@ -211,6 +213,8 @@ class Watch:
                 from .python_definition import validate_symbol
 
                 validate_symbol(spec["symbol"])
+            elif kind == "fileset":
+                validate_pattern(spec["pattern"])
             if kind in FRAGMENT_KINDS:
                 documents.add(spec["path"])
             else:
@@ -228,6 +232,7 @@ class Watch:
         self.profile_digest = sha256(canonical([self.workspace, self.sources]).encode()).hexdigest()
         self._configured_root = self.root
         self._has_fragments = bool(documents)
+        self._has_filesets = any(spec["kind"] == "fileset" for spec in self.sources)
         self._cache = {}
         self._python_cache = {}
         self.stats = {}
@@ -282,7 +287,7 @@ class Watch:
         return fragments, digests
 
     def observe(self) -> list:
-        if self._has_fragments or self._manifest is None:
+        if self._has_fragments or self._has_filesets or self._manifest is None:
             self.check_profile()
         stats = {"physical_reads": 0, "parses": 0, "cache_hits": 0, "fragments": 0}
         fragments, digests = self._fragments(stats) if self._has_fragments else ({}, {})
@@ -313,6 +318,10 @@ class Watch:
                         with path.open("rb") as stream:
                             digest = file_digest(stream, "sha256").hexdigest()
                     row.update(state="measured", observed={"sha256": digest})
+                elif kind == "fileset":
+                    if path != self.root.joinpath(*PureWindowsPath(spec["path"]).parts):
+                        raise FilesetError("directory_redirected")
+                    row.update(measure_fileset(path, spec, stats))
                 elif kind == "git":
                     # Не блокируем контракт при коммите с правкой соседнего файла.
                     rel = path.relative_to(self.root).as_posix()
@@ -327,7 +336,9 @@ class Watch:
                     commit = spec.get("commit", head)
                     row.update(expected=commit, observed={"version": commit})
                     row.update(_job(path, spec, commit))
-            except (OSError, ValueError, TypeError, KeyError, RecursionError, subprocess.SubprocessError):
+            except FilesetError as exc:
+                row.update(state="unavailable", reason=str(exc))
+            except (OSError, ValueError, TypeError, KeyError, RuntimeError, subprocess.SubprocessError):
                 # Не раскрываем локальные пути, вывод Git или фрагменты отчётов клиентам MCP.
                 row.update(state="unavailable")
             signals.append(row)

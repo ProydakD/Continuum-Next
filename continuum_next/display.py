@@ -17,7 +17,12 @@ def render_impact(result: dict) -> str:
     if binding := result.get("binding"):
         lines.append(f"Область: {binding['target']} · инициатор: {binding['origin']}")
     for row in result.get("signals", []):
-        lines.append(f"{row['source']} · {row['conditions']} · {row['state']}")
+        line = f"{row['source']} · {row['conditions']} · {row['state']}"
+        if "file_count" in row:
+            line += f" · файлов: {row['file_count']}"
+        elif row.get("kind") == "fileset" and "reason" in row:
+            line += f" · {row['reason']}"
+        lines.append(line)
     for change in result["changes"]:
         values = " · ".join(f"{k}: {change[k]}" for k in ("version", "sha256") if k in change)
         lines.append(f"{change['source']} · {change['conditions']} · {values} · {change['reason']}")
