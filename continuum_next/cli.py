@@ -495,6 +495,15 @@ def render_task(task: dict) -> str:
         lines.append("Связанные задачи: " + ", ".join(task["related"]))
     if task["result"]:
         lines.append("Результат: " + task["result"])
+    if origin := task.get("checkpoint_origin"):
+        head = origin["git_head"] or "неизвестен"
+        lines.append(f"Передача #{origin['revision']} · копия {origin['checkout_id'][:12]} · HEAD {head[:12]}")
+        if origin.get("checkout_changed"):
+            lines.append("Шаг сохранён в другой рабочей копии. Проверьте наличие локальных правок.")
+        if origin.get("head_changed"):
+            lines.append("Текущий HEAD отличается от коммита при сохранении шага.")
+        elif "head_changed" in origin and origin["head_changed"] is None:
+            lines.append("Сравнить HEAD с коммитом при сохранении шага не удалось.")
     if task["next_step"]:
         lines.append("Следующий шаг: " + task["next_step"])
     if task["status"] == "done":

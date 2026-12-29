@@ -418,6 +418,68 @@ class GlobalMemory(unittest.TestCase):
             other.backup(self.root / "bad.sqlite3")
 
     @unittest.skipUnless(shutil.which("git"), "requires git")
+    def test_checkpoint_compares_the_writers_checkout_and_head_only_on_live_reads(self):
+        from continuum_next.cli import render
+
+        git(self.path, "init", "-q")
+        git(self.path, "commit", "-qm", "Initial", "--allow-empty")
+        linked = self.root / "linked"
+        git(self.path, "worktree", "add", "-q", "--detach", str(linked))
+        writer = ProjectStore(resolve_project(self.path, self.home))
+        reader = ProjectStore(resolve_project(linked, self.home), review_scope="project")
+        ws = writer.scope
+        key = writer.create_task("Export", "schema", "edit", ws, version="api-v2")["id"]
+        writer.claim_task(key, ws, expected_revision=1)
+        saved = writer.checkpoint_task(key, "test", "edited", ws, expected_revision=2)
+        origin = dict(checkout_id=writer.project.location.checkout, git_head=writer.project.revision, revision=3)
+        self.assertEqual(saved["checkpoint_origin"], origin)
+        before = writer.audit(ws)
+        for view, moved in [(writer, False), (reader, True)]:
+            packet = view.pinned_handoff(key, ws)
+            expected = dict(origin, checkout_changed=moved, head_changed=False)
+            self.assertEqual(packet["task"]["checkpoint_origin"], expected)
+            self.assertEqual(view.bootstrap(ws)["tasks"][0]["checkpoint_origin"], expected)
+            self.assertEqual("другой рабочей копии" in render(packet), moved)
+            self.assertEqual(view.handoff(key, ws, revision=3)["task"]["checkpoint_origin"], origin)
+        git(linked, "commit", "-qm", "Next", "--allow-empty")
+        changed = reader.handoff(key, ws)
+        self.assertIn("HEAD отличается", render(changed))
+        self.assertEqual(changed["task"]["checkpoint_origin"], dict(origin, checkout_changed=True, head_changed=True))
+        self.assertEqual(reader.audit(ws), before)
+
+        reader.claim_task(key, ws, expected_revision=3)
+        self.assertEqual(reader.get_task(key, ws)["checkpoint_origin"], origin)
+        updated = reader.checkpoint_task(key, "repeat", "tested", ws, expected_revision=4, release=False)
+        self.assertEqual(updated["version"], "api-v2")
+        self.assertEqual(updated["checkpoint_origin"], dict(checkout_id=reader.project.location.checkout,
+                                                            git_head=reader.project.revision, revision=5))
+        historical = writer.bootstrap(ws, at_seq=saved["updated_seq"])
+        self.assertEqual(historical["tasks"][0]["checkpoint_origin"], origin)
+        reader.finish_task(key, "done", ws, expected_revision=5)
+        writer.reopen_task(key, "again", "review", ws, expected_revision=6)
+        self.assertNotIn("checkpoint_origin", writer.handoff(key, ws)["task"])
+
+    @unittest.skipUnless(shutil.which("git"), "requires git")
+    def test_checkpoint_handles_unborn_head_and_a_later_save_without_git_metadata(self):
+        git(self.path, "init", "-q")
+        store = ProjectStore(resolve_project(self.path, self.home))
+        ws = store.scope
+        key = store.create_task("Export", "schema", "edit", ws)["id"]
+        store.claim_task(key, ws, expected_revision=1)
+        store.checkpoint_task(key, "test", "edited", ws, expected_revision=2)
+        origin = store.handoff(key, ws)["task"]["checkpoint_origin"]
+        self.assertIsNone(origin["git_head"])
+        self.assertIsNone(origin["head_changed"])
+        self.assertFalse(origin["checkout_changed"])
+        git(self.path, "commit", "-qm", "Initial", "--allow-empty")
+        self.assertIsNone(store.bootstrap(ws)["tasks"][0]["checkpoint_origin"]["head_changed"])
+        other = Store(store.path)
+        other.claim_task(key, ws, expected_revision=3)
+        other.checkpoint_task(key, "deploy", "tested", ws, expected_revision=4)
+        self.assertNotIn("checkpoint_origin", store.handoff(key, ws)["task"])
+        self.assertNotIn("checkpoint_origin", store.bootstrap(ws)["tasks"][0])
+
+    @unittest.skipUnless(shutil.which("git"), "requires git")
     def test_linked_worktree_nested_repo_and_same_name_clone(self):
         git(self.path, "init", "-q")
         git(self.path, "commit", "-qm", "Initial", "--allow-empty")

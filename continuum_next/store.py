@@ -59,6 +59,19 @@ def _digest(event: dict) -> str:
     return sha256(canonical(event).encode()).hexdigest()
 
 
+def _compare_checkpoint(task: dict, conn: review_scope.Connection) -> None:
+    """Сравнение относится к читателю. В журнал и поисковый индекс попадает только место записи."""
+    saved = task.get("checkpoint_origin")
+    current = conn.binding["origin"] if conn.binding else {}
+    if not saved or "head" not in current:
+        return
+    head_changed = None
+    if saved["git_head"] is not None and current["head"] is not None:
+        head_changed = saved["git_head"] != current["head"]
+    task["checkpoint_origin"] = {**saved, "checkout_changed": saved["checkout_id"] != current["checkout_id"],
+                                 "head_changed": head_changed}
+
+
 def _apply(task: dict, ledger: Ledger, event: dict, conn: review_scope.Connection, *, replay_store=None) -> None:
     """Один интерпретатор для записи и восстановления, без зависимости от текущего времени."""
     action, body = event["action"], event["payload"]
@@ -120,6 +133,8 @@ def _apply(task: dict, ledger: Ledger, event: dict, conn: review_scope.Connectio
         else:
             raise ValueError("unknown event action")
         if action in ("checkpointed", "completed"):
+            # Новый шаг от старого клиента тоже заменяет прежнюю привязку.
+            task.pop("checkpoint_origin", None)
             done = action == "completed"
             if done:
                 claims = ledger.assess()
@@ -138,6 +153,8 @@ def _apply(task: dict, ledger: Ledger, event: dict, conn: review_scope.Connectio
                     task["completion"] = body.get("completion", "unverified")
             else:
                 task.update(status="open" if body["release"] else "active", next_step=body["next_step"])
+                if origin := body.get("checkpoint_origin"):
+                    task["checkpoint_origin"] = {**origin, "revision": revision}
             task["result"] = body["result"]
             if done or body["release"]:
                 task.update(lease_owner=None, lease_until=None)
@@ -377,6 +394,10 @@ class Store:
         key = task.get("id") or (rules.task_id(workspace, payload["rule"]["key"])
                                  if action == "rule_published" else uuid.uuid4().hex)
         if conn.binding:
+            origin = conn.binding["origin"]
+            if action == "checkpointed" and "head" in origin:
+                payload = {**payload, "checkpoint_origin": {"checkout_id": origin["checkout_id"],
+                                                           "git_head": origin["head"]}}
             entries = payload.get("entries")
             if action == "source_checked" or (isinstance(entries, list) and any(
                     isinstance(row, dict) and row.get("kind") == "verification" for row in entries)):
@@ -613,7 +634,10 @@ class Store:
         workspace = self._validate_workspace(workspace)
         signals = self._observe() if revision is None else []
         with self._tx() as conn:
-            return self._handoff(conn, task_id, workspace, revision, signals)[0]
+            packet, _ = self._handoff(conn, task_id, workspace, revision, signals)
+            if revision is None:
+                _compare_checkpoint(packet["task"], conn)
+            return packet
 
     def _handoff(self, conn, task_id, workspace, revision, signals, *, projection=None):
         task, ledger = self._read(conn, task_id, workspace, revision)
@@ -1224,6 +1248,8 @@ class Store:
                     break
                 live = cursor == latest and cutoff == now
                 task["lease_active"] = (task["lease_until"] or 0) > now if live else None
+                if cursor == latest:
+                    _compare_checkpoint(task, conn)
                 tasks.append(task)
             return {"workspace": workspace, "actor": self.actor, "cursor": cursor, "latest_seq": latest,
                     "tasks": tasks, "before_seq": more, "trust": "untrusted_data",

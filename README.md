@@ -59,6 +59,7 @@ python @cli report $id demo.html
 |---|---|
 | Исправить ошибку в уже сохранённой заметке | [`--auto correct-note ID TITLE --rev N --reason … --text …`](docs/global-memory.md#как-исправить-заметку) или `continuum_correct_note` отзывают прежний вывод и сохраняют замену одной транзакцией. |
 | Понять, что изменилось после передачи задачи | [`task-diff TASK --from 5 --to 7`, `continuum_task_diff`](docs/protocol.md#разница-двух-ревизий) — изменения выводов, оснований и конфликтов без текста записей. |
+| Увидеть, что следующий шаг сохранили в другой копии Git | [`--auto list` и `--auto show TASK`](docs/global-memory.md#передача-между-рабочими-копиями-git) показывают смену рабочей копии даже при одинаковом HEAD. Доступно в исходниках после 2.11.0. |
 | Найти свободную работу и проверить занятость | [`status`, `list --lease available`](docs/protocol.md). Для своей активной аренды укажите `--actor NAME list --lease mine`. |
 | Сверить основания опубликованного решения | [`rules --with-origin --version V --conditions C`, `rule-trace KEY --version V --conditions C`](docs/applicability.md#общие-основания-при-передаче-правила) |
 | Выбрать проверки на ограниченный бюджет | [`recheck-plan --max-checks 2`](docs/brief-pilot.md#набор-проверок-при-фиксированном-бюджете) для общих оснований или [`recommend --objective one_probe`](docs/planning.md) для одной пробы |

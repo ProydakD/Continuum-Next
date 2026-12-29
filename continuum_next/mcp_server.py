@@ -214,10 +214,13 @@ def page(packet: dict, offset: int, limit: int) -> dict:
         result[group].append(row)
         result["next_offset"] = end + 1 if end + 1 < len(items) else None
         if len(canonical(result).encode()) > 24576:
-            result[group].pop()
-            if end == offset:
+            if end > offset:
+                result[group].pop()
+                break
+            # Даже с заголовком до 12 КиБ первая запись страницы может потребовать превью задачи.
+            result.update(task=_short_task(packet["task"]), metadata_omitted=True)
+            if len(canonical(result).encode()) > 24576:
                 raise ValueError("one record exceeds the MCP limit; use the local CLI")
-            break
         end += 1
     result["next_offset"] = end if end < len(items) else None
     return _bounded(result)
@@ -366,6 +369,7 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                             lease: Literal["available", "expired", "mine"] | None = None,
                             lease_at: Offset | None = None) -> dict[str, Any]:
         """Find tasks by substring of historical JSON (even withdrawn). Follow before_seq with at_seq=first cursor.
+        Check task.checkpoint_origin for a different Git checkout or HEAD before resuming.
         When filtering lease, keep lease_at and actor across pages. Re-read before claiming or using."""
         result = store.bootstrap(workspace, limit, before_seq=before_seq, include_done=include_done, query=query,
                                  at_seq=at_seq, lease=lease, lease_at=lease_at)
@@ -572,6 +576,7 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                           metadata_field: Literal["objective", "next_step", "result", "rule", "origin"] | None = None
                           ) -> dict[str, Any]:
         """Read claims, observations and streams. Pin task.revision and watch.digest (if present) with next_offset.
+        On live reads inspect task.checkpoint_origin if present. Check local edits even when checkout and HEAD match.
         For full preview fields, pin the same revision and request one metadata_field from task.metadata_fields.
         A revision without watch_digest returns the historical journal, not a live preview."""
         if offset and revision is None:
@@ -675,6 +680,7 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
     def continuum_checkpoint_task(task_id: TaskId, expected_revision: Revision, result: Report, next_step: Text,
                                   entries: Entries | None = None, release: StrictBool = True) -> dict[str, Any]:
         """Publish claims, evidence, verifications, experiments, attempts, withdrawals or batches. Release by default.
+        In Git auto mode the checkpoint records the checkout ID and HEAD for the next reader.
         Use unique IDs, references only to earlier entries. Max 16 KiB for entries; use release=false to continue."""
         return saved(store.checkpoint_task(task_id, next_step, result, workspace,
                                            expected_revision=expected_revision, release=release, entries=encode(entries)))
