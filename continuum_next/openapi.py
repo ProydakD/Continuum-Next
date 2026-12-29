@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-import os
 import re
 from decimal import Decimal, InvalidOperation, ROUND_CEILING, ROUND_FLOOR
 from hashlib import sha256
@@ -11,6 +10,7 @@ from typing import NamedTuple
 
 from .ledger import canonical, require_text, unique_fields
 from .privacy import contains_secret
+from .watch_file import FileSnapshot, read_snapshot
 
 ALGORITHM = "continuum.openapi/1"
 MAX_BYTES = 16 * 1024 * 1024
@@ -58,28 +58,12 @@ def _number(raw: str) -> Decimal:
     return value
 
 
-def _stamp(info) -> tuple:
-    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
-
-
-def snapshot(path: Path | None, cache: dict, stats: dict) -> Snapshot:
-    """Читаем заново даже при неизменном mtime. Никогда не используем старое дерево на ошибке."""
-    try:
-        if path is None or not path.is_file():
-            return Snapshot(None, None, "file_unavailable")
-        before = _stamp(path.stat())
-        with path.open("rb") as stream:
-            initial = _stamp(os.fstat(stream.fileno()))
-            if initial[2] > MAX_BYTES:
-                return Snapshot(None, None, "file_too_large")
-            stats["physical_reads"] += 1
-            raw = stream.read(MAX_BYTES + 1)
-            # На Windows stat и fstat могут давать разный ctime одного и того же файла.
-            if initial != _stamp(os.fstat(stream.fileno())) or before != _stamp(path.stat()) or len(raw) != initial[2]:
-                return Snapshot(None, None, "file_changed")
-    except (OSError, RuntimeError, ValueError):
-        return Snapshot(None, None, "file_unavailable")
-    digest = sha256(raw).hexdigest()
+def snapshot(path: Path | None, cache: dict, stats: dict, *, source: FileSnapshot | None = None) -> Snapshot:
+    if source is None:
+        source = read_snapshot(path, MAX_BYTES, stats)
+    raw, digest, error = source
+    if raw is None:
+        return Snapshot(None, None, error)
     if path.suffix.casefold() in (".yaml", ".yml"):
         return Snapshot(digest, None, "yaml_unsupported")
     key = ALGORITHM, digest

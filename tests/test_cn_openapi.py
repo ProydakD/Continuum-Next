@@ -290,7 +290,7 @@ class OpenAPITests(unittest.TestCase):
             self.path.write_bytes(b"{}")
             return current
 
-        with patch.object(openapi.os, "fstat", side_effect=disappear):
+        with patch.object(os, "fstat", side_effect=disappear):
             mutated = watch.observe()
         self.assertEqual([r["reason"] for r in mutated], ["file_changed"] * 2)
         self.assertEqual(watch.stats["cache_hits"], 0)

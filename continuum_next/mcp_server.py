@@ -16,6 +16,7 @@ from .ledger import canonical
 from .memory import ProjectStore
 from .store import ConflictError, IntegrityError, Store, storage_busy
 from .suggestions import save_suggestions, suggest
+from .watch import FRAGMENT_KINDS
 
 Id = Annotated[str, Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$")]
 TaskId = Annotated[str, Field(pattern=r"^[0-9a-f]{32}$")]
@@ -484,9 +485,9 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
         """Preview changes to operator-configured --watch sources. No supplied paths or commands.
         review_scope: checkout (Git default), project, branch:NAME or release:ID:SHA256.
         Unavailable, wrong environment and old reports are not test failures. Follow next_offset with digest.
-        For OpenAPI, concatenate each array in totals across all pages before interpreting change indexes."""
+        For fragments, concatenate each array in totals across all pages before interpreting change indexes."""
         report = store.with_review_scope(review_scope).scan(workspace)
-        if any(signal["kind"] == "openapi" for signal in report["signals"]):
+        if any(signal["kind"] in FRAGMENT_KINDS for signal in report["signals"]):
             groups = tuple(k for k in ("signals", "changes", "tasks", "restorations", "receipt_tasks") if k in report)
             return _impact_page(report, offset, digest, groups)
         return _impact_page(report, offset, digest)

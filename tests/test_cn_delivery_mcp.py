@@ -13,14 +13,25 @@ from test_cn_delivery import claim, proof, snapshot, TARGET
 @unittest.skipUnless(importlib.util.find_spec("mcp"), "optional mcp extra not installed")
 class DeliveryOverMCP(unittest.IsolatedAsyncioTestCase):
     async def test_scan_pages_include_the_entire_fragment_group(self):
-        from mcp import Client, StdioServerParameters
         from test_cn_openapi import spec
+
+        specs = [spec(f"part-{i}", leaf=f"quantity{i}") for i in range(96)]
+        await self.check_scan_pages(specs, b'{"openapi":"3.1.0","paths":{}}')
+
+    async def test_scan_pages_include_all_python_definitions(self):
+        from test_python_definition import spec
+
+        specs = [spec(f"order{i}") for i in range(64)]
+        code = "".join(f"def {item['symbol']}(): return 1\n" for item in specs).encode()
+        await self.check_scan_pages(specs, code)
+
+    async def check_scan_pages(self, specs, content):
+        from mcp import Client, StdioServerParameters
 
         with tempfile.TemporaryDirectory() as work:
             root = Path(work)
-            db, source, profile = root / "trial.db", root / "cargo.json", root / "watch.json"
-            source.write_bytes(b'{"openapi":"3.1.0","paths":{}}')
-            specs = [spec(f"part-{i}", leaf=f"quantity{i}") for i in range(96)]
+            db, source, profile = root / "trial.db", root / specs[0]["path"], root / "watch.json"
+            source.write_bytes(content)
             profile.write_text(canonical(dict(workspace="lab", sources=specs)), encoding="utf-8")
             expected = Store(db, watch=profile).scan()
             server = StdioServerParameters(command=sys.executable, args=[
@@ -40,6 +51,7 @@ class DeliveryOverMCP(unittest.IsolatedAsyncioTestCase):
                     options = dict(offset=page["next_offset"], digest=page["digest"])
                 self.assertEqual(signals, expected["signals"])
                 self.assertEqual(changes, expected["changes"])
+                self.assertIn("digest", options)
                 source.write_bytes(b"{}")
                 rejected = await client.call_tool("continuum_scan", options, read_timeout_seconds=30)
                 self.assertTrue(rejected.is_error)

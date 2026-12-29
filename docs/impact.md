@@ -83,16 +83,57 @@ python @cn rules orders.client --history
 }
 ```
 
-Доверенный манифест до 64 КиБ читается при запуске. До 64 уникальных пар `source` + `conditions`. Пути разрешаются относительно **каталога манифеста**. Абсолютные пути, `..`, `.git`, `.env*` и выход наружу через ссылки не разрешены. Содержимое журнала не задаёт путь для чтения, команды, сетевой адрес или модель. При изменении самого манифеста перезапустите свой клиент. На обновление разрешённых файлов перезапуск не нужен.
+Доверенный манифест до 64 КиБ читается при запуске. Допустимы 256 наблюдений с уникальными парами `source` + `conditions` и до 64 источников. Все фрагменты Python и OpenAPI одного пути занимают одно место, остальные наблюдения — по месту на запись. В режиме `--watch` пути разрешаются относительно **каталога манифеста**, в [профиле `--auto`](global-memory.md) — относительно корня рабочей копии. Абсолютные пути, `..`, `.git`, `.env*` и выход наружу через ссылки не разрешены. Содержимое журнала не задаёт путь для чтения, команды, сетевой адрес или модель. При изменении самого манифеста перезапустите свой клиент. На обновление разрешённых файлов перезапуск не нужен.
 
 | Вид | Что указывать в наблюдении | Что сравнивается |
 |---|---|---|
 | `file` | `sha256` | Байты рабочего файла, включая незакоммиченные правки. Лимит 256 МиБ. |
+| [`python_definition`](#текст-функции-python) | `observed.sha256` из `scan` | Текст функции или метода рабочего файла с декораторами. UTF-8, до 1 МиБ. |
+| [`openapi`](cn-next/openapi.md) | `observed.sha256` из `scan` | Утверждение об одном поле ответа операции. |
 | `git` | `version` | Git ID объекта по пути в `HEAD`, не ID каждого нового коммита. Соседняя правка не мешает. Требуется локальный Git с `ls-tree --format`. |
 | `dependency` | `version` | Выбранный пакет в npm package-lock (корневой пакет), явный `name==version` в `.txt` (другая строка для того же имени с диапазоном, extras или условием даёт `unavailable`; это не резолвер зависимостей) или одна однозначная версия в TOML `[[package]]`. Диапазон, несколько версий и отсутствие пакета не угадываются. |
 | `test`, `ci`, `build`, `deploy` | `version` = полный Git ID проверенного коммита; `sha256` при наличии отчёта | Местная квитанция задания: `kind`, `job`, `environment`, `commit`, `status` и необязательный `artifact_sha256`. Целевой коммит — текущий `HEAD` либо явно закреплённый в источнике `commit`. |
 
 Пути Git, условия и ожидаемая версия задаются оператором. Программа не переключает ветку, не запускает сборки, не опрашивает провайдера CI и не выполняет деплой. Само слово `main` в `conditions` — метка, не команда выбора ветки.
+
+### Текст функции Python
+
+Когда в одном модуле меняются разные функции, можно сохранить узкий факт, например «в `Orders.count` записано `return len(rows)`». В манифесте укажите `kind: "python_definition"`, относительный `path`, квалифицированное имя `symbol` и отдельную пару `source`, `conditions`. При переходе с контроля целого файла заведите новое наблюдение.
+
+Пример для PowerShell из корня исходников. Сначала добавим функцию в начало файла, затем отредактируем сам метод.
+
+```powershell
+$dir = New-Item -Type Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString()))
+$code = Join-Path $dir "orders.py"
+$watch = Join-Path $dir "watch.json"
+$entries = Join-Path $dir "entries.json"
+$method = "class Orders:`n    def count(self, rows): return len(rows)"
+$method | Set-Content -Encoding utf8 $code
+'{"workspace":"shop","sources":[{"kind":"python_definition","symbol":"Orders.count","path":"orders.py","source":"code:count","conditions":"local"}]}' | Set-Content -Encoding utf8 $watch
+$cn = @("-B", "-m", "continuum_next", "--strict", "--json", "--workspace", "shop", "--db", (Join-Path $dir "shop.sqlite3"), "--watch", $watch)
+$task = python @cn new "Orders" --version v1 --complete-basis --objective "Read method" --next "Check code" | ConvertFrom-Json
+$signal = (python @cn scan | ConvertFrom-Json).signals[0]
+if ($signal.state -ne "measured") { throw $signal.reason }
+@(
+    @{kind="claim"; id="body"; text="Orders.count contains return len(rows)"}
+    @{kind="evidence"; id="sample"; claim="body"; stance="supports"; text="Read method"; source=$signal.source; conditions=$signal.conditions; sha256=$signal.observed.sha256}
+) | ConvertTo-Json | Set-Content -Encoding utf8 $entries
+$lease = python @cn --actor qa claim $task.id --rev $task.revision | ConvertFrom-Json
+python @cn --actor qa finish $task.id --rev $lease.revision --entries $entries --result "Checked" --conclusion body
+$read = @("context", "--task", $task.id, "--for-use", "--version", "v2", "--conditions", "local")
+$module = "def tax(): return 1`n$method"
+$module | Set-Content -Encoding utf8 $code
+(python @cn @read | ConvertFrom-Json).matches[0].claims[0].action
+$module.Replace("len(rows)", "0") | Set-Content -Encoding utf8 $code
+(python @cn @read | ConvertFrom-Json).matches[0].claims[0].action
+```
+
+После добавления `tax` получим `use` для утверждения о тексте метода. После правки `return` получим `recheck`. Для `remember` в профиле с утверждённым манифестом передайте `--sha256` из `observed.sha256`, ту же метку источника и условия. В MCP используйте `continuum_scan` и поле `sha256` в `continuum_remember`. Если в ответе есть `totals`, соберите каждую группу со всех страниц по `next_offset` и `digest` до чтения индексов изменений.
+
+* Поддержаны прямые `def` и `async def` модуля и методы класса верхнего уровня. Задайте `count` или `Orders.count` в написании Python после нормализации NFKC. Нужны обычные идентификаторы без ключевых слов. Повторные и условные определения, включая перегрузки или getter и setter под одним именем, требуют ручной сверки.
+* `observed.sha256` связывает алгоритм, путь в манифесте, имя, условия и текст. Входят полные строки от первого декоратора или объявления до последней строки тела, с отступами и конечным комментарием. Переводы строк приводятся к LF, BOM и завершающий перевод строки исключаются. Комментарии ниже последнего оператора остаются за границей. Номера строк `start_line`, `end_line` и `file_sha256` помогают сверить снимок. При изменении файла заново получите план перед подтверждением.
+* Код разбирается локальным интерпретатором без исполнения. Отсутствие определения, неоднозначность, ошибка синтаксиса или недоступный файл дают `unavailable` с причиной. Такой сигнал временно блокирует основание, даже при `affected_tasks=0`. Повторите сверку после восстановления. Если изменённый текст уже подтверждён через `scan --confirm`, после возврата исходника подтвердите возврат и сохраните [новый замер](#что-именно-подтверждается).
+* Указывайте [полноту оснований](applicability.md) только для выводов, которые полностью проверяются выбранным текстом. Реализация декоратора, импорты, глобальные переменные, переназначения и вызываемые функции могут изменить поведение. Для таких выводов задайте обязательные предпосылки через `requires` или приложите проверку результата.
 
 ### Как наблюдать за составом тестов
 

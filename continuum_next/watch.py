@@ -15,8 +15,10 @@ from .impact import change
 from .ledger import DIGEST, canonical, check_fields, require_text, unique_fields
 from .privacy import contains_secret
 from .receipts import COMMIT, JOBS
+from .watch_file import read_snapshot
 
 _MAX_DATA = 16 * 1024 * 1024
+FRAGMENT_KINDS = frozenset({"openapi", "python_definition"})
 
 
 def _bytes(path: Path, limit: int) -> bytes:
@@ -188,6 +190,8 @@ class Watch:
                 required.add("package")
             elif kind == "openapi":
                 required.update(("operation", "property", "assertion"))
+            elif kind == "python_definition":
+                required.add("symbol")
             elif kind not in ("file", "git"):
                 raise ValueError("unknown watch source kind")
             check_fields(row, required, ("commit", "identity") if kind in JOBS else ())
@@ -203,11 +207,16 @@ class Watch:
                 from .openapi import validate_fragment
 
                 spec["property"] = validate_fragment(spec, row["property"])
+            elif kind == "python_definition":
+                from .python_definition import validate_symbol
+
+                validate_symbol(spec["symbol"])
+            if kind in FRAGMENT_KINDS:
                 documents.add(spec["path"])
             else:
                 slots += 1
             if slots + len(documents) > 64:
-                raise ValueError("watch requires at most 64 sources; group fragments by OpenAPI file")
+                raise ValueError("watch requires at most 64 sources; group fragments by file")
             if spec["path"] not in paths:
                 _path(self.root, spec["path"])
                 paths.add(spec["path"])
@@ -220,6 +229,7 @@ class Watch:
         self._configured_root = self.root
         self._has_fragments = bool(documents)
         self._cache = {}
+        self._python_cache = {}
         self.stats = {}
 
     def check_profile(self) -> None:
@@ -238,12 +248,12 @@ class Watch:
             raise ValueError("watch profile changed or unavailable; reopen explicitly") from exc
 
     def _fragments(self, stats: dict) -> tuple[dict, dict]:
-        from .openapi import measure, snapshot
+        from . import openapi, python_definition
 
         paths = {}
         grouped = {}
         for index, spec in enumerate(self.sources):
-            if spec["kind"] != "openapi":
+            if spec["kind"] not in FRAGMENT_KINDS:
                 continue
             name = spec["path"]
             if name not in paths:
@@ -251,14 +261,23 @@ class Watch:
                     paths[name] = _path(self.root, name)
                 except (OSError, ValueError, RuntimeError):
                     paths[name] = None
-            grouped.setdefault(paths[name], []).append(index)
+            grouped.setdefault(paths[name], {}).setdefault(spec["kind"], []).append(index)
         fragments, digests = {}, {}
-        for path, indexes in grouped.items():
-            document = snapshot(path, self._cache, stats)
-            if document.error != "file_too_large":
-                digests[path] = document.file_sha256
-            for index in indexes:
-                fragments[index] = measure(document, self.sources[index])
+        for path, groups in grouped.items():
+            limit = openapi.MAX_BYTES if "openapi" in groups else python_definition.MAX_BYTES
+            source = read_snapshot(path, limit, stats)
+            if source.error != "file_too_large":
+                digests[path] = source.sha256
+            if "openapi" in groups:
+                document = openapi.snapshot(path, self._cache, stats, source=source)
+                for index in groups["openapi"]:
+                    fragments[index] = openapi.measure(document, self.sources[index])
+            if "python_definition" in groups:
+                symbols = frozenset(self.sources[i]["symbol"] for i in groups["python_definition"])
+                definitions = python_definition.snapshot(source, symbols, self._python_cache, stats)
+                for index in groups["python_definition"]:
+                    fragments[index] = python_definition.measure(definitions, self.sources[index])
+                    fragments[index]["file_sha256"] = source.sha256
         stats["fragments"] = len(fragments)
         return fragments, digests
 
@@ -272,7 +291,7 @@ class Watch:
         for index, spec in enumerate(self.sources):
             kind = spec["kind"]
             row = {k: spec[k] for k in ("kind", "source", "conditions")}
-            if kind == "openapi":
+            if kind in FRAGMENT_KINDS:
                 signals.append({**row, **fragments[index]})
                 continue
             if "job" in spec:
