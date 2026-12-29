@@ -1,13 +1,15 @@
-"""Поиск по пересказу на аннотациях pytest и Ruff во временных проектах."""
+"""Поиск по пересказу на аннотациях pytest, Ruff и pandas во временных проектах."""
 import argparse
 from collections import Counter
 import json
 from pathlib import Path
 import re
+from shutil import copyfile
 from statistics import median
 from tempfile import TemporaryDirectory
 from time import perf_counter
 
+from continuum_next import embeddings
 from continuum_next.memory import ProjectStore
 from continuum_next.projects import resolve_project
 
@@ -33,11 +35,11 @@ def negatives(store, version):
     return sum(bool(search(store, query, version)) for query in UNRELATED)
 
 
-def ruff(root, encoder):
-    folder = root / "ruff"
+def issues(root, encoder, project):
+    folder = root / project
     folder.mkdir()
     store = ProjectStore(resolve_project(folder, root / "profile"), actor="study", encoder_dir=encoder)
-    cases = json.loads(Path(__file__).with_name("ruff.json").read_bytes())
+    cases = json.loads(Path(__file__).with_name(project + ".json").read_bytes())
     targets = {}
     for case in cases:
         title, query = case["title"], case["query"]
@@ -52,7 +54,7 @@ def ruff(root, encoder):
     hits = 0
     for query, target in targets.items():
         hits += any(c["task_id"] == target for c in search(store, query, "v1"))
-    print("Ruff", hits, "/", len(cases), "unrelated", negatives(store, "v1"), flush=True)
+    print(project, hits, "/", len(cases), "unrelated", negatives(store, "v1"), flush=True)
 
 
 def populate(store, entries, stop, plan, ids):
@@ -114,7 +116,27 @@ def measure(root, encoder):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--encoder-dir", type=Path)
+    parser.add_argument("--title-vector", action="store_true")
+    parser.add_argument("--calibrated", action="store_true")
     args = parser.parse_args()
+    if (args.title_vector or args.calibrated) and not args.encoder_dir:
+        parser.error("vector options require --encoder-dir")
     with TemporaryDirectory() as work:
-        ruff(Path(work).resolve(), args.encoder_dir)
-        measure(Path(work).resolve(), args.encoder_dir)
+        root = Path(work).resolve()
+        encoder = None
+        if args.encoder_dir:
+            encoder = root / "model"
+            encoder.mkdir()
+            for name in ("model.onnx", "tokenizer.json"):
+                copyfile(args.encoder_dir / name, encoder / name)
+            policy = {}
+            if args.calibrated:
+                policy.update(fingerprint=embeddings.load(encoder).fingerprint, min_cosine=0.30)
+            if args.title_vector:
+                policy["title_vector"] = True
+            if policy:
+                (encoder / "retrieval.json").write_text(json.dumps(policy), encoding="utf-8")
+        issues(root, encoder, "ruff")
+        if args.calibrated:
+            issues(root, encoder, "pandas")
+        measure(root, encoder)

@@ -31,7 +31,7 @@ def prepare(conn: sqlite3.Connection, workspace: str, read: search_index.Read, *
             writer.add(packet)
     result = dict(workspace=workspace, cursor=search_index._cursor(conn, workspace), tasks=len(tasks), terms=terms)
     if writer:
-        result["encoder"] = {"fingerprint": writer.encoder.fingerprint, "vectors": writer.count}
+        result["encoder"] = writer.report()
     return result
 
 

@@ -47,6 +47,60 @@ class LocalEncoder(unittest.TestCase):
         self.outside = self.store.create_task("doctor", "in another project", "plan", workspace="foreign")["id"]
         self.model = FixtureEncoder("first")
 
+    def test_title_match_retrieves_the_task_and_keeps_document_matches(self):
+        # У стенда clinic в цели определяет весь документ, а whale в заголовке — другую ось.
+        key = self.store.create_task("whale", "clinic", "plan")["id"]
+        path = self.root / "retrieval.json"
+        with patch.object(embeddings, "load", return_value=self.model):
+            self.store.rebuild_index()
+            baseline = self.store.context("ocean", semantic=True)
+            self.assertEqual([row["task_id"] for row in baseline["matches"]], [self.other])
+            path.write_text('{"title_vector":true}', encoding="utf-8")
+            fresh = self.store.context("ocean", semantic=True)
+            self.assertTrue(fresh["encoder"]["title_vector"])
+            self.assertEqual([r["task_id"] for r in fresh["matches"]], [key, self.other])
+            self.assertEqual(fresh, self.store.context("ocean", semantic=True, full_scan=True))
+            for staged in (False, True):
+                report = self.store.rebuild_index(staged=staged)
+                self.assertEqual(report["encoder"], {"fingerprint": "first", "vectors": 3, "title_vectors": 3})
+                self.model.calls.clear()
+                self.assertEqual(fresh, self.store.context("ocean", semantic=True))
+                self.assertEqual(self.model.calls, ["ocean"])
+                document = self.store.context("doctor", semantic=True)
+                self.assertEqual([r["task_id"] for r in document["matches"]], [key, self.key])
+
+            first = self.store.context("ocean", semantic=True, limit=1, page="first")
+            page = first["next_page"]
+            second = self.store.context("ocean", semantic=True, page=page)
+            self.assertEqual(first["matches"] + second["matches"], fresh["matches"])
+            path.unlink()
+            self.assertEqual(baseline, self.store.context("ocean", semantic=True))
+            with self.assertRaisesRegex(ValueError, "restart"):
+                self.store.context("ocean", semantic=True, page=page)
+
+    def test_title_policy_validation_and_staged_change(self):
+        path = self.root / "retrieval.json"
+        with patch.object(embeddings, "load", return_value=self.model):
+            for spec in ({"title_vector": 1}, {"title_vector": True, "min_cosine": 0.4},
+                         {"title_vector": True, "unknown": 1}, {}):
+                path.write_text(json.dumps(spec), encoding="utf-8")
+                with self.assertRaises(embeddings.EncoderError):
+                    self.store.context("doctor", semantic=True)
+            policy = dict(title_vector=True, fingerprint="first", min_cosine=0.3)
+            path.write_text(json.dumps(policy), encoding="utf-8")
+            self.assertEqual(self.store.context("doctor", semantic=True)["encoder"]["min_cosine"], 0.3)
+            encode = self.model.encode
+
+            def switch_mode(text):
+                path.write_text('{"title_vector":false}', encoding="utf-8")
+                return encode(text)
+
+            with (patch.object(self.model, "encode", side_effect=switch_mode),
+                  self.assertRaisesRegex(ConflictError, "encoder")):
+                self.store.rebuild_index(staged=True)
+            with self.store._tx() as conn:
+                self.assertFalse(embeddings._has_cache(conn))
+
     def test_upgrade_builds_requested_vectors_only_on_the_copy(self):
         target = self.root / "upgraded.db"
         before = self.store.audit()

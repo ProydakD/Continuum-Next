@@ -1,0 +1,82 @@
+[
+  {
+    "url": "https://github.com/pandas-dev/pandas/issues/48476",
+    "title": "BUG: groupby doesn't distinguish between different kinds of null values",
+    "query": "Why are None and NaN pooled under a single key?"
+  },
+  {
+    "url": "https://github.com/pandas-dev/pandas/issues/45089",
+    "title": "BUG: df.groupby().head() missing rows when grouping on several columns with NA",
+    "query": "Taking first records per composite key skips incomplete tuples"
+  },
+  {
+    "url": "https://github.com/pandas-dev/pandas/issues/61113",
+    "title": "BUG: `pivot_table` drops rows and columns despite values being non-`NaN`",
+    "query": "Cross tabulation loses populated cells for absent category labels"
+  },
+  {
+    "url": "https://github.com/pandas-dev/pandas/issues/41360",
+    "title": "BUG: pd.to_datetime does not assign UTC TZ to Unix Epoch Timestamps",
+    "query": "Converting seconds since 1970 produces timezone naive dates"
+  },
+  {
+    "url": "https://github.com/pandas-dev/pandas/issues/56396",
+    "title": "BUG: read_csv with pyarrow engine treats newlines in quotes as newline when they should be ignored",
+    "query": "Arrow splits multiline fields into separate records during import"
+  },
+  {
+    "url": "https://github.com/pandas-dev/pandas/issues/60699",
+    "title": "BUG: quoting=csv.QUOTE_NONNUMERIC adds extra decimal places",
+    "query": "Exporting float32 exposes unwanted precision when only strings receive quotation marks"
+  },
+  {
+    "url": "https://github.com/pandas-dev/pandas/issues/53035",
+    "title": "BUG: read_csv, sep=None, wrong separator guessing in case of one column csv",
+    "query": "Automatic delimiter detection breaks single field text imports"
+  },
+  {
+    "url": "https://github.com/pandas-dev/pandas/issues/57071",
+    "title": "BUG: read_csv: on_bad_lines= callable does not call handler function",
+    "query": "Custom malformed record callback never runs during import"
+  },
+  {
+    "url": "https://github.com/pandas-dev/pandas/issues/9167",
+    "title": "BUG: ExcelWriter with xlsxwriter adds default format to cells preventing column formats",
+    "query": "Spreadsheet styling per field gets overridden by individual entries"
+  },
+  {
+    "url": "https://github.com/pandas-dev/pandas/issues/64198",
+    "title": "BUG: `read_excel` with `usecols` still mangles column names when duplicates exist elsewhere in spreadsheet",
+    "query": "Selected workbook headers acquire suffixes due to repeated labels outside selection"
+  },
+  {
+    "url": "https://github.com/pandas-dev/pandas/issues/44868",
+    "title": "BUG: \"with pd.ExcelWriter\" produces a corrupt Excel file in case of .xlsm extension",
+    "query": "Macro enabled workbook becomes unreadable after saving via context manager"
+  },
+  {
+    "url": "https://github.com/pandas-dev/pandas/issues/14252",
+    "title": "BUG: keys argument in pandas.concat does not preserve Index name",
+    "query": "Stacking tables loses outer level label supplied through named identifiers"
+  },
+  {
+    "url": "https://github.com/pandas-dev/pandas/issues/66588",
+    "title": "BUG: DataFrame.stack raises a bare AssertionError when level contains duplicate entries",
+    "query": "Reshaping repeated column labels triggers assertion failure"
+  },
+  {
+    "url": "https://github.com/pandas-dev/pandas/issues/17477",
+    "title": "Result of groupby -> select -> nlargest duplicates index levels",
+    "query": "Taking top records per category repeats hierarchical row labels"
+  },
+  {
+    "url": "https://github.com/pandas-dev/pandas/issues/39872",
+    "title": "BUG: pandas.core.window.rolling.Rolling.std gives all-zero output for small numbers",
+    "query": "Moving sample deviation vanishes at tiny magnitudes"
+  },
+  {
+    "url": "https://github.com/pandas-dev/pandas/issues/46061",
+    "title": "BUG: groupby().rolling(\"freq\") validation raises even if dates are sorted within each group",
+    "query": "Time based moving calculations reject locally ordered timestamps across partitions"
+  }
+]
