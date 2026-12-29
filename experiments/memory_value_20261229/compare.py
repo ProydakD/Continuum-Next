@@ -18,6 +18,11 @@ PROJECTS = {
     "prettier/prettier": ("3", 7, "package.json"),
     "vitejs/vite": ("v5", 5, "packages/vite/package.json"),
 }
+CORPUS_SHA256 = {
+    "eslint/eslint": "e7aa186454e4046b27522c41bb4ef0d83e3e5efdc1c599723fe94205cc7bf886",
+    "prettier/prettier": "a78291a886e040e428ccef2dab7cde61ef7648ce2a512520455bc009e81a1e7a",
+    "vitejs/vite": "a4fd079c3022e23d2ae99cdc67f82c788e16fef8a9bebdf86048690493ce3cb9",
+}
 
 
 def releases(repo, directory, fetch):
@@ -100,7 +105,10 @@ def main():
     for repo in PROJECTS:
         corpus = list(releases(repo, directory, args.fetch))
         digest = sha256(b"".join(sha256(raw).digest() for raw in corpus)).hexdigest()
+        if digest != CORPUS_SHA256[repo]:
+            raise ValueError(f"{repo}: corpus changed, got {digest}")
         print(repo, len(corpus), digest, flush=True)
+        baseline = None
         for kind in (["file"] if args.baseline else ["file", "json_pointer"]):
             counts = Counter()
             times, sizes = [], []
@@ -117,6 +125,10 @@ def main():
             print(kind, dict(counts), "median_ms", round(median(times), 2), "median_bytes", median(sizes))
             if counts["false_use"] or (kind == "json_pointer" and counts["extra"]):
                 raise AssertionError("action mismatch")
+            if kind == "file":
+                baseline = counts["recheck"]
+            elif not baseline or counts["recheck"] * 2 > baseline:
+                raise AssertionError("less than 50% reduction in rechecks")
 
 
 if __name__ == "__main__":
