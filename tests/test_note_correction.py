@@ -115,7 +115,7 @@ class NoteCorrection(unittest.TestCase):
         self.correct(self.store.remember(**ORIGINAL))
         options = dict(query="ClockTTL", workspace=self.ws, limit=1, for_use=True)
         # У 2.7.4 в отпечатке страницы нет сведений о порядке исправлений.
-        with patch.object(store, "CORRECTION_PREFIX", "absent:"):
+        with patch.object(store.search_index, "has_corrections", return_value=False):
             token = self.store.context(**options, page="first")["next_page"]
         self.assertIsNotNone(token)
         for full_scan in (False, True):

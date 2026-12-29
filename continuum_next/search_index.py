@@ -13,7 +13,7 @@ from . import rules
 from .applicability import measured_sources, observation_target, project_version
 from .context import _match, assemble
 from .freshness import IDENTITY, UNUSABLE
-from .ledger import CORRECTION_PREFIX, canonical
+from .ledger import CORRECTION_PREFIX, REPLACEMENT_PREFIX, canonical
 from .search import Query, document, explicit_name, single_name, source_spellings, source_token
 
 Read = Callable[[str], dict]
@@ -22,7 +22,6 @@ _TRIGGERS = {f"search_v1_{table}_{op}": (table, op)
              for table in _TRACKED for op in ("insert", "update", "delete")}
 _OBJECTS = (*_TRIGGERS, "search_dirty", "search_snapshots", "search_terms", "search_by_task")
 _COMPLETE = ":complete:v7"  # Квалифицированные имена, регистровые границы и текущие сверки.
-_SUPERSEDED = "meta:superseded"
 
 
 def installed(conn: sqlite3.Connection) -> bool:
@@ -136,8 +135,6 @@ def _projection(packet: dict) -> tuple[tuple, set[str], set[str]]:
     keys, title, _ = document(packet)
     keys.add("task:" + task_id)
     keys.update("link:" + key for key in task.get("related", []))
-    if "superseded_by" in task:
-        keys.add(_SUPERSEDED)
     for row in packet["attempts"]:
         keys.add(source_token(row["source"]))
     withdrawn = {c["id"] for c in packet["claims"] if c["withdrawal"]}
@@ -224,31 +221,38 @@ def _snapshot(conn: sqlite3.Connection, workspace: str, task_id: str) -> dict:
     return packet
 
 
-def _corrections(conn: sqlite3.Connection, workspace: str, focus_id: str | None = None) -> tuple[set[str], set[str]]:
-    """Клиент 2.7.4 индексирует отзыв без связи. Ищем пропущенные обратные ссылки к фокусу."""
-    rows = conn.execute("""
-        SELECT e.task_id, CASE WHEN t.task_id IS NULL AND ? IS NOT NULL THEN instr(e.payload, ?) END
-        FROM events e
-        LEFT JOIN search_terms t ON t.workspace=e.workspace AND t.task_id=e.task_id AND t.token=?
-        WHERE e.workspace=? AND e.request_key GLOB ? AND e.action='completed'
-    """, (focus_id, focus_id, _SUPERSEDED, workspace, CORRECTION_PREFIX + "*"))
-    superseded, missing = set(), set()
-    for key, candidate in rows:
-        superseded.add(key)
-        if candidate:
-            # Вхождение ID даёт только кандидата. _ranked проверит related по журналу.
-            missing.add(key)
-    return superseded, missing
+def has_corrections(conn: sqlite3.Connection, workspace: str) -> bool:
+    return conn.execute("SELECT 1 FROM events WHERE workspace=? AND request_key GLOB ? "
+                        "AND action='completed' LIMIT 1", (workspace, CORRECTION_PREFIX + "*")).fetchone() is not None
+
+
+def _corrected(conn: sqlite3.Connection, workspace: str, hits: dict) -> set[str]:
+    """Проверяем только кандидатов, используя индекс ключей самого журнала."""
+    if not hits or not has_corrections(conn, workspace):
+        return set()
+    keys = [CORRECTION_PREFIX + key for key in hits]
+    corrected = set()
+    for start in range(0, len(keys), 500):
+        batch = keys[start:start + 500]
+        placeholders = ",".join("?" for _ in batch)
+        rows = conn.execute(f"SELECT task_id FROM events WHERE workspace=? AND request_key IN ({placeholders}) "
+                            "AND action='completed'", (workspace, *batch))
+        corrected.update(row[0] for row in rows)
+    return corrected
 
 
 def _ranked(conn: sqlite3.Connection, workspace: str, query: Query, focus: dict | None,
             version: str | None, limit: int, read: Read, after: str | None,
-            refresh: set[str], superseded: set[str], *, step_rank: Callable | None = None) -> tuple[list[str], int]:
+            refresh: set[str], *, step_rank: Callable | None = None) -> tuple[list[str], int]:
     """Читаем первые limit снимков и точные источники; изменчивые проекции сопоставляем напрямую."""
     links = set()
     if focus:
         links.update(("task:" + focus["id"], "link:" + focus["id"]))
         links.update("task:" + key for key in focus.get("related", []))
+        # 2.7.4 воспроизводит отзыв, но при переиндексации теряет обратную ссылку.
+        rows = conn.execute("SELECT task_id FROM events WHERE workspace=? AND request_key GLOB ? "
+                            "AND action='reopened'", (workspace, REPLACEMENT_PREFIX + focus["id"] + ":*"))
+        links.update("task:" + row[0] for row in rows)
     scores = query.vectors.from_index(conn, workspace, read) if query.vectors else {}
     terms = sorted(query.terms.keys() | links | {"task:" + key for key in scores})
     hits = {}
@@ -310,6 +314,8 @@ def _ranked(conn: sqlite3.Connection, workspace: str, query: Query, focus: dict 
                     del hits[key]
                 else:
                     step_scores[key] = target
+
+    superseded = set() if step_rank else _corrected(conn, workspace, hits)
 
     def rank(key: str):
         if step_rank:
@@ -424,9 +430,8 @@ def step_matches(conn, workspace, read, *, query, version, conditions, signals, 
 
         step_rank = address_rank if single_name(query) else None
         if indexed:
-            superseded, _ = _corrections(conn, workspace)
-            top, omitted = _ranked(conn, workspace, terms, None, version, limit, read, None,
-                                   refresh, superseded, step_rank=step_rank)
+            top, omitted = _ranked(conn, workspace, terms, None, version, limit, read, None, refresh,
+                                   step_rank=step_rank)
             return top, omitted, encoder
         ids = _task_ids(conn, workspace)
         if terms.vectors:
@@ -458,14 +463,13 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
     cursor = _cursor(conn, workspace)
 
     def render(indexed: bool) -> dict:
-        superseded, missing = _corrections(conn, workspace, task_id) if indexed else (set(), set())
-        reread = (refresh or set()) | missing
-
         @lru_cache(maxsize=20 if indexed else 0)
         def load(key: str) -> dict:
-            if indexed and key not in reread:
+            if indexed and not (refresh and key in refresh):
                 packet = _snapshot(conn, workspace, key)
-                if key not in superseded or "superseded_by" in packet["task"]:
+                # У старого клиента в снимке может быть только отзыв. Сверяем адрес по журналу.
+                if "superseded_by" in packet["task"] or not any(
+                        row["id"] == "note" and row["withdrawal"] for row in packet["claims"]):
                     return packet
             return read(key)
 
@@ -492,8 +496,7 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
                     # громоздких пакетов в памяти для вычисления общего порога.
                     terms.vectors.from_packets(packets(ids))
                 return packets(ids), 0, load(after) if after is not None else None
-            ids, omitted = _ranked(conn, workspace, terms, focus, effective_version, limit, load, after,
-                                   reread, superseded)
+            ids, omitted = _ranked(conn, workspace, terms, focus, effective_version, limit, load, after, refresh or set())
             return packets(ids), omitted, None
 
         return assemble((), workspace=workspace,

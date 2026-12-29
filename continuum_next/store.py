@@ -15,7 +15,7 @@ import uuid
 from . import applicability, impact, review_scope, rules, search_index
 from .embeddings import EncoderError
 from .watch import restrict
-from .ledger import CORRECTION_PREFIX, Ledger, canonical, identifier, references, require_text
+from .ledger import Ledger, canonical, identifier, references, require_text
 
 
 DEFAULT_DB = Path(".continuum-next") / "state.sqlite3"
@@ -744,8 +744,7 @@ class Store:
                 if require_origin or require_match:
                     snapshot.update(require_origin=require_origin, require_match=require_match)
                 # У клиентов до поддержки исправлений другой порядок равных совпадений.
-                if conn.execute("SELECT 1 FROM events WHERE workspace=? AND request_key GLOB ? "
-                                "AND action='completed' LIMIT 1", (workspace, CORRECTION_PREFIX + "*")).fetchone():
+                if search_index.has_corrections(conn, workspace):
                     snapshot["note_corrections"] = True
                 snapshot_key = _digest(snapshot)
             refresh = set(pending) | impact.scoped_tasks(conn, workspace)

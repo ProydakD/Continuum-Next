@@ -9,7 +9,7 @@ import re
 import sqlite3
 
 from .applicability import flag
-from .ledger import CORRECTION_PREFIX, Ledger, canonical, identifier, require_text
+from .ledger import CORRECTION_PREFIX, REPLACEMENT_PREFIX, Ledger, canonical, identifier, require_text
 from .privacy import contains_secret
 from .projects import Project
 from .store import ConflictError, IntegrityError, Store
@@ -254,7 +254,9 @@ class ProjectStore(Store):
         # Повтор распознаётся по запросу до подстановки текущего HEAD. Квитанция относится к моменту записи.
         strict = flag(strict) or self.strict
         request = canonical([task_id, expected_revision, reason, note, strict])
-        request_key = CORRECTION_PREFIX + sha256(request.encode()).hexdigest()
+        request_hash = sha256(request.encode()).hexdigest()
+        # У заметки одна прямая замена. У замены может быть несколько исходных заметок.
+        request_key = CORRECTION_PREFIX + task_id
         ws = self.project.workspace
         with self._tx(write=True) as db:
             prior = db.execute("SELECT * FROM events WHERE workspace=? AND request_key=?", (ws, request_key)).fetchone()
@@ -262,6 +264,8 @@ class ProjectStore(Store):
                 saved = self._decode(prior)["payload"].get("correction")
                 if not saved or prior["task_id"] != task_id or prior["action"] != "completed":
                     raise ConflictError("reserved correction key is already in use")
+                if saved["request_hash"] != request_hash:
+                    raise ConflictError("note already corrected; review its replacement")
                 old, _ = self._read(db, task_id, ws, prior["revision"])
                 target, _ = self._read(db, saved["task_id"], ws, saved["revision"])
                 if target["head"] != saved["head"] or target["updated_seq"] >= old["updated_seq"]:
@@ -274,13 +278,15 @@ class ProjectStore(Store):
             target, target_ledger, created = self._save_note(db, *note, replacement=True)
             if target["id"] == task_id:
                 raise ConflictError("the replacement is the original note")
-            self._append(db, old, ledger, ws, "reopened", {"reason": reason, "next_step": "Исправить заметку"})
+            self._append(db, old, ledger, ws, "reopened", {"reason": reason, "next_step": "Исправить заметку"},
+                         REPLACEMENT_PREFIX + target["id"] + ":" + task_id)
             self._append(db, old, ledger, ws, "claimed", {"seconds": 600})
             self._append(db, old, ledger, ws, "completed", {
                 "entries": [{"kind": "withdraw", "target": key, "reason": reason}
                             for key in ["note", *ledger.evidence]],
                 "conclusions": [], "result": "Исправлено в заметке " + target["id"],
-                "correction": {"task_id": target["id"], "revision": target["revision"], "head": target["head"]}},
+                "correction": {"task_id": target["id"], "revision": target["revision"], "head": target["head"],
+                               "request_hash": request_hash}},
                 request_key)
             # Внешний файл может измениться и во время записи отзыва. Проверяем перед COMMIT.
             if target_ledger.evidence:
