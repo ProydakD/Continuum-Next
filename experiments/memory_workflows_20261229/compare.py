@@ -16,17 +16,17 @@ FIXED = {**ORIGINAL, "text": "Значение — строка"}
 REASON = "Перепутаны тип поля и содержимое строки"
 
 
-def profile(root):
+def profile(root, filename="contract.json", content=CONTENT):
     home = root / "profile"
     project = root / "orders"
     project.mkdir()
     (project / "package.json").write_text("{}", encoding="utf-8")
-    (project / "contract.json").write_bytes(CONTENT)
+    (project / filename).write_bytes(content)
     identity = resolve_project(project, home).identity
     binding = home / "bindings"
     binding.mkdir(parents=True)
     watch = {"workspace": "project", "sources": [
-        dict(kind="file", path="contract.json", source="contract.json", conditions="local")
+        dict(kind="file", path=filename, source=filename, conditions="local")
     ]}
     raw = json.dumps(watch).encode()
     (binding / (identity + ".watch.json")).write_bytes(raw)
@@ -77,5 +77,8 @@ def compare(mode):
 
 
 if __name__ == "__main__":
-    for mode in ("add", "manual", "correct") if hasattr(ProjectStore, "correct_note") else ("add", "manual"):
+    modes = ["add", "manual"]
+    if hasattr(ProjectStore, "correct_note"):
+        modes.append("correct")
+    for mode in modes:
         print(mode, json.dumps(compare(mode), sort_keys=True))
