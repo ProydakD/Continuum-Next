@@ -10,6 +10,8 @@ from unittest.mock import patch
 
 from continuum_next import ConflictError, Store, embeddings
 from continuum_next.compact import compact_context, expand_context
+from continuum_next.memory import ProjectStore
+from continuum_next.projects import resolve_project
 
 
 class FixtureEncoder:
@@ -156,6 +158,33 @@ class LocalEncoder(unittest.TestCase):
             self.assertEqual(changed, self.store.context("doctor", semantic=True, full_scan=True))
             self.store.rebuild_index()
             self.assertEqual(self.store.context("doctor", semantic=True), changed)
+
+    def test_recall_after_late_encoder_failure_keeps_the_fallback_order(self):
+        project = resolve_project(self.root, self.root / "profile")
+        plain = ProjectStore(project)
+        for i in range(3):
+            plain.remember(f"Счётчик {i}", "Размер")
+        opts = dict(query="Счётчик", require_match=True)
+        expected = plain.recall(**opts)["current"]["matches"]
+        reader = ProjectStore(project, encoder_dir=self.root)
+        with patch.object(embeddings, "load", return_value=self.model):
+            with patch.object(embeddings, "_MAX_UNCACHED", 1):
+                first = reader.recall(**opts, limit=1, page="first")
+            self.assertIn("reindex", first["encoder_warning"])
+            with patch.object(embeddings, "load", side_effect=AssertionError("unexpected encoder retry")):
+                second = reader.recall(**opts, page=first["current"]["next_page"], limit=1)
+                last = reader.recall(**opts, page=second["current"]["next_page"])
+            pages = (first, second, last)
+            self.assertTrue(all(p["encoder_warning"] and "encoder" not in p["current"] for p in pages))
+            self.assertEqual([c for p in pages for c in p["current"]["matches"]], expected)
+            self.assertIsNone(last["current"]["next_page"])
+            live = reader.recall(**opts, limit=1, page="first")["current"]
+            self.assertEqual(live["encoder"]["min_cosine"], 0.9)
+            self.assertNotIn("encoder_warning", reader.recall(**opts, page=live["next_page"]))
+            with self.assertRaisesRegex(ValueError, "restart"):
+                reader.recall(**opts, page=first["current"]["next_page"], strict=True)
+        with self.assertRaisesRegex(ValueError, "restart"):
+            reader.recall(**opts, page=live["next_page"])
 
     def test_vector_only_match_is_a_valid_page_boundary(self):
         other = self.store.create_task("clinic", "urgent", "plan")["id"]

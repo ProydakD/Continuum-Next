@@ -47,10 +47,12 @@ def storage_busy(error: sqlite3.Error) -> bool:
 
 def _workspace_heads(conn: sqlite3.Connection, workspace: str) -> list:
     """Отпечатки последних событий, а не только общий номер хвоста."""
+    # seq — первичный ключ всей таблицы. После отбора в workspace читаем
+    # нужные события по этому ключу без второго обхода индекса пространства.
     return [tuple(row) for row in conn.execute("""
-        SELECT task_id, digest FROM events WHERE workspace=? AND seq IN (
+        SELECT task_id, digest FROM events WHERE seq IN (
             SELECT MAX(seq) FROM events WHERE workspace=? GROUP BY task_id
-        ) ORDER BY task_id""", (workspace, workspace))]
+        ) ORDER BY task_id""", (workspace,))]
 
 
 def _digest(event: dict) -> str:
@@ -737,8 +739,9 @@ class Store:
 
                 check_origin = origin_guard(self, conn, version=version, conditions=conditions, strict=strict,
                                             signals=signals, pending=pending, registered_only=not require_origin)
-            snapshot_key = None
-            if page is not None:
+
+            def snapshot_key() -> str:
+                # Для поиска без продолжения не читаем головы всех задач.
                 snapshot = dict(scope=review_scope.fingerprint(conn.binding), strict=strict,
                                 heads=_workspace_heads(conn, workspace))
                 if require_origin or require_match:
@@ -746,7 +749,8 @@ class Store:
                 # У клиентов до поддержки исправлений другой порядок равных совпадений.
                 if search_index.has_corrections(conn, workspace):
                     snapshot["note_corrections"] = True
-                snapshot_key = _digest(snapshot)
+                return _digest(snapshot)
+
             refresh = set(pending) | impact.scoped_tasks(conn, workspace)
 
             def search(encoder_dir):
@@ -758,14 +762,19 @@ class Store:
                     guard=guard, origin_guard=check_origin, require_match=require_match,
                     for_use=for_use, fit_compact=fit_compact, page=page)
 
-            # Только recall разрешает резервный поиск; не перечитываем журнал, HEAD и watch.
-            if _encoder_warnings is None:
-                return search(self.encoder_dir)
+            # Только recall разрешает резервный поиск в том же снимке.
             try:
-                return search(None if self._deferred else self.encoder_dir)
+                result = search(None if self._deferred and _encoder_warnings is not None else self.encoder_dir)
             except EncoderError as exc:
+                if _encoder_warnings is None:
+                    raise
                 _encoder_warnings.append(str(exc))
-                return search(None)
+                result = search(None)
+            if page is not None and self.watch:
+                self.watch.check_profile()
+                if signals != self._observe():
+                    raise ConflictError("watch changed during search; restart from the first page")
+            return result
 
     def recheck_plan(self, workspace: str = "lab", *, version=None, conditions=None, strict=False,
                      max_checks: int | None = None) -> dict:

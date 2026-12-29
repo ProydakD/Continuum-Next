@@ -309,6 +309,57 @@ class GlobalMemory(unittest.TestCase):
         with self.assertRaises(ValueError):
             resolve_project(self.path, self.home)
 
+    def watched_quantities(self, **profile):
+        tracked = self.path / "contract.txt"
+        tracked.write_bytes(b"old")
+        spec = dict(kind="file", conditions="local", source="schema", path=tracked.name)
+        watch = canonical(dict(workspace="test", sources=[spec])).encode()
+        binding = bind(self.home, self.project.identity, workspace="test",
+                       watch_sha256=sha256(watch).hexdigest(), **profile)
+        binding.with_suffix(".watch.json").write_bytes(watch)
+        store = ProjectStore(resolve_project(self.path, self.home))
+        for i in range(2):
+            store.remember(**(FACT | dict(title=f"quantity {i}", version=None, sha256_hex=sha256(b"old").hexdigest())))
+        return store, tracked
+
+    def test_recall_page_rejects_watch_changed_during_read_and_between_pages(self):
+        store, tracked = self.watched_quantities()
+        first = store.recall("quantity", page="first", limit=1)["current"]
+        self.assertEqual(first["matches"][0]["claims"][0]["action"], "use")
+        observe = store._observe
+
+        def change_after_observation():
+            signals = observe()
+            tracked.write_bytes(b"changed")
+            return signals
+
+        with patch.object(store, "_observe", side_effect=change_after_observation):
+            with self.assertRaisesRegex(ConflictError, "watch changed"):
+                store.recall("quantity", page=first["next_page"])
+        with self.assertRaisesRegex(ValueError, "restart"):
+            store.recall("quantity", page=first["next_page"])
+        fresh = store.recall("quantity", page="first")["current"]
+        self.assertEqual([c["claims"][0]["action"] for c in fresh["matches"]], ["recheck", "recheck"])
+
+    def test_recall_checks_current_sources_after_reading_archive_previews(self):
+        self.sample_archive()
+        store, tracked = self.watched_quantities(wings=["orders"])
+        search = Archive.search
+
+        def change_during_search(archive, *args, **kwargs):
+            preview = search(archive, *args, **kwargs)
+            tracked.write_bytes(b"changed")
+            return preview
+
+        with patch.object(Archive, "search", change_during_search):
+            first = store.recall("quantity", page="first", limit=1)
+        self.assertEqual(first["history"][0]["wing"], "orders")
+        tail = store.recall("quantity", page=first["current"]["next_page"])
+        for reply in (first, tail):
+            card, = reply["current"]["matches"]
+            self.assertEqual(card["claims"][0]["action"], "recheck")
+            self.assertNotIn(FACT["text"], canonical(card))
+
     def test_explicit_alias_and_rejection_of_cycles_and_own_data(self):
         other = self.root / "copy"
         other.mkdir()
@@ -447,6 +498,21 @@ class GlobalMemory(unittest.TestCase):
         _, db, before = self.sample_archive(snapshot)
         bind(self.home, self.project.identity, wings=["orders"])
         return Archive(resolve_project(self.path, self.home)), db, before
+
+    def test_recall_pages_search_the_archive_only_once_even_when_the_encoder_is_unavailable(self):
+        archive, _, _ = self.long_archive(["quantity one", "quantity two"])
+        store = ProjectStore(archive.project, encoder_dir=self.home / "missing")
+        for i in range(3):
+            store.remember(**(FACT | dict(title=f"quantity {i}")))
+        first = store.recall("quantity", limit=1, page="first")
+        self.assertTrue(first["history_omitted"])
+        self.assertEqual(first["history"][0]["action"], "recheck")
+        self.assertTrue(first["encoder_warning"])
+        with patch.object(Archive, "search", side_effect=AssertionError("repeated archive search")):
+            tail = store.recall("quantity", page=first["current"]["next_page"])
+        self.assertEqual(set(tail), {"trust", "current", "encoder_warning"})
+        self.assertEqual(len(tail["current"]["matches"]), 2)
+        self.assertIsNone(tail["current"]["next_page"])
 
     def test_archive_preview_locates_literal_tail_with_original_unicode_offsets(self):
         text = "ßы " * 1200 + "Lichtstraße"

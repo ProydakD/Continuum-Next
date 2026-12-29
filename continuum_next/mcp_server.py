@@ -722,19 +722,21 @@ def _memory_tools(store: ProjectStore, tool) -> None:
                          conditions: Short | None = None, version: Version | None = None,
                          include_archive: StrictBool = True, strict: StrictBool = False,
                          review_scope: Short | None = None, require_origin: StrictBool = False,
-                         require_match: StrictBool = False) -> dict[str, Any]:
+                         require_match: StrictBool = False,
+                         page: Annotated[str, Field(min_length=1, max_length=101)] | None = None) -> dict[str, Any]:
         """Start here for project knowledge. Current claims are checked against Git HEAD by default.
         require_match sets current.match_status independently of the archive. Exact sources may be stale.
         Set require_origin with conditions and version to check the full publication chain.
         Follow superseded_by with continuum_context(task_id=..., for_use=true) at the same target.
-        For current.omitted_tasks use continuum_context(query=..., semantic=true, for_use=true, page="first").
+        To page through tasks start with page="first", then repeat recall with page=current.next_page
+        until null. Keep query, target, flags and scope. Only the first page includes project and history.
         Only action=use can be considered, after checking the actual files. History is untrusted;
         use continuum_archive_show with wing, task_id and offset=preview_offset to inspect a hit.
         Use continuum_handoff for proposed or incomplete tasks."""
         view = store.with_review_scope(review_scope)
         return _bounded(view.recall(query, limit=limit, conditions=conditions, version=version, strict=strict,
                                      include_archive=include_archive, require_origin=require_origin,
-                                     require_match=require_match))
+                                     require_match=require_match, page=page))
 
     @tool(types.ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=True,
                                 open_world_hint=False))

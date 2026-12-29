@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from functools import cache
 from hashlib import sha256
 from heapq import nlargest
 from pathlib import Path
@@ -15,10 +16,15 @@ from .planning import attempt_history
 from .search import Query, attempt_keys, document
 
 Shortlist = Callable[[Query, str | None, str | None], tuple[Iterable[dict], int, dict | None]]
+SnapshotKey = str | Callable[[], str]
 
 
 def _size(obj: object) -> int:
     return len(canonical(obj).encode("utf-8"))
+
+
+_PAGE_PLACEHOLDER = "0" * 32 + "." + "0" * 64
+PAGE_OVERHEAD = _size({"next_page": _PAGE_PLACEHOLDER}) - 1  # поле с запятой, без скобок
 
 
 def _fields(row: dict, *names: str) -> dict:
@@ -332,7 +338,7 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
              semantic: bool | list[list[str]] = False, notices: dict | None = None,
              encoder_dir: str | Path | None = None, full_scan: bool = False,
              for_use: bool = False, fit_compact: bool = False, page: str | None = None,
-             shortlist: Shortlist | None = None, snapshot_key: str | None = None,
+             shortlist: Shortlist | None = None, snapshot_key: SnapshotKey | None = None,
              origin_guard: Callable | None = None, require_match: bool = False) -> dict:
     if type(limit) is not int or not 1 <= limit <= 20:
         raise ValueError("limit must be 1..20")
@@ -360,11 +366,19 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
         result["encoder"] = terms.vectors.info
     after = None
     if page is not None:
-        # Привязка к срезу, а не авторизация. Бюджет и размер следующей страницы можно менять.
-        criteria = sha256(canonical(["search-page/1", result, query, semantic, terms.terms, snapshot_key]).encode()).hexdigest()
+        # Фиксируем настройки до ранжирования: оно меняет счётчики и порог encoder.
+        header = result.copy()
+        if terms.vectors:
+            header["encoder"] = terms.vectors.info.copy()
+
+        @cache
+        def criteria() -> str:
+            snapshot = snapshot_key() if callable(snapshot_key) else snapshot_key
+            payload = ["search-page/1", header, query, semantic, terms.terms, snapshot]
+            return sha256(canonical(payload).encode()).hexdigest()
 
         def continuation(task_id: str) -> str:
-            return task_id + "." + sha256((criteria + task_id).encode()).hexdigest()
+            return task_id + "." + sha256((criteria() + task_id).encode()).hexdigest()
 
         if page != "first":
             if not isinstance(page, str) or not re.fullmatch(r"[a-f0-9]{32}\.[a-f0-9]{64}", page):
@@ -401,7 +415,7 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
         page = {**result, "matches": []}
         if "next_page" in result and result["omitted_tasks"] > 1:
             # Резервируем место под маркер ровно той же длины до отбора карточек.
-            page["next_page"] = continuation("0" * 32)
+            page["next_page"] = _PAGE_PLACEHOLDER
         for match in ranked:
             card = _card(match, version, conditions, capacity - _size(page) - 1, for_use, origin_guard)
             if card is None:

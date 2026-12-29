@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+from continuum_next import store
 from continuum_next.compact import compact_context, expand_context
 from continuum_next.embeddings import EncoderError
 from continuum_next.ledger import canonical
@@ -106,6 +107,57 @@ class RecallModes(unittest.TestCase):
             self.assertEqual(len({c["task_id"] for c in start["matches"] + rest["matches"]}), 3)
             self.assertLessEqual(len(canonical(rest).encode()), 4096)
 
+    def test_recall_continues_the_same_search_and_only_pins_a_snapshot_when_needed(self):
+        opts = dict(self.target, query="Счётчик", strict=True, require_origin=True, require_match=True)
+        with patch.object(store, "_workspace_heads", wraps=store._workspace_heads) as heads:
+            all_cards = self.store.recall(**opts)["current"]
+            self.assertNotIn("next_page", all_cards)
+            self.assertIsNone(self.store.recall(**opts, page="first")["current"]["next_page"])
+            self.assertNotIn("next_page", self.store.recall(**opts, limit=1)["current"])
+            heads.assert_not_called()
+            first = self.store.recall(**opts, limit=1, page="first")["current"]
+            self.assertEqual(heads.call_count, 1)
+            token = first["next_page"]
+            middle = self.store.recall(**opts, limit=1, page=token)["current"]
+            self.assertEqual(heads.call_count, 2)
+        rest = self.store.recall(**opts, page=token)["current"]
+        self.assertEqual(first["matches"] + rest["matches"], all_cards["matches"])
+        self.assertEqual(middle["matches"], rest["matches"][:1])
+        self.assertEqual((rest["omitted_tasks"], rest["next_page"]), (0, None))
+        for scan in (False, True):
+            page = self.store.context(**opts, workspace=self.ws, semantic=True, for_use=True,
+                                      page=token, full_scan=scan)
+            self.assertEqual(rest, page)
+        for change in (dict(strict=False), dict(require_match=False), dict(require_origin=False),
+                       dict(version="v8"), dict(conditions="prod"), dict(query="Размер")):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "restart"):
+                self.store.recall(**(opts | change), page=token)
+        with self.assertRaisesRegex(ValueError, "restart"):
+            self.store.with_review_scope("project").recall(**opts, page=token)
+        for invalid in ("", True, "lex:first", "bad", token[:-1]):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                self.store.recall(**opts, page=invalid)
+        ProjectStore(self.project).remember("Новое решение", "Обновление")
+        with self.assertRaisesRegex(ValueError, "restart"):
+            self.store.recall(**opts, page=token)
+
+    def test_recall_byte_cutoff_uses_last_emitted_task_even_if_a_claim_is_omitted(self):
+        for i in range(5):
+            self.store.remember(f"Большая {i}", "я" * 1300, observation="ю" * 1300, source="log",
+                                version="sample", project_version="v9", conditions="unit")
+        opts = dict(self.target, query="Большая", require_match=True)
+        expected = self.store.context(**opts, workspace=self.ws, semantic=True, for_use=True, max_bytes=12288)
+        first = self.store.recall(**opts, page="first")["current"]
+        token = first.pop("next_page")
+        self.assertEqual(first, expected)
+        self.assertGreater(first["omitted_tasks"], 0)
+        self.assertTrue(first["matches"][-1]["omitted_claims"])
+        remaining = self.store.recall(**opts, page=token)["current"]
+        complete = self.store.context(**opts, workspace=self.ws, semantic=True, for_use=True, max_bytes=65536)
+        self.assertEqual([c["task_id"] for c in first["matches"] + remaining["matches"]],
+                         [c["task_id"] for c in complete["matches"]])
+        self.assertEqual((remaining["omitted_tasks"], remaining["next_page"]), (0, None))
+
     def test_partial_card_does_not_authorize_an_omitted_claim(self):
         opts = dict(kind="constraint", scope="engine", source=self.path, conditions="unit",
                     version="calibration-2", project_version="v9", expected_revision=0)
@@ -148,6 +200,22 @@ class RecallModes(unittest.TestCase):
                         cmd.append("--require-match")
                     raw = subprocess.check_output(cmd, cwd=cwd, env={**os.environ, **env}, timeout=30)
                     self.assertEqual(json.loads(raw)["current"], expected)
+
+                query = dict(self.target, query="Счётчик", limit=1, require_match=True, page="first")
+                cmd = [sys.executable, *args, "--json", "recall", "Счётчик", "--version", "v9",
+                       "--conditions", "unit", "--limit", "1", "--require-match"]
+                for step in range(3):
+                    response = await client.call_tool("continuum_recall", query)
+                    self.assertFalse(response.is_error, str(response.content)[:350])
+                    reply = response.structured_content
+                    extra = ["--page", query["page"]]
+                    raw = subprocess.check_output(cmd + extra, cwd=cwd, env={**os.environ, **env}, timeout=30)
+                    self.assertEqual(reply, json.loads(raw))
+                    self.assertEqual(reply, self.store.recall(**query))
+                    self.assertEqual("history" in reply, step == 0)
+                    self.assertEqual("project" in reply, step == 0)
+                    query["page"] = reply["current"]["next_page"]
+                    self.assertEqual(bool(query["page"]), step < 2)
 
         asyncio.run(run())
 

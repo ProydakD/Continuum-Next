@@ -11,7 +11,7 @@ from pathlib import Path
 
 from . import rules
 from .applicability import measured_sources, observation_target, project_version
-from .context import _match, assemble
+from .context import SnapshotKey, _match, assemble
 from .freshness import IDENTITY, UNUSABLE
 from .ledger import CORRECTION_PREFIX, REPLACEMENT_PREFIX, canonical
 from .search import Query, document, explicit_name, single_name, source_spellings, source_token
@@ -452,7 +452,7 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
             semantic: bool | list[list[str]] = False, full_scan: bool = False, refresh: set[str] | None = None,
             notices: dict | None = None, encoder_dir: str | Path | None = None,
             guard: Callable[[dict], None] | None = None, for_use: bool = False, fit_compact: bool = False,
-            page: str | None = None, snapshot_key: str | None = None,
+            page: str | None = None, snapshot_key: SnapshotKey | None = None,
             origin_guard: Callable | None = None, require_match: bool = False) -> dict:
     if type(full_scan) is not bool:
         raise ValueError("full_scan must be boolean")

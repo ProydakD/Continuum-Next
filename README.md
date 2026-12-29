@@ -64,6 +64,7 @@ python @cli report $id demo.html
 | Выбрать проверки на ограниченный бюджет | [`recheck-plan --max-checks 2`](docs/brief-pilot.md#набор-проверок-при-фиксированном-бюджете) для общих оснований или [`recommend --objective one_probe`](docs/planning.md) для одной пробы |
 | Сохранить и побайтово проверить историю задачи | [`export-history TASK FILE.jsonl`, `check-history TASK FILE.jsonl --at REV`](docs/protocol.md). Сырые события могут содержать отозванные сведения. |
 | Дочитать выдачу поиска и уместить больше записей в ответ | [`context "экспорт" --page first --fit-compact --max-bytes 4096`](docs/search.md#как-дочитать-результаты). Передайте `next_page` следующему запросу. |
+| Дочитать задачи из памяти проекта, в том числе при отказе модели | [`--auto recall "экспорт" --page first`](docs/global-memory.md#как-дочитать-recall). Повторяйте `recall` с `--page` из `current.next_page` до `null`. Архив приходит на первой странице. |
 | Проверить изменения файлов, Git, зависимостей или CI/CD | [`--watch`, `receipt`, `scan` и `impact`](docs/impact.md) |
 | Сохранить факт о тексте метода при правках соседнего кода | [`python_definition` в watch](docs/impact.md#текст-функции-python) сверяет выбранную функцию по имени и пути. |
 | Применить вывод без риска скопировать из его карточки старый ответ | [`context --for-use`](docs/protocol.md#справка-по-проекту) оставляет у неприменимого вывода причины и ссылку на источник вместо его текста. |

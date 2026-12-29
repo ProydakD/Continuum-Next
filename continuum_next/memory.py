@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from contextlib import contextmanager
+from copy import copy
 from hashlib import sha256
 from itertools import zip_longest
 from pathlib import Path
@@ -9,12 +10,14 @@ import re
 import sqlite3
 
 from .applicability import flag
+from .context import PAGE_OVERHEAD
 from .ledger import CORRECTION_PREFIX, REPLACEMENT_PREFIX, Ledger, canonical, identifier, require_text
 from .privacy import contains_secret
 from .projects import Project
 from .store import ConflictError, IntegrityError, Store
 
 _COMMIT = re.compile(r"[a-fA-F0-9]{40}(?:[a-fA-F0-9]{24})?")
+_FALLBACK_PAGE = "lex:"
 
 
 def _note_key(task: dict, entries: list) -> str:
@@ -300,49 +303,74 @@ class ProjectStore(Store):
                 "task_id": target["id"], "revision": target["revision"], "created": created,
                 "repeated": repeated}
 
+    def _recall_history(self, query: str, limit: int, include_archive: bool) -> dict:
+        result = {"history": [], "archive_errors": [], "history_omitted": False}
+        if not include_archive or not self.project.wings:
+            return result
+        from .archive import Archive
+
+        self.project.check()
+        archive = Archive(self.project)
+        pages = []
+        for wing in self.project.wings:
+            try:
+                hits = archive.search(wing, query, limit=limit)
+            except (OSError, sqlite3.Error, ValueError, IntegrityError):
+                result["archive_errors"].append(wing)
+                continue
+            if hits["has_more"]:
+                result["history_omitted"] = True
+            if "encoder_warning" in hits:
+                result.setdefault("archive_encoder_fallback", []).append(wing)
+            pages.append([{"wing": wing, "action": "recheck", "usable": False,
+                           "task_id": item["task_id"], "redacted": item["redacted"],
+                           "preview": item["preview"][:360], "preview_offset": item["preview_offset"]}
+                          for item in hits["matches"]])
+        # Оценки разных разделов несопоставимы. Сначала берём первые совпадения всех разделов.
+        result["history"] = [card for row in zip_longest(*pages) for card in row if card is not None]
+        if len(result["history"]) > limit:
+            result["history_omitted"] = True
+            result["history"] = result["history"][:limit]
+        return result
+
     def recall(self, query: str, *, limit: int = 5, conditions: str | None = None, version: str | None = None,
                include_archive: bool = True, strict: bool = False, require_origin: bool = False,
-               require_match: bool = False) -> dict:
-        """Две независимые секции: применимость кода и исторические подсказки, без повышения доверия."""
+               require_match: bool = False, page: str | None = None) -> dict:
+        """Продолжение относится только к текущей памяти. Архив опрашивается на первой странице."""
         query = require_text(query, "query", 250)
         if type(limit) is not int or not 1 <= limit <= 5:
             raise ValueError("expected limit 1..5")
         _check_private(query)
+        # Архив может загружать модель. Сверяем HEAD и watch уже после этой работы.
+        first_page = page is None or page == "first"
+        history = self._recall_history(query, limit, include_archive) if first_page else None
         warnings = []
-        active = self.context(query, self.project.workspace, version=version, conditions=conditions,
-                              for_use=True, semantic=True, limit=limit, max_bytes=12288, strict=strict,
-                              require_origin=require_origin, require_match=require_match, _encoder_warnings=warnings)
+        reader = self
+        if isinstance(page, str) and page.startswith(_FALLBACK_PAGE):
+            # Сбой возможен и после загрузки модели, при чтении векторов. Продолжаем
+            # прежний порядок даже при восстановлении модели между страницами.
+            page = page.removeprefix(_FALLBACK_PAGE)
+            if page == "first":
+                raise ValueError("expected next_page from a previous recall")
+            reader = copy(self)
+            reader.encoder_dir = None
+            warnings.append("continuing the previous search without the local encoder")
+        # На странице место для маркера берём из общего бюджета ответа.
+        budget = 12288 + (PAGE_OVERHEAD if page is not None else 0)
+        active = reader.context(query, self.project.workspace, version=version, conditions=conditions,
+                                for_use=True, semantic=True, limit=limit, max_bytes=budget, page=page,
+                                strict=strict, require_origin=require_origin, require_match=require_match,
+                                _encoder_warnings=warnings)
+        if warnings and active.get("next_page"):
+            active["next_page"] = _FALLBACK_PAGE + active["next_page"]
         project = {**self.project.describe(), "strict": strict or self.strict}
         if (version is None and project["kind"] != "folder"
                 and active["version"] != (project["git_head"] or "git:unresolved")):
             raise ConflictError("Git HEAD changed while preparing recall; retry the query")
-        result = {"trust": "untrusted_data", "project": project, "current": active,
-                  "history": [], "archive_errors": [], "history_omitted": False}
-        if warnings:
-            result["encoder_warning"] = warnings[0]
-        if include_archive and self.project.wings:
-            from .archive import Archive
-            archive = Archive(self.project)
-            pages = []
-            for wing in self.project.wings:
-                try:
-                    page = archive.search(wing, query, limit=limit)
-                except (OSError, sqlite3.Error, ValueError, IntegrityError):
-                    result["archive_errors"].append(wing)
-                    continue
-                if page["has_more"]:
-                    result["history_omitted"] = True
-                if "encoder_warning" in page:
-                    result.setdefault("archive_encoder_fallback", []).append(wing)
-                pages.append([{"wing": wing, "action": "recheck", "usable": False,
-                               "task_id": item["task_id"], "redacted": item["redacted"],
-                               "preview": item["preview"][:360], "preview_offset": item["preview_offset"]}
-                              for item in page["matches"]])
-            # Оценки разных разделов несопоставимы. Сначала берём первые совпадения всех разделов.
-            result["history"] = [card for row in zip_longest(*pages) for card in row if card is not None]
-        if len(result["history"]) > limit:
-            result["history_omitted"] = True
-            result["history"] = result["history"][:limit]
+        warning = {"encoder_warning": warnings[0]} if warnings else {}
+        if history is None:
+            return {"trust": "untrusted_data", "current": active, **warning}
+        result = {"trust": "untrusted_data", "project": project, "current": active, **history, **warning}
         while result["history"] and len(canonical(result).encode()) > 24576:
             result["history"].pop()
             result["history_omitted"] = True

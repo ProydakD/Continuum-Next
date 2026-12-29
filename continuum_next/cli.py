@@ -37,13 +37,14 @@ def parser() -> argparse.ArgumentParser:
     bind.add_argument("wing")
     bind.add_argument("--confirm", metavar="DIGEST", help="подтвердить просмотренную привязку")
     recall = sub.add_parser("recall", help="актуальные выводы и отдельно архивные подсказки (--auto)",
-                            epilog="Для superseded_by проверьте context --task ID --for-use. При пропусках "
-                                   "повторите поиск через context QUERY --semantic --for-use --page first.")
+                            epilog="Для superseded_by проверьте context --task ID --for-use. "
+                                   "Архив возвращается на первой странице.")
     recall.add_argument("query")
     recall.add_argument("--limit", type=int, default=5)
     recall.add_argument("--conditions")
     recall.add_argument("--version")
     recall.add_argument("--no-archive", action="store_true")
+    recall.add_argument("--page", help="first для первой страницы задач, далее current.next_page при тех же условиях")
     remember = sub.add_parser("remember", help="записать наблюдение или непроверенную заметку (--auto)")
     correct = sub.add_parser("correct-note", help="отозвать ошибочную заметку и записать замену за один раз (--auto)",
                              description="Отзыв действует во всех рабочих копиях проекта. Для измеренной заметки "
@@ -369,7 +370,7 @@ def execute(args: argparse.Namespace) -> dict | None:
         if cmd == "recall":
             return store.recall(args.query, version=args.version, conditions=args.conditions,
                                 limit=args.limit, include_archive=not args.no_archive,
-                                require_origin=args.require_origin, require_match=args.require_match)
+                                require_origin=args.require_origin, require_match=args.require_match, page=args.page)
         if cmd in ("remember", "correct-note"):
             note = dict(title=args.title, text=args.text, observation=args.observation, source=args.source,
                         conditions=args.conditions, version=args.version, sha256_hex=args.sha256,
