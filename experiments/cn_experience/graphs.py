@@ -45,8 +45,13 @@ def compare():
                 raise AssertionError((cases, budget, expected, observed))
             evaluated += 1
     large = [[frozenset([str(i)])] for i in range(40)]
+    independent = recheck._bundle(large, 8)
+    if independent["would_clear"] != 8 or independent["check_ids"] != sorted(map(str, range(40)))[:8]:
+        raise AssertionError("incorrect plan for independent checks")
+    # Общая обязательная проверка связывает все выводы в одну большую задачу.
+    connected = [case + [frozenset(["shared"])] for case in large]
     try:
-        recheck._bundle(large, 8)
+        recheck._bundle(connected, 8)
     except ValueError as exc:
         if "too many combinations" not in str(exc):
             raise

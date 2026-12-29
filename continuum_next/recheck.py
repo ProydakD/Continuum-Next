@@ -179,39 +179,94 @@ def _obstacles(packet, rows, meta, signals, checks):
     return inherited
 
 
-def _bundle(cases: list, budget: int) -> dict:
-    """Точный поиск по непустым группам; один случай соответствует одному выводу."""
-    # Общие зависимости разных выводов вычисляем один раз, но учитываем каждый вывод.
-    eligible = Counter(frozenset(groups) for groups in cases if all(groups))
-    attainable = sum(eligible.values())
+def _independent_cases(eligible):
+    """Все обязательные группы вывода и все их альтернативы остаются вместе."""
+    by_check = defaultdict(list)
+    for case in eligible:
+        for group in case:
+            for uid in group:
+                by_check[uid].append(case)
+
+    remaining = set(eligible)
+    while remaining:
+        pending = [remaining.pop()]
+        component = {}
+        while pending:
+            case = pending.pop()
+            if case in component:
+                continue
+            component[case] = eligible[case]
+            for group in case:
+                for uid in group:
+                    pending.extend(by_check.pop(uid, ()))
+        remaining.difference_update(component)
+        yield component
+
+
+def _representatives(component):
     # Одинаковый набор групп означает одинаковое покрытие при любых соседях.
     # Два таких ID в минимальном ответе не нужны, при ничьей берём меньший.
     effects = defaultdict(list)
-    if budget:
-        groups = {group for case in eligible for group in case}
-        for index, group in enumerate(groups):
-            for uid in group:
-                effects[uid].append(index)
+    groups = {group for case in component for group in case}
+    for index, group in enumerate(groups):
+        for uid in group:
+            effects[uid].append(index)
     representatives = {}
     for uid in sorted(effects):
         representatives.setdefault(tuple(effects[uid]), uid)
-    ids = list(representatives.values())
-    sizes = range(1, min(len(ids), budget) + 1)
-    count = sum(comb(len(ids), k) for k in sizes)
-    if count > 50_000 or count * sum(map(len, eligible)) > 2_000_000:
-        raise ValueError("too many combinations for exact planning; reduce max_checks or omit the option")
-    best, covered = (), 0
-    for size in sizes:
+    return list(representatives.values())
+
+
+def _component_plans(component, ids, budget):
+    """Для каждого расхода достаточно первого оптимума, улучшающего меньший набор."""
+    attainable = sum(component.values())
+    covered = 0
+    for size in range(1, min(len(ids), budget) + 1):
+        best = None
         for selected in combinations(ids, size):
-            hits = sum(weight for groups, weight in eligible.items()
+            hits = sum(weight for groups, weight in component.items()
                        if all(not group.isdisjoint(selected) for group in groups))
-            # Размеры возрастают, внутри размера порядок по ID; ничья не меняет победителя.
             if hits > covered:
                 best, covered = selected, hits
-        if covered == attainable:
-            break
-    return dict(max_checks=budget, check_ids=list(best), would_clear=covered, total=len(cases),
-                manual=len(cases) - attainable, method="exact")
+                if covered == attainable:
+                    break
+        if best:
+            yield covered, best
+            if covered == attainable:
+                return
+
+
+def _bundle(cases: list, budget: int) -> dict:
+    """Максимальное покрытие, затем минимум проверок и лексикографически первые ID."""
+    eligible = Counter(frozenset(groups) for groups in cases if all(groups))
+    components = []
+    combinations_total = group_tests = 0
+    if budget:
+        for component in _independent_cases(eligible):
+            ids = _representatives(component)
+            count = sum(comb(len(ids), k) for k in range(1, min(len(ids), budget) + 1))
+            combinations_total += count
+            group_tests += count * sum(map(len, component))
+            if combinations_total > 50_000 or group_tests > 2_000_000:
+                raise ValueError("too many combinations for exact planning; reduce max_checks or omit the option")
+            components.append((component, ids))
+
+    # При равном расходе сравниваем (-покрытие, ID). Пустой выбор сохраняет прежний план.
+    plans = {0: (0, ())}
+    for component, ids in components:
+        merged = plans.copy()
+        for hits, selected in _component_plans(component, ids, budget):
+            for used, (score, previous) in plans.items():
+                cost = used + len(selected)
+                if cost > budget:
+                    continue
+                candidate = (score - hits, tuple(sorted(previous + selected)))
+                if cost not in merged or candidate < merged[cost]:
+                    merged[cost] = candidate
+        plans = merged
+    score, best = min(plans.values(), key=lambda plan: (plan[0], len(plan[1]), plan[1]))
+    return dict(max_checks=budget, check_ids=list(best), would_clear=-score, total=len(cases),
+                manual=len(cases) - sum(eligible.values()), method="exact")
 
 
 def recheck_plan(store, workspace, *, version=None, conditions=None, strict=None, max_checks=None):

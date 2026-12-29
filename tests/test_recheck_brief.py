@@ -193,15 +193,41 @@ class Projections(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "max_checks"):
                 self.s.recheck_plan(max_checks=wrong)
 
-    def test_weighted_rechecks_keep_full_multiplicity_and_bounds(self):
+    def test_weighted_rechecks_keep_full_multiplicity(self):
         cases = [[frozenset([str(i)])] for i in range(16)] * 100
         cases.extend([[frozenset(["8"])]] * 40)
         cases.append([frozenset()])
         result = _bundle(cases, 4)
         self.assertIn("8", result["check_ids"])
         self.assertEqual((result["would_clear"], result["manual"]), (440, 1))
-        with self.assertRaisesRegex(ValueError, "too many"):
-            _bundle([[frozenset([str(i)])] for i in range(100)], 8)
+
+    def test_global_budget_combines_independent_plans_and_breaks_ties_by_id(self):
+        pairs = [[frozenset(a), frozenset(b)] for a, b in zip("abcdefgh", "ijklmnop")]
+        cases = pairs * 3 + [[frozenset("x")], [frozenset("ax"), frozenset()]]
+        for order in (cases, cases[::-1]):
+            for budget, wanted, hits in ((7, "abcijkx", 10), (8, "abcdijkl", 12)):
+                self.assertEqual(_bundle(order, budget), dict(
+                    max_checks=budget, check_ids=list(wanted), would_clear=hits,
+                    total=26, manual=1, method="exact"))
+
+    def test_search_limits_apply_to_the_sum_of_components(self):
+        independent = [[frozenset([str(i)])] for i in range(100)]
+        result = _bundle(independent, 8)
+        self.assertEqual(result["check_ids"], sorted(str(i) for i in range(100))[:8])
+        self.assertEqual(result["would_clear"], 8)
+
+        # Каждая цепочка по отдельности укладывается в лимиты. Две превышают
+        # либо 50 000 комбинаций, либо 2 000 000 проверок групп при меньшем числе комбинаций.
+        for size in (16, 15):
+            cases = []
+            for prefix in ("x", "y"):
+                groups = [frozenset([prefix + str(i)]) for i in range(size)]
+                cases.extend([group] for group in groups)
+                cases.extend([left, right] for left, right in zip(groups, groups[1:]))
+                if size == 15:
+                    cases.append(groups)
+            with self.assertRaisesRegex(ValueError, "too many combinations"):
+                _bundle(cases, 8)
 
     def test_bundle_matches_exhaustive_masks(self):
         random = Random(231)
