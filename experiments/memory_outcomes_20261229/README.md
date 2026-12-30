@@ -227,3 +227,27 @@ wsl.exe -d Ubuntu --exec python3 -B -X utf8 -c "import sys,unittest; print(sys.v
   источников. Результаты просмотра не записывали в журнал как пересмотр.
 - Участвовали 13 субагентов `gpt-6.3-astra`. Расход платного API по ключу
   из `.env` составил **$0 из $10**.
+
+## Выпуск 2.12.0 · 30 декабря 2026
+
+В [2.12.0](../../CHANGELOG.md#2120) вошли планирование по независимым группам,
+наблюдение за полями JSON и TOML, отдельный порог поиска для кириллицы и
+привязка следующего шага к рабочей копии Git. Из Git-архива
+`6d7d60e2ddab6ccab93d87c00a23f5a4e3686b4e` и сверенных с ним файлов рабочей копии
+получены две побайтно одинаковые сборки
+[wheel](../../artifacts/cn-2120/wheel/continuum_next-2.12.0-py3-none-any.whl) по 259 521 байту.
+SHA-256 `dd3e8e7130512b0df6431f00b5d2b6289991bb0c6fac4e8fdb3f60a4690393c2`.
+
+- Windows, Python 3.13.9, pip 26.1.2, setuptools 78.1.0, wheel 0.45.1.
+  При `SOURCE_DATE_EPOCH=1798606786` обе сборки выполнены командой
+  `python -I -B -m pip --isolated --disable-pip-version-check wheel --no-index --no-cache-dir --no-deps --no-build-isolation -w dist .`.
+- На исходниках прошёл 81 тест в пяти модулях (`test_json_pointer`,
+  `test_toml_key`, `test_search_embeddings`, `test_recheck_brief`,
+  `test_global_memory`) и аудит `tools/audit_release.py`.
+- Проверены 60 строк `RECORD`, лицензия, описание, зависимости и точка входа.
+  В чистом окружении прошли `pip check`, [сверка 54 модулей](../../tools/check_wheel_24.py)
+  с проверкой истории, аудита и перестройки индекса, а также 47 тестов из
+  первых четырёх модулей. CLI вернул `continuum-next 2.12.0`.
+- На установленном пакете с MCP 2.3.0 прошли три теста stdio для страниц
+  JSON, TOML и передачи большой записи с данными о рабочей копии.
+  Полный набор при выпуске не запускался.
