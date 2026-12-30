@@ -178,7 +178,7 @@ def document(packet: dict, *, tokens=_keys) -> tuple[set[str], set[str], dict[st
     return keys, title, claims
 
 
-def _concepts(semantic: bool | list[list[str]]):
+def _concepts(semantic: bool | list[list[str]], question: str | None):
     if semantic is False:
         return
     if semantic is not True:
@@ -196,6 +196,18 @@ def _concepts(semantic: bool | list[list[str]]):
             yield names
     for group in _CONCEPTS:
         yield group.split()
+    # Расширяем только вопрос. Исходные термы индекса, адреса и имена кода
+    # остаются буквальными. Обе формы занимают один слот, как обычные синонимы.
+    if question and not _CODE.search(question) and re.search(r"\s", question):
+        for word in _WORD.findall(question):
+            if not re.fullmatch(r"[a-z]{4,}s", word) or word.endswith(("ss", "is", "us", "ics")):
+                continue
+            if word.endswith("ies"):
+                yield word, word[:-3] + "y"
+            elif word.endswith(("ches", "shes", "sses", "xes", "zzes")):
+                yield word, word[:-2]
+            else:
+                yield word, word[:-1]
 
 
 def _alias(word: str) -> str:
@@ -263,7 +275,7 @@ class Query:
                 self.terms.setdefault("fold:" + spelling.casefold(), ("id", 1))
         originals = set(self.terms)
         active_groups = []
-        for group in _concepts(semantic):
+        for group in _concepts(semantic, query if for_use and not self.paths else None):
             aliases = [_alias(x) for x in group]
             slots = {self.terms[alias][0] for alias in aliases if alias in originals}
             if not slots:

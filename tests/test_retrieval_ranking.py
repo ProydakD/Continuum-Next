@@ -73,6 +73,26 @@ class RetrievalRanking(unittest.TestCase):
             with self.subTest(query=query):
                 self.first(query, winner)
 
+    def test_english_plural_in_a_question_survives_encoder_failure(self):
+        project = ProjectStore(self.store.project, encoder_dir=self.root / "missing")
+        for singular, plural in (("invoice", "invoices"), ("branch", "branches"), ("policy", "policies")):
+            with self.subTest(plural=plural):
+                chosen = self.record("Mosaic " + singular)
+                self.record("Mosaic", text="Other result")
+                query = f"Which {plural} apply to Mosaic?"
+                self.first(query, chosen)
+                with patch.object(embeddings, "load", side_effect=embeddings.EncoderError("offline")):
+                    reply = project.retrieve(self.ws, query=query, **TARGET)
+                self.assertEqual(reply["fallback"], "encoder_unavailable")
+                row, = reply["result"]["current"]["matches"]
+                self.assertEqual(row["task_id"], chosen)
+                self.assertEqual(row["claims"][0]["action"], "use")
+                # Единственное и множественное числа дают один голос. Для
+                # второго нужен независимый термин. Адрес файла остаётся точным.
+                for missing in (f"{singular} {plural} cargo", f"reports/{plural}.csv", f"Mosaic.{plural}()"):
+                    result = self.store.recall(missing, include_archive=False, **STRICT)
+                    self.assertFalse(result["current"]["matches"])
+
     def test_neighbor_claim_is_independent_but_cannot_win_a_query_about_another_claim(self):
         winner = self.record("Invoices", text="Invoice delivery")
         other = self.record("Invoice delivery", sample(conditions="day"),
