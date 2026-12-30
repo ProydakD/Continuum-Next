@@ -152,6 +152,11 @@ python -m unittest -v tests.test_applicability
 `next_offset`. Для повторного выбора с watch в CLI служат `--at REV` и
 `--watch-digest DIGEST`. Чтение `show ID --at REV` показывает историю.
 
+Если одни ссылки превышают бюджет, начните с `page="first"`. Передавайте
+`next_page` в `page` с исходными параметрами до `null`. Для дочитывания
+конкретных наблюдений используйте `continuum_handoff` с `evidence_ids`,
+`live=true` и [привязкой к снимку выбора](selection-pages.md).
+
 Например, для версии v1 у A есть измерения на prod и dev, у B на stage и dev,
 у C на prod и stage. Каждая пара выводов применима вместе. Для тройки общей
 среды нет. После подтверждения B на prod выборка вернёт три измерения на prod.
