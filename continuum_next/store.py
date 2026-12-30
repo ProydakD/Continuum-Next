@@ -600,11 +600,15 @@ class Store:
     def select(self, task_id: str, ids: list[str], workspace: str = "lab", *, revision: int | None = None,
                watch_digest: str | None = None, version: str | None = None,
                conditions: str | None = None, strict: bool = False, require_origin: bool = False,
-               joint: bool = False) -> dict:
+               joint: bool = False, evidence_mode: str = "full") -> dict:
+        from .context import check_evidence_mode
         from .lineage import origin_guard
         from .selection import select_claims
 
         joint = applicability.flag(joint, "joint")
+        if evidence_mode == "refs" and not joint:
+            raise ValueError("evidence_mode=refs requires joint=true (--joint)")
+        check_evidence_mode(evidence_mode, for_use=joint)
         require_origin = applicability.flag(require_origin, "require_origin") or joint
         strict = applicability.flag(strict) or self.strict or joint
         if revision is not None and watch_digest is None:
@@ -637,6 +641,13 @@ class Store:
                     raise ConflictError("watch changed during joint selection; retry")
         if version is None and target != self._target_version({}, None):
             raise ConflictError("Git HEAD changed while selecting claims; retry")
+        if evidence_mode == "refs":
+            result["evidence_mode"] = evidence_mode
+            for claim in result["included"] + result["basis"]:
+                for observation in claim["evidence"]:
+                    if "text" in observation:
+                        del observation["text"]
+                        observation["text_omitted"] = True
         return result
 
     def handoff(self, task_id: str, workspace: str = "lab", revision: int | None = None) -> dict:

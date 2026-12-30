@@ -176,6 +176,34 @@ def _render_choice(result: dict) -> str:
     return "\n".join(lines)
 
 
+def render_select_refs(result: dict) -> str:
+    joint = result["joint"]
+    lines = [f"Задача {result['task_id']} · ревизия {result['revision']}"]
+    if watch := result.get("watch"):
+        lines.append(watch_notice(watch))
+        lines.append(f"Сверка: --at {result['revision']} --watch-digest {watch['digest']}")
+    if not joint["usable"]:
+        lines.append(f"Совместное применение недоступно · {joint['reason']}")
+        lines.append("Блокируют: " + ", ".join(joint["blocking_ids"]))
+        for row in result["excluded"]:
+            path = " → ".join(row.get("example_path", [row["id"]]))
+            lines.append(f"  {path} · {row['reason']}" + (f" · {row['cause']}" if "cause" in row else ""))
+            if issue := row.get("origin_issue"):
+                lines.append(f"  Источник: {issue['task_id']} / {issue['claim']} · {issue['reason']}")
+        return "\n".join(lines)
+    target = joint["target"]
+    lines.append(f"Общая цель: {target['conditions']} · {target['version']}")
+    for group, label in (("included", "Вывод"), ("basis", "Основание")):
+        for row in result[group]:
+            lines.append(f"{label} {row['id']} · {row['text']}")
+            if row.get("requires"):
+                lines.append("  Зависит от: " + ", ".join(row["requires"]))
+            for obs in row["evidence"]:
+                lines.append(f"  {obs['id']} · {obs['source']}")
+    lines.append(f"Цитаты из истории: show {result['task_id']} --at {result['revision']}")
+    return "\n".join(lines)
+
+
 def render_recommendation(result: dict) -> str:
     if "snapshot" in result:
         return _render_choice(result)

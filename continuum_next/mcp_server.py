@@ -611,17 +611,30 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                          watch_digest: Digest | None = None, strict: StrictBool = False,
                          review_scope: Short | None = None, require_origin: StrictBool = False,
                          conditions: Short | None = None, version: Version | None = None,
-                         joint: StrictBool = False) -> dict[str, Any]:
+                         joint: StrictBool = False, evidence_mode: EvidenceMode = "full") -> dict[str, Any]:
         """Get claims, basis and exclusions. Pin revision + watch_digest for live, revision alone for history.
         Set joint=true for one shared target across all claims, with strict live origin checks.
-        Read joint.usable and joint.target or joint.blocking_ids before combining results."""
+        Read joint.usable and joint.target or joint.blocking_ids before combining results.
+        With joint=true, evidence_mode="refs" replaces quotes with text_omitted=true. Read those IDs via
+        continuum_handoff with the same task_id, revision, review_scope and watch_digest (watch.digest if present)."""
         view = store.with_review_scope(review_scope)
         result = view.select(task_id, claim_ids, workspace, revision=revision, watch_digest=watch_digest,
                              strict=strict, conditions=conditions, version=version, require_origin=require_origin,
-                             joint=joint)
-        if len(canonical(result).encode()) > 24576:
+                             joint=joint, evidence_mode=evidence_mode)
+        size = len(canonical(result).encode("utf-8"))
+        if size <= 24576:
+            return result
+        if not joint:
             raise ValueError("request fewer claims or page through continuum_handoff")
-        return result
+        message = f"Joint selection ({evidence_mode}) requires {size} UTF-8 bytes, MCP limit 24576. "
+        if evidence_mode == "full":
+            raise ValueError(message + 'Retry continuum_select with the same arguments and evidence_mode="refs".')
+        pin = f"revision={result['revision']}"
+        if watch := result.get("watch"):
+            pin += f", watch_digest={watch['digest']}"
+        raise ValueError(message + "Use local CLI select --joint --evidence-mode refs with the same target "
+                         f"for the decision. For the records page through continuum_handoff with {pin} "
+                         "and the same task_id and review_scope.")
 
     @tool(READ)
     def continuum_task_diff(task_id: TaskId, from_revision: Revision, to_revision: Revision,

@@ -167,6 +167,9 @@ def parser() -> argparse.ArgumentParser:
             q.add_argument("--require-origin", action="store_true")
             q.add_argument("--joint", action="store_true",
                            help="проверить общие условия и версию для всех выводов в строгом режиме")
+            q.add_argument("--evidence-mode", choices=("full", "refs"), default="full",
+                           help="с --joint режим refs заменяет цитаты ссылками на наблюдения")
+            q.add_argument("--watch-digest", help="вместе с --at закрепить текущую сверку watch")
         if name == "check-file":
             q.add_argument("evidence_id")
             q.add_argument("file", type=Path)
@@ -475,7 +478,8 @@ def execute(args: argparse.Namespace) -> dict | None:
         return store.pinned_handoff(args.task, ws, args.at)
     if cmd == "select":
         return store.select(args.task, args.ids, ws, revision=args.at, version=args.version,
-                            conditions=args.conditions, require_origin=args.require_origin, joint=args.joint)
+                            conditions=args.conditions, require_origin=args.require_origin, joint=args.joint,
+                            watch_digest=args.watch_digest, evidence_mode=args.evidence_mode)
     if cmd == "claim-one":
         candidates = []
         for pair in args.candidates:
@@ -567,6 +571,9 @@ def render(result: dict) -> str:
     if result.get("schema") == "continuum.context/1":
         from .display import render_context
         return render_context(result)
+    if "joint" in result and result.get("evidence_mode") == "refs":
+        from .display import render_select_refs
+        return render_select_refs(result)
     if "recommended" in result:
         from .display import render_recommendation
         return render_recommendation(result)
