@@ -104,6 +104,25 @@ class RetrievalRanking(unittest.TestCase):
         cards = self.store.recall(SOURCE, limit=2, include_archive=False, **STRICT)["current"]["matches"]
         self.assertEqual([card["task_id"] for card in cards], [conflict, support])
 
+    def test_counterexample_on_the_same_source_can_omit_the_method_name(self):
+        symbol = "Report.saveCopy()"
+        named = sample(text=symbol)
+        support = self.record("Available", named, text=symbol)
+        for other in (dict(conditions="day"), dict(project_version="build6"),
+                      dict(source="different.csv"), dict(text="Report.saveCopy$()")):
+            self.record("Other", named, sample("counter", stance="contradicts", **other), text=symbol)
+        self.first(symbol, support)
+        contested = self.record("Disputed", named, sample("failure", stance="contradicts"), text=symbol)
+        for query in (symbol, "Report.save_copy()"):
+            with self.subTest(query=query):
+                card, step = self.first(query, contested, explain=True, action="recheck")
+                self.assertEqual(card["explanation"]["reason"], "contested")
+                self.assertEqual(step["explanation"]["evidence"], "failure")
+                auto = self.store.retrieve(self.ws, query=query, **TARGET)
+                self.assertEqual(auto["status"], "blocked")
+                self.assertEqual(auto["result"]["task"]["task_id"], contested)
+                self.assertFalse(auto["result"]["decisions"])
+
     def test_case_exact_symbol_precedes_case_neighbor_and_does_not_borrow_its_basis(self):
         correct = self.record("Batch.commit()")
         self.record("Batch.Commit()")

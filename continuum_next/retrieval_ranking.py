@@ -147,11 +147,19 @@ def assess(packet, terms, relation, claim_hits, hits, title, similarity, version
         allowed = [] if kind == "case_variant" and terms.case_sensitive else keys
         _restrict_to_targets(packet, decisions, allowed)
 
+    # Опровержение того же тезиса на том же источнике может не повторять
+    # имя метода. Учитываем его при выборе предупреждения, не расширяя
+    # набор подтверждений для evaluate. Явное имя другого метода исключаем.
+    sources = {(obs["claim"], obs["source"]) for obs in observations}
     evidence = defaultdict(list)
     for obs in packet["evidence"]:
         key = obs["claim"]
-        if key not in addressed or obs["id"] in addressed[key]:
-            evidence[key].append(obs)
+        if key in addressed and obs["id"] not in addressed[key]:
+            if obs["stance"] != "contradicts" or (key, obs["source"]) not in sources:
+                continue
+            if terms.qualified and terms._mention_levels(obs["id"], obs["source"], obs["text"]):
+                continue
+        evidence[key].append(obs)
     measured = measured_sources(signals)
     claims = {row["id"]: row for row in packet["claims"]}
     outcomes = {key: _outcome(task, claims[key], decisions[key], evidence[key], measured, version,
