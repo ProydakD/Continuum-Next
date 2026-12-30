@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 from collections import Counter
+import gzip
 from hashlib import sha256
 import json
 from math import ceil
@@ -211,6 +212,22 @@ def compare(left, right):
                                          for family in families if len(families) > 1})
 
 
+def grouped(rows):
+    groups = {}
+    for row in rows:
+        key = (row["tool"], row["mode"], row["budget"])
+        groups.setdefault(key, []).append(row)
+    return [dict(tool=tool, mode=mode, budget=budget, **stats(group))
+            for (tool, mode, budget), group in sorted(groups.items())]
+
+
+def source_file(folder):
+    packed = folder / "raw.jsonl.gz"
+    if packed.is_file():
+        return gzip.open(packed, "rb")
+    return (folder / "raw.jsonl").open("rb")
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True)
@@ -229,7 +246,7 @@ def main():
     report = dict(variants={}, comparisons={}, smoke=finished["repeats"] == 0)
     for name in finished["variants"]:
         rows = []
-        with (run / name / "raw.jsonl").open("rb") as source, (out / f"{name}.jsonl").open("xb") as target:
+        with source_file(run / name) as source, (out / f"{name}.jsonl").open("xb") as target:
             for line in source:
                 record = json.loads(line)
                 result = score(record, labels[record["sample"]])
@@ -239,6 +256,8 @@ def main():
         primary[name] = [r for r in warm if r["mode"] == "default" and r["tool"] == "select"
                          and r["budget"] == CAP and r["expected_nodes"] >= 12]
         summary = dict(all=stats(warm), cold=stats([r for r in rows if not r["repeat"]]),
+                       by_budget=grouped(warm),
+                       long_by_budget=grouped([r for r in warm if r["expected_nodes"] >= 12]),
                        failures=stats([r for r in warm if r["status"] != "complete"]),
                        long=stats(primary[name]), short=stats([r for r in warm if r["sample"] == "short"]),
                        families={f: stats([r for r in warm if r["family"] == f])

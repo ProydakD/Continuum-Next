@@ -2,23 +2,84 @@
 
 from argparse import ArgumentParser
 from contextlib import ExitStack, closing
+import gzip
 from hashlib import sha256
 from importlib.metadata import version
+from importlib.util import module_from_spec, spec_from_file_location
 import json
 from pathlib import Path
 import platform
+import random
 import shutil
 import sqlite3
 import sys
 from time import perf_counter
+from unittest.mock import patch
+from uuid import UUID
 
-from fixtures import fingerprint, raw, save
+from fixtures import CAP, SEED, TARGET, chain, fingerprint, joint, nodes, raw, save, task_with, worktrees
 from reader import combinations, read
 from stdio import MAX_CALLS, Rejected, TIMEOUT, session
 
 
 def load(path):
     return json.loads(path.read_bytes())
+
+
+def context_decoder(repo):
+    """Используем клиентскую функцию из проверяемой сборки для её новых таблиц."""
+    spec = spec_from_file_location("continuum_next.bench_compact", repo / "continuum_next" / "compact.py")
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.expand_context
+
+
+def overflow_input(root, repo):
+    """Отдельный контроль 160 предков. Он не входит в исходную выборку."""
+    from continuum_next import __version__
+    from continuum_next.memory import ProjectStore
+    from continuum_next.projects import resolve_project
+
+    start = perf_counter()
+    root.mkdir(parents=True)
+    worktrees(root)
+    before = root / "before"
+    store = ProjectStore(resolve_project(root / "reader", before), actor="r2")
+    rng = random.Random(SEED + 1)
+    entries = list(nodes(chain(161), "Измерение нагрузки."))
+    with patch("continuum_next.store.uuid.uuid4", side_effect=lambda: UUID(int=rng.getrandbits(128))), \
+            patch("continuum_next.store.time.time", return_value=1577872800):
+        task = task_with(store, "Overflow", entries)
+    sample = "overflow-161"
+    ids = ["n160"]
+    full = joint(store, task, ids, TARGET)
+    refs = store.select(task["id"], ids, store.scope, joint=True, evidence_mode="refs", **TARGET)
+    if len(raw(refs)) <= CAP or full["joint"] != dict(usable=True, target=TARGET, target_count=1):
+        raise ValueError("expected a valid joint selection larger than the MCP limit in refs")
+    rows = full["basis"] + full["included"]
+    if len(rows) != 161 or len(full["included"]) != 1:
+        raise ValueError("incomplete reference chain")
+    for row, claim, observation in zip(rows, entries[::2], entries[1::2], strict=True):
+        obs, = row["evidence"]
+        if (row["id"], row.get("requires", []), obs["id"], obs["text"]) != (
+                claim["id"], claim["requires"], observation["id"], observation["text"]):
+            raise ValueError("unexpected edge or quote")
+    args = dict(task_id=task["id"], claim_ids=ids, joint=True, **TARGET)
+    save(root / "inputs.json", [dict(case_id="R2-extra", family="overflow", sample=sample, phase="before",
+                                     tool="select", args=args)])
+    save(root / "labels.json", {sample: dict(full=full, actions=["use"], forbidden=[])})
+    audit = store.audit(store.scope)
+    shutil.copytree(before, root / "after")
+    hashes = {str(p.relative_to(root)): sha256(p.read_bytes()).hexdigest()
+              for phase in ("before", "after") for p in (root / phase).rglob("*") if p.is_file()}
+    for name in ("inputs.json", "labels.json"):
+        hashes[name] = sha256((root / name).read_bytes()).hexdigest()
+    report = dict(seed=SEED + 1, split="supplement", version=__version__, source_sha256=fingerprint(repo),
+                  snapshots=dict(before=audit, after=audit), db=str(store.path.relative_to(before)), queries=1,
+                  hashes=hashes, elapsed_ms=round((perf_counter() - start) * 1000, 3),
+                  canonical_bytes=len(raw(full)), refs_bytes=len(raw(refs)))
+    save(root / "manifest.json", report)
+    print(sample, report["canonical_bytes"], report["refs_bytes"])
 
 
 def inspect(path):
@@ -91,9 +152,10 @@ def collect(options, repos):
             intro = client.start()
             ready = round((perf_counter() - start) * 1000, 3)
             save(logs / "startup.json", client.calls)
+            client.expand_context = context_decoder(repo)
             metadata["variants"][variant] = dict(repo=str(repo), source_sha256=fingerprint(repo),
                                                   version=intro["serverInfo"]["version"], startup_ms=ready)
-            stream = stack.enter_context((logs / "raw.jsonl").open("xb"))
+            stream = stack.enter_context(gzip.open(logs / "raw.jsonl.gz", "xb", compresslevel=3))
             clients[variant] = (client, stream, db)
         save(out / "run.json", metadata)
         audits = stack.enter_context((out / "audits.jsonl").open("xb"))
@@ -133,7 +195,9 @@ def collect(options, repos):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--fixtures", type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--fixtures", type=Path)
+    source.add_argument("--prepare-overflow", action="store_true", help="generate the separate 161-node control")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--variant", action="append", required=True, metavar="NAME=DIR")
     parser.add_argument("--repeats", type=int, default=4, help="0 for smoke, 4 for paired measurements")
@@ -149,8 +213,13 @@ def main():
         repos[name] = repo
     if options.repeats < 0:
         parser.error("negative repeats")
-    # Общий старый декодер таблиц context (первая, опорная версия).
-    sys.path.insert(0, str(next(iter(repos.values()))))
+    # Общая функция canonical для клиентских декодеров.
+    first = next(iter(repos.values()))
+    sys.path.insert(0, str(first))
+    if options.prepare_overflow:
+        if len(repos) != 1:
+            parser.error("Use a single reference build to prepare the control")
+        return overflow_input(options.out.resolve(), first)
     collect(options, repos)
 
 
