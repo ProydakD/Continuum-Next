@@ -2,18 +2,19 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections import defaultdict
 from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
+from typing import NamedTuple
 
 from .ledger import canonical, require_text
 
 _WORD = re.compile(r"[^\W_]+", re.UNICODE)
-_NAME = re.compile(r"(?<![\w$-])[a-zA-Z][a-zA-Z0-9_-]*(?![\w$-])")
-# Начинать только с границы. Иначе поиск кода в одном длинном слове квадратичен.
-# $ и _ входят в компонент целиком, включая оба его края.
-_CODE = re.compile(r"(?<![\w$])(?:[\w$]+(?:[.:-]+[\w$]+)+|[^\W_]*[$_][\w$]*)")
+_NONWORD = re.compile(r"[^\w\x00-\x7f]")
+# Из Other_ID_Start и Other_ID_Continue берём также знаки вне \w и категорий меток.
+_OTHER_ID = frozenset("\u00b7\u0387\u200c\u200d\u2118\u212e\u309b\u309c\u30fb\uff65")
 _INNER_SEPARATOR = re.compile(r"(?<=[a-z0-9])[_-](?=[a-z0-9])")
 _SCRIPT_EXTENSION = re.compile(r"\.(?:[cm]?[jt]s|[jt]sx)$", re.IGNORECASE)
 _STOP = frozenset("и на по для как что это при или где почему проверь the a for of is and or to in".split())
@@ -49,6 +50,32 @@ _CONCEPTS = (
 )
 
 
+class _SymbolPatterns(NamedTuple):
+    code: re.Pattern
+    component: re.Pattern
+    name: re.Pattern
+
+
+@lru_cache(maxsize=64)
+def _patterns(extra: str) -> _SymbolPatterns:
+    # Начинать только с границы. Иначе поиск кода в одном длинном слове квадратичен.
+    char = rf"[\w{extra}$]"
+    code = rf"(?<!{char})(?:{char}+(?:[.:-]+{char}+)+|[^\W_]*[$_{extra}]{char}*|{char}+(?=\(\)))"
+    component = rf"{char}+(?:-{char}+)*"
+    name = rf"(?<![\w{extra}$-])[a-zA-Z][a-zA-Z0-9_-]*(?![\w{extra}$-])"
+    return _SymbolPatterns(re.compile(code), re.compile(component), re.compile(name))
+
+
+def _symbols(text: str) -> _SymbolPatterns:
+    # ECMAScript IdentifierPart шире Python \w. Добавляем к классу только
+    # встретившиеся знаки, сохраняя исходные кодовые точки без нормализации.
+    if text.isascii():
+        return _patterns("")
+    extra = {ch for ch in _NONWORD.findall(text)
+             if ch in _OTHER_ID or unicodedata.category(ch) in {"Mn", "Mc", "Pc", "Cn"}}
+    return _patterns("".join(sorted(extra)))
+
+
 @lru_cache(maxsize=4096)
 def _root(word: str) -> str:
     if not _RUSSIAN.fullmatch(word):
@@ -76,19 +103,25 @@ def _variant_key(code: str) -> str:
     return "symbol:" + _INNER_SEPARATOR.sub("", code.casefold())
 
 
+def _letters_and_digits(code: str) -> str:
+    # Только для обнаружения соседнего имени, которое нельзя считать общим замером.
+    return "".join(ch for ch in code.casefold() if ch.isalnum())
+
+
 def _keys(*parts: str, query: bool = False) -> set[str]:
     raw = " ".join(parts)
     text = raw.casefold()
     words = set(_WORD.findall(text)) - _STOP
-    codes = set(_CODE.findall(text))
+    symbols = _symbols(text)
+    codes = set(symbols.code.findall(text))
     # client.refresh_token и refresh_token.json содержат целое имя;
     # внутри самого refresh_token_extra подстроки не выделяем.
     qualified = {code for code in codes if "." in code or ":" in code}
-    components = {part for code in qualified for part in re.split(r"[.:]+", code) if _CODE.fullmatch(part)}
+    components = {part for code in qualified for part in re.split(r"[.:]+", code) if symbols.code.fullmatch(part)}
     variants = set()
     if not query:
-        variants.update(_variant_key(code) for code in qualified)
-        for name in _NAME.findall(raw):
+        variants.update(_variant_key(code) for code in codes | components)
+        for name in symbols.name.findall(raw):
             if (len(name) <= 128 and name.isalnum() and name != name.lower()
                     and (pieces := _name_parts(name))):
                 variants.add("camel:" + "_".join(pieces))
@@ -124,22 +157,26 @@ def source_spellings(query: str, case_sensitive: bool) -> dict[str, int]:
 
 def explicit_name(query: str) -> bool:
     """В next_step близость текста не заменяет совпадение явного имени или расширения."""
-    return bool(_CODE.search(query) or query.startswith(".")
-                or any(_name_parts(name) for name in _NAME.findall(query)))
+    symbols = _symbols(query)
+    return bool(symbols.code.search(query) or query.startswith(".")
+                or any(_name_parts(name) for name in symbols.name.findall(query)))
 
 
-def _qualified_name(query: str) -> str | None:
-    """Скобки вызова или знак вопроса допустимы только после одного имени с владельцем."""
+def _qualified_name(query: str, *, standalone: bool = True) -> str | None:
+    """Адресуем одно полное имя. Обычное слово считаем функцией только при явном вызове."""
     name = query[:-2] if query.endswith("()") else query.removesuffix("?")
-    if ("." in name or ":" in name) and _CODE.fullmatch(name):
+    symbols = _symbols(name)
+    if ("." in name or ":" in name) and symbols.code.fullmatch(name):
+        return name
+    if (standalone or query.endswith("()")) and symbols.component.fullmatch(name) and (
+            query.endswith("()") or symbols.code.fullmatch(name) or (symbols.name.fullmatch(name) and _name_parts(name))):
         return name
     return None
 
 
 def single_name(query: str) -> bool:
     """Запрос целиком адресует один идентификатор, а не вопрос с упоминанием кода."""
-    return bool(_CODE.fullmatch(query) or _qualified_name(query) or (_NAME.fullmatch(query) and _name_parts(query))
-                or (query.startswith(".") and _WORD.fullmatch(query[1:])))
+    return bool(_qualified_name(query) or (query.startswith(".") and _WORD.fullmatch(query[1:])))
 
 
 def attempt_keys(row: dict, *, tokens=_keys) -> set[str]:
@@ -188,7 +225,7 @@ def _concepts(semantic: bool | list[list[str]]):
                 raise ValueError("each concept needs 2..16 aliases")
             names = [require_text(name, "alias", 64) for name in group]
             for name in names:
-                if not (_WORD.fullmatch(name) or _CODE.fullmatch(name)):
+                if not (_WORD.fullmatch(name) or _symbols(name).code.fullmatch(name)):
                     raise ValueError("a concept alias must be a word or code")
             if len({s.casefold() for s in names}) != len(names):
                 raise ValueError("duplicate concept alias")
@@ -199,7 +236,7 @@ def _concepts(semantic: bool | list[list[str]]):
 
 def _alias(word: str) -> str:
     word = word.strip().casefold()
-    return "code:" + word if _CODE.fullmatch(word) else _root(word)
+    return "code:" + word if _symbols(word).code.fullmatch(word) else _root(word)
 
 
 def _identifier_forms(query: str) -> dict[str, int]:
@@ -224,7 +261,8 @@ class Query:
     """Несколько форм одного слова и его синонимы дают максимум один голос."""
 
     def __init__(self, query: str | None, focus: dict | None, semantic: bool | list[list[str]], *,
-                 encoder_dir: str | Path | None = None, full_scan: bool = False, require_match: bool = False):
+                 encoder_dir: str | Path | None = None, full_scan: bool = False, require_match: bool = False,
+                 for_use: bool = False):
         self.query = query
         text = query if query else (focus["title"] + " " + focus["objective"] if focus else "")
         self.terms: dict[str, tuple[str, int]] = {}
@@ -281,14 +319,15 @@ class Query:
             # Нормализуем только вариант имени, не исходный адрес источника или границы строк.
             if len(query) <= 128:
                 self._expand_name(re.sub(r"[ \t\u00a0]+", " ", query))
-            for token in _NAME.findall(query):
+            for token in _symbols(query).name.findall(query):
                 if token != query:
                     self._expand_name(token)
         if not focus and not self.terms and not (query and require_match):
             raise ValueError("context needs search terms or a task_id")
         # Имя с владельцем — адрес даже в обычном context. Не склеиваем
         # владельца и метод из разных упоминаний, полей или строк.
-        self.qualified = _qualified_name(query) if query else None
+        self.qualified = _qualified_name(query, standalone=for_use) if query else None
+        self.component = bool(self.qualified and "." not in self.qualified and ":" not in self.qualified)
         self._variant = None
         if self.qualified and semantic is not False:
             self._variant = _variant_key(self.qualified)
@@ -351,7 +390,7 @@ class Query:
                              if key.startswith(("word:", "code:")) and key in self.terms}
             self._minimum = max(2, len(self._content))
             return
-        self._anchors.update(self.terms["code:" + code][0] for code in _CODE.findall(lower))
+        self._anchors.update(self.terms["code:" + code][0] for code in _symbols(lower).code.findall(lower))
         self._anchors.update(self.terms[key][0] for key in self.explicit_names if key in self.terms)
         if self.explicit_names and single_name(text):
             return  # В строгом режиме read summary не заменяет явный метод read_summary.
@@ -375,34 +414,49 @@ class Query:
                 return base
             return code
 
-        return _keys(_CODE.sub(drop, " ".join(parts)))
+        text = " ".join(parts)
+        return _keys(_symbols(text).code.sub(drop, text))
 
     def check_variant(self, keys: set[str]) -> bool:
-        return self._variant in keys and "code:" + self.qualified.casefold() not in keys
+        return self.component or (self._variant in keys and "code:" + self.qualified.casefold() not in keys)
 
     def _mention_level(self, code: str) -> int:
+        if self.qualified == code:
+            return 3
         if self.qualified.casefold() == code.casefold():
-            return 2
+            return 1
         if not self._variant or self._variant != _variant_key(code):
             return 0
         # Ключ сохраняет разделители владельцев и крайние $/_. Внутри каждой
         # части допускаем только настоящие границы слов, а не car_pet ↔ carpet.
         expected = re.split(r"[.:]+", self.qualified)
         actual = re.split(r"[.:]+", code)
+        level = 2
         for left, right in zip(expected, actual, strict=True):
             if left.casefold() != right.casefold():
                 parts = _name_parts(left.strip("$_"))
                 if max(len(left), len(right)) > 128 or not parts or parts != _name_parts(right.strip("$_")):
                     return 0
-        return 1
+            elif left != right:
+                level = 1
+        return level
 
     def _mention_levels(self, *fields: str) -> set[int]:
         # Ноль отмечает другое обращение к владельцу или методу. Постороннее
         # свойство результата (например, typeof value.then) не задаёт адрес.
         levels = set()
+        if self.component:
+            expected = _letters_and_digits(self.qualified)
+            for field in fields:
+                for match in _symbols(field).component.finditer(field):
+                    code = match.group()
+                    level = self._mention_level(code)
+                    if level or field.startswith("(", match.end()) or _letters_and_digits(code) == expected:
+                        levels.add(level)
+            return levels
         owner, member = re.split(r"[.:]+", self.qualified.casefold())[-2:]
         for field in fields:
-            for match in _CODE.finditer(field):
+            for match in _symbols(field).code.finditer(field):
                 code = match.group()
                 if "." not in code and ":" not in code:
                     continue
@@ -411,8 +465,8 @@ class Query:
                     continue
                 other, method = re.split(r"[.:]+", code.casefold())[-2:]
                 # У файла и класса часто совпадает имя (Orders.ts и Orders.enqueue).
-                if (field.startswith("()", match.end()) or member.strip("$_") == method.strip("$_")
-                        or (owner.strip("$_") == other.strip("$_") and not _SCRIPT_EXTENSION.search(code))):
+                if (field.startswith("(", match.end()) or _letters_and_digits(member) == _letters_and_digits(method)
+                        or (_letters_and_digits(owner) == _letters_and_digits(other) and not _SCRIPT_EXTENSION.search(code))):
                     levels.add(0)
         return levels
 
@@ -421,10 +475,10 @@ class Query:
             return {"code:" + self.qualified.casefold()}
         return set()
 
-    def qualified_evidence(self, packet: dict) -> tuple[int, list[dict]]:
+    def qualified_evidence(self, packet: dict, *, case_sensitive: bool = True) -> tuple[int, list[dict]]:
         """Буквальный источник, имя без окончания, затем упоминания по одному."""
         observations = packet["evidence"]
-        for level, source in ((4, self.query), (3, self.qualified)):
+        for level, source in ((5, self.query), (4, self.qualified)):
             direct = [obs for obs in observations if obs["source"] == source]
             if direct:
                 return level, direct
@@ -442,13 +496,14 @@ class Query:
                 named[level, bool(levels)].append(obs)
         if named:
             best = max(named)
-            return best[0], named[best]
+            return best[0], [] if case_sensitive and best[0] == 1 else named[best]
         # Если метод известен только из заголовка, допустимы общие замеры
         # этой задачи, но не замеры, явно подписанные другим методом.
         task = packet["task"]
         title = self._mention_levels(task["title"], task["objective"])
         if title and 0 not in title:
-            return max(title), generic
+            level = max(title)
+            return level, [] if case_sensitive and level == 1 else generic
         return 0, []
 
     def named_evidence(self, packet: dict) -> list[dict]:
@@ -469,8 +524,12 @@ class Query:
 
     def matches(self, keys: set[str], similarity: float | None, packet: dict | None = None) -> bool:
         if self.qualified and packet is not None and self.check_variant(keys):
+            if self.component and self.terms.keys().isdisjoint(keys):
+                return False
             if "code:" + self.qualified.casefold() in document(packet, tokens=self._qualified_tokens)[0]:
                 return True
+            if self.component:
+                return False
         if similarity is not None:  # Уже прошла порог Similarities для всего пространства.
             return True
         if not self.require_match:

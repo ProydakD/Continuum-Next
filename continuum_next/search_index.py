@@ -21,8 +21,8 @@ _TRACKED = ("events", "search_snapshots", "search_terms")
 _TRIGGERS = {f"search_v1_{table}_{op}": (table, op)
              for table in _TRACKED for op in ("insert", "update", "delete")}
 _OBJECTS = (*_TRIGGERS, "search_dirty", "search_snapshots", "search_terms", "search_by_task",
-            "search_v8_writer")
-_COMPLETE = ":complete:v8"  # Сохраняет $ и _ на границах компонентов имени.
+            "search_v9_writer")
+_COMPLETE = ":complete:v9"  # Целые JS-имена, включая Unicode и вызовы без владельца.
 
 
 def installed(conn: sqlite3.Connection) -> bool:
@@ -54,12 +54,12 @@ def ensure_schema(conn: sqlite3.Connection) -> None:
         mark = "".join(f"INSERT INTO search_dirty VALUES({s}.workspace,{s}.task_id) "
                        "ON CONFLICT DO NOTHING;" for s in sides)
         conn.execute(f"CREATE TRIGGER IF NOT EXISTS {name} AFTER {op} ON {table} BEGIN {mark} END")
-    # Клиент v7 снимает обычную отметку задачи даже при записи термов v7
-    # поверх v8. Снять вторую отметку может только запись этой задачи в v8.
-    conn.execute("""CREATE TRIGGER IF NOT EXISTS search_v8_writer AFTER INSERT ON search_snapshots
-        WHEN EXISTS (SELECT 1 FROM search_dirty WHERE workspace=NEW.workspace AND task_id=':complete:v8')
+    # Старые клиенты снимают обычную отметку задачи после записи своих термов.
+    # Снять вторую отметку может только запись этой задачи в v9.
+    conn.execute("""CREATE TRIGGER IF NOT EXISTS search_v9_writer AFTER INSERT ON search_snapshots
+        WHEN EXISTS (SELECT 1 FROM search_dirty WHERE workspace=NEW.workspace AND task_id=':complete:v9')
         BEGIN
-            INSERT INTO search_dirty VALUES(NEW.workspace, ':v8:' || NEW.task_id) ON CONFLICT DO NOTHING;
+            INSERT INTO search_dirty VALUES(NEW.workspace, ':v9:' || NEW.task_id) ON CONFLICT DO NOTHING;
         END""")
     conn.execute("INSERT OR IGNORE INTO search_dirty SELECT DISTINCT workspace, task_id FROM events")
 
@@ -174,7 +174,7 @@ def update(conn: sqlite3.Connection, packet: dict) -> int:
     conn.executemany("INSERT OR REPLACE INTO search_terms VALUES(?,?,?,?)", (
         (workspace, key, task_id, key in title) for key in sorted(keys) if before.get(key) != (key in title)))
     conn.execute("DELETE FROM search_dirty WHERE workspace=? AND task_id IN (?,?)",
-                 (workspace, task_id, ":v8:" + task_id))
+                 (workspace, task_id, ":v9:" + task_id))
     # И в обратную сторону: клиент старой версии должен перейти на журнал.
     conn.execute("DELETE FROM search_dirty WHERE workspace=? AND task_id GLOB ':complete:*' AND task_id<>?",
                  (workspace, _COMPLETE))
@@ -380,9 +380,9 @@ def step_evidence(packet, query, case_sensitive, *, terms=None):
         best = max((level for level, _ in matches), default=-1)
         return best, [obs for level, obs in matches if level == best]
     if single_name(query):
-        terms = terms or Query(query, None, True, require_match=True)
+        terms = terms or Query(query, None, True, require_match=True, for_use=True)
         if terms.qualified:
-            return terms.qualified_evidence(packet)
+            return terms.qualified_evidence(packet, case_sensitive=case_sensitive)
         direct = [obs for obs in packet["evidence"] if obs["source"] == query]
         if direct:
             return 2, direct
@@ -430,7 +430,7 @@ def step_matches(conn, workspace, read, *, query, version, conditions, signals, 
     else:
         explicit = explicit_name(query)
         terms = Query(query, None, True, encoder_dir=None if explicit else encoder_dir,
-                      full_scan=full_scan, require_match=True)
+                      full_scan=full_scan, require_match=True, for_use=True)
         encoder = terms.vectors.info if terms.vectors else None
 
         step_rank = address_rank if single_name(query) else None

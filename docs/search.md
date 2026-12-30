@@ -46,6 +46,14 @@ python @cn --json context "cart.item" --concepts examples/search-concepts.json
 Поиск различает `Order.submit()`, `_Order.submit()`, `Order.submit_()`
 и `Order.submit$()`. Целое имя имеет приоритет перед вариантом написания.
 Кандидат в том же файле с другим именем не подтверждает запрошенный метод.
+При чтении для применения это относится и к отдельным функциям, например
+`drawLine()` и `drawLine$()`. Для простого имени вроде `draw` используйте
+скобки, чтобы отличить вызов от поиска слова. Соединительные символы, включая
+U+200C и U+200D, и комбинируемые знаки остаются частью написанного имени.
+Проверка идёт по символам в записи без приведения к общей форме Unicode.
+Варианты camelCase и snake_case доступны при семантическом поиске.
+Отличие лишь в регистре требует перепроверки, если в `next-step` не задан
+`--ignore-case`. [Правила для имён ECMAScript](https://tc39.es/ecma262/multipage/ecmascript-language-lexical-grammar.html#sec-names-and-keywords)
 
 ```powershell
 python @cn --strict --json context "trading/lots/readReserve.ts" --version v9 --conditions unit --for-use --require-match --require-origin
@@ -176,7 +184,7 @@ python @cn --encoder-dir $encoder mcp-config
 
 ## Что делает индекс
 
-Клиент 2.13.1 использует индекс v8. При чтении базы 2.13.0 до перестройки
+Клиент 2.13.1 использует индекс v9. При чтении базы 2.13.0 до перестройки
 работает полный обход журнала, а `status` показывает `index_ready=false`.
 После обновления записывающих клиентов выполните `reindex --staged` в каждом
 пространстве. Передайте прежний `--encoder-dir`, если используете модель.

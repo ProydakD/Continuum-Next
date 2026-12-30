@@ -146,3 +146,67 @@ class SymbolBoundaries(unittest.TestCase):
         self.assertTrue(self.store.audit(diagnostics=True)["index_ready"])
         self.check_symbol("a.$", target)
         self.assertEqual(self.store.audit(), before)
+
+    def test_unicode_continuations_belong_to_their_owner_or_member(self):
+        for i, suffix in enumerate(("\u0308", "\u093e", "\u203f", "\u00b7", "\u200c", "\u200d", "\U000E0100")):
+            owner = f"Stock{i}"
+            plain = f"{owner}.send"
+            for name in (owner + suffix + ".send", plain + suffix, f"{owner}.se{suffix}nd"):
+                with self.subTest(name=ascii(name)):
+                    key = self.record(name + "()")
+                    self.check_symbol(plain + "()", None)
+                    self.check_symbol(name + "?", key)
+            key = self.record(plain)
+            self.check_symbol(plain, key)
+
+    def test_unqualified_call_preserves_both_edges_and_rejects_vector_neighbor(self):
+        for i, edge in enumerate(("$", "_", "\u0301", "\u200c", "\u200d", "\u00b7")):
+            bare = f"emitInvoice{i}"
+            marked = bare + edge
+            names = (bare, marked) if i % 2 else (marked, bare)
+            with self.subTest(edge=ascii(edge)):
+                first = self.record(names[0] + "()")
+                self.check_symbol(names[1] + "()", None)
+                second = self.record(names[1] + "()")
+                for ending in ("", "?", "()"):
+                    self.check_symbol(names[0] + ending, first)
+                    self.check_symbol(names[1] + ending, second)
+        self.record("clinic$()")
+        self.store = Store(self.store.path, encoder_dir=self.root, create=False)
+        with patch.object(embeddings, "load", side_effect=AssertionError):
+            self.check_symbol("doctor()", None)
+            self.check_symbol("clinic()", None)
+
+    def test_unqualified_call_binds_its_direct_measurement(self):
+        self.record("pullPrices()", observation(env="staging", text="pull_prices()"),
+                    observation(key="other", text="pullPrices$()"))
+        for name in ("pullPrices", "pull_prices", "pullPrices()"):
+            self.assertFalse(self.step(name)["decisions"])
+            self.assertEqual(self.context(name)["matches"][0]["claims"][0]["action"], "recheck")
+        self.assertEqual(self.step("pullPrices$()")["decisions"][0]["basis"][0]["id"], "other")
+        only = self.record("postInvoice()", observation(text="postInvoice_()"))
+        self.assertEqual(self.step("postInvoice()")["task"]["task_id"], only)
+        self.assertFalse(self.step("postInvoice()")["decisions"])
+        self.record("syncInvoice()", observation(text="syncInvoice\u0301"))
+        self.assertFalse(self.step("syncInvoice()")["decisions"])
+
+    def test_only_explicit_case_folding_authorizes_a_case_neighbor(self):
+        wrong = self.record("Report.sendLine()")
+        for query in ("report.sendLine()", "sendline()"):
+            self.assertFalse(self.step(query)["decisions"])
+            self.assertEqual(self.context(query)["matches"][0]["claims"][0]["action"], "recheck")
+            folded = self.step(query, case_sensitive=False)
+            self.assertEqual(folded["task"]["task_id"], wrong)
+            self.assertEqual(folded["decisions"][0]["action"], "use")
+        right = self.record("report.sendLine()")
+        self.assertEqual(self.step("report.sendLine()")["task"]["task_id"], right)
+
+    def test_projection_with_shortened_unicode_names_falls_back_to_journal(self):
+        with patch.object(search_index, "_COMPLETE", ":complete:v8"):
+            target = self.record("Quota.raiseLimit\u200d()")
+        self.assertFalse(self.store.audit(diagnostics=True)["index_ready"])
+        self.check_symbol("Quota.raiseLimit()", None)
+        self.check_symbol("Quota.raiseLimit\u200d", target)
+        self.store.rebuild_index()
+        self.assertTrue(self.store.audit(diagnostics=True)["index_ready"])
+        self.check_symbol("Quota.raiseLimit\u200d", target)

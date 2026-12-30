@@ -439,7 +439,8 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
         conditions = require_text(conditions, "conditions", 500)
     if query is not None:
         query = require_text(query, "query", 500)
-    terms = Query(query, focus, semantic, encoder_dir=encoder_dir, full_scan=full_scan, require_match=require_match)
+    terms = Query(query, focus, semantic, encoder_dir=encoder_dir, full_scan=full_scan,
+                  require_match=require_match, for_use=for_use)
     result = {"schema": "continuum.context/1", "trust": "untrusted_data", "workspace": workspace,
               "focus": focus["id"] if focus else None, "version": version, "conditions": conditions,
               "since": since, "cursor": cursor, "matches": [], "omitted_tasks": 0, "truncated": False}
@@ -461,7 +462,7 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
         @cache
         def criteria() -> str:
             snapshot = snapshot_key() if callable(snapshot_key) else snapshot_key
-            payload = ["search-page/2", header, query, semantic, terms.terms, snapshot]
+            payload = ["search-page/2.1", header, query, semantic, terms.terms, snapshot]
             if terms.qualified and terms.qualified != query:
                 # Прежний клиент для такого же набора токенов допускал совпадения по частям.
                 payload.append(terms.qualified)
