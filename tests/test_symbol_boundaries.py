@@ -356,3 +356,22 @@ class SymbolBoundaries(unittest.TestCase):
         cards = self.context(symbol)["matches"]
         allowed = [row["text"] for card in cards for row in card["claims"] if row["action"] == "use"]
         self.assertEqual(allowed, [symbol + " returns ok"])
+
+    def test_conflict_for_a_saved_value_is_independent_of_statement_punctuation(self):
+        for i, expression in enumerate(("verify(actual, 'error');", "verify('error', actual) // result",
+                                        "verify($value, 'error')", "verify(actual, 'error')")):
+            method = f"Task{i}.readFlag()"
+            claim = method + " returned ok"
+            direct = "verify(" + method + ", 'ok')"
+            self.record(method, observation(text=direct), text=claim)
+            for primary in ("verify(actual, 'ok');", direct):
+                with self.subTest(expression=expression, primary=primary):
+                    key = self.record(method, observation(text=primary),
+                                      observation(key="other", text=expression, stance="contradicts"), text=claim)
+                    step = self.step(method)
+                    self.assertEqual(step["task"]["task_id"], key)
+                    self.assertFalse(step["decisions"])
+                    self.assertIn("contested", step["warnings"][0]["reasons"])
+                    card = self.context(method)["matches"][0]
+                    self.assertEqual(card["task_id"], key)
+                    self.assertEqual(card["claims"][0]["action"], "recheck")

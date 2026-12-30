@@ -118,11 +118,13 @@ def _path_part(text: str, match: re.Match) -> bool:
 
 def _checks_value(text: str) -> bool:
     """Одиночная проверка ранее полученного значения, например check(actual, expected)."""
-    _, _, arguments = text.partition("(")
-    if "(" in arguments or not arguments.rstrip().endswith(")"):
+    _, _, tail = text.partition("(")
+    arguments, closed, _ = tail.partition(")")
+    if not closed or "(" in arguments:
         return False
-    value, comma, _ = arguments.partition(",")
-    return bool(comma) and value.strip().isidentifier()
+    # Имя может стоять с любой стороны сравнения. Точка с запятой
+    # и пояснение за закрывающей скобкой к аргументам не относятся.
+    return any(value.strip().replace("$", "_").isidentifier() for value in arguments.split(","))
 
 
 def _function_mentions(text: str, *, bare_only: bool):
@@ -542,6 +544,14 @@ class Query:
             return {"code:" + self.qualified.casefold()}
         return set()
 
+    def _observation_levels(self, obs: dict, anchor: int, *, explicit: bool) -> set[int]:
+        # Проверка переменной получает адрес от своего вывода. Сам адрес
+        # источника и соседние имена в тексте сохраняют приоритет.
+        levels = self._mention_levels(obs["id"], obs["source"], anchor=anchor)
+        levels.update(self._mention_levels(obs["text"], anchor=anchor,
+                                           value_check=explicit and _checks_value(obs["text"])))
+        return levels
+
     def qualified_evidence(self, packet: dict, *, case_sensitive: bool = True) -> tuple[int, list[dict]]:
         """Буквальный источник, имя без окончания, затем упоминания по одному."""
         observations = packet["evidence"]
@@ -561,11 +571,7 @@ class Query:
             claim = claims[obs["claim"]]
             explicit = bool(claim) and 0 not in claim
             anchor = max(claim) if explicit else subject
-            # Проверка переменной получает адрес от своего вывода. Сам адрес
-            # источника и соседние имена в тексте сохраняют приоритет.
-            levels = self._mention_levels(obs["id"], obs["source"], anchor=anchor)
-            levels.update(self._mention_levels(obs["text"], anchor=anchor,
-                                               value_check=explicit and _checks_value(obs["text"])))
+            levels = self._observation_levels(obs, anchor, explicit=explicit)
             mentions = [group for group in (levels, claim) if group]
             if not mentions:
                 generic.append(obs)
