@@ -430,9 +430,12 @@ def step_matches(conn, workspace, read, *, query, version, conditions, case_sens
             if not case_sensitive:
                 tokens.update("fold:" + name.casefold() for name in terms.paths)
             placeholders = ",".join("?" for _ in tokens)
-            ids = (row[0] for row in conn.execute(
-                f"SELECT DISTINCT task_id FROM search_terms WHERE workspace=? AND token IN ({placeholders})",
-                (workspace, *tokens)))
+            # DISTINCT здесь может заставить SQLite пройти все термы по search_by_task.
+            # Объединяем только совпадения разных написаний пути до загрузки задач.
+            rows = conn.execute(
+                f"SELECT task_id FROM search_terms WHERE workspace=? AND token IN ({placeholders})",
+                (workspace, *tokens))
+            ids = dict.fromkeys(row[0] for row in rows)
         else:
             ids, _, _ = _postings(conn, workspace, terms, None, version, load, refresh, for_use=True)
         best = None

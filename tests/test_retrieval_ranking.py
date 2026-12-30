@@ -1,5 +1,6 @@
 """Поиск пригодного основания до ограничения выдачи, по индексу и по журналу."""
 import asyncio
+from contextlib import nullcontext
 import importlib.util
 import json
 import os
@@ -269,6 +270,33 @@ class RetrievalRanking(unittest.TestCase):
             first = self.store.recall(SOURCE, include_archive=False, **STRICT)["current"]
         self.assertEqual(first["matches"][0]["task_id"], winner)
         self.assertEqual(snapshots.call_count, 1)
+
+    def test_exact_step_sql_cost_does_not_scale_with_unrelated_terms(self):
+        winner = self.record("Daily")
+
+        def measure(conn):
+            steps = 0
+
+            def progress():
+                nonlocal steps
+                steps += 1
+                return 0
+
+            conn.set_progress_handler(progress, 1)
+            try:
+                for sensitive in (True, False):
+                    step = self.store.next_step(self.ws, query=SOURCE, case_sensitive=sensitive, **TARGET)
+                    self.assertEqual(step["task"]["task_id"], winner)
+                    self.assertEqual(step["other_matches"], 0)
+            finally:
+                conn.set_progress_handler(None, 0)
+            return steps
+
+        with self.store._tx(write=True) as db, patch.object(self.store, "_tx", return_value=nullcontext(db)):
+            before = measure(db)
+            for n in range(20):
+                self.record("Unrelated", sample(source=f"details/misc{n}.csv"))
+            self.assertLess(measure(db), 2 * before)
 
     @unittest.skipUnless(importlib.util.find_spec("mcp"), "optional mcp extra not installed")
     def test_explanation_and_target_only_over_stdio_and_cli(self):
