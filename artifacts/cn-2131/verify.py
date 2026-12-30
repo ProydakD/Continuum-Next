@@ -58,8 +58,8 @@ def acceptance(archive, reader):
         check(f"OK (skipped={skips})" in log, source)
         check(log.count("... skipped") == skips, source)
         counts.add(int(re.search(r"^Ran (\d+) tests", log, re.M)[1]))
-    check(counts == {936}, "test count")
-    for run, count in (("regress-" + reader, 68), ("interop-interop", 1)):
+    check(counts == {940}, "test count")
+    for run, count in (("regress-" + reader, 72), ("interop-interop", 1)):
         log = archive.read(f"runs/{run}.log").decode()
         check(f"Ran {count} test" in log and re.search(r"^OK\r?$", log, re.M), run)
     for run in ("unit-py311", "unit-py313", "source-py313", "wheel-py311", "interop-interop",
@@ -86,6 +86,10 @@ def independent(reports, info):
         result = read(prefix + name)
         check(result["version"] == info["version"] and not result["failures"], name)
         check(result["summary"] == {"checks": count, "failed": 0, "code": 0}, name)
+    for test, field, count in (("patch", "cases", 88), ("one-patch", "tests", 16)):
+        controls = read(prefix + f"corrections/{test}.json")
+        check(controls["summary"][field] == len(controls["cases"]) == count, test)
+        check(controls["summary"]["failed"] == controls["summary"]["code"] == 0, test)
     for name in ("spacing", "primitives"):
         result = read(prefix + name + ".json")
         failed = [case for case in result["cases"] if not case["passed"]]
@@ -100,6 +104,8 @@ def independent(reports, info):
     result = read(f"08/{suffix}/review08-2.13.1.json")
     check(result["exit"] == 0 and not result["failed"] and len(result["checks"]) == 121, "08")
     check(all(r["passed"] for r in result["checks"]), "F4-F6")
+    focused = read(f"08/{suffix}/focus-{info['source'][:8]}-repeat.json")
+    check(focused["exit"] == 0 and not focused["failed"] and len(focused["checks"]) == 16, "focus profiles")
     old = read(f"09/{suffix}/matrix.json")["artifacts"]["2.13.1"]["modules_sha256"]
     for name, count in (("matrix", 17), ("wheel-matrix", 17), ("projection", 12)):
         result = read(f"09/{suffix}/{name}.json")
@@ -110,7 +116,10 @@ def independent(reports, info):
         if name == "wheel-matrix":
             check(focus["wheel_sha256"] == info["wheel_sha256"], name)
     for py in ("py311", "py313"):
-        base = f"17/distribution-2131f/run-2131f-{py}/"
+        base = f"17/distribution-2131g/run-2131g-{py}/"
+        focused = read(base + "focused-sources.json")
+        check(focused["exit_code"] == focused["skipped"] == 0 and focused["run"] == 6, "focused " + py)
+        check(focused["wheel_sha256"] == info["wheel_sha256"] and focused["cursor"] == "search-page/2.3", py)
         for name, count in (("distribution", 13), ("upgrade", 35)):
             result = read(base + name + ".json")
             check(result["exit_code"] == 0 and len(result["commands"]) == count, name)
@@ -128,6 +137,24 @@ def independent(reports, info):
     prefix = "18/" + suffix + "/"
     identity = read(prefix + "source-check.json")
     check(identity["source"] == info["source"] and identity["wheel_sha256"] == info["wheel_sha256"], "18")
+    for version in ("311", "313"):
+        boundary = read(prefix + f"extra/addresses-{version}.json")
+        check(boundary["digest"] == info["wheel_sha256"] and len(boundary["cases"]) == 54, version)
+        check(all(c["ok"] and c["same_scan"] and c["same_pages"] for c in boundary["cases"]), "addresses")
+        check(all(row["code"] == 0 for row in read(prefix + f"extra/cursor-{version}.json")["commands"]), "cursor")
+        for category, count in (("path", 78), ("split", 8)):
+            raw = read(prefix + f"extra/{category}-patch-{version}.json")
+            check(raw["digest"] == info["wheel_sha256"] and raw["audit_unchanged"], category)
+            probes = [case for group in raw["groups"].values() for case in group]
+            check(len(probes) == count and all(c["same_pages"] and c["same_scan"] for c in probes), category)
+            if category == "path":
+                check(sum(len(c["pages"]) for c in probes) == 129, "focus pages")
+                for case in probes:
+                    chosen = {card["id"] for card in case["context"]
+                              if any(row["action"] == "use" for row in card["claims"])}
+                    check(chosen == set(case["expected"]) and not case["old_text"], case["name"])
+    focus = read(prefix + "focus.json")[info["source"][:8]]
+    check(not focus["focus"]["discrepancies"] and not focus["split"]["discrepancies"], "focus context")
     counts = read(prefix + "counts.json")
     for name, count in (("edge_matrix", 504), ("relations", 376), ("calls", 136), ("statements", 16),
                         ("conflict", 12), ("warning", 32), ("budget", 106), ("owners", 28)):
@@ -145,8 +172,8 @@ def independent(reports, info):
             check(all(r["passed"] for r in cases), name)
     for name, row in counts.items():
         check(not any(v for k, v in row.items() if k not in {"requests", "no_full_name"}), name)
-    original = read("onnx/patch6/2.13.0.json")
-    current = read("onnx/patch6/2.13.1.json")
+    original = read("onnx/patch7/2.13.0.json")
+    current = read("onnx/patch7/2.13.1.json")
     check(original["input_sha256"] == current["input_sha256"] and original["audit"] == current["audit"], "ONNX input")
     check(original["correct"] == 32 and current["correct"] == len(current["cases"]) == 39, "ONNX")
     check(all(r["passed"] and r["full_scan_equal"] for r in current["cases"]), "ONNX scan")
