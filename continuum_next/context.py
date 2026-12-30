@@ -27,6 +27,13 @@ _PAGE_PLACEHOLDER = "0" * 32 + "." + "0" * 64
 PAGE_OVERHEAD = _size({"next_page": _PAGE_PLACEHOLDER}) - 1  # поле с запятой, без скобок
 
 
+def check_evidence_mode(mode: str, *, for_use: bool) -> None:
+    if not isinstance(mode, str) or mode not in ("full", "refs"):
+        raise ValueError("evidence_mode must be full or refs")
+    if mode == "refs" and for_use is not True:
+        raise ValueError("evidence_mode=refs requires for_use=true (--for-use)")
+
+
 def _fields(row: dict, *names: str) -> dict:
     return {name: row[name] for name in names if name in row and row[name] is not None}
 
@@ -78,7 +85,7 @@ def _changes(packet: dict) -> dict:
     return changes
 
 
-def _claim_rows(packet: dict, version: str | None, conditions: str | None, for_use: bool, *,
+def _claim_rows(packet: dict, version: str | None, conditions: str | None, for_use: bool, *, evidence_mode: str,
                 strict: bool = False, signals=(), origin_guard: Callable | None = None) -> dict:
     decisions = evaluate(packet, version=version, conditions=conditions, strict=strict, signals=signals)
     if origin_guard is not None:
@@ -128,6 +135,9 @@ def _claim_rows(packet: dict, version: str | None, conditions: str | None, for_u
                 if not row["usable"] or not item["active"]:
                     for field in ("text", "withdrawal", "actor"):
                         item.pop(field, None)
+                elif evidence_mode == "refs":
+                    del item["text"]
+                    item["text_omitted"] = True
                 if "verification" in item:
                     item["verification"] = _fields(item["verification"], "number", "revision", "verdict",
                                                    "target", "conditions", "version", "sha256", "pending")
@@ -174,11 +184,11 @@ def _closure(key: str, rows: dict, alternatives: dict, seen: set[str],
 
 
 def _card(match: tuple, version: str | None, conditions: str | None, budget: int, for_use: bool,
-          origin_guard: Callable | None = None) -> dict | None:
+          origin_guard: Callable | None, evidence_mode: str) -> dict | None:
     _, packet, relation, fit, hits, terms, similarity = match
     task = packet["task"]
-    rows = _claim_rows(packet, version, conditions, for_use, strict=packet.get("_strict", False),
-                       signals=packet.get("_signals", ()), origin_guard=origin_guard)
+    rows = _claim_rows(packet, version, conditions, for_use, evidence_mode=evidence_mode,
+                       strict=packet.get("_strict", False), signals=packet.get("_signals", ()), origin_guard=origin_guard)
     attempts = [] if for_use else _attempts(packet, version, conditions, terms)
     card = {"task_id": task["id"], "title": task["title"], "revision": task["revision"], "head": task["head"],
             "status": task["status"], "version": task.get("version"), "relation": relation, "version_fit": fit,
@@ -279,6 +289,10 @@ def _card(match: tuple, version: str | None, conditions: str | None, budget: int
     if "rule" in task and "rule" in seen and (not for_use or rows["rule"]["usable"]):
         minimal = card["rule"]
         card["rule"] = {**task["rule"], **_fields(rows["rule"], "state", "usable", "origin_issue")}
+        if evidence_mode == "refs":
+            # У правила причина публикации дублирует текст наблюдения primary.
+            del card["rule"]["reason"]
+            card["rule"]["reason_omitted"] = True
         if _size(card) > budget:
             card["rule"] = minimal
             card["truncated"] = True
@@ -339,7 +353,8 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
              encoder_dir: str | Path | None = None, full_scan: bool = False,
              for_use: bool = False, fit_compact: bool = False, page: str | None = None,
              shortlist: Shortlist | None = None, snapshot_key: SnapshotKey | None = None,
-             origin_guard: Callable | None = None, require_match: bool = False) -> dict:
+             origin_guard: Callable | None = None, require_match: bool = False, evidence_mode: str = "full") -> dict:
+    check_evidence_mode(evidence_mode, for_use=for_use)
     if type(limit) is not int or not 1 <= limit <= 20:
         raise ValueError("limit must be 1..20")
     if type(max_bytes) is not int or not 2048 <= max_bytes <= 262144:
@@ -360,6 +375,8 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
               "since": since, "cursor": cursor, "matches": [], "omitted_tasks": 0, "truncated": False}
     if for_use:
         result["for_use"] = True
+    if evidence_mode == "refs":
+        result["evidence_mode"] = evidence_mode
     if notices is not None:
         result["watch"] = notices
     if terms.vectors:
@@ -420,7 +437,7 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
             # Резервируем место под маркер ровно той же длины до отбора карточек.
             page["next_page"] = _PAGE_PLACEHOLDER
         for match in ranked:
-            card = _card(match, version, conditions, capacity - _size(page) - 1, for_use, origin_guard)
+            card = _card(match, version, conditions, capacity - _size(page) - 1, for_use, origin_guard, evidence_mode)
             if card is None:
                 break
             page["matches"].append(card)

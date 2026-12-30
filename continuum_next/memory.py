@@ -10,7 +10,7 @@ import re
 import sqlite3
 
 from .applicability import flag
-from .context import PAGE_OVERHEAD
+from .context import PAGE_OVERHEAD, check_evidence_mode
 from .ledger import CORRECTION_PREFIX, REPLACEMENT_PREFIX, Ledger, canonical, identifier, require_text
 from .privacy import contains_secret
 from .projects import Project
@@ -335,9 +335,10 @@ class ProjectStore(Store):
 
     def recall(self, query: str, *, limit: int = 5, conditions: str | None = None, version: str | None = None,
                include_archive: bool = True, strict: bool = False, require_origin: bool = False,
-               require_match: bool = False, page: str | None = None) -> dict:
+               require_match: bool = False, page: str | None = None, evidence_mode: str = "full") -> dict:
         """Продолжение относится только к текущей памяти. Архив опрашивается на первой странице."""
         query = require_text(query, "query", 250)
+        check_evidence_mode(evidence_mode, for_use=True)
         if type(limit) is not int or not 1 <= limit <= 5:
             raise ValueError("expected limit 1..5")
         _check_private(query)
@@ -360,7 +361,7 @@ class ProjectStore(Store):
         active = reader.context(query, self.project.workspace, version=version, conditions=conditions,
                                 for_use=True, semantic=True, limit=limit, max_bytes=budget, page=page,
                                 strict=strict, require_origin=require_origin, require_match=require_match,
-                                _encoder_warnings=warnings)
+                                evidence_mode=evidence_mode, _encoder_warnings=warnings)
         if warnings and active.get("next_page"):
             active["next_page"] = _FALLBACK_PAGE + active["next_page"]
         project = {**self.project.describe(), "strict": strict or self.strict}

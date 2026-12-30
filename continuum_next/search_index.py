@@ -457,7 +457,7 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
             notices: dict | None = None, encoder_dir: str | Path | None = None,
             guard: Callable[[dict], None] | None = None, for_use: bool = False, fit_compact: bool = False,
             page: str | None = None, snapshot_key: SnapshotKey | None = None,
-            origin_guard: Callable | None = None, require_match: bool = False) -> dict:
+            origin_guard: Callable | None = None, require_match: bool = False, evidence_mode: str = "full") -> dict:
     if type(full_scan) is not bool:
         raise ValueError("full_scan must be boolean")
     if type(for_use) is not bool:
@@ -508,7 +508,7 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
                         limit=limit, max_bytes=max_bytes, since=since, semantic=semantic, notices=notices,
                         encoder_dir=encoder_dir, full_scan=full_scan, for_use=for_use,
                         shortlist=shortlist, fit_compact=fit_compact, page=page, snapshot_key=snapshot_key,
-                        origin_guard=origin_guard, require_match=require_match)
+                        origin_guard=origin_guard, require_match=require_match, evidence_mode=evidence_mode)
 
     if not full_scan and _ready(conn, workspace):
         try:

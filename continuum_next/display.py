@@ -50,7 +50,9 @@ def render_context(result: dict) -> str:
     if result.get("version") or result.get("conditions"):
         lines.append(f"Цель: проект {result.get('version') or 'не задан'} · "
                      f"условия {result.get('conditions') or 'не заданы'}")
-    if result.get("for_use"):
+    if result.get("evidence_mode") == "refs":
+        lines.append("Для применения показаны доступные выводы и ссылки на наблюдения без цитат.")
+    elif result.get("for_use"):
         lines.append("Для применения: показаны тексты только доступных выводов и оснований. "
                      "Для расследования откройте обычный context.")
     if "match_status" in result:
@@ -76,8 +78,12 @@ def render_context(result: dict) -> str:
             if card.get("completion"):
                 lines.append("Сдача: " + ("проверено" if card["completion"] == "verified" else "без подтверждения"))
         if rule := card.get("rule"):
-            detail = (f"{rule['scope']} · причина: {rule['reason']}" if "reason" in rule
-                      else f"подробности: show {card['task_id']}")
+            if rule.get("reason_omitted"):
+                detail = rule["scope"]
+            elif "reason" in rule:
+                detail = f"{rule['scope']} · причина: {rule['reason']}"
+            else:
+                detail = f"подробности: show {card['task_id']}"
             lines.append(f"Правило {rule['key']} · {rule['state']} · {detail}")
             if issue := rule.get("origin_issue"):
                 lines.append(f"Цепочка нарушена: {issue['task_id']} / {issue['claim']} · {issue['reason']}")
@@ -105,6 +111,7 @@ def render_context(result: dict) -> str:
             for name in ("claims", "evidence", "verifications", "withdrawn", "experiments", "attempts"):
                 if name in changes:
                     lines.append(f"  {name} ({changes[name + '_count']}): " + ", ".join(changes[name]))
+        quotes_omitted = False
         for claim in card["claims"]:
             state = "доступно" if claim["usable"] else "не принимать: " + ", ".join(claim["reasons"])
             lines.append(f"  {claim['id']} [{state}] {claim.get('text', claim.get('action', ''))}")
@@ -115,6 +122,8 @@ def render_context(result: dict) -> str:
             if claim.get("test"):
                 lines.append("    Проверка: " + claim["test"])
             for obs in claim["evidence"]:
+                if obs.get("text_omitted"):
+                    quotes_omitted = True
                 flag = "+" if obs["stance"] == "supports" else "−"
                 if not obs["active"]:
                     flag += " неактивно"
@@ -134,8 +143,10 @@ def render_context(result: dict) -> str:
             lines.append(f"    Условия повтора: {attempt['retry_when']}")
             if "source_state" in attempt:
                 lines.append(f"    Основание: {attempt.get('evidence_id', attempt['source'])} · {attempt['source_state']}")
-        if card["omitted_claims"] or card["omitted_attempts"]:
+        omitted = card["omitted_claims"] or card["omitted_attempts"]
+        if omitted:
             lines.append(f"  Не вошло: выводов {card['omitted_claims']}, попыток {card['omitted_attempts']}.")
+        if quotes_omitted or omitted:
             lines.append(f"  История без текущей сверки: show {card['task_id']} --at {card['revision']}")
     if result["omitted_tasks"]:
         lines.append(f"\nНе вошло задач: {result['omitted_tasks']}.")

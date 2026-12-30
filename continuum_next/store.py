@@ -745,7 +745,8 @@ class Store:
                 max_bytes: int = 24576, since: int | None = None, semantic: bool | list[list[str]] = False,
                 full_scan: bool = False, for_use: bool = False, fit_compact: bool = False,
                 page: str | None = None, strict: bool = False, require_origin: bool = False,
-                require_match: bool = False, _encoder_warnings: list[str] | None = None) -> dict:
+                require_match: bool = False, evidence_mode: str = "full",
+                _encoder_warnings: list[str] | None = None) -> dict:
         """Срез из одной транзакции. Внешние локальные сверки — только с явным манифестом."""
         workspace = self._validate_workspace(workspace)
         strict = applicability.flag(strict) or self.strict
@@ -785,7 +786,7 @@ class Store:
                     limit=limit, max_bytes=max_bytes, since=since, semantic=semantic, full_scan=full_scan,
                     refresh=refresh, notices=notices, snapshot_key=snapshot_key, encoder_dir=encoder_dir,
                     guard=guard, origin_guard=check_origin, require_match=require_match,
-                    for_use=for_use, fit_compact=fit_compact, page=page)
+                    for_use=for_use, fit_compact=fit_compact, page=page, evidence_mode=evidence_mode)
 
             # Только recall разрешает резервный поиск в том же снимке.
             try:

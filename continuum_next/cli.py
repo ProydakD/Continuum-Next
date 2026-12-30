@@ -108,6 +108,8 @@ def parser() -> argparse.ArgumentParser:
     ctx.add_argument("--for-use", action="store_true",
                      help="для применения: скрыть тексты неприменимых выводов и непроверенные заметки")
     for search in (ctx, recall):
+        search.add_argument("--evidence-mode", choices=("full", "refs"), default="full",
+                            help="refs оставляет ссылки на наблюдения без цитат в recall и context --for-use")
         search.add_argument("--require-origin", action="store_true", help="проверить всю цепочку публикации")
         search.add_argument("--require-match", action="store_true", help="не выдавать слабые совпадения")
     diff = sub.add_parser("task-diff", help="сравнить два исторических состояния одной задачи")
@@ -373,7 +375,7 @@ def execute(args: argparse.Namespace) -> dict | None:
         store = ProjectStore(project, actor=args.actor, encoder_dir=args.encoder_dir, lazy=cmd != "init", **options)
         if cmd == "recall":
             return store.recall(args.query, version=args.version, conditions=args.conditions,
-                                limit=args.limit, include_archive=not args.no_archive,
+                                limit=args.limit, include_archive=not args.no_archive, evidence_mode=args.evidence_mode,
                                 require_origin=args.require_origin, require_match=args.require_match, page=args.page)
         if cmd in ("remember", "correct-note"):
             note = dict(title=args.title, text=args.text, observation=args.observation, source=args.source,
@@ -408,7 +410,7 @@ def execute(args: argparse.Namespace) -> dict | None:
         context = store.context(args.query, ws, task_id=args.task, version=args.version, conditions=args.conditions,
                                 limit=args.limit, max_bytes=args.max_bytes, since=args.since,
                                 semantic=project_cli.semantic(args), full_scan=args.full_scan, for_use=args.for_use,
-                                fit_compact=args.fit_compact, page=args.page,
+                                fit_compact=args.fit_compact, page=args.page, evidence_mode=args.evidence_mode,
                                 require_origin=args.require_origin, require_match=args.require_match)
         return compact_context(context) if args.compact and not args.fit_compact else context
     if cmd == "task-diff":

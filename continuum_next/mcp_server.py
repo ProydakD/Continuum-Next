@@ -33,6 +33,7 @@ Digest = Annotated[str, Field(pattern="^[a-f0-9]{64}$")]
 Amount = Annotated[StrictInt, Field(ge=0, le=1_000_000_000)]
 Risk = Annotated[StrictInt, Field(ge=0, le=5)]
 Verdict = Literal["checked", "invalidated", "unavailable"]
+EvidenceMode = Literal["full", "refs"]
 Aliases = Annotated[list[Annotated[list[Annotated[StrictStr, Field(min_length=1, max_length=64)]],
                                    Field(min_length=2, max_length=16)]], Field(min_length=1, max_length=64)]
 
@@ -390,7 +391,8 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                           for_use: StrictBool = False, fit_compact: StrictBool = False,
                           strict: StrictBool = False, review_scope: Short | None = None,
                           page: Annotated[str, Field(min_length=1, max_length=97)] | None = None,
-                          require_origin: StrictBool = False, require_match: StrictBool = False) -> dict[str, Any]:
+                          require_origin: StrictBool = False, require_match: StrictBool = False,
+                          evidence_mode: EvidenceMode = "full") -> dict[str, Any]:
         """Find work by keywords or task and explicit links. Compare a previous cursor via since.
         For more tasks use page="first", then pass next_page unchanged with the same search until null.
         If the snapshot changes, restart. For missing records inside a task use handoff, not next_page.
@@ -398,6 +400,8 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
         With fit_compact=true, try to add more records within max_bytes using the same compact format.
         Check usable, reasons, source versions, attempt guidance and omissions; use handoff for full records.
         for_use=true omits free-form task text, attempts and unusable answers; follow action=use/recheck/exclude.
+        With for_use=true, evidence_mode="refs" keeps observation metadata and marks omitted quotes with
+        text_omitted. Keep the mode across pages. Read quotes via handoff at the same revision and watch digest.
         require_match filters weak hits before paging; a matched exact source can still need rechecking.
         require_origin checks copied rules back to the source at the target version and conditions.
         Keep both flags unchanged across pages.
@@ -407,7 +411,7 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
         context = view.context(query, workspace, task_id=task_id, version=version, conditions=conditions, strict=strict,
                                 limit=limit, since=since, max_bytes=max_bytes, semantic=semantic, for_use=for_use,
                                 fit_compact=fit_compact, page=page, require_origin=require_origin,
-                                require_match=require_match)
+                                require_match=require_match, evidence_mode=evidence_mode)
         return compact_context(context) if compact and not fit_compact else context
 
     @tool(READ)
@@ -743,9 +747,12 @@ def _memory_tools(store: ProjectStore, tool) -> None:
                          include_archive: StrictBool = True, strict: StrictBool = False,
                          review_scope: Short | None = None, require_origin: StrictBool = False,
                          require_match: StrictBool = False,
-                         page: Annotated[str, Field(min_length=1, max_length=101)] | None = None) -> dict[str, Any]:
+                         page: Annotated[str, Field(min_length=1, max_length=101)] | None = None,
+                         evidence_mode: EvidenceMode = "full") -> dict[str, Any]:
         """Start here for project knowledge. Current claims are checked against Git HEAD by default.
         require_match sets current.match_status independently of the archive. Exact sources may be stale.
+        evidence_mode="refs" keeps current observation metadata and marks omitted quotes with text_omitted.
+        Keep the mode across pages. Read quotes via handoff at the same revision and watch digest.
         Set require_origin with conditions and version to check the full publication chain.
         Follow superseded_by with continuum_context(task_id=..., for_use=true) at the same target.
         To page through tasks start with page="first", then repeat recall with page=current.next_page
@@ -756,7 +763,7 @@ def _memory_tools(store: ProjectStore, tool) -> None:
         view = store.with_review_scope(review_scope)
         return _bounded(view.recall(query, limit=limit, conditions=conditions, version=version, strict=strict,
                                      include_archive=include_archive, require_origin=require_origin,
-                                     require_match=require_match, page=page))
+                                     require_match=require_match, page=page, evidence_mode=evidence_mode))
 
     @tool(types.ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=True,
                                 open_world_hint=False))
