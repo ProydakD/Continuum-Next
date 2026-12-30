@@ -12,7 +12,7 @@ import unittest
 
 import continuum_next
 from continuum_next import ConflictError, Store, cli
-from continuum_next.compact import SHARED, compact_context, expand_context
+from continuum_next.compact_sources import SHARED, compact_context, expand_context
 from continuum_next.ledger import canonical
 from continuum_next.memory import ProjectStore
 from continuum_next.projects import resolve_project
@@ -74,8 +74,11 @@ class LinkedReads(unittest.TestCase):
                 shared = self.store.context("Thermostat", self.ws, share_sources=True, **opts)
                 self.assertEqual(shared["schema"], SHARED)
                 self.assertEqual(shared["sources"], [SOURCE])
+                transmitted = canonical(shared)
+                self.assertEqual(expand_context(shared), native)
+                self.assertEqual(canonical(shared), transmitted)
                 self.assertLess(len(canonical(shared).encode()), len(canonical(compact_context(native)).encode()))
-                self.assertEqual(expand_context(json.loads(canonical(shared))), native)
+                self.assertEqual(expand_context(json.loads(transmitted)), native)
                 self.assertEqual(compact_context(native, share_sources=True), shared)
                 self.assertEqual(canonical(native), before)
                 self.assertEqual(len(native["matches"]), 2)

@@ -29,8 +29,10 @@ continuum-next --auto --strict rule-trace latency --version v2 --conditions prod
   При равной длине сервер предпочитает прежний формат.
 * `fit_compact=true` подбирает более полную выдачу в том же бюджете.
   В CLI эти параметры включают компактный JSON. В Python вызовите
-  `continuum_next.compact.expand_context(page)` или
+  `continuum_next.compact_sources.expand_context(page)` или
   `expand_context(reply["current"])` до чтения массива `claims`.
+  Этот декодер принимает обе версии таблицы и обычную форму. Для
+  `continuum_next.compact.expand_context` оставьте `share_sources=false`.
 * Для обхода задач начните с `page="first"`. Переносите `next_page` в `page`,
   сохраняя исходные параметры. Для следующей страницы context разрешено
   менять `limit`, `max_bytes` и `fit_compact`. Продолжение относится к задачам.

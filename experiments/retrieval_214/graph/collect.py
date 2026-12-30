@@ -28,7 +28,11 @@ def load(path):
 
 def context_decoder(repo):
     """Используем клиентскую функцию из проверяемой сборки для её новых таблиц."""
-    spec = spec_from_file_location("continuum_next.bench_compact", repo / "continuum_next" / "compact.py")
+    modules = repo / "continuum_next"
+    codec = modules / "compact_sources.py"
+    if not codec.is_file():
+        codec = modules / "compact.py"
+    spec = spec_from_file_location("continuum_next.bench_compact", codec)
     module = module_from_spec(spec)
     spec.loader.exec_module(module)
     return module.expand_context

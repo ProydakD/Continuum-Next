@@ -9,8 +9,8 @@ from pathlib import Path
 import re
 from typing import Callable, Iterable, NamedTuple
 
-from .compact import compact_context
 from .applicability import evaluate
+from .compact_sources import compact_context
 from .ledger import canonical, require_text
 from .planning import attempt_history
 from .retrieval_ranking import Assessment, assess
