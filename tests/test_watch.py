@@ -145,6 +145,110 @@ class WatchTests(unittest.TestCase):
             s = self.configure(spec | dict(path=file, package="demo-lib"))
             self.assertEqual(s.scan()["signals"][0]["state"], state)
 
+    def dependencies(self, path, *packages, extra=()):
+        sources = [dict(kind="dependency", source=f"dep:{i}", package=package,
+                        path=path.name, conditions="local") for i, package in enumerate(packages)]
+        return Watch.preview(self.root, dict(workspace="lab", sources=[*sources, *extra]))
+
+    def test_dependency_snapshot_survives_atomic_replacement_and_refreshes_next_time(self):
+        from continuum_next.watch import _object
+
+        lock = self.root / "package-lock.json"
+        replacement = self.root / "next.json"
+        lock.write_bytes(b'{"dependencies":{"alpha":{"version":"1"},"beta":{"version":"2"}}}')
+        replacement.write_bytes(b'{"dependencies":{"alpha":{"version":"2"},"beta":{"version":"1"}}}')
+        watch = self.dependencies(lock, "alpha", "beta")
+
+        def replace_after_parse(text):
+            document = _object(text)
+            if replacement.exists():
+                replacement.replace(lock)
+            return document
+
+        with patch("continuum_next.watch._object", side_effect=replace_after_parse) as parse:
+            first = watch.observe()
+        self.assertEqual([row["observed"]["version"] for row in first], ["1", "2"])
+        self.assertEqual(parse.call_count, 1)
+        self.assertEqual(watch.stats, dict(physical_reads=1, parses=1, cache_hits=0, fragments=0))
+        self.assertEqual([row["observed"]["version"] for row in watch.observe()], ["2", "1"])
+
+    def test_dependency_ambiguity_is_local_to_a_package(self):
+        cases = {
+            "package-lock.json": '{"packages":{"node_modules/a":{"version":[]},"node_modules/demo-lib":{"version":"1"}}}',
+            "legacy.json": '{"dependencies":{"a":{"version":"\\u001c1"},"demo-lib":{"version":"1"}}}',
+            "Cargo.lock": '[[package]]\nname="a"\nversion="1"\n[[package]]\nname="a"\nversion="2"\n'
+                          '[[package]]\nname="demo-lib"\nversion="1"\n',
+            "requirements.txt": "a>=2\na==1\nDemo_Lib==1\ndemo.lib==1\n",
+        }
+        for name, text in cases.items():
+            with self.subTest(name=name):
+                path = self.root / name
+                path.write_bytes(text.encode("utf-8-sig"))
+                watch = self.dependencies(path, "a", "demo-lib", "unknown", "demo-lib")
+                bad, good, missing, repeated = watch.observe()
+                self.assertEqual((bad["state"], missing["state"]), ("unavailable", "unavailable"))
+                self.assertEqual(good["observed"], {"version": "1"})
+                self.assertEqual(repeated["observed"], good["observed"])
+                self.assertEqual(watch.stats["physical_reads"], 1)
+                self.assertEqual(watch.stats["parses"], 1)
+
+    def test_unreadable_or_invalid_lock_cannot_reuse_previous_versions(self):
+        path = self.root / "package-lock.json"
+        watch = self.dependencies(path, "a", "b", extra=[dict(self.spec, path=path.name)])
+        path.write_bytes(b'{"dependencies":{"a":{"version":"1"},"b":{"version":"2"}}}')
+        self.assertTrue(all(row["state"] == "measured" for row in watch.observe()))
+        for raw in (b"\xff", b"{", b'{"packages":{},"packages":{}}', b'{"packages":[]}'):
+            path.write_bytes(raw)
+            a, b, whole = watch.observe()
+            self.assertEqual([a["state"], b["state"]], ["unavailable", "unavailable"])
+            self.assertEqual(whole["observed"], {"sha256": sha256(raw).hexdigest()})
+            self.assertEqual(watch.stats["physical_reads"], 1)
+        path.unlink()
+        self.assertTrue(all(row["state"] == "unavailable" for row in watch.observe()))
+
+    def test_toml_parse_errors_and_ambiguous_versions_do_not_mix_snapshots(self):
+        path = self.root / "uv.lock"
+        whole = dict(self.spec, path=path.name)
+        field = dict(whole, kind="toml_key", source="field", key=["version"])
+        watch = self.dependencies(path, "a", "b", extra=[field, whole])
+        content = b'version=1\n[[package]]\nname="a"\nversion="1"\n[[package]]\nname="b"\nversion="2"\n'
+        path.write_bytes(content)
+        self.assertTrue(all(row["state"] == "measured" for row in watch.observe()))
+        path.write_bytes(content + b'[[package]]\nname="b"\n')
+        a, b, field, file = watch.observe()
+        self.assertEqual(a["observed"]["version"], "1")
+        self.assertEqual(b["state"], "unavailable")
+        self.assertEqual(field["file_sha256"], file["observed"]["sha256"])
+        self.assertEqual(watch.stats, dict(physical_reads=1, parses=2, cache_hits=0, fragments=1))
+        for invalid in (b"\xff", b"bad=" + b"[" * 3000):
+            path.write_bytes(content + invalid)
+            a, b, field, file = watch.observe()
+            self.assertTrue(all(row["state"] == "unavailable" for row in (a, b, field)))
+            self.assertEqual(file["observed"]["sha256"], sha256(content + invalid).hexdigest())
+
+    def test_dependency_file_and_fragment_share_bytes_but_have_separate_size_limits(self):
+        path = self.root / "package-lock.json"
+        whole = dict(self.spec, path=path.name)
+        pointer = dict(whole, kind="json_pointer", source="field", pointer="/dependencies/a/version")
+        watch = self.dependencies(path, "a", "b", extra=[whole, pointer])
+        content = b'{"dependencies":{"a":{"version":"1"},"b":{"version":"2"}}}'
+        for size in (len(content), 1024**2 + 1, 16 * 1024**2 + 1):
+            with self.subTest(size=size):
+                raw = content.ljust(size)
+                path.write_bytes(raw)
+                a, b, file, field = watch.observe()
+                self.assertEqual(file["observed"]["sha256"], sha256(raw).hexdigest())
+                if size <= 16 * 1024**2:
+                    self.assertEqual((a["observed"]["version"], b["observed"]["version"]), ("1", "2"))
+                    self.assertEqual(watch.stats["physical_reads"], 1)
+                    self.assertEqual(field["file_sha256"], file["observed"]["sha256"])
+                else:
+                    self.assertEqual((a["state"], b["state"]), ("unavailable", "unavailable"))
+                if size <= 1024**2:
+                    self.assertEqual(field["state"], "measured")
+                else:
+                    self.assertEqual(field["reason"], "file_too_large")
+
     def test_job_status_environment_and_revision_are_not_interchangeable(self):
         ref = "1" * 40
         path = self.root / "result.json"

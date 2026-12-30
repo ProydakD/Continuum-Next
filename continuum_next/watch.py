@@ -73,37 +73,66 @@ def _git(root: Path, *args: str) -> str:
     return identity
 
 
-def _dependency(path: Path, package: str) -> str:
-    if path.suffix.casefold() == ".json":
-        lock = _json(path)
+def _dependency_pins(suffix: str, text: str, packages: set[str]) -> dict:
+    """Разобрать один снимок. Неоднозначность относится только к выбранному пакету."""
+    versions = {}
+    if suffix == ".json":
+        lock = _object(text)
         # package-lock v1, v2 и v3. Не подменяем фактическую версию диапазоном из package.json.
         if "packages" in lock:
-            item = lock["packages"]["node_modules/" + package]
+            prefix, entries = "node_modules/", lock["packages"]
         else:
-            item = lock["dependencies"][package]
-        values = {item["version"]}
-    elif path.suffix.casefold() == ".txt":
+            prefix, entries = "", lock["dependencies"]
+        if not isinstance(entries, dict):
+            raise ValueError("expected a package map")
+        for package in packages:
+            item = entries.get(prefix + package)
+            if isinstance(item, dict):
+                versions[package] = item.get("version")
+    elif suffix == ".txt":
         def normalized(name):
             return re.sub("[-_.]+", "-", name).lower()
-        wanted = normalized(package)
-        values = set()
-        for line in _read(path).splitlines():
+
+        wanted = {normalized(package) for package in packages}
+        pins = {}
+        for line in text.splitlines():
             name = re.match(r"\s*([\w.-]+)", line)
-            if not name or normalized(name[1]) != wanted:
+            if not name:
+                continue
+            key = normalized(name[1])
+            if key not in wanted:
                 continue
             pin = re.fullmatch(r"\s*==\s*([\w.+!-]+)\s*(?:#.*)?", line[name.end():])
-            if not pin:
-                raise ValueError("expected an unambiguous dependency pin")
-            values.add(pin[1])
+            if not pin or pins.setdefault(key, pin[1]) != pin[1]:
+                pins[key] = None
+        versions = {package: pins.get(normalized(package)) for package in packages}
     else:
-        lock = tomllib.loads(_read(path))
-        values = {p["version"] for p in lock["package"] if p["name"] == package}
-    if len(values) != 1:
-        raise ValueError("dependency missing or ambiguous")
-    value = require_text(values.pop(), "dependency version", 128)
-    if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9!+._-]*", value):
-        raise ValueError("expected a pinned version")
-    return value
+        for item in tomllib.loads(text)["package"]:
+            name = item["name"]
+            if isinstance(name, str) and name in packages:
+                version = item.get("version")
+                if versions.setdefault(name, version) != version:
+                    versions[name] = None
+    return versions
+
+
+def _dependency_versions(path: Path | None, raw: bytes | None, packages: set[str], stats: dict) -> dict[str, str]:
+    if path is None or raw is None:
+        return {}
+    stats["parses"] += 1
+    try:
+        pins = _dependency_pins(path.suffix.casefold(), raw.decode("utf-8-sig"), packages)
+    except (ValueError, KeyError, TypeError, RecursionError):
+        return {}
+    result = {}
+    for package, pin in pins.items():
+        try:
+            value = require_text(pin, "dependency version", 128)
+        except ValueError:
+            continue
+        if re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9!+._-]*", value):
+            result[package] = value
+    return result
 
 
 def _job(path: Path, spec: dict, commit: str) -> dict:
@@ -241,6 +270,7 @@ class Watch:
         self.profile_digest = sha256(canonical([self.workspace, self.sources]).encode()).hexdigest()
         self._configured_root = self.root
         self._has_fragments = bool(documents)
+        self._has_dependencies = any(spec["kind"] == "dependency" for spec in self.sources)
         self._has_filesets = any(spec["kind"] == "fileset" for spec in self.sources)
         self._cache = {}
         self._python_cache = {}
@@ -263,14 +293,16 @@ class Watch:
         except (ValueError, TypeError, OSError, RuntimeError) as exc:
             raise ValueError("watch profile changed or unavailable; reopen explicitly") from exc
 
-    def _fragments(self, stats: dict) -> tuple[dict, dict]:
+    def _documents(self, stats: dict) -> tuple[dict, dict]:
         from . import openapi, python_definition
 
         paths = {}
         grouped = {}
         for index, spec in enumerate(self.sources):
-            if spec["kind"] not in FRAGMENT_KINDS:
+            if spec["kind"] not in FRAGMENT_KINDS and spec["kind"] != "dependency":
                 continue
+            if spec["kind"] in FRAGMENT_KINDS:
+                stats["fragments"] += 1
             name = spec["path"]
             if name not in paths:
                 try:
@@ -278,18 +310,29 @@ class Watch:
                 except (OSError, ValueError, RuntimeError):
                     paths[name] = None
             grouped.setdefault(paths[name], {}).setdefault(spec["kind"], []).append(index)
-        fragments, digests = {}, {}
+        measurements, digests = {}, {}
         limits = {"openapi": openapi.MAX_BYTES, "python_definition": python_definition.MAX_BYTES,
-                  "json_pointer": json_pointer.MAX_BYTES, "toml_key": toml_key.MAX_BYTES}
+                  "json_pointer": json_pointer.MAX_BYTES, "toml_key": toml_key.MAX_BYTES, "dependency": _MAX_DATA}
         for path, groups in grouped.items():
             limit = max(limits[kind] for kind in groups)
             source = read_snapshot(path, limit, stats)
             if source.error != "file_too_large":
                 digests[path] = source.sha256
+            if "dependency" in groups:
+                indices = groups["dependency"]
+                packages = {self.sources[i]["package"] for i in indices}
+                versions = _dependency_versions(path, source.raw, packages, stats)
+                for index in indices:
+                    package = self.sources[index]["package"]
+                    if package in versions:
+                        measurements[index] = dict(state="measured", observed={"version": versions[package]},
+                                                   package=package)
+                    else:
+                        measurements[index] = {"state": "unavailable"}
             if "openapi" in groups:
                 document = openapi.snapshot(path, self._cache, stats, source=source)
                 for index in groups["openapi"]:
-                    fragments[index] = openapi.measure(document, self.sources[index])
+                    measurements[index] = openapi.measure(document, self.sources[index])
             for kind, field, reader, cache in (
                 ("python_definition", "symbol", python_definition, self._python_cache),
                 ("json_pointer", "pointer", json_pointer, self._json_cache),
@@ -302,23 +345,22 @@ class Watch:
                     selectors = map(tuple, selectors)
                 snapshot = reader.snapshot(source, frozenset(selectors), cache, stats)
                 for index in groups[kind]:
-                    fragments[index] = reader.measure(snapshot, self.sources[index])
-                    fragments[index]["file_sha256"] = source.sha256
-        stats["fragments"] = len(fragments)
-        return fragments, digests
+                    measurements[index] = reader.measure(snapshot, self.sources[index])
+                    measurements[index]["file_sha256"] = source.sha256
+        return measurements, digests
 
     def observe(self) -> list:
         if self._has_fragments or self._has_filesets or self._manifest is None:
             self.check_profile()
         stats = {"physical_reads": 0, "parses": 0, "cache_hits": 0, "fragments": 0}
-        fragments, digests = self._fragments(stats) if self._has_fragments else ({}, {})
+        measurements, digests = self._documents(stats) if self._has_fragments or self._has_dependencies else ({}, {})
         signals = []
         head = None
         for index, spec in enumerate(self.sources):
             kind = spec["kind"]
             row = {k: spec[k] for k in ("kind", "source", "conditions")}
-            if kind in FRAGMENT_KINDS:
-                signals.append({**row, **fragments[index]})
+            if index in measurements:
+                signals.append({**row, **measurements[index]})
                 continue
             if "job" in spec:
                 row["job"] = spec["job"]
@@ -348,9 +390,6 @@ class Watch:
                     rel = path.relative_to(self.root).as_posix()
                     blob = _git(self.root, "ls-tree", "--format=%(objectname)", head, "--", rel)
                     row.update(state="measured", observed={"version": blob}, commit=head)
-                elif kind == "dependency":
-                    version = _dependency(path, spec["package"])
-                    row.update(state="measured", observed={"version": version}, package=spec["package"])
                 else:
                     # Идентичность целевой сборки известна независимо от доступности
                     # отчёта. Отсутствие результата для B не делает запуск на A актуальным.
