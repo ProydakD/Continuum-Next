@@ -252,7 +252,7 @@ def next_step(store, workspace, *, query: str, version: str, conditions: str, ma
             groups = _groups(packet, items, _failures(packet, version, conditions, signals))
         else:
             result["match_reason"] = "no_matching_source" if "/" in query or "\\" in query else "weak_or_no_match"
-        binding = _digest(["step-search/1.1", result["schema"], str(store.path), workspace, conn.binding,
+        binding = _digest(["step-search/1.2", result["schema"], str(store.path), workspace, conn.binding,
                            query, case_sensitive, version, conditions])
         return _page(result, groups, cursor, max_bytes, binding=binding,
                      heads=_workspace_heads(conn, workspace), seq=search_index._cursor(conn, workspace),

@@ -210,3 +210,53 @@ class SymbolBoundaries(unittest.TestCase):
         self.store.rebuild_index()
         self.assertTrue(self.store.audit(diagnostics=True)["index_ready"])
         self.check_symbol("Quota.raiseLimit\u200d", target)
+
+    def test_file_name_and_directory_are_not_function_measurements(self):
+        for i, template in enumerate(("lib/{}.cjs", r"ui\{}.ts", "{}/main.js", "src/{}", "{}.js", "src/a.{}")):
+            for j, generic in enumerate((True, False)):
+                symbol = f"paintItem{i}{j}"
+                other = symbol + "$()"
+                source = template.format(symbol)
+                marker = "Observed" if generic else other + " returned blue"
+                with self.subTest(source=source, generic=generic):
+                    key = self.record(other, observation(source, text=marker), text=other + " returns blue")
+                    self.check_symbol(symbol + "()", None)
+                    self.check_symbol(other, key)
+                    self.assertEqual(self.step(source)["decisions"][0]["basis"][0]["source"], source)
+        self.assertFalse(self.step("cjs()")["decisions"])
+
+    def test_function_mention_is_not_an_owner_or_an_embedded_path(self):
+        key = self.record("updatePrice.refresh()", observation(text="Measured in lib/updatePrice.mjs"))
+        self.check_symbol("updatePrice()", None)
+        self.check_symbol("updatePrice.refresh()", key)
+        self.check_symbol("refresh()", key)
+        bare = self.record("updatePrice.", observation("updatePrice.js"))
+        self.check_symbol("updatePrice()", bare)
+
+    def test_comparative_measurement_belongs_to_the_named_claim(self):
+        for prefix in ("", "Shipment."):
+            for i, edge in enumerate(("$", "_", "\u0301", "\u200d")):
+                plain = f"{prefix}printLabel{i}()"
+                marked = f"{prefix}printLabel{i}{edge}()"
+                with self.subTest(plain=plain, marked=marked):
+                    comparison = f"{plain} gave red, {marked} gave blue"
+                    key = self.record(marked, observation(text=comparison), text=marked + " returns blue")
+                    for query, usable in ((plain, False), (marked, True)):
+                        step = self.step(query)
+                        self.assertEqual(step["task"]["task_id"], key)
+                        self.assertEqual(bool(step["decisions"]), usable)
+                        card = self.context(query)["matches"][0]
+                        self.assertEqual(card["claims"][0]["action"] == "use", usable)
+                        self.assertEqual("text" in card["claims"][0], usable)
+
+    def test_private_method_is_distinct_from_public_in_both_directions(self):
+        private, public = "Canvas.#renderFrame", "Canvas.renderFrame"
+        target = self.record(private + "()")
+        self.check_symbol(public + "()", None)
+        self.check_symbol(private, target)
+        self.check_symbol("renderFrame()", None)
+        self.check_symbol("#renderFrame()", target)
+        other = self.record(public)
+        self.check_symbol(private + "()", target)
+        self.check_symbol(public + "?", other)
+        self.check_symbol("Canvas.#render_frame", target)

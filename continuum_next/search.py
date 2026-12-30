@@ -60,9 +60,10 @@ class _SymbolPatterns(NamedTuple):
 def _patterns(extra: str) -> _SymbolPatterns:
     # Начинать только с границы. Иначе поиск кода в одном длинном слове квадратичен.
     char = rf"[\w{extra}$]"
-    code = rf"(?<!{char})(?:{char}+(?:[.:-]+{char}+)+|[^\W_]*[$_{extra}]{char}*|{char}+(?=\(\)))"
-    component = rf"{char}+(?:-{char}+)*"
-    name = rf"(?<![\w{extra}$-])[a-zA-Z][a-zA-Z0-9_-]*(?![\w{extra}$-])"
+    qualified = rf"#?{char}+(?:[.:-]+#?{char}+)+"
+    code = rf"(?<![\w{extra}$#])(?:{qualified}|#{char}+|[^\W_]*[$_{extra}]{char}*|{char}+(?=\(\)))"
+    component = rf"#?{char}+(?:-{char}+)*"
+    name = rf"(?<![\w{extra}$#-])[a-zA-Z][a-zA-Z0-9_-]*(?![\w{extra}$#-])"
     return _SymbolPatterns(re.compile(code), re.compile(component), re.compile(name))
 
 
@@ -106,6 +107,22 @@ def _variant_key(code: str) -> str:
 def _letters_and_digits(code: str) -> str:
     # Только для обнаружения соседнего имени, которое нельзя считать общим замером.
     return "".join(ch for ch in code.casefold() if ch.isalnum())
+
+
+def _function_mentions(text: str):
+    """Имя функции или метода, без владельца и компонентов пути к файлу."""
+    component = _symbols(text).component
+    for token in text.split():
+        path = "/" in token or "\\" in token
+        for match in component.finditer(token):
+            start, end = match.span()
+            call = token.startswith("(", end)
+            if not call:
+                if path or (start and _SCRIPT_EXTENSION.fullmatch(token, start - 1, end)):
+                    continue
+                if token.startswith((".", ":"), end) and component.match(token, end + 1):
+                    continue
+            yield match.group(), call
 
 
 def _keys(*parts: str, query: bool = False) -> set[str]:
@@ -448,10 +465,9 @@ class Query:
         if self.component:
             expected = _letters_and_digits(self.qualified)
             for field in fields:
-                for match in _symbols(field).component.finditer(field):
-                    code = match.group()
+                for code, call in _function_mentions(field):
                     level = self._mention_level(code)
-                    if level or field.startswith("(", match.end()) or _letters_and_digits(code) == expected:
+                    if level or call or _letters_and_digits(code) == expected:
                         levels.add(level)
             return levels
         owner, member = re.split(r"[.:]+", self.qualified.casefold())[-2:]
@@ -489,10 +505,15 @@ class Query:
         generic = []
         for obs in observations:
             levels = self._mention_levels(obs["id"], obs["source"], obs["text"])
-            mentioned = levels or claims[obs["claim"]]
-            if not mentioned:
+            mentions = [group for group in (levels, claims[obs["claim"]]) if group]
+            if not mentions:
                 generic.append(obs)
-            elif level := max(mentioned):
+                continue
+            # В замере могут сравниваться две функции. Хотя бы одна сторона
+            # должна указать цель однозначно, другая не может ей противоречить.
+            if all(0 in group for group in mentions):
+                continue
+            if level := min(max(group) for group in mentions):
                 named[level, bool(levels)].append(obs)
         if named:
             best = max(named)

@@ -21,8 +21,8 @@ _TRACKED = ("events", "search_snapshots", "search_terms")
 _TRIGGERS = {f"search_v1_{table}_{op}": (table, op)
              for table in _TRACKED for op in ("insert", "update", "delete")}
 _OBJECTS = (*_TRIGGERS, "search_dirty", "search_snapshots", "search_terms", "search_by_task",
-            "search_v9_writer")
-_COMPLETE = ":complete:v9"  # Целые JS-имена, включая Unicode и вызовы без владельца.
+            "search_v10_writer")
+_COMPLETE = ":complete:v10"  # Целые JS-имена, включая Unicode, приватные методы и вызовы без владельца.
 
 
 def installed(conn: sqlite3.Connection) -> bool:
@@ -55,11 +55,11 @@ def ensure_schema(conn: sqlite3.Connection) -> None:
                        "ON CONFLICT DO NOTHING;" for s in sides)
         conn.execute(f"CREATE TRIGGER IF NOT EXISTS {name} AFTER {op} ON {table} BEGIN {mark} END")
     # Старые клиенты снимают обычную отметку задачи после записи своих термов.
-    # Снять вторую отметку может только запись этой задачи в v9.
-    conn.execute("""CREATE TRIGGER IF NOT EXISTS search_v9_writer AFTER INSERT ON search_snapshots
-        WHEN EXISTS (SELECT 1 FROM search_dirty WHERE workspace=NEW.workspace AND task_id=':complete:v9')
+    # Снять вторую отметку может только запись этой задачи в v10.
+    conn.execute("""CREATE TRIGGER IF NOT EXISTS search_v10_writer AFTER INSERT ON search_snapshots
+        WHEN EXISTS (SELECT 1 FROM search_dirty WHERE workspace=NEW.workspace AND task_id=':complete:v10')
         BEGIN
-            INSERT INTO search_dirty VALUES(NEW.workspace, ':v9:' || NEW.task_id) ON CONFLICT DO NOTHING;
+            INSERT INTO search_dirty VALUES(NEW.workspace, ':v10:' || NEW.task_id) ON CONFLICT DO NOTHING;
         END""")
     conn.execute("INSERT OR IGNORE INTO search_dirty SELECT DISTINCT workspace, task_id FROM events")
 
@@ -174,7 +174,7 @@ def update(conn: sqlite3.Connection, packet: dict) -> int:
     conn.executemany("INSERT OR REPLACE INTO search_terms VALUES(?,?,?,?)", (
         (workspace, key, task_id, key in title) for key in sorted(keys) if before.get(key) != (key in title)))
     conn.execute("DELETE FROM search_dirty WHERE workspace=? AND task_id IN (?,?)",
-                 (workspace, task_id, ":v9:" + task_id))
+                 (workspace, task_id, ":v10:" + task_id))
     # И в обратную сторону: клиент старой версии должен перейти на журнал.
     conn.execute("DELETE FROM search_dirty WHERE workspace=? AND task_id GLOB ':complete:*' AND task_id<>?",
                  (workspace, _COMPLETE))
