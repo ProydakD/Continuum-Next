@@ -155,6 +155,52 @@ class Suggestions(unittest.TestCase):
         self.assertTrue(all(c["entries"][0]["status"] == "failed" for c in preview["candidates"][1:]))
         self.assertEqual(preview["candidates"][0]["entries"][0]["stance"], "contradicts")
 
+    def test_exit_code_only_accepts_integers_with_test_output(self):
+        for code in (False, True, None, "0", 0.0, [], {}):
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, "exit_code"):
+                self.preview([signal(check="unit", output="1 passed", exit_code=code)])
+        with self.assertRaisesRegex(ValueError, "exit_code"):
+            self.preview([signal(check="unit", actual=1, expected=1, exit_code=0)])
+
+    def test_nonzero_process_cannot_support_a_check_even_with_a_verified_report(self):
+        rows = [signal(check="test_rows", output="1 passed", exit_code=2, seconds=1, cost=0),
+                signal(check="test_other", output="Ran 1 test in 1s\nOK", exit_code=-9),
+                signal(check="test_fail", output="1 failed", exit_code=1),
+                signal(check="test_ok", output="1 passed", exit_code=0)]
+        raw = self.receipt(rows)
+        preview = self.save(raw, auto_types=["test"])
+        self.assertFalse(preview["recorded"])
+        attempt, failure, success = preview["candidates"]
+        self.assertEqual(attempt["type"], "attempt")
+        self.assertEqual(failure["entries"][-1]["stance"], "contradicts")
+        self.assertEqual(success["entries"][-1]["stance"], "supports")
+        self.assertEqual(preview["skipped"], [{"signal": 1, "reason": "attempt_needs_project_version_seconds_cost"}])
+
+    def test_skipped_incomplete_run_prevents_auto_support_for_the_same_claim(self):
+        rows = [signal(check="test_rows", output="3 passed", exit_code=0),
+                signal(check="test_rows", output="1 passed", exit_code=2),
+                signal(check="test_bench", output="1 passed", exit_code=0)]
+        raw = self.receipt(rows)
+        unfinished = dict(rows[1], output="Process interrupted")
+        for order in (rows, rows[::-1], [rows[0], unfinished]):
+            preview = self.preview(order)
+            mixed, = [c for c in preview["candidates"] if c["claims"] == ["rows"]]
+            self.assertEqual(mixed["auto_blocked"], "mixed_outcomes")
+        auto = self.save(raw, auto_types=["test"])
+        mixed, single = auto["candidates"]
+        self.assertEqual(mixed["auto_blocked"], "mixed_outcomes")
+        self.assertTrue(single["auto_eligible"])
+        self.assertEqual(auto["published"], [single["entries"][0]["id"]])
+
+    def test_interrupted_failure_needs_review_and_missing_footer_records_only_an_attempt(self):
+        rows = [signal(check="test_rows", output="1 failed", exit_code=2),
+                signal(check="test_bench", output="Process interrupted", exit_code=2, seconds=2, cost=0)]
+        preview = self.save(self.receipt(rows), auto_types=["counterexample"])
+        self.assertFalse(preview["recorded"])
+        failure, interrupted = preview["candidates"]
+        self.assertEqual((failure["type"], failure["auto_blocked"]), ("counterexample", "partial_run"))
+        self.assertEqual(interrupted["type"], "attempt")
+
     def test_pytest_subtests_do_not_replace_or_inflate_the_suite_total(self):
         preview = self.preview([
             signal(check="test_rows", output="45 passed, 4 subtests passed in 26.54s"),

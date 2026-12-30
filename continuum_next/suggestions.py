@@ -32,6 +32,10 @@ _COST = ("seconds", "cost", "retry_when")
 _NUMBER = r"[0-9]{1,9}"
 _RAN = re.compile(rf"Ran ({_NUMBER}) tests? in [0-9]+(?:\.[0-9]+)?s")
 _NODE = re.compile(rf"[#ℹ] tests {_NUMBER}")
+_PYTEST_STOP = re.compile(
+    r"!+ (?:KeyboardInterrupt|_pytest\.outcomes\.Exit)(?: !+|:.*)"
+    r"|Tests pass, but maximum allowed warnings exceeded: [0-9]+ > [0-9]+"
+)
 _WARNINGS = {
     "changed_criterion": "Условия или критерий проверки изменились. Сверьте исходную цель и порог.",
     "review_threshold": "У вывода нет точного машинного критерия. Вручную сверьте порог и смысл замера.",
@@ -203,7 +207,8 @@ def _summary(output: str) -> _Summary | None:
         if lines[-1].startswith(("FAILED (", "OK (")):
             return _Summary(None, "Неполная проверка unittest")
         return None
-    if len(lines) != 1:
+    # pytest.exit с собственным кодом завершения может допечатать баннер после сводки.
+    if len(lines) > 1 and not _PYTEST_STOP.fullmatch(lines[1]):
         return None
     counts = pytest_counts(lines[0])
     if not counts:
@@ -214,8 +219,13 @@ def _summary(output: str) -> _Summary | None:
     # верхнего уровня и не прибавляются к числу прошедших тестов.
     if not counts.get("failed") and not counts.get("passed"):
         return None
+    # При прерывании pytest всё ещё печатает число уже прошедших тестов.
+    stopped = len(lines) > 1 or any(_PYTEST_STOP.fullmatch(line) for line in prefix)
+    if stopped and not counts.get("failed"):
+        return _Summary(None, "Неполная проверка pytest")
     fields = ("failed", "passed", "subtest passed", "subtests passed")
-    return _Summary(not counts.get("failed"), ", ".join(f"{counts[k]} {k}" for k in fields if counts.get(k)))
+    result = ", ".join(f"{counts[k]} {k}" for k in fields if counts.get(k))
+    return _Summary(not counts.get("failed"), result, partial=stopped)
 
 
 def _measurement(row: dict) -> tuple[bool, str, str]:
@@ -372,15 +382,19 @@ def _check(row: dict, ledger: Ledger, project: str | None, source: str, conditio
         result = f"{row['job_state']} · {row['version']}"
         kind, criterion = "test", "завершается успешно"
     elif "output" in row:
-        check_fields(row, {"output", "check"}, (*_COMMON, *_COST, "claim"))
+        check_fields(row, {"output", "check"}, (*_COMMON, *_COST, "claim", "exit_code"))
         if not isinstance(row["output"], str):
             raise ValueError("output must be a string")
         summary = _summary(row["output"])
+        if row.get("exit_code") and (summary is None or summary.passed):
+            summary = _Summary(None, "Проверка завершилась с ненулевым кодом")
         if summary is None:
             return "no_final_summary"
         passed, result, partial = summary
         if passed is None:
             return _attempt(row, target, check, result, project, source, conditions, receipt)
+        if not passed and "exit_code" in row and row["exit_code"] != 1:
+            partial = True
         kind, criterion = "test", "завершается успешно"
     else:
         passed, result, criterion = _measurement(row)
@@ -616,6 +630,9 @@ def suggest(store: Store, task_id: str, signals: list[dict] | bytes | None = Non
     rows, report = _report(_jobs(observations) if signals is None else signals)
     if signals is not None and any("job_state" in row for row in rows):
         raise ValueError("job_state is reserved for --from-watch")
+    for row in rows:
+        if "exit_code" in row and (type(row["exit_code"]) is not int or not {"check", "output"} <= row.keys()):
+            raise ValueError("exit_code must be an integer with check and output")
     changes = []
     if observations:
         from .watch import changes as observed_changes
@@ -672,13 +689,14 @@ def suggest(store: Store, task_id: str, signals: list[dict] | bytes | None = Non
         if isinstance(draft, str):
             if index in owners or draft == "unresolved_binding" and "check" in row:
                 unresolved.add((row["source"].strip(), row["conditions"].strip()))
-            if draft == "changed_criterion" and (key := _check_key(row)) is not None:
-                # Строку нельзя принять, но её отбрасывание не должно
-                # превращать весь несовместимый отчёт в автоматическое «за».
+            if draft in {"changed_criterion", "attempt_needs_project_version_seconds_cost"} and (
+                    key := _check_key(row)) is not None:
+                # Пропущенная попытка или смена критерия остаётся частью отчёта.
                 name, env = key
                 target, _ = _target(name, ledger, row.get("claim"), conditions=env, owner=owners.get(index))
                 if target:
-                    outcomes.setdefault(target, set()).add("criterion_conflict")
+                    outcome = "criterion_conflict" if draft == "changed_criterion" else "incomplete"
+                    outcomes.setdefault(target, set()).add(outcome)
             skipped.append({"signal": index, "reason": draft,
                             **({"warning": _WARNINGS[draft]} if draft in _WARNINGS else {})})
             continue

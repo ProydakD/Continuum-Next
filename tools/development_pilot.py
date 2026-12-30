@@ -17,7 +17,7 @@ from experiments import comparison
 from tools import benchmark_suggestions
 
 ROOT = Path(__file__).resolve().parents[1]
-WATCH = ROOT / "continuum.pilot-bindings.watch.json"
+WATCH = ROOT / "continuum.pilot-exit-code.watch.json"
 WS = "continuum-next"
 
 
@@ -53,14 +53,16 @@ def _verify() -> tuple[str, str, str]:
     with_warnings = json.loads((ROOT / "artifacts/suggestions-24/summary.json").read_bytes())
     archived = (ROOT / "artifacts/suggestions-25/summary.json").read_bytes()
     before_bindings = json.loads(archived)
-    current = json.loads((ROOT / "artifacts/suggestions-bindings/summary.json").read_bytes())
+    bindings = (ROOT / "artifacts/suggestions-bindings/summary.json").read_bytes()
+    before_exit_codes = json.loads(bindings)
+    current = json.loads((ROOT / "artifacts/suggestions-exit-code/summary.json").read_bytes())
     for field in ("suggestions_sha256", "receipts_sha256", "node_junit_sha256"):
         if observed[field] != current[field]:
-            raise ValueError(f"изменился код пилота 2.5: {field}")
+            raise ValueError(f"изменился код пилота: {field}")
     # Единственное изменение разметки: четыре явные подсказки для ручного контроля порога.
     warning = "У вывода нет точного машинного критерия. Вручную сверьте порог и смысл замера."
     added = {1: [0, 2, 3], 4: [1]}
-    for reference in (original, previous, with_warnings, before_bindings, current):
+    for reference in (original, previous, with_warnings, before_bindings, before_exit_codes, current):
         for field in ("schema", "fixture_sha256", "cases", "signals", "manual", "proposed", "published", "exact", "errors"):
             if observed[field] != reference[field]:
                 raise ValueError(f"разошлись результаты подбора оснований: {field}")
@@ -75,6 +77,8 @@ def _verify() -> tuple[str, str, str]:
     # После смены suggestions.py сверяем прежний отпечаток вместе с остальными байтами архива.
     if sha256(archived).hexdigest() != "e48048671e9c9f45976bb22470811c7af2e36089c2c7e5e2c3ccdfa3feaa347a":
         raise ValueError("изменён архив пилота 2.5 до добавления карты владельца")
+    if sha256(bindings).hexdigest() != "720cd0beb200fdb27fc382b6da91f6fd84eb220f62aab556ae22cf2c72815908":
+        raise ValueError("изменён архив пилота до учёта кода завершения процесса")
     links = (f"Без карты владельца: точных передач {observed['exact']}/{observed['cases']}, "
              f"ложных связей {observed['errors']['false_links']}. Нужна проверка при смене имени теста.")
     return transfer, links, actions
@@ -127,6 +131,7 @@ def start(destination: Path | None = None) -> dict:
             "parser": "Проверена версия разбора результатов тестов.",
             "engine": "Отбор выполнен заново, без публикации.",
             "node": "Сверен отпечаток разбора Node JUnit.",
+            "bindings": "Метки и предупреждения совпали с результатом до учёта кода завершения.",
             "unassisted": "Сохранены связи и предупреждения 2.5 без карты владельца.",
             "warnings": "Привязки и предупреждения сопоставлены со снимком 2.4.",
             "previous": "Отдельно проверена разница четырёх предупреждений с серией 2.3.",

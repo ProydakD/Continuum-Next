@@ -31,6 +31,19 @@ class SuggestCLI(unittest.TestCase):
         self.assertEqual(error, "")
         return json.loads(result.stdout)
 
+    def test_exit_code_is_bound_to_the_accepted_report(self):
+        row = dict(check="unit", output="1 passed", exit_code=2, source="ci", conditions="linux", seconds=1, cost=0)
+        report = json.dumps([row]).encode()
+        preview = self.run_cli("suggest", self.key, "--signals", "-", stdin=report)
+        self.assertEqual(preview["candidates"][0]["type"], "attempt")
+        save = ["save", self.key, "--rev", "2", "--next", "Retry", "--result", "Stopped",
+                "--signals", "-", "--accept", preview["digest"]]
+        self.run_cli(*save, stdin=json.dumps([dict(row, exit_code=3)]).encode(), code=3)
+        self.assertEqual(self.store.audit()["events"], 2)
+        self.assertTrue(self.run_cli(*save, stdin=report)["recorded"])
+        self.run_cli(*save, stdin=report, code=3)
+        self.assertEqual(len(self.store.handoff(self.key)["attempts"]), 1)
+
     def test_examples_manual_and_conflicts(self):
         path = ROOT / "examples/suggestions.json"
         preview = self.run_cli("suggest", self.key, "--signals", "-", stdin=path.read_bytes())

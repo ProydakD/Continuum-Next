@@ -175,7 +175,10 @@ class Batch(Entry):
 Record = Annotated[Claim | Evidence | Withdrawal | Batch | Verification | Attempt | Experiment,
                    Field(discriminator="kind")]
 Entries = Annotated[list[Record], Field(max_length=64)]
-Signals = Annotated[list[dict[str, Any]], Field(min_length=1, max_length=64)]
+Signals = Annotated[list[dict[str, Any]], Field(
+    min_length=1, max_length=64,
+    description="For check + output, include the integer exit_code of the same test process when available.",
+)]
 Bindings = Annotated[list[Binding], Field(max_length=64)]
 Groups = Annotated[list[Annotated[StrictInt, Field(ge=0, le=63)]], Field(min_length=1, max_length=64)]
 READ = types.ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)

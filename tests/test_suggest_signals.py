@@ -4,6 +4,24 @@ from continuum_next.suggestions import _summary
 
 
 class SignalDiagnostics(unittest.TestCase):
+    def test_pytest_interruption_overrides_a_positive_footer_only(self):
+        for banner in ("!!!!!!!! KeyboardInterrupt !!!!!!!!",
+                       "!!!! KeyboardInterrupt: stopped !!!!",
+                       "! _pytest.outcomes.Exit: stop !",
+                       "!!! _pytest.outcomes.Exit: first\nsecond !!!",
+                       "!!! KeyboardInterrupt: first\nsecond !!!",
+                       "Tests pass, but maximum allowed warnings exceeded: 1 > 0"):
+            with self.subTest(banner=banner):
+                summary = _summary(f".\n{banner}\n=== 1 passed, 1 warning in 0.02s ===")
+                self.assertIsNone(summary.passed)
+                self.assertNotIn("stop", summary.text)
+        failure = _summary("!!!! KeyboardInterrupt !!!!\n1 failed, 1 passed in 1s")
+        self.assertFalse(failure.passed)
+        self.assertTrue(failure.partial)
+        # При пользовательском коде выхода pytest может вывести баннер после счётчиков.
+        self.assertIsNone(_summary("1 passed in 0.59s\n!!! _pytest.outcomes.Exit: stop !!!").passed)
+        self.assertTrue(_summary("test_KeyboardInterrupt PASSED\n1 passed in 1s").passed)
+
     def test_node_process_failure_is_not_counterevidence(self):
         footer = """# tests 1
 # suites 0
