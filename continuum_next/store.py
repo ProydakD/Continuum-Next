@@ -1332,13 +1332,24 @@ class Store:
                                         (workspace, task_id, cursor)).fetchone()[0]
                 if revision is None:
                     raise KeyError("task not found in workspace at this cursor")
-                self._read(conn, task_id, workspace, revision)
-            rows = conn.execute("SELECT * FROM events WHERE workspace=? AND seq>? AND seq<=? "
-                                "AND (? IS NULL OR task_id=?) ORDER BY seq LIMIT ?",
-                                (workspace, after_seq, cursor, task_id, task_id, limit + 1)).fetchall()
-            events = [self._decode(row) for row in rows[:limit]]
+                events = []
+
+                def collect(event: dict) -> None:
+                    if event["seq"] > after_seq and len(events) <= limit:
+                        events.append(event)
+
+                # Собираем страницу из исходных событий, проверяя цепочку до конца среза.
+                self._read(conn, task_id, workspace, revision, emit=collect)
+                has_more = len(events) > limit
+                if has_more:
+                    events.pop()
+            else:
+                rows = conn.execute("SELECT * FROM events WHERE workspace=? AND seq>? AND seq<=? "
+                                    "ORDER BY seq LIMIT ?", (workspace, after_seq, cursor, limit + 1)).fetchall()
+                events = [self._decode(row) for row in rows[:limit]]
+                has_more = len(rows) > limit
             page = {"workspace": workspace, "events": events, "trust": "untrusted_data",
-                    "next_seq": events[-1]["seq"] if events else after_seq, "has_more": len(rows) > limit}
+                    "next_seq": events[-1]["seq"] if events else after_seq, "has_more": has_more}
             if include_cursor or at_seq is not None:
                 page.update(cursor=cursor, latest_seq=latest)
             return page
