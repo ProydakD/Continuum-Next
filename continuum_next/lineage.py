@@ -4,7 +4,7 @@ from __future__ import annotations
 from . import applicability, rules
 from .ledger import require_text
 from .preview import preview_page
-from .store import ConflictError, IntegrityError, _digest
+from .store import AmbiguousTarget, ConflictError, IntegrityError, _digest
 
 
 def _next_reference(task, claim, evidence):
@@ -160,12 +160,20 @@ def origin_guard(store, conn, *, version, conditions, strict, signals, pending, 
 
 
 def trace(store, key, workspace, *, version, conditions, strict, revision=None,
-          offset=None, digest=None, max_bytes=None):
+          offset=None, digest=None, max_bytes=None, other_names=()):
     version = require_text(version, "version", 128)
     conditions = require_text(conditions, "conditions", 500)
     task_id = rules.task_id(workspace, key)
     signals = store._observe()
     with store._tx() as conn:
+        if other_names:
+            # Учитываем и отозванные правила. Ищем только по точным адресам
+            # в текущем пространстве, на снимке чтения всей цепочки.
+            ids = [rules.task_id(workspace, name) for name in other_names]
+            places = ",".join("?" for _ in ids)
+            if conn.execute(f"SELECT 1 FROM events WHERE workspace=? AND task_id IN ({places}) "
+                            "AND action='rule_published' LIMIT 1", (workspace, *ids)).fetchone():
+                raise AmbiguousTarget("query mentions another rule")
         pending, watch = store._pending(conn, workspace, signals)
         current = store._packet(conn, workspace, task_id, pending)
         if revision is not None:

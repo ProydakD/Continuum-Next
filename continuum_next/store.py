@@ -29,6 +29,10 @@ class ConflictError(RuntimeError):
     """A revision or lease conflict. Caller must re-read before retrying."""
 
 
+class AmbiguousTarget(ValueError):
+    """В вопросе упомянут другой объект из того же снимка."""
+
+
 class IntegrityError(RuntimeError):
     """Запись/снимок не прошли проверку. Публикация запрещена."""
 
@@ -623,7 +627,7 @@ class Store:
                                               revision=revision, watch_digest=watch_digest)
 
     def _selection(self, task_id, ids, workspace, *, revision, watch_digest, version, conditions, strict,
-                   require_origin, joint, live, bind):
+                   require_origin, joint, live, bind, other_names=()):
         from . import selection_pages
         from .lineage import origin_guard
         from .selection import select_claims
@@ -647,6 +651,8 @@ class Store:
         snapshot = None
         with self._tx() as conn:
             packet, pending = self._handoff(conn, task_id, workspace, None if live else revision, signals)
+            if other_names and any(claim["id"] in other_names for claim in packet["claims"]):
+                raise AmbiguousTarget("query mentions another claim")
             task = packet["task"]
             if live and revision is not None:
                 if packet.get("watch", {}).get("digest") != watch_digest:

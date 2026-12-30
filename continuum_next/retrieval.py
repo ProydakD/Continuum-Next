@@ -11,7 +11,7 @@ from .embeddings import EncoderError
 from .ledger import ID, canonical, identifier, require_text
 from .memory import ProjectStore, _check_private
 from .search import explicit_name, single_name
-from .store import ConflictError, _digest
+from .store import AmbiguousTarget, ConflictError, _digest
 
 RetrievalMode = Literal["auto", "brief", "select", "next_step", "context", "recall", "task_diff",
                         "handoff", "rule_trace", "recheck_plan", "archive_search"]
@@ -106,6 +106,15 @@ def _mentions_code(query: str) -> bool:
     return False
 
 
+def _question_subject(prefix: str) -> bool:
+    # В «which claim failed?» и «why the current rule changed» следующее
+    # слово — сказуемое. В «check the current rule X» нужно сверить X.
+    return bool(re.search(
+        r"\b(?:which|what|both|these|those|"
+        r"(?:why|how|where|when|can|could|is|was|are|were|did|does|do|has|have|will|should)"
+        r"\s+(?:this|that|the|these|those|both)(?:\s+[\w-]+)?)\s+$", prefix, re.IGNORECASE))
+
+
 def _mentions_other_id(query: str, fields: dict) -> bool:
     claims = fields.get("claim_ids", [])
     identifiers = {*claims, fields.get("key"), fields.get("task_id")}
@@ -118,24 +127,17 @@ def _mentions_other_id(query: str, fields: dict) -> bool:
         if re.fullmatch(r"[a-fA-F0-9]{32}", token) or not (token.isalpha() or token.isdecimal()):
             return True
 
-    # Локальный ID может быть обычным словом и стоять в середине вопроса.
-    named = r"\b(claims?|тезис|вывод|rule|key|правило|ключ)\s+([a-z0-9-]+)\b"
+    # Перечисление задаёт явные ID даже после определителя «both» или «these».
+    claims_label = r"claims?|тезис(?:ы|а|ов)?|вывод(?:ы|а|ов)?"
+    separator = r"\s*(?:,|\b(?:and|or|и|или)\b)\s*"
+    named = rf"\b({claims_label}|rules?|keys?|правило|ключ)\s+([a-z0-9-]+(?:{separator}[a-z0-9-]+)*)\b"
     for match in re.finditer(named, query, re.IGNORECASE):
-        label, name = match.groups()
-        prefix, suffix = query[:match.start()], query[match.end():]
-        # После «the current rule» или «these claims» обычно идёт сказуемое.
-        # Ограничиваем определение одним словом, чтобы фраза «the operator
-        # checked rule X» по-прежнему требовала сверки X.
-        if re.search(r"\b(?:(?:the|this|that)\s+[\w-]+|which|both|these|those)\s+$", prefix, re.IGNORECASE):
+        label, listed = match.groups()
+        names = re.split(separator, listed, flags=re.IGNORECASE)
+        if len(names) == 1 and _question_subject(query[:match.start()]):
             continue
-        if suffix.strip() == "?" and re.search(r"\b(is|was|did|does)\s+(this|that|the)\s+$",
-                                                prefix, re.IGNORECASE):
-            continue
-        is_claim = label.casefold() in ("claim", "claims", "тезис", "вывод")
-        allowed = claims if is_claim else (fields.get("key"),)
-        if name not in allowed:
-            return True
-        if re.match(r"\s*(?:,|\b(?:and|or|и|или)\b)\s*[a-z0-9]", suffix, re.IGNORECASE):
+        allowed = claims if re.fullmatch(claims_label, label, re.IGNORECASE) else (fields.get("key"),)
+        if any(name not in allowed for name in names):
             return True
     return False
 
@@ -155,12 +157,36 @@ def _describes_read(query: str, fields: dict) -> bool:
     for version in re.findall(r"\b(?:version|верси[яюи])\s+([a-z0-9-]+)\b", query, re.IGNORECASE):
         if version != fields.get("version"):
             return False
-    for environment in re.findall(r"\b(?:in|under|в|на|при)\s+([a-z0-9-]+)\b", query, re.IGNORECASE):
-        if environment.casefold() in ("the", "a", "an", "this", "that", "these", "those"):
-            continue
-        if environment not in (fields.get("conditions"), fields.get("version")):
+    # У явной метки среды собственное значение даже при совпадении с
+    # именем версии или английским артиклем.
+    settings = r"\b(?:conditions?|env(?:ironment)?|услови[яе]|сред[аеуы]|окружени[еи])\s+([a-z0-9-]+)\b"
+    for environment in re.findall(settings, query, re.IGNORECASE):
+        if environment != fields.get("conditions"):
             return False
+    for match in re.finditer(r"\b(in|under|for|в|на|при|для)\s+([a-z0-9-]+)\b", query, re.IGNORECASE):
+        label, name = match.groups()
+        if name == fields.get("conditions"):
+            continue
+        if name == fields.get("version") and any(c.isdigit() for c in name):
+            continue
+        if label.casefold() in ("for", "для") and name in (
+                fields.get("task_id"), fields.get("key"), *fields.get("claim_ids", [])):
+            continue
+        if name.casefold() in ("the", "a", "an", "this", "that", "these", "those", "my", "our", "your",
+                               "their", "his", "her", "its", "version", "environment") and re.match(
+                r"\s+\w", query[match.end():]):
+            continue
+        return False
     return True
+
+
+def _other_names(query, requested):
+    """Сверяем и простые слова без меток с реальными ID при чтении."""
+    words = re.findall(r"\b[A-Za-z0-9][A-Za-z0-9_.-]*", query or "")
+    # Точка и дефис могут завершать и сам ID, и фразу после него.
+    candidates = set(words)
+    candidates.update(word.rstrip(".-") for word in words)
+    return {name for name in candidates if name not in requested and ID.fullmatch(name)}
 
 
 def _size(payload):
@@ -248,13 +274,13 @@ def _direct_args(route, fields, page, limit, case_sensitive, include_archive):
     return args
 
 
-def _select(store, workspace, args, page, reply, max_bytes):
+def _select(store, workspace, args, page, reply, max_bytes, query):
     # Одна проверка общей цели, источников и watch. Формат подбираем уже
     # по результату, чтобы повторный запрос не захватил другую ревизию.
     params = args.copy()
     ids = params.pop("claim_ids")
     packet, snapshot = store._selection(workspace=workspace, ids=ids, revision=None, watch_digest=None,
-                                        live=True, bind=True, **params)
+                                        live=True, bind=True, other_names=_other_names(query, ids), **params)
     if page == "first" and _size(dict(reply, result=packet, status=_status("select", packet))) <= max_bytes:
         return packet, None
     selection_pages.omit_quotes(packet)
@@ -269,9 +295,12 @@ def _select(store, workspace, args, page, reply, max_bytes):
                                           max_bytes=target["max_bytes"]), fallback
 
 
-def _trace(store, workspace, args, page, reply, max_bytes):
+def _trace(store, workspace, args, page, reply, max_bytes, query):
+    from .lineage import trace
+
+    other_names = _other_names(query, (args["key"],))
     if page == "first":
-        packet = store.rule_trace(workspace=workspace, **args)
+        packet = trace(store, workspace=workspace, other_names=other_names, **args)
         if _size(dict(reply, result=packet, status=_status("rule_trace", packet))) <= max_bytes:
             return packet, None
         # Закрепляем текущую публикацию при переходе к страницам.
@@ -284,7 +313,7 @@ def _trace(store, workspace, args, page, reply, max_bytes):
     reply["target"].update(args)
     args["max_bytes"] = reply["target"]["max_bytes"] = _budget(reply, max_bytes)
     try:
-        return store.rule_trace(workspace=workspace, **args), "trace_pages"
+        return trace(store, workspace=workspace, other_names=other_names, **args), "trace_pages"
     except ConflictError as exc:
         raise ConflictError(_RESTART) from exc
 
@@ -373,6 +402,13 @@ def retrieve(store, workspace, *, mode, page, limit, max_bytes, include_archive,
         reply.update(route="clarify", reason="missing_fields", status="needs_input", missing=missing)
         return _bounded(reply, max_bytes)
 
+    def incompatible(conflict):
+        if mode != "auto":
+            raise ValueError(f"incompatible fields for {route}: {', '.join(sorted(conflict))}")
+        reply.update(route="clarify", reason="conflicting_fields", status="needs_input",
+                     conflicts=sorted(conflict), missing=["mode"])
+        return _bounded(reply, max_bytes)
+
     if route == "clarify":
         return clarify(["query"])
     required = _REQUIRED[route]
@@ -389,11 +425,7 @@ def retrieve(store, workspace, *, mode, page, limit, max_bytes, include_archive,
     if not case_sensitive and route != "next_step":
         conflict.add("case_sensitive")
     if conflict:
-        if mode == "auto":
-            reply.update(route="clarify", reason="conflicting_fields", status="needs_input",
-                         conflicts=sorted(conflict), missing=["mode"])
-            return _bounded(reply, max_bytes)
-        raise ValueError(f"incompatible fields for {route}: {', '.join(sorted(conflict))}")
+        return incompatible(conflict)
     if route == "archive_search":
         if not project or not project.wings or ("wing" in fields and fields["wing"] not in project.wings):
             reply.update(reason="archive_unbound", status="unavailable")
@@ -412,11 +444,16 @@ def retrieve(store, workspace, *, mode, page, limit, max_bytes, include_archive,
         args["max_bytes"] = target["max_bytes"] = budget
     try:
         if route == "select":
-            packet, fallback = _select(store, workspace, args, inner, reply, max_bytes)
+            packet, fallback = _select(store, workspace, args, inner, reply, max_bytes, query)
         elif route == "rule_trace":
-            packet, fallback = _trace(store, workspace, args, inner, reply, max_bytes)
+            packet, fallback = _trace(store, workspace, args, inner, reply, max_bytes, query)
         else:
             packet, fallback = _read(store, workspace, route, args, previous)
+    except AmbiguousTarget:
+        if inner != "first":
+            raise ValueError(_RESTART) from None
+        target["query"] = query
+        return incompatible({"query"})
     except KeyError:
         reply.update(reason="unknown_id", status="not_found")
         return _bounded(reply, max_bytes)

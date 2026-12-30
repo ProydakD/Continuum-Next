@@ -175,6 +175,24 @@ class LinkedReads(unittest.TestCase):
             self.store.retrieve(self.ws, page=first["next_page"], **args)
         self.assertEqual(self.store.retrieve(self.ws, key=key, revision=1, **TARGET)["status"], "blocked")
 
+    def test_question_becomes_ambiguous_when_another_rule_is_published(self):
+        self.store = Store(self.profile / "shared.sqlite3", actor="operator", strict=True)
+        key = self.publication(9)
+        args = dict(key=key, query="Is the climate rule current?", max_bytes=2048, **TARGET)
+        publication = dict(kind="constraint", scope="ozone", reason="Calibration", source="meter.csv",
+                           conditions="office", version="meter", project_version="r7", expected_revision=0)
+        self.store.publish_rule("climate", "Another workspace", "elsewhere", **publication)
+        first = self.store.retrieve(self.ws, **args)
+        self.assertTrue(first["next_page"])
+        self.assertEqual(self.store.rule_trace(**first["target"]), first["result"])
+        self.store.publish_rule("climate", "Another rule", self.ws, **publication)
+        self.store.retire_rule("climate", "Revised", self.ws, expected_revision=1)
+        before = self.store.audit(self.ws)
+        with self.assertRaisesRegex(ValueError, "restart"):
+            self.store.retrieve(self.ws, page=first["next_page"], **args)
+        self.assertEqual(self.store.retrieve(self.ws, **args)["reason"], "conflicting_fields")
+        self.assertEqual(self.store.audit(self.ws), before)
+
     def test_exact_database_copy_cannot_continue_the_original_read(self):
         self.sources()
         options = dict(TARGET, workspace=self.ws, for_use=True, limit=1, share_sources=True)
