@@ -14,7 +14,7 @@ from .applicability import measured_sources
 from .context import SnapshotKey, _address_rank, _match, _target_rank, assemble
 from .freshness import IDENTITY, UNUSABLE
 from .ledger import CORRECTION_PREFIX, REPLACEMENT_PREFIX, canonical
-from .search import Query, _keys, document, explicit_name, single_name, source_spellings, source_token
+from .search import Query, _keys, document, explicit_name, path_evidence, single_name, source_spellings, source_token
 
 Read = Callable[[str], dict]
 _TRACKED = ("events", "search_snapshots", "search_terms")
@@ -370,15 +370,7 @@ def step_evidence(packet, query, case_sensitive, *, terms=None):
     """Один и тот же адрес для ранжирования и проверки выбранного тезиса."""
     if "/" in query or "\\" in query:
         forms = source_spellings(query, case_sensitive)
-        matches = []
-        for obs in packet["evidence"]:
-            name = obs["source"]
-            if name in forms:
-                matches.append((forms[name], obs))
-            elif not case_sensitive and name.casefold() in forms:
-                matches.append((0, obs))
-        best = max((level for level, _ in matches), default=-1)
-        return best, [obs for level, obs in matches if level == best]
+        return path_evidence(packet, forms, case_sensitive=case_sensitive)
     if single_name(query):
         terms = terms or Query(query, None, True, require_match=True, for_use=True)
         if terms.qualified:
@@ -496,6 +488,11 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
                 yield packet
 
         def shortlist(terms: Query, effective_version: str | None, effective_conditions: str | None, after: str | None):
+            if pinned and terms.paths:
+                # Контекст связей уместен только для адреса, найденного в самом фокусе.
+                active = {row["id"] for row in pinned["claims"] if not row["withdrawal"]}
+                _, observations = path_evidence(pinned, terms.paths)
+                terms.focus_has_path = any(obs["claim"] in active and not obs["withdrawal"] for obs in observations)
             if not indexed:
                 ids = _task_ids(conn, workspace)
                 if terms.vectors:

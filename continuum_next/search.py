@@ -190,7 +190,7 @@ def source_token(source: str, field: str | None = None, value: str | None = None
 
 
 def source_spellings(query: str, case_sensitive: bool) -> dict[str, int]:
-    """Только для next_step: полный адрес, а не неупорядоченное множество слов.
+    """Написания одного полного адреса для проверки источника.
 
     Разрешаем скопированный Windows-путь, но не схлопываем директории, не
     раскрываем симлинки и не переносим регистр ОС читателя на чужой источник.
@@ -203,6 +203,19 @@ def source_spellings(query: str, case_sensitive: bool) -> dict[str, int]:
         for name in list(forms):
             forms.setdefault(name.casefold(), 0)
     return forms
+
+
+def path_evidence(packet: dict, forms: dict[str, int], *, case_sensitive: bool = True) -> tuple[int, list[dict]]:
+    """Из разных написаний допускаем только лучшее внутри одной задачи."""
+    choices = defaultdict(list)
+    for obs in packet["evidence"]:
+        name = obs["source"]
+        if name in forms:
+            choices[forms[name]].append(obs)
+        elif not case_sensitive and name.casefold() in forms:
+            choices[0].append(obs)
+    best = max(choices, default=-1)
+    return best, choices[best]
 
 
 def explicit_name(query: str) -> bool:
@@ -314,6 +327,10 @@ class Query:
                  encoder_dir: str | Path | None = None, full_scan: bool = False, require_match: bool = False,
                  for_use: bool = False):
         self.query = query
+        self.focus_has_path = False
+        self.paths = {}
+        if for_use and query and ("/" in query or "\\" in query):
+            self.paths = source_spellings(query, case_sensitive=True)
         text = query if query else (focus["title"] + " " + focus["objective"] if focus else "")
         self.terms: dict[str, tuple[str, int]] = {}
         for key in sorted(_keys(text, query=True)):
@@ -378,6 +395,9 @@ class Query:
         # владельца и метод из разных упоминаний, полей или строк.
         self.qualified = _qualified_name(query, standalone=for_use) if query else None
         self.component = bool(self.qualified and "." not in self.qualified and ":" not in self.qualified)
+        self.replacement = None
+        if focus and self.component and query == self.qualified == focus["title"]:
+            self.replacement = focus.get("superseded_by")
         self._variant = None
         if self.qualified and semantic is not False:
             self._variant = _variant_key(self.qualified)
@@ -602,6 +622,10 @@ class Query:
         # этой задачи, но не замеры, явно подписанные другим методом.
         if subject and generic:
             return subject, [] if case_sensitive and subject == 1 else generic
+        # По прежнему ID и полному заголовку можно перейти к исправлению.
+        # Ранг совпадения символа остаётся нулевым, адрес задаёт superseded_by.
+        if task["id"] == self.replacement and not title:
+            return 0, [obs for obs in generic if obs["claim"] == "note"]
         return 0, []
 
     def named_evidence(self, packet: dict) -> list[dict]:

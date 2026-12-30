@@ -13,7 +13,7 @@ from .compact import compact_context
 from .applicability import evaluate, measured_sources, observation_target, project_version
 from .ledger import canonical, require_text
 from .planning import attempt_history
-from .search import Query, attempt_keys, document
+from .search import Query, attempt_keys, document, path_evidence
 
 Shortlist = Callable[[Query, str | None, str | None, str | None], tuple[Iterable[dict], int, dict | None]]
 SnapshotKey = str | Callable[[], str]
@@ -153,9 +153,17 @@ def _changes(packet: dict) -> dict:
 
 
 def _claim_rows(packet: dict, version: str | None, conditions: str | None, for_use: bool, *, evidence_mode: str,
-                strict: bool = False, signals=(), origin_guard: Callable | None = None, terms: Query | None = None) -> dict:
-    observations = _address(packet, terms)[1] if terms else ()
-    decisions = search_decisions(packet, observations, qualified=bool(terms and terms.qualified),
+                terms: Query, relation: str, strict: bool = False, signals=(), origin_guard: Callable | None = None) -> dict:
+    observations = ()
+    restrict = False
+    if for_use and terms.paths:
+        _, observations = path_evidence(packet, terms.paths)
+        linked_context = relation == "linked" and terms.focus_has_path
+        restrict = not observations and not linked_context
+    elif for_use and (terms.qualified or relation == "search"):
+        observations = _address(packet, terms)[1]
+        restrict = bool(terms.qualified)
+    decisions = search_decisions(packet, observations, qualified=restrict,
                                  version=version, conditions=conditions, strict=strict, signals=signals)
     if origin_guard is not None:
         origin_guard(packet, decisions)
@@ -257,7 +265,7 @@ def _card(match: tuple, version: str | None, conditions: str | None, budget: int
     _, packet, relation, fit, hits, terms, similarity = match
     task = packet["task"]
     rows = _claim_rows(packet, version, conditions, for_use, evidence_mode=evidence_mode,
-                       terms=terms if for_use and relation == "search" else None,
+                       terms=terms, relation=relation,
                        strict=packet.get("_strict", False), signals=packet.get("_signals", ()), origin_guard=origin_guard)
     attempts = [] if for_use else _attempts(packet, version, conditions, terms)
     card = {"task_id": task["id"], "title": task["title"], "revision": task["revision"], "head": task["head"],
@@ -481,7 +489,7 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
         @cache
         def criteria() -> str:
             snapshot = snapshot_key() if callable(snapshot_key) else snapshot_key
-            payload = ["search-page/2.2", header, query, semantic, terms.terms, snapshot]
+            payload = ["search-page/2.3", header, query, semantic, terms.terms, snapshot]
             if terms.qualified and terms.qualified != query:
                 # Прежний клиент для такого же набора токенов допускал совпадения по частям.
                 payload.append(terms.qualified)
