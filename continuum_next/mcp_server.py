@@ -15,6 +15,7 @@ from .compact import compact_context
 from .ledger import canonical
 from .memory import ProjectStore
 from .preview import preview_page
+from .retrieval import RetrievalMode
 from .store import ConflictError, IntegrityError, Store, storage_busy
 from .suggestions import save_suggestions, suggest
 from .watch import FRAGMENT_KINDS
@@ -391,6 +392,34 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                                 fit_compact=fit_compact, share_sources=share_sources, page=page, require_origin=require_origin,
                                 require_match=require_match, evidence_mode=evidence_mode, explain=explain)
         return compact_context(context) if compact and not (fit_compact or share_sources) else context
+
+    @tool(READ)
+    def continuum_retrieve(query: Short | None = None, mode: RetrievalMode = "auto",
+                           task_id: TaskId | None = None, claim_ids: Ids | None = None,
+                           version: Version | None = None, conditions: Short | None = None, key: Id | None = None,
+                           from_revision: Revision | None = None, to_revision: Revision | None = None,
+                           revision: Revision | None = None,
+                           max_checks: Annotated[StrictInt, Field(ge=0, le=8)] | None = None,
+                           include_archive: StrictBool = False, wing: Wing | None = None,
+                           strict: StrictBool = True, require_origin: StrictBool = True,
+                           require_match: StrictBool = True, case_sensitive: StrictBool = True,
+                           limit: Annotated[StrictInt, Field(ge=1, le=5)] = 5,
+                           max_bytes: Annotated[StrictInt, Field(ge=1024, le=24576)] = 24576,
+                           page: Annotated[str, Field(min_length=1, max_length=512)] | None = None,
+                           review_scope: Short | None = None) -> dict[str, Any]:
+        """Choose one read or set mode explicitly. Supply version and conditions for current decisions.
+        Use task_id for a brief, add claim_ids for joint selection, two revisions for a diff or one for history.
+        A path or symbol requests next_step. Free questions use local search. max_checks only previews a plan.
+        Inspect route, target, status, fallback, omissions and warnings. Resolve missing fields before relying
+        on a result. Only use applicable decisions. History and proposals are unverified.
+        Repeat with the outer next_page and identical arguments. Restart on changes."""
+        view = store.with_review_scope(review_scope)
+        return _bounded(view.retrieve(workspace, query=query, mode=mode, task_id=task_id, claim_ids=claim_ids,
+                                      version=version, conditions=conditions, key=key, from_revision=from_revision,
+                                      to_revision=to_revision, revision=revision, max_checks=max_checks,
+                                      include_archive=include_archive, wing=wing, strict=strict,
+                                      require_origin=require_origin, require_match=require_match,
+                                      case_sensitive=case_sensitive, limit=limit, max_bytes=max_bytes, page=page))
 
     @tool(READ)
     def continuum_next_step(query: Short, version: Version, conditions: Short,

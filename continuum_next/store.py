@@ -619,9 +619,8 @@ class Store:
             selection_pages.omit_quotes(result)
         if page is None:
             return result
-        result["evidence_mode"] = evidence_mode
-        return selection_pages.pack(result, snapshot=snapshot, live=live, page=page, max_bytes=max_bytes,
-                                    request=dict(revision=revision, watch_digest=watch_digest, mode=evidence_mode))
+        return selection_pages.pack_selection(result, snapshot=snapshot, live=live, page=page, max_bytes=max_bytes,
+                                              revision=revision, watch_digest=watch_digest)
 
     def _selection(self, task_id, ids, workspace, *, revision, watch_digest, version, conditions, strict,
                    require_origin, joint, live, bind):
@@ -911,6 +910,24 @@ class Store:
         return brief(self, self._validate_workspace(workspace), task_id, version=version, conditions=conditions,
                      strict=applicability.flag(strict) or self.strict, max_bytes=max_bytes,
                      require_origin=applicability.flag(require_origin, "require_origin"))
+
+    def retrieve(self, workspace: str = "lab", *, query: str | None = None, mode: str = "auto",
+                 task_id: str | None = None, claim_ids: list[str] | None = None,
+                 version: str | None = None, conditions: str | None = None, key: str | None = None,
+                 from_revision: int | None = None, to_revision: int | None = None, revision: int | None = None,
+                 max_checks: int | None = None, include_archive: bool = False, wing: str | None = None,
+                 strict: bool = True, require_origin: bool = True, require_match: bool = True,
+                 case_sensitive: bool = True, limit: int = 5, max_bytes: int = 24576,
+                 page: str | None = None) -> dict:
+        """Выбрать одно чтение в текущей области или уточнить недостающие параметры."""
+        from .retrieval import retrieve
+
+        return retrieve(self, self._validate_workspace(workspace), mode=mode, query=query, task_id=task_id,
+                        claim_ids=claim_ids, key=key, revision=revision, from_revision=from_revision,
+                        to_revision=to_revision, version=version, conditions=conditions, max_checks=max_checks,
+                        include_archive=include_archive, wing=wing, strict=strict, require_origin=require_origin,
+                        require_match=require_match, case_sensitive=case_sensitive, limit=limit,
+                        max_bytes=max_bytes, page=page)
 
     def with_review_scope(self, scope: str | None):
         """Отдельная проекция для операции MCP без изменения состояния других запросов."""

@@ -85,13 +85,13 @@ class GlobalMCP(unittest.IsolatedAsyncioTestCase):
                     "source": "tests/shipping", "version": "v1", "observation": "Один день: 12:00 → 12:01"}
             async with self.session(sub, home) as client:
                 tools = {t.name: t for t in (await client.list_tools()).tools}
-                for name in ("project", "recall", "remember", "archive_projects", "archive_search", "archive_show"):
+                for name in ("project", "recall", "retrieve", "remember", "archive_projects", "archive_search", "archive_show"):
                     tool = tools["continuum_" + name]
                     self.assertEqual(tool.annotations.read_only_hint, name != "remember")
                     self.assertFalse(tool.annotations.destructive_hint)
                     self.assertFalse(tool.annotations.open_world_hint)
                     self.assertFalse({"path", "db", "cwd", "workspace", "home"} & tool.input_schema["properties"].keys())
-                self.assertEqual(len(tools), 37)
+                self.assertEqual(len(tools), 38)
                 for name in ("continuum_correct_note", "continuum_withdraw_note"):
                     tool = tools[name]
                     self.assertFalse(tool.annotations.read_only_hint)

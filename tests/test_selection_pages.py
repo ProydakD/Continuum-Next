@@ -79,6 +79,31 @@ class SelectionPages(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(len(rows["basis"]), 159)
         self.assertEqual(self.store.audit(), before)
 
+    def test_retrieve_can_read_a_graph_larger_than_one_page_of_references(self):
+        entries = measured("n0")
+        for i in range(1, 24):
+            entries.extend(measured(f"n{i}", f"n{i-1}"))
+        task = self.record(entries)
+        request = dict(task_id=task, claim_ids=["n23"], version="v2", conditions="prod")
+        full = self.store.select(task, ["n23"], version="v2", conditions="prod", joint=True, evidence_mode="refs")
+        self.assertGreater(size(full), 4096)
+        pages = self.read(lambda **kw: self.store.retrieve(**kw, **request), 4096)
+        self.assertGreater(len(pages), 1)
+        for page in pages:
+            self.assertEqual((page["route"], page["fallback"], page["status"]), ("select", "evidence_refs", "partial"))
+            target = page["target"].copy()
+            target["ids"] = target.pop("claim_ids")
+            self.assertEqual(self.store.select(**target), page["result"])
+            self.assertEqual(page["result"]["joint"], full["joint"])
+        restored = self.restore([page["result"] for page in pages], "included", "basis", "excluded")
+        self.assertEqual(restored, {key: full[key] for key in restored})
+        token = pages[0]["next_page"]
+        with self.assertRaisesRegex(ValueError, "restart"):
+            self.store.retrieve(**request, page=token, max_bytes=8192)
+        self.store.checkpoint_task(task, "Check", "Updated", expected_revision=full["revision"])
+        with self.assertRaisesRegex(ValueError, "restart"):
+            self.store.retrieve(**request, page=token, max_bytes=4096)
+
     def test_large_observation_and_addressed_followup(self):
         entry = measured("leaf", quote=('🧪\n"\\' * 340))
         task = self.record(entry)

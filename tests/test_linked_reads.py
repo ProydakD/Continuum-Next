@@ -145,6 +145,33 @@ class LinkedReads(unittest.TestCase):
         self.assertFalse(after["usable_with_origin"])
         self.assertIn("retired", cli.render(after))
 
+    def test_retrieve_pins_rule_pages_and_rejects_a_changed_origin(self):
+        key = self.publication(9)
+        full = self.store.rule_trace(key, self.ws, **TARGET)
+        args = dict(key=key, max_bytes=2048, **TARGET)
+        first = self.store.retrieve(self.ws, **args)
+        self.assertTrue(first["next_page"])
+        page = first
+        steps = []
+        seen = set()
+        while True:
+            self.assertEqual((page["route"], page["fallback"]), ("rule_trace", "trace_pages"))
+            self.assertEqual(self.store.rule_trace(**page["target"]), page["result"])
+            self.assertEqual(page["target"]["revision"], 1)
+            self.assertLessEqual(len(canonical(page).encode()), 2048)
+            steps.extend(page["result"]["steps"])
+            cursor = page["next_page"]
+            if cursor is None:
+                break
+            self.assertNotIn(cursor, seen)
+            seen.add(cursor)
+            page = self.store.retrieve(self.ws, page=cursor, **args)
+        self.assertEqual(steps, full["steps"])
+        self.store.retire_rule("t0", "archive", self.ws, expected_revision=1)
+        with self.assertRaisesRegex(ConflictError, "restart"):
+            self.store.retrieve(self.ws, page=first["next_page"], **args)
+        self.assertEqual(self.store.retrieve(self.ws, key=key, revision=1, **TARGET)["status"], "blocked")
+
     def test_exact_database_copy_cannot_continue_the_original_read(self):
         self.sources()
         options = dict(TARGET, workspace=self.ws, for_use=True, limit=1, share_sources=True)
@@ -169,6 +196,8 @@ class LinkedReads(unittest.TestCase):
         cases = [
             ("rule_trace", dict(key=key, revision=1, max_bytes=1024),
              ["rule-trace", key, "--rev", "1", "--max-bytes", "1024"]),
+            ("retrieve", dict(key=key, revision=1, max_bytes=2048),
+             ["retrieve", "--key", key, "--at", "1", "--max-bytes", "2048"]),
             ("context", dict(query="Thermostat", for_use=True, share_sources=True),
              ["context", "Thermostat", "--for-use", "--share-sources"]),
             ("recall", dict(query="Thermostat", share_sources=True, fit_compact=True, include_archive=False, explain=True),

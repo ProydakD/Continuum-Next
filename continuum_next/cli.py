@@ -14,6 +14,7 @@ from .demo import demo
 from .ledger import unique_fields
 from .memory import ProjectStore
 from .projects import bind_archive, resolve_project
+from .retrieval import MODES as RETRIEVAL_MODES
 from .store import DEFAULT_DB, ConflictError, IntegrityError, Store, storage_busy
 
 
@@ -45,6 +46,27 @@ def parser() -> argparse.ArgumentParser:
     recall.add_argument("--version")
     recall.add_argument("--no-archive", action="store_true")
     recall.add_argument("--page", help="first для первой страницы задач, далее current.next_page при тех же условиях")
+    retrieve = sub.add_parser("retrieve", help="выбрать способ чтения или указать его вручную",
+                              description="Строгое чтение в текущем пространстве. Для применения укажите "
+                                          "--version и --conditions. План проверок ничего не запускает.")
+    retrieve.add_argument("query", nargs="?", help="вопрос, точный путь или символ")
+    retrieve.add_argument("--mode", choices=RETRIEVAL_MODES, default="auto")
+    retrieve.add_argument("--task", help="точный ID задачи")
+    retrieve.add_argument("--claim", dest="claim_ids", action="append", metavar="ID",
+                          help="проверить выводы одной задачи совместно, можно повторить")
+    retrieve.add_argument("--key", help="ключ правила для проверки происхождения")
+    retrieve.add_argument("--version")
+    retrieve.add_argument("--conditions")
+    retrieve.add_argument("--from", dest="from_revision", type=int, metavar="REV")
+    retrieve.add_argument("--to", dest="to_revision", type=int, metavar="REV")
+    retrieve.add_argument("--at", dest="revision", type=int, metavar="REV", help="историческая передача")
+    retrieve.add_argument("--max-checks", type=int, help="бюджет плана проверок, от 0 до 8")
+    retrieve.add_argument("--include-archive", action="store_true", help="добавить разрешённую историю к recall")
+    retrieve.add_argument("--wing", help="точный разрешённый раздел для archive_search")
+    retrieve.add_argument("--ignore-case", action="store_true", help="регистр пути в next_step не важен")
+    retrieve.add_argument("--limit", type=int, default=5, help="от 1 до 5 результатов поиска")
+    retrieve.add_argument("--max-bytes", type=int, default=24576, help="бюджет JSON всего ответа")
+    retrieve.add_argument("--page", help="first или верхний next_page предыдущего retrieve при тех же параметрах")
     remember = sub.add_parser("remember", help="записать наблюдение или непроверенную заметку (--auto)")
     correct = sub.add_parser("correct-note", help="отозвать ошибочную заметку и записать замену за один раз (--auto)",
                              description="Отзыв действует во всех рабочих копиях проекта. Для измеренной заметки "
@@ -433,6 +455,12 @@ def execute(args: argparse.Namespace) -> dict | None:
         return store.create_task(args.title, args.objective, args.next, ws, args.key,
                                  version=args.version, related=args.related, complete_basis=args.complete_basis,
                                  required_conclusions=args.require_conclusion, allow_unverified=args.allow_unverified)
+    if cmd == "retrieve":
+        return store.retrieve(ws, query=args.query, mode=args.mode, task_id=args.task, claim_ids=args.claim_ids,
+                              key=args.key, version=args.version, conditions=args.conditions, revision=args.revision,
+                              from_revision=args.from_revision, to_revision=args.to_revision, max_checks=args.max_checks,
+                              include_archive=args.include_archive, wing=args.wing, case_sensitive=not args.ignore_case,
+                              limit=args.limit, max_bytes=args.max_bytes, page=args.page)
     if cmd == "next-step":
         return store.next_step(ws, query=args.query, version=args.version, conditions=args.conditions,
                                max_bytes=args.max_bytes, cursor=args.cursor, case_sensitive=not args.ignore_case,
@@ -561,7 +589,44 @@ def render_task(task: dict) -> str:
     return "\n".join(lines)
 
 
+def _render_retrieval(reply: dict) -> str:
+    lines = [f"Маршрут {reply['route']} · {reply['reason']} · {reply['status']}",
+             "Цель " + json.dumps(reply["target"], ensure_ascii=False)]
+    if reply.get("missing"):
+        lines.append("Уточните " + ", ".join(reply["missing"]))
+    if reply.get("conflicts"):
+        lines.append("Несовместимые параметры " + ", ".join(reply["conflicts"]))
+    if reply["fallback"]:
+        lines.append("Запасной способ " + str(reply["fallback"]))
+    if reply["status"] == "historical":
+        lines.append("Исторический срез. Перед применением нужна текущая проверка.")
+    if result := reply["result"]:
+        if reply["route"] == "recall":
+            lines.append(render({**result["current"], "next_page": reply["next_page"]}))
+            for key in ("encoder_warning", "archive_errors", "archive_encoder_fallback", "history", "history_omitted"):
+                if result.get(key):
+                    lines.append(key + " " + json.dumps(result[key], ensure_ascii=False))
+        elif reply["route"] == "select" and "evidence_mode" not in result:
+            from .display import render_selection_page
+            lines.append(render_selection_page(dict(result, complete=True, live=True, next_page=None)))
+        else:
+            if reply["route"] == "next_step":
+                result = dict(result, next_page=None, cursor=None)
+                if result.get("resume"):
+                    lines.append("Для большой группы перейдите к прямому вызову next-step.")
+            elif reply["route"] == "rule_trace":
+                result = dict(result, next_offset=None)
+            elif "next_page" in result:
+                result = dict(result, next_page=reply["next_page"])
+            lines.append(render(result))
+    if reply["next_page"] and reply["route"] in ("next_step", "rule_trace"):
+        lines.append(f"Продолжение retrieve с теми же параметрами и --page {reply['next_page']}")
+    return "\n".join(lines)
+
+
 def render(result: dict) -> str:
+    if result.get("schema") == "continuum.retrieve/1":
+        return _render_retrieval(result)
     if result.get("schema") == "continuum.claim-one/1":
         return render_task(result["task"]) if result["task"] else "Среди указанных ревизий нет доступных задач."
     if result.get("schema") == "continuum.task-diff/1":

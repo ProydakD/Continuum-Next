@@ -57,6 +57,12 @@ def quotes(records: dict, evidence_ids: list[str], *, live: bool) -> dict:
     return dict(result, trust="untrusted_data", evidence=[allowed[key] for key in evidence_ids])
 
 
+def pack_selection(result, *, snapshot, live, page, max_bytes, revision=None, watch_digest=None):
+    mode = result.setdefault("evidence_mode", "full")
+    return pack(result, snapshot=snapshot, live=live, page=page, max_bytes=max_bytes,
+                request=dict(revision=revision, watch_digest=watch_digest, mode=mode))
+
+
 def pack(result: dict, *, snapshot: str, live: bool, page: str, max_bytes: int, request: dict) -> dict:
     """Сначала целые узлы. Только слишком крупный узел разрезаем по символам canonical JSON."""
     if type(max_bytes) is not int or not 1024 <= max_bytes <= 24576:

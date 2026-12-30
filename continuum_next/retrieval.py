@@ -1,0 +1,364 @@
+"""Выбор и воспроизведение одного чтения с сохранением ограничений пользователя."""
+from __future__ import annotations
+
+from copy import copy
+import re
+from typing import Literal, get_args
+
+from . import review_scope, selection_pages
+from .applicability import flag
+from .embeddings import EncoderError
+from .ledger import canonical, identifier, require_text
+from .memory import ProjectStore, _check_private
+from .search import single_name
+from .store import ConflictError, _digest
+
+RetrievalMode = Literal["auto", "brief", "select", "next_step", "context", "recall", "task_diff",
+                        "handoff", "rule_trace", "recheck_plan", "archive_search"]
+MODES = get_args(RetrievalMode)
+
+_TARGET = ("version", "conditions")
+_REQUIRED = {
+    "brief": ("task_id", *_TARGET),
+    "select": ("task_id", "claim_ids", *_TARGET),
+    "next_step": ("query", *_TARGET),
+    "context": ("query", *_TARGET),
+    "recall": ("query", *_TARGET),
+    "task_diff": ("task_id", "from_revision", "to_revision"),
+    "handoff": ("task_id", "revision"),
+    "rule_trace": ("key", *_TARGET),
+    "recheck_plan": ("max_checks",),
+    "archive_search": ("query", "wing"),
+}
+_RESTART = "retrieve request, reader or snapshot changed; restart from the first page"
+
+
+def _validate(fields: dict, mode: str, limit: int, max_bytes: int) -> None:
+    if mode not in MODES:
+        raise ValueError("unknown retrieve mode")
+    if type(limit) is not int or not 1 <= limit <= 5:
+        raise ValueError("limit must be 1..5")
+    if type(max_bytes) is not int or not 1024 <= max_bytes <= 24576:
+        raise ValueError("max_bytes must be 1024..24576")
+    for key, size in (("query", 500), ("version", 128), ("conditions", 500), ("wing", 128)):
+        if key in fields:
+            fields[key] = require_text(fields[key], key, size)
+    if "task_id" in fields and not re.fullmatch("[0-9a-f]{32}", identifier(fields["task_id"])):
+        raise ValueError("expected a 32-digit hexadecimal task_id")
+    if "key" in fields:
+        identifier(fields["key"])
+    if "claim_ids" in fields:
+        ids = fields["claim_ids"]
+        if not isinstance(ids, list) or not 1 <= len(ids) <= 16 or len({identifier(i) for i in ids}) != len(ids):
+            raise ValueError("expected 1..16 distinct claim_ids")
+    for key in ("revision", "from_revision", "to_revision"):
+        if key in fields and (type(fields[key]) is not int or not 1 <= fields[key] < 2**63):
+            raise ValueError(f"invalid {key}")
+    if "max_checks" in fields and (type(fields["max_checks"]) is not int or not 0 <= fields["max_checks"] <= 8):
+        raise ValueError("max_checks must be 0..8")
+    _check_private(fields)
+
+
+def _choose(fields, mode, project, include_archive):
+    if mode != "auto":
+        return mode, "explicit_mode"
+    if "wing" in fields:
+        return "archive_search", "archive_wing"
+    if "from_revision" in fields or "to_revision" in fields:
+        return "task_diff", "revision_range"
+    if "key" in fields:
+        return "rule_trace", "rule_key"
+    if "revision" in fields:
+        return "handoff", "pinned_revision"
+    if "claim_ids" in fields:
+        return "select", "joint_claims"
+    if "task_id" in fields:
+        return "brief", "known_task"
+    if "max_checks" in fields:
+        return "recheck_plan", "check_budget"
+    query = fields.get("query")
+    if not query:
+        return "clarify", "missing_intent"
+    if re.fullmatch("[0-9a-f]{32}", query):
+        fields["task_id"] = fields.pop("query")
+        return "brief", "task_identifier"
+    if "/" in query or "\\" in query or single_name(query):
+        return "next_step", "exact_address"
+    if include_archive:
+        return "recall", "include_archive"
+    if project and len(query) <= 250:
+        return "recall", "project_question"
+    return "context", "free_question"
+
+
+def _size(payload):
+    return len(canonical(payload).encode())
+
+
+def _bounded(reply, max_bytes):
+    size = _size(reply)
+    if size > max_bytes:
+        raise ValueError(f"retrieve requires {size} UTF-8 bytes, max_bytes={max_bytes}; "
+                         "increase the budget or use the direct read")
+    return reply
+
+
+def _binding(store, workspace, project, request):
+    # Внутренний курсор отвечает за снимок журнала и профиля поиска.
+    # Внешний исключает перенос между режимами, читателями и бюджетами.
+    watch = None
+    if store.watch:
+        store.watch.check_profile()
+        watch = [str(store.watch.root), store.watch.profile_digest]
+    return _digest(["retrieve/1", str(store.path), workspace, store.strict, store.review_scope,
+                    review_scope.resolve(project, store.review_scope), project.describe() if project else None,
+                    watch, str(store.encoder_dir), request])
+
+
+def _cursor(binding, inner, fallback):
+    prefix = fallback or "read"
+    return f"{prefix}.{_digest([binding, prefix, inner])}.{inner}"
+
+
+def _unpack(binding, page):
+    if page is None or page == "first":
+        return "first", None
+    if not isinstance(page, str) or len(page) > 512:
+        raise ValueError(_RESTART)
+    parts = page.split(".", 2)
+    fallback = None if parts[0] == "read" else parts[0]
+    if fallback not in (None, "encoder_unavailable", "evidence_refs", "trace_pages"):
+        raise ValueError(_RESTART)
+    if len(parts) != 3 or page != _cursor(binding, parts[2], fallback):
+        raise ValueError(_RESTART)
+    return parts[2], fallback
+
+
+def _budget(reply, max_bytes):
+    # Резервируем место для двух маркеров одной длины на каждой странице,
+    # в том числе первой, где входной маркер ещё не передан.
+    target = dict(reply["target"], max_bytes=24576)
+    reserve = dict(reply, target=target, status="insufficient")
+    route = reply["route"]
+    if route != "brief":
+        if route == "rule_trace":
+            target.update(offset=2**63 - 1, digest="0" * 64)
+        else:
+            target["cursor" if route == "next_step" else "page"] = "x" * (128 if route == "select" else 97)
+        reserve.update(fallback="encoder_unavailable", next_page=_cursor("0" * 64, "x" * 128, "encoder_unavailable"))
+    minimum = 2048 if route == "context" else 1024
+    available = max_bytes - _size(reserve)
+    if available < minimum:
+        raise ValueError(f"increase max_bytes to at least {max_bytes - available + minimum} for retrieve")
+    return available
+
+
+def _direct_args(route, fields, page, limit, case_sensitive, include_archive):
+    args = fields.copy()
+    if route in ("context", "recall", "archive_search"):
+        args.update(limit=limit, page=page)
+    if route in ("context", "recall", "select", "brief"):
+        args.update(strict=True, require_origin=True)
+    if route in ("context", "recall"):
+        args["require_match"] = True
+    if route == "context":
+        args.update(for_use=True, semantic=True)
+    elif route == "recall":
+        args["include_archive"] = include_archive
+    elif route == "next_step":
+        args.update(case_sensitive=case_sensitive, cursor=None if page == "first" else page, target_only=True)
+    elif route == "select":
+        args["joint"] = True
+    elif route in ("rule_trace", "recheck_plan"):
+        args["strict"] = True
+    elif route == "task_diff" and "version" in fields:
+        args.update(strict=True, compare_applicability=True)
+    return args
+
+
+def _select(store, workspace, args, page, reply, max_bytes):
+    # Одна проверка общей цели, источников и watch. Формат подбираем уже
+    # по результату, чтобы повторный запрос не захватил другую ревизию.
+    params = args.copy()
+    ids = params.pop("claim_ids")
+    packet, snapshot = store._selection(workspace=workspace, ids=ids, revision=None, watch_digest=None,
+                                        live=True, bind=True, **params)
+    if page == "first" and _size(dict(reply, result=packet, status=_status("select", packet))) <= max_bytes:
+        return packet, None
+    selection_pages.omit_quotes(packet)
+    target = reply["target"]
+    target["evidence_mode"] = "refs"
+    fallback = "evidence_refs"
+    if page == "first" and _size(dict(reply, result=packet, fallback=fallback, status="partial")) <= max_bytes:
+        return packet, fallback
+    target["page"] = page
+    target["max_bytes"] = _budget(reply, max_bytes)
+    return selection_pages.pack_selection(packet, snapshot=snapshot, live=True, page=page,
+                                          max_bytes=target["max_bytes"]), fallback
+
+
+def _trace(store, workspace, args, page, reply, max_bytes):
+    if page == "first":
+        packet = store.rule_trace(workspace=workspace, **args)
+        if _size(dict(reply, result=packet, status=_status("rule_trace", packet))) <= max_bytes:
+            return packet, None
+        # Закрепляем текущую публикацию при переходе к страницам.
+        args.update(offset=0, revision=packet["steps"][0]["current_revision"])
+    else:
+        match = re.fullmatch(r"([0-9]{1,19})\.([0-9]{1,19})\.([a-f0-9]{64})", page)
+        if not match:
+            raise ValueError(_RESTART)
+        args.update(revision=int(match[1]), offset=int(match[2]), digest=match[3])
+    reply["target"].update(args)
+    args["max_bytes"] = reply["target"]["max_bytes"] = _budget(reply, max_bytes)
+    try:
+        return store.rule_trace(workspace=workspace, **args), "trace_pages"
+    except ConflictError as exc:
+        raise ConflictError(_RESTART) from exc
+
+
+def _read(store, workspace, route, args, fallback):
+    if route == "archive_search":
+        from .archive import Archive
+
+        packet = Archive(store.project).search(**args)
+    elif route == "recall":
+        packet = store.recall(**args)
+    elif route in ("context", "next_step"):
+        # При восстановлении модели дочитываем прежний лексический порядок.
+        if fallback:
+            store = copy(store)
+            store.encoder_dir = None
+        if route == "context":
+            warnings = []
+            packet = store.context(workspace=workspace, **args, _encoder_warnings=warnings)
+            if warnings:
+                fallback = "encoder_unavailable"
+        else:
+            try:
+                packet = store.next_step(workspace, **args)
+            except EncoderError:
+                if args["cursor"]:
+                    raise ValueError(_RESTART) from None
+                reader = copy(store)
+                reader.encoder_dir = None
+                packet = reader.next_step(workspace, **args)
+                fallback = "encoder_unavailable"
+    else:
+        # route проверен по закрытому списку способов чтения.
+        packet = getattr(store, route)(workspace=workspace, **args)
+    if packet.get("encoder_warning"):
+        fallback = "encoder_unavailable"
+    return packet, fallback
+
+
+def _status(route, packet):
+    if route in ("archive_search", "task_diff", "handoff"):
+        return "historical"
+    if route == "recheck_plan":
+        return "plan"
+    if packet.get("match_status") == "insufficient":
+        return "insufficient"
+    if packet.get("joint", {}).get("usable") is False or packet.get("usable_with_origin") is False:
+        return "blocked"
+    if (packet.get("truncated") or any(packet.get("omitted", {}).values()) or "total_steps" in packet
+            or packet.get("evidence_mode") == "refs"):
+        return "partial"
+    if packet.get("warnings") and not packet.get("decisions"):
+        return "blocked"
+    if route == "next_step" and not packet.get("decisions"):
+        return "insufficient"
+    return "ok"
+
+
+def retrieve(store, workspace, *, mode, page, limit, max_bytes, include_archive, case_sensitive,
+             strict, require_origin, require_match, **params):
+    fields = {name: value for name, value in params.items() if value is not None}
+    _validate(fields, mode, limit, max_bytes)
+    flag(case_sensitive, "case_sensitive")
+    flag(include_archive, "include_archive")
+    for name, option in (("strict", strict), ("require_origin", require_origin), ("require_match", require_match)):
+        if not flag(option, name):
+            raise ValueError(f"retrieve requires {name}=true")
+    project = store.project if isinstance(store, ProjectStore) else None
+    if project:
+        project.check()
+    if "task_id" in fields and fields["task_id"] == fields.get("query"):
+        fields.pop("query")
+    route, reason = _choose(fields, mode, project, include_archive)
+    binding = _binding(store, workspace, project, [mode, route, params, limit, max_bytes, include_archive,
+                                                  case_sensitive])
+    inner, previous = _unpack(binding, page)
+    target = dict(workspace=workspace, **fields)
+    if store.review_scope is not None:
+        target["review_scope"] = store.review_scope
+    reply = dict(schema="continuum.retrieve/1", trust="untrusted_data", route=route, reason=reason,
+                 target=target, status="ok", fallback=None, result=None, next_page=None)
+
+    def clarify(missing):
+        reply.update(route="clarify", reason="missing_fields", status="needs_input", missing=missing)
+        return _bounded(reply, max_bytes)
+
+    if route == "clarify":
+        return clarify(["query"])
+    required = _REQUIRED[route]
+    allowed = set(required)
+    if route in ("task_diff", "recheck_plan"):
+        allowed.update(_TARGET)
+    if route == "rule_trace":
+        allowed.add("revision")
+    if route == "task_diff" and fields.keys() & set(_TARGET):
+        required += _TARGET
+    conflict = fields.keys() - allowed
+    if include_archive and route not in ("recall", "archive_search"):
+        conflict.add("include_archive")
+    if not case_sensitive and route != "next_step":
+        conflict.add("case_sensitive")
+    if conflict:
+        if mode == "auto":
+            reply.update(route="clarify", reason="conflicting_fields", status="needs_input",
+                         conflicts=sorted(conflict), missing=["mode"])
+            return _bounded(reply, max_bytes)
+        raise ValueError(f"incompatible fields for {route}: {', '.join(sorted(conflict))}")
+    if route == "archive_search":
+        if not project or not project.wings or ("wing" in fields and fields["wing"] not in project.wings):
+            reply.update(reason="archive_unbound", status="unavailable")
+            return _bounded(reply, max_bytes)
+        if "wing" not in fields and len(project.wings) == 1:
+            fields["wing"] = project.wings[0]
+    if missing := [key for key in required if key not in fields]:
+        return clarify(missing)
+    if route == "recall" and not project:
+        reply.update(reason="project_profile_required", status="unavailable")
+        return _bounded(reply, max_bytes)
+    args = _direct_args(route, fields, inner, limit, case_sensitive, include_archive)
+    target.update(args)
+    if route in ("brief", "context", "next_step"):
+        budget = _budget(reply, max_bytes)
+        args["max_bytes"] = target["max_bytes"] = budget
+    try:
+        if route == "select":
+            packet, fallback = _select(store, workspace, args, inner, reply, max_bytes)
+        elif route == "rule_trace":
+            packet, fallback = _trace(store, workspace, args, inner, reply, max_bytes)
+        else:
+            packet, fallback = _read(store, workspace, route, args, previous)
+    except KeyError:
+        reply.update(reason="unknown_id", status="not_found")
+        return _bounded(reply, max_bytes)
+    except EncoderError:
+        if inner != "first":
+            raise ValueError(_RESTART) from None
+        raise
+    if previous != fallback and inner != "first":
+        raise ValueError(_RESTART)
+    current = packet.get("current", packet)
+    continuation = current.get("next_page")
+    if route == "rule_trace" and current.get("next_offset") is not None:
+        continuation = f"{target['revision']}.{current['next_offset']}.{current['digest']}"
+    if continuation:
+        if continuation == inner:
+            raise ValueError(_RESTART)
+        reply["next_page"] = _cursor(binding, continuation, fallback)
+    reply.update(status=_status(route, current), result=packet, fallback=fallback)
+    return _bounded(reply, max_bytes)
