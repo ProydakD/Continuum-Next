@@ -134,7 +134,12 @@ class NextStep(unittest.TestCase):
             self.assertIsNone(narrow["cursor"])
             with self.assertRaisesRegex(ValueError, "complete handoff"):
                 require_complete_handoff(narrow, "select")
-            full = self.both(max_bytes=8192, cursor=narrow["resume"])
+            required = narrow["minimum_bytes"]
+            self.assertGreater(required, cap)
+            with self.assertRaisesRegex(ValueError, str(required)):
+                self.both(max_bytes=required - 1, cursor=narrow["resume"])
+            full = self.both(max_bytes=required, cursor=narrow["resume"])
+            self.assertEqual(len(canonical(full).encode()), required)
             self.assertEqual(len(full["decisions"]), 6)
             self.assertFalse(full["truncated"])
         for cap in (1, 1023, 24577, True):

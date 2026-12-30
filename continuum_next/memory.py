@@ -370,7 +370,8 @@ class ProjectStore(Store):
 
     def recall(self, query: str, *, limit: int = 5, conditions: str | None = None, version: str | None = None,
                include_archive: bool = True, strict: bool = False, require_origin: bool = False,
-               require_match: bool = False, page: str | None = None, evidence_mode: str = "full") -> dict:
+               require_match: bool = False, page: str | None = None, evidence_mode: str = "full",
+               fit_compact: bool = False, share_sources: bool = False) -> dict:
         """Продолжение относится только к текущей памяти. Архив опрашивается на первой странице."""
         query = require_text(query, "query", 250)
         check_evidence_mode(evidence_mode, for_use=True)
@@ -396,7 +397,8 @@ class ProjectStore(Store):
         active = reader.context(query, self.project.workspace, version=version, conditions=conditions,
                                 for_use=True, semantic=True, limit=limit, max_bytes=budget, page=page,
                                 strict=strict, require_origin=require_origin, require_match=require_match,
-                                evidence_mode=evidence_mode, _encoder_warnings=warnings)
+                                evidence_mode=evidence_mode, fit_compact=fit_compact, share_sources=share_sources,
+                                _encoder_warnings=warnings)
         if warnings and active.get("next_page"):
             active["next_page"] = _FALLBACK_PAGE + active["next_page"]
         project = {**self.project.describe(), "strict": strict or self.strict}

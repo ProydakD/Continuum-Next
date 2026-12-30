@@ -13,7 +13,7 @@ from .ledger import canonical, require_text
 from .lineage import origin_guard
 from .planning import attempt_history
 from .search import _qualified_name
-from .store import _workspace_heads
+from .store import ConflictError, _compare_checkpoint, _workspace_heads
 
 
 _SECTIONS = ("warnings", "failures", "decisions")
@@ -171,9 +171,6 @@ def _page(result, groups, cursor, max_bytes, *, binding, heads, signals, seq):
             total[section] += 1
     result.update(offset=offset, totals=total, cursor=delta(seq, state), truncated=bool(offset))
 
-    def fits():
-        return len(canonical(result).encode()) <= max_bytes
-
     for index in range(offset, len(groups)):
         group = groups[index]
         for section, item in group:
@@ -182,19 +179,25 @@ def _page(result, groups, cursor, max_bytes, *, binding, heads, signals, seq):
             result.update(next_page=page(index + 1), truncated=True, cursor=None)
         else:
             result.update(next_page=None, truncated=bool(offset), cursor=delta(seq, state))
-        if not fits():
+        required = len(canonical(result).encode())
+        if required > max_bytes:
+            if index == offset and "delta" in result:
+                # У продолжения по p. нет заголовка начального сравнения d.
+                required = len(canonical({k: v for k, v in result.items() if k != "delta"}).encode())
             for section, _ in group:
                 result[section].pop()
             result.update(next_page=page(index), truncated=True, cursor=None)
             if index == offset:
-                # Не образуем цикл одинаковых страниц. Для догрузки нужен больший
-                # бюджет или адресное чтение группы в полном контексте.
-                result.update(resume=result["next_page"], next_page=None,
-                              read_more="increase max_bytes or use --strict context --task ID --for-use "
-                                        "--require-origin at same target")
+                if cursor == result["next_page"]:
+                    raise ValueError(f"next_step group requires {required} UTF-8 bytes; increase max_bytes "
+                                     "or read context --for-use --require-origin at the same target")
+                result.update(minimum_bytes=required, next_page=None,
+                              read_more="use --strict context --task ID --for-use --require-origin at same target")
+                if required <= 24576:
+                    result["resume"] = page(index)
             break
-    if not fits():
-        raise ValueError("increase max_bytes for next_step binding and continuation")
+    if (required := len(canonical(result).encode())) > max_bytes:
+        raise ValueError(f"increase max_bytes to {required} for next_step binding and continuation")
     return result
 
 
@@ -250,10 +253,22 @@ def next_step(store, workspace, *, query: str, version: str, conditions: str, ma
             items = list(_claims(packet, rows))
             result["next_check"] = _next_check(packet, [row for section, row in items if section == "warnings"])
             groups = _groups(packet, items, _failures(packet, version, conditions, signals))
+            _compare_checkpoint(task, conn)
+            saved = task.get("checkpoint_origin", {})
+            changes = [key for key in ("checkout_changed", "head_changed") if saved.get(key)]
+            if changes:
+                # Отдельная группа предупреждает о передаче, сохраняя проверенные выводы.
+                groups.insert(0, [("warnings", dict(reason=key)) for key in changes])
+                if result["next_check"]["operation"] == "inspect_proposal":
+                    result["next_check"] = dict(operation="inspect_handoff", verified=False)
         else:
             result["match_reason"] = "no_matching_source" if "/" in query or "\\" in query else "weak_or_no_match"
-        binding = _digest([result["schema"], str(store.path), workspace, conn.binding,
+        if store.watch:
+            store.watch.check_profile()
+            if signals != store._observe():
+                raise ConflictError("watch changed during next_step; restart from the first page")
+        binding = _digest([result["schema"], store._reader_binding(conn), workspace,
                            query, case_sensitive, version, conditions])
         return _page(result, groups, cursor, max_bytes, binding=binding,
                      heads=_workspace_heads(conn, workspace), seq=search_index._cursor(conn, workspace),
-                     signals=[signals, store.watch.sources if store.watch else []])
+                     signals=signals)

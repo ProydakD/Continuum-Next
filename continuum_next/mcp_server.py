@@ -14,6 +14,7 @@ from . import __version__
 from .compact import compact_context
 from .ledger import canonical
 from .memory import ProjectStore
+from .preview import preview_page
 from .store import ConflictError, IntegrityError, Store, storage_busy
 from .suggestions import save_suggestions, suggest
 from .watch import FRAGMENT_KINDS
@@ -241,34 +242,6 @@ def _bounded(result: dict) -> dict:
     return result
 
 
-def _impact_page(report: dict, offset: int, digest: str | None,
-                 groups: tuple[str, ...] = ("tasks",)) -> dict:
-    if offset and not digest:
-        raise ValueError("pin the preview digest for the next page")
-    if digest and digest != report["digest"]:
-        raise ConflictError("review changed; preview from the start")
-    totals = {name: len(report[name]) for name in groups}
-    total = sum(totals.values())
-    if offset > total:
-        raise ValueError("offset exceeds the number of records")
-    result = {**report, **{name: [] for name in groups}, "next_offset": None}
-    if len(groups) > 1:
-        result["totals"] = totals
-    start, count = 0, 0
-    for name in groups:
-        for index in range(max(0, offset - start), totals[name]):
-            row = report[name][index]
-            if count == 20 or len(canonical(result).encode()) + len(canonical(row).encode()) > 24540:
-                if not count:
-                    raise ValueError("one preview record is too large; use the local CLI")
-                result["next_offset"] = offset + count
-                return _bounded(result)
-            result[name].append(row)
-            count += 1
-        start += totals[name]
-    return _bounded(result)
-
-
 def _recheck_page(report: dict, offset: int, digest: str | None) -> dict:
     header = {**report, "digest": report["snapshot"], "check_count": len(report["checks"]),
               "checks": [], "unresolved": []}
@@ -291,7 +264,7 @@ def _recheck_page(report: dict, offset: int, digest: str | None) -> dict:
             used += size
         header["checks"].append(chunk)
     header["unresolved"] = report["unresolved"]
-    return _impact_page(header, offset, digest, ("checks", "unresolved"))
+    return preview_page(header, offset, digest, ("checks", "unresolved"))
 
 
 def _receipt(report: dict) -> dict:
@@ -361,14 +334,14 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
     @tool(READ)
     def continuum_rule_trace(key: Id, version: Version, conditions: Short, strict: StrictBool = False,
                              review_scope: Short | None = None, offset: Offset = 0,
-                             digest: Digest | None = None) -> dict[str, Any]:
+                             digest: Digest | None = None, revision: Revision | None = None,
+                             max_bytes: Annotated[StrictInt, Field(ge=1024, le=24576)] = 24576) -> dict[str, Any]:
         """Compare a publication with the current status of its pinned evidence through the origin chain.
-        Follow next_offset with digest; usable_with_origin is an additional check, not an update."""
+        Pin the live publication with revision. Follow next_offset with digest and the same target.
+        For historical quotes use handoff with the step's task_id, recorded_revision and recorded_head."""
         view = store.with_review_scope(review_scope)
-        result = view.rule_trace(key, workspace, version=version, conditions=conditions, strict=strict)
-        result["total_steps"] = len(result["steps"])
-        result["digest"] = sha256(canonical([review_scope, result]).encode()).hexdigest()
-        return _impact_page(result, offset, digest, ("steps",))
+        return view.rule_trace(key, workspace, version=version, conditions=conditions, strict=strict,
+                               offset=offset, digest=digest, revision=revision, max_bytes=max_bytes)
 
     @tool(READ)
     def continuum_bootstrap(limit: Annotated[StrictInt, Field(ge=1, le=10)] = 6,
@@ -391,7 +364,7 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                           limit: Annotated[StrictInt, Field(ge=1, le=20)] = 5, since: Offset | None = None,
                           max_bytes: Annotated[StrictInt, Field(ge=2048, le=24576)] = 24576,
                           compact: StrictBool = False, semantic: StrictBool | Aliases = False,
-                          for_use: StrictBool = False, fit_compact: StrictBool = False,
+                          for_use: StrictBool = False, fit_compact: StrictBool = False, share_sources: StrictBool = False,
                           strict: StrictBool = False, review_scope: Short | None = None,
                           page: Annotated[str, Field(min_length=1, max_length=97)] | None = None,
                           require_origin: StrictBool = False, require_match: StrictBool = False,
@@ -401,6 +374,7 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
         If the snapshot changes, restart. For missing records inside a task use handoff, not next_page.
         With compact=true, claims and evidence may use columns/rows; link check_no to checks.number.
         With fit_compact=true, try to add more records within max_bytes using the same compact format.
+        With share_sources=true, table/2 may replace repeated source strings with zero-based indexes into sources.
         Check usable, reasons, source versions, attempt guidance and omissions; use handoff for full records.
         for_use=true omits free-form task text, attempts and unusable answers; follow action=use/recheck/exclude.
         With for_use=true, evidence_mode="refs" keeps observation metadata and marks omitted quotes with
@@ -413,9 +387,9 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
         view = store.with_review_scope(review_scope)
         context = view.context(query, workspace, task_id=task_id, version=version, conditions=conditions, strict=strict,
                                 limit=limit, since=since, max_bytes=max_bytes, semantic=semantic, for_use=for_use,
-                                fit_compact=fit_compact, page=page, require_origin=require_origin,
+                                fit_compact=fit_compact, share_sources=share_sources, page=page, require_origin=require_origin,
                                 require_match=require_match, evidence_mode=evidence_mode)
-        return compact_context(context) if compact and not fit_compact else context
+        return compact_context(context) if compact and not (fit_compact or share_sources) else context
 
     @tool(READ)
     def continuum_next_step(query: Short, version: Version, conditions: Short,
@@ -488,7 +462,7 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
         """Preview all decisions tied to changed source identity, without writing. Supply observed version or
         sha256. Pin digest to follow next_offset and inspect every page before explicit confirmation."""
         report = store.with_review_scope(review_scope).impact(workspace=workspace, **change.model_dump(exclude_none=True))
-        return _impact_page(report, offset, digest)
+        return preview_page(report, offset, digest)
 
     @tool(WRITE)
     def continuum_confirm_impact(change: SourceChange, digest: Digest, review_scope: Short | None = None) -> dict[str, Any]:
@@ -505,8 +479,8 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
         report = store.with_review_scope(review_scope).scan(workspace)
         if any(signal["kind"] in FRAGMENT_KINDS or signal["kind"] == "fileset" for signal in report["signals"]):
             groups = tuple(k for k in ("signals", "changes", "tasks", "restorations", "receipt_tasks") if k in report)
-            return _impact_page(report, offset, digest, groups)
-        return _impact_page(report, offset, digest)
+            return preview_page(report, offset, digest, groups)
+        return preview_page(report, offset, digest)
 
     @tool(WRITE)
     def continuum_confirm_scan(digest: Digest, review_scope: Short | None = None) -> dict[str, Any]:
@@ -580,25 +554,44 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
             raise ValueError("recommendation too large; use local recommend or page through continuum_handoff")
         return result
 
+    handoff_page = page
+
     @tool(READ)
     def continuum_handoff(task_id: TaskId, revision: Revision | None = None, offset: Offset = 0,
                           limit: Annotated[StrictInt, Field(ge=1, le=32)] = 20,
                           watch_digest: Digest | None = None,
                           review_scope: Short | None = None,
-                          metadata_field: Literal["objective", "next_step", "result", "rule", "origin"] | None = None
-                          ) -> dict[str, Any]:
+                          metadata_field: Literal["objective", "next_step", "result", "rule", "origin"] | None = None,
+                          evidence_ids: Ids | None = None, live: StrictBool | None = None,
+                          head: Digest | None = None, snapshot: Digest | None = None,
+                          claim_ids: Ids | None = None, strict: StrictBool = False,
+                          require_origin: StrictBool = False, joint: StrictBool = False,
+                          conditions: Short | None = None, version: Version | None = None,
+                          page: Annotated[str, Field(min_length=1, max_length=128)] | None = None,
+                          max_bytes: Annotated[StrictInt, Field(ge=1024, le=24576)] = 24576) -> dict[str, Any]:
         """Read claims, observations and streams. Pin task.revision and watch.digest (if present) with next_offset.
         On live reads inspect task.checkpoint_origin if present. Check local edits even when checkout and HEAD match.
         For full preview fields, pin the same revision and request one metadata_field from task.metadata_fields.
-        A revision without watch_digest returns the historical journal, not a live preview."""
+        A revision without watch_digest normally returns history. For evidence_ids pin revision and head.
+        Set live=true with claim_ids, original target, joint, strict, require_origin, watch_digest and select
+        snapshot if present. Set live=false for historical quotes alone. Continue with page=next_page.
+        Join fragment.json in offset order through fragment.end before decoding one evidence row."""
+        view = store.with_review_scope(review_scope)
+        addressed = (evidence_ids, live, head, snapshot, claim_ids, conditions, version, page)
+        if any(value is not None for value in addressed) or strict or require_origin or joint or max_bytes != 24576:
+            if offset or limit != 20 or metadata_field is not None:
+                raise ValueError("use page with evidence_ids, without offset, limit or metadata_field")
+            return view.handoff(task_id, workspace, revision, evidence_ids=evidence_ids, live=live, head=head,
+                                watch_digest=watch_digest, snapshot=snapshot, claim_ids=claim_ids, strict=strict,
+                                require_origin=require_origin, joint=joint, version=version, conditions=conditions,
+                                page=page, max_bytes=max_bytes)
         if offset and revision is None:
             raise ValueError("pin the first page's revision when using offset")
         if metadata_field is not None and (revision is None or offset):
             raise ValueError("metadata_field requires a pinned revision and offset=0")
-        view = store.with_review_scope(review_scope)
         packet = view.pinned_handoff(task_id, workspace, revision, watch_digest)
         if metadata_field is None:
-            return page(packet, offset, limit)
+            return handoff_page(packet, offset, limit)
         task = packet["task"]
         if metadata_field not in task:
             raise ValueError("metadata field not present on this task")
@@ -611,28 +604,36 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                          watch_digest: Digest | None = None, strict: StrictBool = False,
                          review_scope: Short | None = None, require_origin: StrictBool = False,
                          conditions: Short | None = None, version: Version | None = None,
-                         joint: StrictBool = False, evidence_mode: EvidenceMode = "full") -> dict[str, Any]:
+                         joint: StrictBool = False, evidence_mode: EvidenceMode = "full",
+                         page: Annotated[str, Field(min_length=1, max_length=128)] | None = None,
+                         max_bytes: Annotated[StrictInt, Field(ge=1024, le=24576)] = 24576) -> dict[str, Any]:
         """Get claims, basis and exclusions. Pin revision + watch_digest for live, revision alone for history.
         Set joint=true for one shared target across all claims, with strict live origin checks.
         Read joint.usable and joint.target or joint.blocking_ids before combining results.
-        With joint=true, evidence_mode="refs" replaces quotes with text_omitted=true. Read those IDs via
-        continuum_handoff with the same task_id, revision, review_scope and watch_digest (watch.digest if present)."""
+        Use page="first" for a bounded graph. Repeat with page=next_page until null, keeping all other options.
+        Append included, excluded and basis. Join fragment.json in offset order through fragment.end, decode
+        one JSON row and append it to fragment.group. Do not rely on partial graphs.
+        With joint or pages, evidence_mode="refs" marks missing quotes with text_omitted=true. Read those IDs via
+        continuum_handoff with evidence_ids, same task_id, revision, review_scope, watch_digest (watch.digest),
+        live, head, original options and snapshot for a live selection."""
         view = store.with_review_scope(review_scope)
         result = view.select(task_id, claim_ids, workspace, revision=revision, watch_digest=watch_digest,
                              strict=strict, conditions=conditions, version=version, require_origin=require_origin,
-                             joint=joint, evidence_mode=evidence_mode)
+                             joint=joint, evidence_mode=evidence_mode, page=page, max_bytes=max_bytes)
         size = len(canonical(result).encode("utf-8"))
         if size <= 24576:
             return result
         if not joint:
-            raise ValueError("request fewer claims or page through continuum_handoff")
+            raise ValueError('Retry continuum_select with page="first" or page through continuum_handoff')
         message = f"Joint selection ({evidence_mode}) requires {size} UTF-8 bytes, MCP limit 24576. "
         if evidence_mode == "full":
-            raise ValueError(message + 'Retry continuum_select with the same arguments and evidence_mode="refs".')
+            raise ValueError(message + 'Retry continuum_select with the same arguments and evidence_mode="refs" '
+                             'or page="first" for the full graph.')
         pin = f"revision={result['revision']}"
         if watch := result.get("watch"):
             pin += f", watch_digest={watch['digest']}"
-        raise ValueError(message + "Use local CLI select --joint --evidence-mode refs with the same target "
+        raise ValueError(message + 'Retry continuum_select with page="first" or use local CLI select '
+                         "--joint --evidence-mode refs with the same target "
                          f"for the decision. For the records page through continuum_handoff with {pin} "
                          "and the same task_id and review_scope.")
 
@@ -654,7 +655,7 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
         groups = ("claims", "evidence", "conflicts")
         if compare_applicability:
             groups += ("applicability_changes",)
-        return _impact_page(report, offset, digest, groups)
+        return preview_page(report, offset, digest, groups)
 
     @tool(READ)
     def continuum_changes(after_seq: Offset = 0, task_id: TaskId | None = None, at_seq: Offset | None = None,
@@ -766,11 +767,12 @@ def _memory_tools(store: ProjectStore, tool) -> None:
                          conditions: Short | None = None, version: Version | None = None,
                          include_archive: StrictBool = True, strict: StrictBool = False,
                          review_scope: Short | None = None, require_origin: StrictBool = False,
-                         require_match: StrictBool = False,
+                         require_match: StrictBool = False, fit_compact: StrictBool = False, share_sources: StrictBool = False,
                          page: Annotated[str, Field(min_length=1, max_length=101)] | None = None,
                          evidence_mode: EvidenceMode = "full") -> dict[str, Any]:
         """Start here for project knowledge. Current claims are checked against Git HEAD by default.
         require_match sets current.match_status independently of the archive. Exact sources may be stale.
+        fit_compact tries a column table. share_sources enables zero-based source indexes into current.sources.
         evidence_mode="refs" keeps current observation metadata and marks omitted quotes with text_omitted.
         Keep the mode across pages. Read quotes via handoff at the same revision and watch digest.
         Set require_origin with conditions and version to check the full publication chain.
@@ -783,6 +785,7 @@ def _memory_tools(store: ProjectStore, tool) -> None:
         view = store.with_review_scope(review_scope)
         return _bounded(view.recall(query, limit=limit, conditions=conditions, version=version, strict=strict,
                                      include_archive=include_archive, require_origin=require_origin,
+                                     fit_compact=fit_compact, share_sources=share_sources,
                                      require_match=require_match, page=page, evidence_mode=evidence_mode))
 
     @tool(types.ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=True,

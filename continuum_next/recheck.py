@@ -38,7 +38,7 @@ def snapshot(store, workspace, version, conditions, strict, *, focus=None, requi
             origin.update(project_id=project.identity, checkout_id=project.location.checkout)
         if version is None and "head" in origin:
             version = origin["head"] or "git:unresolved"
-        pending, _ = store._pending(conn, workspace, signals)
+        pending, notices = store._pending(conn, workspace, signals)
         # Версия самой публикации ниже — не версия целевого проекта.
         guard = origin_guard(store, conn, version=version, conditions=conditions, strict=strict,
                              signals=signals, pending=pending, registered_only=not require_origin)
@@ -60,6 +60,8 @@ def snapshot(store, workspace, version, conditions, strict, *, focus=None, requi
                 conditions=conditions, strict=strict, trust="untrusted_data")
     if require_origin:
         meta["require_origin"] = True
+    if focus is not None and notices:
+        meta["watch_digest"] = notices["digest"]
     meta["snapshot"] = _digest([meta, heads, specs, signals])
     return meta, packets, signals
 

@@ -85,7 +85,7 @@ def brief(store, workspace, task_id, *, version=None, conditions=None, strict=No
             if nearest == {"operation": "inspect_proposal"}:
                 result["next_check"] = None
     if not fits():
-        raise ValueError("increase max_bytes for task binding and continuation")
+        raise ValueError(f"increase max_bytes to {len(canonical(result).encode())} for task binding and continuation")
     included = set()
     for section, items in (("warnings", warnings), ("failures", failures), ("decisions", decisions)):
         for item in items:
@@ -107,6 +107,10 @@ def brief(store, workspace, task_id, *, version=None, conditions=None, strict=No
                 result["omitted"][section] += 1
             elif section == "decisions":
                 included.add(item["claim"])
+    result["task"]["head"] = task["head"]
+    if not fits():
+        # task_id и revision обязательны даже при минимальном бюджете.
+        del result["task"]["head"]
     if (proposal and decisions and not warnings and not task.get("related")
             and (not checkpoint or comparison.get("head_changed") is False)
             and not result["omitted"]["decisions"]

@@ -390,10 +390,10 @@ def _included(context: dict) -> set[tuple]:
     return records
 
 
-def _fit_context(render: Callable[[int], dict], budget: int, candidates: int) -> dict:
+def _fit_context(render: Callable[[int], dict], budget: int, candidates: int, *, share_sources: bool) -> dict:
     """До четырёх проб на том же снимке. Не заменяем уже попавшие в ответ группы."""
     initial = render(budget)
-    best = compact_context(initial)
+    best = compact_context(initial, share_sources=share_sources)
     if len(initial["matches"]) == candidates and not any(card["truncated"] for card in initial["matches"]):
         return best
     kept = _included(initial)
@@ -403,7 +403,7 @@ def _fit_context(render: Callable[[int], dict], budget: int, candidates: int) ->
         if trial <= low:
             break
         native = render(trial)
-        compact = compact_context(native)
+        compact = compact_context(native, share_sources=share_sources)
         if _size(compact) > budget:
             high = trial - 1
         else:
@@ -421,7 +421,7 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
              version: str | None, conditions: str | None, limit: int, max_bytes: int, since: int | None,
              semantic: bool | list[list[str]] = False, notices: dict | None = None,
              encoder_dir: str | Path | None = None, full_scan: bool = False,
-             for_use: bool = False, fit_compact: bool = False, page: str | None = None,
+             for_use: bool = False, fit_compact: bool = False, share_sources: bool = False, page: str | None = None,
              shortlist: Shortlist | None = None, snapshot_key: SnapshotKey | None = None,
              origin_guard: Callable | None = None, require_match: bool = False, evidence_mode: str = "full") -> dict:
     check_evidence_mode(evidence_mode, for_use=for_use)
@@ -525,4 +525,7 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
             raise ValueError("max_bytes too small for version, conditions and omission counts")
         return page
 
-    return _fit_context(render, max_bytes, len(ranked)) if fit_compact else render(max_bytes)
+    if fit_compact:
+        return _fit_context(render, max_bytes, len(ranked), share_sources=share_sources)
+    native = render(max_bytes)
+    return compact_context(native, share_sources=True) if share_sources else native

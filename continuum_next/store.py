@@ -600,64 +600,126 @@ class Store:
     def select(self, task_id: str, ids: list[str], workspace: str = "lab", *, revision: int | None = None,
                watch_digest: str | None = None, version: str | None = None,
                conditions: str | None = None, strict: bool = False, require_origin: bool = False,
-               joint: bool = False, evidence_mode: str = "full") -> dict:
+               joint: bool = False, evidence_mode: str = "full", page: str | None = None,
+               max_bytes: int = 24576) -> dict:
+        from . import selection_pages
         from .context import check_evidence_mode
+
+        if page is None and max_bytes != 24576:
+            raise ValueError("use page=first to set max_bytes for select")
+        if evidence_mode == "refs" and not joint and page is None:
+            raise ValueError("evidence_mode=refs requires joint=true (--joint) or page=first")
+        check_evidence_mode(evidence_mode, for_use=joint or page is not None)
+        live = revision is None or watch_digest is not None
+        result, snapshot = self._selection(
+            task_id, ids, workspace, revision=revision, watch_digest=watch_digest,
+            version=version, conditions=conditions, strict=strict, require_origin=require_origin,
+            joint=joint, live=live, bind=page is not None)
+        if evidence_mode == "refs":
+            selection_pages.omit_quotes(result)
+        if page is None:
+            return result
+        result["evidence_mode"] = evidence_mode
+        return selection_pages.pack(result, snapshot=snapshot, live=live, page=page, max_bytes=max_bytes,
+                                    request=dict(revision=revision, watch_digest=watch_digest, mode=evidence_mode))
+
+    def _selection(self, task_id, ids, workspace, *, revision, watch_digest, version, conditions, strict,
+                   require_origin, joint, live, bind):
+        from . import selection_pages
         from .lineage import origin_guard
         from .selection import select_claims
 
         joint = applicability.flag(joint, "joint")
-        if evidence_mode == "refs" and not joint:
-            raise ValueError("evidence_mode=refs requires joint=true (--joint)")
-        check_evidence_mode(evidence_mode, for_use=joint)
+        strict = applicability.flag(strict) or self.strict
+        options = dict(ids=ids, version=version, conditions=conditions, strict=strict,
+                       require_origin=require_origin, joint=joint)
         require_origin = applicability.flag(require_origin, "require_origin") or joint
-        strict = applicability.flag(strict) or self.strict or joint
-        if revision is not None and watch_digest is None:
+        strict = strict or joint
+        if not live:
             if joint:
                 raise ValueError("joint needs a live selection, not a historical revision")
             if require_origin:
                 raise ValueError("require_origin needs a live selection, not a historical revision")
-            return select_claims(self.handoff(task_id, workspace, revision), ids, version=version,
-                                 conditions=conditions, strict=strict)
         if watch_digest is not None and (type(revision) is not int or revision < 1):
             raise ValueError("pin the task revision with watch_digest")
         workspace = self._validate_workspace(workspace)
-        target = self._target_version({}, version)
-        signals = self._observe()
+        target = self._target_version({}, version) if live else version
+        signals = self._observe() if live else []
+        snapshot = None
         with self._tx() as conn:
-            packet, pending = self._handoff(conn, task_id, workspace, None, signals)
+            packet, pending = self._handoff(conn, task_id, workspace, None if live else revision, signals)
             task = packet["task"]
-            if watch_digest is not None and (task["revision"] != revision
-                                             or packet.get("watch", {}).get("digest") != watch_digest):
-                raise ConflictError("watch preview changed; start with page one")
+            if live and revision is not None:
+                if packet.get("watch", {}).get("digest") != watch_digest:
+                    raise ConflictError("watch preview changed; start with page one")
+                self._check_revision(task, revision)
+            origins = []
             guard = None
-            if require_origin or task.get("rule", {}).get("require_origin"):
-                guard = origin_guard(self, conn, version=target, conditions=conditions, strict=strict,
+            if live and (require_origin or task.get("rule", {}).get("require_origin")):
+                check = origin_guard(self, conn, version=target, conditions=conditions, strict=strict,
                                      signals=signals, pending=pending, registered_only=not require_origin)
+
+                def guard(record, decisions):
+                    origins.extend(check(record, decisions))
+
             result = select_claims(packet, ids, version=target, conditions=conditions, strict=strict,
-                                   origin_guard=guard, for_use=bool(guard or task.get("delivery")), joint=joint)
-            if joint and self.watch:
+                                   origin_guard=guard, for_use=live and bool(bind or guard or task.get("delivery")),
+                                   joint=joint)
+            if bind:
+                options.update(target=target, watch=result.get("watch"))
+                snapshot = selection_pages.snapshot(self, conn, task, signals, live=live, origins=origins,
+                                                    selection=options)
+            if live and (joint or bind) and self.watch:
                 self.watch.check_profile()
                 if signals != self._observe():
-                    raise ConflictError("watch changed during joint selection; retry")
-        if version is None and target != self._target_version({}, None):
+                    raise ConflictError("watch changed during selection; retry")
+        if live and version is None and target != self._target_version({}, None):
             raise ConflictError("Git HEAD changed while selecting claims; retry")
-        if evidence_mode == "refs":
-            result["evidence_mode"] = evidence_mode
-            for claim in result["included"] + result["basis"]:
-                for observation in claim["evidence"]:
-                    if "text" in observation:
-                        del observation["text"]
-                        observation["text_omitted"] = True
-        return result
+        return result, snapshot
 
-    def handoff(self, task_id: str, workspace: str = "lab", revision: int | None = None) -> dict:
+    def handoff(self, task_id: str, workspace: str = "lab", revision: int | None = None, *,
+                evidence_ids: list[str] | None = None, live: bool | None = None, head: str | None = None,
+                claim_ids: list[str] | None = None, watch_digest: str | None = None, snapshot: str | None = None,
+                version: str | None = None, conditions: str | None = None, strict: bool = False,
+                require_origin: bool = False, joint: bool = False, page: str | None = None,
+                max_bytes: int = 24576) -> dict:
+        from . import selection_pages
+
         workspace = self._validate_workspace(workspace)
-        signals = self._observe() if revision is None else []
-        with self._tx() as conn:
-            packet, _ = self._handoff(conn, task_id, workspace, revision, signals)
-            if revision is None:
-                _compare_checkpoint(packet["task"], conn)
-            return packet
+        selection = (claim_ids, watch_digest, snapshot, version, conditions)
+        if evidence_ids is None:
+            if (any(value is not None for value in (*selection, head, live, page))
+                    or strict or require_origin or joint or max_bytes != 24576):
+                raise ValueError("addressed handoff requires evidence_ids")
+            signals = self._observe() if revision is None else []
+            with self._tx() as conn:
+                packet, _ = self._handoff(conn, task_id, workspace, revision, signals)
+                if revision is None:
+                    _compare_checkpoint(packet["task"], conn)
+                return packet
+
+        if type(revision) is not int or not 1 <= revision < 2**63:
+            raise ValueError("pin the task revision to read evidence_ids")
+        if applicability.flag(live, "live"):
+            if not claim_ids:
+                raise ValueError("live evidence requires claim_ids and the original selection options")
+            records, pin = self._selection(
+                task_id, claim_ids, workspace, revision=revision, watch_digest=watch_digest, version=version,
+                conditions=conditions, strict=strict, require_origin=require_origin, joint=joint, live=True, bind=True)
+            if snapshot is not None and snapshot != pin:
+                raise ConflictError("selection snapshot changed; restart with the first page")
+        else:
+            if any(value is not None for value in selection) or strict or require_origin or joint:
+                raise ValueError("historical quotes cannot use live selection options")
+            with self._tx() as conn:
+                records, _ = self._handoff(conn, task_id, workspace, revision, [])
+                pin = selection_pages.snapshot(self, conn, records["task"], [], live=False)
+        result = selection_pages.quotes(records, evidence_ids, live=live)
+        if head is not None and result["head"] != head:
+            raise ConflictError("task head changed; restart with the first page")
+        request = dict(evidence_ids=evidence_ids, head=head, snapshot=snapshot)
+        return selection_pages.pack(result, snapshot=pin, live=live, page="first" if page is None else page,
+                                    max_bytes=max_bytes, request=request)
 
     def _handoff(self, conn, task_id, workspace, revision, signals, *, projection=None):
         task, ledger = self._read(conn, task_id, workspace, revision)
@@ -764,13 +826,14 @@ class Store:
                 max_bytes: int = 24576, since: int | None = None, semantic: bool | list[list[str]] = False,
                 full_scan: bool = False, for_use: bool = False, fit_compact: bool = False,
                 page: str | None = None, strict: bool = False, require_origin: bool = False,
-                require_match: bool = False, evidence_mode: str = "full",
+                require_match: bool = False, evidence_mode: str = "full", share_sources: bool = False,
                 _encoder_warnings: list[str] | None = None) -> dict:
         """Срез из одной транзакции. Внешние локальные сверки — только с явным манифестом."""
         workspace = self._validate_workspace(workspace)
         strict = applicability.flag(strict) or self.strict
         applicability.flag(require_origin, "require_origin")
         applicability.flag(require_match, "require_match")
+        applicability.flag(share_sources, "share_sources")
         signals = self._observe()
         with self._tx() as conn:
             def guard(packet):
@@ -787,10 +850,12 @@ class Store:
 
             def snapshot_key() -> str:
                 # Для поиска без продолжения не читаем головы всех задач.
-                snapshot = dict(scope=review_scope.fingerprint(conn.binding), strict=strict,
+                snapshot = dict(reader=self._reader_binding(conn), strict=strict,
                                 heads=_workspace_heads(conn, workspace))
                 if require_origin or require_match:
                     snapshot.update(require_origin=require_origin, require_match=require_match)
+                if share_sources:
+                    snapshot["share_sources"] = True
                 # У клиентов до поддержки исправлений другой порядок равных совпадений.
                 if search_index.has_corrections(conn, workspace):
                     snapshot["note_corrections"] = True
@@ -805,7 +870,8 @@ class Store:
                     limit=limit, max_bytes=max_bytes, since=since, semantic=semantic, full_scan=full_scan,
                     refresh=refresh, notices=notices, snapshot_key=snapshot_key, encoder_dir=encoder_dir,
                     guard=guard, origin_guard=check_origin, require_match=require_match,
-                    for_use=for_use, fit_compact=fit_compact, page=page, evidence_mode=evidence_mode)
+                    for_use=for_use, fit_compact=fit_compact, share_sources=share_sources,
+                    page=page, evidence_mode=evidence_mode)
 
             # Только recall разрешает резервный поиск в том же снимке.
             try:
@@ -889,6 +955,13 @@ class Store:
 
     def _observe(self) -> list:
         return self.watch.observe() if self.watch else []
+
+    def _reader_binding(self, conn: review_scope.Connection) -> dict:
+        """Адрес журнала и действующая проекция. Отдельный actor для каждого CLI-вызова допустим."""
+        project = getattr(self, "project", None)
+        return dict(db=str(self.path), scope=conn.binding, review_scope=self.review_scope,
+                    project=[project.identity, project.location.checkout, project.strict] if project else None,
+                    watch=[str(self.watch.root), self.watch.profile_digest] if self.watch else None)
 
     def _pending(self, conn: sqlite3.Connection, workspace: str, signals: list, *,
                  full_scan: bool = False) -> tuple[dict, dict | None]:
@@ -1026,11 +1099,13 @@ class Store:
             return rules.describe(ledger.packet(task))
 
     def rule_trace(self, key: str, workspace: str = "lab", *, version: str, conditions: str,
-                   strict: bool = False) -> dict:
+                   strict: bool = False, revision: int | None = None, offset: int | None = None,
+                   digest: str | None = None, max_bytes: int | None = None) -> dict:
         from .lineage import trace
 
         return trace(self, key, self._validate_workspace(workspace), version=version, conditions=conditions,
-                     strict=applicability.flag(strict) or self.strict)
+                     strict=applicability.flag(strict) or self.strict, revision=revision, offset=offset,
+                     digest=digest, max_bytes=max_bytes)
 
     def project_rules(self, workspace: str = "lab", *, key: str | None = None, scope: str | None = None,
                       history: bool = False, limit: int = 20, before_seq: int | None = None,

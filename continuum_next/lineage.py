@@ -3,7 +3,8 @@ from __future__ import annotations
 
 from . import applicability, rules
 from .ledger import require_text
-from .store import IntegrityError
+from .preview import preview_page
+from .store import ConflictError, IntegrityError, _digest
 
 
 def _next_reference(task, claim, evidence):
@@ -158,7 +159,8 @@ def origin_guard(store, conn, *, version, conditions, strict, signals, pending, 
     return guard
 
 
-def trace(store, key, workspace, *, version, conditions, strict):
+def trace(store, key, workspace, *, version, conditions, strict, revision=None,
+          offset=None, digest=None, max_bytes=None):
     version = require_text(version, "version", 128)
     conditions = require_text(conditions, "conditions", 500)
     task_id = rules.task_id(workspace, key)
@@ -166,12 +168,26 @@ def trace(store, key, workspace, *, version, conditions, strict):
     with store._tx() as conn:
         pending, watch = store._pending(conn, workspace, signals)
         current = store._packet(conn, workspace, task_id, pending)
+        if revision is not None:
+            store._check_revision(current["task"], revision)
         store._restrict_context(conn, current, signals)
         decisions = applicability.evaluate(current, version=version, conditions=conditions,
                                             strict=strict, signals=signals)
         steps, continuous = chain(store, conn, current, decisions, version=version, conditions=conditions,
                                   strict=strict, signals=signals, pending=pending)
-        return dict(schema="continuum.rule-trace/1", trust="untrusted_data", workspace=workspace,
-                    key=key, version=version, conditions=conditions, strict=strict,
-                    steps=steps, usable=steps[0]["usable"], usable_with_origin=continuous,
-                    **({"watch": watch} if watch else {}))
+        result = dict(schema="continuum.rule-trace/1", trust="untrusted_data", workspace=workspace,
+                      key=key, version=version, conditions=conditions, strict=strict,
+                      steps=steps, usable=steps[0]["usable"], usable_with_origin=continuous,
+                      **({"watch": watch} if watch else {}))
+        if store.watch:
+            store.watch.check_profile()
+            if signals != store._observe():
+                raise ConflictError("watch changed during rule trace; restart from the first page")
+        if offset is None and digest is None and max_bytes is None:
+            return result
+        budget = 24576 if max_bytes is None else max_bytes
+        result["total_steps"] = len(steps)
+        # Ревизии и головы всей цепочки уже есть в steps. Читатель может
+        # явно закрепить увиденную ревизию со второй страницы.
+        result["digest"] = _digest([store._reader_binding(conn), signals, budget, result])
+        return preview_page(result, 0 if offset is None else offset, digest, ("steps",), max_bytes=budget)

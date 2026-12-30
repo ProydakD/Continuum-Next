@@ -63,6 +63,59 @@ def render_brief(result: dict) -> str:
     return "\n".join(lines)
 
 
+def render_next_step(result: dict) -> str:
+    lines = [f"Проверка шага · {result['version']} · {result['conditions']}"]
+    task = result["task"]
+    if not task:
+        lines.append("Уточните запрос · " + result["match_reason"])
+    else:
+        lines.append(f"История передачи · show {task['task_id']} --at {task['revision']}")
+    changes = {row["reason"]: True for row in result["warnings"] if "reason" in row}
+    lines.extend(render_checkpoint(changes))
+    for row in result["warnings"]:
+        if "claim" in row:
+            lines.append(f"{row['claim']} [{row['action']}] · {', '.join(row['reasons'])}")
+            if issue := row.get("origin_issue"):
+                lines.append(f"Источник {issue['task_id']} / {issue['claim']} · {issue['reason']}")
+    for row in result["failures"]:
+        lines.append(f"Попытка {row.get('attempt', '—')} · {row.get('guidance') or row.get('reason')}")
+    for row in result["decisions"]:
+        lines.append(f"{row['claim']} [use] · {row['text']}")
+        for obs in row["basis"]:
+            lines.append(f"  {obs['source']} · {obs['id']} · ревизия {obs['revision']}")
+    check = result["next_check"]
+    if check["operation"] == "review":
+        lines.append(f"Перепроверьте {check.get('task_id', task['task_id'])} / {check['claim']}")
+    elif check["operation"] == "inspect_handoff":
+        lines.append("Сверьте передачу с текущей рабочей копией.")
+    elif check.get("verified") is False:
+        lines.append("Проверьте сохранённое предложение перед выполнением.")
+    if result.get("resume"):
+        lines.append(f"Для следующей группы укажите --max-bytes {result['minimum_bytes']} --cursor {result['resume']}")
+    elif result.get("minimum_bytes"):
+        lines.append(f"Группе нужно {result['minimum_bytes']} байт. Дочитайте основания через context --for-use.")
+    elif result.get("next_page"):
+        lines.append("Продолжение · --cursor " + result["next_page"])
+    elif result.get("cursor"):
+        lines.append("Для проверки изменений · --cursor " + result["cursor"])
+    return "\n".join(lines)
+
+
+def render_trace(result: dict) -> str:
+    state = "подтверждено" if result["usable_with_origin"] else "требует проверки"
+    lines = [f"Правило {result['key']} · {result['version']} · {result['conditions']} · {state}"]
+    for step in result["steps"]:
+        reason = ", ".join(step["reasons"]) or "подтверждено"
+        if "basis_break" in step:
+            reason = f"прервалась цепочка оснований · {step['basis_break']}"
+        lines.append(f"{step['task_id']} / {step['claim']} / {step['evidence']} · {reason}")
+        lines.append(f"  История · show {step['task_id']} --at {step['recorded_revision']} · "
+                     f"текущая ревизия {step['current_revision']}")
+    if result.get("next_offset") is not None:
+        lines.append(f"Продолжение · --offset {result['next_offset']} --digest {result['digest']}")
+    return "\n".join(lines)
+
+
 def render_impact(result: dict) -> str:
     labels = {"preview": "Предпросмотр, без записи", "applied": "Изменения зарегистрированы",
               "unchanged": "Изменений нет", "repeated": "Уже применено, повторных записей нет"}
@@ -226,6 +279,48 @@ def _render_choice(result: dict) -> str:
     if result.get("next_offset") is not None:
         lines.append(f"Продолжение: --snapshot {result['snapshot']} --offset {result['next_offset']}")
     lines.append("Ход расчёта и ссылки на наблюдения: --json.")
+    return "\n".join(lines)
+
+
+def render_selection_page(result: dict) -> str:
+    mode = "текущая проверка" if result["live"] else "история, применимость не проверялась"
+    lines = [f"Задача {result['task_id']} · ревизия {result['revision']} · {mode}",
+             f"Событие: {result['head']}"]
+    if watch := result.get("watch"):
+        lines.extend([watch_notice(watch), f"Сверка: --watch-digest {watch['digest']}"])
+    if joint := result.get("joint"):
+        if joint["usable"]:
+            target = joint["target"]
+            lines.append(f"Общая цель: {target['conditions']} · {target['version']}")
+        else:
+            lines.append(f"Совместное применение недоступно · {joint['reason']}")
+            lines.append("Блокируют: " + ", ".join(joint["blocking_ids"]))
+    if not result["complete"]:
+        lines.append("Неполный ответ. Проверьте все страницы и пропущенные цитаты.")
+    if part := result.get("fragment"):
+        lines.append(f"Фрагмент {part['id']} с позиции {part['offset']}. Для сборки используйте --json.")
+        lines.append(part["json"])
+    for group, label in (("included", "Вывод"), ("excluded", "Исключён"), ("basis", "Основание")):
+        for row in result.get(group, ()):
+            lines.append(f"{label} {row['id']} · {row.get('reason') or row.get('text') or row['state']}")
+            if row.get("requires"):
+                lines.append("  Зависит от: " + ", ".join(row["requires"]))
+            if row.get("example_path"):
+                lines.append("  Причина: " + " → ".join(row["example_path"]) + " " + row.get("cause", ""))
+            if issue := row.get("origin_issue"):
+                lines.append(f"  Источник: {issue['task_id']} / {issue['claim']} · {issue['reason']}")
+            for obs in row.get("evidence", []):
+                lines.append(f"  {obs['id']} · {obs['source']} · {obs.get('text', 'без цитаты')}")
+            for obs in row.get("inapplicable", []):
+                lines.append(f"  Неприменимо: {obs['id']} · {obs['source']}")
+    for quote in result.get("evidence", []):
+        lines.append(f"{quote['claim']} / {quote['id']} · {quote['text']}")
+    if result.get("evidence_mode") == "refs":
+        pin = f"--live --snapshot {result['snapshot']} --claim-ids …" if result["live"] else "--history"
+        lines.append(f"Цитаты: show {result['task_id']} --at {result['revision']} --head {result['head']} "
+                     f"{pin} --evidence-ids …")
+    if result["next_page"]:
+        lines.append(f"Продолжение с теми же параметрами: --page {result['next_page']}")
     return "\n".join(lines)
 
 

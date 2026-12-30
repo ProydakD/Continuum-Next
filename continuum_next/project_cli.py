@@ -26,6 +26,10 @@ def add_parsers(sub) -> None:
     trace.add_argument("key")
     trace.add_argument("--version", required=True)
     trace.add_argument("--conditions", required=True)
+    trace.add_argument("--rev", type=int, help="ожидаемая текущая ревизия публикации")
+    trace.add_argument("--max-bytes", type=int, help="включить страницы по 1024…24576 байт")
+    trace.add_argument("--offset", type=int, help="продолжить с next_offset")
+    trace.add_argument("--digest", help="отпечаток первой страницы трассы")
     ls = sub.add_parser("rules", help="показать правила проекта или историю одного ключа")
     plan = sub.add_parser("recheck-plan", help="объединить эквивалентные проверки задач и правил без запуска")
     plan.add_argument("--max-checks", type=int, help="оптимальный набор до K проверок, от 0 до 8")
@@ -90,7 +94,8 @@ def execute(store, args) -> dict:
     if args.cmd == "reindex":
         return store.rebuild_index(ws, staged=args.staged)
     if args.cmd == "rule-trace":
-        return store.rule_trace(args.key, ws, version=args.version, conditions=args.conditions)
+        return store.rule_trace(args.key, ws, version=args.version, conditions=args.conditions,
+                                revision=args.rev, offset=args.offset, digest=args.digest, max_bytes=args.max_bytes)
     if args.cmd == "rules":
         return store.project_rules(ws, key=args.key, scope=args.scope, history=args.history,
                                    limit=args.limit, before_seq=args.before, digest=args.digest, with_origin=args.with_origin,

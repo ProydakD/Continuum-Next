@@ -89,6 +89,26 @@ class BriefCheckout(unittest.TestCase):
         historical = reader.bootstrap(ws, at_seq=saved["updated_seq"])
         self.assertEqual(historical["tasks"][0]["checkpoint_origin"], saved["checkpoint_origin"])
 
+    def test_next_step_warns_on_the_first_page_and_keeps_a_verified_fact(self):
+        writer, reader = self.linked()
+        key, saved = self.save(writer)
+        opts = dict(query="package.json", version=writer.project.revision, conditions="local")
+        self.assertFalse(writer.next_step(writer.scope, **opts)["warnings"])
+        baseline = writer.audit(writer.scope)
+        for size in (1024, 4096, 8192, 12288, 24576):
+            step = reader.next_step(reader.scope, max_bytes=size, **opts)
+            self.assertLessEqual(len(canonical(step).encode()), size)
+            self.assertIn("checkout_changed", [w.get("reason") for w in step["warnings"]])
+            self.assertIn("другой рабочей копии", cli.render(step))
+            self.assertNotIn(STEP, canonical(step))
+            self.assertEqual(step["next_check"], dict(operation="inspect_handoff", verified=False))
+            ref = step["task"]
+            self.assertEqual((ref["task_id"], ref["revision"], ref["head"]), (key, 3, saved["head"]))
+            if size > 1024:
+                self.assertEqual(step["decisions"][0]["action"], "use")
+                self.assertEqual(step["decisions"][0]["basis"][0]["id"], "manifest")
+        self.assertEqual(writer.audit(writer.scope), baseline)
+
     def test_cli_shows_checkout_warning_and_handoff(self):
         writer, reader = self.linked()
         key, _ = self.save(writer)

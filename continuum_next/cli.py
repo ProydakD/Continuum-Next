@@ -104,13 +104,15 @@ def parser() -> argparse.ArgumentParser:
     ctx.add_argument("--since", type=int, help="сравнить с курсором предыдущей справки")
     ctx.add_argument("--page", help="first для первой страницы задач, далее значение next_page")
     ctx.add_argument("--compact", action="store_true", help="компактный JSON без потери полей")
-    ctx.add_argument("--fit-compact", action="store_true", help="добрать записи в бюджет компактного JSON")
     ctx.add_argument("--semantic", action="store_true", help="учитывать локальные группы понятий")
     ctx.add_argument("--concepts", type=Path, help="дополнительные группы понятий в JSON, включает --semantic")
     ctx.add_argument("--full-scan", action="store_true", help="обойти индекс и прочитать журнал")
     ctx.add_argument("--for-use", action="store_true",
                      help="для применения: скрыть тексты неприменимых выводов и непроверенные заметки")
     for search in (ctx, recall):
+        search.add_argument("--fit-compact", action="store_true", help="добрать записи в бюджет компактного JSON")
+        search.add_argument("--share-sources", action="store_true",
+                            help="использовать общую таблицу повторяющихся адресов, если это экономит байты")
         search.add_argument("--evidence-mode", choices=("full", "refs"), default="full",
                             help="refs оставляет ссылки на наблюдения без цитат в recall и context --for-use")
         search.add_argument("--require-origin", action="store_true", help="проверить всю цепочку публикации")
@@ -162,13 +164,26 @@ def parser() -> argparse.ArgumentParser:
         q.add_argument("--at", type=int, help="версия задачи вместо текущей")
         if name == "select":
             q.add_argument("ids", nargs="+")
+            q.add_argument("--evidence-mode", choices=("full", "refs"), default="full",
+                           help="с --joint или --page заменять цитаты ссылками в режиме refs")
+        if name == "show":
+            q.add_argument("--evidence-ids", nargs="+", help="получить только эти цитаты на ревизии --at")
+            q.add_argument("--claim-ids", nargs="+", help="исходный выбор для --live")
+            q.add_argument("--head", help="отпечаток последнего события на ревизии --at")
+            q.add_argument("--snapshot", help="привязка живого выбора select --page")
+            mode = q.add_mutually_exclusive_group()
+            mode.add_argument("--live", dest="live", action="store_true", default=None,
+                              help="заново проверить применимость для --evidence-ids")
+            mode.add_argument("--history", dest="live", action="store_false", default=None,
+                              help="только исторические цитаты --evidence-ids")
+        if name in ("show", "select"):
+            q.add_argument("--page", help="first для первой страницы выбора или цитат, затем next_page")
+            q.add_argument("--max-bytes", type=int, default=24576, help="размер страницы JSON в UTF-8 (1024..24576)")
             q.add_argument("--version")
             q.add_argument("--conditions")
             q.add_argument("--require-origin", action="store_true")
             q.add_argument("--joint", action="store_true",
                            help="проверить общие условия и версию для всех выводов в строгом режиме")
-            q.add_argument("--evidence-mode", choices=("full", "refs"), default="full",
-                           help="с --joint режим refs заменяет цитаты ссылками на наблюдения")
             q.add_argument("--watch-digest", help="вместе с --at закрепить текущую сверку watch")
         if name == "check-file":
             q.add_argument("evidence_id")
@@ -383,6 +398,7 @@ def execute(args: argparse.Namespace) -> dict | None:
         store = ProjectStore(project, actor=args.actor, encoder_dir=args.encoder_dir, lazy=cmd != "init", **options)
         if cmd == "recall":
             return store.recall(args.query, version=args.version, conditions=args.conditions,
+                                fit_compact=args.fit_compact, share_sources=args.share_sources,
                                 limit=args.limit, include_archive=not args.no_archive, evidence_mode=args.evidence_mode,
                                 require_origin=args.require_origin, require_match=args.require_match, page=args.page)
         if cmd == "withdraw-note":
@@ -420,9 +436,10 @@ def execute(args: argparse.Namespace) -> dict | None:
         context = store.context(args.query, ws, task_id=args.task, version=args.version, conditions=args.conditions,
                                 limit=args.limit, max_bytes=args.max_bytes, since=args.since,
                                 semantic=project_cli.semantic(args), full_scan=args.full_scan, for_use=args.for_use,
-                                fit_compact=args.fit_compact, page=args.page, evidence_mode=args.evidence_mode,
+                                fit_compact=args.fit_compact, share_sources=args.share_sources,
+                                page=args.page, evidence_mode=args.evidence_mode,
                                 require_origin=args.require_origin, require_match=args.require_match)
-        return compact_context(context) if args.compact and not args.fit_compact else context
+        return compact_context(context) if args.compact and not (args.fit_compact or args.share_sources) else context
     if cmd == "task-diff":
         return store.task_diff(args.task, ws, from_revision=args.from_revision, to_revision=args.to_revision,
                                compare_applicability=args.compare_applicability,
@@ -475,11 +492,19 @@ def execute(args: argparse.Namespace) -> dict | None:
     if cmd == "check-file":
         return check_file(store, args)
     if cmd == "show":
-        return store.pinned_handoff(args.task, ws, args.at)
+        target = (args.evidence_ids, args.claim_ids, args.live, args.head, args.snapshot, args.version,
+                  args.conditions, args.page)
+        if any(value is not None for value in target) or args.joint or args.require_origin or args.max_bytes != 24576:
+            return store.handoff(args.task, ws, args.at, evidence_ids=args.evidence_ids, live=args.live,
+                                 head=args.head, snapshot=args.snapshot, claim_ids=args.claim_ids,
+                                 version=args.version, conditions=args.conditions, require_origin=args.require_origin,
+                                 joint=args.joint, watch_digest=args.watch_digest, page=args.page, max_bytes=args.max_bytes)
+        return store.pinned_handoff(args.task, ws, args.at, args.watch_digest)
     if cmd == "select":
         return store.select(args.task, args.ids, ws, revision=args.at, version=args.version,
                             conditions=args.conditions, require_origin=args.require_origin, joint=args.joint,
-                            watch_digest=args.watch_digest, evidence_mode=args.evidence_mode)
+                            watch_digest=args.watch_digest, evidence_mode=args.evidence_mode,
+                            page=args.page, max_bytes=args.max_bytes)
     if cmd == "claim-one":
         candidates = []
         for pair in args.candidates:
@@ -559,12 +584,21 @@ def render(result: dict) -> str:
                 f"Причина: {' → '.join(result['example_path'])}.\nКонтрольный клиент: {result['control']}.\n"
                 f"Сохранено решений на прежней ревизии: {result['previous_supported']}/11. "
                 f"Повтор не создал дубликатов.\n{where}")
+    if result.get("schema") == "continuum.next-step/1":
+        from .display import render_next_step
+        return render_next_step(result)
+    if result.get("schema") == "continuum.rule-trace/1":
+        from .display import render_trace
+        return render_trace(result)
     if result.get("schema") == "continuum.impact/1":
         from .display import render_impact
         return render_impact(result)
     if result.get("schema") == "continuum.context/1":
         from .display import render_context
         return render_context(result)
+    if result.get("schema") in ("continuum.selection-page/1", "continuum.evidence-page/1"):
+        from .display import render_selection_page
+        return render_selection_page(result)
     if "joint" in result and result.get("evidence_mode") == "refs":
         from .display import render_select_refs
         return render_select_refs(result)
@@ -647,7 +681,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         result = execute(args)
         if result is not None:
-            machine = args.json or (args.cmd == "context" and (args.compact or args.fit_compact))
+            machine = (args.json or (args.cmd == "context" and args.compact)
+                       or (args.cmd in ("context", "recall") and (args.fit_compact or args.share_sources)))
             print(json.dumps(result, ensure_ascii=False, separators=(",", ":")) if machine else render(result))
             if args.cmd == "check-file" and result.get("applicability") in (
                     "stale", "invalidated", "withdrawn", "unconfirmed"):

@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from continuum_next import ConflictError, Store, rules, search_index
+from continuum_next import ConflictError, Store, cli, rules, search_index
 
 
 class OriginBasis(unittest.TestCase):
@@ -119,6 +119,7 @@ class OriginBasis(unittest.TestCase):
         self.assertTrue(trace["usable"])
         self.assertFalse(trace["usable_with_origin"])
         self.assertEqual(trace["steps"][-1]["basis_break"], "A")
+        self.assertIn("прервалась цепочка оснований · A", cli.render(trace))
 
     def test_rule_list_checks_origins_in_one_snapshot_and_pins_mode(self):
         key = self.origin()
