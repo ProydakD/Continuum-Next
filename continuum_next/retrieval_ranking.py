@@ -157,7 +157,7 @@ def assess(packet, terms, relation, claim_hits, hits, title, similarity, version
         if key in addressed and obs["id"] not in addressed[key]:
             if obs["stance"] != "contradicts" or (key, obs["source"]) not in sources:
                 continue
-            if terms.qualified and terms._mention_levels(obs["id"], obs["source"], obs["text"]):
+            if terms.names_another_method(obs):
                 continue
         evidence[key].append(obs)
     measured = measured_sources(signals)

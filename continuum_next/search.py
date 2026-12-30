@@ -448,6 +448,12 @@ class Query:
             return {"code:" + self.qualified.casefold()}
         return set()
 
+    def names_another_method(self, observation: dict) -> bool:
+        if not self.qualified:
+            return False
+        levels = self._mention_levels(observation["id"], observation["source"], observation["text"])
+        return bool(levels) and max(levels) < (2 if self.case_sensitive else 1)
+
     def qualified_evidence(self, packet: dict) -> tuple[int, list[dict]]:
         """Буквальный источник, имя без окончания, затем упоминания по одному."""
         observations = packet["evidence"]
