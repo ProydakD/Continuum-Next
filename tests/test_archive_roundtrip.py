@@ -1,3 +1,5 @@
+import asyncio
+import importlib.util
 import json
 import sqlite3
 import tempfile
@@ -6,8 +8,11 @@ from contextlib import closing
 from hashlib import sha256
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 from continuum_next.archive import Archive
+from continuum_next.embeddings import EncoderError
+from continuum_next.ledger import canonical
 from continuum_next.mempalace_import import import_drawers
 
 
@@ -46,6 +51,129 @@ class ArchiveRoundtrip(unittest.TestCase):
             self.assertEqual(by_id, self.archive.show("demo", task_id=hit["task_id"]))
             self.assertEqual((by_id["action"], by_id["usable"], by_id["text"]), ("recheck", False, text))
         self.assertEqual(self.target.read_bytes(), before)
+
+    def test_search_pages_keep_all_ids_after_byte_trimming_and_limit_changes(self):
+        self.publish(*(dict(content="quartz " + "📦" * 640, room="🍊" * 250, source="🌳" * 220)
+                       for _ in range(37)))
+        before = self.target.read_bytes()
+        cursor = "first"
+        found = []
+        limit = 10
+        while cursor is not None:
+            page = self.archive.search("demo", "quartz", mode="lexical", limit=limit, page=cursor)
+            self.assertLessEqual(len(canonical(page).encode()), 24576)
+            self.assertEqual((page["action"], page["usable"]), ("recheck", False))
+            self.assertTrue(page["matches"])
+            if not found:
+                self.assertLess(len(page["matches"]), limit)
+            found.extend(m["drawer_id"] for m in page["matches"])
+            self.assertEqual(page["omitted_tasks"], 37 - len(found))
+            cursor = page["next_page"]
+            self.assertEqual(page["has_more"], cursor is not None)
+            self.assertEqual(len(set(found)), len(found))
+            limit = 3 if limit == 10 else 10
+        self.assertEqual(set(found), {str(i) for i in range(37)})
+        self.assertEqual(self.target.read_bytes(), before)
+
+    def test_archive_cursor_binds_query_mode_group_and_catalog(self):
+        self.publish(dict(content="quartz one"), dict(content="quartz two"))
+        args = dict(wing="demo", query="quartz", limit=1)
+        default = self.archive.search(**args)
+        self.assertNotIn("next_page", default)
+        first = self.archive.search(**args, page="first")
+        cursor = first.pop("next_page")
+        self.assertEqual(first, default)
+        for change in (dict(query="other"), dict(mode="concepts"), dict(group="graph"), dict(wing="other"),
+                       dict(page=cursor[:-1]), dict(page=cursor[:-1] + ("0" if cursor[-1] != "0" else "1"))):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.archive.search(**(args | dict(page=cursor) | change))
+        catalog = self.target.parent / "catalog.json"
+        catalog.write_bytes(catalog.read_bytes() + b"\n")
+        (self.archive.pins / "catalog.sha256").write_text(sha256(catalog.read_bytes()).hexdigest(), encoding="ascii")
+        with self.assertRaisesRegex(ValueError, "snapshot changed"):
+            self.archive.search(**args, page=cursor)
+        empty = self.archive.search("demo", "nothing", mode="lexical", page="first")
+        self.assertFalse(empty["has_more"])
+        self.assertIsNone(empty["next_page"])
+
+    def test_auto_continues_fallback_without_loading_a_recovered_encoder(self):
+        self.publish(*(dict(content=f"quartz {i}") for i in range(3)))
+        (self.archive.project.home / "model").mkdir()
+        first = self.archive.search("demo", "quartz", limit=1, page="first")
+        self.assertEqual(first["search_mode"], "concepts")
+        self.assertTrue(first["encoder_warning"])
+        with patch("continuum_next.embeddings.load", side_effect=AssertionError("unexpected encoder retry")):
+            tail = self.archive.search("demo", "quartz", page=first["next_page"])
+        self.assertEqual(tail["search_mode"], "concepts")
+        self.assertTrue(tail["encoder_warning"])
+        self.assertIsNone(tail["next_page"])
+        self.assertEqual(len({m["task_id"] for m in first["matches"] + tail["matches"]}), 3)
+
+    @unittest.skipUnless(importlib.util.find_spec("numpy"), "optional numpy not installed")
+    def test_multilingual_pages_follow_stable_ties_and_pin_passages(self):
+        import numpy as np
+
+        self.publish(*(dict(content="quartz") for _ in range(9)))
+        tasks = [self.archive.show("demo", drawer_id=str(i))["task_id"] for i in range(9)]
+        folder = self.target.parent / "passages"
+        folder.mkdir()
+        spans = canonical(dict(ids=tasks, starts=list(range(9)), spans=[[0, 6]] * 9)).encode()
+        (folder / "notes.json").write_bytes(spans)
+        vectors = np.zeros((18, 384), dtype="<f4")
+        vectors[:4, 0] = vectors[9:13, 0] = 1
+        raw = vectors.tobytes()
+        (folder / "notes.f32").write_bytes(raw)
+        model = SimpleNamespace(np=np, fingerprint="fixture", encode=lambda _: vectors[0].tobytes())
+        entry = dict(file=sha256(spans).hexdigest(), vectors=sha256(raw).hexdigest(), count=9)
+        index = dict(source=(self.archive.pins / "catalog.sha256").read_text("ascii"),
+                     model=model.fingerprint, groups=dict(notes=entry))
+        manifest = self.target.parent / "passages.json"
+        manifest.write_bytes(canonical(index).encode())
+        pin = self.archive.pins / "passages.sha256"
+        pin.write_text(sha256(manifest.read_bytes()).hexdigest(), encoding="ascii")
+        with patch("continuum_next.embeddings.load", return_value=model) as load:
+            first = self.archive.search("demo", "walnut?", limit=2, page="first")
+            self.assertEqual(first["search_mode"], "multilingual")
+            self.assertIsNone(first["omitted_tasks"])
+            tail = self.archive.search("demo", "walnut?", page=first["next_page"])
+            self.assertEqual([m["task_id"] for m in first["matches"] + tail["matches"]], tasks[:4])
+            self.assertIsNone(tail["next_page"])
+            load.side_effect = EncoderError("encoder unavailable")
+            with self.assertRaises(EncoderError):
+                self.archive.search("demo", "walnut?", page=first["next_page"])
+            load.side_effect = None
+            manifest.write_bytes(manifest.read_bytes() + b"\n")
+            pin.write_text(sha256(manifest.read_bytes()).hexdigest(), encoding="ascii")
+            with self.assertRaisesRegex(ValueError, "snapshot changed"):
+                self.archive.search("demo", "walnut?", page=first["next_page"])
+
+    @unittest.skipUnless(importlib.util.find_spec("mcp"), "optional mcp extra not installed")
+    def test_archive_search_pages_over_stdio(self):
+        from continuum_next.projects import bind_archive, resolve_project
+        from test_global_mcp import GlobalMCP
+
+        self.publish(*(dict(content="quartz") for _ in range(11)))
+        project_dir = self.archive.project.home / "app"
+        project_dir.mkdir()
+        (project_dir / "package.json").write_text("{}", encoding="utf8")
+        project = resolve_project(project_dir, self.archive.project.home)
+        bind_archive(project, "demo", bind_archive(project, "demo")["digest"])
+
+        async def run():
+            async with GlobalMCP().session(project_dir, project.home) as client:
+                async def search(**kwargs):
+                    params = dict(wing="demo", query="quartz", limit=10, **kwargs)
+                    reply = await client.call_tool("continuum_archive_search", params)
+                    self.assertFalse(reply.is_error, str(reply.content)[:200])
+                    return reply.structured_content
+
+                self.assertNotIn("next_page", await search())
+                first = await search(page="first")
+                tail = await search(page=first["next_page"])
+                self.assertIsNone(tail["next_page"])
+                self.assertEqual(len({m["task_id"] for m in first["matches"] + tail["matches"]}), 11)
+
+        asyncio.run(run())
 
     def test_preview_prefers_distinct_words_and_keeps_source_offset(self):
         text = "quartz " * 160 + "ß " * 630 + "walnut, quartz"

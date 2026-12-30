@@ -19,6 +19,7 @@ from .store import IntegrityError, Store
 _MAX_REPLY = 24576
 GROUPS = ("notes", "summaries", "graph")
 MODES = ("auto", "lexical", "concepts", "hybrid", "multilingual")
+_SEARCH_PAGE = re.compile(r"[a-z]{1,12}:[a-f0-9]{32}(?:\.[a-f0-9]{64})?:[a-f0-9]{64}")
 _QUESTION = re.compile(
     r"(?i)^\s*(?:как(?:ой|ая|ово?|ие|ую|их|им)?|почему|зачем|когда|где|что|чем|откуда|кто|сколько|"
     r"каков|нужно ли|можно ли|в чём|в чем|how|why|where|when|who|which|what)\b")
@@ -165,10 +166,10 @@ class Archive:
             raise ValueError("invalid archive pin")
         return pin
 
-    def _catalog(self, wing: str | None = None, group: str | None = None) -> list:
+    def _catalog(self, wing: str | None = None, group: str | None = None, *, pin: str | None = None) -> list:
         if not self.project.wings:
             return []
-        catalog = _verified(self.root / "catalog.json", self._pin("catalog"))
+        catalog = _verified(self.root / "catalog.json", pin or self._pin("catalog"))
         if (type(catalog.get("schema")) is not int or catalog["schema"] != 1
                 or not isinstance(catalog.get("projects"), list)):
             raise ValueError("invalid archive catalog")
@@ -194,10 +195,11 @@ class Archive:
         return _history(active_workspace=self.project.workspace, projects=rows[offset:offset + limit],
                         total_archives=len(rows), next_offset=offset + limit if offset + limit < len(rows) else None)
 
-    def _open(self, wing: str, group: str, *, hybrid: bool = False) -> tuple[Store, dict]:
+    def _open(self, wing: str, group: str, *, hybrid: bool = False,
+              catalog_pin: str | None = None) -> tuple[Store, dict]:
         if wing not in self.project.wings or group not in GROUPS:
             raise ValueError("archive outside the active project binding")
-        matches = self._catalog(wing, group)
+        matches = self._catalog(wing, group, pin=catalog_pin)
         if len(matches) != 1:
             raise ValueError("missing or ambiguous project archive")
         item = matches[0]
@@ -210,11 +212,12 @@ class Archive:
         encoder = self.project.home / "model" if hybrid else None
         return _Snapshot(path, scope=wing, create=False, encoder_dir=encoder), side
 
-    def _passages(self, key: str, query: str, words: list[str], limit: int) -> dict:
+    def _passages(self, key: str, query: str, words: list[str], limit: int, *, after: str | None = None,
+                  catalog_pin: str | None = None, passages_pin: str | None = None) -> dict:
         """Многоязычный профиль переноса: по одному голосу на запись, не на каждый её фрагмент."""
-        index = _verified(self.root / "passages.json", self._pin("passages"))
+        index = _verified(self.root / "passages.json", passages_pin or self._pin("passages"))
         model = embeddings.load(self.project.home / "model-multilingual")
-        if index.get("source") != self._pin("catalog") or index.get("model") != model.fingerprint:
+        if index.get("source") != (catalog_pin or self._pin("catalog")) or index.get("model") != model.fingerprint:
             raise IntegrityError("incompatible archive passage index")
         groups = index.get("groups")
         entry = groups.get(key) if isinstance(groups, dict) else None
@@ -243,12 +246,18 @@ class Archive:
         ranks = {task: 0.09 / pos for pos, task in enumerate(words[:5], 1)}
         scores = relevance + np.asarray([ranks.get(task, 0.0) for task in ids])
         if float(scores.max()) < (0.40 if words else 0.50):
+            if after is not None:
+                raise ValueError("previous archive match missing; restart from the first page")
             return {}
         floor = max(0.30, float(np.median(relevance)) + 0.05)
         selected = {}
-        for i in np.argsort(-scores, kind="stable")[:limit]:
+        for i in np.argsort(-scores, kind="stable"):
             if scores[i] < floor:
                 break
+            if after is not None:
+                if ids[i] == after:
+                    after = None
+                continue
             start = starts[i]
             end = starts[i + 1] if i + 1 < n else len(similarities)
             at = start + int(np.argmax(similarities[start:end]))
@@ -256,12 +265,27 @@ class Archive:
             if not isinstance(part, list) or not part or type(part[0]) is not int or part[0] < 0:
                 raise IntegrityError("invalid archive passage position")
             selected[ids[i]] = part[0]
+            if len(selected) == limit:
+                break
+        if after is not None:
+            raise ValueError("previous archive match missing; restart from the first page")
         return selected
 
-    def search(self, wing: str, query: str, group: str = "notes", limit: int = 5, mode: str = "auto") -> dict:
+    def search(self, wing: str, query: str, group: str = "notes", limit: int = 5, mode: str = "auto",
+               *, page: str | None = None) -> dict:
         query = require_text(query, "query", 250)
         if not 1 <= limit <= 10 or mode not in MODES or contains_secret(query):
             raise ValueError("expected safe query, known mode and limit 1..10")
+        if page is not None and page != "first":
+            if not isinstance(page, str) or not _SEARCH_PAGE.fullmatch(page):
+                raise ValueError("expected first or next_page from a previous archive search")
+            profile, inner, _ = page.split(":")
+            allowed = ("hybrid", "multilingual", "concepts", "fallback") if mode == "auto" else (mode,)
+            if profile not in allowed:
+                raise ValueError("invalid archive search mode")
+            selected = "concepts" if profile == "fallback" else profile
+            warning = "continuing the previous search without the local encoder" if profile == "fallback" else None
+            return self._search(wing, query, group, limit, mode, selected, page, inner=inner, warning=warning)
         selected = mode
         if mode == "auto":
             if ("?" in query or _QUESTION.match(query)) and (self.pins / "passages.sha256").exists():
@@ -269,30 +293,46 @@ class Archive:
             else:
                 selected = "hybrid" if (self.project.home / "model").is_dir() else "concepts"
         try:
-            return self._search(wing, query, group, limit, mode, selected)
+            return self._search(wing, query, group, limit, mode, selected, page)
         except embeddings.EncoderError as exc:
             if mode != "auto" or selected not in ("hybrid", "multilingual"):
                 raise
-            return self._search(wing, query, group, limit, mode, "concepts", warning=str(exc))
+            return self._search(wing, query, group, limit, mode, "concepts", page, warning=str(exc))
 
     def _search(self, wing: str, query: str, group: str, limit: int, mode: str, selected: str,
-                *, warning: str | None = None) -> dict:
-        store, side = self._open(wing, group, hybrid=selected == "hybrid")
+                page: str | None, *, inner: str | None = None, warning: str | None = None) -> dict:
+        multilingual = selected == "multilingual"
+        catalog_pin = self._pin("catalog") if page is not None else None
+        passages_pin = self._pin("passages") if page is not None and multilingual else None
+
+        def continuation(cursor: str) -> str:
+            profile = "fallback" if warning is not None else selected
+            scope = ["archive-page/1", self.project.workspace, wing, group, query, mode, profile,
+                     catalog_pin, passages_pin, cursor]
+            return f"{profile}:{cursor}:" + hashlib.sha256(canonical(scope).encode()).hexdigest()
+
+        if inner is not None and page != continuation(inner):
+            raise ValueError("archive search or snapshot changed; restart from the first page")
+        store, side = self._open(wing, group, hybrid=selected == "hybrid", catalog_pin=catalog_pin)
+
         # Здесь нужны только ID. Не расходуем промежуточный бюджет на
         # тексты неподтверждённых заметок. Проверяем каждую отдельно ниже.
-        count = 5 if selected == "multilingual" else limit
-        words = []
-        page = "first"
-        while True:
-            cards = store.context(query, wing, limit=count - len(words), semantic=selected != "lexical",
-                                  for_use=True, page=page)
-            words.extend(m["task_id"] for m in cards["matches"])
-            page = cards["next_page"]
-            if not page or len(words) >= count:
-                break
-        if selected == "multilingual":
+        def ranked(count: int) -> tuple[list[str], dict]:
+            words = []
+            cursor = "first" if multilingual else inner or "first"
+            while True:
+                cards = store.context(query, wing, limit=count - len(words), semantic=selected != "lexical",
+                                      for_use=True, page=cursor)
+                words.extend(m["task_id"] for m in cards["matches"])
+                cursor = cards["next_page"]
+                if not cursor or len(words) >= count:
+                    return words, cards
+
+        words, cards = ranked(5 if multilingual else limit)
+        if multilingual:
             # Ещё одна позиция различает полную и усечённую страницы без чтения лишнего текста.
-            offsets = self._passages(store.path.stem, query, words, limit + 1)
+            offsets = self._passages(store.path.stem, query, words, limit + 1, after=inner,
+                                     catalog_pin=catalog_pin, passages_pin=passages_pin)
             omitted = None
         else:
             offsets = dict.fromkeys(words, 0)
@@ -301,7 +341,7 @@ class Archive:
         for task_id, position in list(offsets.items())[:limit]:
             origin, text = _note(store, wing, task_id)
             key = origin["id"]
-            start = (min(position, max(len(text) - 600, 0)) if selected == "multilingual"
+            start = (min(position, max(len(text) - 600, 0)) if multilingual
                      else _literal_offset(text, query))
             preview = text[start:start + 600]
             matches.append({"task_id": task_id, "drawer_id": key, "room": origin.get("room"),
@@ -309,20 +349,37 @@ class Archive:
                             "source": (origin.get("source") or "")[:220] or None, "preview": preview,
                             "preview_offset": start, "has_more": len(text) > len(preview)})
         diagnostics = {"encoder_warning": warning} if warning else {}
-        page = dict(wing=wing, group=group, mode=mode, search_mode=selected, matches=matches, **diagnostics,
-                    omitted_tasks=omitted, has_more=bool(omitted) or len(offsets) > limit)
+        result = dict(wing=wing, group=group, mode=mode, search_mode=selected, matches=matches, **diagnostics,
+                      omitted_tasks=omitted, has_more=bool(omitted) or len(offsets) > limit)
+        if page is not None:
+            # Внутри курсора либо ID из индекса фрагментов, либо полное продолжение Store.context.
+            placeholder = continuation("0" * (32 if multilingual else 97))
+            result["next_page"] = placeholder if result["has_more"] else None
         # 600 символов не обязательно помещаются в 600 байт. Приоритет
         # у адресов совпадений, а не у последних 240 знаков каждого фрагмента.
-        if _history_size(page) > _MAX_REPLY:
+        if _history_size(result) > _MAX_REPLY:
             for item in matches:
                 if len(item["preview"]) > 360:
                     item.update(preview=item["preview"][:360], has_more=True)
-            while len(matches) > 1 and _history_size(page) > _MAX_REPLY:
+            while len(matches) > 1 and _history_size(result) > _MAX_REPLY:
                 matches.pop()
-                page["has_more"] = True
+                result["has_more"] = True
+                if page is not None:
+                    result["next_page"] = placeholder
                 if omitted is not None:
-                    page["omitted_tasks"] += 1
-        return _history(**page)
+                    result["omitted_tasks"] += 1
+        if page is not None and result["has_more"]:
+            if multilingual:
+                cursor = matches[-1]["task_id"]
+            else:
+                # После усечения заново запрашиваем только эту страницу до последней выданной записи.
+                if len(matches) < len(words):
+                    kept, cards = ranked(len(matches))
+                    if kept != words[:len(matches)] or not cards["next_page"]:
+                        raise ValueError("archive ranking changed; restart from the first page")
+                cursor = cards["next_page"]
+            result["next_page"] = continuation(cursor)
+        return _history(**result)
 
     def show(self, wing: str, task_id: str | None = None, drawer_id: str | None = None,
              group: str = "notes", offset: int = 0, limit: int = 2400) -> dict:
