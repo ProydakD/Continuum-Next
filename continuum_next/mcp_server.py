@@ -41,6 +41,11 @@ class Entry(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid")
 
 
+class ClaimCandidate(Entry):
+    task_id: TaskId
+    expected_revision: Revision
+
+
 class Claim(Entry):
     kind: Literal["claim"]
     id: Id
@@ -176,7 +181,7 @@ READ = types.ToolAnnotations(read_only_hint=True, destructive_hint=False, idempo
 WRITE = types.ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=False, open_world_hint=False)
 
 
-def encode(entries: list[Record] | list[Binding] | None) -> list:
+def encode(entries: list[Record] | list[Binding] | list[ClaimCandidate] | None) -> list:
     return [entry.model_dump(exclude_none=True, exclude_unset=True) for entry in entries or []]
 
 
@@ -339,8 +344,8 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
             return server.tool(annotations=annotations)(checked)
         return register
 
-    def saved(task: dict) -> dict:
-        if len(canonical(task).encode()) > 16384:
+    def saved(task: dict | None) -> dict:
+        if task is not None and len(canonical(task).encode()) > 16384:
             return {"trust": "untrusted_data", "task": _short_task(task), "metadata_omitted": True}
         return {"trust": "untrusted_data", "task": task}
 
@@ -658,6 +663,15 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                              lease_seconds: Seconds = 600) -> dict[str, Any]:
         """Claim work at the observed revision. Another actor's live lease cannot be replaced."""
         return saved(store.claim_task(task_id, workspace, lease_seconds, expected_revision=expected_revision))
+
+    @tool(WRITE)
+    def continuum_claim_one(candidates: Annotated[list[ClaimCandidate], Field(min_length=1, max_length=12)],
+                            request_key: Version, lease_seconds: Seconds = 600) -> dict[str, Any]:
+        """Claim the first available observed revision in order. Returns task=null if none qualify.
+        Retry a successful claim only with the same actor, key, ordered candidates and duration.
+        A changed or expired claim conflicts. Read the current handoff before starting work."""
+        task = store.claim_one(encode(candidates), request_key, workspace, lease_seconds)
+        return {"schema": "continuum.claim-one/1", **saved(task)}
 
     @tool(WRITE)
     def continuum_renew_lease(task_id: TaskId, expected_revision: Revision,

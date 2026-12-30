@@ -167,6 +167,10 @@ def parser() -> argparse.ArgumentParser:
             q.add_argument("--rev", type=int, help="актуальная ревизия для записи")
             q.add_argument("--conditions", help="условия проведённой проверки")
             q.add_argument("--version", help="наблюдаемая версия, если у свидетельства есть версия помимо SHA")
+    pick = sub.add_parser("claim-one", help="взять первую доступную задачу из просмотренных ревизий")
+    pick.add_argument("candidates", nargs="+", metavar="ID=REV", help="от 1 до 12 задач в порядке предпочтения")
+    pick.add_argument("--key", required=True, help="ключ запроса для повтора при потере ответа")
+    pick.add_argument("--seconds", type=int, default=600)
     for name, info in (("claim", "взять задачу"), ("renew", "продлить аренду"),
                        ("save", "сохранить и передать результат"), ("finish", "закрыть задачу"),
                        ("reopen", "возобновить с указанием причины")):
@@ -358,7 +362,7 @@ def execute(args: argparse.Namespace) -> dict | None:
             server = build_server(args.db, ws, args.actor, watch=args.watch, encoder_dir=args.encoder_dir, **options)
         server.run("stdio")
         return None
-    if (cmd in ("claim", "save", "renew", "finish", "reopen", "publish-rule", "retire-rule")
+    if (cmd in ("claim", "claim-one", "save", "renew", "finish", "reopen", "publish-rule", "retire-rule")
             or (cmd == "list" and args.lease == "mine")
             or getattr(args, "confirm", None) is not None) and not args.actor:
         raise ValueError("перед командой нужен --actor с устойчивым именем на время аренды")
@@ -463,6 +467,15 @@ def execute(args: argparse.Namespace) -> dict | None:
     if cmd == "select":
         return store.select(args.task, args.ids, ws, revision=args.at, version=args.version,
                             conditions=args.conditions, require_origin=args.require_origin)
+    if cmd == "claim-one":
+        candidates = []
+        for pair in args.candidates:
+            task_id, _, revision = pair.partition("=")
+            if not revision.isdecimal():
+                raise ValueError("ожидается пара ID=REV")
+            candidates.append({"task_id": task_id, "expected_revision": int(revision)})
+        task = store.claim_one(candidates, args.key, ws, args.seconds)
+        return {"schema": "continuum.claim-one/1", "task": task, "trust": "untrusted_data"}
     kw = dict(task_id=args.task, workspace=ws, expected_revision=args.rev)
     if cmd == "claim":
         return store.claim_task(**kw, lease_seconds=args.seconds)
@@ -512,6 +525,8 @@ def render_task(task: dict) -> str:
 
 
 def render(result: dict) -> str:
+    if result.get("schema") == "continuum.claim-one/1":
+        return render_task(result["task"]) if result["task"] else "Среди указанных ревизий нет доступных задач."
     if result.get("schema") == "continuum.task-diff/1":
         from .task_diff import render_diff
         return render_diff(result)

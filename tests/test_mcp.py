@@ -132,7 +132,8 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
             async with asyncio.timeout(90):
                 async with session("worker-a") as a:
                     tools = {t.name: t for t in (await a.list_tools()).tools}
-                    self.assertEqual(len(tools), 28)
+                    self.assertEqual(len(tools), 29)
+                    self.assertFalse(tools["continuum_claim_one"].annotations.read_only_hint)
                     for name in ("brief", "recheck_plan", "status", "rule_trace", "task_diff", "next_step"):
                         self.assertTrue(tools["continuum_" + name].annotations.read_only_hint)
                     for name in ("suggest", "impact", "scan", "rules"):
@@ -166,7 +167,13 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                     free = await call(b, "bootstrap", lease="available")
                     self.assertEqual([t["id"] for t in free["tasks"]], [key])
                     await refused(b, "bootstrap", lease="available", at_seq=free["cursor"])
-                    await call(b, "claim_task", task_id=key, expected_revision=3)
+                    candidates = [{"task_id": key, "expected_revision": 3}]
+                    await refused(b, "claim_one", candidates=[dict(candidates[0], expected_revision=True)],
+                                  request_key="pick")
+                    picked = await call(b, "claim_one", candidates=candidates, request_key="pick")
+                    self.assertEqual(picked["task"]["id"], key)
+                    self.assertEqual(picked, await call(b, "claim_one", candidates=candidates, request_key="pick"))
+                    self.assertIsNone((await call(b, "claim_one", candidates=candidates, request_key="next"))["task"])
                     self.assertFalse((await call(b, "bootstrap", lease="available"))["tasks"])
                     mine = await call(b, "bootstrap", lease="mine")
                     self.assertEqual([t["id"] for t in mine["tasks"]], [key])
@@ -174,6 +181,7 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                                          lease_at=free["lease_at"])
                     self.assertIsNone(earlier["tasks"][0]["lease_active"])
                     await call(b, "renew_lease", task_id=key, expected_revision=4)
+                    await refused(b, "claim_one", candidates=candidates, request_key="pick")
                     prior = await call(b, "bootstrap", at_seq=tasks[0]["updated_seq"])
                     self.assertEqual(prior["tasks"][0]["revision"], 3)
                     self.assertGreater(prior["latest_seq"], prior["cursor"])

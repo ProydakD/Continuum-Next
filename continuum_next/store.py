@@ -2,11 +2,12 @@
 from __future__ import annotations
 
 from contextlib import closing, contextmanager
-from hashlib import sha256
+from hashlib import sha256, sha512
 from pathlib import Path
 from typing import Any, Callable, Iterator
 import json
 import os
+import re
 import sqlite3
 import tempfile
 import time
@@ -1095,6 +1096,51 @@ class Store:
                    *, expected_revision: int) -> dict:
         return self._change(task_id, workspace, expected_revision, "claimed",
                             seconds=self._seconds(lease_seconds))
+
+    def claim_one(self, candidates: list[dict], request_key: str, workspace: str = "lab",
+                  lease_seconds: int = 600) -> dict | None:
+        """Взять первую свободную задачу из просмотренных ревизий. Ключ закрепляется при успехе."""
+        workspace = self._validate_workspace(workspace)
+        # С префиксом ключ длиннее 128 символов и не пересекается с ключами create_task старых клиентов.
+        key = "claim-one:" + sha512(require_text(request_key, "request_key", 128).encode()).hexdigest()
+        if not isinstance(candidates, list) or not 1 <= len(candidates) <= 12:
+            raise ValueError("expected 1..12 candidates")
+        observed = {}
+        for item in candidates:
+            if not isinstance(item, dict) or item.keys() != {"task_id", "expected_revision"}:
+                raise ValueError("each candidate requires task_id and expected_revision")
+            task_id, revision = item["task_id"], item["expected_revision"]
+            if not isinstance(task_id, str) or not re.fullmatch(r"[0-9a-f]{32}", task_id):
+                raise ValueError("invalid candidate task_id")
+            if type(revision) is not int or not 1 <= revision < 2**63:
+                raise ValueError("invalid candidate expected_revision")
+            if task_id in observed:
+                raise ValueError("duplicate candidate task_id")
+            observed[task_id] = revision
+        body = {"seconds": self._seconds(lease_seconds),
+                "candidate_digest": _digest({"candidates": list(observed.items())})}
+        with self._tx(write=True) as conn:
+            row = conn.execute("SELECT * FROM events WHERE workspace=? AND request_key=?",
+                               (workspace, key)).fetchone()
+            if row:
+                event = self._decode(row)
+                if event["action"] != "claimed" or event["actor"] != self.actor or event["payload"] != body:
+                    raise ConflictError("request_key reused with different input or actor")
+                task, _ = self._read(conn, event["task_id"], workspace)
+                self._check_revision(task, event["revision"])
+                if not self._matches_lease(task, "mine", int(time.time())):
+                    raise ConflictError("previous claim expired")
+                return task
+            for task_id, revision in observed.items():
+                # После гонки отбрасываем устаревшие пары по индексу до чтения длинной цепочки.
+                latest = conn.execute("SELECT MAX(revision) FROM events WHERE workspace=? AND task_id=?",
+                                      (workspace, task_id)).fetchone()[0]
+                if latest != revision:
+                    continue
+                task, ledger = self._read(conn, task_id, workspace, revision)
+                if self._matches_lease(task, "available", int(time.time())):
+                    return self._append(conn, task, ledger, workspace, "claimed", body, key)
+            return None
 
     def renew_lease(self, task_id: str, expected_revision: int, lease_seconds: int = 600,
                     workspace: str = "lab") -> dict:
