@@ -236,26 +236,12 @@ def _component_plans(component, ids, budget):
                 return
 
 
-def _bundle(cases: list, budget: int) -> dict:
-    """Максимальное покрытие, затем минимум проверок и лексикографически первые ID."""
-    eligible = Counter(frozenset(groups) for groups in cases if all(groups))
-    components = []
-    combinations_total = group_tests = 0
-    if budget:
-        for component in _independent_cases(eligible):
-            ids = _representatives(component)
-            count = sum(comb(len(ids), k) for k in range(1, min(len(ids), budget) + 1))
-            combinations_total += count
-            group_tests += count * sum(map(len, component))
-            if combinations_total > 50_000 or group_tests > 2_000_000:
-                raise ValueError("too many combinations for exact planning; reduce max_checks or omit the option")
-            components.append((component, ids))
-
-    # При равном расходе сравниваем (-покрытие, ID). Пустой выбор сохраняет прежний план.
-    plans = {0: (0, ())}
-    for component, ids in components:
+def _combine_plans(components, budget, required=(), fixed_hits=0):
+    """При равном расходе сравниваем (-покрытие, ID). Любую часть можно пропустить."""
+    plans = {len(required): (-fixed_hits, required)}
+    for options in components:
         merged = plans.copy()
-        for hits, selected in _component_plans(component, ids, budget):
+        for hits, selected in options:
             for used, (score, previous) in plans.items():
                 cost = used + len(selected)
                 if cost > budget:
@@ -264,8 +250,50 @@ def _bundle(cases: list, budget: int) -> dict:
                 if cost not in merged or candidate < merged[cost]:
                     merged[cost] = candidate
         plans = merged
-    score, best = min(plans.values(), key=lambda plan: (plan[0], len(plan[1]), plan[1]))
-    return dict(max_checks=budget, check_ids=list(best), would_clear=-score, total=len(cases),
+    for score, selected in plans.values():
+        yield -score, selected
+
+
+def _prepare_plans(eligible, budget):
+    """Проверяем суммарную стоимость всех частей до начала перебора."""
+    combinations_total = group_tests = 0
+
+    def prepare(component, available):
+        nonlocal combinations_total, group_tests
+        # Общая альтернатива сама по себе необязательна. Нужна группа из одного ID.
+        common = frozenset.intersection(*component) if len(component) > 1 else ()
+        required = tuple(sorted(uid for group in common if len(group) == 1 for uid in group))
+        if required:
+            count = 1
+        else:
+            ids = _representatives(component)
+            count = sum(comb(len(ids), k) for k in range(1, min(len(ids), available) + 1))
+        combinations_total += count
+        group_tests += count * sum(map(len, component))
+        if combinations_total > 50_000 or group_tests > 2_000_000:
+            raise ValueError("too many combinations for exact planning; reduce max_checks or omit the option")
+        if not required:
+            return _component_plans(component, ids, available)
+
+        remaining = available - len(required)
+        if remaining < 0:
+            return ()
+        residual = Counter()
+        for groups, weight in component.items():
+            residual[frozenset(group for group in groups if group.isdisjoint(required))] += weight
+        fixed_hits = residual.pop(frozenset(), 0)
+        parts = [prepare(part, remaining) for part in _independent_cases(residual)] if remaining else []
+        return _combine_plans(parts, available, required, fixed_hits)
+
+    return [prepare(component, budget) for component in _independent_cases(eligible)] if budget else []
+
+
+def _bundle(cases: list, budget: int) -> dict:
+    """Максимальное покрытие, затем минимум проверок и лексикографически первые ID."""
+    eligible = Counter(frozenset(groups) for groups in cases if all(groups))
+    components = _prepare_plans(eligible, budget)
+    hits, best = min(_combine_plans(components, budget), key=lambda plan: (-plan[0], len(plan[1]), plan[1]))
+    return dict(max_checks=budget, check_ids=list(best), would_clear=hits, total=len(cases),
                 manual=len(cases) - sum(eligible.values()), method="exact")
 
 

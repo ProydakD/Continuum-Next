@@ -210,6 +210,41 @@ class Projections(unittest.TestCase):
                     max_checks=budget, check_ids=list(wanted), would_clear=hits,
                     total=26, manual=1, method="exact"))
 
+    def test_shared_schema_leaves_seven_client_checks_in_the_budget(self):
+        names = "abcdefghijklmnopqrst"
+        watch = self.root / "watch.json"
+        sources = [dict(kind="file", path=name, source=name, conditions="prod") for name in "x" + names]
+        watch.write_text(json.dumps(dict(workspace="lab", sources=sources)), encoding="utf-8")
+        for name in names:
+            (self.root / name).write_bytes(b"old")
+        self.s = Store(self.root / "journal.db", watch=watch)
+        for name in names:
+            self.task("x" + name)
+        for name in "x" + names:
+            (self.root / name).write_bytes(b"new")
+
+        before = self.s.audit()
+        checks = self.s.recheck_plan()["checks"]
+        ids = {check["source"]: check["id"] for check in checks}
+        clients = sorted(ids[name] for name in names)
+        for budget in (1, 2, 8):
+            plan = self.s.recheck_plan(max_checks=budget)
+            self.assertEqual(plan["checks"], checks)
+            wanted = sorted([ids["x"]] + clients[:budget - 1]) if budget > 1 else []
+            self.assertEqual(plan["bundle"], dict(max_checks=budget, check_ids=wanted,
+                             would_clear=budget - 1, total=20, manual=0, method="exact"))
+        self.assertEqual(before, self.s.audit())
+
+    def test_shared_checks_clear_overlapping_groups_and_keep_multiplicities(self):
+        cases = [["a"]] * 3 + [["r", "s"], ["r", "s", "sq"]]
+        cases += [["r", "s", "xy"]] * 2 + [["r", "s", "xy", "rz"]] * 2
+        cases += [["r", "s", "xy", "y"]] * 2 + [["r", "s", ""]]
+        groups = [list(map(frozenset, case)) for case in cases]
+        for budget, wanted, hits in ((1, "a", 3), (2, "a", 3), (3, "rsy", 8), (4, "arsy", 11)):
+            self.assertEqual(_bundle(groups, budget), dict(
+                max_checks=budget, check_ids=list(wanted), would_clear=hits,
+                total=12, manual=1, method="exact"))
+
     def test_search_limits_apply_to_the_sum_of_components(self):
         independent = [[frozenset([str(i)])] for i in range(100)]
         result = _bundle(independent, 8)
@@ -228,6 +263,11 @@ class Projections(unittest.TestCase):
                     cases.append(groups)
             with self.assertRaisesRegex(ValueError, "too many combinations"):
                 _bundle(cases, 8)
+            if size == 16:
+                # После общей проверки каждой цепочке доступны семь шагов.
+                # При раздельном подсчёте обе прошли бы предел 50 000 комбинаций.
+                with self.assertRaisesRegex(ValueError, "too many combinations"):
+                    _bundle([case + [frozenset("s")] for case in cases], 8)
 
     def test_bundle_matches_exhaustive_masks(self):
         random = Random(231)

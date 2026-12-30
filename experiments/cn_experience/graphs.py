@@ -48,10 +48,15 @@ def compare():
     independent = recheck._bundle(large, 8)
     if independent["would_clear"] != 8 or independent["check_ids"] != sorted(map(str, range(40)))[:8]:
         raise AssertionError("incorrect plan for independent checks")
-    # Общая обязательная проверка связывает все выводы в одну большую задачу.
+    # После общей проверки остаётся бюджет на семь независимых выводов.
     connected = [case + [frozenset(["shared"])] for case in large]
+    shared = recheck._bundle(connected, 8)
+    if shared["would_clear"] != 7 or shared["check_ids"] != independent["check_ids"][:7] + ["shared"]:
+        raise AssertionError("incorrect plan for shared check")
+    # В цикле соседних пар нет общей обязательной проверки.
+    cycle = [case + large[(i + 1) % len(large)] for i, case in enumerate(large)]
     try:
-        recheck._bundle(connected, 8)
+        recheck._bundle(cycle, 8)
     except ValueError as exc:
         if "too many combinations" not in str(exc):
             raise
