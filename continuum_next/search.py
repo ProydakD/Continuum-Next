@@ -90,6 +90,8 @@ def _root(word: str) -> str:
 
 
 _SPLIT_NAME = re.compile(r"[ _-]|(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
+_CHECK_VERBS = frozenset({"assert", "check", "compare", "expect", "verify"})
+_CALL = re.compile(r"\s*\(")
 
 
 def _name_parts(token: str) -> list[str]:
@@ -118,9 +120,19 @@ def _path_part(text: str, match: re.Match) -> bool:
 
 def _checks_value(text: str) -> bool:
     """Одиночная проверка ранее полученного значения, например check(actual, expected)."""
-    _, _, tail = text.partition("(")
+    callee, _, tail = text.partition("(")
+    # Само наличие аргумента ничего не говорит о назначении метода.
+    # Учитываем глагол проверки у функции и у тестового помощника.
+    owner, _, method = callee.strip().rpartition(".")
+    if not method.isidentifier() or (owner and not owner.isidentifier()):
+        return False
+    if owner not in _CHECK_VERBS:
+        if owner and _SPLIT_NAME.split(owner, 1)[0] != "test":
+            return False
+        if _SPLIT_NAME.split(method, 1)[0] not in _CHECK_VERBS:
+            return False
     arguments, closed, _ = tail.partition(")")
-    if not closed or "(" in arguments:
+    if not closed or "(" in tail:
         return False
     # Имя может стоять с любой стороны сравнения. Точка с запятой
     # и пояснение за закрывающей скобкой к аргументам не относятся.
@@ -130,13 +142,14 @@ def _checks_value(text: str) -> bool:
 def _function_mentions(text: str, *, bare_only: bool):
     """Имя функции или метода, без владельца и компонентов пути к файлу."""
     component = _symbols(text).component
-    for token in text.split():
+    for word in re.finditer(r"\S+", text):
+        token = word.group()
         path = "/" in token or "\\" in token
         for match in component.finditer(token):
             start, end = match.span()
             if _path_part(token, match) or (bare_only and start and token[start - 1] in ".:"):
                 continue
-            call = token.startswith("(", end)
+            call = bool(_CALL.match(text, word.start() + end))
             if not call:
                 if path or (start and _SCRIPT_EXTENSION.fullmatch(token, start - 1, end)):
                     continue
@@ -520,7 +533,7 @@ class Query:
                 if (member == _letters_and_digits(method)
                         or (owner == _letters_and_digits(other) and not _SCRIPT_EXTENSION.search(code))):
                     levels.add(0)
-                elif field.startswith("(", match.end()):
+                elif _CALL.match(field, match.end()):
                     other_call = True
         return levels, other_call
 

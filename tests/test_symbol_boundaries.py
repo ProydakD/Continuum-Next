@@ -375,3 +375,24 @@ class SymbolBoundaries(unittest.TestCase):
                     card = self.context(method)["matches"][0]
                     self.assertEqual(card["task_id"], key)
                     self.assertEqual(card["claims"][0]["action"], "recheck")
+
+    def test_passing_a_variable_to_another_method_does_not_confirm_a_claim(self):
+        symbol = "Invoice.writeEntry()"
+        for expression in ("Archive.readFile(row);", "Archive.readFile(row, options)",
+                           "Archive.checkStatus(row)", "Archive.compare(actual, expected)",
+                           "testCache.save(result)", "sendMessage(row, 'ok')", "Invoice.writeEntry$(row)",
+                           "verify(actual, 0); Archive.readFile(row);", "notify(row); check(result, 0)",
+                           "assert.equal(actual, 1); writeLog(actual)", "check state via publish(result)",
+                           "Archive.readFile (row)", "Archive.readFile\t(row)", "readFile\n(row)"):
+            self.record("Record", observation(text=expression), text=symbol + " verified")
+        self.assertFalse(self.step(symbol)["decisions"])
+        self.assertFalse([c for row in self.context(symbol)["matches"]
+                          for c in row["claims"] if c["action"] == "use"])
+        for expression in ("assert.strictEqual(actual, expected)", "check(result, 0)",
+                           "expectEqual(0, $actual);", "verify_code(actual, 'ok')", "testSuite.checkValue(actual)",
+                           "assert.strictEqual (actual, 0)"):
+            with self.subTest(expression=expression):
+                key = self.record("Confirmed", observation(text=expression), text=symbol + " verified")
+                step = self.step(symbol)
+                self.assertEqual(step["task"]["task_id"], key)
+                self.assertEqual(step["decisions"][0]["text"], symbol + " verified")
