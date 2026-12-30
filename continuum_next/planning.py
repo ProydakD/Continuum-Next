@@ -151,7 +151,7 @@ def attempt_history(packet: dict, plans: dict, version: str | None, conditions: 
             claim = claims[obs["claim"]]
             observed_version = applicability.project_version(packet["task"], obs)
             # complete_basis может переносить вывод, но не версию проведённого опыта.
-            issue = "version_different" if observed_version and observed_version != row["version"] else None
+            issue = applicability.version_issue(observed_version, row["version"], required=False)
             if strict and not reasons and not issue:
                 if measured is None:
                     if signals is None:
@@ -168,6 +168,8 @@ def attempt_history(packet: dict, plans: dict, version: str | None, conditions: 
                         issue = "prerequisite"
             if issue or obs.get("binding_conflict"):
                 row = dict(row, source_issue=issue or "binding_conflict")
+        elif row["version"] == applicability.UNRESOLVED:
+            reasons.append("version_unknown")
         if (row.get("source_state") in UNUSABLE or row.get("source_state") == "withdrawn"
                 or row.get("watch_issue") or row.get("source_issue")):
             if not reasons:

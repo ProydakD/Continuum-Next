@@ -6,7 +6,7 @@ from hashlib import sha256
 from itertools import combinations
 from math import comb
 
-from .applicability import evaluate, flag, project_version
+from .applicability import UNRESOLVED, evaluate, flag, project_version, version_issue
 from .freshness import IDENTITY
 from .ledger import canonical, identifier, require_text
 from .lineage import origin_guard
@@ -89,20 +89,18 @@ def _obstacles(packet, rows, meta, signals, checks):
         # Дрейф артефакта не устраняет известное несовпадение версии проекта.
         # Если есть подходящая альтернатива, чужие версии не нужны для этой цели.
         version_block = None
-        if target_version == "git:unresolved":
+        if target_version == UNRESOLVED:
             version_block = "version_unknown"
         elif not row["complete_basis"] and supports:
-            if target_version:
-                compatible = [obs for obs in supports if project_version(task, obs) == target_version]
-            elif meta["strict"]:
-                compatible = [obs for obs in supports if project_version(task, obs)]
+            by_issue = defaultdict(list)
+            required = meta["strict"] or target_version is not None
+            for obs in supports:
+                issue = version_issue(project_version(task, obs), target_version, required=required)
+                by_issue[issue].append(obs)
+            if None in by_issue:
+                supports = by_issue[None]
             else:
-                compatible = supports
-            if compatible:
-                supports = compatible
-            else:
-                unknown = any(not project_version(task, obs) for obs in supports)
-                version_block = "version_unknown" if unknown else "version_different"
+                version_block = "version_unknown" if "version_unknown" in by_issue else "version_different"
         watch_missing = False
         if row["complete_basis"] and not row["active"] and supports:
             # Временная недоступность объявленного источника допускает повтор,

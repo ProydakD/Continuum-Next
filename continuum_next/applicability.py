@@ -6,6 +6,8 @@ from collections import defaultdict
 from .freshness import IDENTITY, UNUSABLE
 from .ledger import require_text
 
+UNRESOLVED = "git:unresolved"
+
 
 def flag(value: bool, name: str = "strict") -> bool:
     if type(value) is not bool:
@@ -30,6 +32,15 @@ def project_version(task: dict, obs: dict) -> str | None:
     return obs.get("project_version", task.get("version"))
 
 
+def version_issue(revision: str | None, target: str | None, *, required: bool) -> str | None:
+    """Маркер не задаёт версию проекта ни в цели, ни в сохранённом замере."""
+    if target == UNRESOLVED or revision == UNRESOLVED or (required and not revision):
+        return "version_unknown"
+    if target and revision and revision != target:
+        return "version_different"
+    return None
+
+
 def handoff_signals(packet: dict) -> list:
     return [{"source": e["source"], "conditions": e.get("conditions") or e["verification"]["conditions"],
              "observed": e["measured"], "state": "measured"} for e in packet["evidence"] if "measured" in e]
@@ -39,7 +50,6 @@ def observation_target(task, claim, obs, measured, *, version, conditions, stric
     """Проверка самого измерения, независимо от знака свидетельства и итоговой поддержки тезиса."""
     check = obs.get("verification", {})
     env = obs.get("conditions") or check.get("conditions")
-    revision = project_version(task, obs)
     complete = complete_basis(task, claim)
     identity = {k: obs.get(k, check.get(k)) for k in IDENTITY if k in obs or k in check}
     policy = task.get("delivery", {})
@@ -65,11 +75,12 @@ def observation_target(task, claim, obs, measured, *, version, conditions, stric
         return None, "basis_unconfirmed"
     if strict and not identity:
         return None, "source_identity_unknown"
-    if version == "git:unresolved" or (not complete and not revision and (version or strict)):
-        return None, "version_unknown"
-    if not complete and version and revision != version:
-        return None, "version_different"
-    return (env, version if complete else revision), None
+    # Полное основание переносится на заданную цель только после сверки watch.
+    revision = version if complete else project_version(task, obs)
+    required = not complete and (strict or version is not None)
+    if issue := version_issue(revision, version, required=required):
+        return None, issue
+    return (env, revision), None
 
 
 def evaluate(packet: dict, *, version: str | None = None, conditions: str | None = None,
@@ -120,8 +131,9 @@ def evaluate(packet: dict, *, version: str | None = None, conditions: str | None
                 # Остальные узлы DAG и причины отказов оцениваем на том же снимке.
                 candidates[obs["id"]] = target
         targets = set(candidates.values())
-        if not targets and version and not complete and not evidence[key] and task.get("version") != version:
-            reasons.append("version_different" if task.get("version") else "version_unknown")
+        if not targets and version and not complete and not evidence[key]:
+            if issue := version_issue(task.get("version"), version, required=True):
+                reasons.append(issue)
         if not targets and claim["state"] == "supported":
             reasons.extend(dict.fromkeys(issues.values()))
             reasons.append("no_matching_observation")
