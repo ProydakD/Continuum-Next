@@ -79,6 +79,83 @@ class Retrieve(unittest.TestCase):
             self.assertEqual(plan["result"], self.reader.recheck_plan(self.ws, strict=True, max_checks=budget, **TARGET))
         self.assertEqual(self.reader.audit(self.ws), before)
 
+    def test_questions_accompany_structured_reads_without_changing_targets(self):
+        task = self.note(9)
+        target = dict(task_id=task, **TARGET)
+        cases = [
+            ("brief", f"Что сейчас известно по задаче {task}?", target),
+            ("brief", "Please re-check progress.", target),
+            ("brief", "Which findings apply (if any)?", target),
+            ("select", "Can I rely on this finding?", dict(claim_ids=["note"], **target)),
+            ("select", "Which claim failed?", dict(claim_ids=["note"], **target)),
+            ("select", "Do these claims still apply?", dict(claim_ids=["note"], **target)),
+            ("select", "А для этой среды?", dict(target, conditions="prod", claim_ids=["note"])),
+            ("handoff", "Show the saved revision", dict(task_id=task, revision=2)),
+            ("task_diff", "Что изменилось в выводах?", dict(from_revision=2, to_revision=3, **target)),
+            ("task_diff", "Compare revision 2 to revision 3", dict(from_revision=2, to_revision=3, **target)),
+            ("recheck_plan", "Which checks should I run first?", dict(max_checks=1, **TARGET)),
+        ]
+        before = self.reader.audit(self.ws)
+        for route, question, fields in cases:
+            for mode in ("auto", route):
+                with self.subTest(question=question, mode=mode):
+                    plain = self.reader.retrieve(self.ws, mode=mode, **fields)
+                    reply = self.reader.retrieve(self.ws, mode=mode, query=question, **fields)
+                    self.assertEqual(reply["route"], route)
+                    self.assertEqual(reply, plain)
+        self.assertEqual(self.reader.audit(self.ws), before)
+
+    def test_question_with_a_second_address_cannot_override_a_task(self):
+        task, other = self.note(9), self.note(12)
+        for question in (f"Продолжи задачу {other}", r"Check other\report.txt", "What did read(key) return?",
+                         "Есть ли результат для Parser.read()?", "Check `old_name`", "other.js",
+                         "Проверь load ()", "Is load\t(count) still valid?", "Show .gitignore"):
+            with self.subTest(question=question):
+                fields = dict(task_id=task, query=question, **TARGET)
+                reply = self.reader.retrieve(self.ws, **fields)
+                self.assertEqual(reply["route"], "clarify")
+                self.assertEqual(reply["conflicts"], ["query"])
+                self.assertIsNone(reply["result"])
+                with self.assertRaisesRegex(ValueError, "incompatible fields"):
+                    self.reader.retrieve(self.ws, mode="brief", **fields)
+
+    def test_local_ids_in_a_question_must_agree_with_the_request(self):
+        task = self.note(9)
+        for key in ("cost", "price"):
+            self.reader.publish_rule(key, "Сверять цены", self.ws, kind="constraint", scope="delivery",
+                                     source=PATH, conditions="staging", version="meter", project_version="build-7",
+                                     expected_revision=0, reason="расчёт")
+        requests = [
+            ("select", dict(task_id=task, claim_ids=["note"]), "вывод note",
+             ("Can I use claim p2?", "Проверь вывод cost", "p2", "claim=tax", "Проверь вывод «cost»",
+              "Проверь вывод: cost", "Is claim cost applicable?", "Check claim cost in staging",
+              "Check claim note in prod", "Проверь вывод note в prod", "Check conditions: prod",
+              "Проверь условия: prod", "version: 8", "Use version 8", "cost", "Check this claim cost",
+              "Check claim note and cost", "Check claim note in prod now")),
+            ("rule_trace", dict(key="cost"), "Check rule cost",
+             ("key=price", "Проверь правило price", "Check rule origin", 'Check rule "price"',
+              "Is rule price active?", "Check rule price in staging", "Check rule 'price'",
+              "Check this rule price", "price?", "Could the operator check rule price?")),
+            ("handoff", dict(task_id=task, revision=2), "Show revision 2",
+             ("Revision: 3", "Покажи ревизию 3", "Show revision 3")),
+        ]
+        for route, fields, same, other in requests:
+            for mode in ("auto", route):
+                args = dict(mode=mode, **fields)
+                if route != "handoff":
+                    args.update(TARGET)
+                self.assertEqual(self.reader.retrieve(self.ws, query=same, **args),
+                                 self.reader.retrieve(self.ws, **args))
+                for query in other:
+                    with self.subTest(mode=mode, query=query):
+                        if mode == "auto":
+                            reply = self.reader.retrieve(self.ws, query=query, **args)
+                            self.assertEqual(reply["route"], "clarify")
+                            self.assertIsNone(reply["result"])
+                        else:
+                            with self.assertRaisesRegex(ValueError, "incompatible fields"):
+                                self.reader.retrieve(self.ws, query=query, **args)
+
     def test_rule_trace_and_exact_source_report_lost_origin(self):
         args = dict(kind="constraint", scope="delivery", source=PATH, conditions="staging",
                     version="meter", project_version="build-7", expected_revision=0, reason="расчёт")
@@ -90,6 +167,9 @@ class Retrieve(unittest.TestCase):
         self.assertEqual(trace["route"], "rule_trace")
         self.assertEqual(trace["result"], self.reader.rule_trace("price", self.ws, strict=True, **TARGET))
         self.assertEqual(trace["result"]["steps"][-1]["reasons"], ["retired"])
+        for question in ("Why was this rule withdrawn?", "Why did the delivery rule change?",
+                         "Show how the current rule became invalid", "Is the rule active?"):
+            self.assertEqual(self.reader.retrieve(self.ws, query=question, key="price", **TARGET), trace)
         response = self.reader.retrieve(self.ws, query=PATH, **TARGET)
         self.assertEqual(response["route"], "next_step")
         self.assertEqual(response["result"]["warnings"][0]["origin_issue"]["reason"], "retired")
@@ -328,6 +408,8 @@ class Retrieve(unittest.TestCase):
                 requests = [
                     (dict(query=QUESTION, limit=1, **TARGET), [QUESTION, "--limit", "1", *target]),
                     (dict(task_id=key, claim_ids=["note"], **TARGET), ["--task", key, "--claim", "note", *target]),
+                    (dict(query="Какие есть выводы?", task_id=key, **TARGET),
+                     ["Какие есть выводы?", "--task", key, *target]),
                     (dict(query=PATH), [PATH]),
                 ]
                 for fields, extra in requests:

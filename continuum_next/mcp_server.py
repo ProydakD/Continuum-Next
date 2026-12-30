@@ -407,8 +407,10 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                            max_bytes: Annotated[StrictInt, Field(ge=1024, le=24576)] = 24576,
                            page: Annotated[str, Field(min_length=1, max_length=512)] | None = None,
                            review_scope: Short | None = None) -> dict[str, Any]:
-        """Choose one read or set mode explicitly. Supply version and conditions for current decisions.
+        """Choose one read (experimental auto mode) or set mode explicitly.
+        Supply version and conditions for current decisions.
         Use task_id for a brief, add claim_ids for joint selection, two revisions for a diff or one for history.
+        A question may describe a structured request. Supply any separate path, symbol or task in another call.
         A path or symbol requests next_step. Free questions use local search. max_checks only previews a plan.
         Inspect route, target, status, fallback, omissions and warnings. Resolve missing fields before relying
         on a result. Only use applicable decisions. History and proposals are unverified.

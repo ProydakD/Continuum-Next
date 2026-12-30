@@ -49,8 +49,9 @@ def parser() -> argparse.ArgumentParser:
     retrieve = sub.add_parser("retrieve", help="выбрать способ чтения или указать его вручную",
                               description="Строгое чтение в текущем пространстве. Для применения укажите "
                                           "--version и --conditions. План проверок ничего не запускает.")
-    retrieve.add_argument("query", nargs="?", help="вопрос, точный путь или символ")
-    retrieve.add_argument("--mode", choices=RETRIEVAL_MODES, default="auto")
+    retrieve.add_argument("query", nargs="?", help="вопрос, точный путь, символ или пояснение к заданным полям")
+    retrieve.add_argument("--mode", choices=RETRIEVAL_MODES, default="auto",
+                          help="операция чтения, по умолчанию auto (экспериментальный выбор)")
     retrieve.add_argument("--task", help="точный ID задачи")
     retrieve.add_argument("--claim", dest="claim_ids", action="append", metavar="ID",
                           help="проверить выводы одной задачи совместно, можно повторить")

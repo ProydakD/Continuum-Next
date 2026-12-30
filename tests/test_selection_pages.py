@@ -98,6 +98,12 @@ class SelectionPages(unittest.IsolatedAsyncioTestCase):
         restored = self.restore([page["result"] for page in pages], "included", "basis", "excluded")
         self.assertEqual(restored, {key: full[key] for key in restored})
         token = pages[0]["next_page"]
+        question = "What supports the joint decision?"
+        described = self.store.retrieve(**request, query=question, max_bytes=4096)
+        self.assertEqual(described["result"], pages[0]["result"])
+        self.assertNotEqual(described["next_page"], token)
+        with self.assertRaisesRegex(ValueError, "restart"):
+            self.store.retrieve(**request, query=question, page=token, max_bytes=4096)
         with self.assertRaisesRegex(ValueError, "restart"):
             self.store.retrieve(**request, page=token, max_bytes=8192)
         self.store.checkpoint_task(task, "Check", "Updated", expected_revision=full["revision"])

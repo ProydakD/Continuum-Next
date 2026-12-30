@@ -6,7 +6,7 @@
 
 [Подключить к Codex](#подключение-к-codex) · [Начать на своём проекте](docs/roadmap-after-1.0.md) · [Протокол](docs/protocol.md) · [Сравнение с MemPalace](docs/comparison.md) · [100 циклов после 2.4.0](docs/lab-100/README.md) · [После 2.3.1](docs/next-100/README.md) · [Прежние 30 циклов](docs/cycles-20261222/README.md)
 
-В [версии 2.14.0](CHANGELOG.md#2140) команда [`retrieve`](docs/retrieve.md) выбирает способ чтения по вопросу, адресу или ID. Например, `continuum-next --auto retrieve "src/orders.ts" --version v2 --conditions prod` проверит, что известно о файле в указанной среде. [`--explain`](docs/retrieval-ranking.md) у `next-step` покажет причину выбора. Большой граф оснований можно [дочитать по страницам](docs/selection-pages.md).
+В [версии 2.14.0](CHANGELOG.md#2140) команда [`retrieve`](docs/retrieve.md) предлагает экспериментальный выбор способа чтения по вопросу, адресу или ID. Например, `continuum-next --auto retrieve "src/orders.ts" --version v2 --conditions prod` проверит, что известно о файле в указанной среде. [`--explain`](docs/retrieval-ranking.md) у `next-step` покажет причину выбора. Большой граф оснований можно [дочитать по страницам](docs/selection-pages.md).
 
 ## Попробовать без установки
 

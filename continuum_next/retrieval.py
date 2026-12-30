@@ -8,9 +8,9 @@ from typing import Literal, get_args
 from . import review_scope, selection_pages
 from .applicability import flag
 from .embeddings import EncoderError
-from .ledger import canonical, identifier, require_text
+from .ledger import ID, canonical, identifier, require_text
 from .memory import ProjectStore, _check_private
-from .search import single_name
+from .search import explicit_name, single_name
 from .store import ConflictError, _digest
 
 RetrievalMode = Literal["auto", "brief", "select", "next_step", "context", "recall", "task_diff",
@@ -89,6 +89,78 @@ def _choose(fields, mode, project, include_archive):
     if project and len(query) <= 250:
         return "recall", "project_question"
     return "context", "free_question"
+
+
+def _mentions_code(query: str) -> bool:
+    if single_name(query) or re.search(r"[/\\`]|(?<!\w)\.\w|\w\(", query):
+        return True
+    # Внутри фразы дефис между буквами возможен и в обычном слове.
+    words = re.sub(r"(?<=[^\W\d_])-(?=[^\W\d_])", " ", query)
+    if explicit_name(words):
+        return True
+    # У вызова пробел перед скобкой допустим. Отдельно допускаем пояснения
+    # из нескольких слов в скобках, например «(если это возможно)».
+    for contents in re.findall(r"\w\s+\(([^()]*)", query):
+        if not re.search(r"\w\s+\w", contents):
+            return True
+    return False
+
+
+def _mentions_other_id(query: str, fields: dict) -> bool:
+    claims = fields.get("claim_ids", [])
+    identifiers = {*claims, fields.get("key"), fields.get("task_id")}
+    bare = query.rstrip(".?!")
+    if (claims or "key" in fields) and ID.fullmatch(bare) and bare not in identifiers:
+        return True
+    for token in re.findall(r"\b[A-Za-z0-9]+\b", query):
+        if token in identifiers or token in (fields.get("version"), fields.get("conditions")):
+            continue
+        if re.fullmatch(r"[a-fA-F0-9]{32}", token) or not (token.isalpha() or token.isdecimal()):
+            return True
+
+    # Локальный ID может быть обычным словом и стоять в середине вопроса.
+    named = r"\b(claims?|тезис|вывод|rule|key|правило|ключ)\s+([a-z0-9-]+)\b"
+    for match in re.finditer(named, query, re.IGNORECASE):
+        label, name = match.groups()
+        prefix, suffix = query[:match.start()], query[match.end():]
+        # После «the current rule» или «these claims» обычно идёт сказуемое.
+        # Ограничиваем определение одним словом, чтобы фраза «the operator
+        # checked rule X» по-прежнему требовала сверки X.
+        if re.search(r"\b(?:(?:the|this|that)\s+[\w-]+|which|both|these|those)\s+$", prefix, re.IGNORECASE):
+            continue
+        if suffix.strip() == "?" and re.search(r"\b(is|was|did|does)\s+(this|that|the)\s+$",
+                                                prefix, re.IGNORECASE):
+            continue
+        is_claim = label.casefold() in ("claim", "claims", "тезис", "вывод")
+        allowed = claims if is_claim else (fields.get("key"),)
+        if name not in allowed:
+            return True
+        if re.match(r"\s*(?:,|\b(?:and|or|и|или)\b)\s*[a-z0-9]", suffix, re.IGNORECASE):
+            return True
+    return False
+
+
+def _describes_read(query: str, fields: dict) -> bool:
+    """Пояснение к заданной операции не должно задавать другую цель."""
+    # Цитата, присваивание или метка с двоеточием могут содержать отдельное
+    # имя или ограничение. Не выбрасываем их вместе с текстом вопроса.
+    if _mentions_code(query) or re.search(r"""[=:#"«»“”„‘]|(?<!\w)['’]""", query):
+        return False
+    if _mentions_other_id(query, fields):
+        return False
+    revisions = {str(fields[k]) for k in ("revision", "from_revision", "to_revision") if k in fields}
+    for revision in re.findall(r"\b(?:revision|ревизи[яюи])\s+(\d+)\b", query, re.IGNORECASE):
+        if revision not in revisions:
+            return False
+    for version in re.findall(r"\b(?:version|верси[яюи])\s+([a-z0-9-]+)\b", query, re.IGNORECASE):
+        if version != fields.get("version"):
+            return False
+    for environment in re.findall(r"\b(?:in|under|в|на|при)\s+([a-z0-9-]+)\b", query, re.IGNORECASE):
+        if environment.casefold() in ("the", "a", "an", "this", "that", "these", "those"):
+            continue
+        if environment not in (fields.get("conditions"), fields.get("version")):
+            return False
+    return True
 
 
 def _size(payload):
@@ -283,9 +355,11 @@ def retrieve(store, workspace, *, mode, page, limit, max_bytes, include_archive,
     project = store.project if isinstance(store, ProjectStore) else None
     if project:
         project.check()
-    if "task_id" in fields and fields["task_id"] == fields.get("query"):
-        fields.pop("query")
     route, reason = _choose(fields, mode, project, include_archive)
+    query = fields.get("query")
+    if query and "query" not in _REQUIRED[route] and _describes_read(query, fields):
+        # Исполнителю нужны только его параметры. Полный текст остаётся в привязке страницы.
+        del fields["query"]
     binding = _binding(store, workspace, project, [mode, route, params, limit, max_bytes, include_archive,
                                                   case_sensitive])
     inner, previous = _unpack(binding, page)
