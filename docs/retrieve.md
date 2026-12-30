@@ -65,7 +65,7 @@ continuum-next --db journal.sqlite3 --workspace demo retrieve --max-checks 3 --v
 |---|---|
 | `task_id` или одна строка из 32 шестнадцатеричных цифр ID | `brief`, состояние задачи, предупреждения и ссылка для передачи. |
 | `task_id`, `claim_ids` | `select` с `joint=true`. Проверяйте общий `joint.usable`, цель и блокирующие ID. |
-| Точный путь Windows или POSIX, символ целиком | `next_step`. Регистр пути учитывается по умолчанию. `--ignore-case` задаёт `case_sensitive=false`. |
+| Точный путь Windows или POSIX, символ целиком | `next_step`. Регистр пути и имени учитывается по умолчанию. `--ignore-case` задаёт `case_sensitive=false`. |
 | Вопрос | `recall` в профиле проекта, `context` в фиксированном профиле и для длинных вопросов. |
 | `task_id`, `from_revision` и `to_revision` | `task_diff` для двух исторических состояний. Пара версии и условий включает сравнение применимости на обеих границах. |
 | `task_id`, `revision` | `handoff` на заданной ревизии для просмотра истории. В CLI используется `--at`. |

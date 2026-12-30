@@ -6,6 +6,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from continuum_next.compact import expand_context
+from continuum_next.display import render_context
 from continuum_next.ledger import canonical
 from continuum_next.memory import ProjectStore
 from continuum_next.projects import resolve_project
@@ -164,3 +166,56 @@ class TargetRanking(unittest.TestCase):
             old = read("first")["current"]["next_page"]
         with self.assertRaisesRegex(ValueError, "restart"):
             read(old)
+
+    def test_large_counterexample_survives_group_omission_before_a_positive(self):
+        good = self.store.remember(**self.note("active"))["task_id"]
+        conflict = self.store.create_task(TITLE, "Export", "Review", self.ws, version="build7")["id"]
+        self.store.claim_task(conflict, self.ws, expected_revision=1)
+        entries = [dict(kind="claim", id="file", text="Disputed result")]
+        for i in range(60):
+            entries.append(dict(kind="evidence", id=f"sample{i}", claim="file", text="Private observation",
+                                stance="contradicts" if i == 59 else "supports", conditions="night",
+                                source=SOURCE, version=f"probe{i}", sha256="7" * 64))
+        for offset in range(0, len(entries), 10):
+            self.store.checkpoint_task(conflict, "Measured", "Review", self.ws, expected_revision=2 + offset // 10,
+                                       release=False, entries=entries[offset:offset + 10])
+        before = self.store.audit(self.ws)
+        for query in (SOURCE, TITLE):
+            recall = self.store.recall(query, page="first", include_archive=False, **STRICT)["current"]
+            small = self.store.context(query, self.ws, max_bytes=2048, for_use=True, semantic=True,
+                                       fit_compact=True, evidence_mode="refs", page="first", **STRICT)
+            self.assertLessEqual(len(canonical(small).encode()), 2048)
+            for page in (recall, expand_context(small)):
+                with self.subTest(query=query, schema=page["schema"]):
+                    card = page["matches"][0]
+                    self.assertEqual(card["task_id"], conflict)
+                    self.assertEqual(card["claims"], [])
+                    self.assertEqual(card["omitted_claims"], 1)
+                    self.assertIn("contested", render_context(page))
+                    self.assertIn("contested", card["omitted_reasons"])
+                    self.assertNotIn("Disputed result", canonical(page))
+                    self.assertNotIn("Private observation", canonical(page))
+            self.assertEqual(recall["matches"][1]["task_id"], good)
+            self.assertEqual(recall["matches"][1]["claims"][0]["action"], "use")
+            detailed = self.store.context(query, self.ws, max_bytes=65536, for_use=True, semantic=True,
+                                          page="first", **STRICT)["matches"][0]
+            self.assertIn("contested", detailed["claims"][0]["reasons"])
+            self.assertNotIn("omitted_reasons", detailed)
+        self.assertEqual(self.store.audit(self.ws), before)
+
+    def test_omitted_reasons_fit_even_when_a_group_nearly_fills_the_card(self):
+        key = self.record({}, dict(stance="contradicts"))
+        self.store.claim_task(key, self.ws, expected_revision=3)
+        entries = [dict(kind="claim", id=f"pending{i}", text="Private plan") for i in range(10)]
+        self.store.checkpoint_task(key, "Measured", "Review", self.ws, expected_revision=4, entries=entries)
+        for size in range(2048, 4608, 61):
+            page = self.store.context(workspace=self.ws, task_id=key, for_use=True, max_bytes=size, **STRICT)
+            self.assertLessEqual(len(canonical(page).encode()), size)
+            card, = page["matches"]
+            self.assertIn("contested", canonical(card))
+            self.assertNotIn("Private plan", canonical(card))
+            if card["omitted_claims"]:
+                self.assertTrue(card["omitted_reasons"])
+            else:
+                self.assertNotIn("omitted_reasons", card)
+                self.assertFalse(card["truncated"])

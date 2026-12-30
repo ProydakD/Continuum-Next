@@ -63,7 +63,7 @@ def parser() -> argparse.ArgumentParser:
     retrieve.add_argument("--max-checks", type=int, help="бюджет плана проверок, от 0 до 8")
     retrieve.add_argument("--include-archive", action="store_true", help="добавить разрешённую историю к recall")
     retrieve.add_argument("--wing", help="точный разрешённый раздел для archive_search")
-    retrieve.add_argument("--ignore-case", action="store_true", help="регистр пути в next_step не важен")
+    retrieve.add_argument("--ignore-case", action="store_true", help="игнорировать регистр пути или имени в next_step")
     retrieve.add_argument("--limit", type=int, default=5, help="от 1 до 5 результатов поиска")
     retrieve.add_argument("--max-bytes", type=int, default=24576, help="бюджет JSON всего ответа")
     retrieve.add_argument("--page", help="first или верхний next_page предыдущего retrieve при тех же параметрах")
