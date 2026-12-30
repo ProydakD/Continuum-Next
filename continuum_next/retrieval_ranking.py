@@ -11,11 +11,10 @@ from .search import Query, _keys, single_name
 # Соседние написания остаются в поиске, но не могут вытеснить названный адрес.
 _ADDRESS = {
     "task_id": 8, "source": 7, "symbol_source": 6, "source_separators": 6,
-    "claim_id": 5, "evidence_id": 5, "symbol": 4, "symbol_variant": 3,
+    "claim_id": 5, "evidence_id": 5, "replacement": 5, "symbol": 4, "symbol_variant": 3,
     "case_variant": 2, "explicit_name": 1, "title": 0, "terms": 0, "vector": 0,
-    "different_source": -1, "different_symbol": -1,
+    "linked_context": 0, "different_source": -1, "different_symbol": -1,
 }
-_SYMBOL = ("different_symbol", "case_variant", "symbol_variant", "symbol", "symbol_source", "source")
 _VERSION_ONLY = 2
 
 
@@ -40,14 +39,14 @@ def _address(packet, terms: Query, claim_hits, similarity, relation):
     if query == task["id"] or not query:
         return "task_id" if relation == "focus" or query else "terms", list(claim_hits), []
     if terms.qualified:
-        level, observations = terms.qualified_evidence(packet)
-        return _observations(_SYMBOL[level], observations)
+        return _observations(*terms.qualified_evidence(packet))
     if terms.paths:
         level, observations = terms.path_evidence(packet)
         if observations:
             return _observations(("case_variant", "source_separators", "source")[level], observations)
-        if relation == "search":
-            return "different_source", [], []
+        if relation == "linked" and terms.focus_has_path:
+            return "linked_context", list(claim_hits), []
+        return "different_source", [], []
     direct = [obs for obs in evidence if obs["source"] == query]
     if direct:
         return _observations("source", direct)
@@ -57,9 +56,9 @@ def _address(packet, terms: Query, claim_hits, similarity, relation):
         if obs["id"] == query:
             return "evidence_id", [obs["claim"]], [obs]
     if single_name(query):
-        level, observations = terms.named_evidence(packet)
-        if level:
-            return _observations(_SYMBOL[level], observations)
+        kind, observations = terms.named_evidence(packet)
+        if kind != "different_symbol":
+            return _observations(kind, observations)
 
     # Оцениваем упоминания внутри задачи. Совпадение в заголовке относится
     # ко всей задаче лишь тогда, когда нет более конкретного тезиса.
@@ -131,9 +130,9 @@ def _outcome(task, claim, row, evidence, measured, version, conditions, strict):
     return (_VERSION_ONLY if same_version else 1), reason, next((obs["id"] for obs in evidence), None)
 
 
-def path_hint_rank(terms, hits, title, same, seq, similarity, superseded, *, alternate=None):
+def address_hint_rank(terms, hits, title, same, seq, similarity, superseded, *, alternate=None):
     """Ранг подсказки без буквального адреса одинаков для индекса и журнала."""
-    # У совпадения только по частям пути есть максимум версия задачи.
+    # У совпадения только по частям адреса есть максимум версия задачи.
     # У другого разделителя может быть и проверенный замер в нужной среде.
     level = _VERSION_ONLY if same else 0
     if alternate is not None:
@@ -183,10 +182,10 @@ def assess(packet, terms, relation, claim_hits, hits, title, similarity, version
     if lexical[1] and _ADDRESS[kind] == 0:
         kind = "explicit_name"
     alternate = kind == "source_separators" and not terms.require_match
-    if relation == "search" and (kind == "different_source" or alternate):
-        rank = path_hint_rank(terms, hits, title, version is not None and task.get("version") == version,
-                              task["updated_seq"], similarity, "superseded_by" in task,
-                              alternate=level if alternate else None)
+    if relation == "search" and (kind in ("different_source", "different_symbol") or alternate):
+        rank = address_hint_rank(terms, hits, title, version is not None and task.get("version") == version,
+                                 task["updated_seq"], similarity, "superseded_by" in task,
+                                 alternate=level if alternate else None)
     else:
         # Повтор того же адреса в заголовке не даёт ещё одного голоса.
         quality = () if _ADDRESS[kind] > 0 else (terms.relevance(lexical, similarity), terms.score(title))

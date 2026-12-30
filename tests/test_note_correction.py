@@ -178,6 +178,35 @@ class NoteCorrection(unittest.TestCase):
             self.correct(third, ORIGINAL)
         self.assertEqual(reader.audit(self.ws), anchor)
 
+    def test_former_title_and_id_resolve_a_renamed_note_only_on_its_own_basis(self):
+        previous = self.store.remember(**{**ORIGINAL, "title": "ClockDelay"})
+        current = self.correct(previous, {**FIXED, "title": "Задержка", "source": "tests/timer"})
+        options = dict(task_id=previous["task_id"], workspace=self.ws, for_use=True, require_match=True,
+                       version="v1", conditions="linux", query="ClockDelay", explain=True)
+
+        def replacement(expected, **changes):
+            args = {**options, **changes}
+            result = self.store.context(**args)
+            self.assertEqual(result, self.store.context(**args, full_scan=True))
+            old, updated = result["matches"][:2]
+            self.assertEqual(old["claims"][0]["action"], "exclude")
+            self.assertEqual((updated["relation"], updated["task_id"]), ("linked", expected["task_id"]))
+            return updated
+
+        card = replacement(current)
+        self.assertEqual(card["explanation"]["match"], "replacement")
+        self.assertEqual(card["claims"][0]["action"], "use")
+        self.assertEqual(card["claims"][0]["evidence"][0]["source"], "tests/timer")
+        for change in (dict(conditions="windows"), dict(version="v2"), dict(query="OtherDelay"),
+                       dict(query="ClockDelay()"), dict(query=ORIGINAL["source"]), dict(query="not/matching.rs")):
+            with self.subTest(change=change):
+                self.assertEqual(replacement(current, **change)["claims"][0]["action"], "recheck")
+
+        previous = self.store.remember(**{**ORIGINAL, "title": "DelayLimit"})
+        current = self.correct(previous, {**FIXED, "title": "DelayLimit$"})
+        neighbor = replacement(current, task_id=previous["task_id"], query="DelayLimit")
+        self.assertEqual(neighbor["claims"][0]["action"], "recheck")
+
     def test_multiple_corrections_share_the_existing_note_without_hiding_it(self):
         common = self.store.remember(**FIXED)
         for i in range(7):

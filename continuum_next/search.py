@@ -17,6 +17,7 @@ _NONWORD = re.compile(r"[^\w\x00-\x7f]")
 _OTHER_ID = frozenset("\u00b7\u0387\u200c\u200d\u2118\u212e\u309b\u309c\u30fb\uff65")
 _INNER_SEPARATOR = re.compile(r"(?<=[a-z0-9])[_-](?=[a-z0-9])")
 _SCRIPT_EXTENSION = re.compile(r"\.(?:[cm]?[jt]s|[jt]sx)$", re.IGNORECASE)
+_SYMBOL = ("different_symbol", "case_variant", "symbol_variant", "symbol")
 _STOP = frozenset("и на по для как что это при или где почему проверь the a for of is and or to in".split())
 # Не меняем словарь индекса и ранжирование обычного поиска.
 _FUNCTION_WORDS = _STOP | frozenset("""
@@ -327,6 +328,7 @@ class Query:
                  for_use: bool = False, case_sensitive: bool = True):
         self.query = query
         self.case_sensitive = case_sensitive
+        self.focus_has_path = False
         self.paths = {}
         if for_use and query and ("/" in query or "\\" in query):
             self.paths = source_spellings(query, case_sensitive)
@@ -398,6 +400,9 @@ class Query:
         # владельца и метод из разных упоминаний, полей или строк.
         self.qualified = _qualified_name(query, standalone=for_use) if query else None
         self.component = bool(self.qualified and "." not in self.qualified and ":" not in self.qualified)
+        self.replacement = None
+        if focus and self.component and query == self.qualified == focus["title"]:
+            self.replacement = focus.get("superseded_by")
         self._variant = None
         if self.qualified and semantic is not False:
             self._variant = _variant_key(self.qualified)
@@ -603,13 +608,13 @@ class Query:
         levels = self._observation_levels(observation, 3, explicit=True)
         return bool(levels) and max(levels) < (2 if self.case_sensitive else 1)
 
-    def qualified_evidence(self, packet: dict) -> tuple[int, list[dict]]:
+    def qualified_evidence(self, packet: dict) -> tuple[str, list[dict]]:
         """Буквальный источник, имя без окончания, затем упоминания по одному."""
         observations = packet["evidence"]
-        for level, source in ((5, self.query), (4, self.qualified)):
+        for kind, source in (("source", self.query), ("symbol_source", self.qualified)):
             direct = [obs for obs in observations if obs["source"] == source]
             if direct:
-                return level, direct
+                return kind, direct
 
         task = packet["task"]
         title = self._mention_levels(task["title"], task["objective"])
@@ -635,14 +640,20 @@ class Query:
                 named[level, bool(levels)].append(obs)
         if named:
             best = max(named)
-            return best[0], named[best]
+            return _SYMBOL[best[0]], named[best]
         # Если метод известен только из заголовка, допустимы общие замеры
         # этой задачи, но не замеры, явно подписанные другим методом.
         if subject and generic:
-            return subject, generic
-        return 0, []
+            return _SYMBOL[subject], generic
+        # По старому ID и полному заголовку можно перейти к исправлению.
+        # У него свои замеры. Явное соседнее имя не наследует адрес.
+        if task["id"] == self.replacement and not title:
+            note = [obs for obs in generic if obs["claim"] == "note"]
+            if note:
+                return "replacement", note
+        return "different_symbol", []
 
-    def named_evidence(self, packet: dict) -> tuple[int, list[dict]]:
+    def named_evidence(self, packet: dict) -> tuple[str, list[dict]]:
         """Для имени замера или тезиса не заимствуем среду соседнего источника."""
         expected = self.query.casefold()
         parts = _name_parts(self.query) if self.explicit_names else []
@@ -673,8 +684,8 @@ class Query:
                 generic.append(obs)
         if named:
             best = max(named)
-            return best[0], named[best]
-        return level(task["title"], task["objective"]), generic
+            return _SYMBOL[best[0]], named[best]
+        return _SYMBOL[level(task["title"], task["objective"])], generic
 
     def matches(self, keys: set[str], similarity: float | None, packet: dict | None = None) -> bool:
         if self.qualified and packet is not None and self.check_variant(keys):

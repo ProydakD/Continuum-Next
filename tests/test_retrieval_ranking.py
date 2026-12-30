@@ -190,6 +190,38 @@ class RetrievalRanking(unittest.TestCase):
             self.assertEqual(card["explanation"]["match"], "vector")
             self.assertEqual(card["explanation"]["similarity"], 1.0)
 
+    def test_focus_and_links_do_not_supply_a_missing_path(self):
+        linked = self.record("Linked", sample(source="billing/totals.csv"), text="Billing total")
+        focus = self.record("Export", sample(), text="Export result", related=[linked])
+
+        def cards(query, require_match=True):
+            args = dict(query=query, task_id=focus, workspace=self.ws, for_use=True, explain=True,
+                        require_match=require_match, **TARGET)
+            result = self.store.context(**args)
+            self.assertEqual(result, self.store.context(**args, full_scan=True))
+            found = result["matches"]
+            self.assertEqual([row["task_id"] for row in found], [focus, linked])
+            return found
+
+        for path in ("missing/daily.csv", "unknown/total.txt"):
+            for require_match in (False, True):
+                with self.subTest(path=path, require_match=require_match):
+                    rows = cards(path, require_match)
+                    for row in rows:
+                        self.assertEqual(row["claims"][0]["action"], "recheck")
+                        self.assertEqual(row["explanation"]["match"], "different_source")
+                    for text in ("Export result", "Billing total", "Reading"):
+                        self.assertNotIn(text, canonical(rows))
+
+        primary, related = cards("billing/totals.csv")
+        self.assertEqual(primary["claims"][0]["action"], "recheck")
+        self.assertEqual(related["claims"][0]["action"], "use")
+        primary, related = cards(SOURCE)
+        self.assertEqual(primary["claims"][0]["action"], "use")
+        self.assertEqual(related["explanation"]["match"], "linked_context")
+        self.assertEqual(related["claims"][0]["text"], "Billing total")
+        self.assertEqual(related["claims"][0]["evidence"][0]["source"], "billing/totals.csv")
+
     def test_explicit_id_link_and_ordered_pages_with_different_budgets(self):
         focus = self.record("Payment export", sample(conditions="day"))
         linked = self.record("Linked", related=[focus])

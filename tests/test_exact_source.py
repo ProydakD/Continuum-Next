@@ -58,6 +58,18 @@ class ExactSourceTests(unittest.TestCase):
         row, = current["matches"][0]["claims"]
         self.assertEqual((row["action"], row["text"]), ("use", "Answer:v1"))
 
+    def test_basename_prefers_the_requested_version_without_authorizing_a_path(self):
+        first = self.note("inbox/readPrice.py", "v2")
+        second = self.note("outbox/readPrice.py", "v1")
+        for version, expected in (("v2", first), ("v1", second)):
+            with self.subTest(version=version):
+                result = self.both("readPrice.py", version=version, require_match=True, limit=1, explain=True)
+                card, = result["matches"]
+                self.assertEqual(card["task_id"], expected)
+                self.assertEqual(card["explanation"]["reason"], "no_matching_observation")
+                self.assertEqual(card["claims"][0]["action"], "recheck")
+                self.assertNotIn("Answer:", canonical(result))
+
     def test_reverse_order_missing_and_rebuilt_index_and_literal_paths(self):
         other = self.note("other/resolveTax.py")
         target = self.note(SOURCE, "v1")

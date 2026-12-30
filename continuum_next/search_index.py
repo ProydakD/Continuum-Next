@@ -13,7 +13,7 @@ from . import rules
 from .context import SnapshotKey, _match, assemble
 from .freshness import IDENTITY, UNUSABLE
 from .ledger import CORRECTION_PREFIX, REPLACEMENT_PREFIX, canonical
-from .retrieval_ranking import path_hint_rank
+from .retrieval_ranking import address_hint_rank
 from .search import Query, document, explicit_name, source_token
 
 Read = Callable[[str], dict]
@@ -389,7 +389,7 @@ def _path_shortlist(conn, workspace, query, hits, scores, limit, load):
 
     def rank(key):
         found, title, same, seq = hints[key]
-        return path_hint_rank(query, found, title, same, seq, scores.get(key), key in superseded)
+        return address_hint_rank(query, found, title, same, seq, scores.get(key), key in superseded)
 
     top = nlargest(slots, hints, key=rank)
     return possible + top, len(hints) - len(top)
@@ -491,6 +491,11 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
                 yield packet
 
         def shortlist(terms: Query, effective_version: str | None, effective_conditions: str | None, after: str | None):
+            if pinned and terms.paths:
+                # Контекст связей уместен только для адреса, найденного в самом фокусе.
+                active = {row["id"] for row in pinned["claims"] if not row["withdrawal"]}
+                _, observations = terms.path_evidence(pinned)
+                terms.focus_has_path = any(obs["claim"] in active and not obs["withdrawal"] for obs in observations)
             if not indexed:
                 ids = _task_ids(conn, workspace)
                 if terms.vectors:
