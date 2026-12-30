@@ -13,6 +13,7 @@ from . import rules
 from .context import SnapshotKey, _match, assemble
 from .freshness import IDENTITY, UNUSABLE
 from .ledger import CORRECTION_PREFIX, REPLACEMENT_PREFIX, canonical
+from .retrieval_ranking import path_hint_rank
 from .search import Query, document, explicit_name, source_token
 
 Read = Callable[[str], dict]
@@ -362,6 +363,38 @@ def _ranked(conn: sqlite3.Connection, workspace: str, query: Query, focus: dict 
     return top, count - len(top)
 
 
+def _path_shortlist(conn, workspace, query, hits, scores, limit, load):
+    """Уточнять все возможные адреса, а у совпадений по частям отбирать по индексу."""
+    addresses = {"id:" + name for name in query.paths}
+    possible, hints = [], {}
+    for key, posting in hits.items():
+        if addresses.isdisjoint(posting[0]):
+            hints[key] = posting
+        else:
+            possible.append(key)
+    if not hints:
+        return possible, 0
+
+    # Любое свидетельство с буквальным адресом опережает все подсказки.
+    # Метка попытки сама по себе место на странице не занимает.
+    slots = limit
+    for key in possible:
+        if query.path_token in hits[key][0] and any(
+                obs["source"] == query.query for obs in load(key)["evidence"]):
+            slots -= 1
+            if not slots:
+                return possible, len(hints)
+
+    superseded = _corrected(conn, workspace, hints)
+
+    def rank(key):
+        found, title, same, seq = hints[key]
+        return path_hint_rank(query, found, title, same, seq, scores.get(key), key in superseded)
+
+    top = nlargest(slots, hints, key=rank)
+    return possible + top, len(hints) - len(top)
+
+
 def _loader(conn, workspace, read, refresh, guard, *, indexed):
     @lru_cache(maxsize=20 if indexed else 0)
     def load(key: str) -> dict:
@@ -466,10 +499,13 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
                     terms.vectors.from_packets(packets(ids))
                 return packets(ids), 0, load(after) if after is not None else None
             if for_use:
-                hits, _, _ = _postings(conn, workspace, terms, focus, effective_version, load,
-                                       refresh or set(), for_use=True)
+                hits, _, scores = _postings(conn, workspace, terms, focus, effective_version, load,
+                                            refresh or set(), for_use=True)
                 if after is not None and after not in hits:
                     raise _InvalidSnapshot
+                if terms.paths and not (focus or after or terms.suffix) and len(hits) > limit:
+                    ids, omitted = _path_shortlist(conn, workspace, terms, hits, scores, limit, load)
+                    return packets(ids), omitted, None
                 return packets(hits), 0, load(after) if after is not None else None
             ids, omitted = _ranked(conn, workspace, terms, focus, effective_version, limit, load,
                                    after, refresh or set())

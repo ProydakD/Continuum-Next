@@ -109,6 +109,27 @@ class ExactSourceTests(unittest.TestCase):
                  version="v2", conditions="unit", seconds=1, cost=0, result="Сбой", retry_when="Завтра")])
         self.assertEqual([card["task_id"] for card in self.both()["matches"]], [target, task])
 
+    def test_path_hints_occupy_only_spare_slots_and_preserve_every_page(self):
+        windows = SOURCE.replace("/", "\\")
+        alternate = self.note(windows)
+        neighbors = [self.note(f"west{n}/resolveTax.py", "v2" if n % 2 else "v1") for n in range(7)]
+        literal = self.note(SOURCE, "v1")
+        for requested, direct, second in ((SOURCE, literal, alternate), (windows, alternate, neighbors[-2])):
+            with self.subTest(path=requested):
+                page = self.both(requested, limit=2, semantic=True, page="first")
+                self.assertEqual([row["task_id"] for row in page["matches"]], [direct, second])
+                ids = []
+                while True:
+                    for card in page["matches"]:
+                        self.assertNotIn(card["task_id"], ids)
+                        ids.append(card["task_id"])
+                        if card["task_id"] in neighbors:
+                            self.assertEqual(card["claims"][0]["action"], "recheck")
+                    if not page["next_page"]:
+                        break
+                    page = self.both(requested, limit=3, semantic=True, page=page["next_page"])
+                self.assertCountEqual(ids, [literal, alternate, *neighbors])
+
     def test_scoped_review_changes_action_not_rank(self):
         target = self.note(SOURCE, "v1")
         self.note("elsewhere/resolveTax.py")

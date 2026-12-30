@@ -16,6 +16,7 @@ _ADDRESS = {
     "different_source": -1, "different_symbol": -1,
 }
 _SYMBOL = ("different_symbol", "case_variant", "symbol_variant", "symbol", "symbol_source", "source")
+_VERSION_ONLY = 2
 
 
 @dataclass
@@ -127,7 +128,18 @@ def _outcome(task, claim, row, evidence, measured, version, conditions, strict):
         return 4, reason, matched
     if reason in ("basis_unconfirmed", "required_observation_unconfirmed", "watch_unconfirmed"):
         return 3, reason, None
-    return (2 if same_version else 1), reason, next((obs["id"] for obs in evidence), None)
+    return (_VERSION_ONLY if same_version else 1), reason, next((obs["id"] for obs in evidence), None)
+
+
+def path_hint_rank(terms, hits, title, same, seq, similarity, superseded, *, alternate=None):
+    """Ранг подсказки без буквального адреса одинаков для индекса и журнала."""
+    # У совпадения только по частям пути есть максимум версия задачи.
+    # У другого разделителя может быть и проверенный замер в нужной среде.
+    level = _VERSION_ONLY if same else 0
+    if alternate is not None:
+        level = alternate
+    quality = alternate is not None, terms.relevance(terms.score(hits), similarity), terms.score(title)
+    return 1, _ADDRESS["different_source"], level, quality, not superseded, seq
 
 
 def assess(packet, terms, relation, claim_hits, hits, title, similarity, version, conditions, origin_guard):
@@ -170,9 +182,15 @@ def assess(packet, terms, relation, claim_hits, hits, title, similarity, version
     lexical = terms.score(hits)
     if lexical[1] and _ADDRESS[kind] == 0:
         kind = "explicit_name"
-    # Повтор того же адреса в заголовке не даёт ещё одного голоса.
-    quality = () if _ADDRESS[kind] > 0 else (terms.relevance(lexical, similarity), terms.score(title))
-    rank = priority, _ADDRESS[kind], level, quality, "superseded_by" not in task, task["updated_seq"]
+    alternate = kind == "source_separators" and not terms.require_match
+    if relation == "search" and (kind == "different_source" or alternate):
+        rank = path_hint_rank(terms, hits, title, version is not None and task.get("version") == version,
+                              task["updated_seq"], similarity, "superseded_by" in task,
+                              alternate=level if alternate else None)
+    else:
+        # Повтор того же адреса в заголовке не даёт ещё одного голоса.
+        quality = () if _ADDRESS[kind] > 0 else (terms.relevance(lexical, similarity), terms.score(title))
+        rank = priority, _ADDRESS[kind], level, quality, "superseded_by" not in task, task["updated_seq"]
     explanation = dict(match=kind, relation=relation, claim=winner, evidence=observation, reason=reason,
                        coverage=lexical[2], updated_seq=task["updated_seq"])
     if similarity is not None:
