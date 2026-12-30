@@ -599,13 +599,17 @@ class Store:
 
     def select(self, task_id: str, ids: list[str], workspace: str = "lab", *, revision: int | None = None,
                watch_digest: str | None = None, version: str | None = None,
-               conditions: str | None = None, strict: bool = False, require_origin: bool = False) -> dict:
+               conditions: str | None = None, strict: bool = False, require_origin: bool = False,
+               joint: bool = False) -> dict:
         from .lineage import origin_guard
         from .selection import select_claims
 
-        require_origin = applicability.flag(require_origin, "require_origin")
-        strict = applicability.flag(strict) or self.strict
+        joint = applicability.flag(joint, "joint")
+        require_origin = applicability.flag(require_origin, "require_origin") or joint
+        strict = applicability.flag(strict) or self.strict or joint
         if revision is not None and watch_digest is None:
+            if joint:
+                raise ValueError("joint needs a live selection, not a historical revision")
             if require_origin:
                 raise ValueError("require_origin needs a live selection, not a historical revision")
             return select_claims(self.handoff(task_id, workspace, revision), ids, version=version,
@@ -626,7 +630,11 @@ class Store:
                 guard = origin_guard(self, conn, version=target, conditions=conditions, strict=strict,
                                      signals=signals, pending=pending, registered_only=not require_origin)
             result = select_claims(packet, ids, version=target, conditions=conditions, strict=strict,
-                                   origin_guard=guard, for_use=bool(guard or task.get("delivery")))
+                                   origin_guard=guard, for_use=bool(guard or task.get("delivery")), joint=joint)
+            if joint and self.watch:
+                self.watch.check_profile()
+                if signals != self._observe():
+                    raise ConflictError("watch changed during joint selection; retry")
         if version is None and target != self._target_version({}, None):
             raise ConflictError("Git HEAD changed while selecting claims; retry")
         return result

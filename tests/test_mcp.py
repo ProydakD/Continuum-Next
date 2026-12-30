@@ -43,12 +43,19 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
             async with session("auditor") as client:
                 old = await call("context", query="экспорт", **args)
                 self.assertTrue(old["matches"][0]["claims"][0]["usable"])
+                request = dict(task_id=key, claim_ids=["input"], joint=True)
+                joint = await call("select", **request)
+                self.assertEqual(joint["joint"]["target"], args)
+                await call("select", **request, revision=3, error=True)
                 await call("claim_task", task_id=key, expected_revision=3)
                 check = {"task_id": key, "expected_revision": 4, "target": "sample",
                          "conditions": "export-16", "reason": "Сменился файл", "version": "r2"}
                 await call("verify_source", **check, error=True, sha256="not a hash")
                 stale = await call("verify_source", **check)
                 self.assertEqual(stale["applicability"], "stale")
+                blocked = await call("select", **request)
+                self.assertEqual(blocked["joint"]["blocking_ids"], ["input"])
+                self.assertNotIn("15 строк", json.dumps(blocked, ensure_ascii=False))
                 await call("finish_task", task_id=key, expected_revision=5, conclusions=["input"],
                            result="нельзя", error=True)
                 await call("checkpoint_task", task_id=key, expected_revision=5, result="Новый замер",

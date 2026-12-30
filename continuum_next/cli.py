@@ -162,6 +162,8 @@ def parser() -> argparse.ArgumentParser:
             q.add_argument("--version")
             q.add_argument("--conditions")
             q.add_argument("--require-origin", action="store_true")
+            q.add_argument("--joint", action="store_true",
+                           help="проверить общие условия и версию для всех выводов в строгом режиме")
         if name == "check-file":
             q.add_argument("evidence_id")
             q.add_argument("file", type=Path)
@@ -468,7 +470,7 @@ def execute(args: argparse.Namespace) -> dict | None:
         return store.pinned_handoff(args.task, ws, args.at)
     if cmd == "select":
         return store.select(args.task, args.ids, ws, revision=args.at, version=args.version,
-                            conditions=args.conditions, require_origin=args.require_origin)
+                            conditions=args.conditions, require_origin=args.require_origin, joint=args.joint)
     if cmd == "claim-one":
         candidates = []
         for pair in args.candidates:

@@ -606,12 +606,16 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
     @tool(READ)
     def continuum_select(task_id: TaskId, claim_ids: Ids, revision: Revision | None = None,
                          watch_digest: Digest | None = None, strict: StrictBool = False,
-                        review_scope: Short | None = None, require_origin: StrictBool = False,
-                         conditions: Short | None = None, version: Version | None = None) -> dict[str, Any]:
-        """Get claims, basis and exclusions. Pin revision + watch_digest for live, revision alone for history."""
+                         review_scope: Short | None = None, require_origin: StrictBool = False,
+                         conditions: Short | None = None, version: Version | None = None,
+                         joint: StrictBool = False) -> dict[str, Any]:
+        """Get claims, basis and exclusions. Pin revision + watch_digest for live, revision alone for history.
+        Set joint=true for one shared target across all claims, with strict live origin checks.
+        Read joint.usable and joint.target or joint.blocking_ids before combining results."""
         view = store.with_review_scope(review_scope)
         result = view.select(task_id, claim_ids, workspace, revision=revision, watch_digest=watch_digest,
-                             strict=strict, conditions=conditions, version=version, require_origin=require_origin)
+                             strict=strict, conditions=conditions, version=version, require_origin=require_origin,
+                             joint=joint)
         if len(canonical(result).encode()) > 24576:
             raise ValueError("request fewer claims or page through continuum_handoff")
         return result

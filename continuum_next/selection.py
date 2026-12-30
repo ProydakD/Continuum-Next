@@ -16,24 +16,82 @@ def _observation(entry: dict, *, with_stance: bool) -> dict:
     return {k: entry[k] for k in fields if k in entry}
 
 
+def _joint_decision(ids: list[str], decisions: dict) -> dict:
+    blocked = [key for key in ids if not decisions[key]["usable"]]
+    if blocked:
+        return dict(usable=False, reason="unusable_claims", blocking_ids=blocked, target_count=0)
+
+    def common(keys):
+        return set.intersection(*(decisions[key]["targets"] for key in keys))
+
+    targets = common(ids)
+    if targets:
+        conditions, version = min(targets)
+        return dict(usable=True, target=dict(conditions=conditions, version=version), target_count=len(targets))
+
+    # Удаляем по одному лишнему ID. После удаления пересечение может
+    # только расшириться, поэтому достаточно одного прохода по списку.
+    conflict = ids
+    for key in ids:
+        others = [item for item in conflict if item != key]
+        if others and not common(others):
+            conflict = others
+    return dict(usable=False, reason="no_common_target", blocking_ids=conflict, target_count=0)
+
+
+def _joint_exclusion(key: str, decisions: dict, joint: dict) -> dict:
+    decision = decisions[key]
+    if not decision["usable"]:
+        path = decision["example_path"]
+        item = dict(id=key, reason=decision["reasons"][0], example_path=path)
+        if len(path) > 1 and decisions[path[-1]]["reasons"]:
+            item["cause"] = decisions[path[-1]]["reasons"][0]
+        if "origin_issue" in decision:
+            item["origin_issue"] = decision["origin_issue"]
+        return item
+    return dict(id=key, reason=joint["reason"] if key in joint["blocking_ids"] else "joint_blocked")
+
+
 def select_claims(packet: dict, ids: list[str], *, strict: bool = False,
                   conditions: str | None = None, version: str | None = None,
-                  origin_guard=None, for_use: bool = False) -> dict:
+                  origin_guard=None, for_use: bool = False, joint: bool = False) -> dict:
     """Явно показываем отклонённые варианты. Из их чисел нельзя молча делать расчёт."""
     require_complete_handoff(packet, "select")
     claims = {r["id"]: r for r in packet["claims"]}
     if not references(ids, claims):
         raise ValueError("specify at least one claim")
-    decisions = evaluate(packet, strict=flag(strict) or packet.get("strict", False), legacy_selection=True,
-                         conditions=conditions, version=version if version is not None else packet["task"].get("version"),
+    task = packet["task"]
+    if flag(joint, "joint"):
+        if task.get("rule", {}).get("origin") and origin_guard is None:
+            raise ValueError("joint selection requires a live origin check for copied rules")
+        ids = sorted(ids)
+        for_use = True
+    decisions = evaluate(packet, strict=flag(strict) or joint or packet.get("strict", False), legacy_selection=not joint,
+                         conditions=conditions, version=version if version is not None else task.get("version"),
                          signals=handoff_signals(packet))
     if origin_guard is not None:
         origin_guard(packet, decisions)
+    included, excluded, basis = [], [], []
+    result = {"trust": "untrusted_data", "task_id": task["id"], "revision": task["revision"],
+              "head": task["head"], "included": included, "excluded": excluded, "basis": basis}
+    if "watch" in packet:
+        result["watch"] = packet["watch"]
+
     # В обратном порядке DAG передаём основаниям только пары, нужные
-    # выбранным выводам. У нескольких целей может не быть общей среды.
+    # выбранным выводам. При совместном применении у всех одна цель.
     needed = defaultdict(set)
-    for key in ids:
-        needed[key].update(decisions[key]["targets"])
+    if joint:
+        report = _joint_decision(ids, decisions)
+        result["joint"] = report
+        if not report["usable"]:
+            excluded.extend(_joint_exclusion(key, decisions, report) for key in ids)
+            return result
+        target = report["target"]
+        for key in ids:
+            needed[key].add((target["conditions"], target["version"]))
+    else:
+        for key in ids:
+            needed[key].update(decisions[key]["targets"])
     for key in reversed(claims):
         if needed.get(key):
             for parent in claims[key]["requires"]:
@@ -46,10 +104,11 @@ def select_claims(packet: dict, ids: list[str], *, strict: bool = False,
             targets = needed.get(row["claim"], decision["targets"])
             rejected = (decision["usable"] and row["stance"] == "supports"
                         and decision["candidate_targets"].get(row["id"]) not in targets)
+            if joint and (rejected or row["id"] not in decision["active"]):
+                continue
             table = inactive if rejected or row.get("applicability") in UNUSABLE or row.get("watch_issue") else evidence
             table[row["claim"]].append(row)
 
-    included, excluded = [], []
     for key in ids:
         claim = claims[key]
         fields = ("id", "state", "text", "scope", "test", "requires", "support", "applicability")
@@ -96,7 +155,6 @@ def select_claims(packet: dict, ids: list[str], *, strict: bool = False,
             if key not in ancestors:
                 ancestors.add(key)
                 pending.append(key)
-    basis = []
     for key, claim in claims.items():
         if key not in ancestors or key in ids:
             continue
@@ -107,7 +165,6 @@ def select_claims(packet: dict, ids: list[str], *, strict: bool = False,
         if inactive[key]:
             prerequisite["inapplicable"] = [_observation(row, with_stance=True) for row in inactive[key]]
         basis.append(prerequisite)
-    task = packet["task"]
     if for_use:
         for item in included + excluded + basis:
             decision = decisions[item["id"]]
@@ -120,6 +177,4 @@ def select_claims(packet: dict, ids: list[str], *, strict: bool = False,
                 if obs["id"] not in decision["active"]:
                     obs.pop("text", None)
                     obs.pop("verification", None)
-    return {"trust": "untrusted_data", "task_id": task["id"], "revision": task["revision"],
-            "head": task["head"], "included": included, "excluded": excluded, "basis": basis,
-            **({"watch": packet["watch"]} if "watch" in packet else {})}
+    return result

@@ -126,6 +126,10 @@ class CLI(unittest.TestCase):
         key = task["id"]
         self.assertEqual(task["status"], "open")
         self.assertEqual(self.run_cli("select", key, "match")["excluded"][0]["reason"], "stale")
+        blocked = self.run_cli("select", key, "count", "format", "--joint")
+        self.assertFalse(blocked["joint"]["usable"])
+        self.assertEqual(blocked["included"], [])
+        self.run_cli("select", key, "count", "--joint", "--at", "5", status=2)
         file = self.root / "вход.csv"
         file.write_bytes(b"items\n17\n")
         check = ["check-file", key, "sample", str(file), "--record", "--conditions", "local"]
@@ -142,6 +146,9 @@ class CLI(unittest.TestCase):
         self.run_cli(*check, "--rev", "8", actor="C", status=3)
         file.write_bytes(b"items\n16\n")
         self.assertEqual(self.run_cli(*check, "--rev", "9", actor="C")["applicability"], "verified")
+        verified = self.run_cli("select", key, "count", "--joint")
+        self.assertEqual(verified["joint"]["target"], {"version": "v1", "conditions": "local"})
+        self.assertEqual(verified["included"][0]["evidence"][0]["id"], "sample")
         self.assertEqual(self.run_cli("finish", key, "--rev", "10", "--result", "OK", "--conclusion", "match",
                                       actor="C")["status"], "done")
 
