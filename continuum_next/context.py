@@ -343,7 +343,26 @@ def _card(match: tuple, version: str | None, conditions: str | None, budget: int
                 seen.update(required)
         return available
 
-    remaining = admit_claims(remaining - reserve) + reserve
+    available = remaining
+    remaining = admit_claims(available - reserve) + reserve
+    if for_use and len(seen) < len(rows):
+        # Граф остаётся неделимым, но пропуск группы не должен скрывать
+        # опровержение рядом с независимым use. Коды причин не содержат цитат.
+        def omitted_reasons() -> list[str]:
+            return sorted({reason for key, row in rows.items() if key not in seen for reason in row["reasons"]})
+
+        reasons = omitted_reasons()
+        if reasons and _size({"omitted_reasons": reasons}) - 1 > remaining:
+            # После повторного отбора могут выпасть и другие группы. Резерв
+            # по всем кодам сразу ограничивает нас одним повтором.
+            seen.clear()
+            cost = _size({"omitted_reasons": omitted_reasons()}) - 1
+            if cost > available:
+                return None
+            admit_claims(available - cost)
+            reasons = omitted_reasons()
+        if reasons:
+            card["omitted_reasons"] = reasons
     for attempt in attempts:
         cost = _size(attempt) + 1
         if cost <= remaining:

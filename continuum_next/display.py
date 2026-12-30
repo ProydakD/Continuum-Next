@@ -164,6 +164,8 @@ def render_context(result: dict) -> str:
             for name in ("claims", "evidence", "verifications", "withdrawn", "experiments", "attempts"):
                 if name in changes:
                     lines.append(f"  {name} ({changes[name + '_count']}): " + ", ".join(changes[name]))
+        if card.get("omitted_reasons"):
+            lines.append("  Ограничения пропущенных выводов: " + ", ".join(card["omitted_reasons"]))
         quotes_omitted = False
         for claim in card["claims"]:
             state = "доступно" if claim["usable"] else "не принимать: " + ", ".join(claim["reasons"])
