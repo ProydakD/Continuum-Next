@@ -282,7 +282,11 @@ def next_step(store, workspace, *, query: str, version: str, conditions: str, ma
             if explain:
                 result["explanation"] = {"reason": result["match_reason"]}
         if store.watch:
-            store.watch.check_profile()
+            # При первом чтении зарегистрированная задача уже отклонила все
+            # выводы и объясняет причину. Продолжение требует прежнего профиля.
+            rejected = match and match.packet.get("profile_issue") == "delivery_profile_changed"
+            if cursor is not None or not rejected:
+                store.watch.check_profile()
             if signals != store._observe():
                 raise ConflictError("watch changed during next_step; restart from the first page")
         binding = _digest(["step-search/2", result["schema"], store._reader_binding(conn), workspace,

@@ -116,6 +116,8 @@ class Delivery(unittest.TestCase):
         key = self.start(["result"])
         self.store.checkpoint_task(key, "old answer 2381", "old answer 2381", expected_revision=2,
                                    entries=[claim("result"), proof("result")], release=False)
+        first = self.store.next_step(query="api", **TARGET)
+        self.assertEqual(first["decisions"][0]["claim"], "result")
         old = self.profile.read_bytes()
         self.profile.write_bytes(old.replace(b"api.txt", b"alternate.txt"))
         (self.root / "alternate.txt").write_bytes(b"A")
@@ -128,6 +130,10 @@ class Delivery(unittest.TestCase):
                      s.brief(key, **TARGET), s.next_step(query="api", **TARGET)]
             self.assertNotIn("old answer 2381", canonical(views))
             self.assertFalse(views[1]["included"])
+            self.assertEqual(views[3]["decisions"], [])
+            self.assertIn("delivery_profile_changed", views[3]["warnings"][0]["reasons"])
+            with self.assertRaisesRegex(ValueError, "restart|reopen"):
+                s.next_step(query="api", cursor=first["cursor"], **TARGET)
         self.assertEqual(snapshot(self.db), before)
         self.profile.write_bytes(old)
         self.assertEqual(self.close(key, ["result"], revision=3)["completion"], "verified")
