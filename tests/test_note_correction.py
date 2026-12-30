@@ -34,6 +34,116 @@ class NoteCorrection(unittest.TestCase):
         return self.store.correct_note(original["task_id"], expected_revision=original["revision"],
                                        reason=REASON, **replacement)
 
+    def test_withdrawal_is_atomic_for_readers_and_preserves_history(self):
+        key = self.store.remember(**ORIGINAL)["task_id"]
+        reader = ProjectStore(self.project, strict=True)
+        request = dict(task_id=key, expected_revision=3, reason="Замер на другом стенде")
+        observed = []
+        append = self.store._append
+
+        def read_during_write(*args, **kwargs):
+            task = append(*args, **kwargs)
+            card, = reader.recall("ClockTTL", version="v1", conditions="linux")["current"]["matches"]
+            observed.append((task["revision"], card["revision"], card["claims"][0]["action"]))
+            return task
+
+        with patch.object(self.store, "_append", side_effect=read_during_write):
+            saved = self.store.withdraw_note(**request)
+        self.assertEqual(observed, [(4, 3, "use"), (5, 3, "use"), (6, 3, "use")])
+        self.assertEqual((saved["task_id"], saved["revision"], saved["repeated"]), (key, 6, False))
+        current = reader.handoff(key, self.ws)
+        self.assertNotIn("superseded_by", current["task"])
+        for row in current["claims"] + current["evidence"]:
+            self.assertEqual(row["withdrawal"]["reason"], request["reason"])
+        self.assertEqual(reader.handoff(key, self.ws, revision=3)["claims"][0]["state"], "supported")
+        options = dict(workspace=self.ws, task_id=key, version="v1", conditions="linux", for_use=True)
+        context = reader.context(**options)
+        self.assertEqual(context, reader.context(**options, full_scan=True))
+        self.assertEqual(context["matches"][0]["claims"][0]["action"], "exclude")
+        self.assertNotIn(ORIGINAL["text"], str(context))
+        self.assertNotIn(request["reason"], str(context))
+        replay = reader.remember(**ORIGINAL)
+        self.assertEqual((replay["created"], replay["recorded_state"]), (False, "withdrawn"))
+        self.assertEqual(reader.withdraw_note(**request), {**saved, "repeated": True})
+        for change in (dict(reason="Другая причина"), dict(expected_revision=6)):
+            with self.assertRaises(ConflictError):
+                reader.withdraw_note(**(request | change))
+        self.assertEqual(reader.audit(self.ws)["events"], 6)
+
+    def test_withdrawal_rejects_invalid_requests_and_manual_tasks(self):
+        key = self.store.remember("TTL", "Гипотеза")["task_id"]
+        for revision, reason in ((True, REASON), (0, REASON), (3, " "), (3, "password=synthetic")):
+            with self.assertRaises(ValueError):
+                self.store.withdraw_note(key, expected_revision=revision, reason=reason)
+        other = self.store.create_task("TTL", "Проверка", "Замер", self.ws)["id"]
+        self.store.claim_task(other, self.ws, expected_revision=1)
+        self.store.finish_task(other, "Готово", self.ws, expected_revision=2,
+                               entries=[dict(kind="claim", id="note", text="Гипотеза")])
+        for target, rev in ((key, 2), (other, 3)):
+            with self.assertRaises(ConflictError):
+                self.store.withdraw_note(target, expected_revision=rev, reason=REASON)
+        self.assertEqual(self.store.audit(self.ws)["events"], 6)
+        self.store.withdraw_note(key, expected_revision=3, reason=REASON)
+        self.assertEqual(self.store.handoff(key, self.ws)["claims"][0]["state"], "withdrawn")
+
+    def test_withdrawal_after_review_invalidates_required_origin(self):
+        key = self.store.remember(**ORIGINAL)["task_id"]
+        self.store.publish_rule("clock", "ClockTTL", self.ws, kind="business", scope="API",
+                                source=ORIGINAL["source"], conditions="linux", version="trace1", reason="trace",
+                                origin_task=key, origin_evidence="basis", expected_revision=0, require_origin=True)
+        options = dict(version="v1", conditions="linux")
+        self.assertTrue(self.store.rule_trace("clock", self.ws, **options)["usable_with_origin"])
+        change = dict(workspace=self.ws, source=ORIGINAL["source"], conditions="linux",
+                      reason="Повторная сверка", version="trace2")
+        self.store.impact(**change, confirm=self.store.impact(**change)["digest"])
+        with self.assertRaises(ConflictError):
+            self.store.withdraw_note(key, expected_revision=3, reason=REASON)
+        self.store.withdraw_note(key, expected_revision=4, reason=REASON)
+        trace = self.store.rule_trace("clock", self.ws, **options)
+        self.assertFalse(trace["usable_with_origin"])
+        self.assertEqual(trace["steps"][-1]["reasons"], ["observation_withdrawn"])
+
+    def test_withdrawal_rolls_back_after_index_update(self):
+        key = self.store.remember(**ORIGINAL)["task_id"]
+        before = self.store.audit(self.ws)
+        append = self.store._append
+
+        def interrupt(*args, **kwargs):
+            task = append(*args, **kwargs)
+            if task["status"] == "done":
+                raise OSError("interrupted before commit")
+            return task
+
+        with patch.object(self.store, "_append", side_effect=interrupt), self.assertRaises(OSError):
+            self.store.withdraw_note(key, expected_revision=3, reason=REASON)
+        self.assertEqual(self.store.audit(self.ws), before)
+        card, = self.store.recall("ClockTTL", version="v1", conditions="linux")["current"]["matches"]
+        self.assertEqual((card["revision"], card["claims"][0]["action"]), (3, "use"))
+        self.assertFalse(self.store.withdraw_note(key, expected_revision=3, reason=REASON)["repeated"])
+
+    def test_concurrent_withdrawal_retries_and_correction_have_one_winner(self):
+        key = self.store.remember(**ORIGINAL)["task_id"]
+        barrier = Barrier(4)
+
+        def submit(index):
+            writer = ProjectStore(self.project, strict=True)
+            barrier.wait(timeout=15)
+            try:
+                if index == 0:
+                    return writer.correct_note(key, expected_revision=3, reason=REASON, **FIXED)
+                return writer.withdraw_note(key, expected_revision=3, reason=REASON)
+            except ConflictError:
+                return None
+
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            correction, *withdrawals = pool.map(submit, range(4))
+        self.assertEqual(sum(bool(item) for item in withdrawals), 0 if correction else 3)
+        self.assertEqual(sum(not item["repeated"] for item in withdrawals if item), 0 if correction else 1)
+        self.assertEqual(self.store.audit(self.ws)["events"], 9 if correction else 6)
+        old = self.store.handoff(key, self.ws)
+        self.assertEqual(old["claims"][0]["state"], "withdrawn")
+        self.assertEqual(old["task"].get("superseded_by"), correction["task_id"] if correction else None)
+
     def test_one_live_result_history_and_retries_after_another_correction(self):
         old = self.store.remember(**ORIGINAL)
         saved = self.correct(old)

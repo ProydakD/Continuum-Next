@@ -91,11 +91,13 @@ class GlobalMCP(unittest.IsolatedAsyncioTestCase):
                     self.assertFalse(tool.annotations.destructive_hint)
                     self.assertFalse(tool.annotations.open_world_hint)
                     self.assertFalse({"path", "db", "cwd", "workspace", "home"} & tool.input_schema["properties"].keys())
-                correct = tools["continuum_correct_note"]
-                self.assertFalse(correct.annotations.read_only_hint)
-                self.assertTrue(correct.annotations.destructive_hint)
-                self.assertTrue(correct.annotations.idempotent_hint)
-                self.assertFalse(correct.annotations.open_world_hint)
+                self.assertEqual(len(tools), 37)
+                for name in ("continuum_correct_note", "continuum_withdraw_note"):
+                    tool = tools[name]
+                    self.assertFalse(tool.annotations.read_only_hint)
+                    self.assertTrue(tool.annotations.destructive_hint)
+                    self.assertTrue(tool.annotations.idempotent_hint)
+                    self.assertFalse(tool.annotations.open_world_hint)
                 info = await call("project")
                 self.assertFalse(info["initialized"])
                 self.assertEqual((await call("status"))["events"], 0)
@@ -127,6 +129,12 @@ class GlobalMCP(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual((new["task_id"], new["claims"][0]["text"]), (corrected["task_id"], fix["text"]))
                 self.assertEqual((old["superseded_by"], old["claims"][0]["action"]), (new["task_id"], "exclude"))
                 self.assertNotIn(fact["text"], str(old))
+                withdrawal = dict(task_id=new["task_id"], expected_revision=new["revision"], reason="Другой стенд")
+                await call("withdraw_note", **{**withdrawal, "expected_revision": True}, error=True)
+                self.assertFalse((await call("withdraw_note", **withdrawal))["repeated"])
+                self.assertTrue((await call("withdraw_note", **withdrawal))["repeated"])
+                cards = (await call("recall", query="Shipment"))["current"]["matches"]
+                self.assertEqual([card["claims"][0]["action"] for card in cards], ["exclude", "exclude"])
                 self.assertEqual((await call("bootstrap"))["tasks"][0]["id"], tid)
                 await call("claim_task", task_id=tid, expected_revision=2, error=True)
                 await call("claim_task", task_id=tid, expected_revision=3)

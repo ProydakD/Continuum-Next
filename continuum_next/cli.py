@@ -49,9 +49,12 @@ def parser() -> argparse.ArgumentParser:
     correct = sub.add_parser("correct-note", help="отозвать ошибочную заметку и записать замену за один раз (--auto)",
                              description="Отзыв действует во всех рабочих копиях проекта. Для измеренной заметки "
                                          "заново задайте --observation, --source, --conditions и --version или --sha256.")
-    correct.add_argument("task", help="ID исправляемой заметки remember")
-    correct.add_argument("--rev", required=True, type=int, help="прочитанная ревизия исходной заметки")
-    correct.add_argument("--reason", required=True, help="почему прежний вывод ошибочен")
+    withdraw = sub.add_parser("withdraw-note", help="отозвать ошибочную заметку без замены (--auto)",
+                              description="Отзыв заметки и её основания действует во всех рабочих копиях проекта.")
+    for change in (correct, withdraw):
+        change.add_argument("task", help="ID исходной заметки remember")
+        change.add_argument("--rev", required=True, type=int, help="прочитанная ревизия исходной заметки")
+        change.add_argument("--reason", required=True, help="почему прежний вывод ошибочен")
     for note in (remember, correct):
         note.add_argument("title")
         note.add_argument("--project-version")
@@ -313,7 +316,7 @@ def execute(args: argparse.Namespace) -> dict | None:
         project = resolve_project(Path.cwd(), args.home)
         args.db, args.workspace = project.db, project.workspace
     else:
-        if args.home is not None or cmd in ("project", "remember", "correct-note", "recall", "bind-archive"):
+        if args.home is not None or cmd in ("project", "remember", "correct-note", "withdraw-note", "recall", "bind-archive"):
             raise ValueError("для профиля текущего проекта укажите --auto")
         if args.db is None:
             args.db = DEFAULT_DB
@@ -379,6 +382,8 @@ def execute(args: argparse.Namespace) -> dict | None:
             return store.recall(args.query, version=args.version, conditions=args.conditions,
                                 limit=args.limit, include_archive=not args.no_archive, evidence_mode=args.evidence_mode,
                                 require_origin=args.require_origin, require_match=args.require_match, page=args.page)
+        if cmd == "withdraw-note":
+            return store.withdraw_note(args.task, expected_revision=args.rev, reason=args.reason)
         if cmd in ("remember", "correct-note"):
             note = dict(title=args.title, text=args.text, observation=args.observation, source=args.source,
                         conditions=args.conditions, version=args.version, sha256_hex=args.sha256,

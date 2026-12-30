@@ -852,3 +852,8 @@ class GlobalMemory(unittest.TestCase):
         self.assertEqual(cli(self.path, "recall", "Пример")["current"]["matches"][0]["superseded_by"],
                          corrected["task_id"])
         cli(self.path, *args, "--text", "Другое исправление", status=3)
+        withdraw = ["withdraw-note", corrected["task_id"], "--rev", "3", "--reason", "Другой стенд"]
+        receipt = cli(self.sub, *withdraw)
+        self.assertEqual((receipt["revision"], receipt["recorded_state"], receipt["repeated"]), (6, "withdrawn", False))
+        self.assertEqual(cli(self.path, *withdraw), {**receipt, "repeated": True})
+        cli(self.path, *withdraw, "--reason", "Другая причина", status=3)

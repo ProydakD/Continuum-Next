@@ -308,8 +308,8 @@ def build_server(path: Path, workspace: str, actor: str | None = None, *, watch:
 def serve_store(store: Store, workspace: str) -> MCPServer:
     store._validate_workspace(workspace)
     intro = ("Check continuum_project first. Use continuum_recall for current knowledge and scoped historical "
-             "leads; use continuum_remember for new short observations and continuum_correct_note to replace "
-             "a specific mistaken note. Archive notes always need rechecking. "
+             "leads; use continuum_remember for new short observations, continuum_correct_note to replace "
+             "a mistaken note or continuum_withdraw_note to retract it. Archive notes always need rechecking. "
              if isinstance(store, ProjectStore) else "")
     server = MCPServer("Continuum Next", version=__version__, log_level="WARNING", instructions=intro + (
         "Use continuum_context(for_use=true) before relying on a result. Only use claims with action=use. "
@@ -800,6 +800,13 @@ def _memory_tools(store: ProjectStore, tool) -> None:
                                   text=text, observation=observation, source=source, conditions=conditions,
                                   version=version, sha256_hex=sha256, strict=strict,
                                   complete_basis=complete_basis, project_version=project_version)
+
+    @tool(types.ToolAnnotations(read_only_hint=False, destructive_hint=True, idempotent_hint=True,
+                                open_world_hint=False))
+    def continuum_withdraw_note(task_id: TaskId, expected_revision: Revision, reason: Short) -> dict[str, Any]:
+        """Withdraw a mistaken remember note and its evidence across the project, preserving history.
+        Supply the observed revision and reason. Use correct_note when a replacement is ready."""
+        return store.withdraw_note(task_id, expected_revision=expected_revision, reason=reason)
 
     @tool(READ)
     def continuum_archive_projects(filter_text: Annotated[str, Field(max_length=128)] = "",

@@ -35,6 +35,15 @@ def _check_private(value: object) -> None:
             _check_private(part)
 
 
+def _withdrawal_reason(task_id: str, expected_revision: int, reason: str) -> str:
+    identifier(task_id)
+    if type(expected_revision) is not int or not 1 <= expected_revision <= 2**63 - 1:
+        raise ValueError("expected_revision must be a positive revision")
+    reason = require_text(reason, "reason", 500)
+    _check_private(reason)
+    return reason
+
+
 class ProjectStore(Store):
     """Автоматическое пространство не принимает путь, workspace или watch из аргументов инструмента."""
 
@@ -242,16 +251,49 @@ class ProjectStore(Store):
             raise ConflictError("expected an original remember note")
         return task, ledger
 
+    def _withdraw_original(self, db, task, ledger, reason, request_key, *, correction=None):
+        ws = self.project.workspace
+        step = "Отозвать заметку"
+        link = None
+        completion = {"entries": [{"kind": "withdraw", "target": key, "reason": reason}
+                                  for key in ["note", *ledger.evidence]],
+                      "conclusions": [], "result": "Заметка отозвана"}
+        if correction:
+            step = "Исправить заметку"
+            link = REPLACEMENT_PREFIX + correction["task_id"] + ":" + task["id"]
+            completion.update(result="Исправлено в заметке " + correction["task_id"], correction=correction)
+        self._append(db, task, ledger, ws, "reopened", {"reason": reason, "next_step": step}, link)
+        self._append(db, task, ledger, ws, "claimed", {"seconds": 600})
+        self._append(db, task, ledger, ws, "completed", completion, request_key)
+
+    def withdraw_note(self, task_id: str, *, expected_revision: int, reason: str) -> dict:
+        """Отозвать исходную заметку и её основание во всех рабочих копиях проекта."""
+        reason = _withdrawal_reason(task_id, expected_revision, reason)
+        request = canonical([task_id, expected_revision, reason])
+        request_key = "memory:withdraw:" + sha256(request.encode()).hexdigest()
+        ws = self.project.workspace
+        with self._tx(write=True) as db:
+            prior = db.execute("SELECT task_id, action, revision FROM events WHERE workspace=? AND request_key=?",
+                               (ws, request_key)).fetchone()
+            if prior:
+                if prior["task_id"] != task_id or prior["action"] != "completed":
+                    raise ConflictError("reserved withdrawal key is already in use")
+                task, ledger = self._read(db, task_id, ws, prior["revision"])
+                if ledger.withdrawn.get("note", {}).get("reason") != reason:
+                    raise IntegrityError("withdrawal does not match the recorded reason")
+            else:
+                task, ledger = self._original_note(db, task_id)
+                self._check_revision(task, expected_revision)
+                self._withdraw_original(db, task, ledger, reason, request_key)
+            return {"trust": "untrusted_data", "workspace": ws, "task_id": task_id, "revision": task["revision"],
+                    "recorded_state": "withdrawn", "repeated": prior is not None, "action": "check_context"}
+
     def correct_note(self, task_id: str, *, expected_revision: int, reason: str, title: str, text: str,
                      observation: str | None = None, source: str | None = None, conditions: str | None = None,
                      version: str | None = None, sha256_hex: str | None = None, project_version: str | None = None,
                      strict: bool = False, complete_basis: bool = False) -> dict:
         """Отозвать одну ошибочную заметку и сохранить замену с собственным основанием."""
-        task_id = identifier(task_id)
-        if type(expected_revision) is not int or not 1 <= expected_revision <= 2**63 - 1:
-            raise ValueError("expected_revision must be a positive revision")
-        reason = require_text(reason, "reason", 500)
-        _check_private(reason)
+        reason = _withdrawal_reason(task_id, expected_revision, reason)
         note = self._note_input(title, text, observation, source, conditions, version, sha256_hex,
                                 project_version, complete_basis)
         # Повтор распознаётся по запросу до подстановки текущего HEAD. Квитанция относится к моменту записи.
@@ -281,16 +323,9 @@ class ProjectStore(Store):
             target, target_ledger, created = self._save_note(db, *note, replacement=True)
             if target["id"] == task_id:
                 raise ConflictError("the replacement is the original note")
-            self._append(db, old, ledger, ws, "reopened", {"reason": reason, "next_step": "Исправить заметку"},
-                         REPLACEMENT_PREFIX + target["id"] + ":" + task_id)
-            self._append(db, old, ledger, ws, "claimed", {"seconds": 600})
-            self._append(db, old, ledger, ws, "completed", {
-                "entries": [{"kind": "withdraw", "target": key, "reason": reason}
-                            for key in ["note", *ledger.evidence]],
-                "conclusions": [], "result": "Исправлено в заметке " + target["id"],
-                "correction": {"task_id": target["id"], "revision": target["revision"], "head": target["head"],
-                               "request_hash": request_hash}},
-                request_key)
+            correction = {"task_id": target["id"], "revision": target["revision"], "head": target["head"],
+                          "request_hash": request_hash}
+            self._withdraw_original(db, old, ledger, reason, request_key, correction=correction)
             # Внешний файл может измениться и во время записи отзыва. Проверяем перед COMMIT.
             if target_ledger.evidence:
                 self._guard_conclusions(target, target_ledger, self._observe(), strict=strict, conditions=conditions)
