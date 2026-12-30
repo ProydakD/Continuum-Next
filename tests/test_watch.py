@@ -192,6 +192,34 @@ class WatchTests(unittest.TestCase):
                 self.assertEqual(watch.stats["physical_reads"], 1)
                 self.assertEqual(watch.stats["parses"], 1)
 
+    def test_file_and_dependency_follow_the_same_target_when_directory_changes(self):
+        from continuum_next.watch import _object, _path
+
+        first = self.root / "one.json"
+        second = self.root / "two.json"
+        first.write_bytes(b'{"dependencies":{"alpha":{"version":"1"}}}')
+        second.write_bytes(b'{"dependencies":{"alpha":{"version":"2"}}}')
+        file = dict(self.spec, path="current/package-lock.json")
+        dependency = dict(file, kind="dependency", source="alpha", package="alpha")
+        watch = Watch.preview(self.root, dict(workspace="lab", sources=[file, dependency]))
+        target = first
+
+        def resolve(root, name):
+            return target if name == file["path"] else _path(root, name)
+
+        def switch_directory(text):
+            nonlocal target
+            result = _object(text)
+            target = second
+            return result
+
+        with patch("continuum_next.watch._path", side_effect=resolve), \
+                patch("continuum_next.watch._object", side_effect=switch_directory):
+            for path, version in ((first, "1"), (second, "2")):
+                whole, package = watch.observe()
+                self.assertEqual(whole["observed"]["sha256"], sha256(path.read_bytes()).hexdigest())
+                self.assertEqual(package["observed"]["version"], version)
+
     def test_unreadable_or_invalid_lock_cannot_reuse_previous_versions(self):
         path = self.root / "package-lock.json"
         watch = self.dependencies(path, "a", "b", extra=[dict(self.spec, path=path.name)])

@@ -293,13 +293,13 @@ class Watch:
         except (ValueError, TypeError, OSError, RuntimeError) as exc:
             raise ValueError("watch profile changed or unavailable; reopen explicitly") from exc
 
-    def _documents(self, stats: dict) -> tuple[dict, dict]:
+    def _documents(self, stats: dict) -> dict:
         from . import openapi, python_definition
 
         paths = {}
         grouped = {}
         for index, spec in enumerate(self.sources):
-            if spec["kind"] not in FRAGMENT_KINDS and spec["kind"] != "dependency":
+            if spec["kind"] not in FRAGMENT_KINDS and spec["kind"] not in ("dependency", "file"):
                 continue
             if spec["kind"] in FRAGMENT_KINDS:
                 stats["fragments"] += 1
@@ -310,14 +310,21 @@ class Watch:
                 except (OSError, ValueError, RuntimeError):
                     paths[name] = None
             grouped.setdefault(paths[name], {}).setdefault(spec["kind"], []).append(index)
-        measurements, digests = {}, {}
+        measurements = {}
         limits = {"openapi": openapi.MAX_BYTES, "python_definition": python_definition.MAX_BYTES,
                   "json_pointer": json_pointer.MAX_BYTES, "toml_key": toml_key.MAX_BYTES, "dependency": _MAX_DATA}
         for path, groups in grouped.items():
+            # Разрешаем путь файла вместе с его фрагментами до чтения.
+            # Между разбором и выдачей каталог может сменить назначение.
+            files = groups.pop("file", ())
+            if not groups:
+                continue
             limit = max(limits[kind] for kind in groups)
             source = read_snapshot(path, limit, stats)
             if source.error != "file_too_large":
-                digests[path] = source.sha256
+                for index in files:
+                    measurements[index] = (dict(state="measured", observed={"sha256": source.sha256})
+                                           if source.sha256 else dict(state="unavailable"))
             if "dependency" in groups:
                 indices = groups["dependency"]
                 packages = {self.sources[i]["package"] for i in indices}
@@ -347,13 +354,13 @@ class Watch:
                 for index in groups[kind]:
                     measurements[index] = reader.measure(snapshot, self.sources[index])
                     measurements[index]["file_sha256"] = source.sha256
-        return measurements, digests
+        return measurements
 
     def observe(self) -> list:
         if self._has_fragments or self._has_filesets or self._manifest is None:
             self.check_profile()
         stats = {"physical_reads": 0, "parses": 0, "cache_hits": 0, "fragments": 0}
-        measurements, digests = self._documents(stats) if self._has_fragments or self._has_dependencies else ({}, {})
+        measurements = self._documents(stats) if self._has_fragments or self._has_dependencies else {}
         signals = []
         head = None
         for index, spec in enumerate(self.sources):
@@ -371,15 +378,10 @@ class Watch:
                 if head is None and (kind == "git" or (kind in JOBS and "commit" not in spec)):
                     head = _git(self.root, "rev-parse", "--verify", "HEAD")
                 if kind == "file":
-                    if path in digests:
-                        digest = digests[path]
-                        if digest is None:
-                            raise ValueError("file unavailable")
-                    else:
-                        if not path.is_file() or path.stat().st_size > 256 * 1024 * 1024:
-                            raise ValueError("not a supported local file")
-                        with path.open("rb") as stream:
-                            digest = file_digest(stream, "sha256").hexdigest()
+                    if not path.is_file() or path.stat().st_size > 256 * 1024 * 1024:
+                        raise ValueError("not a supported local file")
+                    with path.open("rb") as stream:
+                        digest = file_digest(stream, "sha256").hexdigest()
                     row.update(state="measured", observed={"sha256": digest})
                 elif kind == "fileset":
                     if path != self.root.joinpath(*PureWindowsPath(spec["path"]).parts):
