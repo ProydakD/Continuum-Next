@@ -10,6 +10,7 @@ from .applicability import UNRESOLVED, evaluate, flag, project_version, version_
 from .freshness import IDENTITY
 from .ledger import canonical, identifier, require_text
 from .lineage import origin_guard
+from .store import _compare_checkpoint
 
 
 def _digest(obj):
@@ -46,6 +47,7 @@ def snapshot(store, workspace, version, conditions, strict, *, focus=None, requi
                 "SELECT DISTINCT task_id FROM events WHERE workspace=? ORDER BY task_id", (workspace,)))
         for key in keys:
             packet = store._packet(conn, workspace, key, pending)
+            _compare_checkpoint(packet["task"], conn)
             store._restrict_context(conn, packet, signals)
             target = store._target_version(packet["task"], version)
             if focus is not None:

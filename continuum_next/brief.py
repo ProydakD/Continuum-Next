@@ -59,6 +59,9 @@ def brief(store, workspace, task_id, *, version=None, conditions=None, strict=No
         nearest = dict(operation="inspect_proposal")
     else:
         nearest = None
+    checkpoint = task.get("checkpoint_origin", {})
+    comparison = {key: checkpoint[key] for key in ("checkout_changed", "head_changed") if key in checkpoint}
+    warnings[:0] = [dict(reason=key) for key, changed in comparison.items() if changed]
     for alert in alerts:
         warnings.append({k: alert[k] for k in ("reason", "attempt", "experiment", "attempts") if k in alert})
     context = "context --for-use" + (" --require-origin" if require_origin else "")
@@ -70,6 +73,17 @@ def brief(store, workspace, task_id, *, version=None, conditions=None, strict=No
     def fits():
         return len(canonical(result).encode()) <= max_bytes
 
+    if comparison:
+        result["task"]["checkpoint_origin"] = comparison
+        if not fits():
+            # Снимок привязан к полной проекции. В тесной карточке сохраняем
+            # читателя, область, цель, сравнение и точную ссылку на передачу.
+            result["read_more"] = context
+            result["origin"].pop("branch", None)
+            if task.get("version") == meta["version"]:
+                result["task"].pop("recorded_version")
+            if nearest == {"operation": "inspect_proposal"}:
+                result["next_check"] = None
     if not fits():
         raise ValueError("increase max_bytes for task binding and continuation")
     included = set()
@@ -79,6 +93,8 @@ def brief(store, workspace, task_id, *, version=None, conditions=None, strict=No
                 continue
             result[section].append(item)
             result["omitted"][section] -= 1
+            if item.get("reason") in comparison and not fits():
+                result["read_more"] = context
             if "origin_issue" in item and not fits():
                 # Указатель next_check уже ведёт к месту разрыва. При тесном
                 # бюджете сначала сокращаем подсказку, затем дублирующий путь.
@@ -92,10 +108,15 @@ def brief(store, workspace, task_id, *, version=None, conditions=None, strict=No
             elif section == "decisions":
                 included.add(item["claim"])
     if (proposal and decisions and not warnings and not task.get("related")
+            and (not checkpoint or comparison.get("head_changed") is False)
             and not result["omitted"]["decisions"]
             and all(not row["reasons"] for row in attempts)
             and all(obs["id"] in rows[obs["claim"]]["active"] for obs in packet["evidence"])):
         proposal["next_step"] = task["next_step"]
         if not fits():
             proposal.pop("next_step")
+    if comparison:
+        result["task"]["checkpoint_origin"] = checkpoint
+        if not fits():
+            result["task"]["checkpoint_origin"] = comparison
     return result

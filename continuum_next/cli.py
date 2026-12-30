@@ -522,14 +522,8 @@ def render_task(task: dict) -> str:
     if task["result"]:
         lines.append("Результат: " + task["result"])
     if origin := task.get("checkpoint_origin"):
-        head = origin["git_head"] or "неизвестен"
-        lines.append(f"Передача #{origin['revision']} · копия {origin['checkout_id'][:12]} · HEAD {head[:12]}")
-        if origin.get("checkout_changed"):
-            lines.append("Шаг сохранён в другой рабочей копии. Проверьте наличие локальных правок.")
-        if origin.get("head_changed"):
-            lines.append("Текущий HEAD отличается от коммита при сохранении шага.")
-        elif "head_changed" in origin and origin["head_changed"] is None:
-            lines.append("Сравнить HEAD с коммитом при сохранении шага не удалось.")
+        from .display import render_checkpoint
+        lines.extend(render_checkpoint(origin))
     if task["next_step"]:
         lines.append("Следующий шаг: " + task["next_step"])
     if task["status"] == "done":
@@ -574,6 +568,9 @@ def render(result: dict) -> str:
     if "joint" in result and result.get("evidence_mode") == "refs":
         from .display import render_select_refs
         return render_select_refs(result)
+    if "proposed" in result and "decisions" in result:
+        from .display import render_brief
+        return render_brief(result)
     if "recommended" in result:
         from .display import render_recommendation
         return render_recommendation(result)
