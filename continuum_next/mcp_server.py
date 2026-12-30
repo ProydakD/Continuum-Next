@@ -368,7 +368,7 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                           strict: StrictBool = False, review_scope: Short | None = None,
                           page: Annotated[str, Field(min_length=1, max_length=97)] | None = None,
                           require_origin: StrictBool = False, require_match: StrictBool = False,
-                          evidence_mode: EvidenceMode = "full") -> dict[str, Any]:
+                          evidence_mode: EvidenceMode = "full", explain: StrictBool = False) -> dict[str, Any]:
         """Find work by keywords or task and explicit links. Compare a previous cursor via since.
         For more tasks use page="first", then pass next_page unchanged with the same search until null.
         If the snapshot changes, restart. For missing records inside a task use handoff, not next_page.
@@ -380,6 +380,7 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
         With for_use=true, evidence_mode="refs" keeps observation metadata and marks omitted quotes with
         text_omitted. Keep the mode across pages. Read quotes via handoff at the same revision and watch digest.
         require_match filters weak hits before paging; a matched exact source can still need rechecking.
+        Set explain=true for the match criterion and, with for_use, the target claim and decision reason.
         require_origin checks copied rules back to the source at the target version and conditions.
         Keep both flags unchanged across pages.
         Set semantic=true for local concepts and an optional operator-configured encoder,
@@ -388,7 +389,7 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
         context = view.context(query, workspace, task_id=task_id, version=version, conditions=conditions, strict=strict,
                                 limit=limit, since=since, max_bytes=max_bytes, semantic=semantic, for_use=for_use,
                                 fit_compact=fit_compact, share_sources=share_sources, page=page, require_origin=require_origin,
-                                require_match=require_match, evidence_mode=evidence_mode)
+                                require_match=require_match, evidence_mode=evidence_mode, explain=explain)
         return compact_context(context) if compact and not (fit_compact or share_sources) else context
 
     @tool(READ)
@@ -396,13 +397,15 @@ def serve_store(store: Store, workspace: str) -> MCPServer:
                             max_bytes: Annotated[StrictInt, Field(ge=1024, le=24576)] = 4096,
                             cursor: Annotated[str, Field(max_length=256)] | None = None,
                             case_sensitive: StrictBool = True, full_scan: StrictBool = False,
-                            review_scope: Short | None = None) -> dict[str, Any]:
+                            review_scope: Short | None = None, explain: StrictBool = False,
+                            target_only: StrictBool = False) -> dict[str, Any]:
         """Experimental: find a task without its ID. Inspect warnings and omissions before acting.
+        Use target_only=true for addressed claims and required context. Set explain=true for the reason.
         Continue with next_page and the same query. Never treat a proposal as a verified result."""
         view = store.with_review_scope(review_scope)
         return _bounded(view.next_step(workspace, query=query, version=version, conditions=conditions,
                                        cursor=cursor, max_bytes=max_bytes, case_sensitive=case_sensitive,
-                                       full_scan=full_scan))
+                                       full_scan=full_scan, explain=explain, target_only=target_only))
 
     @tool(READ)
     def continuum_brief(task_id: TaskId, version: Version | None = None, conditions: Short | None = None,
@@ -769,10 +772,11 @@ def _memory_tools(store: ProjectStore, tool) -> None:
                          review_scope: Short | None = None, require_origin: StrictBool = False,
                          require_match: StrictBool = False, fit_compact: StrictBool = False, share_sources: StrictBool = False,
                          page: Annotated[str, Field(min_length=1, max_length=101)] | None = None,
-                         evidence_mode: EvidenceMode = "full") -> dict[str, Any]:
+                         evidence_mode: EvidenceMode = "full", explain: StrictBool = False) -> dict[str, Any]:
         """Start here for project knowledge. Current claims are checked against Git HEAD by default.
         require_match sets current.match_status independently of the archive. Exact sources may be stale.
         fit_compact tries a column table. share_sources enables zero-based source indexes into current.sources.
+        Set explain=true for the match criterion, target claim and decision reason in current.
         evidence_mode="refs" keeps current observation metadata and marks omitted quotes with text_omitted.
         Keep the mode across pages. Read quotes via handoff at the same revision and watch digest.
         Set require_origin with conditions and version to check the full publication chain.
@@ -786,7 +790,8 @@ def _memory_tools(store: ProjectStore, tool) -> None:
         return _bounded(view.recall(query, limit=limit, conditions=conditions, version=version, strict=strict,
                                      include_archive=include_archive, require_origin=require_origin,
                                      fit_compact=fit_compact, share_sources=share_sources,
-                                     require_match=require_match, page=page, evidence_mode=evidence_mode))
+                                     require_match=require_match, page=page, evidence_mode=evidence_mode,
+                                     explain=explain))
 
     @tool(types.ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=True,
                                 open_world_hint=False))

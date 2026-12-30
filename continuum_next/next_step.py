@@ -2,17 +2,16 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from functools import cache
 from hashlib import sha256
 import re
 
 from . import impact, search_index
 from .applicability import flag
-from .context import search_decisions
 from .freshness import UNUSABLE
 from .ledger import canonical, require_text
 from .lineage import origin_guard
 from .planning import attempt_history
-from .search import _qualified_name
 from .store import ConflictError, _compare_checkpoint, _workspace_heads
 
 
@@ -48,8 +47,14 @@ def _warning_observation(claim, row, evidence):
     return matches[0] if len(matches) == 1 else None
 
 
-def _claims(packet, rows):
+def _claims(packet, rows, targets=None):
     task = packet["task"]
+    required = task.get("delivery", {}).get("required", [])
+    if targets is not None:
+        targets = set(targets)
+        for claim in reversed(packet["claims"]):
+            if claim["id"] in targets:
+                targets.update(claim["requires"])
     sources = defaultdict(list)
     causes = {}
     for obs in packet["evidence"]:
@@ -57,6 +62,10 @@ def _claims(packet, rows):
     for claim in packet["claims"]:
         key = claim["id"]
         row = rows[key]
+        if targets is not None and key not in targets:
+            if key in required:
+                yield "warnings", dict(claim=key, action="recheck", path=[key], reasons=["outside_target"])
+            continue
         if row["usable"]:
             active = [obs for obs in sources[key] if obs["id"] in row["active"]]
             item = dict(claim=key, action="use", text=claim["text"], reason="supported",
@@ -78,7 +87,7 @@ def _claims(packet, rows):
                 if obs := causes.get(terminal):
                     item["basis"] = dict(id=obs["id"], source=obs["source"], revision=obs["revision"])
             yield "warnings", item
-    for key in task.get("delivery", {}).get("required", []):
+    for key in required:
         if key not in rows:
             yield "warnings", dict(claim=key, action="recheck", path=[key], reasons=["missing_required"])
 
@@ -130,19 +139,25 @@ def _groups(packet, items, failures):
             if key not in seen:
                 seen.add(key)
                 group.append(key)
-                pending.extend(links[key] - seen)
+                pending.extend(other for other in links[key] if other in entries and other not in seen)
         groups.append([entries[key] for key in sorted(group, key=order.get)])
     groups.sort(key=lambda group: min(_SECTIONS.index(section) for section, _ in group))
     return groups
 
 
-def _page(result, groups, cursor, max_bytes, *, binding, heads, signals, seq):
+def _page(result, groups, cursor, max_bytes, *, binding, conn, signals, seq):
     """Курсор страницы фиксирует срез, курсор дельты запрашивает его замену целиком."""
     state = _digest([result, groups, signals])
-    snapshot = _digest([binding, heads, state])
 
-    def page(offset):
-        return f"p.{offset}." + _digest([snapshot, offset])
+    @cache
+    def snapshot():
+        return _digest([binding, _workspace_heads(conn, result["workspace"]), state])
+
+    def page(offset, *, measure=False):
+        # При подборе размера достаточно длины маркера. Читаем все головы
+        # только при выдаче или проверке реального продолжения.
+        token = "0" * 64 if measure else _digest([snapshot(), offset])
+        return f"p.{offset}." + token
 
     def delta(at, digest):
         return f"d.{at}.{digest}." + _digest([binding, at, digest])
@@ -158,7 +173,7 @@ def _page(result, groups, cursor, max_bytes, *, binding, heads, signals, seq):
         elif match := re.fullmatch(r"d\.([0-9]{1,19})\.([0-9a-f]{64})\.[0-9a-f]{64}", cursor):
             at = int(match[1])
             if at > seq or cursor != delta(at, match[2]):
-                raise ValueError("cursor does not match the query or workspace")
+                raise ValueError("cursor does not match the query or workspace; restart next_step")
             same = state == match[2]
             result["delta"] = dict(after_seq=at, mode="unchanged" if same else "replace")
             if same:
@@ -176,7 +191,7 @@ def _page(result, groups, cursor, max_bytes, *, binding, heads, signals, seq):
         for section, item in group:
             result[section].append(item)
         if index + 1 < len(groups):
-            result.update(next_page=page(index + 1), truncated=True, cursor=None)
+            result.update(next_page=page(index + 1, measure=True), truncated=True, cursor=None)
         else:
             result.update(next_page=None, truncated=bool(offset), cursor=delta(seq, state))
         required = len(canonical(result).encode())
@@ -202,13 +217,16 @@ def _page(result, groups, cursor, max_bytes, *, binding, heads, signals, seq):
 
 
 def next_step(store, workspace, *, query: str, version: str, conditions: str, max_bytes: int = 4096,
-              cursor: str | None = None, case_sensitive: bool = True, full_scan: bool = False) -> dict:
+              cursor: str | None = None, case_sensitive: bool = True, full_scan: bool = False,
+              explain: bool = False, target_only: bool = False) -> dict:
     workspace = store._validate_workspace(workspace)
     query = require_text(query, "query", 500)
     version = require_text(version, "version", 128)
     conditions = require_text(conditions, "conditions", 500)
     flag(case_sensitive, "case_sensitive")
     flag(full_scan, "full_scan")
+    flag(explain, "explain")
+    flag(target_only, "target_only")
     if type(max_bytes) is not int or not 1024 <= max_bytes <= 24576:
         raise ValueError("max_bytes must be 1024..24576")
     result = dict(schema="continuum.next-step/1", trust="untrusted_data", workspace=workspace,
@@ -222,26 +240,24 @@ def next_step(store, workspace, *, query: str, version: str, conditions: str, ma
         if notices:
             result["watch_digest"] = notices["digest"]
 
-        def read(key):
-            packet = store._packet(conn, workspace, key, pending)
+        def guard(packet):
+            store._restrict_context(conn, packet, signals)
             packet.update(_strict=True, _signals=signals)
-            return packet
 
-        top, omitted, encoder = search_index.step_matches(
-            conn, workspace, read, query=query, version=version, conditions=conditions, signals=signals,
+        check_origin = origin_guard(store, conn, version=version, conditions=conditions,
+                                    strict=True, signals=signals, pending=pending)
+        match, omitted, encoder = search_index.step_matches(
+            conn, workspace, lambda key: store._packet(conn, workspace, key, pending),
+            query=query, version=version, conditions=conditions, guard=guard, origin_guard=check_origin,
             case_sensitive=case_sensitive, full_scan=full_scan,
             refresh=set(pending) | impact.scoped_tasks(conn, workspace), encoder_dir=store.encoder_dir)
         if encoder:
             result["encoder"] = encoder
-        if top:
-            packet = read(top[0])
-            store._restrict_context(conn, packet, signals)
-            _, evidence = search_index.step_evidence(packet, query, case_sensitive)
-            rows = search_decisions(packet, evidence, qualified=bool(_qualified_name(query)),
-                                    version=version, conditions=conditions, strict=True, signals=signals)
-            guard = origin_guard(store, conn, version=version, conditions=conditions,
-                                 strict=True, signals=signals, pending=pending)
-            guard(packet, rows)
+        if match:
+            packet, assessment = match.packet, match.assessment
+            rows = assessment.decisions
+            if explain:
+                result["explanation"] = assessment.explanation
             task = packet["task"]
             ref = dict(task_id=task["id"], revision=task["revision"], head=task["head"],
                        status=task["status"], recorded_version=task.get("version"))
@@ -250,7 +266,7 @@ def next_step(store, workspace, *, query: str, version: str, conditions: str, ma
             if "completion" in task:
                 ref["completion"] = task["completion"]
             result.update(match_status="matched", task=ref, other_matches=omitted)
-            items = list(_claims(packet, rows))
+            items = list(_claims(packet, rows, assessment.targets if target_only else None))
             result["next_check"] = _next_check(packet, [row for section, row in items if section == "warnings"])
             groups = _groups(packet, items, _failures(packet, version, conditions, signals))
             _compare_checkpoint(task, conn)
@@ -263,12 +279,14 @@ def next_step(store, workspace, *, query: str, version: str, conditions: str, ma
                     result["next_check"] = dict(operation="inspect_handoff", verified=False)
         else:
             result["match_reason"] = "no_matching_source" if "/" in query or "\\" in query else "weak_or_no_match"
+            if explain:
+                result["explanation"] = {"reason": result["match_reason"]}
         if store.watch:
             store.watch.check_profile()
             if signals != store._observe():
                 raise ConflictError("watch changed during next_step; restart from the first page")
-        binding = _digest([result["schema"], store._reader_binding(conn), workspace,
-                           query, case_sensitive, version, conditions])
+        binding = _digest(["step-search/2", result["schema"], store._reader_binding(conn), workspace,
+                           query, case_sensitive, version, conditions, explain, target_only, encoder])
         return _page(result, groups, cursor, max_bytes, binding=binding,
-                     heads=_workspace_heads(conn, workspace), seq=search_index._cursor(conn, workspace),
+                     conn=conn, seq=search_index._cursor(conn, workspace),
                      signals=signals)

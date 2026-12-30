@@ -11,6 +11,7 @@ from .ledger import canonical, require_text
 
 _WORD = re.compile(r"[^\W_]+", re.UNICODE)
 _NAME = re.compile(r"(?<![\w$-])[a-zA-Z][a-zA-Z0-9_-]*(?![\w$-])")
+_COMPONENT = re.compile(r"[\w$]+(?:-[\w$]+)*")
 # Начинать только с границы. Иначе поиск кода в одном длинном слове квадратичен.
 # $ и _ входят в компонент целиком, включая оба его края.
 _CODE = re.compile(r"(?<![\w$])(?:[\w$]+(?:[.:-]+[\w$]+)+|[^\W_]*[$_][\w$]*)")
@@ -107,7 +108,7 @@ def source_token(source: str, field: str | None = None, value: str | None = None
 
 
 def source_spellings(query: str, case_sensitive: bool) -> dict[str, int]:
-    """Только для next_step: полный адрес, а не неупорядоченное множество слов.
+    """Полный адрес, а не неупорядоченное множество слов.
 
     Разрешаем скопированный Windows-путь, но не схлопываем директории, не
     раскрываем симлинки и не переносим регистр ОС читателя на чужой источник.
@@ -224,8 +225,13 @@ class Query:
     """Несколько форм одного слова и его синонимы дают максимум один голос."""
 
     def __init__(self, query: str | None, focus: dict | None, semantic: bool | list[list[str]], *,
-                 encoder_dir: str | Path | None = None, full_scan: bool = False, require_match: bool = False):
+                 encoder_dir: str | Path | None = None, full_scan: bool = False, require_match: bool = False,
+                 for_use: bool = False, case_sensitive: bool = True):
         self.query = query
+        self.case_sensitive = case_sensitive
+        self.paths = {}
+        if for_use and query and ("/" in query or "\\" in query):
+            self.paths = source_spellings(query, case_sensitive)
         text = query if query else (focus["title"] + " " + focus["objective"] if focus else "")
         self.terms: dict[str, tuple[str, int]] = {}
         for key in sorted(_keys(text, query=True)):
@@ -251,6 +257,10 @@ class Query:
                 # Ровно записанная метка. Относительные пути не разрешаем через файловую систему.
                 self.path_token = source_token(query)
                 self.terms[self.path_token] = ("id", 2)
+        for spelling in self.paths:
+            self.terms.setdefault("id:" + spelling, ("id", 1))
+            if not case_sensitive:
+                self.terms.setdefault("fold:" + spelling.casefold(), ("id", 1))
         originals = set(self.terms)
         active_groups = []
         for group in _concepts(semantic):
@@ -380,21 +390,38 @@ class Query:
     def check_variant(self, keys: set[str]) -> bool:
         return self._variant in keys and "code:" + self.qualified.casefold() not in keys
 
+    def path_evidence(self, packet: dict) -> tuple[int, list[dict]]:
+        """Из разных написаний допускаем только лучшее внутри одной задачи."""
+        choices = defaultdict(list)
+        for obs in packet["evidence"]:
+            name = obs["source"]
+            if name in self.paths:
+                choices[self.paths[name]].append(obs)
+            elif not self.case_sensitive and name.casefold() in self.paths:
+                choices[0].append(obs)
+        best = max(choices, default=-1)
+        return best, choices[best]
+
     def _mention_level(self, code: str) -> int:
+        if self.qualified == code:
+            return 3
         if self.qualified.casefold() == code.casefold():
-            return 2
+            return 1
         if not self._variant or self._variant != _variant_key(code):
             return 0
         # Ключ сохраняет разделители владельцев и крайние $/_. Внутри каждой
         # части допускаем только настоящие границы слов, а не car_pet ↔ carpet.
         expected = re.split(r"[.:]+", self.qualified)
         actual = re.split(r"[.:]+", code)
+        level = 2
         for left, right in zip(expected, actual, strict=True):
             if left.casefold() != right.casefold():
                 parts = _name_parts(left.strip("$_"))
                 if max(len(left), len(right)) > 128 or not parts or parts != _name_parts(right.strip("$_")):
                     return 0
-        return 1
+            elif left != right:
+                level = 1
+        return level
 
     def _mention_levels(self, *fields: str) -> set[int]:
         # Ноль отмечает другое обращение к владельцу или методу. Постороннее
@@ -424,7 +451,7 @@ class Query:
     def qualified_evidence(self, packet: dict) -> tuple[int, list[dict]]:
         """Буквальный источник, имя без окончания, затем упоминания по одному."""
         observations = packet["evidence"]
-        for level, source in ((4, self.query), (3, self.qualified)):
+        for level, source in ((5, self.query), (4, self.qualified)):
             direct = [obs for obs in observations if obs["source"] == source]
             if direct:
                 return level, direct
@@ -451,21 +478,38 @@ class Query:
             return max(title), generic
         return 0, []
 
-    def named_evidence(self, packet: dict) -> list[dict]:
+    def named_evidence(self, packet: dict) -> tuple[int, list[dict]]:
         """Для имени замера или тезиса не заимствуем среду соседнего источника."""
-        if self.qualified:
-            return self.qualified_evidence(packet)[1]
-        observations = packet["evidence"]
+        expected = self.query.casefold()
+        parts = _name_parts(self.query) if self.explicit_names else []
 
-        def mentioned(*fields):
-            return not self.explicit_names.isdisjoint(_keys(*fields))
+        def level(*fields):
+            best = 0
+            for name in _COMPONENT.findall(" ".join(fields)):
+                if name == self.query:
+                    return 3
+                if name.casefold() == expected:
+                    best = max(best, 1)
+                elif parts and _name_parts(name) == parts:
+                    best = 2
+            return best
 
-        direct = [obs for obs in observations if mentioned(obs["id"], obs["source"], obs["text"])]
-        if direct:
-            return direct
-        claims = {row["id"] for row in packet["claims"]
-                  if mentioned(row["id"], row["text"], row.get("scope", ""), row.get("test", ""))}
-        return [obs for obs in observations if obs["claim"] in claims] if claims else observations
+        claims = {row["id"]: level(row["id"], row["text"], row.get("scope", ""), row.get("test", ""))
+                  for row in packet["claims"]}
+        task = packet["task"]
+        named = defaultdict(list)
+        generic = []
+        for obs in packet["evidence"]:
+            direct = level(obs["id"], obs["source"], obs["text"])
+            match = direct or claims[obs["claim"]]
+            if match:
+                named[match, bool(direct)].append(obs)
+            else:
+                generic.append(obs)
+        if named:
+            best = max(named)
+            return best[0], named[best]
+        return level(task["title"], task["objective"]), generic
 
     def matches(self, keys: set[str], similarity: float | None, packet: dict | None = None) -> bool:
         if self.qualified and packet is not None and self.check_variant(keys):
@@ -489,19 +533,20 @@ class Query:
             scores[slot] = max(weight, scores.get(slot, 0))
         return scores.get("id", 0), not self.explicit_names.isdisjoint(keys), len(scores), sum(scores.values())
 
+    @staticmethod
+    def relevance(lexical: tuple, similarity: float | None) -> float:
+        _, _, coverage, strength = lexical
+        return 3 * coverage + strength + 12 * (similarity or 0)
+
     def rank(self, relation: str, same_version: bool, hits: set[str], title: set[str],
-             seq: int, similarity: float | None, *, superseded: bool = False, address: tuple = ()) -> tuple:
+             seq: int, similarity: float | None, *, superseded: bool = False) -> tuple:
         priority = {"focus": 3, "linked": 2, "search": 1}[relation]
         exact_path = relation == "search" and self.path_token in hits
-        # У точного адреса уже проверена пара самого замера. Повтор пути
-        # в заголовке не должен скрывать более свежее опровержение.
-        if address:
-            return priority, exact_path, address, not superseded, seq
         lexical = self.score(hits)
         if self.vectors is not None:
-            exact, explicit, coverage, strength = lexical
-            relevance = 3 * coverage + strength + 12 * (similarity or 0)
-            return (priority, exact_path, address, exact, same_version, explicit, relevance,
+            exact, explicit, _, _ = lexical
+            relevance = self.relevance(lexical, similarity)
+            return (priority, exact_path, exact, same_version, explicit, relevance,
                     self.score(title), not superseded, seq)
         # При равном совпадении отзыв записан позже замены, но не должен её вытеснять.
-        return priority, exact_path, address, same_version, lexical, self.score(title), not superseded, seq
+        return priority, exact_path, same_version, lexical, self.score(title), not superseded, seq

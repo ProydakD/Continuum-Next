@@ -7,16 +7,28 @@ from hashlib import sha256
 from heapq import nlargest
 from pathlib import Path
 import re
-from typing import Callable, Iterable
+from typing import Callable, Iterable, NamedTuple
 
 from .compact import compact_context
-from .applicability import evaluate, measured_sources, observation_target, project_version
+from .applicability import evaluate
 from .ledger import canonical, require_text
 from .planning import attempt_history
+from .retrieval_ranking import Assessment, assess
 from .search import Query, attempt_keys, document
 
 Shortlist = Callable[[Query, str | None, str | None, str | None], tuple[Iterable[dict], int, dict | None]]
 SnapshotKey = str | Callable[[], str]
+
+
+class Match(NamedTuple):
+    rank: tuple
+    packet: dict
+    relation: str
+    fit: str
+    claim_hits: dict
+    terms: Query
+    similarity: float | None
+    assessment: Assessment | None
 
 
 def _size(obj: object) -> int:
@@ -38,73 +50,9 @@ def _fields(row: dict, *names: str) -> dict:
     return {name: row[name] for name in names if name in row and row[name] is not None}
 
 
-def _target_rank(packet, evidence, measured, version, conditions, *, strict=True):
-    """Координаты одного адресного замера, а не разрешение на применение тезиса."""
-    task = packet["task"]
-    claims = {row["id"]: row for row in packet["claims"]}
-    current = [obs for obs in evidence if not claims[obs["claim"]]["withdrawal"]]
-    if not current:
-        withdrawn = bool(evidence) or (bool(claims) and all(row["withdrawal"] for row in claims.values()))
-        return not withdrawn, False, task.get("version") == version
-    live = [obs for obs in current if not obs["withdrawal"]]
-    same = False
-    # Отзыв одного замера живого тезиса, устаревание и опровержение остаются
-    # предупреждениями по своей паре. Полный отзыв тезиса обработан выше.
-    for obs in live or current:
-        target, _ = observation_target(task, claims[obs["claim"]], obs, measured,
-                                       version=version, conditions=conditions, strict=strict)
-        if target is not None:
-            return True, True, True
-        same |= project_version(task, obs) == version
-    return True, False, same
-
-
-def _address(packet, terms):
-    if terms.qualified:
-        return terms.qualified_evidence(packet)
-    if terms.query:
-        direct = [obs for obs in packet["evidence"] if obs["source"] == terms.query]
-        if direct:
-            return 2, direct
-        if packet["task"]["title"] == terms.query:
-            return 1, packet["evidence"]
-    return 0, []
-
-
-def _address_rank(packet, terms, version, conditions):
-    level, observations = _address(packet, terms)
-    if not level:
-        return ()
-    target = _target_rank(packet, observations, measured_sources(packet.get("_signals", ())), version,
-                          conditions, strict=packet.get("_strict", False))
-    return level, target
-
-
-def search_decisions(packet, observations, *, qualified, version, conditions, strict, signals):
-    """Проверяем адресные замеры до ограничения выдачи тезисами запрошенного метода."""
-    addressed = defaultdict(set)
-    for obs in observations:
-        addressed[obs["claim"]].add(obs["id"])
-    decisions = evaluate(packet, version=version, conditions=conditions, strict=strict, signals=signals,
-                         addressed=addressed)
-    if qualified:
-        # Общая предпосылка двух методов не связывает сами методы. Сохраняем
-        # причины и пути зависимых предупреждений, но не соседние разрешения.
-        required = set(addressed)
-        for claim in reversed(packet["claims"]):
-            key = claim["id"]
-            if key in required:
-                required.update(claim["requires"])
-                continue
-            row = decisions[key]
-            row.update(usable=False, reasons=row["reasons"] or ["no_matching_observation"])
-            row["active"].clear()
-            row["targets"].clear()
-    return decisions
-
-
 def _match(packet: dict, focus: dict | None, terms: Query, version: str | None, *,
-           conditions: str | None = None, for_use: bool = False):
+           conditions: str | None = None, for_use: bool = False,
+           origin_guard: Callable | None = None) -> Match | None:
     task = packet["task"]
     if focus and task["id"] == focus["id"]:
         relation = "focus"
@@ -126,10 +74,15 @@ def _match(packet: dict, focus: dict | None, terms: Query, version: str | None, 
         fit = "unknown"
     else:
         fit = "same" if task["version"] == version else "different"
-    address = _address_rank(packet, terms, version, conditions) if for_use and relation == "search" else ()
-    rank = terms.rank(relation, fit == "same", keys, title, task["updated_seq"], similarity,
-                      superseded="superseded_by" in task, address=address)
-    return rank, packet, relation, fit, claim_hits, terms, similarity
+    assessment = None
+    if for_use:
+        assessment = assess(packet, terms, relation, claim_hits, keys, title, similarity,
+                            version, conditions, origin_guard)
+        rank = assessment.rank
+    else:
+        rank = terms.rank(relation, fit == "same", keys, title, task["updated_seq"], similarity,
+                          superseded="superseded_by" in task)
+    return Match(rank, packet, relation, fit, claim_hits, terms, similarity, assessment)
 
 
 def _changes(packet: dict) -> dict:
@@ -153,12 +106,14 @@ def _changes(packet: dict) -> dict:
 
 
 def _claim_rows(packet: dict, version: str | None, conditions: str | None, for_use: bool, *, evidence_mode: str,
-                strict: bool = False, signals=(), origin_guard: Callable | None = None, terms: Query | None = None) -> dict:
-    observations = _address(packet, terms)[1] if terms else ()
-    decisions = search_decisions(packet, observations, qualified=bool(terms and terms.qualified),
-                                 version=version, conditions=conditions, strict=strict, signals=signals)
-    if origin_guard is not None:
-        origin_guard(packet, decisions)
+                origin_guard: Callable | None = None, assessment=None) -> dict:
+    if assessment is not None:
+        decisions = assessment.decisions
+    else:
+        decisions = evaluate(packet, version=version, conditions=conditions,
+                             strict=packet.get("_strict", False), signals=packet.get("_signals", ()))
+        if origin_guard is not None:
+            origin_guard(packet, decisions)
     evidence = defaultdict(list)
     for row in packet["evidence"]:
         evidence[row["claim"]].append(row)
@@ -176,7 +131,7 @@ def _claim_rows(packet: dict, version: str | None, conditions: str | None, for_u
             row["origin_issue"] = decision["origin_issue"]
         if decision["complete_basis"]:
             row["complete_basis"] = True
-        if not decision["usable"] and (for_use or strict or claim["state"] == "supported"):
+        if not decision["usable"] and (for_use or packet.get("_strict") or claim["state"] == "supported"):
             row["example_path"] = decision["example_path"]
         sources = []
         for obs in evidence[key]:
@@ -252,13 +207,12 @@ def _closure(key: str, rows: dict, alternatives: dict, seen: set[str],
     return required, available
 
 
-def _card(match: tuple, version: str | None, conditions: str | None, budget: int, for_use: bool,
-          origin_guard: Callable | None, evidence_mode: str) -> dict | None:
-    _, packet, relation, fit, hits, terms, similarity = match
+def _card(match: Match, version: str | None, conditions: str | None, budget: int, for_use: bool,
+          origin_guard: Callable | None, evidence_mode: str, explain: bool) -> dict | None:
+    _, packet, relation, fit, hits, terms, similarity, assessment = match
     task = packet["task"]
     rows = _claim_rows(packet, version, conditions, for_use, evidence_mode=evidence_mode,
-                       terms=terms if for_use and relation == "search" else None,
-                       strict=packet.get("_strict", False), signals=packet.get("_signals", ()), origin_guard=origin_guard)
+                       assessment=assessment, origin_guard=origin_guard)
     attempts = [] if for_use else _attempts(packet, version, conditions, terms)
     card = {"task_id": task["id"], "title": task["title"], "revision": task["revision"], "head": task["head"],
             "status": task["status"], "version": task.get("version"), "relation": relation, "version_fit": fit,
@@ -277,6 +231,9 @@ def _card(match: tuple, version: str | None, conditions: str | None, budget: int
             card["hidden_attempts"] = len(packet["attempts"])
     if similarity is not None:
         card["similarity"] = similarity
+    if explain:
+        card["explanation"] = assessment.explanation if assessment else dict(
+            match="informational", relation=relation, version_fit=fit, updated_seq=task["updated_seq"])
     if "rule" in task:
         # Карта исходных ID может быть длиннее самой карточки. Сначала
         # резервируем только адрес, затем основания, лишь потом полные метаданные.
@@ -326,7 +283,8 @@ def _card(match: tuple, version: str | None, conditions: str | None, budget: int
         for other in row.get("alternatives", []):
             alternatives[key].add(other)
             alternatives[other].add(key)
-    order = sorted(rows, key=lambda key: (terms.score(hits[key]), key in task["conclusions"],
+    target = assessment.explanation["claim"] if assessment and terms.query else None
+    order = sorted(rows, key=lambda key: (key == target, terms.score(hits[key]), key in task["conclusions"],
                                            not rows[key]["usable"], rows[key]["revision"]), reverse=True)
     sizes = {k: _size(row) + 1 for k, row in rows.items()}
     seen = set()
@@ -423,7 +381,8 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
              encoder_dir: str | Path | None = None, full_scan: bool = False,
              for_use: bool = False, fit_compact: bool = False, share_sources: bool = False, page: str | None = None,
              shortlist: Shortlist | None = None, snapshot_key: SnapshotKey | None = None,
-             origin_guard: Callable | None = None, require_match: bool = False, evidence_mode: str = "full") -> dict:
+             origin_guard: Callable | None = None, require_match: bool = False, evidence_mode: str = "full",
+             explain: bool = False) -> dict:
     check_evidence_mode(evidence_mode, for_use=for_use)
     if type(limit) is not int or not 1 <= limit <= 20:
         raise ValueError("limit must be 1..20")
@@ -439,7 +398,8 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
         conditions = require_text(conditions, "conditions", 500)
     if query is not None:
         query = require_text(query, "query", 500)
-    terms = Query(query, focus, semantic, encoder_dir=encoder_dir, full_scan=full_scan, require_match=require_match)
+    terms = Query(query, focus, semantic, encoder_dir=encoder_dir, full_scan=full_scan,
+                  require_match=require_match, for_use=for_use)
     result = {"schema": "continuum.context/1", "trust": "untrusted_data", "workspace": workspace,
               "focus": focus["id"] if focus else None, "version": version, "conditions": conditions,
               "since": since, "cursor": cursor, "matches": [], "omitted_tasks": 0, "truncated": False}
@@ -461,7 +421,7 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
         @cache
         def criteria() -> str:
             snapshot = snapshot_key() if callable(snapshot_key) else snapshot_key
-            payload = ["search-page/2", header, query, semantic, terms.terms, snapshot]
+            payload = ["search-page/3", header, query, semantic, terms.terms, snapshot, explain]
             if terms.qualified and terms.qualified != query:
                 # Прежний клиент для такого же набора токенов допускал совпадения по частям.
                 payload.append(terms.qualified)
@@ -483,23 +443,27 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
     if shortlist:
         packets, result["omitted_tasks"], previous = shortlist(terms, version, conditions, after)
         if previous is not None:
-            match = _match(previous, focus, terms, version, conditions=conditions, for_use=for_use)
+            match = _match(previous, focus, terms, version, conditions=conditions, for_use=for_use,
+                           origin_guard=origin_guard)
             if not match:
                 raise ValueError("previous match missing; restart from the first page")
-            boundary = match[0]
+            boundary = match.rank
 
     def candidates():
         for packet in packets:
-            match = _match(packet, focus, terms, version, conditions=conditions, for_use=for_use)
-            if match and (boundary is None or match[0] < boundary):
+            match = _match(packet, focus, terms, version, conditions=conditions, for_use=for_use,
+                           origin_guard=origin_guard)
+            if match and (boundary is None or match.rank < boundary):
                 result["omitted_tasks"] += 1
                 yield match
 
-    ranked = nlargest(limit, candidates(), key=lambda item: item[0])
+    ranked = nlargest(limit, candidates(), key=lambda item: item.rank)
     if require_match:
         result["match_status"] = "matched" if ranked else "insufficient"
         if not ranked:
             result["match_reason"] = "Недостаточно значимых совпадений с запросом."
+    if explain and not ranked:
+        result["explanation"] = {"reason": "weak_or_no_match"}
 
     def render(capacity: int) -> dict:
         page = {**result, "matches": []}
@@ -507,7 +471,8 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
             # Резервируем место под маркер ровно той же длины до отбора карточек.
             page["next_page"] = _PAGE_PLACEHOLDER
         for match in ranked:
-            card = _card(match, version, conditions, capacity - _size(page) - 1, for_use, origin_guard, evidence_mode)
+            card = _card(match, version, conditions, capacity - _size(page) - 1, for_use,
+                         origin_guard, evidence_mode, explain)
             if card is None:
                 break
             page["matches"].append(card)

@@ -87,6 +87,8 @@ def parser() -> argparse.ArgumentParser:
     step.add_argument("--cursor")
     step.add_argument("--ignore-case", action="store_true")
     step.add_argument("--full-scan", action="store_true")
+    step.add_argument("--target-only", action="store_true",
+                      help="показать только адресные выводы, их предпосылки и обязательные предупреждения")
     contracts = sub.add_parser("contracts", help="просмотр и регистрация проекций JS/TS на OpenAPI")
     contracts.add_argument("root", type=Path)
     contracts.add_argument("--targets", type=Path, required=True, help="JSON точек входа")
@@ -109,6 +111,8 @@ def parser() -> argparse.ArgumentParser:
     ctx.add_argument("--full-scan", action="store_true", help="обойти индекс и прочитать журнал")
     ctx.add_argument("--for-use", action="store_true",
                      help="для применения: скрыть тексты неприменимых выводов и непроверенные заметки")
+    for search in (ctx, recall, step):
+        search.add_argument("--explain", action="store_true", help="показать критерии выбора и причину отказа")
     for search in (ctx, recall):
         search.add_argument("--fit-compact", action="store_true", help="добрать записи в бюджет компактного JSON")
         search.add_argument("--share-sources", action="store_true",
@@ -400,7 +404,8 @@ def execute(args: argparse.Namespace) -> dict | None:
             return store.recall(args.query, version=args.version, conditions=args.conditions,
                                 fit_compact=args.fit_compact, share_sources=args.share_sources,
                                 limit=args.limit, include_archive=not args.no_archive, evidence_mode=args.evidence_mode,
-                                require_origin=args.require_origin, require_match=args.require_match, page=args.page)
+                                require_origin=args.require_origin, require_match=args.require_match, page=args.page,
+                                explain=args.explain)
         if cmd == "withdraw-note":
             return store.withdraw_note(args.task, expected_revision=args.rev, reason=args.reason)
         if cmd in ("remember", "correct-note"):
@@ -431,14 +436,14 @@ def execute(args: argparse.Namespace) -> dict | None:
     if cmd == "next-step":
         return store.next_step(ws, query=args.query, version=args.version, conditions=args.conditions,
                                max_bytes=args.max_bytes, cursor=args.cursor, case_sensitive=not args.ignore_case,
-                               full_scan=args.full_scan)
+                               full_scan=args.full_scan, explain=args.explain, target_only=args.target_only)
     if cmd == "context":
         context = store.context(args.query, ws, task_id=args.task, version=args.version, conditions=args.conditions,
                                 limit=args.limit, max_bytes=args.max_bytes, since=args.since,
                                 semantic=project_cli.semantic(args), full_scan=args.full_scan, for_use=args.for_use,
                                 fit_compact=args.fit_compact, share_sources=args.share_sources,
                                 page=args.page, evidence_mode=args.evidence_mode,
-                                require_origin=args.require_origin, require_match=args.require_match)
+                                require_origin=args.require_origin, require_match=args.require_match, explain=args.explain)
         return compact_context(context) if args.compact and not (args.fit_compact or args.share_sources) else context
     if cmd == "task-diff":
         return store.task_diff(args.task, ws, from_revision=args.from_revision, to_revision=args.to_revision,

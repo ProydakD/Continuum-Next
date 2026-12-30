@@ -10,11 +10,10 @@ from heapq import nlargest
 from pathlib import Path
 
 from . import rules
-from .applicability import measured_sources
-from .context import SnapshotKey, _address_rank, _match, _target_rank, assemble
+from .context import SnapshotKey, _match, assemble
 from .freshness import IDENTITY, UNUSABLE
 from .ledger import CORRECTION_PREFIX, REPLACEMENT_PREFIX, canonical
-from .search import Query, _keys, document, explicit_name, single_name, source_spellings, source_token
+from .search import Query, document, explicit_name, source_token
 
 Read = Callable[[str], dict]
 _TRACKED = ("events", "search_snapshots", "search_terms")
@@ -253,11 +252,8 @@ def _corrected(conn: sqlite3.Connection, workspace: str, hits: dict) -> set[str]
     return corrected
 
 
-def _ranked(conn: sqlite3.Connection, workspace: str, query: Query, focus: dict | None,
-            version: str | None, limit: int, read: Read, after: str | None,
-            refresh: set[str], *, step_rank: Callable | None = None, conditions: str | None = None,
-            for_use: bool = False) -> tuple[list[str], int]:
-    """Читаем первые limit снимков и точные источники; изменчивые проекции сопоставляем напрямую."""
+def _postings(conn, workspace, query, focus, version, read, refresh, *, for_use):
+    """Фильтр по индексу без отсечения: применимость проверяется на проекции задачи."""
     links = set()
     if focus:
         links.update(("task:" + focus["id"], "link:" + focus["id"]))
@@ -281,7 +277,7 @@ def _ranked(conn: sqlite3.Connection, workspace: str, query: Query, focus: dict 
                 continue
             # В индексе метка общая для свидетельств и попыток. Одна попытка
             # без такого свидетельства не получает приоритета точного пути.
-            if token == query.path_token and not any(
+            if not for_use and token == query.path_token and not any(
                     source_token(obs["source"]) == token for obs in read(key)["evidence"]):
                 continue
             if key not in hits:
@@ -305,13 +301,18 @@ def _ranked(conn: sqlite3.Connection, workspace: str, query: Query, focus: dict 
             same = version is not None and version == task.get("version")
             hits[key] = (found, found & titles, same, task["updated_seq"])
 
-    step_scores = {}
     if query.require_match:
         # Отбор до границы страницы, limit и подсчёта пропусков. Фокус
         # и прямые связи добавлены по адресу, а не по сходству с текстом.
         for key in list(hits):
             found = hits[key][0]
             if not links.isdisjoint(found):
+                continue
+            if for_use:
+                # Кандидат-вариант может требовать целого упоминания, расширение
+                # может быть отдельным словом. Уточняем оба в _match при чтении.
+                if not query.check_variant(found) and not query.matches(found, scores.get(key)):
+                    del hits[key]
                 continue
             packet = None
             if query.check_variant(found) or (query.suffix and (key in refresh or conn.execute(
@@ -321,30 +322,25 @@ def _ranked(conn: sqlite3.Connection, workspace: str, query: Query, focus: dict 
                 packet = read(key)
             if not query.matches(found, scores.get(key), packet):
                 del hits[key]
-            elif step_rank:
-                target = step_rank(packet or read(key))
-                if target is None:
-                    del hits[key]
-                else:
-                    step_scores[key] = target
+    return hits, links, scores
 
-    superseded = set() if step_rank else _corrected(conn, workspace, hits)
-    title_tokens = _keys(query.query, query=True) if for_use and query.query else set()
+
+def _ranked(conn: sqlite3.Connection, workspace: str, query: Query, focus: dict | None,
+            version: str | None, limit: int, read: Read, after: str | None,
+            refresh: set[str]) -> tuple[list[str], int]:
+    """В информационном режиме отбор не зависит от применимости."""
+    hits, links, scores = _postings(conn, workspace, query, focus, version, read, refresh, for_use=False)
+
+    superseded = _corrected(conn, workspace, hits)
 
     def rank(key: str):
-        if step_rank:
-            return step_scores[key]
         found, title, same, seq = hits[key]
         if focus and key == focus["id"]:
             relation = "focus"
         else:
             relation = "search" if links.isdisjoint(found) else "linked"
-        address = ()
-        if (for_use and relation == "search" and query.query
-                and (query.qualified or title_tokens <= title or query.path_token in found or "id:" + query.query in found)):
-            address = _address_rank(read(key), query, version, conditions)
         return query.rank(relation, same, found, title, seq, scores.get(key),
-                          superseded=key in superseded, address=address)
+                          superseded=key in superseded)
 
     if after is None:
         top = nlargest(limit, hits, key=rank)
@@ -366,90 +362,67 @@ def _ranked(conn: sqlite3.Connection, workspace: str, query: Query, focus: dict 
     return top, count - len(top)
 
 
-def step_evidence(packet, query, case_sensitive, *, terms=None):
-    """Один и тот же адрес для ранжирования и проверки выбранного тезиса."""
-    if "/" in query or "\\" in query:
-        forms = source_spellings(query, case_sensitive)
-        matches = []
-        for obs in packet["evidence"]:
-            name = obs["source"]
-            if name in forms:
-                matches.append((forms[name], obs))
-            elif not case_sensitive and name.casefold() in forms:
-                matches.append((0, obs))
-        best = max((level for level, _ in matches), default=-1)
-        return best, [obs for level, obs in matches if level == best]
-    if single_name(query):
-        terms = terms or Query(query, None, True, require_match=True)
-        if terms.qualified:
-            return terms.qualified_evidence(packet)
-        direct = [obs for obs in packet["evidence"] if obs["source"] == query]
-        if direct:
-            return 2, direct
-        return 0, terms.named_evidence(packet)
-    return 0, []
+def _loader(conn, workspace, read, refresh, guard, *, indexed):
+    @lru_cache(maxsize=20 if indexed else 0)
+    def load(key: str) -> dict:
+        if indexed and not (refresh and key in refresh):
+            packet = _snapshot(conn, workspace, key)
+            # У старого клиента в снимке может быть только отзыв. Сверяем адрес по журналу.
+            if "superseded_by" not in packet["task"] and any(
+                    row["id"] == "note" and row["withdrawal"] for row in packet["claims"]):
+                packet = read(key)
+        else:
+            packet = read(key)
+        if guard:
+            guard(packet)
+        return packet
+
+    return load
 
 
-def step_matches(conn, workspace, read, *, query, version, conditions, signals, case_sensitive, full_scan, refresh,
-                 encoder_dir=None, limit=1):
-    """Поиск без ID для next_step. Не строим и не обрезаем полные карточки до выбора задачи."""
-    indexed = not full_scan and _ready(conn, workspace)
-    measured = measured_sources(signals)
-    terms = None
-
-    def address_rank(packet):
-        task = packet["task"]
-        if task.get("rule", {}).get("retired"):
-            return None
-        level, observations = step_evidence(packet, query, case_sensitive, terms=terms)
-        if level < 0:  # В индексе те же термы могут принадлежать попытке или ID.
-            return None
-        if observations and any(row["state"] == "supported" for row in packet["claims"]):
-            withdrawn = {row["id"] for row in packet["claims"] if row["withdrawal"]}
-            if all(obs["withdrawal"] or obs["claim"] in withdrawn for obs in observations):
-                # Отозванный адрес не должен приводить к use по соседнему основанию.
-                return None
-        target = _target_rank(packet, observations, measured, version, conditions)
-        return level, target, "superseded_by" not in task, task["updated_seq"]
-
-    if "/" in query or "\\" in query:
-        forms = source_spellings(query, case_sensitive)
-        if indexed:
-            tokens = {"id:" + name for name in forms}
+def step_matches(conn, workspace, read, *, query, version, conditions, case_sensitive, full_scan, refresh,
+                 guard, origin_guard, encoder_dir=None):
+    """Тот же выбор на снимке, что в context для применения. Для пути нужен полный адрес."""
+    def select(indexed):
+        load = _loader(conn, workspace, read, refresh, guard, indexed=indexed)
+        literal = "/" in query or "\\" in query or explicit_name(query)
+        terms = Query(query, None, True, encoder_dir=None if literal else encoder_dir, full_scan=full_scan,
+                      require_match=True, for_use=True, case_sensitive=case_sensitive)
+        if not indexed:
+            ids = _task_ids(conn, workspace)
+            if terms.vectors:
+                terms.vectors.from_packets(load(key) for key in ids)
+        elif terms.paths:
+            tokens = {"id:" + name for name in terms.paths}
             if not case_sensitive:
-                tokens.update("fold:" + name.casefold() for name in forms)
+                tokens.update("fold:" + name.casefold() for name in terms.paths)
             placeholders = ",".join("?" for _ in tokens)
             ids = (row[0] for row in conn.execute(
                 f"SELECT DISTINCT task_id FROM search_terms WHERE workspace=? AND token IN ({placeholders})",
                 (workspace, *tokens)))
         else:
-            ids = _task_ids(conn, workspace)
+            ids, _, _ = _postings(conn, workspace, terms, None, version, load, refresh, for_use=True)
+        best = None
+        count = 0
+        for key in ids:
+            packet = load(key)
+            if terms.paths and not terms.path_evidence(packet)[1]:
+                continue
+            match = _match(packet, None, terms, version, conditions=conditions, for_use=True,
+                           origin_guard=origin_guard)
+            if not match:
+                continue
+            count += 1
+            if best is None or match.rank > best.rank:
+                best = match
+        return best, max(0, count - 1), terms.vectors.info if terms.vectors else None
 
-        rank = address_rank
-        encoder = None
-    else:
-        explicit = explicit_name(query)
-        terms = Query(query, None, True, encoder_dir=None if explicit else encoder_dir,
-                      full_scan=full_scan, require_match=True)
-        encoder = terms.vectors.info if terms.vectors else None
-
-        step_rank = address_rank if single_name(query) else None
-        if indexed:
-            top, omitted = _ranked(conn, workspace, terms, None, version, limit, read, None, refresh,
-                                   step_rank=step_rank, conditions=conditions, for_use=True)
-            return top, omitted, encoder
-        ids = _task_ids(conn, workspace)
-        if terms.vectors:
-            terms.vectors.from_packets(read(key) for key in ids)
-
-        def rank(packet):
-            match = _match(packet, None, terms, version, conditions=conditions, for_use=not step_rank)
-            if match:
-                return step_rank(packet) if step_rank else match[0]
-
-    scores = {key: score for key in ids if (score := rank(read(key))) is not None}
-    top = nlargest(limit, scores, key=scores.get)
-    return top, len(scores) - len(top), encoder
+    if not full_scan and _ready(conn, workspace):
+        try:
+            return select(True)
+        except _InvalidSnapshot:
+            pass
+    return select(False)
 
 
 def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str | None, task_id: str | None,
@@ -459,7 +432,8 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
             guard: Callable[[dict], None] | None = None, for_use: bool = False, fit_compact: bool = False,
             share_sources: bool = False,
             page: str | None = None, snapshot_key: SnapshotKey | None = None,
-            origin_guard: Callable | None = None, require_match: bool = False, evidence_mode: str = "full") -> dict:
+            origin_guard: Callable | None = None, require_match: bool = False, evidence_mode: str = "full",
+            explain: bool = False) -> dict:
     if type(full_scan) is not bool:
         raise ValueError("full_scan must be boolean")
     if type(for_use) is not bool:
@@ -469,20 +443,7 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
     cursor = _cursor(conn, workspace)
 
     def render(indexed: bool) -> dict:
-        @lru_cache(maxsize=20 if indexed else 0)
-        def load(key: str) -> dict:
-            if indexed and not (refresh and key in refresh):
-                packet = _snapshot(conn, workspace, key)
-                # У старого клиента в снимке может быть только отзыв. Сверяем адрес по журналу.
-                if "superseded_by" not in packet["task"] and any(
-                        row["id"] == "note" and row["withdrawal"] for row in packet["claims"]):
-                    packet = read(key)
-            else:
-                packet = read(key)
-            if guard:
-                guard(packet)
-            return packet
-
+        load = _loader(conn, workspace, read, refresh, guard, indexed=indexed)
         pinned = load(task_id) if task_id is not None else None
         focus = pinned["task"] if pinned else None
 
@@ -504,8 +465,14 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
                     # громоздких пакетов в памяти для вычисления общего порога.
                     terms.vectors.from_packets(packets(ids))
                 return packets(ids), 0, load(after) if after is not None else None
-            ids, omitted = _ranked(conn, workspace, terms, focus, effective_version, limit, load, after,
-                                   refresh or set(), conditions=effective_conditions, for_use=for_use)
+            if for_use:
+                hits, _, _ = _postings(conn, workspace, terms, focus, effective_version, load,
+                                       refresh or set(), for_use=True)
+                if after is not None and after not in hits:
+                    raise _InvalidSnapshot
+                return packets(hits), 0, load(after) if after is not None else None
+            ids, omitted = _ranked(conn, workspace, terms, focus, effective_version, limit, load,
+                                   after, refresh or set())
             return packets(ids), omitted, None
 
         return assemble((), workspace=workspace,
@@ -514,7 +481,8 @@ def context(conn: sqlite3.Connection, workspace: str, read: Read, *, query: str 
                         encoder_dir=encoder_dir, full_scan=full_scan, for_use=for_use,
                         shortlist=shortlist, fit_compact=fit_compact, share_sources=share_sources,
                         page=page, snapshot_key=snapshot_key,
-                        origin_guard=origin_guard, require_match=require_match, evidence_mode=evidence_mode)
+                        origin_guard=origin_guard, require_match=require_match, evidence_mode=evidence_mode,
+                        explain=explain)
 
     if not full_scan and _ready(conn, workspace):
         try:

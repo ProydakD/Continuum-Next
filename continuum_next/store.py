@@ -827,13 +827,14 @@ class Store:
                 full_scan: bool = False, for_use: bool = False, fit_compact: bool = False,
                 page: str | None = None, strict: bool = False, require_origin: bool = False,
                 require_match: bool = False, evidence_mode: str = "full", share_sources: bool = False,
-                _encoder_warnings: list[str] | None = None) -> dict:
+                explain: bool = False, _encoder_warnings: list[str] | None = None) -> dict:
         """Срез из одной транзакции. Внешние локальные сверки — только с явным манифестом."""
         workspace = self._validate_workspace(workspace)
         strict = applicability.flag(strict) or self.strict
         applicability.flag(require_origin, "require_origin")
         applicability.flag(require_match, "require_match")
         applicability.flag(share_sources, "share_sources")
+        applicability.flag(explain, "explain")
         signals = self._observe()
         with self._tx() as conn:
             def guard(packet):
@@ -871,7 +872,7 @@ class Store:
                     refresh=refresh, notices=notices, snapshot_key=snapshot_key, encoder_dir=encoder_dir,
                     guard=guard, origin_guard=check_origin, require_match=require_match,
                     for_use=for_use, fit_compact=fit_compact, share_sources=share_sources,
-                    page=page, evidence_mode=evidence_mode)
+                    page=page, evidence_mode=evidence_mode, explain=explain)
 
             # Только recall разрешает резервный поиск в том же снимке.
             try:
@@ -896,12 +897,12 @@ class Store:
 
     def next_step(self, workspace: str = "lab", *, query: str, version: str, conditions: str,
                   max_bytes: int = 4096, cursor: str | None = None, case_sensitive: bool = True,
-                  full_scan: bool = False) -> dict:
+                  full_scan: bool = False, explain: bool = False, target_only: bool = False) -> dict:
         from .next_step import next_step
 
         return next_step(self, self._validate_workspace(workspace), query=query, version=version,
                          conditions=conditions, max_bytes=max_bytes, cursor=cursor,
-                         case_sensitive=case_sensitive, full_scan=full_scan)
+                         case_sensitive=case_sensitive, full_scan=full_scan, explain=explain, target_only=target_only)
 
     def brief(self, task_id: str, workspace: str = "lab", *, version=None, conditions=None,
               strict=False, max_bytes=8192, require_origin: bool = False) -> dict:

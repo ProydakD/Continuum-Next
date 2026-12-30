@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from hashlib import sha256
 from pathlib import Path
+from unittest.mock import patch
 
 from continuum_next import Store
 from continuum_next.ledger import canonical, require_complete_handoff
@@ -158,6 +159,17 @@ class NextStep(unittest.TestCase):
         full = self.both(max_bytes=8192)
         self.assertEqual(full["warnings"][0]["reasons"], ["missing_required"])
         self.assertEqual(full["next_check"]["claim"], "missing")
+
+    def test_one_page_and_delta_skip_reading_all_task_heads(self):
+        self.record(SOURCE, extra=[
+            dict(kind="claim", id="second", text="another answer"),
+            dict(kind="evidence", id="other", claim="second", stance="supports", text="another measurement",
+                 source=SOURCE, conditions="dev", version="meter")])
+        with patch("continuum_next.next_step._workspace_heads", side_effect=AssertionError):
+            first = self.both()
+            self.assertEqual(len(first["decisions"]), 2)
+            self.assertIsNone(first["next_page"])
+            self.assertEqual(self.both(cursor=first["cursor"])["delta"]["mode"], "unchanged")
 
     def test_pages_advance_and_changes_invalidate_page_but_not_delta(self):
         key = self.record(SOURCE, extra=self.entries(12))

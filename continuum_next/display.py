@@ -63,6 +63,11 @@ def render_brief(result: dict) -> str:
     return "\n".join(lines)
 
 
+def _render_explanation(explanation: dict) -> str:
+    details = [explanation.get(key) for key in ("match", "claim", "evidence", "reason")]
+    return "Основание выбора · " + " · ".join(item for item in details if item)
+
+
 def render_next_step(result: dict) -> str:
     lines = [f"Проверка шага · {result['version']} · {result['conditions']}"]
     task = result["task"]
@@ -70,6 +75,8 @@ def render_next_step(result: dict) -> str:
         lines.append("Уточните запрос · " + result["match_reason"])
     else:
         lines.append(f"История передачи · show {task['task_id']} --at {task['revision']}")
+        if explanation := result.get("explanation"):
+            lines.append(_render_explanation(explanation))
     changes = {row["reason"]: True for row in result["warnings"] if "reason" in row}
     lines.extend(render_checkpoint(changes))
     for row in result["warnings"]:
@@ -173,10 +180,14 @@ def render_context(result: dict) -> str:
         lines.append("Справка неполная. Проверьте show на указанной ревизии или увеличьте --max-bytes / --limit.")
     if not result["matches"]:
         lines.append("Задачи не найдены." if not result["omitted_tasks"] else "Недостаточно места для карточки.")
+        if result.get("explanation"):
+            lines.append("Причина отбора · " + result["explanation"]["reason"])
     for card in result["matches"]:
         lines.append(f"\n{card.get('title', 'Задача')} · {card['relation']} · {card['status']} · "
                      f"версия задачи {card['version'] or 'не задана'} ({card['version_fit']})")
         lines.append(f"{card['task_id']} · ревизия {card['revision']}")
+        if explanation := card.get("explanation"):
+            lines.append(_render_explanation(explanation))
         if "superseded_by" in card:
             lines.append("Заметка отозвана. Проверьте замену: " + card["superseded_by"])
         if card.get("required_conclusions"):

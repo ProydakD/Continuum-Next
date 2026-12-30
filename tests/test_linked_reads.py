@@ -171,8 +171,8 @@ class LinkedReads(unittest.TestCase):
              ["rule-trace", key, "--rev", "1", "--max-bytes", "1024"]),
             ("context", dict(query="Thermostat", for_use=True, share_sources=True),
              ["context", "Thermostat", "--for-use", "--share-sources"]),
-            ("recall", dict(query="Thermostat", share_sources=True, fit_compact=True, include_archive=False),
-             ["recall", "Thermostat", "--no-archive", "--share-sources", "--fit-compact"]),
+            ("recall", dict(query="Thermostat", share_sources=True, fit_compact=True, include_archive=False, explain=True),
+             ["recall", "Thermostat", "--no-archive", "--share-sources", "--fit-compact", "--explain"]),
         ]
         server = StdioServerParameters(command=sys.executable, args=[
             "-B", "-m", "continuum_next", "--auto", "--home", str(self.profile), "--strict", "serve"],
