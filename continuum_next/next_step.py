@@ -6,11 +6,13 @@ from hashlib import sha256
 import re
 
 from . import impact, search_index
-from .applicability import evaluate, flag
+from .applicability import flag
+from .context import search_decisions
 from .freshness import UNUSABLE
 from .ledger import canonical, require_text
 from .lineage import origin_guard
 from .planning import attempt_history
+from .search import _qualified_name
 from .store import _workspace_heads
 
 
@@ -218,7 +220,9 @@ def next_step(store, workspace, *, query: str, version: str, conditions: str, ma
             result["watch_digest"] = notices["digest"]
 
         def read(key):
-            return store._packet(conn, workspace, key, pending)
+            packet = store._packet(conn, workspace, key, pending)
+            packet.update(_strict=True, _signals=signals)
+            return packet
 
         top, omitted, encoder = search_index.step_matches(
             conn, workspace, read, query=query, version=version, conditions=conditions, signals=signals,
@@ -230,11 +234,8 @@ def next_step(store, workspace, *, query: str, version: str, conditions: str, ma
             packet = read(top[0])
             store._restrict_context(conn, packet, signals)
             _, evidence = search_index.step_evidence(packet, query, case_sensitive)
-            addressed = defaultdict(set)
-            for obs in evidence:
-                addressed[obs["claim"]].add(obs["id"])
-            rows = evaluate(packet, version=version, conditions=conditions, strict=True, signals=signals,
-                            addressed=addressed)
+            rows = search_decisions(packet, evidence, qualified=bool(_qualified_name(query)),
+                                    version=version, conditions=conditions, strict=True, signals=signals)
             guard = origin_guard(store, conn, version=version, conditions=conditions,
                                  strict=True, signals=signals, pending=pending)
             guard(packet, rows)

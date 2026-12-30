@@ -10,12 +10,12 @@ import re
 from typing import Callable, Iterable
 
 from .compact import compact_context
-from .applicability import evaluate
+from .applicability import evaluate, measured_sources, observation_target, project_version
 from .ledger import canonical, require_text
 from .planning import attempt_history
 from .search import Query, attempt_keys, document
 
-Shortlist = Callable[[Query, str | None, str | None], tuple[Iterable[dict], int, dict | None]]
+Shortlist = Callable[[Query, str | None, str | None, str | None], tuple[Iterable[dict], int, dict | None]]
 SnapshotKey = str | Callable[[], str]
 
 
@@ -38,7 +38,73 @@ def _fields(row: dict, *names: str) -> dict:
     return {name: row[name] for name in names if name in row and row[name] is not None}
 
 
-def _match(packet: dict, focus: dict | None, terms: Query, version: str | None):
+def _target_rank(packet, evidence, measured, version, conditions, *, strict=True):
+    """Координаты одного адресного замера, а не разрешение на применение тезиса."""
+    task = packet["task"]
+    claims = {row["id"]: row for row in packet["claims"]}
+    current = [obs for obs in evidence if not claims[obs["claim"]]["withdrawal"]]
+    if not current:
+        withdrawn = bool(evidence) or (bool(claims) and all(row["withdrawal"] for row in claims.values()))
+        return not withdrawn, False, task.get("version") == version
+    live = [obs for obs in current if not obs["withdrawal"]]
+    same = False
+    # Отзыв одного замера живого тезиса, устаревание и опровержение остаются
+    # предупреждениями по своей паре. Полный отзыв тезиса обработан выше.
+    for obs in live or current:
+        target, _ = observation_target(task, claims[obs["claim"]], obs, measured,
+                                       version=version, conditions=conditions, strict=strict)
+        if target is not None:
+            return True, True, True
+        same |= project_version(task, obs) == version
+    return True, False, same
+
+
+def _address(packet, terms):
+    if terms.qualified:
+        return terms.qualified_evidence(packet)
+    if terms.query:
+        direct = [obs for obs in packet["evidence"] if obs["source"] == terms.query]
+        if direct:
+            return 2, direct
+        if packet["task"]["title"] == terms.query:
+            return 1, packet["evidence"]
+    return 0, []
+
+
+def _address_rank(packet, terms, version, conditions):
+    level, observations = _address(packet, terms)
+    if not level:
+        return ()
+    target = _target_rank(packet, observations, measured_sources(packet.get("_signals", ())), version,
+                          conditions, strict=packet.get("_strict", False))
+    return level, target
+
+
+def search_decisions(packet, observations, *, qualified, version, conditions, strict, signals):
+    """Проверяем адресные замеры до ограничения выдачи тезисами запрошенного метода."""
+    addressed = defaultdict(set)
+    for obs in observations:
+        addressed[obs["claim"]].add(obs["id"])
+    decisions = evaluate(packet, version=version, conditions=conditions, strict=strict, signals=signals,
+                         addressed=addressed)
+    if qualified:
+        # Общая предпосылка двух методов не связывает сами методы. Сохраняем
+        # причины и пути зависимых предупреждений, но не соседние разрешения.
+        required = set(addressed)
+        for claim in reversed(packet["claims"]):
+            key = claim["id"]
+            if key in required:
+                required.update(claim["requires"])
+                continue
+            row = decisions[key]
+            row.update(usable=False, reasons=row["reasons"] or ["no_matching_observation"])
+            row["active"].clear()
+            row["targets"].clear()
+    return decisions
+
+
+def _match(packet: dict, focus: dict | None, terms: Query, version: str | None, *,
+           conditions: str | None = None, for_use: bool = False):
     task = packet["task"]
     if focus and task["id"] == focus["id"]:
         relation = "focus"
@@ -60,8 +126,9 @@ def _match(packet: dict, focus: dict | None, terms: Query, version: str | None):
         fit = "unknown"
     else:
         fit = "same" if task["version"] == version else "different"
+    address = _address_rank(packet, terms, version, conditions) if for_use and relation == "search" else ()
     rank = terms.rank(relation, fit == "same", keys, title, task["updated_seq"], similarity,
-                      superseded="superseded_by" in task)
+                      superseded="superseded_by" in task, address=address)
     return rank, packet, relation, fit, claim_hits, terms, similarity
 
 
@@ -86,8 +153,10 @@ def _changes(packet: dict) -> dict:
 
 
 def _claim_rows(packet: dict, version: str | None, conditions: str | None, for_use: bool, *, evidence_mode: str,
-                strict: bool = False, signals=(), origin_guard: Callable | None = None) -> dict:
-    decisions = evaluate(packet, version=version, conditions=conditions, strict=strict, signals=signals)
+                strict: bool = False, signals=(), origin_guard: Callable | None = None, terms: Query | None = None) -> dict:
+    observations = _address(packet, terms)[1] if terms else ()
+    decisions = search_decisions(packet, observations, qualified=bool(terms and terms.qualified),
+                                 version=version, conditions=conditions, strict=strict, signals=signals)
     if origin_guard is not None:
         origin_guard(packet, decisions)
     evidence = defaultdict(list)
@@ -188,6 +257,7 @@ def _card(match: tuple, version: str | None, conditions: str | None, budget: int
     _, packet, relation, fit, hits, terms, similarity = match
     task = packet["task"]
     rows = _claim_rows(packet, version, conditions, for_use, evidence_mode=evidence_mode,
+                       terms=terms if for_use and relation == "search" else None,
                        strict=packet.get("_strict", False), signals=packet.get("_signals", ()), origin_guard=origin_guard)
     attempts = [] if for_use else _attempts(packet, version, conditions, terms)
     card = {"task_id": task["id"], "title": task["title"], "revision": task["revision"], "head": task["head"],
@@ -391,7 +461,7 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
         @cache
         def criteria() -> str:
             snapshot = snapshot_key() if callable(snapshot_key) else snapshot_key
-            payload = ["search-page/1", header, query, semantic, terms.terms, snapshot]
+            payload = ["search-page/2", header, query, semantic, terms.terms, snapshot]
             if terms.qualified and terms.qualified != query:
                 # Прежний клиент для такого же набора токенов допускал совпадения по частям.
                 payload.append(terms.qualified)
@@ -411,16 +481,16 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
         raise ValueError("max_bytes too small for version and conditions")
     boundary = None
     if shortlist:
-        packets, result["omitted_tasks"], previous = shortlist(terms, version, after)
+        packets, result["omitted_tasks"], previous = shortlist(terms, version, conditions, after)
         if previous is not None:
-            match = _match(previous, focus, terms, version)
+            match = _match(previous, focus, terms, version, conditions=conditions, for_use=for_use)
             if not match:
                 raise ValueError("previous match missing; restart from the first page")
             boundary = match[0]
 
     def candidates():
         for packet in packets:
-            match = _match(packet, focus, terms, version)
+            match = _match(packet, focus, terms, version, conditions=conditions, for_use=for_use)
             if match and (boundary is None or match[0] < boundary):
                 result["omitted_tasks"] += 1
                 yield match

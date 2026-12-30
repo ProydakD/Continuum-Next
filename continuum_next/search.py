@@ -10,9 +10,12 @@ from pathlib import Path
 from .ledger import canonical, require_text
 
 _WORD = re.compile(r"[^\W_]+", re.UNICODE)
-_NAME = re.compile(r"(?<![\w-])[a-zA-Z][a-zA-Z0-9_-]*(?![\w-])")
+_NAME = re.compile(r"(?<![\w$-])[a-zA-Z][a-zA-Z0-9_-]*(?![\w$-])")
 # Начинать только с границы. Иначе поиск кода в одном длинном слове квадратичен.
-_CODE = re.compile(r"(?<![^\W_])[^\W_]+(?:[.:_-]+[^\W_]+)+", re.UNICODE)
+# $ и _ входят в компонент целиком, включая оба его края.
+_CODE = re.compile(r"(?<![\w$])(?:[\w$]+(?:[.:-]+[\w$]+)+|[^\W_]*[$_][\w$]*)")
+_INNER_SEPARATOR = re.compile(r"(?<=[a-z0-9])[_-](?=[a-z0-9])")
+_SCRIPT_EXTENSION = re.compile(r"\.(?:[cm]?[jt]s|[jt]sx)$", re.IGNORECASE)
 _STOP = frozenset("и на по для как что это при или где почему проверь the a for of is and or to in".split())
 # Не меняем словарь индекса и ранжирование обычного поиска.
 _FUNCTION_WORDS = _STOP | frozenset("""
@@ -68,6 +71,11 @@ def _name_parts(token: str) -> list[str]:
     return [p.casefold() for p in parts]
 
 
+def _variant_key(code: str) -> str:
+    # Только ключ кандидата. Границы слов в camelCase сверяем по исходному упоминанию.
+    return "symbol:" + _INNER_SEPARATOR.sub("", code.casefold())
+
+
 def _keys(*parts: str, query: bool = False) -> set[str]:
     raw = " ".join(parts)
     text = raw.casefold()
@@ -75,16 +83,17 @@ def _keys(*parts: str, query: bool = False) -> set[str]:
     codes = set(_CODE.findall(text))
     # client.refresh_token и refresh_token.json содержат целое имя;
     # внутри самого refresh_token_extra подстроки не выделяем.
-    qualified = {part for code in codes if "." in code or ":" in code
-                 for part in re.split(r"[.:]+", code) if _CODE.fullmatch(part)}
-    camel = set()
+    qualified = {code for code in codes if "." in code or ":" in code}
+    components = {part for code in qualified for part in re.split(r"[.:]+", code) if _CODE.fullmatch(part)}
+    variants = set()
     if not query:
+        variants.update(_variant_key(code) for code in qualified)
         for name in _NAME.findall(raw):
             if (len(name) <= 128 and name.isalnum() and name != name.lower()
                     and (pieces := _name_parts(name))):
-                camel.add("camel:" + "_".join(pieces))
+                variants.add("camel:" + "_".join(pieces))
     return ({"word:" + w for w in words} | {_root(w) for w in words}
-            | {"code:" + code for code in codes | qualified} | camel)
+            | {"code:" + code for code in codes | components} | variants)
 
 
 def _identifiers(*parts: str) -> set[str]:
@@ -216,6 +225,7 @@ class Query:
 
     def __init__(self, query: str | None, focus: dict | None, semantic: bool | list[list[str]], *,
                  encoder_dir: str | Path | None = None, full_scan: bool = False, require_match: bool = False):
+        self.query = query
         text = query if query else (focus["title"] + " " + focus["objective"] if focus else "")
         self.terms: dict[str, tuple[str, int]] = {}
         for key in sorted(_keys(text, query=True)):
@@ -267,7 +277,6 @@ class Query:
             if len(slots) == 1:
                 self.terms[alias] = (next(iter(slots)), 2)
         self.explicit_names: set[str] = set()
-        self._variants: set[str] = set()
         if query and semantic is not False:
             # Нормализуем только вариант имени, не исходный адрес источника или границы строк.
             if len(query) <= 128:
@@ -280,6 +289,10 @@ class Query:
         # Имя с владельцем — адрес даже в обычном context. Не склеиваем
         # владельца и метод из разных упоминаний, полей или строк.
         self.qualified = _qualified_name(query) if query else None
+        self._variant = None
+        if self.qualified and semantic is not False:
+            self._variant = _variant_key(self.qualified)
+            self.terms[self._variant] = (self._variant, 3)
         self.require_match = require_match or self.qualified is not None
         self.suffix = None
         if self.require_match:
@@ -304,7 +317,6 @@ class Query:
             # Только целое составное имя, не его отдельные части или синонимы.
             self.explicit_names.add(name)
             self.explicit_names.update(forms)
-            self._variants.update(forms.keys() - {name})
         for term, weight in forms.items():
             previous = self.terms.get(term)
             if previous is None or (previous[0] == slot and previous[1] < weight):
@@ -366,29 +378,86 @@ class Query:
         return _keys(_CODE.sub(drop, " ".join(parts)))
 
     def check_variant(self, keys: set[str]) -> bool:
-        return bool(self.qualified and "code:" + self.qualified.casefold() not in keys
-                    and not self._variants.isdisjoint(keys))
+        return self._variant in keys and "code:" + self.qualified.casefold() not in keys
+
+    def _mention_level(self, code: str) -> int:
+        if self.qualified.casefold() == code.casefold():
+            return 2
+        if not self._variant or self._variant != _variant_key(code):
+            return 0
+        # Ключ сохраняет разделители владельцев и крайние $/_. Внутри каждой
+        # части допускаем только настоящие границы слов, а не car_pet ↔ carpet.
+        expected = re.split(r"[.:]+", self.qualified)
+        actual = re.split(r"[.:]+", code)
+        for left, right in zip(expected, actual, strict=True):
+            if left.casefold() != right.casefold():
+                parts = _name_parts(left.strip("$_"))
+                if max(len(left), len(right)) > 128 or not parts or parts != _name_parts(right.strip("$_")):
+                    return 0
+        return 1
+
+    def _mention_levels(self, *fields: str) -> set[int]:
+        # Ноль отмечает другое обращение к владельцу или методу. Постороннее
+        # свойство результата (например, typeof value.then) не задаёт адрес.
+        levels = set()
+        owner, member = re.split(r"[.:]+", self.qualified.casefold())[-2:]
+        for field in fields:
+            for match in _CODE.finditer(field):
+                code = match.group()
+                if "." not in code and ":" not in code:
+                    continue
+                if level := self._mention_level(code):
+                    levels.add(level)
+                    continue
+                other, method = re.split(r"[.:]+", code.casefold())[-2:]
+                # У файла и класса часто совпадает имя (Orders.ts и Orders.enqueue).
+                if (field.startswith("()", match.end()) or member.strip("$_") == method.strip("$_")
+                        or (owner.strip("$_") == other.strip("$_") and not _SCRIPT_EXTENSION.search(code))):
+                    levels.add(0)
+        return levels
 
     def _qualified_tokens(self, *fields: str) -> set[str]:
-        # В индексе v7 есть целые коды и варианты частей, но нет привязки
-        # camelCase к владельцу. Для варианта сверяем исходное упоминание.
-        expected = re.split(r"([.:]+)", self.qualified)
-        for field in fields:
-            for code in _CODE.findall(field):
-                actual = re.split(r"([.:]+)", code)
-                if len(actual) == len(expected) and all(
-                        a.casefold() == b.casefold() or (_identifier_forms(a) and _name_parts(a) == _name_parts(b))
-                        for a, b in zip(expected, actual)):
-                    return {"code:" + self.qualified.casefold()}
+        if any(self._mention_levels(*fields)):
+            return {"code:" + self.qualified.casefold()}
         return set()
+
+    def qualified_evidence(self, packet: dict) -> tuple[int, list[dict]]:
+        """Буквальный источник, имя без окончания, затем упоминания по одному."""
+        observations = packet["evidence"]
+        for level, source in ((4, self.query), (3, self.qualified)):
+            direct = [obs for obs in observations if obs["source"] == source]
+            if direct:
+                return level, direct
+
+        claims = {row["id"]: self._mention_levels(row["id"], row["text"], row.get("scope", ""),
+                                                   row.get("test", "")) for row in packet["claims"]}
+        named = defaultdict(list)
+        generic = []
+        for obs in observations:
+            levels = self._mention_levels(obs["id"], obs["source"], obs["text"])
+            mentioned = levels or claims[obs["claim"]]
+            if not mentioned:
+                generic.append(obs)
+            elif level := max(mentioned):
+                named[level, bool(levels)].append(obs)
+        if named:
+            best = max(named)
+            return best[0], named[best]
+        # Если метод известен только из заголовка, допустимы общие замеры
+        # этой задачи, но не замеры, явно подписанные другим методом.
+        task = packet["task"]
+        title = self._mention_levels(task["title"], task["objective"])
+        if title and 0 not in title:
+            return max(title), generic
+        return 0, []
 
     def named_evidence(self, packet: dict) -> list[dict]:
         """Для имени замера или тезиса не заимствуем среду соседнего источника."""
+        if self.qualified:
+            return self.qualified_evidence(packet)[1]
         observations = packet["evidence"]
 
         def mentioned(*fields):
-            if self.qualified:
-                return self._qualified_tokens(*fields)
             return not self.explicit_names.isdisjoint(_keys(*fields))
 
         direct = [obs for obs in observations if mentioned(obs["id"], obs["source"], obs["text"])]
@@ -421,13 +490,18 @@ class Query:
         return scores.get("id", 0), not self.explicit_names.isdisjoint(keys), len(scores), sum(scores.values())
 
     def rank(self, relation: str, same_version: bool, hits: set[str], title: set[str],
-             seq: int, similarity: float | None, *, superseded: bool = False) -> tuple:
+             seq: int, similarity: float | None, *, superseded: bool = False, address: tuple = ()) -> tuple:
         priority = {"focus": 3, "linked": 2, "search": 1}[relation]
         exact_path = relation == "search" and self.path_token in hits
+        # У точного адреса уже проверена пара самого замера. Повтор пути
+        # в заголовке не должен скрывать более свежее опровержение.
+        if address:
+            return priority, exact_path, address, not superseded, seq
         lexical = self.score(hits)
         if self.vectors is not None:
             exact, explicit, coverage, strength = lexical
             relevance = 3 * coverage + strength + 12 * (similarity or 0)
-            return priority, exact_path, exact, same_version, explicit, relevance, self.score(title), not superseded, seq
+            return (priority, exact_path, address, exact, same_version, explicit, relevance,
+                    self.score(title), not superseded, seq)
         # При равном совпадении отзыв записан позже замены, но не должен её вытеснять.
-        return priority, exact_path, same_version, lexical, self.score(title), not superseded, seq
+        return priority, exact_path, address, same_version, lexical, self.score(title), not superseded, seq

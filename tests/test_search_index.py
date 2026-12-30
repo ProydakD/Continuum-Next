@@ -109,6 +109,32 @@ class SnapshotIndex(unittest.TestCase):
         self.assertEqual(reference, self.store.context("refreshToken", semantic=True))
         self.assertEqual(before, self.store.audit())
 
+    def test_legacy_writer_cannot_leave_the_new_projection_ready(self):
+        # 2.13.0 переписывает снимок и снимает только метку с обычным ID.
+        with self.store._tx(write=True) as conn:
+            conn.execute("INSERT OR REPLACE INTO search_snapshots SELECT * FROM search_snapshots "
+                         "WHERE workspace='lab' AND task_id=?", (self.one,))
+            conn.execute("DELETE FROM search_terms WHERE workspace='lab' AND task_id=? AND token='word:экспорта'",
+                         (self.one,))
+            conn.execute("DELETE FROM search_dirty WHERE workspace='lab' AND task_id=?", (self.one,))
+        self.store.create_task("Other", "Test", "Next")
+        self.assertFalse(self.store.status()["index_ready"])
+        self.assertTrue(self.store.status("elsewhere")["index_ready"])
+        self.assertEqual(self.store.context("экспорта"), self.store.context("экспорта", full_scan=True))
+        before = self.store.audit()
+        self.store.rebuild_index(staged=True)
+        self.assertTrue(self.store.status()["index_ready"])
+        self.assertEqual(self.store.audit(), before)
+
+    def test_new_writer_invalidates_the_marker_recognized_by_old_clients(self):
+        with patch.object(search_index, "_COMPLETE", ":complete:v7"):
+            self.store.rebuild_index(staged=True)
+        self.store.create_task("Order.submit$", "Check", "Next")
+        with self.store._tx() as conn:
+            self.assertFalse(search_index._ready(conn, "lab"))
+            with patch.object(search_index, "_COMPLETE", ":complete:v7"):
+                self.assertFalse(search_index._ready(conn, "lab"))
+
     def test_change_in_title_weight_updates_order_even_if_the_word_remains(self):
         opts = dict(kind="constraint", scope="client", source="memo", version="a", conditions="dev")
         self.store.publish_rule("guard", "nebula", reason="legacy", expected_revision=0, **opts)
