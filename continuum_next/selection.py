@@ -62,8 +62,8 @@ def select_claims(packet: dict, ids: list[str], *, strict: bool = False,
         raise ValueError("specify at least one claim")
     task = packet["task"]
     if flag(joint, "joint"):
-        if task.get("rule", {}).get("origin") and origin_guard is None:
-            raise ValueError("joint selection requires a live origin check for copied rules")
+        if origin_guard is None:
+            raise ValueError("joint selection requires a live origin check via store.select")
         ids = sorted(ids)
         for_use = True
     decisions = evaluate(packet, strict=flag(strict) or joint or packet.get("strict", False), legacy_selection=not joint,

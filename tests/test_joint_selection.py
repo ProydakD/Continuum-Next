@@ -146,6 +146,16 @@ class JointSelection(unittest.TestCase):
         self.assertEqual(result["excluded"][0]["cause"], "source_identity_unknown")
         self.assertEqual(result["excluded"][1], dict(id="C", reason="joint_blocked"))
 
+    def test_historical_packet_cannot_authorize_joint_use_after_withdrawal(self):
+        task = self.prepare([claim("A"), proof("A", "prod")])
+        self.store.checkpoint_task(task, "more", "withdraw", expected_revision=3, release=False,
+                                   entries=[dict(kind="withdraw", target="A.prod", reason="obsolete")])
+        self.assert_empty(self.store.select(task, ["A"], joint=True))
+        history = self.store.handoff(task, revision=3)
+        self.assertEqual(len(select_claims(history, ["A"])["included"]), 1)
+        with self.assertRaisesRegex(ValueError, "live origin"):
+            select_claims(history, ["A"], joint=True)
+
     def test_only_support_shared_with_the_live_origin_survives(self):
         alternative = dict(proof("A", "prod"), id="alt", source="second", text="backup")
         task = self.prepare([claim("A"), proof("A", "prod"), alternative, claim("B", "A"), proof("B", "prod")])
