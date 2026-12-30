@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-import re
 import sqlite3
 import unicodedata
 from collections.abc import Callable, Iterable
@@ -24,11 +23,15 @@ class EncoderError(ValueError):
     """Поиск по словам остаётся доступен при отсутствии модели или её кэша."""
 
 
+def _has_cyrillic_letter(text: str) -> bool:
+    return any(char.isalpha() and "CYRILLIC" in unicodedata.name(char, "") for char in text)
+
+
 def _floor(directory: Path, fingerprint: str, text: str) -> float:
     # Не переносим порог англоязычного MiniLM на откалиброванную многоязычную модель.
     path = directory / "retrieval.json"
     if not path.exists():
-        return 0.67 if re.search("[А-Яа-яЁё]", text) else 0.42
+        return 0.67 if _has_cyrillic_letter(text) else 0.42
     try:
         if not path.is_file() or path.is_symlink() or path.stat().st_size > 1024:
             raise ValueError
@@ -42,8 +45,7 @@ def _floor(directory: Path, fingerprint: str, text: str) -> float:
         # Проверяем весь профиль, даже если этот запрос использует только один из порогов.
         if any(type(value) is not float or not 0.3 <= value < 1 for value in (floor, cyrillic)):
             raise ValueError
-        if cyrillic != floor and any(
-                char.isalpha() and "CYRILLIC" in unicodedata.name(char, "") for char in text):
+        if cyrillic != floor and _has_cyrillic_letter(text):
             return cyrillic
         return floor
     except (ValueError, OSError, RecursionError) as exc:
