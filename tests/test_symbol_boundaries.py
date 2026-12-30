@@ -260,3 +260,99 @@ class SymbolBoundaries(unittest.TestCase):
         self.check_symbol(private + "()", target)
         self.check_symbol(public + "?", other)
         self.check_symbol("Canvas.#render_frame", target)
+
+    def test_short_name_in_a_comparison_cannot_transfer_the_claim_to_another_method(self):
+        for i, edge in enumerate(("$", "_", "\u0301", "\u200d")):
+            owner = f"LabelPrinter{i}."
+            short = f"drawBox{i}"
+            other = short + edge
+            if i % 2:
+                short, other = other, short
+            primary = owner + short + "()"
+            neighbor = owner + other + "()"
+            comparison = f"{short}() gave red, {neighbor} gave blue"
+            with self.subTest(primary=primary, neighbor=neighbor):
+                key = self.record(primary, observation(text=comparison), text=short + "() returns red")
+                for query in (primary, short + "()"):
+                    self.check_symbol(query, key)
+                self.assertFalse(self.step(neighbor)["decisions"])
+                self.assertFalse([c for row in self.context(neighbor)["matches"]
+                                  for c in row["claims"] if c["action"] == "use"])
+
+    def test_short_name_needs_a_full_address_in_the_same_claim_or_title(self):
+        target = self.record("Accounting.readTotal()", observation(text="read_total()"), text="readTotal() result")
+        self.record("Accounting.readTotal()", observation(text="readTotal$()"), text="readTotal() result")
+        self.record("Accounting", observation(text="readTotal()"), text="readTotal() result")
+        self.assertEqual(self.step("Accounting.readTotal")["task"]["task_id"], target)
+        cards = self.context("Accounting.readTotal")["matches"]
+        self.assertEqual(len(cards), 2)
+        self.assertEqual([row["claims"][0]["action"] for row in cards], ["use", "recheck"])
+        self.check_symbol("Billing.readTotal()", None)
+
+    def test_exact_evidence_accepts_a_label_but_not_a_different_owner(self):
+        symbol = "Rating.readScore()"
+        alias = "Rating.read_score"
+        for label in ("checked-" + alias, "result:" + symbol, "BackupRating.readScore()", "Rating.readScore$()"):
+            self.record("Rating", observation(text=symbol), text=label)
+        cards = self.context(symbol)["matches"]
+        allowed = [row["text"] for card in cards for row in card["claims"] if row["action"] == "use"]
+        self.assertCountEqual(allowed, ["checked-" + alias, "result:" + symbol])
+        self.assertIn(self.step(symbol)["decisions"][0]["text"], allowed)
+
+    def test_qualified_directory_and_file_are_not_evidence_of_a_call(self):
+        for i, template in enumerate(("pkg/{}/script.js", r"lib\{}\page.ts", "src/{}")):
+            bare = f"Document{i}.resize"
+            source = template.format(bare)
+            task = self.record(bare + "$()", observation(source, text="Run from " + source))
+            self.assertFalse(self.step(bare + "()")["decisions"])
+            self.assertFalse([c for row in self.context(bare + "()")["matches"]
+                              for c in row["claims"] if c["action"] == "use"])
+            self.check_symbol(bare + "$()", task)
+            self.assertEqual(self.step(source)["decisions"][0]["basis"][0]["source"], source)
+
+    def test_short_measurements_of_one_claim_keep_their_own_conditions(self):
+        task = self.record("Inspector.postResult()", observation(text="postResult()", env="staging"),
+                           observation(key="other", text="postResult$()"))
+        self.assertFalse(self.step("Inspector.postResult()")["decisions"])
+        self.assertEqual(self.context("Inspector.postResult()")["matches"][0]["claims"][0]["action"], "recheck")
+        self.assertEqual(self.step("postResult$()")["task"]["task_id"], task)
+        self.assertEqual(self.step("postResult$()")["decisions"][0]["basis"][0]["id"], "other")
+
+    def test_slash_inside_expression_does_not_hide_the_measured_method(self):
+        for i, suffix in enumerate(("('path/to/file')", r"('path\\to\\file')", "().match(/ok/)", "()/*ok*/")):
+            method = f"Reader{i}.readFlag"
+            measured = method + "$"
+            with self.subTest(suffix=suffix):
+                task = self.record(method + "()", observation(text=measured + suffix))
+                self.assertFalse(self.step(method)["decisions"])
+                self.assertFalse([c for row in self.context(method)["matches"]
+                                  for c in row["claims"] if c["action"] == "use"])
+                self.check_symbol(measured + "()", task)
+
+    def test_nested_call_exposes_a_newer_conflict(self):
+        for i, wrapper in enumerate(("assert.equal", "verify")):
+            method = f"Job{i}.readFlag()"
+            with self.subTest(wrapper=wrapper):
+                self.record(method, observation(text=method + " === 'ok'"))
+                nested = f"{wrapper}({method}, "
+                key = self.record(method, observation(text=nested + "'ok')"),
+                                  observation(key="other", text=nested + "'error')", stance="contradicts"))
+                step = self.step(method)
+                self.assertEqual(step["task"]["task_id"], key)
+                self.assertFalse(step["decisions"])
+                self.assertIn("contested", step["warnings"][0]["reasons"])
+
+    def test_check_of_a_variable_needs_an_explicit_claim(self):
+        symbol = "Storage.readState()"
+        check = "testTools.compare(actual, expected)"
+        key = self.record("Storage.readState$()", observation(text=check), text=symbol + " returns ok")
+        for text in ("Storage.readState$(actual)", "Other.readState(actual)", "Other.status()", check):
+            claim = "Status" if text == check else symbol + " returns error"
+            self.record(symbol, observation(text=text), text=claim)
+        self.record(symbol, observation("Other.status()", text=check), text=symbol + " returns error")
+        step = self.step(symbol)
+        self.assertEqual(step["task"]["task_id"], key)
+        self.assertEqual(step["decisions"][0]["text"], symbol + " returns ok")
+        cards = self.context(symbol)["matches"]
+        allowed = [row["text"] for card in cards for row in card["claims"] if row["action"] == "use"]
+        self.assertEqual(allowed, [symbol + " returns ok"])

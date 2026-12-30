@@ -109,13 +109,31 @@ def _letters_and_digits(code: str) -> str:
     return "".join(ch for ch in code.casefold() if ch.isalnum())
 
 
-def _function_mentions(text: str):
+def _path_part(text: str, match: re.Match) -> bool:
+    # Разделитель в аргументе, комментарии или регулярном выражении после
+    # вызова не превращает сам вызов в путь.
+    start, end = match.span()
+    return bool(start and text[start - 1] in "/\\") or text.startswith(("/", "\\"), end)
+
+
+def _checks_value(text: str) -> bool:
+    """Одиночная проверка ранее полученного значения, например check(actual, expected)."""
+    _, _, arguments = text.partition("(")
+    if "(" in arguments or not arguments.rstrip().endswith(")"):
+        return False
+    value, comma, _ = arguments.partition(",")
+    return bool(comma) and value.strip().isidentifier()
+
+
+def _function_mentions(text: str, *, bare_only: bool):
     """Имя функции или метода, без владельца и компонентов пути к файлу."""
     component = _symbols(text).component
     for token in text.split():
         path = "/" in token or "\\" in token
         for match in component.finditer(token):
             start, end = match.span()
+            if _path_part(token, match) or (bare_only and start and token[start - 1] in ".:"):
+                continue
             call = token.startswith("(", end)
             if not call:
                 if path or (start and _SCRIPT_EXTENSION.fullmatch(token, start - 1, end)):
@@ -437,16 +455,17 @@ class Query:
     def check_variant(self, keys: set[str]) -> bool:
         return self.component or (self._variant in keys and "code:" + self.qualified.casefold() not in keys)
 
-    def _mention_level(self, code: str) -> int:
-        if self.qualified == code:
+    def _mention_level(self, code: str, *, target: str | None = None) -> int:
+        target = target or self.qualified
+        if target == code:
             return 3
-        if self.qualified.casefold() == code.casefold():
+        if target.casefold() == code.casefold():
             return 1
-        if not self._variant or self._variant != _variant_key(code):
+        if not self._variant or _variant_key(target) != _variant_key(code):
             return 0
         # Ключ сохраняет разделители владельцев и крайние $/_. Внутри каждой
         # части допускаем только настоящие границы слов, а не car_pet ↔ carpet.
-        expected = re.split(r"[.:]+", self.qualified)
+        expected = re.split(r"[.:]+", target)
         actual = re.split(r"[.:]+", code)
         level = 2
         for left, right in zip(expected, actual, strict=True):
@@ -458,32 +477,64 @@ class Query:
                 level = 1
         return level
 
-    def _mention_levels(self, *fields: str) -> set[int]:
+    def _component_levels(self, fields, anchor: int) -> tuple[set[int], bool]:
+        # Короткая запись может опровергнуть совпадение, но владелец метода
+        # должен быть назван целиком в заголовке или в этом же тезисе.
+        member = re.split(r"[.:]+", self.qualified)[-1]
+        identity = _letters_and_digits(member)
+        levels = set()
+        other_call = False
+        for field in fields:
+            for name, call in _function_mentions(field, bare_only=not self.component):
+                if _letters_and_digits(name) != identity:
+                    other_call |= call
+                    continue
+                level = self._mention_level(name, target=member)
+                if anchor or not level:
+                    levels.add(min(anchor, level))
+        return levels, other_call
+
+    def _qualified_levels(self, fields) -> tuple[set[int], bool]:
         # Ноль отмечает другое обращение к владельцу или методу. Постороннее
         # свойство результата (например, typeof value.then) не задаёт адрес.
-        levels = set()
-        if self.component:
-            expected = _letters_and_digits(self.qualified)
-            for field in fields:
-                for code, call in _function_mentions(field):
-                    level = self._mention_level(code)
-                    if level or call or _letters_and_digits(code) == expected:
-                        levels.add(level)
-            return levels
-        owner, member = re.split(r"[.:]+", self.qualified.casefold())[-2:]
+        levels, other_call = set(), False
+        owner, member = map(_letters_and_digits, re.split(r"[.:]+", self.qualified)[-2:])
         for field in fields:
             for match in _symbols(field).code.finditer(field):
                 code = match.group()
-                if "." not in code and ":" not in code:
+                if ("." not in code and ":" not in code) or _path_part(field, match):
                     continue
                 if level := self._mention_level(code):
                     levels.add(level)
                     continue
-                other, method = re.split(r"[.:]+", code.casefold())[-2:]
+                # Метка перед адресом (status:Class.method, ok-Class.method)
+                # не отвергает точный замер, но сама по себе его не заменяет.
+                prefix = code.partition(".")[0]
+                split = max(prefix.rfind("-"), prefix.rfind(":"))
+                if split > 0 and self._mention_level(code[split + 1:]):
+                    continue
+                other, method = re.split(r"[.:]+", code)[-2:]
                 # У файла и класса часто совпадает имя (Orders.ts и Orders.enqueue).
-                if (field.startswith("(", match.end()) or _letters_and_digits(member) == _letters_and_digits(method)
-                        or (_letters_and_digits(owner) == _letters_and_digits(other) and not _SCRIPT_EXTENSION.search(code))):
+                if (member == _letters_and_digits(method)
+                        or (owner == _letters_and_digits(other) and not _SCRIPT_EXTENSION.search(code))):
                     levels.add(0)
+                elif field.startswith("(", match.end()):
+                    other_call = True
+        return levels, other_call
+
+    def _mention_levels(self, *fields: str, anchor: int | None = None, value_check: bool = False) -> set[int]:
+        if self.component:
+            levels, other_call = self._component_levels(fields, 3)
+        else:
+            levels, other_call = self._qualified_levels(fields)
+            if anchor is not None:
+                short, extra_call = self._component_levels(fields, anchor)
+                levels.update(short)
+                other_call |= extra_call
+        # Посторонний вызов не заимствует имя из заголовка. При явном
+        # упоминании цели допускаем окружающую проверку assert.equal(...).
+        if other_call and not levels and not value_check:
+            levels.add(0)
         return levels
 
     def _qualified_tokens(self, *fields: str) -> set[str]:
@@ -499,13 +550,23 @@ class Query:
             if direct:
                 return level, direct
 
+        task = packet["task"]
+        title = self._mention_levels(task["title"], task["objective"])
+        subject = max(title) if title and 0 not in title else 0
         claims = {row["id"]: self._mention_levels(row["id"], row["text"], row.get("scope", ""),
-                                                   row.get("test", "")) for row in packet["claims"]}
+                                                   row.get("test", ""), anchor=subject) for row in packet["claims"]}
         named = defaultdict(list)
         generic = []
         for obs in observations:
-            levels = self._mention_levels(obs["id"], obs["source"], obs["text"])
-            mentions = [group for group in (levels, claims[obs["claim"]]) if group]
+            claim = claims[obs["claim"]]
+            explicit = bool(claim) and 0 not in claim
+            anchor = max(claim) if explicit else subject
+            # Проверка переменной получает адрес от своего вывода. Сам адрес
+            # источника и соседние имена в тексте сохраняют приоритет.
+            levels = self._mention_levels(obs["id"], obs["source"], anchor=anchor)
+            levels.update(self._mention_levels(obs["text"], anchor=anchor,
+                                               value_check=explicit and _checks_value(obs["text"])))
+            mentions = [group for group in (levels, claim) if group]
             if not mentions:
                 generic.append(obs)
                 continue
@@ -520,11 +581,8 @@ class Query:
             return best[0], [] if case_sensitive and best[0] == 1 else named[best]
         # Если метод известен только из заголовка, допустимы общие замеры
         # этой задачи, но не замеры, явно подписанные другим методом.
-        task = packet["task"]
-        title = self._mention_levels(task["title"], task["objective"])
-        if title and 0 not in title:
-            level = max(title)
-            return level, [] if case_sensitive and level == 1 else generic
+        if subject and generic:
+            return subject, [] if case_sensitive and subject == 1 else generic
         return 0, []
 
     def named_evidence(self, packet: dict) -> list[dict]:
