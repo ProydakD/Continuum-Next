@@ -92,13 +92,45 @@ class AddressSearch(unittest.TestCase):
         self.assertEqual(self.ask("readSummary")["match_status"], "matched")
         self.assertEqual(self.ask("Price.ts")["match_status"], "matched")
 
+    def test_call_and_question_keep_the_owner_before_pagination(self):
+        first = self.record(observation(), title="AuditEngine.read_summary")
+        second = self.record(observation(), title="AuditEngine.read_summary")
+        self.record(observation(), title="AuditEngine.writeSummary and Backup.readSummary")
+        options = dict(require_match=True, limit=1)
+        for query in ("AuditEngine.readSummary()", "AuditEngine.readSummary?"):
+            with self.subTest(query=query):
+                result = self.ask(query)
+                self.assertEqual((result["task"]["task_id"], result["other_matches"]), (second, 1))
+                page = self.context(query, page="first", **options)
+                self.assertEqual((page["matches"][0]["task_id"], page["omitted_tasks"]), (second, 1))
+                end = self.context(query, page=page["next_page"], **options)
+                self.assertEqual((end["matches"][0]["task_id"], end["next_page"]), (first, None))
+                # У старого клиента те же токены, но первая страница содержит чужой метод.
+                with patch("continuum_next.search._qualified_name", return_value=None):
+                    old = self.context(query, page="first", **options)
+                with self.assertRaisesRegex(ValueError, "restart"):
+                    self.context(query, page=old["next_page"], **options)
+
+    def test_call_preserves_literal_source_and_isolates_bare_method_evidence(self):
+        literal = NAME + "()"
+        exact = self.record(observation(literal, env="test"), observation(NAME, key="other"))
+        self.record(observation(NAME), title="Pricing")
+        result = self.ask(literal)
+        self.assertEqual(result["task"]["task_id"], exact)
+        self.assertFalse(result["decisions"])
+        self.assertEqual(result["warnings"][0]["basis"]["source"], literal)
+        self.assertEqual(self.context(literal, limit=1)["matches"][0]["task_id"], exact)
+        self.record(observation(NAME, env="test"), observation("adjacent", text=NAME, key="other"))
+        result = self.ask(NAME + "?")
+        self.assertEqual(result["decisions"][0]["basis"][0]["source"], NAME)
+
     def test_vector_alone_never_matches_explicit_code(self):
         self.record(observation(), title="clinic")
         self.store = Store(self.store.path, encoder_dir=self.root, create=False)
         with patch.object(embeddings, "load", return_value=FixtureEncoder("test")):
             self.store.rebuild_index()
             self.assertTrue(self.context("doctor")["matches"])
-            for name in ("doctor.findVisit", "doctorFind", "doctor_find"):
+            for name in ("doctor.findVisit", "doctor.findVisit()", "doctor.findVisit?", "doctorFind", "doctor_find"):
                 for strict in (False, True):
                     with self.subTest(name=name, strict=strict):
                         self.assertFalse(self.context(name, require_match=strict)["matches"])
@@ -148,7 +180,7 @@ class AddressSearch(unittest.TestCase):
             observation(env="test", text=NAME), observation("lib/Else.ts", key="other"),
             dict(kind="claim", id="price", text="Sensitive", requires=["result"]),
             observation("app/view.ts", key="view", claim="price"), title="Pricing")
-        for query in (SOURCE, SOURCE.replace("/", "\\"), NAME, "StockService.fetch_price"):
+        for query in (SOURCE, SOURCE.replace("/", "\\"), NAME, NAME + "()", NAME + "?", "StockService.fetch_price"):
             with self.subTest(query=query):
                 result = self.ask(query)
                 self.assertEqual((result["task"]["task_id"], result["other_matches"]), (task, 0))

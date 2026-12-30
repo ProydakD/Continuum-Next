@@ -363,8 +363,12 @@ def step_evidence(packet, query, case_sensitive, *, terms=None):
     if single_name(query):
         direct = [obs for obs in packet["evidence"] if obs["source"] == query]
         if direct:
-            return 1, direct
+            return 2, direct
         terms = terms or Query(query, None, True, require_match=True)
+        if terms.qualified and terms.qualified != query:
+            named = [obs for obs in packet["evidence"] if obs["source"] == terms.qualified]
+            if named:
+                return 1, named
         return 0, terms.named_evidence(packet)
     return 0, []
 

@@ -34,6 +34,14 @@ python @cn --json context "cart.item" --concepts examples/search-concepts.json
 `context --require-match`. Выбор задачи по версии и среде для передачи
 описан в [next-step](cn-next/next-step.md).
 
+В `context`, `recall` и `next-step` можно передать и `AuditEngine.readSummary()`
+или `AuditEngine.readSummary?`. Правило действует, когда весь запрос — одно
+имя с владельцем и одним таким окончанием. Буквальная метка источника
+со скобками или вопросительным знаком сохраняет приоритет. Если её нет,
+`next-step` сначала ищет источник `AuditEngine.readSummary`, затем упоминания
+метода в тексте. После смены версии клиента начните постраничный поиск
+по таким запросам с первой страницы.
+
 ```powershell
 python @cn --strict --json context "trading/lots/readReserve.ts" --version v9 --conditions unit --for-use --require-match --require-origin
 ```

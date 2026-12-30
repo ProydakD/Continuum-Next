@@ -375,6 +375,9 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
         def criteria() -> str:
             snapshot = snapshot_key() if callable(snapshot_key) else snapshot_key
             payload = ["search-page/1", header, query, semantic, terms.terms, snapshot]
+            if terms.qualified and terms.qualified != query:
+                # Прежний клиент для такого же набора токенов допускал совпадения по частям.
+                payload.append(terms.qualified)
             return sha256(canonical(payload).encode()).hexdigest()
 
         def continuation(task_id: str) -> str:

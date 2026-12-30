@@ -119,9 +119,17 @@ def explicit_name(query: str) -> bool:
                 or any(_name_parts(name) for name in _NAME.findall(query)))
 
 
+def _qualified_name(query: str) -> str | None:
+    """Скобки вызова или знак вопроса допустимы только после одного имени с владельцем."""
+    name = query[:-2] if query.endswith("()") else query.removesuffix("?")
+    if ("." in name or ":" in name) and _CODE.fullmatch(name):
+        return name
+    return None
+
+
 def single_name(query: str) -> bool:
     """Запрос целиком адресует один идентификатор, а не вопрос с упоминанием кода."""
-    return bool(_CODE.fullmatch(query) or (_NAME.fullmatch(query) and _name_parts(query))
+    return bool(_CODE.fullmatch(query) or _qualified_name(query) or (_NAME.fullmatch(query) and _name_parts(query))
                 or (query.startswith(".") and _WORD.fullmatch(query[1:])))
 
 
@@ -271,10 +279,11 @@ class Query:
             raise ValueError("context needs search terms or a task_id")
         # Имя с владельцем — адрес даже в обычном context. Не склеиваем
         # владельца и метод из разных упоминаний, полей или строк.
-        self.qualified = query if query and ("." in query or ":" in query) and _CODE.fullmatch(query) else None
+        self.qualified = _qualified_name(query) if query else None
         self.require_match = require_match or self.qualified is not None
         self.suffix = None
         if self.require_match:
+            text = self.qualified or text
             self._prepare_match(text)
             if active_groups and (alias := _alias(text)) in self.terms:
                 # Короткий синоним (например, db) тоже может быть целым запросом.
