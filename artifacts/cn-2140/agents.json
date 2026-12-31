@@ -1,0 +1,446 @@
+[
+  {
+    "id": "/root/f1_symbols",
+    "role_no": 1,
+    "parent": "/root",
+    "role": "F1, границы имён",
+    "scope": "search.py, test_symbol_boundaries.py",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "confirmation": "spawn_agent принял явные параметры. Каталог перечисляет модель и effort. Фактический backend и effort сессии отдельно не видны.",
+    "base": "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+    "result": "Сопоставление целых компонентов, вариантов и соседних методов. Входной F1 60/60.",
+    "materials": [
+      "artifacts/cn-2131/verification.zip!/01/"
+    ],
+    "snapshots": [
+      "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+      "883f8d630c6773597166e2b71d226f9f628b09c4"
+    ]
+  },
+  {
+    "id": "/root/f2_version",
+    "role_no": 2,
+    "parent": "/root",
+    "role": "F2, неизвестная версия",
+    "scope": "applicability.py, planning.py, recheck.py, test_unknown_version.py",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "confirmation": "spawn_agent принял явные параметры. Каталог перечисляет модель и effort. Фактический backend и effort сессии отдельно не видны.",
+    "base": "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+    "result": "Отклонение неизвестной версии для старых и новых измерений. 11 регрессий.",
+    "materials": [
+      "artifacts/cn-2131/verification.zip!/02/"
+    ],
+    "snapshots": [
+      "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+      "883f8d630c6773597166e2b71d226f9f628b09c4"
+    ]
+  },
+  {
+    "id": "/root/f3_ranking",
+    "role_no": 3,
+    "parent": "/root",
+    "role": "F3, порядок точных совпадений",
+    "scope": "context.py, search_index.py, next_step.py, test_target_ranking.py",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "confirmation": "spawn_agent принял явные параметры. Каталог перечисляет модель и effort. Фактический backend и effort сессии отдельно не видны.",
+    "base": "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+    "result": "Уточнение до отсечения и проверка курсора. F3 14/14.",
+    "materials": [
+      "artifacts/cn-2131/verification.zip!/03/"
+    ],
+    "snapshots": [
+      "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+      "883f8d630c6773597166e2b71d226f9f628b09c4"
+    ]
+  },
+  {
+    "id": "/root/f4_select",
+    "role_no": 4,
+    "parent": "/root",
+    "role": "F4, совместный выбор",
+    "scope": "store.py, mcp_server.py, cli.py, display.py, test_select_refs.py",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "confirmation": "spawn_agent принял явные параметры. Каталог перечисляет модель и effort. Фактический backend и effort сессии отдельно не видны.",
+    "base": "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+    "result": "Ссылки на основания, диагностика и проверка MCP stdio.",
+    "materials": [
+      "artifacts/cn-2131/verification.zip!/04/"
+    ],
+    "snapshots": [
+      "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+      "883f8d630c6773597166e2b71d226f9f628b09c4"
+    ]
+  },
+  {
+    "id": "/root/f5_checkout",
+    "role_no": 5,
+    "parent": "/root",
+    "role": "F5, разные рабочие копии",
+    "scope": "brief.py, recheck.py, display.py, cli.py, test_brief_checkout.py",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "confirmation": "spawn_agent принял явные параметры. Каталог перечисляет модель и effort. Фактический backend и effort сессии отдельно не видны.",
+    "base": "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+    "result": "Сравнение с текущим читателем, малые бюджеты, одинаковый и разный HEAD.",
+    "materials": [
+      "artifacts/cn-2131/verification.zip!/05/"
+    ],
+    "snapshots": [
+      "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+      "883f8d630c6773597166e2b71d226f9f628b09c4"
+    ]
+  },
+  {
+    "id": "/root/f6_floor",
+    "role_no": 6,
+    "parent": "/root",
+    "role": "F6, порог для кириллицы",
+    "scope": "embeddings.py, test_cyrillic_floor.py",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "confirmation": "spawn_agent принял явные параметры. Каталог перечисляет модель и effort. Фактический backend и effort сессии отдельно не видны.",
+    "base": "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+    "result": "Согласованы профили и переходы без реальных весов, F6 39/39.",
+    "materials": [
+      "artifacts/cn-2131/verification.zip!/06/"
+    ],
+    "snapshots": [
+      "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+      "883f8d630c6773597166e2b71d226f9f628b09c4"
+    ]
+  },
+  {
+    "id": "/root/review_early",
+    "role_no": 7,
+    "parent": "/root",
+    "role": "Независимая проверка F1–F3",
+    "scope": "Отдельные журналы и оракул пересечения поиска и применимости",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "confirmation": "spawn_agent принял явные параметры. Каталог перечисляет модель и effort. Фактический backend и effort сессии отдельно не видны.",
+    "base": "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+    "result": "Самостоятельная разметка выявила границы методов и ошибку фокуса. 312/642 на 2.13.0 и 642/642 на обоих выпусках, фокус 88/88 и 16/16. R1 на 7d1c70bf прошёл 352/352, 174/174 прямых и 6/6 опровержений. С 20332571 совпали 115/115 сравнений next_step и 118/118 записей retrieve. Два консервативных отказа из 45 дополнительных проверок разобраны отдельно.",
+    "materials": [
+      "artifacts/cn-2131/verification.zip!/07/",
+      "artifacts/cn-2140/verification.zip!/07/"
+    ],
+    "snapshots": [
+      "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+      "883f8d630c6773597166e2b71d226f9f628b09c4",
+      "203325713c63d857995fcd793bfed1b69e236bb0",
+      "7d1c70bf2c3698d6dfe86f6024366a16734f48f1"
+    ]
+  },
+  {
+    "id": "/root/review_late",
+    "role_no": 8,
+    "parent": "/root",
+    "role": "Независимая проверка F4–F6",
+    "scope": "Отдельный оракул, Python, CLI и stdio",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "confirmation": "spawn_agent принял явные параметры. Каталог перечисляет модель и effort. Фактический backend и effort сессии отдельно не видны.",
+    "base": "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+    "result": "F4–F6 дали 90/119 на 2.13.0 и 121/121 в обоих выпусках. На 2.14.0 ещё 72/72 проверки R2 и 16/16 проверок явного ID. Всего 309 обращений к stdio в завершающем прогоне.",
+    "materials": [
+      "artifacts/cn-2131/verification.zip!/08/",
+      "artifacts/cn-2140/verification.zip!/08/"
+    ],
+    "snapshots": [
+      "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+      "883f8d630c6773597166e2b71d226f9f628b09c4",
+      "203325713c63d857995fcd793bfed1b69e236bb0",
+      "7d1c70bf2c3698d6dfe86f6024366a16734f48f1"
+    ]
+  },
+  {
+    "id": "/root/upgrade",
+    "role_no": 9,
+    "parent": "/root",
+    "role": "Проверка интеграции и обновления",
+    "scope": "Схемы 1, 2, 3, старые клиенты, индексы, повторы и аудит на копиях",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "confirmation": "spawn_agent принял явные параметры. Каталог перечисляет модель и effort. Фактический backend и effort сессии отдельно не видны.",
+    "base": "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+    "result": "По 17 процессов для двух способов чтения 2.13.1. По 51 для прямого импорта и распаковки 2.14.0, включая 47 проверок чтения без записи и 204 смены курсора на каждую матрицу. Проверены обновление, разные клиенты, индексы v7–v10 и возврат.",
+    "materials": [
+      "artifacts/cn-2131/verification.zip!/09/",
+      "artifacts/cn-2140/verification.zip!/09/"
+    ],
+    "snapshots": [
+      "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+      "883f8d630c6773597166e2b71d226f9f628b09c4",
+      "203325713c63d857995fcd793bfed1b69e236bb0",
+      "7d1c70bf2c3698d6dfe86f6024366a16734f48f1"
+    ]
+  },
+  {
+    "id": "/root/r1_order",
+    "role_no": 10,
+    "parent": "/root",
+    "role": "R1, порядок поиска перед ограничением",
+    "scope": "Поиск, сравнение кандидатов, explain, target_only, привязка страниц",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "confirmation": "spawn_agent принял явные параметры. Каталог перечисляет модель и effort. Фактический backend и effort сессии отдельно не видны.",
+    "base": "dc4cb4dd275fe27ef283f6b5b20d6ca9798e5634",
+    "result": "Отдельный прототип поиска, 191/191 и 54/54 проверок. Ведущий объединил с R2 и R3, исправил конфликты, отбор похожих путей и поиск словоформ.",
+    "materials": [
+      "continuum_next/retrieval_ranking.py",
+      "tests/test_retrieval_ranking.py",
+      "docs/retrieval-ranking.md",
+      "artifacts/cn-2140/verification.zip!/10/"
+    ],
+    "snapshots": [
+      "dc4cb4dd275fe27ef283f6b5b20d6ca9798e5634",
+      "883f8d630c6773597166e2b71d226f9f628b09c4",
+      "7d1c70bf2c3698d6dfe86f6024366a16734f48f1"
+    ]
+  },
+  {
+    "id": "/root/r2_graph",
+    "role_no": 11,
+    "parent": "/root",
+    "role": "R2, страницы графа и цитат",
+    "scope": "Store.select, Store.handoff, клиенты и проверка снимка",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "confirmation": "spawn_agent принял явные параметры. Каталог перечисляет модель и effort. Фактический backend и effort сессии отдельно не видны.",
+    "base": "dc4cb4dd275fe27ef283f6b5b20d6ca9798e5634",
+    "result": "Постраничный совместный выбор и адресное чтение с проверкой источника. Ведущий добавил таблицу адресов, связанные чтения и предупреждения.",
+    "materials": [
+      "continuum_next/selection_pages.py",
+      "tests/test_selection_pages.py",
+      "docs/selection-pages.md",
+      "artifacts/cn-2140/verification.zip!/11/"
+    ],
+    "snapshots": [
+      "dc4cb4dd275fe27ef283f6b5b20d6ca9798e5634",
+      "883f8d630c6773597166e2b71d226f9f628b09c4",
+      "7d1c70bf2c3698d6dfe86f6024366a16734f48f1"
+    ]
+  },
+  {
+    "id": "/root/r3_retrieve",
+    "role_no": 12,
+    "parent": "/root",
+    "role": "R3, выбор операции чтения",
+    "scope": "Store.retrieve, Python, CLI, MCP, справка и интеграционные тесты",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "confirmation": "spawn_agent принял явные параметры. Каталог перечисляет модель и effort. Фактический backend и effort сессии отдельно не видны.",
+    "base": "dc4cb4dd275fe27ef283f6b5b20d6ca9798e5634",
+    "result": "Отдельный детерминированный выбор чтения, 12/12 на 3.11 и 3.13. Ведущий подключил проверку адреса и продолжение больших select и rule_trace. Повторные проверки составных вопросов, списков ID и границ символов. Ведущий устранил потерю цели и добавил сверку по снимку.",
+    "materials": [
+      "continuum_next/retrieval.py",
+      "tests/test_retrieve.py",
+      "docs/retrieve.md",
+      "artifacts/cn-2140/verification.zip!/12/"
+    ],
+    "snapshots": [
+      "dc4cb4dd275fe27ef283f6b5b20d6ca9798e5634",
+      "883f8d630c6773597166e2b71d226f9f628b09c4",
+      "203325713c63d857995fcd793bfed1b69e236bb0",
+      "7d1c70bf2c3698d6dfe86f6024366a16734f48f1"
+    ]
+  },
+  {
+    "id": "/root/bench_rank",
+    "role_no": 13,
+    "parent": "/root",
+    "role": "Эксперимент R1",
+    "scope": "experiments/retrieval_214/ranking",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "confirmation": "spawn_agent принял явные параметры. Каталог перечисляет модель и effort. Фактический backend и effort сессии отдельно не видны.",
+    "base": "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+    "result": "Генератор, разметка и оценка R1 до и после изменения R3. В последней серии 48/48 процессов. Все 1 592 страницы на 856 маршрутах совпали с полным обходом. У вариантов с R1 Hit@1 83/83 вместо 54/83, первая страница 83/83 вместо 70/83. Разбор 6 154 пар и роста p95 на длинных чтениях, 102 файла по манифесту. Предыдущий замер выявил рост числа инструкций SQLite.",
+    "materials": [
+      "experiments/retrieval_214/ranking/PLAN.md",
+      "artifacts/cn-2140/experiments.zip!/ranking/",
+      "artifacts/cn-2140/first-series.zip!/ranking/"
+    ],
+    "snapshots": [
+      "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+      "883f8d630c6773597166e2b71d226f9f628b09c4",
+      "203325713c63d857995fcd793bfed1b69e236bb0",
+      "7d1c70bf2c3698d6dfe86f6024366a16734f48f1"
+    ],
+    "protocol_commits": [
+      "72b464e466734535e3ca8457c80a83c59c552bf9",
+      "5923c92a7cfd14a2e7a3dc802981c01c55772b7d"
+    ]
+  },
+  {
+    "id": "/root/bench_graph",
+    "role_no": 14,
+    "parent": "/root",
+    "role": "Эксперимент R2",
+    "scope": "experiments/retrieval_214/graph",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "confirmation": "spawn_agent принял явные параметры. Каталог перечисляет модель и effort. Фактический backend и effort сессии отдельно не видны.",
+    "base": "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+    "result": "Сравнение полного графа с MCP stdio. В итоговой серии 8 100 попыток, 39 180 вызовов и 160 аудитов, 400 строк с требованием предупреждений. Длинные графы доступны 24/24 в обеих версиях, 104 → 56 обращений, 2 306 408 → 1 557 184 байта. Отдельный граф на 161 узле передан за две страницы. Повторно получены все 18 файлов отчётов.",
+    "materials": [
+      "experiments/retrieval_214/graph/PLAN.md",
+      "artifacts/cn-2140/experiments.zip!/graph/",
+      "artifacts/cn-2140/first-series.zip!/graph/"
+    ],
+    "snapshots": [
+      "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+      "883f8d630c6773597166e2b71d226f9f628b09c4",
+      "203325713c63d857995fcd793bfed1b69e236bb0",
+      "7d1c70bf2c3698d6dfe86f6024366a16734f48f1"
+    ],
+    "protocol_commits": [
+      "72b464e466734535e3ca8457c80a83c59c552bf9",
+      "5923c92a7cfd14a2e7a3dc802981c01c55772b7d"
+    ]
+  },
+  {
+    "id": "/root/bench_auto",
+    "role_no": 15,
+    "parent": "/root",
+    "role": "Эксперимент R3",
+    "scope": "experiments/retrieval_214/routing",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "confirmation": "spawn_agent принял явные параметры. Каталог перечисляет модель и effort. Фактический backend и effort сессии отдельно не видны.",
+    "base": "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+    "result": "Двуязычный стенд маршрутов. На 7d1c70bf повторены все 16 прогонов и 13 720 траекторий. В полной сборке 17/17 правильных ответов вместо 8/17 у постоянного recall. Цена по сравнению с лучшим прямым способом выше на 6 889 байт ответов. Измерены выбор маршрута при отказе энкодера и реальная цена повторов. В диагностике с лимитом 32 сверены 616 остановок на лимите 12, 100/100 ID при полном чтении.",
+    "materials": [
+      "experiments/retrieval_214/routing/PLAN.md",
+      "artifacts/cn-2140/experiments.zip!/routing/",
+      "artifacts/cn-2140/first-series.zip!/routing/"
+    ],
+    "snapshots": [
+      "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+      "883f8d630c6773597166e2b71d226f9f628b09c4",
+      "203325713c63d857995fcd793bfed1b69e236bb0",
+      "7d1c70bf2c3698d6dfe86f6024366a16734f48f1"
+    ],
+    "protocol_commits": [
+      "72b464e466734535e3ca8457c80a83c59c552bf9",
+      "5923c92a7cfd14a2e7a3dc802981c01c55772b7d"
+    ]
+  },
+  {
+    "id": "/root/blind",
+    "role_no": 16,
+    "parent": "/root",
+    "role": "Закрытая независимая выборка",
+    "scope": "Вне доступа разработчиков до фиксации алгоритма",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "confirmation": "spawn_agent принял явные параметры. Каталог перечисляет модель и effort. Фактический backend и effort сессии отдельно не видны.",
+    "base": "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+    "result": "До настройки запечатал 31 независимое семейство. При первом открытии обнаружил семь лишних уточнений в R3 и три пропуска предупреждений. Зафиксировал ещё 39 семейств до доработки. Повтор первого набора дал 14/14 в auto. На новом контроле с 47 вопросами сверил 6 480 записей, 15 650 обращений и 336 аудитов. R1 дал рост 6/9 → 9/9 и вернул предупреждение, в R2 доступны 640/640 путей. У auto 17/17 и 310 прямых сверок, цена выше best на 4 512 байт.",
+    "materials": [
+      "experiments/retrieval_214/README.md",
+      "artifacts/cn-2140/experiments.zip!/holdout/",
+      "artifacts/cn-2140/first-series.zip!/holdout/",
+      "artifacts/cn-2140/experiments.zip!/regression/"
+    ],
+    "snapshots": [
+      "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+      "883f8d630c6773597166e2b71d226f9f628b09c4",
+      "203325713c63d857995fcd793bfed1b69e236bb0",
+      "7d1c70bf2c3698d6dfe86f6024366a16734f48f1"
+    ],
+    "protocol_commits": [
+      "72b464e466734535e3ca8457c80a83c59c552bf9",
+      "a0ee816479e5805b1414dd652ddf3b84211c996f",
+      "5923c92a7cfd14a2e7a3dc802981c01c55772b7d"
+    ]
+  },
+  {
+    "id": "/root/distribution",
+    "role_no": 17,
+    "parent": "/root",
+    "role": "Поставка и независимая проверка установленного wheel",
+    "scope": "RECORD, чистые установки на Windows, CLI и оба профиля MCP",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "confirmation": "spawn_agent принял явные параметры. Каталог перечисляет модель и effort. Фактический backend и effort сессии отдельно не видны.",
+    "base": "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+    "result": "Независимая чистая установка на 3.11.15 и 3.13.9. На каждом интерпретаторе 13 команд установки и 35 переходов для 2.13.1, 72 команды, 18 примеров, 19 дополнительных тестов, включая проверку SQLite и семь сценариев R3 для 2.14.0. На 183b2be7 в первых параллельных запусках таймаут установки из wheelhouse, последовательный повтор прошёл.",
+    "materials": [
+      "artifacts/cn-2131/verification.zip!/17/",
+      "artifacts/cn-2140/verification.zip!/17/"
+    ],
+    "snapshots": [
+      "84e7ae9194c3211acac6a7d608ae2efbd2163a63",
+      "883f8d630c6773597166e2b71d226f9f628b09c4",
+      "203325713c63d857995fcd793bfed1b69e236bb0",
+      "7d1c70bf2c3698d6dfe86f6024366a16734f48f1"
+    ]
+  },
+  {
+    "id": "/root/review_final",
+    "role_no": 18,
+    "parent": "/root",
+    "role": "Независимое итоговое ревью",
+    "scope": "Оба набора из чистых каталогов, воспроизведение и пересчёт результатов",
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh"
+    },
+    "confirmation": "spawn_agent принял явные параметры. Каталог перечисляет модель и effort. Фактический backend и effort сессии отдельно не видны.",
+    "base": "b5ca3d00cf0e2faf67106cd2628fc6e075f71fad",
+    "result": "После перепроверки ранних кандидатов исправлены границы имён и пропуски предупреждений. Для пары 883f8d63 и 7d1c70bf независимые 98 команд, по 16 наборов на версию, 1224 адресных сравнения на интерпретатор и 156 полей фокуса. Дополнительное сравнение с 183b2be7 на 12 запросах выявило снижение числа инструкций SQLite при равных ответах. Выявлены коллизии ID в списках и меток условий. После исправления пройдены 25+62 входа, 45 меток, 17 тестов и 13 сопоставлений Python, CLI и MCP, отдельно 12 примеров исправленного руководства на каждом Python. Из двух локальных комплектов независимо сверил 207 прежних материалов, RECORD, SHA-256, Git, обе открытые серии и три измерения на отложенных входах. Выявил неточную область формулы p50. Подтвердил F1–F6, R1, R2 и ограничение автоматического режима R3.",
+    "materials": [
+      "artifacts/cn-2140/review.zip",
+      "artifacts/cn-2131/verification.zip!/18/",
+      "artifacts/cn-2140/review.zip!/18/final-7d1c70bf/",
+      "artifacts/cn-2140/review.zip!/18/minor-7d1c70bf/",
+      "artifacts/cn-2140/review.zip!/18/structured-validated/"
+    ],
+    "snapshots": [
+      "b5ca3d00cf0e2faf67106cd2628fc6e075f71fad",
+      "883f8d630c6773597166e2b71d226f9f628b09c4",
+      "203325713c63d857995fcd793bfed1b69e236bb0",
+      "7d1c70bf2c3698d6dfe86f6024366a16734f48f1",
+      "9834e8e61ea2dbf0a80542b262106ab10c143d8a"
+    ]
+  }
+]
