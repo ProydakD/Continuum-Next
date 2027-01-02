@@ -173,8 +173,10 @@ def select_claims(packet: dict, ids: list[str], *, strict: bool = False,
                     item.pop(field, None)
                 if "origin_issue" in decision:
                     item["origin_issue"] = decision["origin_issue"]
-            for obs in item.get("inapplicable", []) + item.get("evidence", []):
-                if obs["id"] not in decision["active"]:
-                    obs.pop("text", None)
-                    obs.pop("verification", None)
+            # Активный у предка замер может не подходить выбранному потомку.
+            for group in ("evidence", "inapplicable"):
+                for obs in item.get(group, ()):
+                    if group == "inapplicable" or obs["id"] not in decision["active"]:
+                        obs.pop("text", None)
+                        obs.pop("verification", None)
     return result

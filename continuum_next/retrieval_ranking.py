@@ -143,13 +143,16 @@ def address_hint_rank(terms, hits, title, same, seq, similarity, superseded, *, 
 
 def assess(packet, terms, relation, claim_hits, hits, title, similarity, version, conditions, origin_guard):
     task = packet["task"]
+    # Без общей цели оцениваем каждую задачу как при живом select.
+    # Для подсказок без адреса, как и в индексе, важен только общий фильтр.
+    target = version if version is not None else task.get("version")
     strict = packet.get("_strict", False)
     signals = packet.get("_signals", ())
     kind, keys, observations = _address(packet, terms, claim_hits, similarity, relation)
     addressed = defaultdict(set)
     for obs in observations:
         addressed[obs["claim"]].add(obs["id"])
-    decisions = evaluate(packet, version=version, conditions=conditions, strict=strict, signals=signals,
+    decisions = evaluate(packet, version=target, conditions=conditions, strict=strict, signals=signals,
                          addressed=addressed)
     if origin_guard is not None:
         origin_guard(packet, decisions)
@@ -173,7 +176,7 @@ def assess(packet, terms, relation, claim_hits, hits, title, similarity, version
         evidence[key].append(obs)
     measured = measured_sources(signals)
     claims = {row["id"]: row for row in packet["claims"]}
-    outcomes = {key: _outcome(task, claims[key], decisions[key], evidence[key], measured, version,
+    outcomes = {key: _outcome(task, claims[key], decisions[key], evidence[key], measured, target,
                               conditions, strict or "delivery" in task) for key in keys}
     winner = max(outcomes, key=lambda key: outcomes[key][0], default=None)
     level, reason, observation = outcomes.get(winner, (0, "no_matching_observation", None))

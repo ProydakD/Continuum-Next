@@ -1,4 +1,5 @@
 """Краткий читаемый вывод для оператора. Полные поля доступны с --json."""
+import shlex
 
 
 def watch_notice(notice: dict) -> str:
@@ -295,7 +296,34 @@ def _render_choice(result: dict) -> str:
     return "\n".join(lines)
 
 
-def render_selection_page(result: dict) -> str:
+def _quote_hint(result: dict, selection: dict | None) -> str:
+    command = [f"show {result['task_id']} --at {result['revision']} --head {result['head']}"]
+    if not result["live"]:
+        command.append("--history")
+    else:
+        # Снимок учитывает исходный порядок ID и флаги до неявных проверок joint.
+        if not result.get("snapshot") or not selection or not selection.get("claim_ids"):
+            return "Для живых цитат нужен снимок и параметры исходного выбора. Повторите select с --page first."
+        command.extend(["--live", "--snapshot", result["snapshot"], "--claim-ids", *selection["claim_ids"]])
+        for key in ("version", "conditions"):
+            value = selection.get(key)
+            if value is not None:
+                # PowerShell воспринимает типографские апострофы как границы строки.
+                if value.splitlines() != [value] or any(ch in value for ch in "\u2018\u2019\u201a\u201b"):
+                    return "Цель нельзя безопасно передать одной строкой. Используйте --json и исходные параметры."
+                command.append(f"--{key}={shlex.quote(value)}")
+        if selection.get("strict"):
+            command.append("--selection-strict")
+        if selection.get("require_origin"):
+            command.append("--require-origin")
+        if selection.get("joint"):
+            command.append("--joint")
+        if watch := result.get("watch"):
+            command.extend(["--watch-digest", watch["digest"]])
+    return "Цитаты: " + " ".join(command) + " --evidence-ids …"
+
+
+def render_selection_page(result: dict, *, selection: dict | None = None) -> str:
     mode = "текущая проверка" if result["live"] else "история, применимость не проверялась"
     lines = [f"Задача {result['task_id']} · ревизия {result['revision']} · {mode}",
              f"Событие: {result['head']}"]
@@ -313,6 +341,7 @@ def render_selection_page(result: dict) -> str:
     if part := result.get("fragment"):
         lines.append(f"Фрагмент {part['id']} с позиции {part['offset']}. Для сборки используйте --json.")
         lines.append(part["json"])
+    has_refs = False
     for group, label in (("included", "Вывод"), ("excluded", "Исключён"), ("basis", "Основание")):
         for row in result.get(group, ()):
             lines.append(f"{label} {row['id']} · {row.get('reason') or row.get('text') or row['state']}")
@@ -323,15 +352,15 @@ def render_selection_page(result: dict) -> str:
             if issue := row.get("origin_issue"):
                 lines.append(f"  Источник: {issue['task_id']} / {issue['claim']} · {issue['reason']}")
             for obs in row.get("evidence", []):
+                if obs.get("text_omitted"):
+                    has_refs = True
                 lines.append(f"  {obs['id']} · {obs['source']} · {obs.get('text', 'без цитаты')}")
             for obs in row.get("inapplicable", []):
                 lines.append(f"  Неприменимо: {obs['id']} · {obs['source']}")
     for quote in result.get("evidence", []):
         lines.append(f"{quote['claim']} / {quote['id']} · {quote['text']}")
-    if result.get("evidence_mode") == "refs":
-        pin = f"--live --snapshot {result['snapshot']} --claim-ids …" if result["live"] else "--history"
-        lines.append(f"Цитаты: show {result['task_id']} --at {result['revision']} --head {result['head']} "
-                     f"{pin} --evidence-ids …")
+    if result.get("evidence_mode") == "refs" and has_refs:
+        lines.append(_quote_hint(result, selection))
     if result["next_page"]:
         lines.append(f"Продолжение с теми же параметрами: --page {result['next_page']}")
     return "\n".join(lines)
@@ -362,6 +391,7 @@ def render_select_refs(result: dict) -> str:
             for obs in row["evidence"]:
                 lines.append(f"  {obs['id']} · {obs['source']}")
     lines.append(f"Цитаты из истории: show {result['task_id']} --at {result['revision']}")
+    lines.append("Для живых цитат повторите select с --page first.")
     return "\n".join(lines)
 
 

@@ -46,9 +46,13 @@ def parser() -> argparse.ArgumentParser:
     recall.add_argument("--version")
     recall.add_argument("--no-archive", action="store_true")
     recall.add_argument("--page", help="first для первой страницы задач, далее current.next_page при тех же условиях")
+    quote_help = ("Для команды «Цитаты» повторите перед show те же глобальные параметры "
+                  "(--db, --watch, --strict, --workspace, --review-scope или --auto с --home). "
+                  "Вместо … укажите ID доступных свидетельств. Сохраните порядок исходных --claim-ids.")
     retrieve = sub.add_parser("retrieve", help="выбрать способ чтения или указать его вручную",
                               description="Строгое чтение в текущем пространстве. Для применения укажите "
-                                          "--version и --conditions. План проверок ничего не запускает.")
+                                          "--version и --conditions. План проверок ничего не запускает.",
+                              epilog=quote_help)
     retrieve.add_argument("query", nargs="?", help="вопрос, точный путь, символ или пояснение к заданным полям")
     retrieve.add_argument("--mode", choices=RETRIEVAL_MODES, default="auto",
                           help="операция чтения, по умолчанию auto (экспериментальный выбор)")
@@ -197,13 +201,16 @@ def parser() -> argparse.ArgumentParser:
             q.add_argument("--evidence-ids", nargs="+", help="получить только эти цитаты на ревизии --at")
             q.add_argument("--claim-ids", nargs="+", help="исходный выбор для --live")
             q.add_argument("--head", help="отпечаток последнего события на ревизии --at")
-            q.add_argument("--snapshot", help="привязка живого выбора select --page")
+            q.add_argument("--snapshot", help="привязка живого выбора select --page или retrieve")
+            q.add_argument("--selection-strict", action="store_true",
+                           help="повторить строгий выбор retrieve с --live и --snapshot")
             mode = q.add_mutually_exclusive_group()
             mode.add_argument("--live", dest="live", action="store_true", default=None,
                               help="заново проверить применимость для --evidence-ids")
             mode.add_argument("--history", dest="live", action="store_false", default=None,
                               help="только исторические цитаты --evidence-ids")
         if name in ("show", "select"):
+            q.epilog = quote_help
             q.add_argument("--page", help="first для первой страницы выбора или цитат, затем next_page")
             q.add_argument("--max-bytes", type=int, default=24576, help="размер страницы JSON в UTF-8 (1024..24576)")
             q.add_argument("--version")
@@ -333,6 +340,10 @@ def check_file(store: Store, args: argparse.Namespace) -> dict:
                                reason="SHA-256 of operator-supplied file")
     return {"recorded": True, "task_id": args.task, "revision": task["revision"], "bytes_match": matches,
             "expected_sha256": obs["sha256"], "sha256": actual, **store.verification_result(task, args.evidence_id)}
+
+
+def _selection_options(args: argparse.Namespace) -> dict:
+    return dict(version=args.version, conditions=args.conditions, require_origin=args.require_origin, joint=args.joint)
 
 
 def execute(args: argparse.Namespace) -> dict | None:
@@ -526,17 +537,18 @@ def execute(args: argparse.Namespace) -> dict | None:
     if cmd == "check-file":
         return check_file(store, args)
     if cmd == "show":
+        if args.selection_strict and not (args.live and args.snapshot):
+            raise ValueError("--selection-strict requires --live and --snapshot")
         target = (args.evidence_ids, args.claim_ids, args.live, args.head, args.snapshot, args.version,
                   args.conditions, args.page)
         if any(value is not None for value in target) or args.joint or args.require_origin or args.max_bytes != 24576:
             return store.handoff(args.task, ws, args.at, evidence_ids=args.evidence_ids, live=args.live,
                                  head=args.head, snapshot=args.snapshot, claim_ids=args.claim_ids,
-                                 version=args.version, conditions=args.conditions, require_origin=args.require_origin,
-                                 joint=args.joint, watch_digest=args.watch_digest, page=args.page, max_bytes=args.max_bytes)
+                                 strict=args.selection_strict, **_selection_options(args),
+                                 watch_digest=args.watch_digest, page=args.page, max_bytes=args.max_bytes)
         return store.pinned_handoff(args.task, ws, args.at, args.watch_digest)
     if cmd == "select":
-        return store.select(args.task, args.ids, ws, revision=args.at, version=args.version,
-                            conditions=args.conditions, require_origin=args.require_origin, joint=args.joint,
+        return store.select(args.task, args.ids, ws, revision=args.at, **_selection_options(args),
                             watch_digest=args.watch_digest, evidence_mode=args.evidence_mode,
                             page=args.page, max_bytes=args.max_bytes)
     if cmd == "claim-one":
@@ -619,13 +631,13 @@ def _render_retrieval(reply: dict) -> str:
                 result = dict(result, next_offset=None)
             elif "next_page" in result:
                 result = dict(result, next_page=reply["next_page"])
-            lines.append(render(result))
+            lines.append(render(result, selection=reply["target"] if reply["route"] == "select" else None))
     if reply["next_page"] and reply["route"] in ("next_step", "rule_trace"):
         lines.append(f"Продолжение retrieve с теми же параметрами и --page {reply['next_page']}")
     return "\n".join(lines)
 
 
-def render(result: dict) -> str:
+def render(result: dict, *, selection: dict | None = None) -> str:
     if result.get("schema") == "continuum.retrieve/1":
         return _render_retrieval(result)
     if result.get("schema") == "continuum.claim-one/1":
@@ -669,7 +681,7 @@ def render(result: dict) -> str:
         return render_context(result)
     if result.get("schema") in ("continuum.selection-page/1", "continuum.evidence-page/1"):
         from .display import render_selection_page
-        return render_selection_page(result)
+        return render_selection_page(result, selection=selection)
     if "joint" in result and result.get("evidence_mode") == "refs":
         from .display import render_select_refs
         return render_select_refs(result)
@@ -754,7 +766,11 @@ def main(argv: list[str] | None = None) -> int:
         if result is not None:
             machine = (args.json or (args.cmd == "context" and args.compact)
                        or (args.cmd in ("context", "recall") and (args.fit_compact or args.share_sources)))
-            print(json.dumps(result, ensure_ascii=False, separators=(",", ":")) if machine else render(result))
+            if machine:
+                print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
+            else:
+                selection = dict(claim_ids=args.ids, **_selection_options(args)) if args.cmd == "select" else None
+                print(render(result, selection=selection))
             if args.cmd == "check-file" and result.get("applicability") in (
                     "stale", "invalidated", "withdrawn", "unconfirmed"):
                 return 2

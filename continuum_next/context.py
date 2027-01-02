@@ -440,7 +440,7 @@ def assemble(packets: Iterable[dict], *, workspace: str, cursor: int, query: str
         @cache
         def criteria() -> str:
             snapshot = snapshot_key() if callable(snapshot_key) else snapshot_key
-            payload = ["search-page/3.3", header, query, semantic, terms.terms, snapshot, explain]
+            payload = ["search-page/3.4", header, query, semantic, terms.terms, snapshot, explain]
             if terms.qualified and terms.qualified != query:
                 # Прежний клиент для такого же набора токенов допускал совпадения по частям.
                 payload.append(terms.qualified)

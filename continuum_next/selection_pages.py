@@ -59,8 +59,12 @@ def quotes(records: dict, evidence_ids: list[str], *, live: bool) -> dict:
 
 def pack_selection(result, *, snapshot, live, page, max_bytes, revision=None, watch_digest=None):
     mode = result.setdefault("evidence_mode", "full")
-    return pack(result, snapshot=snapshot, live=live, page=page, max_bytes=max_bytes,
-                request=dict(revision=revision, watch_digest=watch_digest, mode=mode))
+    request = dict(revision=revision, watch_digest=watch_digest, mode=mode)
+    if live and "joint" not in result:
+        # У 2.14.0 в inapplicable мог быть текст. При том же снимке
+        # смещение фрагмента старой проекции больше не адресует тот же JSON.
+        request["projection"] = "selected-pairs/2"
+    return pack(result, snapshot=snapshot, live=live, page=page, max_bytes=max_bytes, request=request)
 
 
 def pack(result: dict, *, snapshot: str, live: bool, page: str, max_bytes: int, request: dict) -> dict:

@@ -1,6 +1,6 @@
 # Страницы выбора и адресные цитаты
 
-В 2.14.0 для большого графа передайте `page="first"` в `Store.select` или
+Для большого графа и для закрепления живых цитат передайте `page="first"` в `Store.select` или
 `continuum_select`. Обычный вызов без `page` сохраняет формат 2.13.1. Для
 небольшого ответа он экономит служебные поля. На страницах `max_bytes`
 ограничивает размер канонического JSON в UTF-8 от 1024 до 24576 байт,
@@ -9,8 +9,11 @@
 
 ## Выбор
 
-Обычный выбор проверяет выводы по отдельности. `joint=true` требует одну
-общую цель и живую проверку происхождения. На каждой странице
+Обычный выбор проверяет выводы по отдельности. При переходе между 2.14.0
+и 2.14.1 начните с первой страницы: в живом выборе без `joint` изменился
+состав `inapplicable`, и старые смещения фрагментов неприменимы.
+Режим `joint=true` требует одну общую цель и живую проверку
+происхождения. В этом режиме на каждой странице
 `continuum.selection-page/1` читайте `joint.usable`, `joint.target`
 или `joint.reason` и `joint.blocking_ids`. При отказе причины отдельных
 выводов приходят в `excluded`. `basis` содержит обязательных предков по
@@ -95,19 +98,28 @@ continuum-next --json select "$TASK" latency capacity --joint --conditions prod 
 
 `Store.handoff` и `continuum_handoff` принимают от 1 до 16 уникальных
 `evidence_ids` на одну задачу и выдают страницы `continuum.evidence-page/1`.
-Используйте тот же алгоритм сборки для массива `evidence`. При `live=true`
-обязательны ревизия, исходные `claim_ids` и сверка watch при наличии.
-Сервер заново проверяет доступность текстов на текущем снимке. Передайте
-`head` и `snapshot` для контроля привязки. Для ссылок из контекста без
-`snapshot` повторите цель и режим проверки, укажите ID подтверждённого
-вывода. Если любой запрошенный текст недоступен, весь запрос завершается
-ошибкой. Для восстановления всего графа с цитатами обычно достаточно
-`evidence_mode="full"` и продолжений выбора.
+Используйте тот же алгоритм сборки для массива `evidence`. Для `live=true`:
+
+1. Повторите базу, workspace, профиль и `review_scope`. Укажите `task_id`
+   и исходные `claim_ids` **в том же порядке**, даже если нужна цитата
+   только одного предка. В `evidence_ids` включайте отмеченные наблюдения
+   из `included[].evidence` и `basis[].evidence`, не из `inapplicable`.
+2. Сохраните исходные `version`, `conditions`, `strict`, `require_origin`
+   и `joint`. Не подставляйте вычисленную пару `joint.target` вместо
+   пропущенных параметров. Хотя `joint` включает проверки, для снимка
+   важно, какие параметры вы передали явно.
+3. Из страницы выбора возьмите `revision`, `head`, `snapshot` и при наличии
+   `watch.digest` как `watch_digest`. После [поиска без снимка](search.md#как-получить-вывод-без-длинных-цитат)
+   укажите ID подтверждённого вывода и повторите цель и проверки.
+
+Сервер заново проверяет доступность текстов. При несовпадении снимка
+повторите выбор с начала. Если недоступен хотя бы один запрошенный ID,
+весь запрос отклоняется. Не снимайте проверку и не переходите к истории.
 
 ```python
 first, refs = collect(store.select, ids=ids, evidence_mode="refs", **target)
 if first["joint"]["usable"]:
-    wanted = [obs["id"] for row in refs["included"] for obs in row["evidence"]
+    wanted = [obs["id"] for row in refs["included"] + refs["basis"] for obs in row["evidence"]
               if obs.get("text_omitted")]
     if wanted:
         _, quotes = collect(store.handoff, **target, claim_ids=ids, live=True,
@@ -132,3 +144,69 @@ continuum-next --json show "$TASK" --at "$REV" --head "$HEAD_DIGEST" --history -
 Старый `continuum_handoff` с `offset` и `limit` остаётся отдельным способом
 получения журнала. Бюджет страницы цитат и `page` относятся к режиму
 `evidence_ids`.
+
+## Пример: от retrieve к цитате
+
+PowerShell из корня исходников. В новой временной базе создаём учебное
+правило с длинной цитатой. В 2048 байт помещается только страница ссылок.
+
+```powershell
+$db = Join-Path ([IO.Path]::GetTempPath()) ("shipping-" + [guid]::NewGuid() + ".sqlite3")
+$cn = @("-B", "-X", "utf8", "-m", "continuum_next", "--db", $db,
+        "--workspace", "lab", "--review-scope", "project", "--actor", "tester")
+$rule = python @cn --json publish-rule shipping --rev 0 --kind business --scope shipping `
+    --text "Maximum 17 kg" --reason ("Measured 17 kg. " * 90) --source packed `
+    --version r1 --project-version v1 --conditions staging | ConvertFrom-Json
+if ($LASTEXITCODE) { throw "publish-rule" }
+$reply = python @cn --json retrieve --task $rule.id --claim rule --version v1 `
+    --conditions staging --max-bytes 2048 | ConvertFrom-Json
+$pin = $reply.result
+if ($LASTEXITCODE -or $reply.fallback -ne "evidence_refs" -or $reply.next_page -or
+    !$pin.joint.usable -or !$pin.included[0].evidence[0].text_omitted) { throw "retrieve" }
+python @cn show $rule.id --at $pin.revision --head $pin.head --live --snapshot $pin.snapshot `
+    --claim-ids rule --version v1 --conditions staging --selection-strict `
+    --require-origin --joint --evidence-ids primary
+if ($LASTEXITCODE) { throw "show" }
+```
+
+Для подсказки `Цитаты: show …` вызовите `retrieve` или `select --page first --evidence-mode refs` без `--json`. Перед `show`
+оставьте те же глобальные параметры (`--db`, `--workspace`, `--watch`,
+`--strict`, `--review-scope` или профиль `--auto` с `--home`). Подставьте
+вместо многоточия у `--evidence-ids` нужные ID. У `retrieve` строгий
+выбор задаёт сама операция, поэтому подсказка для неё добавляет
+`--selection-strict` **после** `show`. При изменении watch или снимка
+команда вернёт конфликт (код 3) без цитаты. Для автоматизации и значений
+со сложными кавычками используйте JSON и передавайте аргументы отдельно:
+не исполняйте строки из журнала.
+
+Тот же пример через MCP 2.3.0. Передайте открытый клиент сервера с этой
+базой и workspace `lab` (`python @cn serve`), а также ID задачи (`$rule.id`).
+В Python для `Store.handoff` используйте те же поля, задав `review_scope`
+у читателя. Пример рассчитан на одну страницу выбора и одну страницу цитат.
+
+```python
+async def read_rule(client, task_id):
+    async def read(tool, **params):
+        response = await client.call_tool(tool, params)
+        if response.is_error:
+            raise RuntimeError(response.content)
+        return response.structured_content
+
+    request = dict(task_id=task_id, claim_ids=["rule"], version="v1",
+                   conditions="staging", review_scope="project")
+    reply = await read("continuum_retrieve", **request, max_bytes=2048)
+    pin = reply["result"]
+    if (reply["fallback"] != "evidence_refs" or reply["next_page"]
+            or not pin["joint"]["usable"]):
+        raise ValueError("Ожидалась одна страница применимого решения")
+    obs, = pin["included"][0]["evidence"]
+    if not obs.get("text_omitted"):
+        raise ValueError("Нет ссылки на цитату")
+    page = await read("continuum_handoff", **request, strict=True, require_origin=True,
+                      joint=True, live=True, evidence_ids=[obs["id"]], revision=pin["revision"],
+                      head=pin["head"], snapshot=pin["snapshot"],
+                      watch_digest=pin.get("watch", {}).get("digest"))
+    if page["next_page"]:
+        raise ValueError("Нужно дочитать страницы цитат")
+    return page["evidence"][0]["text"]
+```

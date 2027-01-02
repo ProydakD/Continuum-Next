@@ -93,6 +93,11 @@ def _root(word: str) -> str:
 _SPLIT_NAME = re.compile(r"[ _-]|(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
 _CHECK_VERBS = frozenset({"assert", "check", "compare", "expect", "verify"})
 _CALL = re.compile(r"\s*\(")
+_VALUE_NAME = r"[^\W\d]\w*"
+_VALUE_FIELD = rf"\s*\??\.\s*{_VALUE_NAME}"
+_VALUE_INDEX = rf"""(?:\d+|'[^'\\]*'|"[^"\\]*"|{_VALUE_NAME}(?:{_VALUE_FIELD})*(?:\s*[+-]\s*\d+)?)"""
+_VALUE_ACCESS = re.compile(rf"{_VALUE_NAME}(?:{_VALUE_FIELD}|\s*(?:\?\.\s*)?\[\s*{_VALUE_INDEX}\s*\])+")
+_SIZE_PROPERTIES = frozenset({"length", "byteLength", "size"})
 
 
 def _name_parts(token: str) -> list[str]:
@@ -119,25 +124,42 @@ def _path_part(text: str, match: re.Match) -> bool:
     return bool(start and text[start - 1] in "/\\") or text.startswith(("/", "\\"), end)
 
 
-def _checks_value(text: str) -> bool:
-    """Одиночная проверка ранее полученного значения, например check(actual, expected)."""
+def _value_check(text: str, *, counter_names: tuple[str, ...] = ()) -> str | None:
+    """Текст одиночной проверки для разбора имён, а не для показа или индекса."""
     callee, _, tail = text.partition("(")
     # Само наличие аргумента ничего не говорит о назначении метода.
     # Учитываем глагол проверки у функции и у тестового помощника.
     owner, _, method = callee.strip().rpartition(".")
     if not method.isidentifier() or (owner and not owner.isidentifier()):
-        return False
+        return None
     if owner not in _CHECK_VERBS:
         if owner and _SPLIT_NAME.split(owner, 1)[0] != "test":
-            return False
+            return None
         if _SPLIT_NAME.split(method, 1)[0] not in _CHECK_VERBS:
-            return False
-    arguments, closed, _ = tail.partition(")")
+            return None
+    arguments, closed, suffix = tail.partition(")")
     if not closed or "(" in tail:
-        return False
+        return None
     # Имя может стоять с любой стороны сравнения. Точка с запятой
     # и пояснение за закрывающей скобкой к аргументам не относятся.
-    return any(value.strip().replace("$", "_").isidentifier() for value in arguments.split(","))
+    parts = arguments.split(",")
+    checked = False
+    for i, argument in enumerate(parts):
+        value = argument.strip().replace("$", "_")
+        if value.isidentifier():
+            checked = True
+        elif counter_names and _VALUE_ACCESS.fullmatch(value):
+            checked = True
+            # В Invoice.length переменная может совпасть с владельцем метода,
+            # а в Other.exportRows.length важен сам адрес перед свойством.
+            # Не превращаем Invoice.batch.length в соседний метод Invoice.batch.
+            access = ".".join(part.strip() for part in argument.replace("?.", ".").split("."))
+            base, _, prop = access.rpartition(".")
+            if (prop in _SIZE_PROPERTIES and _letters_and_digits(prop) != counter_names[-1]
+                    and _letters_and_digits(base.rpartition(".")[-1]) in counter_names):
+                access = base
+            parts[i] = access
+    return f"{callee}({','.join(parts)}){suffix}" if checked else None
 
 
 def _function_mentions(text: str, *, bare_only: bool):
@@ -594,18 +616,21 @@ class Query:
             return {"code:" + self.qualified.casefold()}
         return set()
 
-    def _observation_levels(self, obs: dict, anchor: int, *, explicit: bool) -> set[int]:
+    def _observation_levels(self, obs: dict, anchor: int, *, check: str | None) -> set[int]:
         # Проверка переменной получает адрес от своего вывода. Сам адрес
         # источника и соседние имена в тексте сохраняют приоритет.
         levels = self._mention_levels(obs["id"], obs["source"], anchor=anchor)
-        levels.update(self._mention_levels(obs["text"], anchor=anchor,
-                                           value_check=explicit and _checks_value(obs["text"])))
+        levels.update(self._mention_levels(check or obs["text"], anchor=anchor, value_check=check is not None))
         return levels
 
     def names_another_method(self, observation: dict) -> bool:
         if not self.qualified:
             return False
-        levels = self._observation_levels(observation, 3, explicit=True)
+        # У опровержения того же тезиса и источника rows[i].length не
+        # обозначает другой вызов. Для подтверждения адрес не расширяем.
+        names = re.split(r"[.:]+", self.qualified)[-2:]
+        check = _value_check(observation["text"], counter_names=tuple(map(_letters_and_digits, names)))
+        levels = self._observation_levels(observation, 3, check=check)
         return bool(levels) and max(levels) < (2 if self.case_sensitive else 1)
 
     def qualified_evidence(self, packet: dict) -> tuple[str, list[dict]]:
@@ -627,7 +652,8 @@ class Query:
             claim = claims[obs["claim"]]
             explicit = bool(claim) and 0 not in claim
             anchor = max(claim) if explicit else subject
-            levels = self._observation_levels(obs, anchor, explicit=explicit)
+            check = _value_check(obs["text"]) if explicit else None
+            levels = self._observation_levels(obs, anchor, check=check)
             mentions = [group for group in (levels, claim) if group]
             if not mentions:
                 generic.append(obs)

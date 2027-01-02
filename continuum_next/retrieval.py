@@ -59,6 +59,54 @@ def _validate(fields: dict, mode: str, limit: int, max_bytes: int) -> None:
     _check_private(fields)
 
 
+# У явно присвоенного значения допустимы разделители, например env=eu/qa.
+# Без присваивания отличаем номер версии (3.4.RC1) от пути и расширения файла.
+_TARGET_LABEL = re.compile(
+    r"(?<![\w./\\$`?&-])(?:(?P<version>version|верси[яюи])|"
+    r"conditions?|env(?:ironment)?|услови(?:[яе]|ях)|сред[аеуы]|окружени[еи])"
+    r"(?P<separator>\s*[:=]\s*|\s+)"
+    r"""(?:(?P<quoted>"[^"]*"|'[^']*'|«[^»]*»|“[^”]*”|‘[^’]*’|„[^“”]*[“”])|"""
+    r"(?P<value>[\w-]+(?:[./][\w-]+)*))(?=$|[\s,;!?)…\]}]|[.:](?=\s|$))",
+    re.IGNORECASE,
+)
+_TOPIC = re.compile(
+    r"version\s+control|(?:env|environment)\s+(?:variables?|requirements?)|сред[аеуы]\s+(?:выполнения|разработки)|"
+    r"верси[яюи]\s+(?:файла|проекта|программы|приложения|сборки|пакета|модуля)|"
+    r"услови(?:я|ях)\s+(?:применения|использования|отбора|работы|доставки)",
+    re.IGNORECASE,
+)
+_FIELD_QUESTION = re.compile(
+    # Окончание -ed само по себе не означает сказуемое: red может быть именем версии.
+    r"\b(?:what|which|where|why|how|when)(?:\s+(?:is|are|was|were)(?:\s+the)?)?\s+\w+\s+"
+    r"(?:do|does|did|can|could|should|would|defined|stored|specified|required|supported|used|needed|configured|set)$|"
+    r"\bкак(?:ая|ой|ую|ое|ие|их|ов[аоы]?)\s+\w+\s+"
+    r"(?:(?:нужн|доступн|актуальн|задан)[аоы]?|(?:требу|использу)[ею]тся|сейчас|это)$",
+    re.IGNORECASE,
+)
+
+
+def _target_conflicts(query: str, fields: dict) -> set[str]:
+    """Сверяем каждую явную метку со своим полем, не меняя запрос поиска."""
+    prose = re.sub(r"`[^`]*`", "…", query)
+    conflicts = set()
+    for match in _TARGET_LABEL.finditer(prose):
+        value = match["value"]
+        # Кавычки, «:» и «=» задают значение даже при совпадении с термином.
+        # Вопрос о самом поле не отменяет проверку остальных меток.
+        if quoted := match["quoted"]:
+            value = quoted[1:-1]
+        elif match["separator"].isspace() and (
+                not re.fullmatch(r"[\w-]+(?:\.(?=[\w-]*\d)[\w-]+)*", value)
+                or _TOPIC.fullmatch(match[0])
+                or _FIELD_QUESTION.search(prose, 0, match.end())
+                or value.casefold() in ("is", "are", "of", "for", "and", "or", "для", "и", "или")):
+            continue
+        field = "version" if match["version"] else "conditions"
+        if value != fields.get(field):
+            conflicts.add(field)
+    return conflicts
+
+
 def _choose(fields, mode, project, include_archive):
     if mode != "auto":
         return mode, "explicit_mode"
@@ -153,15 +201,6 @@ def _describes_read(query: str, fields: dict) -> bool:
     revisions = {str(fields[k]) for k in ("revision", "from_revision", "to_revision") if k in fields}
     for revision in re.findall(r"\b(?:revision|ревизи[яюи])\s+(\d+)\b", query, re.IGNORECASE):
         if revision not in revisions:
-            return False
-    for version in re.findall(r"\b(?:version|верси[яюи])\s+([a-z0-9-]+)\b", query, re.IGNORECASE):
-        if version != fields.get("version"):
-            return False
-    # У явной метки среды собственное значение даже при совпадении с
-    # именем версии или английским артиклем.
-    settings = r"\b(?:conditions?|env(?:ironment)?|услови[яе]|сред[аеуы]|окружени[еи])\s+([a-z0-9-]+)\b"
-    for environment in re.findall(settings, query, re.IGNORECASE):
-        if environment != fields.get("conditions"):
             return False
     for match in re.finditer(r"\b(in|under|for|в|на|при|для)\s+([a-z0-9-]+)\b", query, re.IGNORECASE):
         label, name = match.groups()
@@ -285,11 +324,16 @@ def _select(store, workspace, args, page, reply, max_bytes, query):
         return packet, None
     selection_pages.omit_quotes(packet)
     target = reply["target"]
-    target["evidence_mode"] = "refs"
+    target.update(evidence_mode="refs", page=page)
     fallback = "evidence_refs"
-    if page == "first" and _size(dict(reply, result=packet, fallback=fallback, status="partial")) <= max_bytes:
-        return packet, fallback
-    target["page"] = page
+    if page == "first":
+        # Единственная страница тоже закрепляет снимок, но ей не нужен
+        # резерв для курсоров. Учитываем её заголовок вместе с обёрткой.
+        refs = selection_pages.pack_selection(packet, snapshot=snapshot, live=True, page=page, max_bytes=max_bytes)
+        if refs["next_page"] is None:
+            candidate = dict(reply, result=refs, fallback=fallback, status=_status("select", refs))
+            if _size(candidate) <= max_bytes:
+                return refs, fallback
     target["max_bytes"] = _budget(reply, max_bytes)
     return selection_pages.pack_selection(packet, snapshot=snapshot, live=True, page=page,
                                           max_bytes=target["max_bytes"]), fallback
@@ -384,9 +428,10 @@ def retrieve(store, workspace, *, mode, page, limit, max_bytes, include_archive,
     project = store.project if isinstance(store, ProjectStore) else None
     if project:
         project.check()
+    target_conflicts = _target_conflicts(fields.get("query", ""), fields)
     route, reason = _choose(fields, mode, project, include_archive)
     query = fields.get("query")
-    if query and "query" not in _REQUIRED[route] and _describes_read(query, fields):
+    if query and not target_conflicts and "query" not in _REQUIRED[route] and _describes_read(query, fields):
         # Исполнителю нужны только его параметры. Полный текст остаётся в привязке страницы.
         del fields["query"]
     binding = _binding(store, workspace, project, [mode, route, params, limit, max_bytes, include_archive,
@@ -406,7 +451,7 @@ def retrieve(store, workspace, *, mode, page, limit, max_bytes, include_archive,
         if mode != "auto":
             raise ValueError(f"incompatible fields for {route}: {', '.join(sorted(conflict))}")
         reply.update(route="clarify", reason="conflicting_fields", status="needs_input",
-                     conflicts=sorted(conflict), missing=["mode"])
+                     conflicts=sorted(conflict), missing=[] if target_conflicts else ["mode"])
         return _bounded(reply, max_bytes)
 
     if route == "clarify":
@@ -420,6 +465,8 @@ def retrieve(store, workspace, *, mode, page, limit, max_bytes, include_archive,
     if route == "task_diff" and fields.keys() & set(_TARGET):
         required += _TARGET
     conflict = fields.keys() - allowed
+    if mismatched := target_conflicts & fields.keys():
+        conflict.update(mismatched, {"query"})
     if include_archive and route not in ("recall", "archive_search"):
         conflict.add("include_archive")
     if not case_sensitive and route != "next_step":

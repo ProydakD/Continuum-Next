@@ -289,7 +289,7 @@ def next_step(store, workspace, *, query: str, version: str, conditions: str, ma
                 store.watch.check_profile()
             if signals != store._observe():
                 raise ConflictError("watch changed during next_step; restart from the first page")
-        binding = _digest(["step-search/2.3", result["schema"], store._reader_binding(conn), workspace,
+        binding = _digest(["step-search/2.4", result["schema"], store._reader_binding(conn), workspace,
                            query, case_sensitive, version, conditions, explain, target_only, encoder])
         return _page(result, groups, cursor, max_bytes, binding=binding,
                      conn=conn, seq=search_index._cursor(conn, workspace),
