@@ -5,6 +5,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 
 from .applicability import evaluate, measured_sources, observation_target, project_version
+from .freshness import UNUSABLE
 from .search import Query, _keys, single_name
 
 
@@ -108,6 +109,7 @@ def _outcome(task, claim, row, evidence, measured, version, conditions, strict):
         return 5, "supported", next((obs["id"] for obs in evidence if obs["id"] in row["active"]), None)
     live = [obs for obs in evidence if not obs["withdrawal"]]
     same_version = False
+    lost_support = False
     matched = None
     for obs in live or evidence:
         pair, _ = observation_target(task, claim, obs, measured, version=version,
@@ -115,14 +117,21 @@ def _outcome(task, claim, row, evidence, measured, version, conditions, strict):
         same_version |= version is not None and project_version(task, obs) == version
         if pair is None:
             continue
-        if (claim["state"] == "contested" and not obs["withdrawal"]
+        # Спорным тезис мог сделать другой замер, в том числе для другой версии.
+        status = obs.get("applicability")
+        if (claim["state"] == "contested" and not obs["withdrawal"] and status not in UNUSABLE
                 and (obs["stance"] == "contradicts" or claim["conflicts_with"])):
             return 6, "contested", obs["id"]
+        if obs["stance"] == "supports" and (obs["withdrawal"] or status == "stale"):
+            lost_support = True
         matched = obs["id"]
     if matched is not None:
+        # Потеря поддержки сохраняет приоритет предупреждения. Утративший
+        # силу контрпример сам по себе не вытесняет независимую поддержку.
         if not live:
-            return 5, "observation_withdrawn", matched
-        if reason in ("stale", "watch_unconfirmed", "invalidated"):
+            return (5 if lost_support else 4), "observation_withdrawn", matched
+        if reason in ("watch_unconfirmed", "invalidated") or (
+                reason == "stale" and (lost_support or claim["conflicts_with"] or row.get("origin_issue"))):
             return 5, reason, matched
         return 4, reason, matched
     if reason in ("basis_unconfirmed", "required_observation_unconfirmed", "watch_unconfirmed"):

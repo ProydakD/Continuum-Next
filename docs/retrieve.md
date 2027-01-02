@@ -97,18 +97,56 @@ continuum-next --db journal.sqlite3 --workspace demo retrieve --max-checks 3 --v
 пределами пояснения: они могут означать другую цель даже при совпадении
 значения. Надёжнее передать цель один раз в структурированных полях.
 
-Например, такой запрос `continuum_retrieve` требует уточнения:
+### Когда метка противоречит полю
+
+Оба запроса `continuum_retrieve` требуют уточнения:
 
 ~~~json
-{"query":"Лимит экспорта, условия prod","version":"v1","conditions":"staging"}
+{"query":"Лимит экспорта, условия prod...","version":"v1","conditions":"staging"}
+~~~
+
+~~~json
+{"query":"Лимит экспорта, version=1.2.3+build.9","version":"v1","conditions":"staging"}
 ~~~
 
 В режиме `auto` ответ содержит `route="clarify"`, `status="needs_input"`,
-`reason="conflicting_fields"`, в `conflicts` — `query` и `conditions`.
-Решения и продолжения нет: `result=null`, `next_page=null`. Уточните
-среду и исправьте вопрос или поле. Ручной `mode` вернёт ошибку несовместимых
-полей. Прямые `context` и `recall` по-прежнему используют запрос как
-текст поиска, а структурированные параметры — как цель проверки.
+`reason="conflicting_fields"`. В первом случае `conflicts` содержит `conditions`
+и `query`, во втором — `query` и `version`. Исходный вопрос остаётся в
+`target.query`. Решения и продолжения нет: `result=null`, `next_page=null`.
+Явный `mode="context"` в первом случае вернёт ошибку
+`incompatible fields for context: conditions, query`.
+
+Многоточие после `prod` не входит в значение, а точки и `+` внутри номера
+сборки значимы. Если нужна именно эта среда или сборка, задайте в первом
+запросе `conditions="prod"`, во втором — `version="1.2.3+build.9"`.
+Прямые `context` и `recall` по-прежнему используют запрос как текст поиска,
+а структурированные параметры — как цель проверки.
+
+### Путь или среда
+
+~~~console
+continuum-next --auto retrieve "docs/Node version 20 guide.md" --version v1 --conditions staging
+continuum-next --auto retrieve "docs\Node version 20 guide.md" --version v1 --conditions staging
+continuum-next --auto retrieve "Export limit, env=eu/qa" --version v1 --conditions eu/qa
+~~~
+
+Первые две команды вызывают `next_step` для одного файла. Слова `version 20`
+входят в имя, версия проекта остаётся `v1`. Путь `docs/Node version 20/guide.md`
+указывает на другой источник. Отдельная метка после пути, например
+`docs/Node version 20 guide.md, env=prod`, всё равно сверяется с полями.
+Адрес определяется по тексту, а не по наличию файла на диске. Если само
+имя похоже на присваивание или вопрос нельзя отличить от имени без каталога
+(например, `version file.txt`), передайте точное имя напрямую в `next_step`.
+
+В третьей команде `eu/qa` — одно значение условий. При `env="eu/qa"` результат
+тот же. В профиле проекта вопрос попадёт в `recall`, в фиксированном —
+в `context`. Для прямого повтора берите `target.query="Export limit"` и
+`target.conditions="eu/qa"`. При таком сокращении верхнее поле
+`original_query` хранит полный вопрос. Для следующей страницы `retrieve`
+повторите его без изменений: даже замена кавычек потребует начать сначала.
+С `--conditions prod` та же метка потребует уточнения.
+
+### Пояснения к полям
 
 При сочетании вопроса и полей действуют консервативные правила. Другой
 ID задачи, путь или вызов функции, именованный вывод или правило с другим

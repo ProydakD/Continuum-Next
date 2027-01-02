@@ -59,14 +59,14 @@ def _validate(fields: dict, mode: str, limit: int, max_bytes: int) -> None:
     _check_private(fields)
 
 
-# У явно присвоенного значения допустимы разделители, например env=eu/qa.
-# Без присваивания отличаем номер версии (3.4.RC1) от пути и расширения файла.
-_TARGET_LABEL = re.compile(
+_QUERY_PART = re.compile(
+    r"`[^`]*`|"
     r"(?<![\w./\\$`?&-])(?:(?P<version>version|верси[яюи])|"
     r"conditions?|env(?:ironment)?|услови(?:[яе]|ях)|сред[аеуы]|окружени[еи])"
     r"(?P<separator>\s*[:=]\s*|\s+)"
-    r"""(?:(?P<quoted>"[^"]*"|'[^']*'|«[^»]*»|“[^”]*”|‘[^’]*’|„[^“”]*[“”])|"""
-    r"(?P<value>[\w-]+(?:[./][\w-]+)*))(?=$|[\s,;!?)…\]}]|[.:](?=\s|$))",
+    # Сохраняем и само присваивание, если справа нет полного значения.
+    r"""(?:(?:(?P<quoted>"[^"]*"|'[^']*'|«[^»]*»|“[^”]*”|‘[^’]*’|„[^“”]*[“”])|"""
+    r"(?P<value>[\w-]+(?:[./\\+][\w-]+)*))(?=(?:\.{3}|\.)?(?:$|[\s,;!?)…\]}])|:(?=\s|$)))?",
     re.IGNORECASE,
 )
 _TOPIC = re.compile(
@@ -78,36 +78,80 @@ _TOPIC = re.compile(
 _FIELD_QUESTION = re.compile(
     # Окончание -ed само по себе не означает сказуемое: red может быть именем версии.
     r"\b(?:what|which|where|why|how|when)(?:\s+(?:is|are|was|were)(?:\s+the)?)?\s+\w+\s+"
-    r"(?:do|does|did|can|could|should|would|defined|stored|specified|required|supported|used|needed|configured|set)$|"
+    r"(?:do|does|did|was|were|can|could|should|would|defined|stored|specified|"
+    r"required|supported|used|needed|configured|set)$|"
     r"\bкак(?:ая|ой|ую|ое|ие|их|ов[аоы]?)\s+\w+\s+"
-    r"(?:(?:нужн|доступн|актуальн|задан)[аоы]?|(?:требу|использу)[ею]тся|сейчас|это)$",
+    r"(?:(?:нужн|доступн|актуальн|задан)[аоы]?|(?:требу|использу)[ею]тся|был[оаи]?|в|сейчас|это)$",
     re.IGNORECASE,
 )
 
+_FILE_WORD = re.compile(r"\.[^\W\d_][\w-]*(?=[\s,;:!?…]|$)")
 
-def _target_conflicts(query: str, fields: dict) -> set[str]:
-    """Сверяем каждую явную метку со своим полем, не меняя запрос поиска."""
-    prose = re.sub(r"`[^`]*`", "…", query)
+
+def _inside_path(query: str, parts: list[re.Match], index: int) -> bool:
+    """Соседние метки и код ограничивают возможный фрагмент адреса."""
+    part = parts[index]
+    start = parts[index - 1].end() if index else 0
+    end = parts[index + 1].start() if index + 1 < len(parts) else len(query)
+    before, after = query[start:part.start()].rstrip(), query[part.end():end]
+    if not part.start() and re.search(r"[/\\]", part["value"]) and _FILE_WORD.search(part["value"]):
+        return True
+    filename = _FILE_WORD.search(before)
+    if re.search(r"[/\\]", after):
+        # Метка внутри каталога, в том числе первого: «Pump version 7 manual/intro.md».
+        return bool(before and not filename and re.match(r"\s+\S+[/\\]", after)
+                    and not re.search(r"[,;!?=\r\n]", before + after.rstrip(" ,;")))
+    if not re.search(r"[/\\][^,;:!?=\r\n]*$", before):
+        return False
+    # В «docs/Node.js version 20, notes.md» точка не завершает адрес,
+    # в «src/a.ts version 3.4.RC1» после адреса уже идёт отдельная цель.
+    tail = after.strip(" \t,;!?.…")
+    if filename and filename.end() < len(before):
+        return False
+    if _FILE_WORD.search(tail):
+        return True
+    if filename or not re.match(r"\S*[/\\]", before):
+        return False
+    return bool(_FILE_WORD.search(part["value"]) or tail and not re.search(r"[;!?=:\r\n]", after))
+
+
+def _query_target(query: str, fields: dict) -> tuple[set[str], str]:
+    """Сверяем метки до выбора маршрута. Возвращаем и текст для самого поиска."""
     conflicts = set()
-    for match in _TARGET_LABEL.finditer(prose):
+    labels = []
+    has_slash = False
+    parts = list(_QUERY_PART.finditer(query))
+    for index, match in enumerate(parts):
+        if not match["separator"]:
+            continue
         value = match["value"]
         # Кавычки, «:» и «=» задают значение даже при совпадении с термином.
         # Вопрос о самом поле не отменяет проверку остальных меток.
         if quoted := match["quoted"]:
             value = quoted[1:-1]
         elif match["separator"].isspace() and (
-                not re.fullmatch(r"[\w-]+(?:\.(?=[\w-]*\d)[\w-]+)*", value)
+                not value or _inside_path(query, parts, index)
                 or _TOPIC.fullmatch(match[0])
-                or _FIELD_QUESTION.search(prose, 0, match.end())
+                or _FIELD_QUESTION.search(query, 0, match.end())
                 or value.casefold() in ("is", "are", "of", "for", "and", "or", "для", "и", "или")):
             continue
         field = "version" if match["version"] else "conditions"
-        if value != fields.get(field):
+        if value is None or value != fields.get(field):
             conflicts.add(field)
-    return conflicts
+        else:
+            labels.append(match.span())
+            has_slash |= "/" in value or "\\" in value
+    # В поиске для применения любая косая черта превращает всю строку
+    # в точный адрес. Только в этом случае отделяем согласованные поля.
+    if has_slash and not conflicts:
+        for start, end in reversed(labels):
+            before = re.sub(r"[,;]?\s*$", "", query[:start]).rstrip()
+            after = re.sub(r"^(?:\.{3}|[.…]|[?!]+$)?[,;]?\s*", "", query[end:])
+            query = f"{before} {after}".strip()
+    return conflicts, query
 
 
-def _choose(fields, mode, project, include_archive):
+def _choose(fields, mode, project, include_archive, search_query):
     if mode != "auto":
         return mode, "explicit_mode"
     if "wing" in fields:
@@ -130,7 +174,7 @@ def _choose(fields, mode, project, include_archive):
     if re.fullmatch("[0-9a-f]{32}", query):
         fields["task_id"] = fields.pop("query")
         return "brief", "task_identifier"
-    if "/" in query or "\\" in query or single_name(query):
+    if "/" in search_query or "\\" in search_query or single_name(search_query):
         return "next_step", "exact_address"
     if include_archive:
         return "recall", "include_archive"
@@ -428,8 +472,8 @@ def retrieve(store, workspace, *, mode, page, limit, max_bytes, include_archive,
     project = store.project if isinstance(store, ProjectStore) else None
     if project:
         project.check()
-    target_conflicts = _target_conflicts(fields.get("query", ""), fields)
-    route, reason = _choose(fields, mode, project, include_archive)
+    target_conflicts, search_query = _query_target(fields.get("query", ""), fields)
+    route, reason = _choose(fields, mode, project, include_archive, search_query)
     query = fields.get("query")
     if query and not target_conflicts and "query" not in _REQUIRED[route] and _describes_read(query, fields):
         # Исполнителю нужны только его параметры. Полный текст остаётся в привязке страницы.
@@ -485,6 +529,13 @@ def retrieve(store, workspace, *, mode, page, limit, max_bytes, include_archive,
         reply.update(reason="project_profile_required", status="unavailable")
         return _bounded(reply, max_bytes)
     args = _direct_args(route, fields, inner, limit, case_sensitive, include_archive)
+    if route in ("context", "recall", "next_step") and search_query != query:
+        if not re.search(r"\w", search_query):
+            return clarify(["query"])
+        if re.fullmatch("[0-9a-fA-F]{32}", search_query):
+            return incompatible({"query"})
+        reply["original_query"] = params["query"]
+        args["query"] = search_query
     target.update(args)
     if route in ("brief", "context", "next_step"):
         budget = _budget(reply, max_bytes)

@@ -51,17 +51,20 @@ def parser() -> argparse.ArgumentParser:
                   "Вместо … укажите ID доступных свидетельств. Сохраните порядок исходных --claim-ids.")
     retrieve = sub.add_parser("retrieve", help="выбрать способ чтения или указать его вручную",
                               description="Строгое чтение в текущем пространстве. Для применения укажите "
-                                          "--version и --conditions. План проверок ничего не запускает.",
+                                          "--version и --conditions. При конфликте с меткой в вопросе "
+                                          "auto попросит уточнение, явный режим вернёт ошибку. "
+                                          "План проверок ничего не запускает.",
                               epilog=quote_help)
-    retrieve.add_argument("query", nargs="?", help="вопрос, точный путь, символ или пояснение к заданным полям")
+    retrieve.add_argument("query", nargs="?",
+                          help='вопрос, точный путь ("docs/Node version 20 guide.md"), символ или пояснение к полям')
     retrieve.add_argument("--mode", choices=RETRIEVAL_MODES, default="auto",
                           help="операция чтения, по умолчанию auto (экспериментальный выбор)")
     retrieve.add_argument("--task", help="точный ID задачи")
     retrieve.add_argument("--claim", dest="claim_ids", action="append", metavar="ID",
                           help="проверить выводы одной задачи совместно, можно повторить")
     retrieve.add_argument("--key", help="ключ правила для проверки происхождения")
-    retrieve.add_argument("--version")
-    retrieve.add_argument("--conditions")
+    retrieve.add_argument("--version", help="целевая версия проекта, например 1.2.3+build.9")
+    retrieve.add_argument("--conditions", help="условия проверки; для вопроса с env=eu/qa укажите eu/qa")
     retrieve.add_argument("--from", dest="from_revision", type=int, metavar="REV")
     retrieve.add_argument("--to", dest="to_revision", type=int, metavar="REV")
     retrieve.add_argument("--at", dest="revision", type=int, metavar="REV", help="историческая передача")
@@ -71,7 +74,7 @@ def parser() -> argparse.ArgumentParser:
     retrieve.add_argument("--ignore-case", action="store_true", help="игнорировать регистр пути или имени в next_step")
     retrieve.add_argument("--limit", type=int, default=5, help="от 1 до 5 результатов поиска")
     retrieve.add_argument("--max-bytes", type=int, default=24576, help="бюджет JSON всего ответа")
-    retrieve.add_argument("--page", help="first или верхний next_page предыдущего retrieve при тех же параметрах")
+    retrieve.add_argument("--page", help="first или верхний next_page при том же исходном вопросе и параметрах")
     remember = sub.add_parser("remember", help="записать наблюдение или непроверенную заметку (--auto)")
     correct = sub.add_parser("correct-note", help="отозвать ошибочную заметку и записать замену за один раз (--auto)",
                              description="Отзыв действует во всех рабочих копиях проекта. Для измеренной заметки "
@@ -106,12 +109,14 @@ def parser() -> argparse.ArgumentParser:
     new.add_argument("--require-conclusion", action="append", metavar="ID", help="обязательный результат сдачи")
     new.add_argument("--allow-unverified", action="store_true", help="разрешить явную сдачу без подтверждения")
     new.add_argument("--related", action="append", metavar="TASK_ID", help="связанная задача, можно повторять")
-    step = sub.add_parser("next-step", help="экспериментальная передача по запросу без ID")
-    step.add_argument("query")
+    step = sub.add_parser("next-step", help="экспериментальная передача по запросу без ID",
+                          description="При равном адресе применимое опровержение идёт раньше подтверждения, "
+                                      "даже если оно в отдельной задаче. При contested нужна перепроверка.")
+    step.add_argument("query", help="вопрос, точный путь или имя метода, например Invoice.exportRows()")
     step.add_argument("--version", required=True)
     step.add_argument("--conditions", required=True)
     step.add_argument("--max-bytes", type=int, default=4096)
-    step.add_argument("--cursor")
+    step.add_argument("--cursor", help="продолжение next-step; после смены версии клиента начните без курсора")
     step.add_argument("--ignore-case", action="store_true")
     step.add_argument("--full-scan", action="store_true")
     step.add_argument("--target-only", action="store_true",

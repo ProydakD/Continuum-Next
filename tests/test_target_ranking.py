@@ -167,6 +167,32 @@ class TargetRanking(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "restart"):
             read(old)
 
+    def test_method_search_rejects_pages_and_deltas_from_before_standalone_counters(self):
+        query = "DailyReport.send()"
+        for result in ("original", "repeat"):
+            self.record(dict(text=f"{query} {result}"))
+
+        # Эмулируем только прежнюю привязку на неизменном журнале и с тем же читателем.
+        def previous_binding(value):
+            if isinstance(value, list) and value and isinstance(value[0], str):
+                if value[0].startswith("search-page/"):
+                    return canonical(["search-page/3.4", *value[1:]])
+                if value[0].startswith("step-search/"):
+                    return canonical(["step-search/2.4", *value[1:]])
+            return canonical(value)
+
+        options = dict(query=query, mode="context", limit=1, **TARGET)
+        with patch("continuum_next.context.canonical", previous_binding):
+            page = self.store.retrieve(self.ws, **options)["next_page"]
+        with patch("continuum_next.next_step.canonical", previous_binding):
+            delta = self.store.next_step(self.ws, query=query, **TARGET)["cursor"]
+        self.assertTrue(page)
+        self.assertTrue(delta)
+        with self.subTest(cursor="page"), self.assertRaisesRegex(ValueError, "restart"):
+            self.store.retrieve(self.ws, page=page, **options)
+        with self.subTest(cursor="delta"), self.assertRaisesRegex(ValueError, "restart"):
+            self.store.next_step(self.ws, query=query, cursor=delta, **TARGET)
+
     def test_large_counterexample_survives_group_omission_before_a_positive(self):
         good = self.store.remember(**self.note("active"))["task_id"]
         conflict = self.store.create_task(TITLE, "Export", "Review", self.ws, version="build7")["id"]

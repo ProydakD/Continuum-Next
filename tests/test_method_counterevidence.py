@@ -33,16 +33,15 @@ class MethodCounterevidence(unittest.TestCase):
             ".watch.json").write_bytes(manifest)
         self.store = ProjectStore(resolve_project(app, home), actor="qa", strict=True)
 
-    def record(self, counter=None, **changes):
+    def record(self, counter=None, *, support=True, **changes):
         task = self.store.create_task(METHOD, "Export all rows", "Inspect", self.ws, version="v2")["id"]
         self.store.claim_task(task, self.ws, expected_revision=1)
         # ID вывода и измерений намеренно одинаковы в разных задачах.
         sample = dict(kind="evidence", claim="count", source=SOURCE, conditions="prod",
                       sha256=sha256(SCRIPT).hexdigest())
-        entries = [
-            dict(kind="claim", id="count", text=METHOD + " always exports 16 rows from a 16-row batch"),
-            dict(sample, id="trace0", stance="supports", text=METHOD + " produced 16 rows"),
-        ]
+        entries = [dict(kind="claim", id="count", text=METHOD + " always exports 16 rows from a 16-row batch")]
+        if support:
+            entries.append(dict(sample, id="trace0", stance="supports", text=METHOD + " produced 16 rows"))
         if counter is not None:
             entries.append(dict(sample, id="trace1", stance="contradicts", text=counter) | changes)
         self.store.checkpoint_task(task, "Inspect", "Review", self.ws, expected_revision=2,
@@ -94,6 +93,58 @@ class MethodCounterevidence(unittest.TestCase):
                         if not conflict_first:
                             disputed = self.record(counter)
                         self.check_ranking(disputed, supports)
+
+    def test_counter_alone_precedes_one_or_six_supports_in_either_order(self):
+        for check in (MEMBER, "assert.strictEqual(rows.length, 15)"):
+            for count in (1, 6):
+                for first in (False, True):
+                    with self.subTest(check=check, supports=count, disputed_first=first):
+                        self.open_store()
+                        if first:
+                            disputed = self.record(check, support=False)
+                        supported = [self.record() for _ in range(count)]
+                        if not first:
+                            disputed = self.record(check, support=False)
+                        self.check_ranking(disputed, supported)
+
+    def test_source_and_task_ids_preserve_local_claim_scope(self):
+        self.open_store()
+        supported = self.record()
+        disputed = self.record(MEMBER, support=False)
+        for query in (disputed, SOURCE):
+            step = self.store.next_step(self.ws, **dict(TARGET, query=query))
+            self.assert_warning(step, disputed)
+        step = self.store.next_step(self.ws, **dict(TARGET, query=supported))
+        self.assertEqual(step["task"]["task_id"], supported)
+        self.assertFalse(step["warnings"])
+        decision, = step["decisions"]
+        self.assertEqual((decision["claim"], decision["action"], decision["basis"][0]["id"]),
+                         ("count", "use", "trace0"))
+
+    def test_check_spacing_alias_and_diagnostic_do_not_erase_a_counter(self):
+        for check in ("assert . strictEqual(15, files[0].rows.length)", "ok(15 === files[0].rows.length)",
+                      "assert.ok(rows.length === 15, 'see: Diagnostics.trace()')"):
+            with self.subTest(check=check):
+                self.open_store()
+                self.record()
+                disputed = self.record(check, support=False)
+                self.assert_warning(self.step(target_only=True), disputed)
+
+    def test_withdrawing_only_counter_restores_independent_support_not_history(self):
+        for check in (MEMBER, "15 rows"):
+            with self.subTest(check=check):
+                self.open_store()
+                supported = self.record()
+                disputed = self.record(check, support=False)
+                self.store.checkpoint_task(disputed, "Review", "Inspect", self.ws, expected_revision=3,
+                                           entries=[dict(kind="withdraw", target="trace1", reason="Wrong batch")])
+                self.assertTrue(self.store.handoff(disputed, self.ws)["evidence"][0]["withdrawal"])
+                prior = self.store.handoff(disputed, self.ws, revision=3)
+                self.assertEqual(prior["claims"][0]["state"], "contested")
+                observation, = prior["evidence"]
+                self.assertEqual((observation["id"], observation["text"]), ("trace1", check))
+                self.assertFalse(observation["withdrawal"])
+                self.assert_supported(supported)
 
     def check_ranking(self, disputed, supports):
         def read():
