@@ -1,0 +1,146 @@
+Continuum Next 2.14.2 / binary round trip / .work/CN2142/checks/run.py (fixed)
+Git base: 0d928b3301b32f06096fc85e01448cae7fc596c1; input set: 3b6fb074d05ff9d386205878713213677bbd5a2665720ddeff8925f280406fa4
+B1/B2 search.Query._observation_levels, _value_check: use the local claim for a check, isolate other calls.
+B1 retrieval_ranking._outcome: prefer an applicable contested measurement before the result limit.
+B3/B4 retrieval._query_target, _inside_path, _choose, retrieve: verify labels; separate address, query and target.
+Cursor generations: search-page/3.5, step-search/2.5. Source delta: source.patch in verification.zip.
+This is a wheel-copy rollback. The separate journal/install test is in team/15/evidence in verification.zip.
+Run from Windows. PYTHON=C:/Users/User/AppData/Local/Temp/cn42-a720/venv/Scripts/python.exe for sh. stdin=DEVNULL.
+UTF-8 outputs below, CRLF displayed as LF. Byte-exact stdout/stderr and argv in verification.zip/logs.
+git diff --no-index returns 1 for differences. Guard refusals return 1, as do the old-version fixed probes.
+First restoration uses the reverse delta; second uses a verified sibling 2.14.1 copy.
+BASELINE: e95e65b2ab16ae11cf045a348344c0e23146532bdc861d24beac8f191b7f55bc, B1/B2/B3/B4 failures [8, 16, 6, 8], exit 1
+MODIFIED: e2f8ab3530a03ad1d6b00b0828a2934644e5da1a9422092c8536d11fe0cfbbc1, B1/B2/B3/B4 failures [0, 0, 0, 0], exit 0
+ROLLBACK: e95e65b2ab16ae11cf045a348344c0e23146532bdc861d24beac8f191b7f55bc, B1/B2/B3/B4 failures [8, 16, 6, 8], exit 1
+BASELINE_FILE: C:\Users\User\Documents\ChatGPT\Continuum-Next\artifacts\cn-2141\wheel\continuum_next-2.14.1-py3-none-any.whl | sha256=e95e65b2ab16ae11cf045a348344c0e23146532bdc861d24beac8f191b7f55bc | 300107 bytes
+MODIFIED_FILE: C:\Users\User\Documents\ChatGPT\Continuum-Next\artifacts\cn-2142\wheel\continuum_next-2.14.2-py3-none-any.whl | sha256=e2f8ab3530a03ad1d6b00b0828a2934644e5da1a9422092c8536d11fe0cfbbc1 | 301809 bytes
+DIFF_FILE: wheel.patch | sha256=6675d0a91ad9c5e0ff9428e56dea4a85bb0e5b22f16cc7928f7754e6ad34d02e
+ROLLBACK.sh | sha256=f29f032e0e9b6e9de2fcb360cc07ddc4646253668c855ee21267e55389744635
+checks/run.py | sha256=7e184be73813ab63d205f80d20dc1c1af751c410b091e53fb3cb824325e4b3d6
+
+txn-baseline
+cwd: C:\Users\User\AppData\Local\Temp\cn42-a720\transaction\baseline
+argv: ["C:\\Users\\User\\AppData\\Local\\Temp\\cn42-a720/venv/Scripts/python.exe", "-B", "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\.work\\CN2142/checks/run.py", "--mode", "fixed", "--wheel", "case.whl", "--out", "observed"]
+stdout (318 bytes, sha256=62ec5b4e07a60566e7c62f1122651f72bc6dbdb0fba6997d5df59a864aff3ec1):
+probe standalone_counter
+probe method_assertions
+probe common_api
+probe route_edges
+probe target_paths
+probe positive
+B1 mismatch observed failures 8 / 32
+B2 mismatch observed failures 16 / 28
+B3 mismatch observed failures 6 / 6
+B4 mismatch observed failures 8 / 8
+controls {'independent_use': True} exit 1
+end stdout
+stderr (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stderr
+exit: 1
+
+c2-txn-diff
+cwd: C:\Users\User\AppData\Local\Temp\cn42-a720\transaction\c2
+argv: ["git", "-c", "core.autocrlf=false", "diff", "--no-index", "--binary", "--no-prefix", "--output=wheel.patch", "--", "old/case.whl", "new/case.whl"]
+stdout (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stdout
+stderr (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stderr
+exit: 1
+
+c2-txn-apply-modified
+cwd: C:\Users\User\AppData\Local\Temp\cn42-a720\transaction\c2\modified
+argv: ["git", "-c", "core.autocrlf=false", "apply", "--no-index", "--binary", "-p1", "C:\\Users\\User\\AppData\\Local\\Temp\\cn42-a720\\c2\\package\\cn-2142\\wheel.patch"]
+stdout (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stdout
+stderr (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stderr
+exit: 0
+
+c2-txn-modified
+cwd: C:\Users\User\AppData\Local\Temp\cn42-a720\transaction\c2\modified
+argv: ["C:\\Users\\User\\AppData\\Local\\Temp\\cn42-a720/venv/Scripts/python.exe", "-B", "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\.work\\CN2142/checks/run.py", "--mode", "fixed", "--wheel", "case.whl", "--out", "observed"]
+stdout (309 bytes, sha256=f969883e3d6a6eaca47fc66711ca7ede3bf4df85cbdbf1795c32bae2d2107d30):
+probe standalone_counter
+probe method_assertions
+probe common_api
+probe route_edges
+probe target_paths
+probe positive
+B1 passed observed failures 0 / 32
+B2 passed observed failures 0 / 28
+B3 passed observed failures 0 / 6
+B4 passed observed failures 0 / 8
+controls {'independent_use': True} exit 0
+end stdout
+stderr (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stderr
+exit: 0
+
+c2-txn-rollback-script
+cwd: C:\Users\User\AppData\Local\Temp\cn42-a720\transaction\c2\rollback
+argv: ["C:/Program Files/Git/bin/bash.exe", "C:/Users/User/AppData/Local/Temp/cn42-a720/c2/package/cn-2142/ROLLBACK.sh", "case.whl"]
+stdout (158 bytes, sha256=258b3406cd81baf23cb9691d78a5043b7cb27ae4374bb9eb830aeee602778ff5):
+restored 2.14.1 e95e65b2ab16ae11cf045a348344c0e23146532bdc861d24beac8f191b7f55bc C:\Users\User\AppData\Local\Temp\cn42-a720\transaction\c2\rollback\case.whl
+end stdout
+stderr (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stderr
+exit: 0
+
+c2-txn-rollback
+cwd: C:\Users\User\AppData\Local\Temp\cn42-a720\transaction\c2\rollback
+argv: ["C:\\Users\\User\\AppData\\Local\\Temp\\cn42-a720/venv/Scripts/python.exe", "-B", "C:\\Users\\User\\Documents\\ChatGPT\\Continuum-Next\\.work\\CN2142/checks/run.py", "--mode", "fixed", "--wheel", "case.whl", "--out", "observed"]
+stdout (318 bytes, sha256=62ec5b4e07a60566e7c62f1122651f72bc6dbdb0fba6997d5df59a864aff3ec1):
+probe standalone_counter
+probe method_assertions
+probe common_api
+probe route_edges
+probe target_paths
+probe positive
+B1 mismatch observed failures 8 / 32
+B2 mismatch observed failures 16 / 28
+B3 mismatch observed failures 6 / 6
+B4 mismatch observed failures 8 / 8
+controls {'independent_use': True} exit 1
+end stdout
+stderr (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stderr
+exit: 1
+
+c2-txn-wrong-version
+cwd: C:\Users\User\AppData\Local\Temp\cn42-a720\transaction\c2\rollback
+argv: ["C:/Program Files/Git/bin/bash.exe", "C:/Users/User/AppData/Local/Temp/cn42-a720/c2/package/cn-2142/ROLLBACK.sh", "case.whl"]
+stdout (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stdout
+stderr (49 bytes, sha256=cdf811fa8752a48a5205f562a3db109d63457a794b271006bd4a0dbb632e2a8d):
+Not the verified 2.14.2 wheel; nothing changed.
+end stderr
+exit: 1
+
+c2-txn-apply-reapplied
+cwd: C:\Users\User\AppData\Local\Temp\cn42-a720\transaction\c2\reapplied
+argv: ["git", "-c", "core.autocrlf=false", "apply", "--no-index", "--binary", "-p1", "C:\\Users\\User\\AppData\\Local\\Temp\\cn42-a720\\c2\\package\\cn-2142\\wheel.patch"]
+stdout (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stdout
+stderr (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stderr
+exit: 0
+
+c2-txn-release-guard
+cwd: C:\Users\User\AppData\Local\Temp\cn42-a720\c2\package\cn-2142
+argv: ["C:/Program Files/Git/bin/bash.exe", "C:/Users/User/AppData/Local/Temp/cn42-a720/c2/package/cn-2142/ROLLBACK.sh", "C:/Users/User/AppData/Local/Temp/cn42-a720/c2/package/cn-2142/wheel/continuum_next-2.14.2-py3-none-any.whl"]
+stdout (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stdout
+stderr (59 bytes, sha256=7f9f30207842a90654b26997b14160fa173bc39f8a95aa9f36e9210ef6242b01):
+Refusing to overwrite a release. Use an independent copy.
+end stderr
+exit: 1
+
+c2-txn-sibling
+cwd: C:\Users\User\AppData\Local\Temp\cn42-a720\transaction\c2\sibling
+argv: ["C:/Program Files/Git/bin/bash.exe", "C:/Users/User/AppData/Local/Temp/cn42-a720/c2/package/cn-2142/ROLLBACK.sh", "case.whl"]
+stdout (157 bytes, sha256=188e6406a0c9b4e3b0058484c9c60379d607f8cba7b9cce877b049fa42f23b3a):
+restored 2.14.1 e95e65b2ab16ae11cf045a348344c0e23146532bdc861d24beac8f191b7f55bc C:\Users\User\AppData\Local\Temp\cn42-a720\transaction\c2\sibling\case.whl
+end stdout
+stderr (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stderr
+exit: 0

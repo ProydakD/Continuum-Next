@@ -1,0 +1,281 @@
+{
+  "project": "CN2142",
+  "date": "2027-01-02",
+  "unique": 15,
+  "requested_limit": 18,
+  "slots_including_main": 31,
+  "scope": "Роли 01–18 по TEAM.md. Связанные роли объединены. Дополнительные прогоны — followup_task с тем же ID; вторичное делегирование запрещено. Единственный редактор поставки — главный.",
+  "confirmation": "Поля model и reasoning_effort — явно запрошенные параметры spawn_agent. Каталог допускал эту пару. Клиент принял запуски и вернул канонические имена задач, list_agents — статусы и ответы. Независимой телеметрии фактической модели и уровня вычислений клиента нет. Это сводка исполнителя, не подписанная трасса платформы. Пути evidence отсчитываются от корня verification.zip.",
+  "agents": [
+    {
+      "id": "/root/counter_contract",
+      "roles": [
+        1,
+        4
+      ],
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "role": "B1/B2: воспроизведение, локальные ID, путь, история, тесты без поддержки.",
+      "area": "Отдельный тестовый модуль, интегрированный главным в tests/test_method_counterevidence.py.",
+      "result": "На базе воспроизведены ложные use; красный штатный тест. В итоговом наборе случаи проходят.",
+      "evidence": [
+        "team/01/README.md",
+        "team/01/summary.json",
+        "team/01/red.json",
+        "team/01/trace.json"
+      ]
+    },
+    {
+      "id": "/root/route_contract",
+      "roles": [
+        2,
+        6
+      ],
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "role": "B3/B4: два профиля, прямой вызов, auto и явный режим, продолжения.",
+      "area": "tests/test_retrieve_label_edges.py, tests/test_retrieve_path_targets.py; дополнительные примеры добавил главный.",
+      "result": "Наблюдения на 2.14.1 и красный прогон сохранены. Два модуля входят в штатный набор.",
+      "evidence": [
+        "team/02/README.md",
+        "team/02/baseline/scores.json",
+        "team/02/direct/commands.json",
+        "team/02/red/commands.json"
+      ]
+    },
+    {
+      "id": "/root/index_cost",
+      "roles": [
+        3,
+        12
+      ],
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "role": "Контроль Git и wheel, прежняя приёмка, индекс и стоимость чтения.",
+      "area": "Внешние проверки; автор скрипта парной задержки, финальные измерения и смену ролей процессов выполнил главный.",
+      "result": "27 результатов совпали с обходом и перестройкой, 42 одинаковых измерения в комплекте, 16 точек SQL и VM без изменения.",
+      "evidence": [
+        "team/03/inventory.json",
+        "team/03/base1/checked.json",
+        "team/03/c2/README.md",
+        "team/03/c2/sql-comparison.json",
+        "team/03/c1/pair_latency.py"
+      ]
+    },
+    {
+      "id": "/root/assert_contract",
+      "roles": [
+        5
+      ],
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "role": "B2: аргументы, свойства и индексы, соседи и разрешающий контроль.",
+      "area": "tests/test_assertion_counter.py; главный дополнил случаи по итогам роли 16.",
+      "result": "Найдены проблемы совпадения имени помощника с методом, optional call и похожего суффикса. Тесты были красными на базе и первом прототипе.",
+      "evidence": [
+        "team/05/red.json",
+        "team/05/stage3-base.json",
+        "team/05/stage3-trial.json"
+      ]
+    },
+    {
+      "id": "/root/method_evidence",
+      "roles": [
+        7
+      ],
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "role": "Адрес наблюдения в обоих проходах поиска.",
+      "area": "continuum_next/search.py.",
+      "result": "Учёл опровержения и реальные соседние вызовы. После контрпримеров 16: 44/44 пары; в матрице из 2592 комбинаций допуск поддержки не расширен.",
+      "evidence": [
+        "team/07/README.md",
+        "team/07/r16/README.md",
+        "team/07/r16/before44.json",
+        "team/07/r16/after44.json",
+        "team/07/r16/edges-final.json"
+      ]
+    },
+    {
+      "id": "/root/ranking_fit",
+      "roles": [
+        8
+      ],
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "role": "Приоритет применимого опровержения, устаревшие и отозванные замеры.",
+      "area": "continuum_next/retrieval_ranking.py.",
+      "result": "34 внешних случая, 34 профильных теста. Независимую поддержку не вытесняет один устаревший контрпример.",
+      "evidence": [
+        "team/08/README.md",
+        "team/08/with-search.json",
+        "team/08/targeted-with-search.json"
+      ]
+    },
+    {
+      "id": "/root/query_fields",
+      "roles": [
+        9
+      ],
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "role": "Метки, адрес, привязка и повтор запроса, уточнения.",
+      "area": "continuum_next/retrieval.py.",
+      "result": "Исправлены исходные и дополнительные случаи 17. На последней правке 23 профильных теста и 12 проверок пунктуации.",
+      "evidence": [
+        "team/09/TEST5.txt",
+        "team/09/PUNCTUATION_RED.txt",
+        "team/09/PUNCTUATION.txt",
+        "team/09/c2/trial6/summary.json",
+        "team/09/c2/trial8/records.json"
+      ]
+    },
+    {
+      "id": "/root/transports",
+      "roles": [
+        10
+      ],
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "role": "CLI и настоящий MCP stdio, strict, target_only, ошибки и исходный результат.",
+      "area": "tests/test_retrieval_transports.py.",
+      "result": "Красный прогон: по 13 ожидаемых несовпадений на каждом транспорте. Итоговые вызовы в штатном наборе.",
+      "evidence": [
+        "team/10/red.json",
+        "team/10/copy.json"
+      ]
+    },
+    {
+      "id": "/root/scope_guard",
+      "roles": [
+        11
+      ],
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "role": "Watch, контрольная сумма, область и происхождение, смешанные измерения.",
+      "area": "tests/test_counter_scope.py.",
+      "result": "На базе 5 из 7 тестов выявляли расхождения. Включены проверки отзыва, устаревания, аудита и изоляции.",
+      "evidence": [
+        "team/11/README.md",
+        "team/11/red2.json"
+      ]
+    },
+    {
+      "id": "/root/release_docs",
+      "roles": [
+        13
+      ],
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "role": "Номер версии, changelog, справки, примеры.",
+      "area": "pyproject.toml, continuum_next/__init__.py, continuum_next/cli.py, README.md, CHANGELOG.md, docs/retrieve.md, docs/retrieval-ranking.md. Главный уточнил границы документации.",
+      "result": "Сверка версий, команд и поведенческих примеров на исходниках. Установленный CLI отдельно проверен ролью 14.",
+      "evidence": [
+        "team/13/checks.txt",
+        "team/13/updated.json",
+        "team/13/examples_stable.json"
+      ]
+    },
+    {
+      "id": "/root/clean_install",
+      "roles": [
+        14
+      ],
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "role": "Проверка сборочных входов, RECORD и чистая установка.",
+      "area": "Внешние сценарии, чистые venv Windows. Две финальные сборки и манифест подготовил главный.",
+      "result": "59/59 модулей, 65/128 строк RECORD, pip check, точка входа; по 17/17 сравнений CLI и MCP, аудит неизменен.",
+      "evidence": [
+        "team/14/prepared/install.py",
+        "team/14/logs/c2/summary.json",
+        "team/14/logs/c2/commands.jsonl",
+        "team/14/logs/c2-runner.json"
+      ]
+    },
+    {
+      "id": "/root/migration",
+      "roles": [
+        15
+      ],
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "role": "Переносимость старого журнала и возврат версии.",
+      "area": "Внешняя синтетическая среда. Полный unittest и сверку ID выполнял главный.",
+      "result": "18 команд с кодом 0. Схема 3, 21→22 события, чтение после возврата, сохранение среды и восстановление копии.",
+      "evidence": [
+        "team/15/migration.py",
+        "team/15/evidence/c2/summary.json",
+        "team/15/evidence/c2/commands.json"
+      ]
+    },
+    {
+      "id": "/root/independent_method",
+      "roles": [
+        16
+      ],
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "role": "Независимые B1/B2: спектрограф, результат Node, пояснения и бюджеты.",
+      "area": "Только испытания wheel.",
+      "result": "На c1 два набора 12/18 и 8/12; на c2 — 18/18 и 12/12. Сообщение и реальный вызов проверены в обоих направлениях.",
+      "evidence": [
+        "team/16/first-ac997d8f/summary.json",
+        "team/16/budget-ac997d8f/summary.json",
+        "team/16/c2probe-e2f8ab35/summary.json",
+        "team/16/c2boundary-e2f8ab35/summary.json"
+      ]
+    },
+    {
+      "id": "/root/independent_routing",
+      "roles": [
+        17
+      ],
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "role": "Независимые B3/B4: пути, предрелиз, составная среда, стадии и лимиты.",
+      "area": "Только испытания wheel.",
+      "result": "Нашёл пропуски меток и ложные конфликты в c1. На c2: пять программ, 442 строки проверок, в том числе 128 точных адресов и 28 restart.",
+      "evidence": [
+        "team/17/C1-notes.md",
+        "team/17/c1-frontier/cases.json",
+        "team/17/c1-paths/run.json",
+        "team/17/c2-verify.json",
+        "team/17/c2-routing/run.json"
+      ]
+    },
+    {
+      "id": "/root/independent_acceptance",
+      "roles": [
+        18
+      ],
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "role": "Повтор полной приёмки выпуска и пересчёт доказательств.",
+      "area": "Только внешние проверки двух wheel, ID, фикстур и результатов.",
+      "result": "Коды 0 для обеих официальных проверок. На c2 все 12 первичных отчётов и summary одинаковы, 178/178 фикстур соответствуют Git, 3/3 порчи копий обнаружены.",
+      "evidence": [
+        "team/18/c2/README.md",
+        "team/18/c2/audit-inputs.json",
+        "team/18/c2/audit-ids-complete.json",
+        "team/18/c2/audit-results.json",
+        "team/18/c2/result.json"
+      ]
+    }
+  ]
+}
