@@ -1,0 +1,148 @@
+Continuum Next 2.14.1 | local binary round trip (input: unchanged checks/run.py, mode=fixed)
+base commit: 64f9e8c5e96d44d00f6e188a53bc8134c792f67c; build manifest: 5df38f8e6384145963a9c63ae89891ab8c14e7d878d4525717d141a4d50dd7a8
+A1 search.Query.names_another_method: allow_access only for same-claim counterevidence.
+A2 retrieval._target_conflicts: conflicting query and version/conditions => clarify or explicit error.
+A3 retrieval._select: snapshot and page=first for single-page refs.
+A4 retrieval_ranking.assess: implicit version falls back to the task if no common target.
+A5 selection.select_claims: remove inapplicable.text and verification on live use; restart old offsets.
+A6 display._quote_hint: render the request flags including live snapshot, strict and watch digest.
+The source diff is source.patch in verification.zip. No installation or database rollback here.
+BASELINE_FILE: /mnt/c/Users/User/Documents/ChatGPT/Continuum-Next/artifacts/cn-2140/wheel/continuum_next-2.14.0-py3-none-any.whl | sha256=b611e50703be80aba48562af51eb653c22aad7f425f134f12ddd22577f0b3a20 | 296814 bytes
+MODIFIED_FILE: /mnt/c/Users/User/Documents/ChatGPT/Continuum-Next/artifacts/cn-2141/wheel/continuum_next-2.14.1-py3-none-any.whl | sha256=e95e65b2ab16ae11cf045a348344c0e23146532bdc861d24beac8f191b7f55bc | 300107 bytes
+scenario: /mnt/c/Users/User/Documents/ChatGPT/Continuum-Next/.work/CN2141/checks/run.py | sha256=93923899468635c01b3cbf9cea87147d06ce73a083a074508bd1a6812798d6bc | 7732 bytes
+cwd: /var/tmp/cn-2141-NzJe7mHo/native-transaction-s3-02
+argv: ["git", "-c", "core.autocrlf=false", "diff", "--no-index", "--binary", "--no-prefix", "--output=wheel.patch", "--", "old/continuum.whl", "new/continuum.whl"]
+stdout (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stdout
+stderr (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stderr
+exit: 1
+
+DIFF_FILE: /mnt/c/Users/User/Documents/ChatGPT/Continuum-Next/artifacts/cn-2141/wheel.patch | sha256=65d668bc7cc6a0f908cb8ba8c72877217aecce0c0865380049436dd79974f18e | 189694 bytes
+ROLLBACK: /mnt/c/Users/User/Documents/ChatGPT/Continuum-Next/artifacts/cn-2141/ROLLBACK.sh | sha256=2585c940bd192abacd02910d0e106d4af8e2965eb4c7d885e4a63c051d98792d | 2022 bytes
+cwd: /var/tmp/cn-2141-NzJe7mHo/native-transaction-s3-02
+argv: ["/bin/sh", "-n", "/mnt/c/Users/User/Documents/ChatGPT/Continuum-Next/artifacts/cn-2141/ROLLBACK.sh"]
+stdout (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stdout
+stderr (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stderr
+exit: 0
+
+cwd: /var/tmp/cn-2141-NzJe7mHo/native-transaction-s3-02
+argv: ["/bin/sh", "-c", "test -x \"$1\"", "test", "/mnt/c/Users/User/Documents/ChatGPT/Continuum-Next/artifacts/cn-2141/ROLLBACK.sh"]
+stdout (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stdout
+stderr (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stderr
+exit: 0
+
+BASELINE
+input: /var/tmp/cn-2141-NzJe7mHo/native-transaction-s3-02/baseline/continuum.whl | sha256=b611e50703be80aba48562af51eb653c22aad7f425f134f12ddd22577f0b3a20 | 296814 bytes
+cwd: /var/tmp/cn-2141-NzJe7mHo/native-transaction-s3-02/baseline
+argv: ["/var/tmp/cn-2141-NzJe7mHo/venv/bin/python", "-B", "-X", "utf8", "/mnt/c/Users/User/Documents/ChatGPT/Continuum-Next/.work/CN2141/checks/run.py", "--mode", "fixed", "--wheel", "continuum.whl", "--out", "results"]
+stdout (78 bytes, sha256=56d60b2de9fdfb8eaeeec79c18a8ed30cbd8ea2b2817c9f93be581c81c38f6a0):
+A1 mismatch 
+A2 mismatch 
+A3 mismatch 
+A4 mismatch 
+A5 mismatch 
+A6 mismatch 
+end stdout
+stderr (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stderr
+exit: 1
+
+summary: /var/tmp/cn-2141-NzJe7mHo/native-transaction-s3-02/baseline/results/summary.json | sha256=9febc85a496ec4056e56e157708171f1e5a49a1ba2c4eac0fe2c7bb4d922e721 | 1148 bytes
+A1=mismatch A2=mismatch A3=mismatch A4=mismatch A5=mismatch A6=mismatch
+A1–A6 observed on 2.14.0
+
+cwd: /var/tmp/cn-2141-NzJe7mHo/native-transaction-s3-02/modified
+argv: ["git", "-c", "core.autocrlf=false", "apply", "--no-index", "--binary", "-p1", "/mnt/c/Users/User/Documents/ChatGPT/Continuum-Next/artifacts/cn-2141/wheel.patch"]
+stdout (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stdout
+stderr (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stderr
+exit: 0
+
+MODIFIED
+input: /var/tmp/cn-2141-NzJe7mHo/native-transaction-s3-02/modified/continuum.whl | sha256=e95e65b2ab16ae11cf045a348344c0e23146532bdc861d24beac8f191b7f55bc | 300107 bytes
+cwd: /var/tmp/cn-2141-NzJe7mHo/native-transaction-s3-02/modified
+argv: ["/var/tmp/cn-2141-NzJe7mHo/venv/bin/python", "-B", "-X", "utf8", "/mnt/c/Users/User/Documents/ChatGPT/Continuum-Next/.work/CN2141/checks/run.py", "--mode", "fixed", "--wheel", "continuum.whl", "--out", "results"]
+stdout (66 bytes, sha256=29b9fa477641d3a2f49fb72897647c68509259aa1746c8fb4a99436ad2b1c94e):
+A1 passed 
+A2 passed 
+A3 passed 
+A4 passed 
+A5 passed 
+A6 passed 
+end stdout
+stderr (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stderr
+exit: 0
+
+summary: /var/tmp/cn-2141-NzJe7mHo/native-transaction-s3-02/modified/results/summary.json | sha256=08e9fa59569735426a46d34a73d409f2e365e29c93407d5c1e5372fdf4ae9a19 | 1135 bytes
+A1=passed A2=passed A3=passed A4=passed A5=passed A6=passed
+A1–A6 observed on 2.14.1
+
+cwd: /var/tmp/cn-2141-NzJe7mHo/native-transaction-s3-02/restored
+argv: ["/bin/sh", "/mnt/c/Users/User/Documents/ChatGPT/Continuum-Next/artifacts/cn-2141/ROLLBACK.sh", "continuum.whl"]
+extra env: {"PYTHON": "/var/tmp/cn-2141-NzJe7mHo/venv/bin/python"}
+stdout (155 bytes, sha256=2a13d453f42249c700f419dd6e945dee9d5a71b1edf80c9456c369530a5c4ade):
+restored 2.14.0 b611e50703be80aba48562af51eb653c22aad7f425f134f12ddd22577f0b3a20 /var/tmp/cn-2141-NzJe7mHo/native-transaction-s3-02/restored/continuum.whl
+end stdout
+stderr (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stderr
+exit: 0
+
+ROLLBACK
+input: /var/tmp/cn-2141-NzJe7mHo/native-transaction-s3-02/restored/continuum.whl | sha256=b611e50703be80aba48562af51eb653c22aad7f425f134f12ddd22577f0b3a20 | 296814 bytes
+cwd: /var/tmp/cn-2141-NzJe7mHo/native-transaction-s3-02/restored
+argv: ["/var/tmp/cn-2141-NzJe7mHo/venv/bin/python", "-B", "-X", "utf8", "/mnt/c/Users/User/Documents/ChatGPT/Continuum-Next/.work/CN2141/checks/run.py", "--mode", "fixed", "--wheel", "continuum.whl", "--out", "results"]
+stdout (78 bytes, sha256=56d60b2de9fdfb8eaeeec79c18a8ed30cbd8ea2b2817c9f93be581c81c38f6a0):
+A1 mismatch 
+A2 mismatch 
+A3 mismatch 
+A4 mismatch 
+A5 mismatch 
+A6 mismatch 
+end stdout
+stderr (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stderr
+exit: 1
+
+summary: /var/tmp/cn-2141-NzJe7mHo/native-transaction-s3-02/restored/results/summary.json | sha256=6e4a365a8e70c156fcd64eb362119af09e630085c5825f18daddee5efff675b6 | 1148 bytes
+A1=mismatch A2=mismatch A3=mismatch A4=mismatch A5=mismatch A6=mismatch
+A1–A6 observed on 2.14.0
+
+cwd: /var/tmp/cn-2141-NzJe7mHo/native-transaction-s3-02/restored
+argv: ["git", "-c", "core.autocrlf=false", "apply", "--no-index", "--binary", "-p1", "/mnt/c/Users/User/Documents/ChatGPT/Continuum-Next/artifacts/cn-2141/wheel.patch"]
+stdout (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stdout
+stderr (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stderr
+exit: 0
+
+REAPPLIED_ON_COPY: /var/tmp/cn-2141-NzJe7mHo/native-transaction-s3-02/restored/continuum.whl | sha256=e95e65b2ab16ae11cf045a348344c0e23146532bdc861d24beac8f191b7f55bc | 300107 bytes
+Detached fallback: git apply -R using the sibling wheel.patch; no previous release directory.
+cwd: /var/tmp/cn-2141-NzJe7mHo/native-transaction-s3-02/new
+argv: ["/bin/sh", "/var/tmp/cn-2141-NzJe7mHo/native-transaction-s3-02/ROLLBACK.sh", "continuum.whl"]
+extra env: {"PYTHON": "/var/tmp/cn-2141-NzJe7mHo/venv/bin/python"}
+stdout (150 bytes, sha256=46285cc952586bc15ba9e9f014f36a99638b33da58d46a21187074f3a4f288f3):
+restored 2.14.0 b611e50703be80aba48562af51eb653c22aad7f425f134f12ddd22577f0b3a20 /var/tmp/cn-2141-NzJe7mHo/native-transaction-s3-02/new/continuum.whl
+end stdout
+stderr (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stderr
+exit: 0
+
+Guard: non-candidate stays unchanged.
+cwd: /var/tmp/cn-2141-NzJe7mHo/native-transaction-s3-02/new
+argv: ["/bin/sh", "/var/tmp/cn-2141-NzJe7mHo/native-transaction-s3-02/ROLLBACK.sh", "continuum.whl"]
+extra env: {"PYTHON": "/var/tmp/cn-2141-NzJe7mHo/venv/bin/python"}
+stdout (0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855):
+end stdout
+stderr (51 bytes, sha256=326be1a6981d2e6d9180fb5f3dac49e47350e4fb8e79b2af0d17f7b2efe1fa65):
+Not a verified 2.14.1 wheel copy; nothing changed.
+end stderr
+exit: 1
+
+PASS: pristine baseline and candidate unchanged; delta and both rollback paths byte-exact.

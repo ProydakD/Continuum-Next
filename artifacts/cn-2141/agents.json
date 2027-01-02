@@ -1,0 +1,462 @@
+{
+  "task": "CN2141",
+  "base": "64f9e8c5e96d44d00f6e188a53bc8134c792f67c",
+  "unique_subagents": 18,
+  "configuration_evidence": "18 имён, 18 принятых вызовов с явными аргументами model и reasoning_effort. Список статусов не предоставляет аттестации runtime; null не означает смены модели. Повторы через те же роли.",
+  "provenance": "Пути evidence внутри verification.zip; исторические имена каталогов в протоколах относятся к изолированному запуску. Промежуточные проверки не заменяют финальную приёмку.",
+  "root": {
+    "id": "/root",
+    "role": "Согласование, проверка и интеграция. После передачи доработаны тесты A1/A2, разбор цели и совместимость курсоров. Сборка, установка, проверка журналов и упаковка.",
+    "checkout": [
+      "continuum_next/next_step.py",
+      "continuum_next/selection_pages.py",
+      "continuum_next/retrieval.py",
+      "tests/test_linked_retrieval_contract.py",
+      "tests/test_retrieve_goal_conflicts.py",
+      "tests/test_method_counterevidence.py",
+      "docs/retrieval-ranking.md",
+      "docs/retrieve.md",
+      "artifacts/cn-2141/"
+    ]
+  },
+  "agents": [
+    {
+      "number": "01",
+      "id": "/root/baseline",
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "spawn_accepted": true,
+      "observed_runtime_model": null,
+      "observed_runtime_effort": null,
+      "base": "64f9e8c5e96d44d00f6e188a53bc8134c792f67c",
+      "role": "2.14.0 и отрицательный контроль",
+      "checkout": "read-only",
+      "commands": [
+        "Фактические команды и их аргументы см. evidence."
+      ],
+      "evidence": [
+        "team/01/baseline/summary.json",
+        "team/01/negative-control/summary.json",
+        "team/01/baseline.command.json",
+        "team/01/negative-control.command.json"
+      ],
+      "outcome": "01/run_wheels.py → checks/run.py --mode baseline --full --wheel: 0; --mode fixed: 1 (6 mismatch). compare_results.py: 1 (F5, размер); verify_status.py: 0.",
+      "limits": "Промежуточный прогон Windows; итоговые проверки обоих исполнителей в checks/."
+    },
+    {
+      "number": "02",
+      "id": "/root/test_a1",
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "spawn_accepted": true,
+      "observed_runtime_model": null,
+      "observed_runtime_effort": null,
+      "base": "64f9e8c5e96d44d00f6e188a53bc8134c792f67c",
+      "role": "Тесты A1",
+      "checkout": [
+        "tests/test_method_counterevidence.py"
+      ],
+      "commands": [
+        "python -B -X utf8 -m unittest discover -s tests -p test_method_counterevidence.py -v"
+      ],
+      "evidence": [
+        "team/02/01-before/command.txt",
+        "team/02/retest/01-before/command.txt"
+      ],
+      "outcome": "unittest: 1, 4 теста, 12 падений подслучаев; два отрицательных контроля прошли. Повтор -k result_access: 1, 7 промахов, 6 отрицательных контролей.",
+      "limits": "Промежуточный прогон Windows; итоговые проверки обоих исполнителей в checks/."
+    },
+    {
+      "number": "03",
+      "id": "/root/test_a2",
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "spawn_accepted": true,
+      "observed_runtime_model": null,
+      "observed_runtime_effort": null,
+      "base": "64f9e8c5e96d44d00f6e188a53bc8134c792f67c",
+      "role": "Тесты A2",
+      "checkout": [
+        "tests/test_retrieve_goal_conflicts.py"
+      ],
+      "commands": [
+        "python -B -X utf8 -m unittest discover -s tests -p test_retrieve_goal_conflicts.py -v"
+      ],
+      "evidence": [
+        "team/03/01-before.log",
+        "team/03/02-before.txt",
+        "team/03/retest/02-before.txt"
+      ],
+      "outcome": "unittest: 1, 90 → 88 падений после корректировки контрольной формулировки; 34/44 пропуска в auto. Повтор: 1, 32 расхождения на первом кандидате.",
+      "limits": "Промежуточный прогон Windows; итоговые проверки обоих исполнителей в checks/."
+    },
+    {
+      "number": "04",
+      "id": "/root/test_a3",
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "spawn_accepted": true,
+      "observed_runtime_model": null,
+      "observed_runtime_effort": null,
+      "base": "64f9e8c5e96d44d00f6e188a53bc8134c792f67c",
+      "role": "Тесты A3",
+      "checkout": [
+        "tests/test_retrieve_snapshot.py"
+      ],
+      "commands": [
+        "python -B -X utf8 -m unittest discover -s tests -p test_retrieve_snapshot.py -v"
+      ],
+      "evidence": [
+        "team/04/17-before.command.txt",
+        "team/04/17-before.stderr.log"
+      ],
+      "outcome": "unittest: 1, 3 теста, 4 содержательных падения; бюджет и постраничное чтение сработали.",
+      "limits": "Промежуточный прогон Windows; итоговые проверки обоих исполнителей в checks/."
+    },
+    {
+      "number": "05",
+      "id": "/root/test_a4",
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "spawn_accepted": true,
+      "observed_runtime_model": null,
+      "observed_runtime_effort": null,
+      "base": "64f9e8c5e96d44d00f6e188a53bc8134c792f67c",
+      "role": "Тесты A4",
+      "checkout": [
+        "tests/test_live_target_version.py"
+      ],
+      "commands": [
+        "python -B -X utf8 -m unittest discover -s tests -p test_live_target_version.py -v"
+      ],
+      "evidence": [
+        "team/05/summary.json",
+        "team/05/12-before-fixed-test.log"
+      ],
+      "outcome": "unittest: 1, ошибка параметра исторического чтения в тесте исправлена; 7 тестов, 11 падений, отдельные контроли 0 (4/4).",
+      "limits": "Промежуточный прогон Windows; итоговые проверки обоих исполнителей в checks/."
+    },
+    {
+      "number": "06",
+      "id": "/root/test_a5",
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "spawn_accepted": true,
+      "observed_runtime_model": null,
+      "observed_runtime_effort": null,
+      "base": "64f9e8c5e96d44d00f6e188a53bc8134c792f67c",
+      "role": "Тесты A5",
+      "checkout": [
+        "tests/test_live_basis_quotes.py"
+      ],
+      "commands": [
+        "python -B -X utf8 -m unittest discover -s tests -p test_live_basis_quotes.py -v"
+      ],
+      "evidence": [
+        "team/06/02-baseline.log",
+        "team/06/02-baseline.stderr"
+      ],
+      "outcome": "unittest: 1, 4 теста, 2 падения; qa.a ошибочно помечена в одном сочетании.",
+      "limits": "Промежуточный прогон Windows; итоговые проверки обоих исполнителей в checks/."
+    },
+    {
+      "number": "07",
+      "id": "/root/test_a6",
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "spawn_accepted": true,
+      "observed_runtime_model": null,
+      "observed_runtime_effort": null,
+      "base": "64f9e8c5e96d44d00f6e188a53bc8134c792f67c",
+      "role": "Тесты A6",
+      "checkout": [
+        "tests/test_quote_hint.py"
+      ],
+      "commands": [
+        "python -B -X utf8 -m unittest discover -s tests -p test_quote_hint.py -v"
+      ],
+      "evidence": [
+        "team/07/summary.json",
+        "team/07/before-02.json"
+      ],
+      "outcome": "unittest: 1, 6 тестов, 4 падения; исторический и прямой вариант без флагов прошли.",
+      "limits": "Промежуточный прогон Windows; итоговые проверки обоих исполнителей в checks/."
+    },
+    {
+      "number": "08",
+      "id": "/root/fix_a1",
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "spawn_accepted": true,
+      "observed_runtime_model": null,
+      "observed_runtime_effort": null,
+      "base": "64f9e8c5e96d44d00f6e188a53bc8134c792f67c",
+      "role": "Распознавание вспомогательных проверок",
+      "checkout": [
+        "continuum_next/search.py"
+      ],
+      "commands": [
+        "Фактические команды и их аргументы см. evidence."
+      ],
+      "evidence": [
+        "team/08/commands.jsonl",
+        "team/08/retest/commands.jsonl"
+      ],
+      "outcome": "unittest: 0 (4+15+28); checks/run.py --only A1: 2 при смене версии, повтор 0, 10/10; edge_cases.py: 0. Повтор: 6+28+15, --only A1, edge3.py и усиленные -k result_access: 0. На копиях первого кандидата и после возврата по 8 падений.",
+      "limits": "Промежуточный прогон Windows; итоговые проверки обоих исполнителей в checks/."
+    },
+    {
+      "number": "09",
+      "id": "/root/fix_a2",
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "spawn_accepted": true,
+      "observed_runtime_model": null,
+      "observed_runtime_effort": null,
+      "base": "64f9e8c5e96d44d00f6e188a53bc8134c792f67c",
+      "role": "Метки цели до маршрутизации, до A3",
+      "checkout": [
+        "continuum_next/retrieval.py"
+      ],
+      "commands": [
+        "Фактические команды и их аргументы см. evidence."
+      ],
+      "evidence": [
+        "team/09/01/commands.jsonl",
+        "team/09/02/01/commands.jsonl"
+      ],
+      "outcome": "checks/run.py --only A2: 0, 44/44 + 44/44 + 38/38 + 22/22; unittest test_retrieve*.py: 1 только по ещё не исправленному A3. После независимой проверки: 31 тест и --only A2 A3: 0. Передал родителю до уточнения вопросов и составных значений.",
+      "limits": "Промежуточный прогон Windows; итоговые проверки обоих исполнителей в checks/."
+    },
+    {
+      "number": "10",
+      "id": "/root/fix_a3",
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "spawn_accepted": true,
+      "observed_runtime_model": null,
+      "observed_runtime_effort": null,
+      "base": "64f9e8c5e96d44d00f6e188a53bc8134c792f67c",
+      "role": "Снимок выбора после A2, уточнение теста прямого повтора",
+      "checkout": [
+        "continuum_next/retrieval.py",
+        "tests/test_retrieve.py"
+      ],
+      "commands": [
+        "Фактические команды и их аргументы см. evidence."
+      ],
+      "evidence": [
+        "team/10/TEAM-10.txt"
+      ],
+      "outcome": "unittest: 0 (28+11); checks/run.py --only A2 A3: 0, 1111/2048 байт, сверены смена источника и отзыв.",
+      "limits": "Промежуточный прогон Windows; итоговые проверки обоих исполнителей в checks/."
+    },
+    {
+      "number": "11",
+      "id": "/root/fix_a4",
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "spawn_accepted": true,
+      "observed_runtime_model": null,
+      "observed_runtime_effort": null,
+      "base": "64f9e8c5e96d44d00f6e188a53bc8134c792f67c",
+      "role": "Целевая версия и совместимость курсора context",
+      "checkout": [
+        "continuum_next/retrieval_ranking.py",
+        "continuum_next/context.py"
+      ],
+      "commands": [
+        "Фактические команды и их аргументы см. evidence."
+      ],
+      "evidence": [
+        "team/11/role-11.json"
+      ],
+      "outcome": "unittest: 0 (34, включая MCP); checks/run.py --only A4: 0, 6/6; старый курсор отклонён.",
+      "limits": "Промежуточный прогон Windows; итоговые проверки обоих исполнителей в checks/."
+    },
+    {
+      "number": "12",
+      "id": "/root/fix_a5",
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "spawn_accepted": true,
+      "observed_runtime_model": null,
+      "observed_runtime_effort": null,
+      "base": "64f9e8c5e96d44d00f6e188a53bc8134c792f67c",
+      "role": "Фильтрация неприменимых цитат",
+      "checkout": [
+        "continuum_next/selection.py"
+      ],
+      "commands": [
+        "Фактические команды и их аргументы см. evidence."
+      ],
+      "evidence": [
+        "team/12/role-12.json"
+      ],
+      "outcome": "unittest: 0 (4+7), страницы 1 при изменении сигнатуры A6 → 0 (11); checks/run.py --only A5: 0, 4/4.",
+      "limits": "Промежуточный прогон Windows; итоговые проверки обоих исполнителей в checks/."
+    },
+    {
+      "number": "13",
+      "id": "/root/fix_a6",
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "spawn_accepted": true,
+      "observed_runtime_model": null,
+      "observed_runtime_effort": null,
+      "base": "64f9e8c5e96d44d00f6e188a53bc8134c792f67c",
+      "role": "CLI и текстовый рендерер",
+      "checkout": [
+        "continuum_next/cli.py",
+        "continuum_next/display.py"
+      ],
+      "commands": [
+        "Фактические команды и их аргументы см. evidence."
+      ],
+      "evidence": [
+        "team/13/runs.jsonl",
+        "team/13/powershell_replay.py"
+      ],
+      "outcome": "unittest: 0 (6+11+8); checks/run.py --only A6: 0; powershell_replay.py, retrieve.py: 0; после смены watch CLI: 3.",
+      "limits": "Промежуточный прогон Windows; итоговые проверки обоих исполнителей в checks/."
+    },
+    {
+      "number": "14",
+      "id": "/root/integration",
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "spawn_accepted": true,
+      "observed_runtime_model": null,
+      "observed_runtime_effort": null,
+      "base": "64f9e8c5e96d44d00f6e188a53bc8134c792f67c",
+      "role": "Интеграция Python, CLI и MCP stdio",
+      "checkout": [
+        "tests/test_linked_retrieval_contract.py"
+      ],
+      "commands": [
+        "python -B -X utf8 -m unittest discover -s tests -p test_linked_retrieval_contract.py -v"
+      ],
+      "evidence": [
+        "team/14/summary.json",
+        "team/14/018.log"
+      ],
+      "outcome": "unittest: 1 на pristine, 3 теста, 6 падений подслучаев; чтения без записи.",
+      "limits": "Промежуточный прогон Windows; итоговые проверки обоих исполнителей в checks/."
+    },
+    {
+      "number": "15",
+      "id": "/root/cost",
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "spawn_accepted": true,
+      "observed_runtime_model": null,
+      "observed_runtime_effort": null,
+      "base": "64f9e8c5e96d44d00f6e188a53bc8134c792f67c",
+      "role": "Контроли индекса и стоимость",
+      "checkout": "read-only",
+      "commands": [
+        "Фактические команды и их аргументы см. evidence."
+      ],
+      "evidence": [
+        "team/15/measure_cost.py",
+        "team/15/pair-final/commands.json"
+      ],
+      "outcome": "measure_cost.py, --baseline: 0, эталон control.py совпал; 14 сочетаний sql_cost.py. Итоговый pair-final на e95e65b2…: 8 дочерних процессов с кодом 0. Все 14 сценариев SQL/VM и 8 контролей совпали, 5 656 прогретых ответов равны полному обходу. Windows 11 / SQLite 3.50.4; повтор главного агента на Linux в checks/linux-cost.",
+      "limits": "Нагрузка не изолирована; Linux измерял основной агент."
+    },
+    {
+      "number": "16",
+      "id": "/root/release_docs",
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "spawn_accepted": true,
+      "observed_runtime_model": null,
+      "observed_runtime_effort": null,
+      "base": "64f9e8c5e96d44d00f6e188a53bc8134c792f67c",
+      "role": "Метаданные, changelog, примеры и ссылки",
+      "checkout": [
+        "pyproject.toml",
+        "continuum_next/__init__.py",
+        "README.md",
+        "CHANGELOG.md",
+        "docs/applicability.md",
+        "docs/retrieval-ranking.md",
+        "docs/retrieve.md",
+        "docs/search.md",
+        "docs/selection-pages.md"
+      ],
+      "commands": [
+        "Фактические команды и их аргументы см. evidence."
+      ],
+      "evidence": [
+        "team/16/summary.json",
+        "team/16/check-links-28.stdout"
+      ],
+      "outcome": "--version: 0, 2.14.0 → 2.14.1; check-examples, check-readme, check-links: 0, Python + MCP stdio + PowerShell; 148 ссылок.",
+      "limits": "Без проверки внешних URL. Сборка и установка у основного агента."
+    },
+    {
+      "number": "17",
+      "id": "/root/review_goals",
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "spawn_accepted": true,
+      "observed_runtime_model": null,
+      "observed_runtime_effort": null,
+      "base": "64f9e8c5e96d44d00f6e188a53bc8134c792f67c",
+      "role": "Независимая приёмка A1+A2",
+      "checkout": "read-only",
+      "commands": [
+        "Фактические команды и их аргументы см. evidence."
+      ],
+      "evidence": [
+        "team/17/first/first.json",
+        "team/17/second/second.json"
+      ],
+      "outcome": "Первый SHA: основные матрицы 0, questions.py, accessors.py, MCP: 1; доказаны проблемы A1/A2. Второй SHA e95e65b2…: 8 запусков с кодом 0. A1: 90+14; A2: 303+172 (включая 8 ожидаемых отказов по старому правилу для пояснений к ID); 37/37 MCP. Отдельно зафиксирована граница: фраза перед выражением assert не считается одиночной проверкой.",
+      "limits": "Независимые синтетические сценарии Windows, не полный suite."
+    },
+    {
+      "number": "18",
+      "id": "/root/review_links",
+      "requested_model": "gpt-6.3-astra",
+      "requested_reasoning_effort": "xhigh",
+      "fork_turns": "none",
+      "spawn_accepted": true,
+      "observed_runtime_model": null,
+      "observed_runtime_effort": null,
+      "base": "64f9e8c5e96d44d00f6e188a53bc8134c792f67c",
+      "role": "Независимая приёмка A3–A6 и поставки",
+      "checkout": "read-only",
+      "commands": [
+        "Фактические команды и их аргументы см. evidence."
+      ],
+      "evidence": [
+        "team/18/run-index.json",
+        "team/18/final/run-index.json"
+      ],
+      "outcome": "Первый SHA: origin2, links3, budget: 0, 418 утверждений и 22 CLI. Итоговый SHA e95e65b2… до и после. После явного init на новом журнале origin2, links3, budget и installcheck2 прошли: 439 проверок, 28 команд CLI. Неуспешная попытка status без init сохранена.",
+      "limits": "Независимые сценарии Windows; Git представлен маркерами, у основного агента есть отдельный контроль настоящего HEAD."
+    }
+  ],
+  "wheel_sha256": "e95e65b2ab16ae11cf045a348344c0e23146532bdc861d24beac8f191b7f55bc",
+  "build_sha256": "5df38f8e6384145963a9c63ae89891ab8c14e7d878d4525717d141a4d50dd7a8",
+  "initial_candidate": "5e6e71698e10b33a3242ca55274f1bb754a719f207b6717bd71e8c79dff0e86c"
+}
